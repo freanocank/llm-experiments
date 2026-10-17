@@ -16,6 +16,8 @@ The same 60 synthetic sentences are reused: 36 originally exploratory and 24 ori
 
 The 1,620 records are condition observations on 60 sentences, not independent samples. **7B did not run a full layer × scale grid**; earlier failed attempts remain archived. The sentence task uses a new unmarked whole-sentence prompt, realigned source tokens and at most 96 greedy new tokens. Word-only candidates are not scored as sentence prefixes.
 
+Before intervention, 32/36 exploratory 7B baselines passed the frozen Chinese short-answer form proxy; both 1.5B extension batches passed 36/36. All 60 cases remain included. Form qualification does not select semantically correct answers.
+
 ## Fixed 7B conditions
 
 | Target intervention | Changed exploratory outputs | Changed historical validation outputs |
