@@ -22,7 +22,7 @@ NOTES = {
     ('7b', 'palm_hand_01'): '手掌→掌心：同一手部义项内的措辞变化。',
     ('7b', 'seal_animal_03'): '海狮→海豹：动物名称不同，不是印章→动物的义项修复。',
     ('sentence', 'bank_finance_03'): '把现金存入→把钱存进：措辞变化。',
-    ('sentence', 'crane_machine_03'): '吊车→吊篮：改变原文机械对象。',
+    ('sentence', 'crane_machine_03'): 'L7×0.5将吊车改为吊篮；L3×2只改变“建筑工地”的措辞。',
     ('sentence', 'crane_bird_01'): '句式调整；可以观察流畅度变化，不能据此推算整体质量。',
     ('sentence', 'match_sport_01'): '决赛赛→决赛：去掉重复字。',
     ('sentence', 'date_fruit_01'): '枣→苹果：改变目标水果名称。',
@@ -98,7 +98,7 @@ def main():
     result['analysis_code_sha256'] = sha(Path(__file__))
     (HERE/'descriptive-summary.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+'\n')
     with (HERE/'selected-case-review.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(review[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(review[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(review)
     print(json.dumps({'records': result['main_records_total'], 'selected_review_rows': len(review),
