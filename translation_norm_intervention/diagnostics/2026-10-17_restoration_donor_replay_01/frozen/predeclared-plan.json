@@ -1,0 +1,13 @@
+{
+  "purpose": "Independently bind restoration donors to clean case/node states, supplementing the saved geometry audit.",
+  "declaration_timing": "Declared in source control before the prepared geometry-restoration batch runs, without inspecting its outputs.",
+  "parent_run_id": "2026-10-17_geometry_restoration_01",
+  "source_run_id": "2026-10-17_radial_marked_cpu_fp32_03",
+  "cases": "All60 existing exposed cases, no outcome-based selection",
+  "nodes": ["block3 source output", "block7 source output", "block15 readout output", "block27 readout output"],
+  "compute": "Qwen2.5-1.5B-Instruct CPU FP32; ordinary offline loader;4threads",
+  "generation": "None;60clean prefills only",
+  "acceptance": "Bitwise equality of clean donor vectors, clean first logits versus both parent and original primary; unchanged parent raw results; equal pre-restoration state across modes",
+  "timing": "Run only after parent model process finishes; no concurrent model loads",
+  "scope": "Engineering and provenance validation, not additional translation examples or independent human semantics"
+}

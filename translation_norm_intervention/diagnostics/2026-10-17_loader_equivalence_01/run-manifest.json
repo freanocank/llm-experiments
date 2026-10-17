@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "experiment_id": "translation-norm-intervention",
+  "run_id": "2026-10-17_loader_equivalence_01",
+  "created_utc": "2026-10-17T13:47:24.852113+00:00",
+  "status": "complete",
+  "validation_status": "EXACT_FP32_LOADER_PARITY_PASS",
+  "question": "Does operation-wise FP32 casting exactly reproduce conventional full-FP32 word inference?",
+  "baseline_run_id": "2026-10-17_radial_marked_cpu_fp32_03",
+  "changes_from_baseline": [
+    "Does operation-wise FP32 casting exactly reproduce conventional full-FP32 word inference?"
+  ],
+  "code": {
+    "commit": "374d7e6673856e23d76410555ecf012298d2f3ce",
+    "dirty": true,
+    "dirty_scope": "New frozen run preparation; execution uses only hashed frozen/code snapshots."
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "dependencies_file": null,
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "threads": 4,
+    "VECLIB_MAXIMUM_THREADS": "4"
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "tokenizer_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "dtype": "float32",
+    "device": "cpu",
+    "storage": "original BF16 weights with operation-wise FP32 casts"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "seed": 0,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 16,
+    "eos_token_ids": null,
+    "other_stop_rules": [],
+    "postprocessing": "Tokenizer decoding only; raw IDs retained."
+  },
+  "command": "VECLIB_MAXIMUM_THREADS=4 python frozen/code/validate_loader.py --run <THIS_RUN> --model <LOCAL_MODEL>",
+  "inputs": [
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/cases.jsonl",
+      "bytes": 24372,
+      "sha256": "f164d1bfe33f2b887c6b88a945cc57090ec63a1caf0fcc8e8841d1715e48bed8"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/code/case_alignment.py",
+      "bytes": 2654,
+      "sha256": "4c934b37c761ffbf34b5ee9d43a808e67ae2513c5e988927559aba046005835b"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/code/extension_support.py",
+      "bytes": 6349,
+      "sha256": "7a9097f3261ec640e719883d7543930bb1ab25f918c6b5c522e64c9a7426ed38"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/code/model_ops.py",
+      "bytes": 8575,
+      "sha256": "178614e572b8c3648021492228f6c492e31e05046fd0a88482cd8a23c046d124"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/code/prepare_extensions.py",
+      "bytes": 7205,
+      "sha256": "8a4261a2a3833f8b5ee32b6f9756a935010faf40697f57453f5ca84465438075"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/code/radial_intervention.py",
+      "bytes": 5330,
+      "sha256": "a3d2f3231192a86fdd159ac9671c68059a4886181021c44ac6df715c3f9b5643"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/code/restoration.py",
+      "bytes": 3841,
+      "sha256": "cb4aaba121843b4e2ca90b69ad9be6608f7c10dcc49ad32124c0694b55c77d99"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/code/streaming_cpu.py",
+      "bytes": 3060,
+      "sha256": "a9fc74a17a0f4525a93f19c040efb6d40d6c44c1069c9dd7342b784dfc9c1451"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/code/test_extensions.py",
+      "bytes": 2922,
+      "sha256": "4119b46857572701a34779e90d5b6490aeddc92f30acdb3d6407d45b2d8de1a8"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/code/validate_loader.py",
+      "bytes": 2486,
+      "sha256": "d01027f101ded89404f5ca23fdb95fa23a3a217af33d90a2b82108df0a328c3f"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/model-identity.json",
+      "bytes": 1073,
+      "sha256": "0aafbbe723cdf7356599c8094102a6dd3526260677f9cf518e636adea59a568a"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/protocol.json",
+      "bytes": 3238,
+      "sha256": "5b2f3f72c04b28f07691d45fbe97b226cffa9816ddd78cc57710ef1079fdf777"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/source-protocol.json",
+      "bytes": 2425,
+      "sha256": "8af7949ee28f999e128f526273624c4c18c87aeffa00bb354fad7b1cebc43564"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/frozen/source-selection.json",
+      "bytes": 5164,
+      "sha256": "1c467d1511f1ea1f936b371de83d860aef3d16ef174f49380a12b81d0fef4e63"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/reference-runtime.json",
+      "bytes": 96,
+      "sha256": "0967455bab8d8df99d83b8aa6b839d603d12e352b049761e4ee1e22e19926404"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/reference.jsonl",
+      "bytes": 23845,
+      "sha256": "dd2f20e5150e66d93dac726a168942de2bcec754cd199824af4ef9aa3d621d5a"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/reference.log",
+      "bytes": 1058,
+      "sha256": "1fe826da1c3cf2457effeea01c79cb661e2580c2208a0fba2fe514ee17799fbe"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/reference.npz",
+      "bytes": 4883337,
+      "sha256": "591f17a1717c5d6f3431283177dc117dfd498fc6473dffe3c2782fdb6dfa051f"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/status.json",
+      "bytes": 139,
+      "sha256": "5fbf86f71df5ae3ae1a64b0f8c8796eb54585100489510574430f20f5f455e1d"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/streamed-runtime.json",
+      "bytes": 135,
+      "sha256": "9f3a13c62043ece0d198d44d2077ade9ba607fec5e65eee4c8d401b385c5b34f"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/streamed.jsonl",
+      "bytes": 23845,
+      "sha256": "dd2f20e5150e66d93dac726a168942de2bcec754cd199824af4ef9aa3d621d5a"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/streamed.log",
+      "bytes": 820,
+      "sha256": "436fe5ce76768eadb98ae82d47a636619d56b290e87d7c7464fb7312dadb25a8"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/streamed.npz",
+      "bytes": 4883337,
+      "sha256": "591f17a1717c5d6f3431283177dc117dfd498fc6473dffe3c2782fdb6dfa051f"
+    },
+    {
+      "path": "translation_norm_intervention/diagnostics/2026-10-17_loader_equivalence_01/summary.json",
+      "bytes": 237,
+      "sha256": "4b4bf562565aa4e01784a76474e0bb903654854941aed1b452b450c826de4bdf"
+    }
+  ],
+  "notes": [
+    "Existing cases are reused and exposed; this is an extension/replication, not a new independent test set.",
+    "No training, paid API calls or model downloads. Human semantic certification is not run."
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "experiment_id": "translation-norm-intervention",
+  "run_id": "2026-10-17_loader_equivalence_01",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_path_local": "<LOCAL_MODEL_ROOT>/local/Qwen2.5-1.5B-Instruct",
+  "dtype": "float32",
+  "device": "cpu",
+  "cpu_vocab": false,
+  "attention": "eager",
+  "quantization": null,
+  "seed": 0,
+  "max_new_tokens": 16,
+  "batch_size": 1,
+  "training": false,
+  "hook_site": "decoder_block_input_before_input_layernorm",
+  "layer_indexing": "zero_based",
+  "smoke_layers": [
+    7,
+    15,
+    23
+  ],
+  "smoke_scales": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "exploration_layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    26
+  ],
+  "exploration_scales": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "exploration_lemmas": [
+    "bank",
+    "bat",
+    "crane",
+    "seal",
+    "match",
+    "plant"
+  ],
+  "validation_lemmas": [
+    "mouse",
+    "palm",
+    "date",
+    "club"
+  ],
+  "selection": "Transfer the two settings selected on the prior 1.5B word exploration; no reselection in this extension.",
+  "primary_candidate_scoring": "Full candidate token log probabilities via independently cloned prefill KV caches; no EOS included. Also report mean log probability for unequal lengths.",
+  "labels": "Deterministic accepted-form matching is an auxiliary label, not independent human assessment. Preserve every output and unknown case.",
+  "checks": {
+    "identity_max_logit_error": 0.0,
+    "prefix_max_error": 0.0,
+    "norm_ratio_relative_error": 0.006,
+    "minimum_cosine": 0.99998,
+    "cached_uncached_max_logit_error": 0.25,
+    "cached_uncached_max_logprob_error": 0.25
+  },
+  "scope": "Reuse all60 exposed cases. Fixed-condition extension, not a fresh independent holdout or a full7B grid search.",
+  "protocol_version": 3,
+  "upstream_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "prompt_profile": "zh_bracket",
+  "taskability_gate": {
+    "minimum_exploration_passes": 30,
+    "maximum_characters": 8,
+    "definition": "Strip outer spaces/quotes/terminal punctuation; require1-8 CJK characters only. This is a form proxy, not a correctness gate; retain all36cases."
+  },
+  "kind": "loader",
+  "source_run_id": "2026-10-17_radial_marked_cpu_fp32_03",
+  "storage": "original BF16 weights with operation-wise FP32 casts",
+  "settings": [
+    {
+      "layer": 7,
+      "alpha": 0.5
+    },
+    {
+      "layer": 3,
+      "alpha": 2.0
+    }
+  ],
+  "question": "Does operation-wise FP32 casting exactly reproduce conventional full-FP32 word inference?",
+  "changes": [
+    "Does operation-wise FP32 casting exactly reproduce conventional full-FP32 word inference?"
+  ],
+  "command": "VECLIB_MAXIMUM_THREADS=4 python frozen/code/validate_loader.py --run <THIS_RUN> --model <LOCAL_MODEL>",
+  "expected_records": 9,
+  "restoration_modes": [
+    "none",
+    "norm",
+    "direction",
+    "full"
+  ],
+  "restoration_sites": [
+    "source_after_scaled_block",
+    "readout_after_block15"
+  ],
+  "final_readout_control": "Six original exploratory starter cases, both conditions, four modes; architectural positive control.",
+  "restoration_geometry": {
+    "maximum_norm_relative_error": 1e-06,
+    "minimum_cosine": 0.999999
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "experiment_id": "translation-norm-intervention",
+  "run_id": "2026-10-17_radial_marked_cpu_fp32_03",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_path_local": "/home/researcher/Models/local/Qwen2.5-1.5B-Instruct",
+  "dtype": "float32",
+  "device": "cpu",
+  "cpu_vocab": false,
+  "attention": "eager",
+  "quantization": null,
+  "seed": 0,
+  "max_new_tokens": 16,
+  "batch_size": 1,
+  "training": false,
+  "hook_site": "decoder_block_input_before_input_layernorm",
+  "layer_indexing": "zero_based",
+  "smoke_layers": [
+    7,
+    15,
+    23
+  ],
+  "smoke_scales": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "exploration_layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    26
+  ],
+  "exploration_scales": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "exploration_lemmas": [
+    "bank",
+    "bat",
+    "crane",
+    "seal",
+    "match",
+    "plant"
+  ],
+  "validation_lemmas": [
+    "mouse",
+    "palm",
+    "date",
+    "club"
+  ],
+  "selection": "Pick one alpha<1 and one alpha>1 condition by maximum exploration mean absolute change in total candidate margin; ties sort by layer then alpha. Freeze before any validation generation.",
+  "primary_candidate_scoring": "Full candidate token log probabilities via independently cloned prefill KV caches; no EOS included. Also report mean log probability for unequal lengths.",
+  "labels": "Deterministic accepted-form matching is an auxiliary label, not independent human assessment. Preserve every output and unknown case.",
+  "checks": {
+    "identity_max_logit_error": 0.0,
+    "prefix_max_error": 0.0,
+    "norm_ratio_relative_error": 0.006,
+    "minimum_cosine": 0.99998,
+    "cached_uncached_max_logit_error": 0.25,
+    "cached_uncached_max_logprob_error": 0.25
+  },
+  "scope": "6 starter cases / 54 smoke cells; 36 exploratory cases / 42 nominal cells each with reusable identity baselines; 24 held-out-lemma cases / 2 selected conditions plus position and terminal controls. No optional full-sentence or restoration experiments.",
+  "protocol_version": 2,
+  "upstream_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "prompt_profile": "zh_bracket",
+  "taskability_gate": {
+    "minimum_exploration_passes": 30,
+    "maximum_characters": 8,
+    "definition": "Strip outer spaces/quotes/terminal punctuation; require1-8 CJK characters only. This is a form proxy, not a correctness gate; retain all36cases."
+  }
+}

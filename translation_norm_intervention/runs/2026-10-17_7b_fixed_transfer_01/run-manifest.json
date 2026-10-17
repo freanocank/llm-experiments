@@ -1,0 +1,1634 @@
+{
+  "schema_version": 1,
+  "experiment_id": "translation-norm-intervention",
+  "run_id": "2026-10-17_7b_fixed_transfer_01",
+  "created_utc": "2026-10-17T13:52:08.050316+00:00",
+  "status": "complete",
+  "validation_status": "NUMERICAL_DESIGN_PASS_HUMAN_SEMANTICS_NOT_RUN",
+  "question": "Do the two frozen 1.5B scaling conditions transfer to the unquantized 7B model?",
+  "baseline_run_id": "2026-10-17_radial_marked_cpu_fp32_03",
+  "changes_from_baseline": [
+    "Do the two frozen 1.5B scaling conditions transfer to the unquantized 7B model?"
+  ],
+  "code": {
+    "commit": "366a04d36bac7bc21980d8a4a592ba450672d0fc",
+    "dirty": true,
+    "dirty_scope": "New frozen run preparation; execution uses only hashed frozen/code snapshots."
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "dependencies_file": null,
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "threads": 4,
+    "VECLIB_MAXIMUM_THREADS": "4"
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "tokenizer_id": "Qwen/Qwen2.5-7B-Instruct",
+    "tokenizer_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "dtype": "float32",
+    "device": "cpu",
+    "storage": "original BF16 weights with operation-wise FP32 casts"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "seed": 0,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 16,
+    "eos_token_ids": [
+      151643,
+      151645
+    ],
+    "other_stop_rules": [],
+    "postprocessing": "Tokenizer decoding only; raw IDs retained."
+  },
+  "command": "VECLIB_MAXIMUM_THREADS=4 python frozen/code/run_extensions.py --run <THIS_RUN> --model <LOCAL_MODEL>",
+  "inputs": [
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/cases.jsonl",
+      "bytes": 491504,
+      "sha256": "a41bedb2d81068c00e128f8310d542b01f188de35694bb30198636d2c31c434f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/code/audit_extensions.py",
+      "bytes": 9343,
+      "sha256": "ee0ac8dfe0018eba968ff89a77842ef6c2ddb83d14d0bcb5606cc0b2e17ead32"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/code/case_alignment.py",
+      "bytes": 2654,
+      "sha256": "4c934b37c761ffbf34b5ee9d43a808e67ae2513c5e988927559aba046005835b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/code/extension_support.py",
+      "bytes": 6349,
+      "sha256": "7a9097f3261ec640e719883d7543930bb1ab25f918c6b5c522e64c9a7426ed38"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/code/model_ops.py",
+      "bytes": 8575,
+      "sha256": "178614e572b8c3648021492228f6c492e31e05046fd0a88482cd8a23c046d124"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/code/prepare_extensions.py",
+      "bytes": 8083,
+      "sha256": "f13943ed9a7d106f223a81e48ffacb75670b2e01fd38d57520533cb113048e90"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/code/radial_intervention.py",
+      "bytes": 5330,
+      "sha256": "a3d2f3231192a86fdd159ac9671c68059a4886181021c44ac6df715c3f9b5643"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/code/restoration.py",
+      "bytes": 3841,
+      "sha256": "cb4aaba121843b4e2ca90b69ad9be6608f7c10dcc49ad32124c0694b55c77d99"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/code/run_extensions.py",
+      "bytes": 12935,
+      "sha256": "39b8354ba4cea98c16fb0bc74aac84823b113df79254e7cb2d78ddbcf32940ba"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/code/streaming_cpu.py",
+      "bytes": 3060,
+      "sha256": "a9fc74a17a0f4525a93f19c040efb6d40d6c44c1069c9dd7342b784dfc9c1451"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/code/test_extensions.py",
+      "bytes": 2922,
+      "sha256": "4119b46857572701a34779e90d5b6490aeddc92f30acdb3d6407d45b2d8de1a8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/model-identity.json",
+      "bytes": 6512,
+      "sha256": "25afb88078f08b84ed631b2502e133d2ae014948222cec0f8e7d3ea6b1afabf8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/protocol.json",
+      "bytes": 2951,
+      "sha256": "0b3bbdcd5e2cac690d559e8481c474e42aa56cc84ac7373db42a15f3908d0425"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/source-protocol.json",
+      "bytes": 2425,
+      "sha256": "8af7949ee28f999e128f526273624c4c18c87aeffa00bb354fad7b1cebc43564"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/frozen/source-selection.json",
+      "bytes": 5164,
+      "sha256": "1c467d1511f1ea1f936b371de83d860aef3d16ef174f49380a12b81d0fef4e63"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/analysis_v1/all-output-review.csv",
+      "bytes": 50723,
+      "sha256": "0039d370595e9954349a33138c51e8869a4db605fa2c0dde94905d7baf03517b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/analysis_v1/analysis-receipt.json",
+      "bytes": 388,
+      "sha256": "32540af05e3efca92abcf522bc1cdc30a360246e68a12b92ba3de50e6fb1af57"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/analysis_v1/analyze_extensions.py",
+      "bytes": 9848,
+      "sha256": "452f7f4c309c2cb1320894a80324bee2e73af1b3f47cde7f392f974ad5cdbc7d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/analysis_v1/changed-outputs.json",
+      "bytes": 7822,
+      "sha256": "569170d7b155bc159e8d70b36ce033c5269a3502637b3c0e9ce7d65c6e736ccc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/analysis_v1/comparison.png",
+      "bytes": 63417,
+      "sha256": "6f708754f122b2e7bc579328b1bd772a6b2c91f9fc2a1f25329972d045fa2837"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/analysis_v1/comparison.svg",
+      "bytes": 44831,
+      "sha256": "863d9a5a98f14c1af67a2a6bc8b87bc341f00e22bd2bb0e5f96d9c0cf57a2c3e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/analysis_v1/condition-summary.csv",
+      "bytes": 1542,
+      "sha256": "fdaa4e1fc5005f43f5ebad173dd522b0e9c4a50cd49e67a8ca1b782d7bbd8a91"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/analysis_v1/per-lemma.csv",
+      "bytes": 5993,
+      "sha256": "f1ba6d897b75ad502f9326c9ce5b1a72b2a3047e634d989dcc8b66713c650d47"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/analysis_v1/summary.json",
+      "bytes": 4608,
+      "sha256": "37ca95bb81140638c24b21784c19862dda59b0acee0c1356df50d7de1c9361ac"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_finance_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560965,
+      "sha256": "95ab3c8879683e007346ca8701ac123cc5af9c3cd4e3fe33526bb62011d249ae"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_finance_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561021,
+      "sha256": "c54c595c48ec444e7cdd7343e773a1e6e2e34eae44069a712c0815eec008c5e3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_finance_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561583,
+      "sha256": "f13df349d84990351313d9f0de0656f04e61b67b97abf89b3325c597d788fa9a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_finance_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561018,
+      "sha256": "f647571c72b9acc5592c5ac647ca268ada8300e194e88925947bcbeff278de44"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_finance_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560633,
+      "sha256": "071976809a642d3fc317225a0179ba869056c0aa5f7e923736b38dda03794e22"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_finance_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561071,
+      "sha256": "8897934bce150db54694575c749e7ccca65175046fc26d3dde6c22c95b1c9a18"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_finance_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560264,
+      "sha256": "5e5c91fe3e9b66763f06797a8ca26d320886c6eb42a131d8eae4210af7712ddf"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_finance_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559737,
+      "sha256": "d1ea80109e5b59c05ee814da0b9b572a6de59344127f1ac05a31e78fd8a4a778"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_finance_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561068,
+      "sha256": "7000ce0bd343832ffe92ead49513e0ef570d0b4a80a12f78667794390486725d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_river_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 562350,
+      "sha256": "a5e8e7604d14436a1f5adf9172f8fc0703262fb89df57e52e50f988c2e5ff78b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_river_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 562306,
+      "sha256": "fd715329ec143280f562a33a65fe38f53aaed324ede460d917b90f84355b3fe3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_river_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561984,
+      "sha256": "c68bf2e88a43dd03fb63d79379fb397203d67d8218c216155709adf231d899f2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_river_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559519,
+      "sha256": "e200bde06d0fe50f6e951aeaf2d66bf9f9bd6e8efcaf775bba94ad4cc4f439c3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_river_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559706,
+      "sha256": "0f6837b345f2119ddc907b9227e441d3cbc3c0e84d0b7d31fe231a721173a86e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_river_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560082,
+      "sha256": "ee3a508403b39e689dfaa690767e1652c8610ce99315e2cdc14df297c1759afb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_river_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559833,
+      "sha256": "ea2d156ce08fed05aabe0489caa260e72bc7269454b9d77e7228ec1515506512"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_river_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559796,
+      "sha256": "2a2e11fb95c4b49346d7346405e6cfad23577e61f16da05956fa2d20e294719b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bank_river_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561219,
+      "sha256": "0ea3cb57977c954d3f4cbe8303cfcddce2821bfe78d510d26d5f69cdf7730dd6"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_animal_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559766,
+      "sha256": "4dd95363f7bb85e0ae844c113cc17551d02e0631bc0f61a9f41b5bc83745ce84"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_animal_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560278,
+      "sha256": "cfeae2aa5fa01f034883fab3dd2a33eab9b19b4c5f0d78999383bb6e23883be4"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_animal_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 559635,
+      "sha256": "ce44e41921742834576c121063e8bb60e3975db3fbfc71e0ed38d90758dcd1d6"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_animal_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 558974,
+      "sha256": "57485b61efd76167eb985d11a2f8c1cbcc0147f38785f99582ebc3f346445f4f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_animal_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559054,
+      "sha256": "69100c96852bf3fac5763764324231ba1d9c661e4dedf5d1191d7c02bf765fe9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_animal_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 557660,
+      "sha256": "d865f8c26746684ab054e9e4d4231338c455c307f3236001cb06a06bc8809434"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_animal_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 557555,
+      "sha256": "385c7a46090bbcd37b11d3bc8b18539eed195a2a46222aa2b53ebe4b03a44b6d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_animal_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 557916,
+      "sha256": "d45e3dfcff2cfe74ea7c91d172c7576c4c5cb95832a757f15578bfcfd0455e78"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_animal_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 557115,
+      "sha256": "df86b6617082a81957a430d22f9feee5f02afbd312f45b2700361e20e50c2af8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_sport_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561227,
+      "sha256": "bfd1748f38666c80de208a94aae420fafddff0376b78ca3b410c908d035b2af5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_sport_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561553,
+      "sha256": "e6c68b394d7f00496d219d0ba3373cb5ebd56aebe9b441221d66f00f41cfc2be"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_sport_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561272,
+      "sha256": "50cc662ead1f105b1b9d8d25851608640203b8aa1a698e8fec46c785005716aa"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_sport_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561446,
+      "sha256": "c90eed3ea3e76e5440e08804925f8db6ba1212c933678e99a2f33b913bf44bc9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_sport_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561560,
+      "sha256": "c2b5aecbf1d25b945adbc808fad7f7a56e40589b87406e493f54a4ab94ab1aa7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_sport_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561256,
+      "sha256": "3c74bc56c99aa70a610b9c98fc29e35ee2eab8fc7b1f2fab82c3c453f5e95622"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_sport_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560606,
+      "sha256": "0985122e2502e5bd3135a62fdc2b4eeb5ceebf986b360b8f29827e8b72107fe8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_sport_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560659,
+      "sha256": "3e32e3f052d535e349ab9a0e8d56ec12090de475d1ffd07c0481bf1bc6373bbf"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/bat_sport_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561132,
+      "sha256": "4789cbb44f1714fecba253e7477300294fd9ee7ef5c43510dd968537761022b4"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559953,
+      "sha256": "29dc94a3a135c177be0fd92c364bd6c11d7c9cf78736b303c772dafe4c4e6480"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 560025,
+      "sha256": "3c6c8ec33ecadb69b02b4d7e54d8761a3cafbae159332b94b9375ec98ecfcf1c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 559840,
+      "sha256": "43e88498903a2f214dec70a2647d567def712d00f00a2b914daf070d0c11f14a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 559652,
+      "sha256": "0fbb8edfed43369f2871f8b8188c0dd6fd8fed35002afadd800f05981e18fdfe"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 558675,
+      "sha256": "e76214cdc7c39d44d555e2e4238fd22eb2967cdbe5c06516baf90cd107990446"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559684,
+      "sha256": "1e323a897618c81a435d47beb485c56abede67ea84c6a8d473574014c4488949"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560369,
+      "sha256": "f7293a3e451633a0e63a9a59bd995d92bd1a13fbd81f529d4a9b69e75ed81b2b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559375,
+      "sha256": "22969ea8d328f482ab898bd873b2ad4e996a3e7089bca7c42c1e0e16d7419a64"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 559116,
+      "sha256": "c9449b0763813fca5e78c05401b9d5cdccb21708fee4b867cf09ed02c88d2c71"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 559350,
+      "sha256": "28fc23a0852a7a6c7f190e282b34f917e8ae5c6c4782cf311bda14f988540ad7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 559830,
+      "sha256": "6fd347d84aac57489486d50071b33499da30f35ee1a3df12334d418b282269c3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 557634,
+      "sha256": "045a833ab4e14a2cae80589b5278afb7f10b2d446115da3668b77eeb1eb8a604"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 558728,
+      "sha256": "e0f3aea2659ebcefb4bc4614fb4edff71a247a03d2de2e3450abbdaceba88f23"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560075,
+      "sha256": "891a80e04f47798f556e80f4dd0e9844efcca23ac01c1c49c7a529b2cc19b0d8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560212,
+      "sha256": "13a3def17cbc9418491e2ba9844a2376645663262a4720f4c568def56a98abf1"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 560163,
+      "sha256": "4c612c814cc71d117216c603c606e56951589fbf2eb5931a4d23d817ebfa67f5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 560312,
+      "sha256": "03483d14f599824546023b2923f1aed65e87b4bf7a39b0f8eda7a977ef7663e5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 560494,
+      "sha256": "dc23aceb0d113476b1e29bb92c96bc42a3f861a9cf94958eb609a83d2ba7422d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 557740,
+      "sha256": "8dca921c2e4ae3640707b7e5b1f1cc030a9e54d6abf2c9c0858cbd2be6cd33fc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560147,
+      "sha256": "15dc853e59b86ad7524d34dbd91f56c6065728cb2d80042ed70d1297c3f6cb0e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_organization_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 559644,
+      "sha256": "5a1873de6dab15b5fcc92d253230ebb5a03e0ebc047994bacd9a889353398a1b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560990,
+      "sha256": "4fdd9598d87ec3c8f34086c63b6d51a81e3353b394f26bdc01fcd03626102207"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 561173,
+      "sha256": "27381e39066048d32f3d35ff24103d64f0bac0c31c30cdec58baa94cf1eaa360"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 561113,
+      "sha256": "7906003606c966ff7981ec92788454699ea90f60186d1c76089359aa4f32dbb5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 561231,
+      "sha256": "b7d97147dd823b9d3fb6f943ced0522e1e768d967ea486c8ab6a094bd73f82a2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 560752,
+      "sha256": "d4ac551806160f9c748929f6f3d4bb07428697a33db70af7ea7c28ec4bc969bb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561120,
+      "sha256": "d90d545bc64333a4463371a7b3ca4dcca51219687fda398d42cac6ff59b285bb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560951,
+      "sha256": "6fb5a77bc84318f6c4175f0d5d9f9bcfc7e895e537959a5f4056978760b28f81"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561431,
+      "sha256": "22bbfe1bb59d2a93e30d1189118df4ee5ec35809775f5fa6eb59ff1d435f3007"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 561394,
+      "sha256": "f6c622b1de0b11557c296e122d304bcf620d0c161c10c35aba2e83c970c2bc0a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 561426,
+      "sha256": "cf27741a339d92dee73fa2cc0d7d49cad0cb7d71e816c4ecc126229b41a3eb3e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 560982,
+      "sha256": "ca6fd74e9a9cb620446e325bdd45c7c561aa6c0d1b03d44019a89aab971efbb1"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 558119,
+      "sha256": "f89adfd00faf50dbf3687007fb2af46e9b6b30286a7147223a02bb133ad42764"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560439,
+      "sha256": "51096064681636e595b7bdcc96b8646b28c7061275f708b61469463b7c3ecbc4"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560278,
+      "sha256": "bc470d2e58e3da287b0d2661e1ce3711554e2583dc9fe3d1a3bc73f9daa69292"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560987,
+      "sha256": "973fe150ff99dab19b2d69f3e24433e7fabe2e873321ded66f120089553aa8d2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 561053,
+      "sha256": "802b8869629b4ff5c895b016e61f4cdb518696a8bda8dddc4aa680fe24dd1520"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 561014,
+      "sha256": "2bf18db9fc3515e399debc628915112dc08c4059e0e787857090ececff2cca7a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 561053,
+      "sha256": "377b87ced4f31012144cd06ca933d86c0065ea8a6f23a96736c1c2cf840da296"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 559959,
+      "sha256": "ace5d6c7ef04cbf10e1bde71294754c2e5d24766ce3d2c5363c5a47fbdae7555"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560668,
+      "sha256": "aaaeec44ec816be3b8b2da9bfcb8fc678e02b3b6ea18f3a79e6ee150dbb9b7aa"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/club_weapon_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561668,
+      "sha256": "9995188664b3863cafb72f340af3dea3cd36937c55a5a765f951214c6ddc1a94"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_bird_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561018,
+      "sha256": "2a8708d7b2a2dcff402860787d1ccdf25773a3ae7e1711677d78e6136a25c322"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_bird_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560708,
+      "sha256": "c9ab6b8a9dc60c27f4eea414fe6db6c8a8907b440de4379ca49b7e8d0e4c4f64"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_bird_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561549,
+      "sha256": "1150e491780b02560e3f44f346782c8fb5091b6e4d947354934319b9f396519c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_bird_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559855,
+      "sha256": "9c28ea244035ab17445f3c070af9deaaa36ee46d0cc5e50df978dc92c8e0426d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_bird_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560544,
+      "sha256": "18e27d51abcc7875851afef85a8c14901b7bc21a7d60170859f8e79646483f73"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_bird_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 559909,
+      "sha256": "cdd09ce3c4d76dacf359d94c778ef876ab41bb604eec3366f0d3ec4972bcbe37"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_bird_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559472,
+      "sha256": "6bf7b123cffdfbbc2c4ef3e0a0039d1f73f1abe8eb0204231fab70fb83f907df"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_bird_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560461,
+      "sha256": "4f9c546985f9f1e8cdc48dad32301a4a93e67fcb44f96e6761032208a0f94ed9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_bird_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 559242,
+      "sha256": "307d4093d38d60ba149490b74fe84b09c443ea6a3c5f05b3754877fa3ccb929e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_machine_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 558620,
+      "sha256": "7d59dc7e9a753127707c07ad4c99ab5a5b6b7b7b4cd58de3d72a46f2f05575ad"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_machine_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559106,
+      "sha256": "83c6c065e84534a211ac66e0cb0e7fdde545abd15893278256afd709ba49bee6"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_machine_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 558005,
+      "sha256": "5aa2689e2cae79b1fba5ac2b45f0858a125d10b40414f1ee222cec5f9f53e1a5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_machine_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559108,
+      "sha256": "00c8bde014bd5b744fa6a7e1c5de6a59ab5ca58e65543058a519f6815b44bc34"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_machine_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559213,
+      "sha256": "c953bdc32c09bb48b613d1712ffb715a73ace710f22b314a4018f832005d7bd9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_machine_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 558681,
+      "sha256": "88e3c217f7f12a49ec1b67fb9734ea152c6cf3b5d9ac57843bf7477380576283"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_machine_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559204,
+      "sha256": "63e532b56cdc581a36ab5a034447cd72115500dcb642616793abee21465a8d3b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_machine_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559218,
+      "sha256": "68ffd5155211dd61965dcd8c15bfe21e5f48ffe7059ee2898ab39506ced021f8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/crane_machine_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 559064,
+      "sha256": "6b9ef1fc433fd0699b97871aeeef699a11903ab3458778b8e46d06291c1d0043"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560290,
+      "sha256": "778338a0cbaec1d7be0f84a67d39ea29fd3fe33455aba0f97d5b97388c1a6295"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 560036,
+      "sha256": "7406cf8ba300fe388d617c72c6018b34a35f10ed705dd029c1dc1851f5941f3b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 560665,
+      "sha256": "20b28b1fe41692bea8b8e5eb68244718c09f1a757cc34140c64c40812d557365"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 560530,
+      "sha256": "53a251e5ea38e7a8d180d5d97597ceafdbba84100a2745800eb5d9c4e4aa7dfa"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 559715,
+      "sha256": "531266fd2a471ac1443f1c46eaedd159f9cb4fd8ffbe8b9560add5ec750d3485"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560791,
+      "sha256": "28ebd1b04301bddd59dab99d418454c2d45f620818e987242ec9c99b22ea37a6"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560263,
+      "sha256": "51092396022502986df18aa3d752d3f7aa452ffb3bbbb58e2e9afd1db6631b85"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561461,
+      "sha256": "470f453eb24d72ab17891bd55a49e9f6ab2b242b1e35a78eaf23c18bb2d4c680"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 561537,
+      "sha256": "680050b2626ff45ac0fa104a9298161a3617a97c7b3c5e27f826112d9fe2ff61"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 561437,
+      "sha256": "553c7ec5bc03be7e8738281da801350c991c5086bb480dcb3e5230fe704b2170"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 561623,
+      "sha256": "a155bfb6d351f75e5b696ba8b40afe623c05cb0d214bc2bd93f1d96e61a33c2b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 561432,
+      "sha256": "cf044db0db1edc4d397dc5fe0c131822c45c63d80d8603b0fb451d5fa69d96ce"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561917,
+      "sha256": "41848aa824355802365522aebb1fac4416484274752b13f513ec153090964cbb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561793,
+      "sha256": "4aa81ffaa5ecefc9faa959e7c017f98bc8b25c0dd5ae6b7171b07b99bbfde029"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561230,
+      "sha256": "64f31039e6e47efa91427d043b25e52479134763c2f51a67a288b7b93ae2a1cb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 561228,
+      "sha256": "52ac6a8d8bf1f3b53662bdd296d2ca32feb44f48deb619656095a7167c443291"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 560977,
+      "sha256": "188af9e0c58177c04bdd1bd090da6d0d1446d728675a99bf691464571564bf66"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 560886,
+      "sha256": "62cfd27b85398a1fd88483e08ddca85971f019f7c8094b17a30baa985e353cdb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 561623,
+      "sha256": "a318d2c30866ad42bfbb227f1fed5fca6391ecb1677397b92b88927524843939"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561672,
+      "sha256": "3c1d018c07e09890c60ecee97a9006674246830b1416148a8f585e3e77f5aaf9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_calendar_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561317,
+      "sha256": "2ebfe47056b91142a2a4e7664741bae88e52315d696d7ba41a67bd0f15fd7e0a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559939,
+      "sha256": "b11a58f49f932521b25209510cd3f66156d9ccc39072f1035c7a0cc9aeeed042"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 559925,
+      "sha256": "f0a56299235f8ed24e813e2fe545f1368105012c36d38198cb62c610ca166fce"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 560107,
+      "sha256": "e5d97284a5f21b40bdf25d7e14dad0ab39ea5978f9230f59fad8d842e9243918"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 560302,
+      "sha256": "9f5caba13f76b7a8fa6512ed83f6d08f1d4d0d28ffc01ca82bd4b05288a84ae6"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 560092,
+      "sha256": "fb6f3aaae81a44c362752bcf504dfe615dd9c74badd82cf25af279e5637e2b6f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559095,
+      "sha256": "d9ae1cd7ede8c3e0a99b2c787c05bcf79dd81057af6fb97500089eddc0929974"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560233,
+      "sha256": "3b134738b46866d568b33538d5d02d2004d0e9f88a9a4e5869250fd14c133294"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560223,
+      "sha256": "be172143b5a61e06fc035284ccf1a0d067a5a6ef866ee959152d274bc80329be"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 560035,
+      "sha256": "6e0ff4dcbccc7546f5d7d4d3ba0f9e4057a5db9e3f36e7c1e3c61260ad8cf52b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 560182,
+      "sha256": "3056e156c2bb45691b0671d9a03ea7c4bfbe5ec160ee32a70402f4ac87161f63"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 560252,
+      "sha256": "9ed97741ab76abeb41b6d10ad0bc02df430d22b42bc6b1ddb3a888d8868247d8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 560176,
+      "sha256": "1c4a5f0b7665bffafafcfc60a016852a907970dfcc62a2b9578e0484c4f99848"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559952,
+      "sha256": "3fcbff8643ed67d9d38b0fded1a4a105c1f680c925c2d14326b0934cdb2bb864"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560085,
+      "sha256": "13e0d1923c7938be8813cf4d7f71d150d9378ab0e344ea2b25e13ad006370df2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560395,
+      "sha256": "59d7075be10a09cbe5700b4cc9773c368373d4de4a5e825363a01cf8d408f33c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 560462,
+      "sha256": "584028f9da7ec1877ae3802ac9c71b046d0c0275df1d66891b2b85807322abac"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 560394,
+      "sha256": "ad9af4a4971a9f07d84b12e112177b034f8563e8951fb85cacafeb769cf91fb8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 560573,
+      "sha256": "4c6e51421c1ae760e7d60fff2ae2e4c49e3751caff02957c1dee2aaab225b5c6"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 560626,
+      "sha256": "e6019ed0de0f58f8f67a5dbc7d394b1a10bbe8a76d536c7794b05e07f3b18d22"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559957,
+      "sha256": "ceeee49572fdd62a5f8a1f55e1975963ed12f66cd3c1eb5578bd6ce9a40bc136"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/date_fruit_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560360,
+      "sha256": "c8492f9dbd549001f6e1ce85976d0bc33b51ee51fc193dd0a40cb94a65dc638a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_fire_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 557590,
+      "sha256": "4e3aa404c88f26a5bfe4aebe464be678be48e70896db4acbb0ae7c38cece9239"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_fire_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 556774,
+      "sha256": "e81708f83553c8dd25fb175ec8f8c7325924af6dab7c278e81f78f75ec8d8ecc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_fire_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 557969,
+      "sha256": "bb000eb3cf74c233b9cb32aa8ddca0ef6d286a248565c34abe530629ce1f16b0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_fire_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 555141,
+      "sha256": "01bfd5dd7a7388984b0cfda7b6a7a7aada3f0ccb8c9dfb6a8d31c83ae1d0c229"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_fire_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 555231,
+      "sha256": "8ce8de5dad447721fc133d7a840ef47fdef86d8f7651dbe6f6c1c40326671a3a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_fire_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 555524,
+      "sha256": "03e589b039da4098107a6abb568d100dd119ec0e425e541d5b8b7ba0eae92b30"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_fire_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 556489,
+      "sha256": "5895eab89b0a30beb63ca82c218310b23a823d996526f1046d46b72284dd7e15"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_fire_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 555684,
+      "sha256": "5a4bd041c0006aaab88741ad0c7bea65afab425c074926f42d38bba3683b441c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_fire_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 557110,
+      "sha256": "48c8c9339f8316272d5d0ac9598596846d60d8386430ba241c64ae3928d5ebc0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_sport_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560621,
+      "sha256": "c231477316521dcb548f27824926d944354ad8c98522869a3c32a06090e44348"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_sport_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561087,
+      "sha256": "4c12fa9369094f31f674e238649367875383f5a2d1aba9bc68978a752ce26995"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_sport_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 559813,
+      "sha256": "50df35bf9f0683b42c12de6b8899ca66e0d5ab468e5e5eb7c3c41be55c38c26a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_sport_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559971,
+      "sha256": "4ba6fa4c176f610e4f4819b5f90efa056fac8761fc89ee9c6d3c738bb6b0415c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_sport_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559983,
+      "sha256": "9dfa3512b50214a4686a2931c7b2e362b2e690abb62a817a81bdad6e9f2d6a8f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_sport_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560919,
+      "sha256": "ad992392687e8a3c9a7a3b0093a5cae469d8e5c68e5d0a7b5b11e60d7251e495"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_sport_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560198,
+      "sha256": "22d3eeb7459e3fde54dcb0da3aafa6b112c017e86b39f1e065aadfc0ab94ab5e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_sport_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560420,
+      "sha256": "049fac6b41187c2d146fc43d0b9ce9265baa2f9309d59cb30253531395b8a284"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/match_sport_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 559731,
+      "sha256": "e8b725008321d85e919949c36d2e112db33acd359666b8c3bb96a29ba2383bfb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560949,
+      "sha256": "e662291a0aaf0c5ca56bdadb36039b0c6385a758584f8a669ad7cb2b6c6f9ba8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 561011,
+      "sha256": "6bb633679d1cbf64d147c3fa3578ef0ea5b11e87774c3edf850b84f9c5c1e8e8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 561029,
+      "sha256": "4669358dec3f666b9eee17398d42fdf5331e5f70014dc0bf1269fce74f117ec2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 561797,
+      "sha256": "111fecf64c1237d0384c95921192bb4c0c03cb7a23f8305769d9ef8d7ada4461"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 561426,
+      "sha256": "6c6f1e2008fa001721682324133cfd21c829ebf221f7915681232aa5065144a9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561148,
+      "sha256": "bd742726c74224637c19f7a76ba765c9b98659f759cbfdef1429ab4d913ad9c8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560771,
+      "sha256": "17f421b435aa54ccbb99eebaf60a8a94beb4cdbd710303088cb2d54d998c4de0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561273,
+      "sha256": "421279350fc157299da386f51dd57e70bd1f24d3dc80ed3bcd3162135791bccc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 561228,
+      "sha256": "a899a8466ed38fd7608465ee8d2cae5ddae085bb87bef00de08f4779141a29d2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 561252,
+      "sha256": "82e6f9caded1c4c0586b10ac1153d1adbce786900ac4cf0e7293a52fe9009f29"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 561565,
+      "sha256": "1430c1aa6a767da1f3c3bce2344eb5ef9423d047947d4dbeddbcfecc064b530d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 561659,
+      "sha256": "da550899950df2c66f7a021d5376cb7c9c1888e98e6eae7db54115c8f19ba152"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561596,
+      "sha256": "067cfaf88988b8fe9f7a932b7b5bc6b9d9d5d5d002488663f04ea6e9f1aaa5b5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561657,
+      "sha256": "de61af122ce91570182cdd4fba65d433cdddd284faea4abd2084e87bf2c19ef8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561966,
+      "sha256": "8980a44ba2fc1a6882d5a28549bb19220aa17e18ad1b16e3137791ff2ca04e3c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 561504,
+      "sha256": "846eb34d2129778344a9a5e394eba5868a4da93217d0c12becaa3191ee01b033"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 562059,
+      "sha256": "e1d4a372ed68449eda94a3c35cc4702c7750030741af20c2a3234e94d92bdf75"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 562059,
+      "sha256": "dbcfe94e732292a7fe007a747063ef2b07c38afb9f4c95a72538ae6e71ab7408"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 561302,
+      "sha256": "e0ad2d4667b2ca6b8ac1e4b934e8a464d38e30f1c9eb52391a5bc3ffdc936a62"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561652,
+      "sha256": "4ce74bf8338c5701aeee98e660cd8c40c95de8f24a89884fdbd7c2beeeb11f75"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_animal_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561791,
+      "sha256": "e5a0a6d224e6331f958b1ff0c4e88a0adf27143bb2263c3157079a5cf17e77ef"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 557339,
+      "sha256": "8322c08f76805133c1c685d4b3761d025cf05f519dca68e8aa9b979e5a6f9388"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 557368,
+      "sha256": "28354c91f0e528f1a4e4363fad9f077809c524978110bd56801901be4f421c4e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 557086,
+      "sha256": "8d7dbf166ce85ad88a79673fe971a3589cef5f5a01cf1bf73b2baa918dbd93fd"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 558588,
+      "sha256": "41a04258d8eb173612af558a9ca88aabe9113cb9ec5c073a69b48d4f57daa130"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 552766,
+      "sha256": "0eb3448f230d1e6194b7cc53874e12e1b921e4f92d570a02e18e3651508d40e9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 557651,
+      "sha256": "a817c02158a8cc84c285a9c61beab648b4ce48056000d096c55f5fc7a5b90baf"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 558314,
+      "sha256": "1de5ede581806964fd8b526b4f785f3e4c18aca988d0d2ec8fd299668cbde309"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 558050,
+      "sha256": "2d5ca318c36f2a26b63d0415a355fe81a0267311576951f98f80bb9bc28455a0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 558076,
+      "sha256": "4168c48084675aa62add65121fd2f90a8aaf92be3663a325181fce2850c1590a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 558069,
+      "sha256": "d85a29a39c9a8fe9cf28bbe5b44b6eca10297328fa241b9f01194896973760dd"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 558277,
+      "sha256": "4d26fa4bd5ffd1b6ca22fbfbcfc5cc7096668ea41018b299e063d1ba170753a9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 558120,
+      "sha256": "95cb42dd9bca60173d03a26f73e1662e31426449a0c1207457e2ad53031ede49"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 558130,
+      "sha256": "371c45ed92c59717e517ab7178b260b649d356e227f8be13e22193fd83e8216d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 558500,
+      "sha256": "0b7ca2743c0e1299899f22cb7e77f473bc3593f0b73347023e16a126d66b888e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 559014,
+      "sha256": "086bdb6bac8a4cb215848208336490f09f30a22a4a3feffec857768aaff93f34"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 559095,
+      "sha256": "44d75e1fe41161a7c2758a9ff6791e6a99dcaf864dd1f118f63861bce865c601"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 558767,
+      "sha256": "1a11fa3962ba55a4c777c9b906f9f51d2b2818212db441fa1440b4a07bd32542"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 559612,
+      "sha256": "dcd57a2128fa1fc4061c14d5df6cafc8583cffc757d8f3d5302fbfcea423c09a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 557320,
+      "sha256": "eb99322944b71f58bcd644d5ad4fa9e8146b87a823e71e34919b86e4bcff990f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559008,
+      "sha256": "563617605e611f7a4c46dd8564c7eba6054d55ddbb6528404acf0b8b59f48258"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/mouse_computer_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 559178,
+      "sha256": "b0925cb91576c9a5aa46f7973eb45436a934c43b97ff0fadffc568a4654bdf49"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561080,
+      "sha256": "fe32d5904a46a72b01a500ef6bc81f0e7a3412942e9724137d54c35087bacf05"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 561208,
+      "sha256": "d5faae6df58fbc28c6237469a9ba539bf395d3357765c52fcc340ac40b55b6fe"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 561218,
+      "sha256": "ac4a66c75d60b6f7d5cbb42753346f03026f07ee3f2e48b747af5e4db8f89486"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 561658,
+      "sha256": "94875e7de5c14ab9fd3aa707ded9901a8671dbfe47333c4b3c70595443d9d3aa"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 561393,
+      "sha256": "359a8ff5464bb93e9568eac1ad769f85a068c3037d5dba732dadc928941a99d3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561272,
+      "sha256": "b64474693262b3dc20f682c55e3cb4fa66cf8c70e015cec7c938508c498b8dd9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561330,
+      "sha256": "b046bd48b919e3932dd2456dbe0d7ccdbc91ff0cc5ab151212ee5d8e0d764def"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560230,
+      "sha256": "480023be3cae2f0f81bd097cdefa4155c95c2a61957d6f6116f911fbb6ca4df3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 560219,
+      "sha256": "cdc8f86e5af9d41a99987694a85bb391f5cffdc8ff3fcfcad5ac0a2bcdcbbfcd"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 560287,
+      "sha256": "7d45bb308d859a62681603c90d9bcb6a73c2d9f4a1e2084d24b4ddb87556b89b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 560663,
+      "sha256": "a8ab32fa77a1fcc8f22eaee117b3d939cc380df3bfc0d1c4ba903fcceef5fb88"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 559771,
+      "sha256": "20fb28519c55f8af813062fe32c117949599d0a30a9a668bf12a6c2764b59161"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560350,
+      "sha256": "9e535eb79451e8f754c6e6cd558efe459536cbc74fe92e06102455567eacc3d8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 559683,
+      "sha256": "12bf1eca2a847ef43998e0c57d9c46f528ec1da033a1c2ed9b817f79f2e3560a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561849,
+      "sha256": "8c8d648bacc96ec5a841251fbaa44f3cc76a31331e9ab4d9689d99aecb3661f8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 561931,
+      "sha256": "539237379d16ba632c434eee6e04d12f31070b89462a19310ff2b3d7ca311cb0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 561579,
+      "sha256": "c1d85d1c7f4b874072c6e95a5b68559fae94acacfacd26bff9edd3af423e4dd9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 562063,
+      "sha256": "6799b248c2c9c0de6a640cb14bfc1cdcb974f2a92eb388bad1f25fe6ea12c39c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 561040,
+      "sha256": "ca6b98ccddab3fb20d3a8d9cb3516edc652a8d81acd40ab972cdade08daf288b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561232,
+      "sha256": "33eaf70fc359363613c8587c4e1ab3515919f7a7e5e9b8142302bf230ba87a79"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_hand_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561660,
+      "sha256": "9f5a6e40a2d4746e160bcfb644aec77f99a192dbc1ecab8aa25417773f427c9f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 558818,
+      "sha256": "222e8c9cf015e9f6d7518be03151ecde20eb214f9a2c84435c021e7f077e3b41"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 558905,
+      "sha256": "bc60e692f8e4951ed7ba99845945dc2b6fbbb2ff528383f32442a6fec026157c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 558597,
+      "sha256": "a3e842a7348c5e4d7e1aad3490a1f60fc5007d732e54d2e87859590480f50bac"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 559004,
+      "sha256": "6d5ef3e1dae52ed5324e762487ce10fa113e3eb61a170f35b14e582ff06a6ee3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 559300,
+      "sha256": "77484596c114a410d0b9236713ccc3f95e9975142caf2dcef8692f5684f77445"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 558896,
+      "sha256": "1f356b0f5e9ad9832f112a90255d6d582b3054938f1e04b23d694782edb4b592"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 558305,
+      "sha256": "c0e66831832b250d124fee9b08e1164b9ccf40b4e2cb09616d5867ad9006124c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 558659,
+      "sha256": "bb2a6ef7603bdc14e30a8721139b2646384cf789125d16a12fbfae2bbce1b9c4"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 558771,
+      "sha256": "c45161a9ce41aae3a59977cbdc99dc8014414e0d5ce559e72217c56f0e5e768e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 558987,
+      "sha256": "3ae79c600ba00309ee98cdf5d0de183bb69e72d507ccb217ac4e921cd516392e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 560134,
+      "sha256": "bd7f36861567c3d51c2ca5d2df5e60213f546eec6205f25e088b8b3cda95d0cc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 558885,
+      "sha256": "414904d90421dd73f4d92626832d9861fe1f3cc52b3b80c932035065c8635d21"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 558772,
+      "sha256": "6714b45c0015cdb696b36aba28bfae96de18fd9b1e919e7691d14ef548c6b787"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 558200,
+      "sha256": "1d71e32463c5268d1e60b5ced32257ee31f6547ec0d790f643eb427cd5c7e21b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 558715,
+      "sha256": "53699bcbcac32f0b87e73307207a17bd9f834b0c5afa97a33ee15c2ad102e025"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 558596,
+      "sha256": "cec2d77d764b3da8ba83896769c4f39e005c7321312699a37a7ce83076e0931a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 558728,
+      "sha256": "19141501f230267245bfccc440e79e631956c407d2b062df78a3c16ff0796c6c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 559172,
+      "sha256": "14112ef27a3d1f785962b4b159a56df34ee32187438d238a53f64f85a5a2c31c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 558753,
+      "sha256": "099316e3db20fa84eda5671329100bb62bc97a676c0901f434e808fa05f8c061"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559175,
+      "sha256": "df8aa5ca0a06d211d46c7ff9e3da8a5bc92d3aa2501c86b7e0f2564219a4463c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/palm_tree_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 558518,
+      "sha256": "e4deca4fdf9f345b4949fdfcb4a24e11b3a8a68ba88a57d40823c9f6d27055bc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_factory_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561495,
+      "sha256": "ffae8deb05fda679f53a0b4d8f6eb25995026eb0daabd03b2f8f43639126a62d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_factory_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561614,
+      "sha256": "ea7188d32a3e73485c957e9ef483e00a1a08c8772c16c474b747b1c9b5aa1e21"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_factory_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561487,
+      "sha256": "2102d37b9cba8184c89a1dbe68f8fec5484e442aedb1aa5cc8f6196c516c20ae"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_factory_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561302,
+      "sha256": "85f159088c9561bef625fd77a82a7e31030ba99be3acfd821265229ee803cfb5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_factory_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561743,
+      "sha256": "3510822d8525e369dcd63c7a2eddc8bdef329a907755b2d6bb7185d22c76d08d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_factory_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561300,
+      "sha256": "77659056ad362df57f35420f682a83cf667eeb98cc0869a558f735e805ee4a94"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_factory_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560699,
+      "sha256": "cd8eed4fe890f7862a52e523da0a61f5a78818c496595765c67aff57e005abbe"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_factory_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 560765,
+      "sha256": "d5b59f26e25e07e270cc17c89f2ad11b057530d3a034a695aa680dde68b89eeb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_factory_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560745,
+      "sha256": "9113fcb7b98c56dde813e52445bc868db2f9ef0277e698f22096ca4a13e46e55"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_living_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 562023,
+      "sha256": "86475b5aa51c3bbfec1c8e349db90260db3c1d73d33b83a102bf4bf8405d7f3a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_living_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561462,
+      "sha256": "021c7e1629ad1df75f4639b77298cdcd3c93eb30ea99ae864b5585a9e8680384"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_living_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561097,
+      "sha256": "57226bb1be29db7516b143610feffe7dd970ef0e0944b3c3cf73f90966146c7a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_living_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560999,
+      "sha256": "ad5fdddeb6a7033974bd00500130409076aaf0a7f613032c553ecb7c42a2a99b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_living_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561207,
+      "sha256": "b84218a2f314a0f125a63e62eb9901a412b6739944545e702113ecc6fee51c8a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_living_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561374,
+      "sha256": "9abb0006caf92a59e1c8e4e6b5d9fe6f024f659578714bc08179fea7feeae888"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_living_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561942,
+      "sha256": "3db758091ac4a46d39431a712b5cd8032b2911a41ba9ac3c2e708c491eb85ac2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_living_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561287,
+      "sha256": "849240048c7ecb974e040f096688fb19bd9c986f2231af9e5187f3e00efa3bfa"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/plant_living_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561758,
+      "sha256": "82f7b133011591b22398a15dfa4b5b8e39fe98280c50835d2841227aecf93fac"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_animal_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 556892,
+      "sha256": "c3d66c410f9ca65ca35a1116092f1a5f02ab0ef4751551a604f54d61d3fdeed0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_animal_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 556895,
+      "sha256": "f84db11de74e59bb261cd9e6986a87457d4f3a05b1155a7b1ce4456c8ab73aac"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_animal_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 557838,
+      "sha256": "8d97e4aa20115d6b0271ff919c3c8b8be6ebdf3c6948db5704b64e9e96767d87"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_animal_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 556174,
+      "sha256": "01fcb17dd3494c3fc8d0cb237ebfe35d9fdfea103ec4c4a41b75f251e55344e1"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_animal_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 555790,
+      "sha256": "0fc79e3bfdf46c345ea92f6d9805a0e5048830c188361e6914fb1c8557201a25"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_animal_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 556440,
+      "sha256": "c1dc2843f754ad1dade8073384f0ef0f28d00417119e382a854e16ca22dfb925"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_animal_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 557780,
+      "sha256": "d09240aade5665ba47e94f8a9fd5a984a173bcf77902b6672f4a3d6f7b1577f1"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_animal_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 557955,
+      "sha256": "c9a9a1c60d8736634b3edfc0d971f73e64e1108ccf4cfa94c593a9446408b1a8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_animal_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 556997,
+      "sha256": "0abf04b1b8a30552b362e8e3498d72c1992293fbb04ff9faee7bfae9ec495c5d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_stamp_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561814,
+      "sha256": "e39074e60a09264a301f65010dbb126f437cdefa0e0b7eff64eb311b352b9ff4"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_stamp_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561579,
+      "sha256": "83b00efe747747ea183f7884650beb0cdd3b32fafffb7d7cf450c80ce4343cc1"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_stamp_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561857,
+      "sha256": "524966cde61c57e1b1120f1970c636a4557ae84e154b5f793f455fcee6ab7792"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_stamp_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 561122,
+      "sha256": "c03a3f6314c44a46843956c347f2d6b57e677c453ed0d2ccad13f9a03f4745e8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_stamp_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 561420,
+      "sha256": "573105a68d1e3de5a4a8e4937b6820324ae7fbbdef50463c0e3530b089331ed7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_stamp_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 561304,
+      "sha256": "2c6a02a40e27ea100486a10e84e37e1c377099e2fbb6292af3937094561b6763"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_stamp_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 560259,
+      "sha256": "363897ee6058bef068791a559c00e764a5411e4368496606f41bb49977e629ea"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_stamp_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 559879,
+      "sha256": "67125225aba0677514fd8b1e3b948a9822377ef4534632dee189b59d2d268b9a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/arrays/seal_stamp_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 560433,
+      "sha256": "0ec987e2267215d2cf325a45e067e2e50fee596ae4d58baf32a6f595953e34a9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/audit.log",
+      "bytes": 156,
+      "sha256": "e782dc803b249011bd93144b6a7c304fcd5224f4a83edf911d100e4a1f98f642"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/independent-audit.json",
+      "bytes": 518,
+      "sha256": "29c11f7cdd3f73de6765f67d0acf606b28327c85ffa94aa5a4a3b05886d8da4e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/results.jsonl",
+      "bytes": 856097,
+      "sha256": "88a519a89ee05f6a8cb1e30c2a522c9eb036e5469e281815f1a120ca3ac663b8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/run.log",
+      "bytes": 13893,
+      "sha256": "71dfc396976cb9e6cb074b683284ed2915a6b7e2b4c8a9a335d97244279337d9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/runtime.json",
+      "bytes": 2659,
+      "sha256": "1a4f056312425ab89f2103f68b1e8bf8a2778cb23cf19f7b20fa3a3221b56d1a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/status.json",
+      "bytes": 124,
+      "sha256": "05b43376eaf35a9c6bee50f65aff4c6f3beb3aa1ee59f757160c19536ffaa789"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/taskability.json",
+      "bytes": 3761,
+      "sha256": "58da90f730c89aafd04d23137865ccf2c06ec31601d92731d8584413b1c02acd"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/technical-arrays/radial__L3__a2.0__prefix0.npz",
+      "bytes": 1122024,
+      "sha256": "5d83a38111ca649f09d9f024df0682e51200d029f99ed2e5747e6e9a2a56ae34"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/technical-arrays/radial__L3__a2.0__prefix1.npz",
+      "bytes": 1101372,
+      "sha256": "ad2442883695a88cf0ae2c501be76625394040f45dafbc5213863ef0659b177f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/technical-arrays/radial__L7__a0.5__prefix0.npz",
+      "bytes": 1123148,
+      "sha256": "18b3cd17cbbc8a787ff1a6099b4d27ef6eff68c27d41716ee58bfd885b1c7391"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/technical-arrays/radial__L7__a0.5__prefix1.npz",
+      "bytes": 1100866,
+      "sha256": "f3135b36452023b1172b80899eae118c8b639110450ffeb7d06894e95e7605e9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/technical-arrays/radial__LNone__a1.0__prefix0.npz",
+      "bytes": 1121912,
+      "sha256": "f013909668e89d6bcd0cb8a96030a0473a08feec0f8c44be7bfbc89363064893"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/technical-arrays/radial__LNone__a1.0__prefix1.npz",
+      "bytes": 1100864,
+      "sha256": "a0e82957174196b6292f869610bfec95a8b2c96813612c96caee2b1f21824292"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/technical-checks.json",
+      "bytes": 64360,
+      "sha256": "7335c077fb095a5ef705e0df0368b918cd8f44c6c0f2c7bda00790e72064a858"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/technical-checks.jsonl",
+      "bytes": 50093,
+      "sha256": "1533c32b3371c522faec3bedfa30ae16099ae769f522b947c0fedc8a07e9411e"
+    }
+  ],
+  "notes": [
+    "Existing cases are reused and exposed; this is an extension/replication, not a new independent test set.",
+    "No training, paid API calls or model downloads. Human semantic certification is not run."
+  ]
+}

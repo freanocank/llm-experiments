@@ -77,13 +77,20 @@
       "path": "translation_norm_intervention",
       "title": "翻译中的残差模长干预",
       "readme": "translation_norm_intervention/README.md",
-      "report": "translation_norm_intervention/runs/2026-10-17_radial_marked_cpu_fp32_03/analysis_v2/INTERPRETATION_ZH.md",
+      "report": "translation_norm_intervention/extension_reports/2026-10-17/README_ZH.md",
       "status_sources": [
         "translation_norm_intervention/runs/2026-10-17_radial_marked_cpu_fp32_03/status.json",
         "translation_norm_intervention/runs/2026-10-17_radial_marked_cpu_fp32_03/independent-validation-v1.json",
-        "translation_norm_intervention/runs/2026-10-17_radial_marked_cpu_fp32_03/taskability.json"
+        "translation_norm_intervention/runs/2026-10-17_radial_marked_cpu_fp32_03/taskability.json",
+        "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/status.json",
+        "translation_norm_intervention/runs/2026-10-17_7b_fixed_transfer_01/independent-audit.json",
+        "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/status.json",
+        "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/independent-audit.json",
+        "translation_norm_intervention/runs/2026-10-17_geometry_restoration_01/status.json",
+        "translation_norm_intervention/runs/2026-10-17_geometry_restoration_01/independent-audit.json",
+        "translation_norm_intervention/diagnostics/2026-10-17_restoration_donor_replay_01/summary.json"
       ],
-      "scope": "Qualified marked-word Qwen2.5-1.5B-Instruct CPU FP32 fallback completed60synthetic cases/1782design records. 36exploratory cases selected conditions before24fresh heldout cases. Numerical/design auditPASS; no human semantic certification or stable quality-gain claim. Earlier task-inadequate run and7B failures retained."
+      "scope": "Primary task-qualified1.5B study complete on60synthetic cases. Extensions complete: fixed two-condition7B replication276records,1.5B sentence276records, norm/direction restoration1068records; numerical/design audits PASS. Same exposed cases, no fresh holdout, no full7B layer/scale grid, no independent human quality claim. Restoration effects depend on site. Earlier failures preserved."
     }
   ]
 }

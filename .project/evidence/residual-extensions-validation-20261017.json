@@ -1,0 +1,42 @@
+{
+  "recorded_utc": "2026-10-17T14:43:15.617692+00:00",
+  "scope": "Completed residual extensions only; no independent human semantic certification.",
+  "scientific_unit_tests": {
+    "passed": 22,
+    "command": "VECLIB_MAXIMUM_THREADS=4 PYTHONPATH=translation_norm_intervention:/tmp/radial-pytest-20261017 term-sense-interp/.venv/bin/python -m pytest translation_norm_intervention/test_radial_intervention.py translation_norm_intervention/test_run_persistence.py translation_norm_intervention/test_taskability_gate.py translation_norm_intervention/test_extensions.py -q",
+    "model_inference": false
+  },
+  "maintenance_unit_tests": {
+    "passed": 9,
+    "command": "python3 -m unittest discover -s .project/tests -v"
+  },
+  "full_repository_local_attachment_check": {
+    "status": "PASS",
+    "checked_utc": "2026-10-17T14:41:43.680382+00:00",
+    "command": "python3 .project/scripts/check_repo.py --local-artifacts",
+    "candidate_files": 14424,
+    "frozen_files_checked": 719,
+    "legacy_run_receipts_checked": 40,
+    "local_artifacts_checked": 8917,
+    "errors": []
+  },
+  "new_batch_manifest_hash_check": {
+    "status": "PASS",
+    "input_output_references_verified": 3016,
+    "batches": [
+      "2026-10-17_7b_fixed_transfer_01",
+      "2026-10-17_sentence_transfer_01",
+      "2026-10-17_geometry_restoration_01",
+      "2026-10-17_loader_equivalence_01",
+      "2026-10-17_restoration_donor_replay_01"
+    ],
+    "note": "References overlap between parent/replay manifests; not3016 independent cases."
+  },
+  "markdown_link_check": {
+    "files": 40,
+    "relative_links": 386,
+    "missing": []
+  },
+  "attachment_index_comparison": ".project/artifacts/residual-extensions-index-comparison-20261017.json",
+  "model_and_numerical_checks": "translation_norm_intervention/extension_reports/2026-10-17/supplementary-validation.json"
+}

@@ -1,7 +1,8 @@
 """Keep original low-precision weights; cast each operation's weights to FP32.
 
 This changes storage and allocation, not weight values or arithmetic precision.
-It must match the conventional FP32 Engine on the same model before use.
+Conventional-loader parity was measured on 1.5B. The 7B run separately passed
+its frozen numerical gates; full-resident conventional 7B parity was not run.
 """
 from __future__ import annotations
 

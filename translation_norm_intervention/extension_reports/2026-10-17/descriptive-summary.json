@@ -1,0 +1,379 @@
+{
+  "scope": "Post-run descriptive summaries on the same 60 exposed synthetic cases.",
+  "layer_indexing": "zero_based",
+  "runs": {
+    "7b": {
+      "run_id": "2026-10-17_7b_fixed_transfer_01",
+      "records": 276,
+      "source_sha256": "88a519a89ee05f6a8cb1e30c2a522c9eb036e5469e281815f1a120ca3ac663b8",
+      "independent_audit": {
+        "status": "PASS",
+        "checks": 5468,
+        "records": 276,
+        "errors": [],
+        "max_first_lp_recompute_error": 7.042177759950441e-13,
+        "max_kl_recompute_error": 4.1576509894397304e-13,
+        "scope": "Frozen hashes; complete design; tokenizer replay; raw first logits, KL, score arithmetic, outputs, restoration geometry and saved cache pairs.",
+        "limits": "Later-token scores are measured outputs, not independently re-inferred. No independent human semantic audit. Reused exposed cases are not a new independent test."
+      },
+      "target_conditions": [
+        {
+          "layer": 7,
+          "alpha": 0.5,
+          "split": "exploration",
+          "records": 36,
+          "output_changed": 5,
+          "mean_first_kl": 0.19996532882939203
+        },
+        {
+          "layer": 7,
+          "alpha": 0.5,
+          "split": "validation",
+          "records": 24,
+          "output_changed": 1,
+          "mean_first_kl": 0.07383540338452708
+        },
+        {
+          "layer": 3,
+          "alpha": 2.0,
+          "split": "exploration",
+          "records": 36,
+          "output_changed": 6,
+          "mean_first_kl": 0.162011314141811
+        },
+        {
+          "layer": 3,
+          "alpha": 2.0,
+          "split": "validation",
+          "records": 24,
+          "output_changed": 1,
+          "mean_first_kl": 0.06070076877426661
+        }
+      ]
+    },
+    "sentence": {
+      "run_id": "2026-10-17_sentence_transfer_01",
+      "records": 276,
+      "source_sha256": "c907bdb18d25acc7d74c0fe7eea832b59d53282a91ab09caba0a7de667958b31",
+      "independent_audit": {
+        "status": "PASS",
+        "checks": 3044,
+        "records": 276,
+        "errors": [],
+        "max_first_lp_recompute_error": 2.293489833812834e-13,
+        "max_kl_recompute_error": 4.04121180963557e-13,
+        "scope": "Frozen hashes; complete design; tokenizer replay; raw first logits, KL, score arithmetic, outputs, restoration geometry and saved cache pairs.",
+        "limits": "Later-token scores are measured outputs, not independently re-inferred. No independent human semantic audit. Reused exposed cases are not a new independent test."
+      },
+      "target_conditions": [
+        {
+          "layer": 7,
+          "alpha": 0.5,
+          "split": "exploration",
+          "records": 36,
+          "output_changed": 14,
+          "mean_first_kl": 0.02146788569329599
+        },
+        {
+          "layer": 7,
+          "alpha": 0.5,
+          "split": "validation",
+          "records": 24,
+          "output_changed": 14,
+          "mean_first_kl": 0.009943065302056006
+        },
+        {
+          "layer": 3,
+          "alpha": 2.0,
+          "split": "exploration",
+          "records": 36,
+          "output_changed": 14,
+          "mean_first_kl": 0.03122233810312703
+        },
+        {
+          "layer": 3,
+          "alpha": 2.0,
+          "split": "validation",
+          "records": 24,
+          "output_changed": 11,
+          "mean_first_kl": 0.014277697794024734
+        }
+      ]
+    },
+    "restoration": {
+      "run_id": "2026-10-17_geometry_restoration_01",
+      "records": 1068,
+      "source_sha256": "33582682ca11d63e7db9662e0d7fd697b864e203104a8cc4ad37fb27907efa8d",
+      "independent_audit": {
+        "status": "PASS",
+        "checks": 24020,
+        "records": 1068,
+        "errors": [],
+        "max_first_lp_recompute_error": 4.171219576340479e-13,
+        "max_kl_recompute_error": 3.7616363203572117e-13,
+        "scope": "Frozen hashes; complete design; tokenizer replay; raw first logits, KL, score arithmetic, outputs, restoration geometry and saved cache pairs.",
+        "limits": "Later-token scores are measured outputs, not independently re-inferred. No independent human semantic audit. Reused exposed cases are not a new independent test."
+      },
+      "target_conditions": []
+    }
+  },
+  "restoration_all_cases": [
+    {
+      "role": "source",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "none",
+      "records": 60,
+      "output_changed": 12,
+      "mean_first_kl": 0.1534411563850999,
+      "median_max_logit_error": 4.756946802139282
+    },
+    {
+      "role": "source",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "norm",
+      "records": 60,
+      "output_changed": 8,
+      "mean_first_kl": 0.05262489950918255,
+      "median_max_logit_error": 2.563868284225464
+    },
+    {
+      "role": "source",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "direction",
+      "records": 60,
+      "output_changed": 11,
+      "mean_first_kl": 0.08150202211143562,
+      "median_max_logit_error": 3.3625417947769165
+    },
+    {
+      "role": "source",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "full",
+      "records": 60,
+      "output_changed": 0,
+      "mean_first_kl": 1.0946743977722214e-11,
+      "median_max_logit_error": 4.863739013671875e-05
+    },
+    {
+      "role": "source",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "none",
+      "records": 60,
+      "output_changed": 13,
+      "mean_first_kl": 0.34365226224431505,
+      "median_max_logit_error": 3.5755118131637573
+    },
+    {
+      "role": "source",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "norm",
+      "records": 60,
+      "output_changed": 4,
+      "mean_first_kl": 0.007789398298617722,
+      "median_max_logit_error": 1.0364577770233154
+    },
+    {
+      "role": "source",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "direction",
+      "records": 60,
+      "output_changed": 12,
+      "mean_first_kl": 0.26599654266891964,
+      "median_max_logit_error": 3.28550386428833
+    },
+    {
+      "role": "source",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "full",
+      "records": 60,
+      "output_changed": 0,
+      "mean_first_kl": 8.923413409926824e-12,
+      "median_max_logit_error": 4.6312808990478516e-05
+    },
+    {
+      "role": "readout",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "none",
+      "records": 60,
+      "output_changed": 12,
+      "mean_first_kl": 0.1534411563850999,
+      "median_max_logit_error": 4.756946802139282
+    },
+    {
+      "role": "readout",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "norm",
+      "records": 60,
+      "output_changed": 12,
+      "mean_first_kl": 0.15339914109823846,
+      "median_max_logit_error": 4.756543159484863
+    },
+    {
+      "role": "readout",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "direction",
+      "records": 60,
+      "output_changed": 12,
+      "mean_first_kl": 0.14987607665460284,
+      "median_max_logit_error": 4.677954912185669
+    },
+    {
+      "role": "readout",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "full",
+      "records": 60,
+      "output_changed": 12,
+      "mean_first_kl": 0.14983606105367267,
+      "median_max_logit_error": 4.681020736694336
+    },
+    {
+      "role": "readout",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "none",
+      "records": 60,
+      "output_changed": 13,
+      "mean_first_kl": 0.34365226224431505,
+      "median_max_logit_error": 3.5755118131637573
+    },
+    {
+      "role": "readout",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "norm",
+      "records": 60,
+      "output_changed": 13,
+      "mean_first_kl": 0.3438411059794239,
+      "median_max_logit_error": 3.5760754346847534
+    },
+    {
+      "role": "readout",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "direction",
+      "records": 60,
+      "output_changed": 12,
+      "mean_first_kl": 0.33580369815745825,
+      "median_max_logit_error": 3.5388811826705933
+    },
+    {
+      "role": "readout",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "full",
+      "records": 60,
+      "output_changed": 12,
+      "mean_first_kl": 0.33602650084141905,
+      "median_max_logit_error": 3.541219115257263
+    },
+    {
+      "role": "final_readout",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "none",
+      "records": 6,
+      "output_changed": 0,
+      "mean_first_kl": 0.1808623378167601,
+      "median_max_logit_error": 4.882347345352173
+    },
+    {
+      "role": "final_readout",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "norm",
+      "records": 6,
+      "output_changed": 0,
+      "mean_first_kl": 0.18086243960526752,
+      "median_max_logit_error": 4.88234806060791
+    },
+    {
+      "role": "final_readout",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "direction",
+      "records": 6,
+      "output_changed": 0,
+      "mean_first_kl": 1.7497553128465076e-13,
+      "median_max_logit_error": 3.814697265625e-06
+    },
+    {
+      "role": "final_readout",
+      "layer": 7,
+      "alpha": 0.5,
+      "mode": "full",
+      "records": 6,
+      "output_changed": 0,
+      "mean_first_kl": 0.0,
+      "median_max_logit_error": 0.0
+    },
+    {
+      "role": "final_readout",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "none",
+      "records": 6,
+      "output_changed": 2,
+      "mean_first_kl": 1.0087587120803116,
+      "median_max_logit_error": 3.0431437492370605
+    },
+    {
+      "role": "final_readout",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "norm",
+      "records": 6,
+      "output_changed": 2,
+      "mean_first_kl": 1.0087591213124738,
+      "median_max_logit_error": 3.043143391609192
+    },
+    {
+      "role": "final_readout",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "direction",
+      "records": 6,
+      "output_changed": 0,
+      "mean_first_kl": 1.1340107784383077e-13,
+      "median_max_logit_error": 3.337860107421875e-06
+    },
+    {
+      "role": "final_readout",
+      "layer": 3,
+      "alpha": 2.0,
+      "mode": "full",
+      "records": 6,
+      "output_changed": 0,
+      "mean_first_kl": 0.0,
+      "median_max_logit_error": 0.0
+    }
+  ],
+  "source_paired_norm_kl_lower_than_direction": [
+    {
+      "layer": 7,
+      "alpha": 0.5,
+      "cases": 60,
+      "norm_lower": 37
+    },
+    {
+      "layer": 3,
+      "alpha": 2.0,
+      "cases": 60,
+      "norm_lower": 58
+    }
+  ],
+  "main_records_total": 1620,
+  "selected_case_review_rows": 29,
+  "analysis_code_sha256": "6251edcd8eb7f14550202a05503c1146c8263be438df5cc8dc0f8bc03a0a6757"
+}

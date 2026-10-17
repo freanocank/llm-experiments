@@ -1,0 +1,1634 @@
+{
+  "schema_version": 1,
+  "experiment_id": "translation-norm-intervention",
+  "run_id": "2026-10-17_sentence_transfer_01",
+  "created_utc": "2026-10-17T13:52:09.900924+00:00",
+  "status": "complete",
+  "validation_status": "NUMERICAL_DESIGN_PASS_HUMAN_SEMANTICS_NOT_RUN",
+  "question": "Do the frozen word-level radial conditions affect complete-sentence translation?",
+  "baseline_run_id": "2026-10-17_radial_marked_cpu_fp32_03",
+  "changes_from_baseline": [
+    "Do the frozen word-level radial conditions affect complete-sentence translation?"
+  ],
+  "code": {
+    "commit": "366a04d36bac7bc21980d8a4a592ba450672d0fc",
+    "dirty": true,
+    "dirty_scope": "New frozen run preparation; execution uses only hashed frozen/code snapshots."
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "dependencies_file": null,
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "threads": 4,
+    "VECLIB_MAXIMUM_THREADS": "4"
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "tokenizer_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "dtype": "float32",
+    "device": "cpu",
+    "storage": "FP32"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "seed": 0,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 96,
+    "eos_token_ids": [
+      151643,
+      151645
+    ],
+    "other_stop_rules": [],
+    "postprocessing": "Tokenizer decoding only; raw IDs retained."
+  },
+  "command": "VECLIB_MAXIMUM_THREADS=4 python frozen/code/run_extensions.py --run <THIS_RUN> --model <LOCAL_MODEL>",
+  "inputs": [
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/cases.jsonl",
+      "bytes": 452804,
+      "sha256": "b5c367fe06aa470b998af794eaa5c5dedee9a0c60216fa4bf1616078738b2d8a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/code/audit_extensions.py",
+      "bytes": 9343,
+      "sha256": "ee0ac8dfe0018eba968ff89a77842ef6c2ddb83d14d0bcb5606cc0b2e17ead32"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/code/case_alignment.py",
+      "bytes": 2654,
+      "sha256": "4c934b37c761ffbf34b5ee9d43a808e67ae2513c5e988927559aba046005835b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/code/extension_support.py",
+      "bytes": 6349,
+      "sha256": "7a9097f3261ec640e719883d7543930bb1ab25f918c6b5c522e64c9a7426ed38"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/code/model_ops.py",
+      "bytes": 8575,
+      "sha256": "178614e572b8c3648021492228f6c492e31e05046fd0a88482cd8a23c046d124"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/code/prepare_extensions.py",
+      "bytes": 8083,
+      "sha256": "f13943ed9a7d106f223a81e48ffacb75670b2e01fd38d57520533cb113048e90"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/code/radial_intervention.py",
+      "bytes": 5330,
+      "sha256": "a3d2f3231192a86fdd159ac9671c68059a4886181021c44ac6df715c3f9b5643"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/code/restoration.py",
+      "bytes": 3841,
+      "sha256": "cb4aaba121843b4e2ca90b69ad9be6608f7c10dcc49ad32124c0694b55c77d99"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/code/run_extensions.py",
+      "bytes": 12935,
+      "sha256": "39b8354ba4cea98c16fb0bc74aac84823b113df79254e7cb2d78ddbcf32940ba"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/code/streaming_cpu.py",
+      "bytes": 3060,
+      "sha256": "a9fc74a17a0f4525a93f19c040efb6d40d6c44c1069c9dd7342b784dfc9c1451"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/code/test_extensions.py",
+      "bytes": 2922,
+      "sha256": "4119b46857572701a34779e90d5b6490aeddc92f30acdb3d6407d45b2d8de1a8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/model-identity.json",
+      "bytes": 1073,
+      "sha256": "0aafbbe723cdf7356599c8094102a6dd3526260677f9cf518e636adea59a568a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/protocol.json",
+      "bytes": 2650,
+      "sha256": "61e8c41e3afef17caf78c0d455dbe4770f298f30de59f9a2a0207b6445b7f504"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/source-protocol.json",
+      "bytes": 2425,
+      "sha256": "8af7949ee28f999e128f526273624c4c18c87aeffa00bb354fad7b1cebc43564"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/frozen/source-selection.json",
+      "bytes": 5164,
+      "sha256": "1c467d1511f1ea1f936b371de83d860aef3d16ef174f49380a12b81d0fef4e63"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/analysis_v1/all-output-review.csv",
+      "bytes": 68879,
+      "sha256": "8e066bd916b788f7ca9938ae27ea93594b9a1e3ff1fbcd7d588ba0ee001bd598"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/analysis_v1/analysis-receipt.json",
+      "bytes": 388,
+      "sha256": "0ab2db7cbb7b8c3122594c4c1a5f365c9107668ba21a7bd40bfd05992c56b5c9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/analysis_v1/analyze_extensions.py",
+      "bytes": 9848,
+      "sha256": "452f7f4c309c2cb1320894a80324bee2e73af1b3f47cde7f392f974ad5cdbc7d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/analysis_v1/changed-outputs.json",
+      "bytes": 61100,
+      "sha256": "91a46109bc281e439e107fbbcdbe8f1f5ddff249a830a5475e4d041931e301a5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/analysis_v1/comparison.png",
+      "bytes": 62113,
+      "sha256": "149e1c9a1af3032df36103d8905f9b8a4a5497f4fab0d04423c0ab68cff1db97"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/analysis_v1/comparison.svg",
+      "bytes": 42924,
+      "sha256": "6522ecf4bb478d68ad422fcb9d6612dc00e61c9514baffbe664671d527ea7420"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/analysis_v1/condition-summary.csv",
+      "bytes": 1012,
+      "sha256": "d8c18c7d3f0aa68714d49820c6f5606fbe86c3889418ed458c5d45b3c1aee247"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/analysis_v1/per-lemma.csv",
+      "bytes": 3794,
+      "sha256": "786228c3f55551f390926cb9ed0a777948143170c02c19edcb0c05ec8255be60"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/analysis_v1/summary.json",
+      "bytes": 3359,
+      "sha256": "2b2d824448e3dd83f72d7c69ba61c032ff7abfbcb9e3689f3347ca3d8dcee515"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_finance_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 546386,
+      "sha256": "711822da4ac621e702e85d8f136b19151e39bea8c66ca6e10815bff80b9392c9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_finance_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 546274,
+      "sha256": "3e726e20b11b68c6d910f69cf3cbe4f98ae7b1348b02e8937ffd72ac211a9e1e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_finance_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 546178,
+      "sha256": "cf941fa27db3e67cb588c757646f2bba371048feb6a056698cdd2d83b50bf931"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_finance_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 546080,
+      "sha256": "8dc9b89215c4f28daa1ae4121107a4614e786393bf2528ea2e333531bce9a66b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_finance_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 546012,
+      "sha256": "30b75412c53060f1a90cef7d6ff7c508c7d414d1a20c545c6d46314c80e80764"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_finance_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 546027,
+      "sha256": "5c32d8004526f5f40a1819248460553b39fe313c78aa37aa1db4f8c5cc48ac4e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_finance_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 543237,
+      "sha256": "d2c8dc071852d219376586c584ce22b816fbf864e16bffb81f7c4b5ee9d6e79c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_finance_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543097,
+      "sha256": "fa97ba6144032456e24cdaf25b9bfd6346fa5f6d3c59466ef7bf05d916477ee5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_finance_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 543212,
+      "sha256": "f41d23b24b55764f00b4af7cb6de97bb5784dba859b59ece4ad9ec5831ec0a17"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_river_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 543527,
+      "sha256": "1c36e967396bef2bb67a22b98b678d46e72037d8e4d1dc523495cafbbbddca26"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_river_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543459,
+      "sha256": "f02d05ff3bb783933c4d81eda564c0e430c43dc262758989d6dd02df408c7acf"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_river_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 543485,
+      "sha256": "9fa13699e427e3e5fee98a4a20cf7e128249e807499cfdae14f0c7887551a7cd"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_river_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 546224,
+      "sha256": "cb690141828681f0f5f70561943258838a450a5ec5fbe482440c1b79346fde15"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_river_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 546051,
+      "sha256": "d5b5046a1d87a27e145155138286309f40a34a4a80edc05a0c65217d54cc5ffb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_river_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 546165,
+      "sha256": "4c0e3291b39014f294db9bce329a22ee72ae7a90552514d7b5e313f4866de4df"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_river_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 543725,
+      "sha256": "69d7f2ec8ab3e2f0a2dd42ae6600e8b6e710a377371d1289dc04cd49b62d6d99"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_river_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543968,
+      "sha256": "a9ff287f2a9470a4c2444538141aca672b420edc381e305f08453d54796eb491"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bank_river_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 543872,
+      "sha256": "b0aaa3dad9de0469ee54f1f885a9054dabbbdf2e4de6c80851c8983b889dc4a7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_animal_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 544935,
+      "sha256": "74507f2b27c01e585619312679d830a0e05548e071c7a8c509db2a55d18949c8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_animal_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 545019,
+      "sha256": "8f433ed4a084177feb2970525ca2dd70f76d477f8d147cac120e148cc63b2bc5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_animal_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 545102,
+      "sha256": "419aa4e5194f9fcf555e129e29da9b2e5452338a84ca85cf72e6cad55fa9d470"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_animal_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 542204,
+      "sha256": "79314074ab9a2c74f3be21b8560195ff819396d88a41c97303aad76ee3b89de0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_animal_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 541992,
+      "sha256": "b5b7f02802474c4dc7a03d7ba4ae19c40f4ae2a2156e66376d97cc23a2e4e39a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_animal_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 542017,
+      "sha256": "a38aa74a9f0288536931718f48c0f1bc18a4a9bf8baf643a64a7e7da3c269fe6"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_animal_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 544334,
+      "sha256": "3d1c08dcb472f2221f0d61f007691c375c34e2a3e82015999d563da0172089af"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_animal_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 544631,
+      "sha256": "02128bda4395b9e929a99570d7fb74d85579fb6531c2aa31c61d3c27e78f4328"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_animal_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 544570,
+      "sha256": "19dbc5a3cd44b4f34a13eacb8314416ed3a7894207538523ab4910b0aa3501bb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_sport_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 543436,
+      "sha256": "d5de135193dbc3383f5c168117a5d7d4d5683771b14d00cf0e9e74d969c44ed9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_sport_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543565,
+      "sha256": "2ab4f4d340f39df4e9496e9d8ab6136d806369ea231c1cb3e6d7eff7d75ce3c2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_sport_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 543472,
+      "sha256": "564747532ae0d7dfcd5a6ddebfe37dd1d47615a276266dca3e67bbd002ebec99"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_sport_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 544006,
+      "sha256": "06d3fa95e22b3531e41158868e736909872b549345115761f1abd12c6c609fe2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_sport_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 544164,
+      "sha256": "7a85369121506e9ad512e25717502aa253117004044dfe6049601f7125785e8a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_sport_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 544078,
+      "sha256": "b4c4ca55242e3442134ea1e88f7a273ac39ca624b64c8504f8d4c49b9a75a4f4"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_sport_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 546853,
+      "sha256": "f9102aaad186bad06f3d9250b9d74f5b4ba0e9c70c67ec9109f8e70f70e32bc9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_sport_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 546703,
+      "sha256": "7c4e4ab09629812ceb28a670da035bd4e28f298db630b3b241e6ae037f85eba1"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/bat_sport_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 546723,
+      "sha256": "8172864cad35a1b05d7d16fd03a5fccd7cf86137732e94a7a952ddcc7fe0f149"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 547171,
+      "sha256": "33da18b4f4ae9ec77dd3505ff48a43c2ab83abc1cc352b02c62ca6dfc9ff14e6"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 547259,
+      "sha256": "cac9182525443a064d9223febf750de2d766e6a666be068b31400d89a74bcacf"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 547314,
+      "sha256": "6e57cc8f10b1fe37057a580f437ca7a5bea32fff4010066c0fe9d664c26585f5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 544774,
+      "sha256": "698f235b26ba4f1e08bce4d3916f81b903999d5bb31a9df7c604715d524899f3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 548310,
+      "sha256": "7e7ab64abd4d1b8f8b620815b5ecdb204bf891b025b515f668c7b95f258b283a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 547063,
+      "sha256": "60e80ba944ea5fc78586c1f5c47f4e59413d260b72faf6a5f7769d7ce076291c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 547220,
+      "sha256": "aa80ced106eba4495bcf73ffcf07f01ea9fcd6499e8ab7bcebe0d46187498288"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545678,
+      "sha256": "e7efe5b41e6e059a6a033fe37673b3da29c820c3535469bfa922dcd8feac71f7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 545765,
+      "sha256": "9c81b9da9cefa1fb50132737ffdf8d88c0200311aa433f18cad587a9c2c40d47"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 545635,
+      "sha256": "7e67c7395a285cf27ec2e30b2e2747a7121adc0b4ca0a5a99571e53f1f1ab674"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 546826,
+      "sha256": "7c474493b4a8f658541e08aebcaa0cb3b9b1e04d2efc608dec625846ed5384b6"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 548053,
+      "sha256": "1ecab19386e6a62a4ebf518e49ae78ec2552e211fa7f93f60ba23b9086eb7111"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 545666,
+      "sha256": "e19204ff226c45cc956e3d0b09404e56eee673661e1fe1b1a276cb7698c1aa7e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 545754,
+      "sha256": "96c66238ee817deca92a4ba32969ea5d770be308367e0fdf309a4233e4aaa7cc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 543777,
+      "sha256": "a9a00b31fcb1061f5172a09e2dbd1bc670db1cda4b159fa2a936f5517dbb3e88"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 543850,
+      "sha256": "d0c3f5950d9223df4bb1d1722967cdd03728d9704a11b5fdf865a7dd2662f495"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 544066,
+      "sha256": "04eb5c5643bec014fda18acbe61488dfcffdcc4fe985a47b0d58a7781b1e306f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 543508,
+      "sha256": "09526cd2ff1d9c4ff917dc41f99b28ba13f67d203d07cbd1eda6ca17e3fe6784"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 546044,
+      "sha256": "c332cf158cf642d14277c3d0bf36e2e311805143decb133d4c318dd6a8ac7d34"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543656,
+      "sha256": "640849d3c268f1d92eb5303631d9941c82b9a219800904c0bd24b72e992a1273"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_organization_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 543793,
+      "sha256": "97b3f477fcef40404cb3cff6da99d8ceae18b81bbd5e826cff49d58ea580b15c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 542815,
+      "sha256": "0f179ce95c6aa73d94cc34850c05eecf547840b09df8a99e72dde461b19026cc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 542834,
+      "sha256": "917fbae5157752f04048da2734bc726b8ca895cbcd664ec1a99917258ecebda7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 542985,
+      "sha256": "94422a1614bd8c813ff72d4d4706bec1f9880ce400fdadbf99d7aec29b0df539"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 543827,
+      "sha256": "c83887e18e205e67e825005dabf062c2f0e7a03aa9ecd6d0c2cc610a00496ed3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 543203,
+      "sha256": "352e3a9f94e627f23ac6ed69d38ae0e0d66a9af1379afd48523ac99bcdc472f5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 542719,
+      "sha256": "1812563073e390e18a7c39e53d84344da5b31bdf8f2c6fdc5c4ca7c44bc6228d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 542814,
+      "sha256": "b95b02e79be6bd3fbbb6e80cdbd700455feae1d92773dc4e21deac68f25aa1ee"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 544064,
+      "sha256": "2ef9bd2a5ab63452600daabb532364d2c4762ae4825eab3068c011d5406a8794"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 544194,
+      "sha256": "3763147ff9024c7d4f6404628b3f3bec8e2c7306f4efaefc6c222aa27a2f4bed"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 544197,
+      "sha256": "4cc67bef7ea75518905ca1066d8c47a70285db9fe150045688a285976f133b75"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 543571,
+      "sha256": "289b5226642e3a6defe113132e020202bc3ea7461e8439e54ad178e306562397"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 545150,
+      "sha256": "61094528d2c6178ad93820e1ed68a4264fa0dfcbd8302e6b5c8e95a47bbca61a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 544184,
+      "sha256": "c4ae8bfc07d1482192668bc5cd63dca04ed45c449a37f44e5c77cd63334ad1da"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 544046,
+      "sha256": "880c6253a2770a0b1810fe50cfcaa4fed65db4a8808423989a87f2737267f1f1"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 543596,
+      "sha256": "e901a8b4126c69c06989d8db30bf71b360eebd3576a8c687903ddb340c397fff"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 543690,
+      "sha256": "c5e3944015f7022b26ae415c5e838598b903ee421cca6c854b9608637d6f3cbb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 543529,
+      "sha256": "6c8fd39e55d60b4f765f746503e9d1209b51f9fe56bb446ba92084157f35eadf"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 543948,
+      "sha256": "66d6fca0258f014426585a45da5c0caef8a4e781136069ace1e9ba5bd86d76bb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 542182,
+      "sha256": "f35f8753493d017bc6373e674db6fe5a2cdeec00a193a181c2a45219cc05f481"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543692,
+      "sha256": "94aa345608b8ccb0e7fa210be8f370fd11d38af357624af1c58057c5e5357592"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/club_weapon_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 543674,
+      "sha256": "820cda8390cae7df7875e0ecc4fcfd95e93e02b72d7df6c7157cb9156a6d9dc7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_bird_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545195,
+      "sha256": "c8349dd0e45088a555fcc5cc883706da91c013fb53dbbf078dad06352e72ee84"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_bird_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 544686,
+      "sha256": "43abb83732ac9122f7423b2fd52500826bc0cfe2d4cf87af4a808eb7b8f63e0b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_bird_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 545565,
+      "sha256": "675098467c3d0b48fe686626c41d3a74bfdb74cc224270f6e25a30967a4ddb01"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_bird_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 546578,
+      "sha256": "17b3b6d6e4765dbbccfb2337e5d34b986dca09de8a24d3ec925d19b2cea8a29f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_bird_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 546564,
+      "sha256": "93a7c5e2931a7d272d9d4e48a105e58b12debf2b7c6ccaa6e28678e77540e31b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_bird_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 546688,
+      "sha256": "6eb7218a99db33e5181c553272b0f5b3be2d06dc3fa840aacf5f58f900e339c8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_bird_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 544840,
+      "sha256": "64e3cdb04ce532ed9592896b12e437aaa62350b52dce64466d59352ef829c33d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_bird_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 544585,
+      "sha256": "bed7ec4bce535ed46fc215ad48ab56736b9a998144aade9053504ebd633975d4"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_bird_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 544785,
+      "sha256": "4954a7d3b3fbcf38fc112a390df6946ab79481e64faa8cd9518ebf8eaaa6e627"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_machine_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545701,
+      "sha256": "48b3b4a2c08ad559da651afa3e2a4f85a765236387bda6affbfc9013bac9f5de"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_machine_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 545631,
+      "sha256": "7b1c8617cd07203fc4b3d68c47676b8b3697a1ad78561cc3ddf3bdba78adb5ed"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_machine_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 546012,
+      "sha256": "1a8d3ea90d2bf5aebf8a799b1997dfd6ce12a6cfae13fb50f7d77f3e5afa58c8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_machine_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 544115,
+      "sha256": "9ffe5118675d353fde6b84dcbbb958fd968faae7f12ca59314250d5388fdd296"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_machine_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543885,
+      "sha256": "6a4200fd35aef54f5bfc998c24a1dd2b80a6f47ea7c05a78c51738f5895fcc19"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_machine_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 544289,
+      "sha256": "f1300c035a5d120de0d082e230beda1109af8977c22909e898605a454c08c339"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_machine_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 543700,
+      "sha256": "e788af249b4c203b198d80b5a76dd142b31c0ce44ed1a641c95babf66cf0daf3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_machine_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543478,
+      "sha256": "1d5b44a646a4545338907b16bac592b036cb8536dbc4f8f134ebeda3cd16ae11"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/crane_machine_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 543538,
+      "sha256": "795e86db13fced369d26c2dd237873c0176d93b20e80c92371544685e8ff4f57"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 543278,
+      "sha256": "acacf807b0904431b0d750d40e741d097a9c2d5acec6eed314117bfecd49dd86"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 543442,
+      "sha256": "21c4babadca13cf210e5774a16a0c6eaae22b2ddc0c00be9c938b5f1fde376a2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 543318,
+      "sha256": "1d1f125304b2e6670769d9a77e1d86eac075c7728972618a8d66642ceacdf261"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 545621,
+      "sha256": "2af315462730de074f2f2ff972adfa5e19ac449f154f4fd1dfba9f0f252ea3c4"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 549243,
+      "sha256": "6c1bddf2ba246acaee57e0c5a771de49e503984da880548f8c812d04005b170b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543276,
+      "sha256": "13231d47c498c0ed0a3c6e2192f85778813da762a9a92b31940ff782a3725e49"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 543424,
+      "sha256": "35894e2bbc0d2fd56a7ca38613ea42912577cccddcee4e8b4caed18ad2f441fe"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 541959,
+      "sha256": "249178e55bb9f19f663fb7e1de85b8d58c2394af72f1698f15c76928aa02c17a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 541843,
+      "sha256": "cb6c67ebb980c6ff373a47578d45b8e30132a31b01ef6e99ec2011785e7aa479"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 541858,
+      "sha256": "b3db00c0b260cf4079cdd1177cb4e21361c8f8b003306208a73d85942c289eee"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 543173,
+      "sha256": "2a67aeb025c59903c9d2832a0f41e7bf37f48758af6e06bf93bcd0df7f204524"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 547144,
+      "sha256": "c665d802f7de640e96f2f443981b1984efbf64c61dc5fa5c777b545f363b5db2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 541922,
+      "sha256": "ac8db1badc2ae54c70a3ed82357ff53211aad6701da7c61e18e3e42cadd5f608"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 541872,
+      "sha256": "bf627e63bb1a6279ad7189941b26da7a436eedba62767e2d30e0a1254fe2d759"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 544566,
+      "sha256": "9ea3928827ea153156532af189f7095aa307e3e9093b5f6ab21dce9012718393"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 544608,
+      "sha256": "faa0b6d1715fedaa3a72389e8119d06e7341dbc3615dc728e7ac7f82b87e5365"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 544543,
+      "sha256": "a1ec44c08ea816978c6c8241aa950e108fae74ba2eb2618511953e2c311ea301"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 543866,
+      "sha256": "5efa5c956433f16a97820c0ebbfd5f65e4130dbd2a54de15a119d40fef359e9d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 551037,
+      "sha256": "1104c904c80cae8fa88b5f1070784a472b94dd74d7523d711d73fb4aa3b8cbea"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 544693,
+      "sha256": "fc754c54220729cc73cdfb5dc85dd53fb542056b3d6acdb7bfe7ccb1352e6aaf"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_calendar_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 544294,
+      "sha256": "260e37e666480e1c1d15837a1558c8c3032956640eeb0a48a59653062d4ead81"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 543780,
+      "sha256": "3218225f721d41a310ed77aadf3cfb21118da9c01dd2d6a27e5af3e3d55b942d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 543970,
+      "sha256": "4fd8feedf0b29b1fd32eabf5e97b6c312a66a70fdd74db4fcf4e7fb2dccb0939"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 543982,
+      "sha256": "e2f822c804b4786563a31f0b6c5a54dc9fe725d6a732feeeac9045a926b19523"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 544474,
+      "sha256": "7463e85596e84ef0833dff64250970fc76e2917b071a4e0e9fa73fbf33f44fd9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 545957,
+      "sha256": "5318d71584736a7a789867032a5b399e5157d2a857e480aa7dd41d02b1cfc60a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543684,
+      "sha256": "f95ea4d5de03b88cd4efc2e456fcf74eef88cf9940ece7328d381fcd32b382d9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 543528,
+      "sha256": "17e8b82a67b4dee772d7813bf6f3dd1fccd2a0dd066b2d4beccdf935c53e1f49"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 548452,
+      "sha256": "f1d8a5bfbeda353b7d20eabe7671415d10320a78e3961a0cb7638cc94147a605"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 548519,
+      "sha256": "d9feb52122f3277d70358f8f8aeaeb7b2d51baefc66e07bc2274399bdc2725ff"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 548760,
+      "sha256": "d2bb1f190696b53479d0100281d07f02fe6e4393eb8b2a2b3cbc9f7f6743078d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 547199,
+      "sha256": "abd3a3080cb27d568a2f2cbb081b0d3295dbb98da1f605c10899df505e73efb3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 552764,
+      "sha256": "ba4230c37102c02a1ef6d66fea0023dfd96b453786e80b8f06e87879a9d2663a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 548396,
+      "sha256": "5648e71a90eb49c4c44f36ce9914187187fbdfa3863bddd202ab6481281a6242"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 548575,
+      "sha256": "0fa8b6fba844a57e074a8538a9659c60b29f9a359582346235dbf867a5d01c21"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 548055,
+      "sha256": "ce6dc3bcfcfe12c84ff46f681f702b7c763612fd9bd9a6ad48d33371dfcd3d8b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 548213,
+      "sha256": "407c33872f4145f2856ab1762fc803922ec4050fbd9d93c7cd1b357b1e501d1b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 547981,
+      "sha256": "aa40868697241715b9af2e35493bb08a20b50b26d578f1837b6d63d3f6a03f0e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 547718,
+      "sha256": "7d69ae576be32e5c5aef981db6cd4a6e0399029a1db526411ae8fef23c14a76e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 548474,
+      "sha256": "9df6e669ed1b110c62717f2663fc88ab6dab6d2b314b677456e283a5abacb5db"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 547848,
+      "sha256": "3bfc243147f7d9d1d2cdfb6fff5d37d2a81c331e79a50c43c5e8b31e22fde2d9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/date_fruit_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 548043,
+      "sha256": "4b7a893e74fe4f48a6d9be8776877f6dda1a699ffa8511731241f3d3f33c1dd1"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_fire_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 547079,
+      "sha256": "7fe6b1009e926eb5279d01f301d24c35c7bd1026c6f37d67b7833694baf91ae8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_fire_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 547014,
+      "sha256": "92ca1b906b5c042076c0a0060e05a895db10a59f9100d76607ce1e04063633cf"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_fire_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 547280,
+      "sha256": "4ff7e8813289f3747a088b8030dc949f0a484d5d9a250a04734f1e9e749c6676"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_fire_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 546653,
+      "sha256": "e25f44129b03a4177fc087a5954f3c79fdbf7f1e037d0ab7d8ecc618481d45f9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_fire_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 546738,
+      "sha256": "bdc0fc4c4391181ce60fea5069478210bcdfd5c4c21cced6f307bcd36d9a9104"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_fire_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 546696,
+      "sha256": "39e80981ce34c5400b5e94f065597f96dd99b22c057201b6a5a1a12227adb32d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_fire_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545861,
+      "sha256": "162f8a9ac94ffbca5ac2433935edf2407142ae1df82b272ce68eacbaa1b26b6d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_fire_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 545715,
+      "sha256": "cb19f6074879f971bcc5dd4aba6abcb4940e73b5ce74c77c8478c948152beb7c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_fire_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 545456,
+      "sha256": "01163d9d39143b43bfbaf204ef2ca5153a69b10d65cc155563693c48c1238893"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_sport_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 542715,
+      "sha256": "9ebe932abc14141e3e9162c3d50f3000a5f4f55f1817575bde0559dc9d66d7ac"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_sport_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 542818,
+      "sha256": "ad0fcc9b922e9353ba9836529d4dea283bcffa7aa7b91e9b3ba884c6aa4f4415"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_sport_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 542793,
+      "sha256": "4f1d8bff24a0ad5fdf7372b3b6fadd2b301c398259c13b7453d4df6b48b469c4"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_sport_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 542662,
+      "sha256": "bf2856981a19ec3e5bdd8c73a1c310c6abf3111b0ce0256848391cbd1903626e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_sport_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 542628,
+      "sha256": "00c7de9f7ad903a818e4d6e37aa623fa615b22c98012c495d37455f7d0ba21d9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_sport_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 542673,
+      "sha256": "adc738af4434e4444ee5294de2dfff90e37fac3db2d4a3e4af6716fceb737085"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_sport_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545307,
+      "sha256": "8bb300411a95bf799684862b1c57131174826ce6dd1c44b9b79749bca2fe8d50"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_sport_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 545391,
+      "sha256": "f5069003393b61b83ebdda5af411cf55bbb34bc376fa3b3bcba3e485c1848664"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/match_sport_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 545347,
+      "sha256": "1a9f870b0905515c49027d7e1a2bbffb3310f4ff028d8b110680841627250e16"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545090,
+      "sha256": "2cbb1502439308359b166ed9bf0ed990d77bae1e0363bf6a1b871bb18dcab3b8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 545125,
+      "sha256": "fa1baa7c60bdcd97367f7a91dfed66ebdb8fb19784f24dfe641beac943c39a40"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 545047,
+      "sha256": "d4097c8fb7d6e87875115d4f3b3ccb8f3c79859a0ae9a7c8239033107b848bf9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 545643,
+      "sha256": "502eefea28ed36103340e23cc3a152f7b4b3dc605655dc2254ec6a73a8cb8ca8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 546328,
+      "sha256": "c5eb7d6ec7acc7781259dff1c136493e74a186bc601b17e7a66982642f5fff36"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 545110,
+      "sha256": "f8f7c553e9468616b8f818484e9eb6948b54f69b98e58ed12a5eda876f395cf9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 545053,
+      "sha256": "6cf60be6df6dac9cda5aca6a003ae79e5b91ab9cf4afcfcc6837a382b2c46f44"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 544747,
+      "sha256": "6253c5414943c4dd92682c1c5b5ecab603450aa74c3e866542ff1ac37bb23daa"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 544692,
+      "sha256": "d5d0d64e3310eba02d018a637739d039766b70274a4d2eeda069df65f1e74e2d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 544900,
+      "sha256": "9e705aeab89d652eebb63102ef0ac2f935b3272e7e04857d2c49d7f1c4c5e269"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 546385,
+      "sha256": "75845e82afb3e10146c15d0307df7b08a9631f717a54f94f9e0d9eb30bbbb45a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 545766,
+      "sha256": "8b04c9ebc704a6efbb2a2e5bd058f27ed5503f7fd033f136d47a7fb7f17e5d1b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 544749,
+      "sha256": "398f3eacc4b25ba8b12f06995d32e3e411fdd10b00da6379c7e65c8ec658ec9d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 544848,
+      "sha256": "97ad64cfa8dfdaeab1c4477d6dc219569c60e19cad91babb8e57f69cd51aaa4c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 546623,
+      "sha256": "a09c6800dafa408164e0142627df265addcab8ff399a810586fb285ca51506ac"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 546704,
+      "sha256": "aaea2348ee706cb55545de7d46712b08c7562fbcd55fe80603aba0548a176b35"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 546898,
+      "sha256": "f2a191e51966eb5c2e6d0b73f61d3b79c080d9d478c40dc444be35ca0432eb62"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 547244,
+      "sha256": "f23b94b1771c36c72736717713906c33ad19cae18f98faa0cebde500dbd86c1b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 547618,
+      "sha256": "457b4b8b4677dba860e83b42f2b1798887d55f2f762da94a17dfa06a857f5cbd"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 546991,
+      "sha256": "4cb02e0bf92c4c146eedfb15d83d54b6dc03cc3aebaf845d45e6aac2551aa905"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_animal_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 546887,
+      "sha256": "f812d299efd11d20c4474dcd8871556d59ba87e852e4b6fd959847ddec13d4c5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 547570,
+      "sha256": "646bfd85dfb54fec30752d66f37f9e2c9937ce5a41c0c2ccfb1d8d94b93e5d82"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 547545,
+      "sha256": "d660d3d646156d5494bd5f98e239b1046984deaef8d148da44b5f55d057f5d62"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 547673,
+      "sha256": "cb28aa875dd0993fca55a380a0d882e0986636974e9aee8ae71c7686e16a49d0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 546636,
+      "sha256": "f19955293cdb0815858a69b370b5288463e067cce52fcb707dbdbc0b17c5ea17"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 549814,
+      "sha256": "de392ef7b28e83b5db1cee5ae27e5f9918d350d1269eea13ad17ed28c8fe1840"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 547868,
+      "sha256": "d0e7128b763a06a4e5817d65b0793d2193a0b0dfb2d51b8ba58f49170373755a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 547512,
+      "sha256": "6e3454736efb422898abcd83a11fde2ac393aefdbc890d8170feada51f95d8ec"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 542720,
+      "sha256": "420b71055302eb6a395704137d6487f42e34e56ea15b36fe59a201d30b2b7abe"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 542847,
+      "sha256": "0d9306a9663e3b27ea633576c4668c9a5fdd8bbfdd60a8868ccec911aeeb7341"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 542808,
+      "sha256": "0f03aed769064d2042c32c403ccc4f4ea8c53dce6c66e759172aac59072aff4a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 544941,
+      "sha256": "72bb9a3c99e26456c88c8f9031a55ec734bd79b2c7698e8fa6020c305f81a422"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 544738,
+      "sha256": "b0fb960fa7dd42c7183b37e81dbe5c1e0284da5eee6be801fb85bccd5588a548"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 542584,
+      "sha256": "cd9ab2688b6c9da92e100c410de9d574c382616c1e7c0091e33fb9aec06b88c5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 542731,
+      "sha256": "de06a7ad5d7134c8c392da6e2061bb340bbd662d73abc5c99c209a94afe8676b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 542658,
+      "sha256": "8cc0e95df303ef3ccb5ce7132a89e08107bdb0ab8b4dc5f58d37fbdd1c5b912b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 542782,
+      "sha256": "a2483990401772c14b895d5c10130f9c30953f02a20395f24d7c5fba8c12155a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 542780,
+      "sha256": "780bdcb42af48cfcb14f3cf0e7d5fc34b533272bda5ec986b7650b1ba3fc5168"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 543596,
+      "sha256": "fb3c201323596a2b7309b2543bfc903e34427a3de29d25fc58b18636da24a0b0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 546543,
+      "sha256": "714124a489bc243de4832ac8d1235631fce6bbf39060cccaa1dfd0e357efcca5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 542766,
+      "sha256": "845cdb3173d8815710223dc03dbd90b60642c65071671153a2ac72631d37b04e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/mouse_computer_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 542848,
+      "sha256": "27d792c076c9e18e075ed59b9241d5bfe4b8ef447bda9b7604873106c1fb836a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 543667,
+      "sha256": "eed9939631a583acea5558f4b489031785f3217f0476187cc31d3a0de154ead3"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 543523,
+      "sha256": "090290165895a3a9339d30aa584547fac32e1d00f5c442951922fa2c556175c8"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 543745,
+      "sha256": "c1514f017022cc54d3a5e648ab9545f1022deb832ee5b3d6295619b1db5e5258"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 544795,
+      "sha256": "676e2ce4dc73d3799b1a8104273caa4209fb76de1550de9c876de5da4335d886"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 547576,
+      "sha256": "8853c0be3e855dacd49b426c82923429b42e4f2514e0b7905115bfac35bc907f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543697,
+      "sha256": "38b056001d6b601cb6c4fc5e82912f50e2a881873b98e3b9f5ec816572529e89"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 543711,
+      "sha256": "d7fac99d0c583013885edf4f206d80d253365b03af3304115a76d0eca644bceb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545660,
+      "sha256": "9a31b0462f58ff50b7df2dba5c64661f5238b55e0e2dc7ada27ee12e2395db65"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 545499,
+      "sha256": "3f2ca1593ad1383796be4774b29392e47c689935378b5eae267fc3959b0ae504"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 545484,
+      "sha256": "6fdb059d4bc110a280e908ab5913c7bf5a712cdfba90696c90822a42f244eed2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 545261,
+      "sha256": "3e12acd204cba1523bb631ff578fb188c0baed14a43b12fabed0df5e118c4256"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 545983,
+      "sha256": "e0353817f31435459af35f3c8440f1076e7c234ebf97c495731a241d20818978"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 545661,
+      "sha256": "71b8007c5d791d83a2859ecb79fd8f03efc918909dd04aed93958df922112ecf"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 545559,
+      "sha256": "3162c25944612b9574c8babb782656f7be32afc15813cfbaa1c1c0777ad8c286"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 541872,
+      "sha256": "ceda684ca48d6f62bdf1e15f37d88133d589b0ace5d2da58d0ea7be43a4350cd"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 541913,
+      "sha256": "9a46a2b37e66af0700eae9509b51c1a3a57e4ef9397bedcf086be1b6473ec168"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 541882,
+      "sha256": "c2284d470de39286ffb876033922b2c47ce551caf8e32a9d754ab6c1c4d17b00"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 544619,
+      "sha256": "c3eec8101e35e41e38e985db81807c2f8c8c958e7f579becd2f696b360cfa114"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 547744,
+      "sha256": "c7524fc914f63886236c5a2c87dcad158b7666b3c5adb68309c0e986698a1edc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 541863,
+      "sha256": "518adc779e542dfb147bbde45a7a0a704a8df79972a2a4e63211dbe3eb1a46ed"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_hand_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 542027,
+      "sha256": "5bf7f3e34fac7d299dd61a148b1314c1cc413be960f49e4dfc0d445b927cbf73"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 544725,
+      "sha256": "e0f151afd2ea950d53296910a72784e815d8c2e1407e822a830423fc3fb16b9a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_01__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 544771,
+      "sha256": "e76c546e68b16617d66b34536a0c5608e6441a6d374a844d0e9cb17bc0efc4be"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_01__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 544734,
+      "sha256": "d89279ffd369320247cc1baff744949c7f9f26f0c204ec14e782543dc9a6710d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_01__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 544487,
+      "sha256": "3f94e157bafed7fa758560fef42333964fe3bd01d58351998723d40f06f83929"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_01__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 546547,
+      "sha256": "629897f4f88ec80617143f40dfa1b779ddb0c8214e45938983f3665e2ce2a1dc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 544490,
+      "sha256": "ce3ffa1a4cb87fcfc447a34b2ad330816d112a84eeadcb869bb2ff9c5907f2ff"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 544755,
+      "sha256": "48f74057e2600a6f6a3cb1d105f87579fdbfe785eaddde7d81f971fb361f2863"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545038,
+      "sha256": "b922956acebfd176380902a82b30d30721e62753732dd2169b94c4c42dd23c02"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_02__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 545034,
+      "sha256": "abae5754f259a4e165f450b3f8635200bd0b2c9b6ed7c43f92b4b2f27966791d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_02__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 545102,
+      "sha256": "38373dd06b415a8f8e60282fff4ba1c4e98ffb7372400af75f133e43c0ab0ff2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_02__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 544372,
+      "sha256": "a81c76dc61bf2c75cf21c65041df4c23788cea2128cc331937caba270ab2b302"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_02__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 546718,
+      "sha256": "0f0f3ec2e2666ac234ca20da6d353ebf5148a226105bfc32b12b952579f6a40d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 544811,
+      "sha256": "1cdea522bed3cd6ba537bff87d660d4db60f6e71ec31a8baf0831064b73761fe"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 545634,
+      "sha256": "b2762a6179e708c9eee737184ee549916d204e13f27ed4e9f9e1e04df91f2471"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545040,
+      "sha256": "3845067e2ffac74ce8a2c40c28b27fef5104d4412332f5437285683d15f02966"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_03__fixed_transfer__function_word__L3__a2.0.npz",
+      "bytes": 545093,
+      "sha256": "e484a7018cf12bd84c3e596058db20682f80eda494ca6adfb9f67945e83d1316"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_03__fixed_transfer__function_word__L7__a0.5.npz",
+      "bytes": 544963,
+      "sha256": "1f2da7b1283057d483efe4d2df135face2209844a289b15f09158e213d124f8c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_03__fixed_transfer__readout__L3__a2.0.npz",
+      "bytes": 545617,
+      "sha256": "8e63408bdae93c0c19ac3a6fd7bd7732e02ba2d0951e8952e36871ae26a6e33a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_03__fixed_transfer__readout__L7__a0.5.npz",
+      "bytes": 548651,
+      "sha256": "2b614f049d55939dacb35a263dcb9f60cd26311289635745cda18ce270f110d4"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 545172,
+      "sha256": "e3a4f8e1777747f5bcdf990056ec7b1d2b7911f824551d334c18ac1aa003b941"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/palm_tree_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 544939,
+      "sha256": "ac488482dee1a50a548254566a71e3aa6c3066ddcd604ba1f420db730a1f37d7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_factory_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 541967,
+      "sha256": "618ebd7a4b49746450f60db41c50229e897adda2c7981da89f74acb2cd7d8064"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_factory_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 541808,
+      "sha256": "c96bda3d2f8df401b11098545d7482784482b399000b0b12c0159c493360a3ca"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_factory_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 541889,
+      "sha256": "318e825325704ede6ee66cc5389499ed5ec9313f6d9587341f731763ba6d58ef"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_factory_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 544320,
+      "sha256": "4bcb109f469a06d25334748f0be2564f6ec23f43270e0338c0737b5730846022"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_factory_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 544235,
+      "sha256": "0df1e77a0bd8b645f1c8fd04df75954f3c3cb1a9cf5c71bfc6acc993f9db1058"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_factory_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 544581,
+      "sha256": "1d4b218a2e51896e077fc9ab8042354f1573d90f6ee9d25f47491fbba64b397c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_factory_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 540724,
+      "sha256": "dd490fbb9afe8751699cc2840617ed1c20e5a45ae97ca2824bbdad9d789f7ad0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_factory_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 540627,
+      "sha256": "3eec7074b708dbee5d742cff951718c4285b0b86284639b21f9d170790eb7e02"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_factory_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 540776,
+      "sha256": "9fe52b4c76ce23d27032f9b1fe375c661870be471a3e4795c382b236295b3a52"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_living_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 547183,
+      "sha256": "fc002d905df41e0b9e053a71f7a33f98ba7a08c709e48f4f50e7c5a1cbee74a9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_living_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 546883,
+      "sha256": "d7de5fd90275a11c1b31f471eac7e96e3d73f47b9680753e550d58ef86bbd231"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_living_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 547265,
+      "sha256": "9a5676a2ef7c30d11357b870b9cef43985fd8789f7d9152c1448d761787a08db"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_living_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545952,
+      "sha256": "b82b7393e4084b9c167927077a6586f434da411dbadbc1d9402277e81947d89e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_living_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 545941,
+      "sha256": "5915a558194a603a49c8609451e4727a6fc205dcf59ca66e7a37f1ffce018bf7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_living_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 546100,
+      "sha256": "2bc62bcff191328d47289c6dcdc7a273272d1506b7c51d7cc7c6ad4da0bc8e90"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_living_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 540374,
+      "sha256": "8ca61f51474e1f411906b4c47e3420d0669629691d3da9f5342a920d50d8e05d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_living_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 540277,
+      "sha256": "fdf82013eba6f7a794f399c5fdad81f5784d5abe41875b54faa3560d4e429a78"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/plant_living_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 540102,
+      "sha256": "b5419eb245506918e5481a96087d0b3bc9ecb5efd7b51cbd371fa125053c6be5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_animal_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545359,
+      "sha256": "49066e17cc3f6a784fc4e7c1f6429adb7572993108139773a6052820ee69861d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_animal_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 545393,
+      "sha256": "874ed7d9f03d32d5561b671ce0d52fce668dbba398dbec96a2e3a3fb1608dc88"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_animal_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 545239,
+      "sha256": "f046a9b0f18522c191533a93d859808af4abd6dc8a912e8de3246dc9b4df8190"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_animal_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 546413,
+      "sha256": "39e5a786be5091e555ca129909074a04b9a73b8356ccbc2e40b9854e9a05aebb"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_animal_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 546141,
+      "sha256": "e4685bbfdaf8c31fcd2b8dd92643922957a2ec02c42c9400d9815914e68e3e8d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_animal_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 546501,
+      "sha256": "9c0f1c3f34b4b8b7b80ef1b87b9a7e144c7d4f1272d3ebebff6222b30ae8679c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_animal_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 545425,
+      "sha256": "9f5584d733d520d7d686010e340115a588bf99589a44e2af7793b26827202c42"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_animal_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 545186,
+      "sha256": "ea55af6089b4c8abb3ca21ef9055cb43f843eb740073f181cb891d8489eb85a4"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_animal_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 545377,
+      "sha256": "276e564719988eafb0dc9c900a8a59bc18454653e92d23d457b8d12ea60b7e56"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_stamp_01__baseline__clean__LNone__a1.0.npz",
+      "bytes": 543604,
+      "sha256": "d2f4a95dea13d89b4fddfd93d152e22fed5c875fd697e5483ec2ed93916b3a37"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_stamp_01__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 543564,
+      "sha256": "b09fd42ea0bfe5bfc35cb0153a6dd9887c5bf1cec01219663620d3ed8197d8b5"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_stamp_01__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 543583,
+      "sha256": "c8f7207e9f305d5c43276e918c6676734df8968f3d892eed36a6e63ed391e8a2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_stamp_02__baseline__clean__LNone__a1.0.npz",
+      "bytes": 542412,
+      "sha256": "80c4923d11ee1d991299aa841202cec282766371b0772a0b2d932ef616846340"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_stamp_02__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 542567,
+      "sha256": "c649dee9599d42f399d4f425b05ba0a0fc27501fdeb16b3564f819b239817c33"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_stamp_02__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 542559,
+      "sha256": "05135d760bf8c9a8969407e97b6199b70c87969fa81fd3f4befa76bdc09b83bc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_stamp_03__baseline__clean__LNone__a1.0.npz",
+      "bytes": 546412,
+      "sha256": "45ad4fb550b29024013fccf7aa9b78bcc6985ad01a293dd1e36c1e0ea38a80a7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_stamp_03__fixed_transfer__target__L3__a2.0.npz",
+      "bytes": 546494,
+      "sha256": "150de5c3707e99a6e07bc6333d18ac3710d04f98a340cd1d86aa09f26db9ad87"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/arrays/seal_stamp_03__fixed_transfer__target__L7__a0.5.npz",
+      "bytes": 546416,
+      "sha256": "d9712588a1036f44b2a10e1924190325914273803e69935999be020497dbd4dc"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/audit.log",
+      "bytes": 154,
+      "sha256": "1036dbfc329bbd9079261b8adae8239fa3f12ed88e02261c645a9b57a02bc4d1"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/independent-audit.json",
+      "bytes": 516,
+      "sha256": "b12da06d9ed0f220456a021abc4e3436e37f90b81ab9aab1835c9982d5d6aab7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/results.jsonl",
+      "bytes": 362478,
+      "sha256": "c907bdb18d25acc7d74c0fe7eea832b59d53282a91ab09caba0a7de667958b31"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/run.log",
+      "bytes": 14061,
+      "sha256": "d4841062efd4647f66770db187856020a6982c43e043d52021991550d12d77f9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/runtime.json",
+      "bytes": 2630,
+      "sha256": "d188966621cd74f6d663a1c5b5f60f34f54602767e071cb1ad2bbab63358bad6"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/status.json",
+      "bytes": 125,
+      "sha256": "32f5413c98eac0f892e0b1af9adb2fc2895a805bdaf65397aebda6ec6ad81095"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/taskability.json",
+      "bytes": 4924,
+      "sha256": "e7d64a935f10592797af3d250b5a128bcb7b3364b913a542279c49ebd4d4262e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/technical-arrays/radial__L3__a2.0__prefix0.npz",
+      "bytes": 1092530,
+      "sha256": "a92d5390b33467fca83dd92ebab8b34e60aaca94ead893164d2864c700ecfda1"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/technical-arrays/radial__L3__a2.0__prefix1.npz",
+      "bytes": 1083718,
+      "sha256": "7e41b4120b42f9716258b18fbde39136dec9d285cd34eef265725709839b4708"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/technical-arrays/radial__L7__a0.5__prefix0.npz",
+      "bytes": 1092338,
+      "sha256": "040cb94b074d07d65e3aa393daff75832c195573e14f25d2c660f0551e64ea48"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/technical-arrays/radial__L7__a0.5__prefix1.npz",
+      "bytes": 1083563,
+      "sha256": "c31c22022a5bec55873d7f91af63c67e9b224afa94ad777975c15486d83d68f7"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/technical-arrays/radial__LNone__a1.0__prefix0.npz",
+      "bytes": 1092754,
+      "sha256": "a232b2df919863b201d25f79a44e1d5fc42b1fcae7695f3628628a53524b117b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/technical-arrays/radial__LNone__a1.0__prefix1.npz",
+      "bytes": 1082715,
+      "sha256": "f3760ebd6358b0869cf32566fe20ae24155ee81324b669ae7f2325df4a5623db"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/technical-checks.json",
+      "bytes": 63132,
+      "sha256": "eafc6aad9094befb8a5da4a2689bdf41410bc5ef051187976d05ce0e3208123d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_sentence_transfer_01/technical-checks.jsonl",
+      "bytes": 49183,
+      "sha256": "ff02c86fbf2372e80a7ed8f6d5c19bac095210f3c535c84479b5c159de3c8e05"
+    }
+  ],
+  "notes": [
+    "Existing cases are reused and exposed; this is an extension/replication, not a new independent test set.",
+    "No training, paid API calls or model downloads. Human semantic certification is not run."
+  ]
+}
