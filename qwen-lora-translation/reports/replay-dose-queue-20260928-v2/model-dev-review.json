@@ -1,0 +1,63 @@
+{
+  "utc": "2026-09-28T03:56:46.185566+00:00",
+  "reviewer": "Codex model-assisted review, not human gold",
+  "coverage": "all6 unique new-endpoint syntax-flagged dev items; not full linguistic review of200 rows",
+  "source_sha256": "070c885c30439e50e9b2be36327fd443406ce881cad3a237e4a10b850ce38b7e",
+  "items": [
+    {
+      "segment_id": "EK2-6e7a45c87243d5b30774",
+      "flagged_endpoints": [
+        "random_matched_064",
+        "random_matched_128"
+      ],
+      "note": "随机64/128均省略医生性别代词，但中文已明确以“医生”为主语，属于句法合并，不能仅凭变量计数判为内容错误。变量逐字保留要求仍需项目规范判断。"
+    },
+    {
+      "segment_id": "EK2-455e73ec5f5eeb68192f",
+      "flagged_endpoints": [
+        "random_matched_064",
+        "random_matched_128",
+        "targeted_064",
+        "targeted_128"
+      ],
+      "note": "四个新端点均遗漏[faith|E]概念链接。复杂128使用“改信”，其余使用“转化”；只确认文本和链接差异，不据规则计数宣称人工错误率。"
+    },
+    {
+      "segment_id": "EK2-0d250dfdc5751b0937db",
+      "flagged_endpoints": [
+        "targeted_064",
+        "targeted_128"
+      ],
+      "note": "复杂64/128遗漏[faith|E]；复杂64还省去unless子句中的[state_faith|E]，使条件对象更不清楚。复杂128保留条件对象。"
+    },
+    {
+      "segment_id": "EK2-2a6d37081c7c484bf5c4",
+      "flagged_endpoints": [
+        "random_matched_064",
+        "random_matched_128",
+        "targeted_064",
+        "targeted_128"
+      ],
+      "note": "四个新端点均用明文“宣战”替代[war|E]，语义大体保留，但游戏概念链接未保留。"
+    },
+    {
+      "segment_id": "EK2-70412aad0503e08d3154",
+      "flagged_endpoints": [
+        "random_matched_064",
+        "random_matched_128",
+        "targeted_064",
+        "targeted_128"
+      ],
+      "note": "随机64/128和复杂64把侮辱称谓[finder.Custom('InsultNoun')]换成[yagrum.GetWomanMan]，复杂128换成[yagrum.GetFullNameNoTooltip]，不是正常代词合并。随机128还将“I do not claim to be anything”写成“我不算什么”。短回放未解决此例。"
+    },
+    {
+      "segment_id": "EK2-3c370654aa4e47b28ca6",
+      "flagged_endpoints": [
+        "random_matched_064",
+        "random_matched_128"
+      ],
+      "note": "随机64/128将两次[recipient.GetHerHim]合并一次，中文连续动作可能共用宾语，不按缺一个变量直接认定角色信息丢失。句子流畅度仍需人审。"
+    }
+  ],
+  "human_review": "NOT_RUN"
+}

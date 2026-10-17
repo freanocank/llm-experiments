@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "all-experiment-scores",
+      "title": "各实验分支成绩与比较边界",
+      "queries": [
+        {
+          "id": "verified-score-inventory",
+          "source": {
+            "label": "实验成绩逐条缓存与哈希回读",
+            "files": [
+              {
+                "label": "progress-review-20260924-1500/verified-snapshot.json"
+              },
+              {
+                "label": "progress-review-20260924-1500/all-scores.csv"
+              }
+            ],
+            "filters": [
+              "同一200条开发验证",
+              "按报告和分支独立保留成绩"
+            ],
+            "caveats": [
+              "表中可展示已观察最高点，但C500、D1003的原预定选择不改变。共享资料与无共享资料是不同条件。",
+              "开发集反复使用、每种训练配置只有一个种子，不能据此宣称独立测试已超过DeepSeek。"
+            ],
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "本次实际核对",
+                "detail": "49组成绩完成回读；逐条缓存复算COMET均值及BLEU/chrF，原文、参考和ID一致；清单内363个文件哈希通过。未重评分或调用API。"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "report": "validation-2026-09-22-v2",
+              "arm": "base",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8167802879214286,
+              "BLEU": 37.00481644594096,
+              "chrF": 47.93549191556446
+            },
+            {
+              "report": "validation-2026-09-22-v2",
+              "arm": "sft",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8294137664139271,
+              "BLEU": 41.666115255369554,
+              "chrF": 52.41026872985801
+            },
+            {
+              "report": "validation-2026-09-22-v2",
+              "arm": "deepseek",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8465676185488701,
+              "BLEU": 46.34728957175113,
+              "chrF": 55.410353313145556
+            },
+            {
+              "report": "sft-ablation-2026-09-22",
+              "arm": "rank16",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8251157929003239,
+              "BLEU": 41.30104068287059,
+              "chrF": 52.22114964758935
+            },
+            {
+              "report": "sft-ablation-2026-09-22",
+              "arm": "lr5e6",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8315722849965096,
+              "BLEU": 42.23533311540192,
+              "chrF": 52.70848164754104
+            },
+            {
+              "report": "sft-factorial-20260922",
+              "arm": "rank16_lr5e6",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8300283287465572,
+              "BLEU": 42.34173821207405,
+              "chrF": 52.76394845338219
+            },
+            {
+              "report": "sft-epochs-2026-09-22",
+              "arm": "sft_2",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8249467933177947,
+              "BLEU": 41.66781131474387,
+              "chrF": 52.063806598838525
+            },
+            {
+              "report": "sft-epochs-2026-09-22",
+              "arm": "sft_3",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8188334105908871,
+              "BLEU": 40.61936138711141,
+              "chrF": 51.8695251047268
+            },
+            {
+              "report": "sft-epochs-2026-09-22",
+              "arm": "sft_4",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8087365272641182,
+              "BLEU": 38.65524508861642,
+              "chrF": 50.581568495149476
+            },
+            {
+              "report": "sft-expanded-expanded_fresh-20260923",
+              "arm": "expanded_fresh",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8364238776266575,
+              "BLEU": 43.67480681301615,
+              "chrF": 53.8746412753278
+            },
+            {
+              "report": "sft-expanded-expanded_continue-20260923",
+              "arm": "expanded_continue",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8344624121487141,
+              "BLEU": 44.44966277802241,
+              "chrF": 54.47295280817468
+            },
+            {
+              "report": "sft-expanded-expanded_rank16-20260923",
+              "arm": "expanded_rank16",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8356140021979809,
+              "BLEU": 43.927513121479684,
+              "chrF": 54.0943415852159
+            },
+            {
+              "report": "sft-expanded-expanded_lr1e5-20260923",
+              "arm": "expanded_lr1e5",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8360788550972938,
+              "BLEU": 43.4784045852007,
+              "chrF": 53.891151731472334
+            },
+            {
+              "report": "sft-expanded-expanded_lr2p5e6-20260923",
+              "arm": "expanded_lr2p5e6",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8350630897283554,
+              "BLEU": 43.56617358242722,
+              "chrF": 53.815518715914344
+            },
+            {
+              "report": "sft-expanded-expanded_depth32-20260923",
+              "arm": "expanded_depth32",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8422539111971855,
+              "BLEU": 44.66732754436033,
+              "chrF": 54.70882924903879
+            },
+            {
+              "report": "sft-expanded-expanded_depth32_rank16-20260923",
+              "arm": "expanded_depth32_rank16",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8422349804639816,
+              "BLEU": 45.93586973350746,
+              "chrF": 55.672449326401804
+            },
+            {
+              "report": "sft-expanded-expanded_depth32_lore_ui-20260923",
+              "arm": "expanded_depth32_lore_ui",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.841340560913086,
+              "BLEU": 45.26294853640252,
+              "chrF": 55.01343542529455
+            },
+            {
+              "report": "sft-v2-rank16-resumed-20260924",
+              "arm": "expanded_depth32_lore_ui_rank16",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8456855684518814,
+              "BLEU": 45.528583732540355,
+              "chrF": 55.09614590816885
+            },
+            {
+              "report": "sft-v2-rank32-20260924",
+              "arm": "expanded_depth32_lore_ui_rank32",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8420469541847706,
+              "BLEU": 45.50449407586126,
+              "chrF": 55.35360903493059
+            },
+            {
+              "report": "sft-luna-selection-20260923",
+              "arm": "luna_selection_only",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8403227099776268,
+              "BLEU": 45.1141468983119,
+              "chrF": 54.98419676100661
+            },
+            {
+              "report": "sft-v2-rank16-epochs-20260924",
+              "arm": "epoch_1p0",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8456855684518814,
+              "BLEU": 45.528583732540355,
+              "chrF": 55.09614590816885
+            },
+            {
+              "report": "sft-v2-rank16-epochs-20260924",
+              "arm": "epoch_1p25",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8393494954705238,
+              "BLEU": 44.28384889812209,
+              "chrF": 54.82486835205819
+            },
+            {
+              "report": "sft-v2-rank16-epochs-20260924",
+              "arm": "epoch_1p5",
+              "category": "condition0",
+              "records": 200,
+              "COMET": 0.8399620160460473,
+              "BLEU": 45.086360701682864,
+              "chrF": 55.29120604288199
+            },
+            {
+              "report": "metricx-grpo-c-20260923",
+              "arm": "C",
+              "category": "grpo_preselected",
+              "records": 200,
+              "COMET": 0.8315920814871788,
+              "BLEU": 43.128302355391945,
+              "chrF": 52.761435172565186
+            },
+            {
+              "report": "metricx-grpo-d-20260923",
+              "arm": "D",
+              "category": "grpo_preselected",
+              "records": 200,
+              "COMET": 0.8336532330513,
+              "BLEU": 43.76302562745736,
+              "chrF": 53.82891313297852
+            },
+            {
+              "report": "metricx-grpo-f-20260923",
+              "arm": "F",
+              "category": "grpo_preselected",
+              "records": 200,
+              "COMET": 0.8305260615050792,
+              "BLEU": 42.61542038608509,
+              "chrF": 53.24699501223249
+            },
+            {
+              "report": "metricx-checkpoint-preview-20260923-c1003",
+              "arm": "candidate",
+              "category": "grpo_observed_checkpoint",
+              "records": 200,
+              "COMET": 0.8316653257608414,
+              "BLEU": 43.39426902685974,
+              "chrF": 52.89690336536827
+            },
+            {
+              "report": "metricx-checkpoint-preview-20260923-c250",
+              "arm": "candidate",
+              "category": "grpo_observed_checkpoint",
+              "records": 200,
+              "COMET": 0.8328262433409691,
+              "BLEU": 43.57710372752025,
+              "chrF": 53.06684696545757
+            },
+            {
+              "report": "metricx-checkpoint-preview-20260923-c500",
+              "arm": "candidate",
+              "category": "grpo_observed_checkpoint",
+              "records": 200,
+              "COMET": 0.8315920814871788,
+              "BLEU": 43.128302355391945,
+              "chrF": 52.761435172565186
+            },
+            {
+              "report": "metricx-checkpoint-preview-20260923-c750",
+              "arm": "candidate",
+              "category": "grpo_observed_checkpoint",
+              "records": 200,
+              "COMET": 0.8311010089516639,
+              "BLEU": 43.15981650746176,
+              "chrF": 52.761329584758364
+            },
+            {
+              "report": "metricx-checkpoint-preview-20260923-d250",
+              "arm": "candidate",
+              "category": "grpo_observed_checkpoint",
+              "records": 200,
+              "COMET": 0.8337656493484974,
+              "BLEU": 43.887302200778464,
+              "chrF": 53.71521110753945
+            },
+            {
+              "report": "metricx-checkpoint-preview-20260923-d500",
+              "arm": "candidate",
+              "category": "grpo_observed_checkpoint",
+              "records": 200,
+              "COMET": 0.8331530825793743,
+              "BLEU": 43.41706905219789,
+              "chrF": 53.56892448382128
+            },
+            {
+              "report": "metricx-checkpoint-preview-20260923-d750",
+              "arm": "candidate",
+              "category": "grpo_observed_checkpoint",
+              "records": 200,
+              "COMET": 0.8336505404114724,
+              "BLEU": 43.34261318953712,
+              "chrF": 53.564480873431776
+            },
+            {
+              "report": "metricx-checkpoint-preview-20260923-f250",
+              "arm": "candidate",
+              "category": "grpo_observed_checkpoint",
+              "records": 200,
+              "COMET": 0.8286868833005429,
+              "BLEU": 42.23928234766753,
+              "chrF": 52.66648579662746
+            },
+            {
+              "report": "metricx-checkpoint-preview-20260923-f500",
+              "arm": "candidate",
+              "category": "grpo_observed_checkpoint",
+              "records": 200,
+              "COMET": 0.8288312749564648,
+              "BLEU": 43.08264565474555,
+              "chrF": 53.28737618183581
+            },
+            {
+              "report": "metricx-checkpoint-preview-20260923-f750",
+              "arm": "candidate",
+              "category": "grpo_observed_checkpoint",
+              "records": 200,
+              "COMET": 0.8298181416094303,
+              "BLEU": 42.696572121205264,
+              "chrF": 53.32362088857422
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "A0",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.8167802879214286,
+              "BLEU": 37.00481644594096,
+              "chrF": 47.93549191556446
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "A1",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.8258908659219741,
+              "BLEU": 37.57417261856031,
+              "chrF": 47.17673893806569
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "B0",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.8294137664139271,
+              "BLEU": 41.666115255369554,
+              "chrF": 52.41026872985801
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "B1",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.8298747545480728,
+              "BLEU": 42.563104617001194,
+              "chrF": 53.278490903063854
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "C0",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.8315920814871788,
+              "BLEU": 43.128302355391945,
+              "chrF": 52.761435172565186
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "C1",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.831977473795414,
+              "BLEU": 43.69099151559129,
+              "chrF": 53.0999097117334
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "D0",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.8336532330513,
+              "BLEU": 43.76302562745736,
+              "chrF": 53.82891313297852
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "D1",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.8336480577290059,
+              "BLEU": 43.974017510901966,
+              "chrF": 53.975145532289645
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "E0",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.8471152789890766,
+              "BLEU": 45.99243212102233,
+              "chrF": 54.66194087544694
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "E1",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.8436897452175617,
+              "BLEU": 47.367750752274766,
+              "chrF": 56.08765649009981
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "F0",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.8305260615050792,
+              "BLEU": 42.61542038608509,
+              "chrF": 53.24699501223249
+            },
+            {
+              "report": "shared-assets-valid-20260924",
+              "arm": "F1",
+              "category": "shared_assets_matrix",
+              "records": 200,
+              "COMET": 0.8307753069698811,
+              "BLEU": 43.12419914083531,
+              "chrF": 52.90891396205114
+            },
+            {
+              "report": "deepseek-repeat-scores-20260923",
+              "arm": "deepseek_mean10",
+              "category": "ten_round_mean",
+              "records": 200,
+              "COMET": 0.8462743439972401,
+              "BLEU": 46.52903088768951,
+              "chrF": 55.26335812341712
+            }
+          ],
+          "columns": [
+            "report",
+            "arm",
+            "category",
+            "records",
+            "COMET",
+            "BLEU",
+            "chrF"
+          ],
+          "capturedAt": "2026-09-24T06:58:29.925214+00:00"
+        }
+      ]
+    },
+    {
+      "id": "current-execution-plan",
+      "title": "训练进度及下一项对照",
+      "queries": [
+        {
+          "id": "live-progress-and-plan",
+          "source": {
+            "label": "实际进程、训练日志与登记协议",
+            "files": [
+              {
+                "label": "progress-review-20260924-1500/verified-snapshot.json"
+              },
+              {
+                "label": "docs/15-后续实验计划-20260924.md"
+              },
+              {
+                "label": "configs/sft_v2_low_lr_20260924.json"
+              }
+            ],
+            "caveats": [
+              "低学习率组尚未训练；改善是待检验的假设。未创建定时检测。"
+            ]
+          },
+          "rows": [
+            {
+              "completed_G_groups": 593,
+              "total_G_groups": 1003,
+              "low_lr_state": "WAITING_FOR_G_EXIT_EVENT"
+            }
+          ],
+          "columns": [
+            "completed_G_groups",
+            "total_G_groups",
+            "low_lr_state"
+          ],
+          "capturedAt": "2026-09-24T06:58:29.925214+00:00"
+        }
+      ]
+    }
+  ]
+}

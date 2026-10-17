@@ -1,0 +1,144 @@
+{
+  "created_utc": "2026-09-18T17:52:02.763669+00:00",
+  "expected": 24,
+  "research_question": "Does removing completed demonstration groups change continuation, repeated loops and stopping in the two original translation cases?",
+  "counts": [
+    0,
+    1,
+    8
+  ],
+  "terms": [
+    "craft",
+    "support"
+  ],
+  "models": {
+    "base": {
+      "source": "/workspace/llm-translation-lab/term-sense-interp/results/replication_20260918/runs/qwen7b_base_plain/observations.jsonl",
+      "source_sha256": "3ed002fb3cd261e6ae6587845a7c7884a8898003f5474029504ebbcbac88f12c",
+      "source_run_signature": "304bdba4e6ae5a923d2acb00592dce35ba930dc4f84f475e58503a16bb92ab57",
+      "model_path": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+      "frozen_path": "/workspace/llm-translation-lab/term-sense-interp/results/article_longgen_20260918/frozen/qwen7b_base_plain.jsonl",
+      "frozen_sha256": "e2f11714175ae1e4de9590eca83496cf4e04696c619ecb497a3a991bfee5d13c",
+      "source_model_identity": {
+        "model_config_tokenizer_sha256": {
+          "config.json": "267ce68584c5f24c3b267d934db2de68dd21d1ca677fb78ed809eb60067f7642",
+          "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "weight_file_stats": {
+          "model-00001-of-00004.safetensors": [
+            "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/blobs/b6d4b6e881d17e9235934419b1c17a8bb0f1108579404e0a468a6afdeae6e868",
+            3945441440,
+            1789556231426702953
+          ],
+          "model-00002-of-00004.safetensors": [
+            "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/blobs/687e8d08dc82b5f7d69322f1d8691d49b59db9039b07e7ea71010fb6434d5274",
+            3864726352,
+            1789557258038496725
+          ],
+          "model-00003-of-00004.safetensors": [
+            "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/blobs/32652eb23537597cca8c7a56ec85b5d5f1c7245b16269a904d57e85aa1aff30e",
+            3864726424,
+            1789556811245890127
+          ],
+          "model-00004-of-00004.safetensors": [
+            "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/blobs/b5a2298dddcf228129975a9a271912a9f8dc817957deecde523e3154481ec3fb",
+            3556377672,
+            1789556996994966046
+          ]
+        }
+      }
+    },
+    "instruct": {
+      "source": "/workspace/llm-translation-lab/term-sense-interp/results/replication_20260918/runs/qwen7b_instruct_plain/observations.jsonl",
+      "source_sha256": "e052df44aa5718c0f163113fb74991f9875e8bdbd846cc5251e5cab9aca0f6be",
+      "source_run_signature": "3eaa9a6d0da50eff30463ea307e1ba7f8b711ef85f066f252c19601b36a9fc99",
+      "model_path": "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct",
+      "frozen_path": "/workspace/llm-translation-lab/term-sense-interp/results/article_longgen_20260918/frozen/qwen7b_instruct_plain.jsonl",
+      "frozen_sha256": "f3f501b84449a8e42603f49c34c5500bbc0556ccaa1b8d813bb59a22dc689ca2",
+      "source_model_identity": {
+        "model_config_tokenizer_sha256": {
+          "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "weight_file_stats": {
+          "model-00001-of-00004.safetensors": [
+            "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct/model-00001-of-00004.safetensors",
+            3945441440,
+            1789585460019706618
+          ],
+          "model-00002-of-00004.safetensors": [
+            "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct/model-00002-of-00004.safetensors",
+            3864726352,
+            1789589501105654711
+          ],
+          "model-00003-of-00004.safetensors": [
+            "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct/model-00003-of-00004.safetensors",
+            3864726424,
+            1789595273260747010
+          ],
+          "model-00004-of-00004.safetensors": [
+            "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct/model-00004-of-00004.safetensors",
+            3556377672,
+            1789603871445215422
+          ]
+        }
+      }
+    }
+  },
+  "source_files": {
+    "/workspace/llm-translation-lab/term-sense-interp/results/article_factorial_20260918/long_examples.jsonl": "0a88a488fdae7b10300c93dc45a9a129e17d4c5e5e4d06f0d78d3e95ae841bc2",
+    "/workspace/llm-translation-lab/term-sense-interp/results/article_longgen_20260918/plan.json": "25a6933fe11b8e7d7bf8ca01f04b9da9bd863b48c36f225a21a2224430fcd034"
+  },
+  "frozen_sha256": {
+    "original_8shot.jsonl": "0a88a488fdae7b10300c93dc45a9a129e17d4c5e5e4d06f0d78d3e95ae841bc2",
+    "inputs.jsonl": "702cfe94d29184186b15f1ecb2cc7af764f1c0ca17c88f5a5d55e8595e62a3f9"
+  },
+  "code_sha256": {
+    "prepare.py": "6f9c65bb618b15d52162574b230b9d990bea1a367df2ce5d4587914146ff3162",
+    "run.py": "3a3a52bbecb6679464e7c0e3701e40f9400bc8d9430bce191f163177dfeb5530"
+  },
+  "settings": {
+    "max_new_tokens": 1024,
+    "decoding": "manual greedy raw logits with KV cache",
+    "dtype": "bfloat16",
+    "device": "mps",
+    "num_threads": 4,
+    "common_eos_token_ids": [
+      151643,
+      151645
+    ],
+    "do_sample": false,
+    "repetition_penalty": null,
+    "stop_on_newline": false,
+    "add_special_tokens": false,
+    "no_internal_hooks": true,
+    "no_activation_capture": true
+  },
+  "loop_rule": {
+    "kind": "exact contiguous token block",
+    "min_period": 8,
+    "max_period": 256,
+    "min_repeats": 3,
+    "min_span_tokens": 48,
+    "definition": "At least 3 complete adjacent copies of an identical 8-256 token block, spanning at least 48 generated tokens. Excludes terminal EOS. Report longest matching span and earliest qualifying onset. Separately inspect all complete outputs."
+  },
+  "analysis_limits": [
+    "Two terms, not 24 independent terminology samples.",
+    "Removing groups also changes content, length and absolute positions; this is a nested prompt ablation, not a pure count mechanism isolation.",
+    "Single example fixed to sunset; no claim across all possible single examples.",
+    "Reaching 1024 tokens is right-censoring, not evidence of infinite repetition.",
+    "Extra lines, exact repetition, semantic appropriateness and natural stopping are separate outcomes.",
+    "No layer readouts, activation replacement or mechanistic interpretation in this task."
+  ]
+}

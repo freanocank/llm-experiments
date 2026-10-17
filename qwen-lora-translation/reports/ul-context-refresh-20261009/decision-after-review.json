@@ -1,0 +1,53 @@
+{
+  "status": "NOT_PROMOTED_FULL500_AND_SEMANTIC_REVIEW_COMPLETE",
+  "utc": "2026-10-09T10:56:53.767564+00:00",
+  "primary_control": "error_token_ul61_dpo",
+  "dev_decision": "NO_ENDPOINT_PASSES_DEV_GATE",
+  "decision_frozen_before_regression": true,
+  "target8": {
+    "maintained": 3,
+    "still_wrong": 5,
+    "new_target_fix": 0,
+    "other_partial_improvement": 1
+  },
+  "workbook_headlines": [
+    "不晋级：开发三项均降，未过事前门槛；开发COMET差描述区间全负。",
+    "暴露回归三项也降；三项差区间均跨零。开发与回归均非独立确认。",
+    "8目标：3保持、5仍错、0新增修复；末日句神职字段恢复但已到来仍错。"
+  ],
+  "workbook_notes": [
+    "唯一方向：两处独立UL条件全文用旧UL真实greedy刷新；原61对DPO、88顺序不变。",
+    "原G750起跑；全32层rank16/scale20，LR1e-6/beta0.1/alpha0.1，freshAdam。",
+    "有效batch2，两原始梯度均值后clip1；44更新88曝光，22仅诊断，44固定。",
+    "原译7961/负例7788；6唯一错词token、7局部曝光；UL两VJP共3262序列/3252实际输入。",
+    "比旧UL多4实际UL输入token；全文后缀和长度也改变，非等算力或纯前缀因果。",
+    "所有技术门槛、首步LoRA/Adam及前8正式步精确复现；累计峰值43.955GiB含探针。",
+    "全500原始tokens/停止/score链接/来源SHA独立核验；均EOS，无长度截止、空译或大量动态重复。",
+    "64评测例完整原文/参考/普通61/原UL/刷新UL已读；其他系统缓存保留，不冒充全部重读。",
+    "同27训练侧原文/参考及普通61/局部61/旧UL/新UL全读，不作独立准确率。",
+    "两刷新目标人类、没来得及均仍错。WorldDeadline虚增仍在；神职字段恢复是另一局部改善。",
+    "新条件主体字段遗漏、letters误译信纸、skeleton crew改残兵等负例保留。近义措辞引发大分差也保留。",
+    "不提高alpha或加轮复跑。另登记训练与生成精度路径的零更新诊断，先查机制，不保证突破。"
+  ],
+  "training_side_headline": "27条全读：8目标3保持、5仍错、0新增修复；神职字段局部恢复，非独立准确率。",
+  "semantic_evidence": {
+    "source_backed_improvements": [
+      "EK2-1c70de86ba4cc623a458",
+      "EK2-475b921dd8a966738e7d",
+      "EK2-964d0ce2e934a622d2fc"
+    ],
+    "retained_adverse": [
+      "EK2-0d250dfdc5751b0937db",
+      "EK2-f455a9b8cb34fec781f5",
+      "EK2-25559f333d531b5ce20d"
+    ],
+    "large_metric_changes_are_not_semantic_severity": [
+      "EK2-9e25d825519559d0d4a5",
+      "EK2-71a53471e75b355248bf"
+    ]
+  },
+  "new_training_authorized_but_not_started": true,
+  "next_direction": "Separate preregistered zero-update native-versus-FP32 deployment path diagnostic; not a quality claim.",
+  "independent_confirmation": false,
+  "human_gold": false
+}

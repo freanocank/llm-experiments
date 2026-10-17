@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "id": "qwen-stage-frontier",
+  "queryId": "frozen-stage-scores",
+  "title": "各阶段成绩：越靠右上，两个指标越高",
+  "description": "同一200条开发验证；阶段方案对照，不是连续训练轨迹。",
+  "chart": {
+    "type": "scatter",
+    "x": "BLEU",
+    "y": "COMET",
+    "series": "model",
+    "xLabel": "BLEU（越高越好）",
+    "yLabel": "COMET（越高越好）",
+    "showLegend": true
+  },
+  "rows": [
+    {
+      "model": "未微调",
+      "COMET": 0.8167802879214286,
+      "BLEU": 37.00481644594096,
+      "chrF": 47.93549191556446
+    },
+    {
+      "model": "初次SFT",
+      "COMET": 0.8294137664139271,
+      "BLEU": 41.666115255369554,
+      "chrF": 52.41026872985801
+    },
+    {
+      "model": "较强SFT v1",
+      "COMET": 0.8422349804639816,
+      "BLEU": 45.93586973350746,
+      "chrF": 55.672449326401804
+    },
+    {
+      "model": "较强SFT v2",
+      "COMET": 0.8456855684518814,
+      "BLEU": 45.528583732540355,
+      "chrF": 55.09614590816885
+    },
+    {
+      "model": "较强SFT＋GRPO",
+      "COMET": 0.8488243353366852,
+      "BLEU": 45.287948293491134,
+      "chrF": 55.29709776399546
+    },
+    {
+      "model": "DeepSeek十轮均值",
+      "COMET": 0.8462743439972401,
+      "BLEU": 46.52903088768951,
+      "chrF": 55.26335812341712
+    }
+  ],
+  "columns": [
+    "model",
+    "COMET",
+    "BLEU"
+  ],
+  "height": 390,
+  "source": {
+    "label": "游戏翻译冻结开发验证",
+    "files": [
+      {
+        "label": "G summary.json"
+      },
+      {
+        "label": "G comparison.local.json"
+      },
+      {
+        "label": "v1 rank16 summary.json"
+      },
+      {
+        "label": "DeepSeek ten-round summary.json"
+      }
+    ],
+    "metricDefinitions": [
+      {
+        "name": "COMET",
+        "definition": "同一200条开发验证的wmt22-comet-da逐条得分算术平均。"
+      },
+      {
+        "name": "BLEU",
+        "definition": "同一200条开发验证的corpus BLEU，中文分词、指数平滑。"
+      }
+    ],
+    "filters": [
+      "语言方向：英语至简体中文",
+      "开发验证：200条、21个文本组",
+      "项目术语资料条件：未额外提供"
+    ],
+    "caveats": [
+      "各点是不同实验方案的观测均值，不是同一次训练的连续节点。",
+      "DeepSeek点为十轮均值；本地模型各点是一个训练种子的预定选点。",
+      "开发集已反复用于实验选择，图中不表示独立测试或显著领先。",
+      "SFT v1与v2使用不同的训练数据版本，不能把所有阶段差异归因于同一变量。"
+    ],
+    "executedAt": "2026-09-24T08:25:12.312141+00:00"
+  },
+  "generatedAt": "2026-09-24T08:25:12.312141+00:00"
+}

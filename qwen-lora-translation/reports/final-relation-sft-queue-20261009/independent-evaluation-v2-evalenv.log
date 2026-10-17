@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/audit_final_relation_evaluation_v2_20261009.py", line 50, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/audit_final_relation_evaluation_v2_20261009.py", line 13, in main
+    tok=AutoTokenizer.from_pretrained(c['base_model'],local_files_only=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 1153, in from_pretrained
+    raise ValueError(
+ValueError: Tokenizer class TokenizersBackend does not exist or is not currently imported.

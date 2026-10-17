@@ -1,0 +1,45 @@
+{
+  "actual_generation_records": 52,
+  "main_records": 24,
+  "historical_long_records": 8,
+  "historical_short_records": 20,
+  "distinct_target_terms": 2,
+  "view_records_not_additional_calls": 16,
+  "main_counts": [
+    {
+      "shots": 8,
+      "records": 8,
+      "eos": 3,
+      "capped": 5,
+      "extra_lines": 6,
+      "strict_loop": 6
+    },
+    {
+      "shots": 1,
+      "records": 8,
+      "eos": 3,
+      "capped": 5,
+      "extra_lines": 6,
+      "strict_loop": 5
+    },
+    {
+      "shots": 0,
+      "records": 8,
+      "eos": 5,
+      "capped": 3,
+      "extra_lines": 6,
+      "strict_loop": 6
+    }
+  ],
+  "rule": {
+    "kind": "exact contiguous token block",
+    "min_period": 8,
+    "max_period": 256,
+    "min_repeats": 3,
+    "min_span_tokens": 48,
+    "definition": "At least 3 complete adjacent copies of an identical 8-256 token block, spanning at least 48 generated tokens. Excludes terminal EOS. Report longest matching span and earliest qualifying onset. Separately inspect all complete outputs."
+  },
+  "empty_outputs": 0,
+  "missing_outputs": 0,
+  "scope": "Selected two exact sentences, specified four model/format cells and saved prompt variants; not a census of unrelated project tasks."
+}

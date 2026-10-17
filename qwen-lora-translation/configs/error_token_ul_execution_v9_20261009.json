@@ -1,0 +1,256 @@
+{
+  "created_utc": "2026-10-09T07:33:30.070366+00:00",
+  "status": "PREREGISTERED_NUMERICAL_REPAIR_AFTER_ZERO_UPDATE_FAILURE",
+  "hypothesis": "Lower conditional probability of four explicit wrong token regions under their original deployed-negative histories. Reference-prefix CE and repeated exposure did not improve overall quality; current replay only establishes literal path gaps, not a proven cause.",
+  "scope": "POST_TEST_EXPLORATORY_FIXED61_ERROR_TOKEN_UNLIKELIHOOD_0_1",
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "initializer_selection": "Frozen original seed42 G750, never reselected using exposed regression.",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "dropout": 0,
+  "learning_rate": 1e-06,
+  "optimizer": "Fresh Adam; betas.9/.999,epsilon1e-8,bias correction; only DPO arm",
+  "gradient_clip": 1.0,
+  "batch_size": 2,
+  "seed": 42,
+  "steps": 44,
+  "passes": 2,
+  "checkpoints": [
+    22,
+    44
+  ],
+  "DPO_beta": 0.1,
+  "DPO_label_smoothing": 0,
+  "SFT_auxiliary_loss": "NONE; error-token UL only on four fixed masks",
+  "loss": "L_DPO + 0.1 * mean_t[-log(1-p_theta(rejected_t | original_source_prompt, original_rejected_<t))] at fixed four-item masks; all other pairs use original DPO.",
+  "reference_cache": "Exact frozen original61 differentiable DPO reference; same graph parent probes, zero reference updates.",
+  "technical_probe": [
+    "Complete200 initial native loss reproduces frozenG750.",
+    "OriginalDPO same differentiable reference/log2 and short/long probes.",
+    "alpha0 no-mask/short/long/two-example combined gradient equals original; zero mask does not execute an extra forward.",
+    "All4 UL values agree with independent formula, all496 adapter gradients agree with weighted-CE identity, finite and correct negative logit derivative.",
+    "Two raw example gradient averages agree before clip.",
+    "Save/reload/resetG750+freshAdam/first step all496 LoRA and Adam exact replay."
+  ],
+  "selection": "Fixed44; no point selected using dev/regression; complete dev200 then freeze gate then exposed300.",
+  "training_data": "Original53 dictionaries unchanged, plus8 original project targets against full actual greedy errors; excludes two refreshed negatives.",
+  "max_training_sequence": 1024,
+  "truncation": false,
+  "max_metal_memory_GiB": 16,
+  "inference": "Same frozen source/module/key prompt, native greedy TF32=1,max512; no glossary/extra context.",
+  "regression_prompts": "runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+  "generation_run": "runs/2026-10-09_error_token_ul_generation_v9_01",
+  "evaluation": {
+    "dev_rows": 200,
+    "exposed_regression_rows": 300,
+    "quality": [
+      "full COMET",
+      "corpus BLEU zh",
+      "chrF"
+    ],
+    "primary_contrast": "error_token_ul61_dpo minus deployment61_dpo; prior controls including span_anchor61 reused",
+    "COMET_overflow": "Keep whole raw text and all candidates. Stop new scoring/queue on any new over-capacity candidate; repair scoring ability in a separately versioned attempt before making a full COMET claim. Do not truncate, omit or invent scores.",
+    "dev_gate": "Full COMET;zero caps/empty/large dynamic repetitions;COMET and BLEU points >= G_parent;syntax-review candidates <= parent. Candidate flags are not human error accuracy.",
+    "regression_reselection": false,
+    "DeepSeek": "Reuse ten frozen rounds with uncertainty; no API calls."
+  },
+  "numerical_policy": {
+    "training_floating_dtype": "float32",
+    "training_MLX_ENABLE_TF32": "0",
+    "reference_path": "Exact same differentiable shared DPO value_and_grad graph, auxiliary chosen/rejected logps; no forward-only cache.",
+    "base_quantization": "packed4bit unchanged",
+    "evaluation": "separate serial native precision TF32=1",
+    "initial_loss_log2_absolute_tolerance": 1e-05,
+    "initial_gradient_identity_absolute_tolerance": 1e-05,
+    "UL_normalization": "NumPy float64 host vocabulary rows, FP32 full-model pullback",
+    "UL_forward_point": "Two same-shape nonzero VJP calls; initial derivative discarded; full logits exactly equal"
+  },
+  "limitations": [
+    "Lowering one wrong phrase may simply select another error or omission.",
+    "Whole native tokens may carry adjacent harmless characters; record boundary and check regression.",
+    "Four masked cases chosen for source-grounded local contradiction, not scalar rank or probability; not comprehensive semantic coverage.",
+    "Teacher-forced training FP32 graph differs from native generation; report both, do not claim exact training/inference logits.",
+    "Real authorized text only. Preserve original complete dictionaries/tokens/prompts/references. No downloads/API expense. Challenge bodies sealed. Dev/regression exposed, no independent superiority claim."
+  ],
+  "references": [
+    {
+      "title": "Neural Text Generation with Unlikelihood Training",
+      "url": "https://arxiv.org/abs/1908.04319",
+      "read_utc": "2026-10-09T06:45:28.926410+00:00",
+      "basis": "equations3and7,negative-candidate objective",
+      "adaptation": "Our DPO plus manually source-checked semantic-error masks is not their repetition-focused experiment or an EAMT reward reproduction."
+    }
+  ],
+  "arms": {
+    "dpo": {
+      "run": "runs/2026-10-09_error_token_ul_dpo_v9_01",
+      "package": "data/prepared/ek2-deployment-errors-round2-v2-20261008",
+      "initial_loss_reference_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "pairs": 61,
+      "legacy_pairs": 53,
+      "new_pairs": 8,
+      "training_groups": 32,
+      "steps": 44,
+      "examples_seen": 88,
+      "effective_batch_size": 2,
+      "chosen_tokens_total": 7961,
+      "rejected_tokens_total": 7788,
+      "chosen_tokens_per_unique_pass": 5505,
+      "rejected_tokens_per_unique_pass": 5384,
+      "max_complete_sequence": 638,
+      "exposure_origins": {
+        "legacy44": 65,
+        "deployment_greedy9": 13,
+        "deployment_round2_greedy8": 10
+      },
+      "exposure_cohorts": {
+        "original53": 78,
+        "round2_new8": 10
+      },
+      "frequency_counts": {
+        "2": 27,
+        "1": 34
+      },
+      "effective_exposure_passes": 1.4426229508196722
+    }
+  },
+  "frozen_data": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/canonical/train_sft.jsonl",
+      "sha256": "7cf73c1cc6b32ad99328bfc08cbcc4578a9ea9666c6e69089b5f8f49751d5b45",
+      "bytes": 180851
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "bytes": 483903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/preference-pairs.json",
+      "sha256": "93441206ef84afb2c2b2c40447061df72b557af184fa448e3cf03e59fc9e45ef",
+      "bytes": 673139
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "bytes": 1222
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/selection.json",
+      "sha256": "7deccf49071fcad81d4abc7c7bde0b6922980165ec9d9e4ca039cb0758b0f205",
+      "bytes": 2709
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/training/sft/train.jsonl",
+      "sha256": "87d7734abbd96ebf2d4cca2629c481382ef2e36dc4ba9da8ba2012686f2ef199",
+      "bytes": 81991
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/training/sft/valid.jsonl",
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad",
+      "bytes": 173375
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/training-order.json",
+      "sha256": "32697011e3a84f6cbf038fdae85cd55406086708fe103d4d75fb31e8c651fbfd",
+      "bytes": 9270
+    }
+  ],
+  "micro_batch_size": 1,
+  "gradient_accumulation": 2,
+  "reference_cache_source": "runs/2026-10-08_deployment_round2_dpo_v2_01/inputs/reference-logps.json",
+  "reference_cache_sha256": "cf2ddfba248530c0edcc6a05815f88e946cb477623daa57fb81a52ab57c35149",
+  "gradient_accumulation_probe": {
+    "groups": "first two pairs; first pair plus longest complete sequence",
+    "max_absolute_difference": 1e-05,
+    "max_relative_L2": 1e-05,
+    "max_loss_difference": 0.0001,
+    "formal_updates_before_pass": 0,
+    "failure_policy": "retain full inputs and all raw/direct tensors; stop; do not relax tolerance"
+  },
+  "exposure_budget": 88,
+  "paired_control": {
+    "report": "reports/deployment-round2-v2-20261008",
+    "arm": "deployment61_dpo",
+    "run": "runs/2026-10-08_deployment_round2_dpo_v2_01",
+    "evidence": "Identical61 pairs and88 order; fixed four original-rejected-token masks add alpha0.1 unlikelihood; unequal extra compute"
+  },
+  "generated_arms": [
+    "dpo"
+  ],
+  "result_key": "error_token_ul61_dpo",
+  "expected_single_probe_count": 4,
+  "expected_accumulation_probe_count": 3,
+  "focus_masks": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-token-ul-v2-queue-20261009/focus-mask.json",
+    "sha256": "0de35551821c62e530a7421f2a0c809253dd4feb04a6e7947b068823ba47bb2d"
+  },
+  "preregistered_protocol": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/error_token_ul_v9_20261009.json",
+    "sha256": "bedf2e19daa8b5df8098151b830ecf6951bfc48a0dd189690a7f31da9a760fb2",
+    "bytes": 12101
+  },
+  "gradient": "Differentiate full DPO and full-negative-context local UL separately. Add raw component gradients, average two examples, then one global clip1.",
+  "training_order": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-08_deployment_round2_dpo_v2_01/inputs/training_order.json",
+    "sha256": "5f542b9872752cc4408d397dbf71dcb0df9308844c0d22ab45dac0fdf3476278"
+  },
+  "focus_supervised_token_exposures": 7,
+  "focus_example_exposures": 5,
+  "unique_focus_tokens": 6,
+  "local_alpha": 0.1,
+  "budget": {
+    "pairs": 61,
+    "steps": 44,
+    "exposures": 88,
+    "chosen": 7961,
+    "rejected": 7788,
+    "unique_local_items": 4,
+    "unique_local_tokens": 6,
+    "local_item_exposures": 5,
+    "local_token_exposures": 7,
+    "extra_serialized_tokens": 1629,
+    "extra_actual_model_input_tokens": 1624,
+    "masked_item_exposure_counts": {
+      "EK2-03729e49d96060c364d8": 2,
+      "EK2-964d0ce2e934a622d2fc": 1,
+      "EK2-5428d2afd1ece137c39f": 1,
+      "EK2-25559f333d531b5ce20d": 1
+    },
+    "extra_seed_vjp_serialized_tokens": 1629,
+    "extra_seed_vjp_actual_model_input_tokens": 1624,
+    "total_UL_full_serialized_tokens": 3258,
+    "total_UL_actual_model_input_tokens": 3248
+  },
+  "extra_full_rejected_forward_backward_input_tokens": 1629,
+  "numerical_repair": {
+    "scientific_parent": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/error_token_ul_v2_20261009.json",
+      "sha256": "d7e551bcc14d70c9d0da44d183922ef272d0855a2f314be1365590ddf982260a",
+      "bytes": 10024
+    },
+    "failed_v2": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-token-ul-v2-queue-20261009/technical-failure-receipt.json",
+      "sha256": "59f6a7578dde9244ed7cb984d47d3e5b10d235c89247c2a6869574f2619f7d9d",
+      "bytes": 9002
+    },
+    "four_case_diagnostic": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-token-ul-cpu64-v9-20261009/summary.json",
+      "sha256": "1db76f19145b6b1b1cd4525a2bf7b29128b056d89626695df8d175fc058a1d0b",
+      "bytes": 1115
+    },
+    "reason": "Direct float32/MLX CPU64 UL-vs-weighted-CE derivative graphs exceed fixed absolute1e-5; forward-only point differs from VJP point.",
+    "implementation": "Same-graph nonzero-seed VJP obtains full FP32 selected logits; discard its gradients. NumPy float64 full-vocabulary logsumexp difference and analytic UL cotangent. Second same-graph MLX VJP yields UL gradient; exact point equality every time. Independent weighted-CE cotangent and coordinate finite differences checked, no clipping. Mathematical objective unchanged.",
+    "parameters_and_DPO": "Original float32 TF32=0, quant4bit unchanged",
+    "cost": "One extra discarded full VJP per masked exposure beyond v2 plan; no extra optimizer step or data exposure.",
+    "tolerances_unchanged": true,
+    "prior_formal_updates": 0,
+    "same_61_full_dictionaries_and88_order": true
+  },
+  "numeric_evidence_directory": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-09_error_token_ul_dpo_v9_01/outputs/numeric-point-failures",
+  "extra_discarded_vjp_input_tokens": 1624
+}

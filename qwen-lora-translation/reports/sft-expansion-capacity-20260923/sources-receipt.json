@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "sft-capacity-tiers",
+      "title": "现有冻结语料能扩充到多少？",
+      "queries": [{
+        "id": "reserve-capacity-calculation",
+        "source": {
+          "label": "EK2 冻结切分与 reserve 筛选记录",
+          "files": [
+            {"label": "data/prepared/ek2-real-v0.1/summary.json"},
+            {"label": "data/prepared/ek2-expanded-sft-v2-lore-ui/selection_decisions.jsonl"},
+            {"label": "reports/sft-expansion-capacity-20260923/capacity.json"},
+            {"label": "scripts/analyze_sft_expansion_capacity.py"}
+          ],
+          "metricDefinitions": [{"label": "容量", "definition": "容量是保留当前冻结验证、测试、挑战集及独立 GRPO 训练集后，按不同质量筛选口径可纳入 SFT 的条目数。"}],
+          "caveats": ["10,261 条理论上限会纳入 QE 疑似错误和重复／抽查问题条目，不能直接作为训练集。"],
+          "evidenceFlow": [{"kind": "source", "title": "逐条核算", "detail": "当前 v2 6,928 条；只因组上限落选且通过原筛查的 reserve 1,011 条；当前筛查下无组上限可达 7,939 条。"}]
+        },
+        "sourceRoles": [
+          {"kind": "file", "label": "reports/sft-expansion-capacity-20260923/capacity.json", "role": "保存来源哈希、每档计算与余量分布。"},
+          {"kind": "file", "label": "scripts/analyze_sft_expansion_capacity.py", "role": "可复跑的容量核算。"}
+        ],
+        "columns": ["口径", "总条数", "较当前新增"],
+        "rows": [
+          {"口径": "当前 v2", "总条数": 6928, "较当前新增": 0},
+          {"口径": "同筛选、无分组上限", "总条数": 7939, "较当前新增": 1011},
+          {"口径": "结构合格 reserve 全收", "总条数": 10261, "较当前新增": 3333},
+          {"口径": "再挪用 GRPO 训练集", "总条数": 11264, "较当前新增": 4336}
+        ],
+        "methods": [{"language": "calculation", "code": "6,928 + 1,011 = 7,939\n1,006 原 SFT + 9,255 reserve = 10,261\n10,261 + 1,003 GRPO = 11,264"}]
+      }]
+    },
+    {
+      "id": "overfitting-evidence",
+      "title": "过拟合风险有哪些已观察到的证据？",
+      "queries": [{
+        "id": "group-concentration-and-epochs",
+        "source": {
+          "label": "扩充余量与四轮纯 SFT 验证",
+          "files": [
+            {"label": "reports/sft-expansion-capacity-20260923/capacity.json"},
+            {"label": "reports/sft-epochs-2026-09-22/summary.json"}
+          ],
+          "metricDefinitions": [
+            {"label": "分组集中", "definition": "剩余 1,011 条已通过原筛选的句子只来自 12 个已有分组；前四组贡献 752 条。"},
+            {"label": "验证退步", "definition": "小数据连续四轮 SFT 在同一 200 条开发集上的验证 loss、COMET 与 BLEU 变化。"}
+          ],
+          "caveats": ["四轮实验使用 1,006 条与不同训练配置，不能据此推断 7,939 条一轮训练的过拟合概率。", "同一开发集已用于多次模型选择；最终质量需要独立测试集确认。"],
+          "evidenceFlow": [{"kind": "source", "title": "已观测趋势", "detail": "第 1 到第 4 轮训练 loss 下降，但验证 loss 从 1.3442 升至 1.7703，COMET 从 0.8294 降至 0.8087。"}]
+        },
+        "sourceRoles": [
+          {"kind": "file", "label": "reports/sft-expansion-capacity-20260923/capacity.json", "role": "新增样本的分组集中度与轮数数据快照。"},
+          {"kind": "file", "label": "reports/sft-epochs-2026-09-22/summary.json", "role": "四轮训练与开发集指标原始汇总。"}
+        ],
+        "columns": ["轮数", "训练 loss", "验证 loss", "COMET", "BLEU"],
+        "rows": [
+          {"轮数": 1, "训练 loss": 1.2987, "验证 loss": 1.3442, "COMET": 0.8294, "BLEU": 41.67},
+          {"轮数": 4, "训练 loss": 0.4460, "验证 loss": 1.7703, "COMET": 0.8087, "BLEU": 38.66}
+        ]
+      }]
+    }
+  ]
+}

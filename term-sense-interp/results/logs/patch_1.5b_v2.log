@@ -1,0 +1,40 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 231/338 [00:00<00:00, 2282.31it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2381.72it/s]
+Loaded pretrained model Qwen/Qwen2.5-1.5B into HookedTransformer
+[qwen2.5-1.5b] 同位干预 patching | 层=[0, 4, 8, 12, 16, 20, 24, 27] | 术语数=48
+[qwen2.5-1.5b] 受体=cond4_frame_everyday  供体=cond5_frame_gaming
+[qwen2.5-1.5b] 5/48  35s
+[qwen2.5-1.5b] 落盘 batch_000.jsonl（192 行）
+[qwen2.5-1.5b] 10/48  70s
+  跳过 flash：两义项首 token 相同，读数不可用
+[qwen2.5-1.5b] 落盘 batch_001.jsonl（192 行）
+[qwen2.5-1.5b] 15/48  98s
+[qwen2.5-1.5b] 落盘 batch_002.jsonl（192 行）
+[qwen2.5-1.5b] 20/48  134s
+[qwen2.5-1.5b] 25/48  169s
+[qwen2.5-1.5b] 落盘 batch_003.jsonl（192 行）
+[qwen2.5-1.5b] 30/48  206s
+[qwen2.5-1.5b] 落盘 batch_004.jsonl（192 行）
+  跳过 skip：两义项首 token 相同，读数不可用
+[qwen2.5-1.5b] 35/48  234s
+[qwen2.5-1.5b] 落盘 batch_005.jsonl（192 行）
+[qwen2.5-1.5b] 40/48  271s
+[qwen2.5-1.5b] 落盘 batch_006.jsonl（192 行）
+[qwen2.5-1.5b] 45/48  308s
+[qwen2.5-1.5b] 48/48  330s
+[qwen2.5-1.5b] 落盘 batch_007.jsonl（128 行）
+[qwen2.5-1.5b] 合写出 results/patching/qwen2.5-1.5b.jsonl  行数=1472
+
+原始位移（干预后边际的变化，nats；越正越偏游戏义）
+   层        真移植        随机       跨术语        置零
+   0      -0.39      2.18      3.66      2.30
+   4      -0.78      2.92      2.30      2.30
+   8       0.33      3.00      2.18      2.30
+  12       1.19      1.55      2.33      2.30
+  16       1.40      2.77      2.29      2.30
+  20       1.02      3.16      2.04      2.30
+  24      -0.63      0.94      2.02      2.30
+  27       0.94      1.62      2.45      2.30
+
+最后一层：真移植 +0.94 vs 三个对照平均 +2.12 → 差 -1.18 nats
+⚠️ 真移植和对照分不开：本模型/本设置下没有可检出的因果效应

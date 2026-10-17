@@ -1,0 +1,95 @@
+[exp219] 复用 1344 条 term_pos（来自 exp219.jsonl）
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:54,  2.94it/s]Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 627.97it/s]Loading weights:  99%|█████████▉| 336/338 [00:00<00:00, 629.39it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 531.58it/s]
+Loaded pretrained model Qwen/Qwen2.5-1.5B into HookedTransformer
+[exp219] 同位干预 patching | 层=[0, 4, 8, 12, 16, 20, 24, 27] | 术语数=224
+[exp219] 受体=cond4_frame_everyday  供体=cond5_frame_gaming
+[exp219] 5/224  37s
+[exp219] 落盘 batch_000.jsonl（256 行）
+[exp219] 10/224  72s
+[exp219] 15/224  118s
+[exp219] 落盘 batch_001.jsonl（256 行）
+[exp219] 20/224  179s
+[exp219] 落盘 batch_002.jsonl（256 行）
+[exp219] 25/224  244s
+[exp219] 30/224  309s
+[exp219] 落盘 batch_003.jsonl（256 行）
+[exp219] 35/224  375s
+[exp219] 40/224  440s
+[exp219] 落盘 batch_004.jsonl（256 行）
+[exp219] 45/224  504s
+[exp219] 落盘 batch_005.jsonl（256 行）
+[exp219] 50/224  569s
+  跳过 drop：两义项首 token 相同，读数不可用
+[exp219] 落盘 batch_006.jsonl（256 行）
+[exp219] 60/224  684s
+[exp219] 65/224  744s
+[exp219] 落盘 batch_007.jsonl（256 行）
+  跳过 flash：两义项首 token 相同，读数不可用
+[exp219] 70/224  791s
+[exp219] 落盘 batch_008.jsonl（256 行）
+[exp219] 75/224  840s
+[exp219] 80/224  902s
+[exp219] 落盘 batch_009.jsonl（256 行）
+[exp219] 85/224  992s
+[exp219] 90/224  1078s
+[exp219] 落盘 batch_010.jsonl（256 行）
+[exp219] 95/224  1161s
+[exp219] 落盘 batch_011.jsonl（256 行）
+[exp219] 100/224  1245s
+[exp219] 105/224  1322s
+[exp219] 落盘 batch_012.jsonl（256 行）
+[exp219] 110/224  1399s
+[exp219] 落盘 batch_013.jsonl（256 行）
+[exp219] 115/224  1443s
+[exp219] 120/224  1503s
+[exp219] 落盘 batch_014.jsonl（256 行）
+[exp219] 125/224  1563s
+[exp219] 130/224  1622s
+[exp219] 落盘 batch_015.jsonl（256 行）
+[exp219] 135/224  1680s
+[exp219] 落盘 batch_016.jsonl（256 行）
+[exp219] 140/224  1739s
+[exp219] 145/224  1799s
+[exp219] 落盘 batch_017.jsonl（256 行）
+[exp219] 150/224  1857s
+[exp219] 落盘 batch_018.jsonl（256 行）
+[exp219] 155/224  1916s
+[exp219] 160/224  1975s
+[exp219] 落盘 batch_019.jsonl（256 行）
+[exp219] 165/224  2033s
+[exp219] 170/224  2092s
+[exp219] 落盘 batch_020.jsonl（256 行）
+  跳过 skip：两义项首 token 相同，读数不可用
+[exp219] 175/224  2139s
+[exp219] 落盘 batch_021.jsonl（256 行）
+[exp219] 180/224  2190s
+[exp219] 185/224  2226s
+[exp219] 落盘 batch_022.jsonl（256 行）
+[exp219] 190/224  2262s
+[exp219] 195/224  2299s
+[exp219] 落盘 batch_023.jsonl（256 行）
+[exp219] 200/224  2335s
+[exp219] 落盘 batch_024.jsonl（256 行）
+[exp219] 205/224  2371s
+[exp219] 210/224  2407s
+[exp219] 落盘 batch_025.jsonl（256 行）
+[exp219] 215/224  2443s
+[exp219] 落盘 batch_026.jsonl（256 行）
+[exp219] 220/224  2480s
+[exp219] 224/224  2509s
+[exp219] 落盘 batch_027.jsonl（160 行）
+[exp219] 合写出 results/patching/exp219.jsonl  行数=7072
+
+原始位移（干预后边际的变化，nats；越正越偏游戏义）
+   层        真移植        随机       跨术语        置零
+   0      -0.00      2.55      2.86      2.24
+   4      -0.01      2.34      2.72      3.75
+   8      -0.01      2.74      2.71      2.65
+  12      -0.04      3.64      2.99      4.78
+  16       0.21      5.21      2.62      4.92
+  20       0.85      5.38      3.99      5.52
+  24       1.46      5.99      5.43      4.83
+  27       1.49      6.33      6.48      5.77
+
+最后一层：真移植 +1.49 vs 三个对照平均 +6.19 → 差 -4.70 nats
+⚠️ 真移植和对照分不开：本模型/本设置下没有可检出的因果效应

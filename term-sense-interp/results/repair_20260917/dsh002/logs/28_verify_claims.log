@@ -1,0 +1,47 @@
+==============================================================================
+A. 两条旧规则的真实触发样例（它们在不同脚本里，不能互相举证）
+==============================================================================
+  A1 共享单字规则（21_freegen 备份）：15b 上仅有 393 行 是**只**靠它命中的，旧判 {'everyday': 312, 'gaming': 81}
+     anchor     输出='锚' 日常='船锚' 游戏='守点' 旧判=everyday 新判=needs_review
+     bait       输出='诱饵' 日常='鱼饵' 游戏='诱敌' 旧判=everyday 新判=needs_review
+     bank       输出='存钱' 日常='银行' 游戏='存资源' 旧判=gaming 新判=needs_review
+     block      输出='阻挡' 日常='阻挡' 游戏='格挡' 旧判=everyday 新判=exact_everyday_candidate
+     玩具样例：
+       '药水'       候选(水壶/药水) → 共享字规则=gaming 子串规则={'gen_hits_everyday': False, 'gen_hits_gaming': True} 新=exact_gaming_candidate
+       '不是药水'     候选(水壶/药水) → 共享字规则=gaming 子串规则={'gen_hits_everyday': False, 'gen_hits_gaming': True} 新=needs_review
+       '一个水壶'     候选(水壶/药水) → 共享字规则=everyday 子串规则={'gen_hits_everyday': True, 'gen_hits_gaming': False} 新=needs_review
+       '我不知道'     候选(水壶/药水) → 共享字规则=third 子串规则={'gen_hits_everyday': False, 'gen_hits_gaming': False} 新=needs_review
+  A2 双向子串规则（16_wordlevel 备份）：真实触发 2438 条，其中纯子串（前缀/共享字都解释不了）1 条
+     wordlevel_exp224-7b.jsonl    ace        gen='王牌\n\nace\n翻译成' 日常='王牌' 游戏='一人团灭' 旧wordlevel={'gen_hits_everyday': True, 'gen_hits_gaming': False} 新=exact_everyday_candidate
+     wordlevel_exp224-7b.jsonl    ace        gen='王牌\nThe car was a' 日常='王牌' 游戏='一人团灭' 旧wordlevel={'gen_hits_everyday': True, 'gen_hits_gaming': False} 新=exact_everyday_candidate
+     wordlevel_exp224-7b.jsonl    ace        gen='一人团灭\nThe ace' 日常='王牌' 游戏='一人团灭' 旧wordlevel={'gen_hits_everyday': False, 'gen_hits_gaming': True} 新=exact_gaming_candidate
+     wordlevel_exp224-7b.jsonl    ace        gen='王牌\nThe ace came out' 日常='王牌' 游戏='一人团灭' 旧wordlevel={'gen_hits_everyday': True, 'gen_hits_gaming': False} 新=exact_everyday_candidate
+
+==============================================================================
+B. 15b 自由生成 literal-v2 真实分布（分母必须写出来）
+==============================================================================
+  n=1653  {'exact_everyday_candidate': 650, 'exact_gaming_candidate': 249, 'needs_review': 690, 'no_chinese': 64}
+  标签求和=1653 =n? True
+  与任一候选字面一致=899（54.4%）  needs_review=690（41.7%）
+
+==============================================================================
+C. item 方差：真正的 bug 是'多除一次'
+==============================================================================
+  玩具：a=[4], b=[6] → 合并平均 5；旧代码 2.5
+  n=79  mean(d1)=3.7945  mean(d2)=3.7692
+  正确效应量=3.7818  旧代码=1.8909
+  item_sd=2.5364  正确比值=0.6707  旧比值=1.3414
+  两句同向=65/79
+
+==============================================================================
+D. cond6 vs cond7：到底差什么（哪些说法没有证据）
+==============================================================================
+  配对单元=149  cond6 同时含两个候选=149  cond7 一个完整候选都不含=149
+  字符数差（cond6−cond7）均值=-1.7 sd=3.3  cond6 更长 38 / 更短 96（同一句=149）
+  cond7 含日常候选首 token：4/149；含游戏候选首 token：25/149；含任一：29/149
+    - both_candidates_in_cond6: 有证据（本脚本实测）
+    - cond7_excludes_whole_candidates: 有证据（本脚本实测）
+    - cond6_longer_than_cond7: 无证据：字符数均值差 -1.7 字符，96/149 的单元 cond6 反而更短
+    - cond7_excludes_word_level_hints: 不成立：cond7 仍可能含所测候选的首 token
+
+写出 /workspace/term-sense-interp/results/repair_20260917/dsh002/evidence/claim_recheck.json

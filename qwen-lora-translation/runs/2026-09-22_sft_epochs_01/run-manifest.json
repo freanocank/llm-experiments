@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "run_id": "2026-09-22_sft_epochs_01",
+  "created_utc": "2026-09-22T06:35:04.516627+00:00",
+  "status": "complete",
+  "validation_status": "MATCHED_SFT_EPOCH_COMPARISON_COMPLETE_VALIDATION_ONLY",
+  "question": "Compare 1, 2, 3 and 4 pure SFT epochs on the same real corpus, preserve original epoch 1 and reconstruct its optimizer state by exact replay.",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies_file": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/environment.lock.txt"
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "same original MLX affine 4-bit; LoRA float32",
+    "device": "Apple Metal GPU"
+  },
+  "generation": {
+    "do_sample": null,
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": null,
+    "eos_token_ids": null,
+    "other_stop_rules": null,
+    "postprocessing": null
+  },
+  "command": "/home/researcher/venvs/mlx-vlm/bin/python scripts/run_sft_epochs.py --run-dir runs/2026-09-22_sft_epochs_01",
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/adapter_modules.json",
+      "bytes": 29858,
+      "sha256": "18e86b77f4405c3666ab89093bb84d24444c04dccf68aa01ccd61c4770d3269c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/config.json",
+      "bytes": 3115,
+      "sha256": "6029e0e1972d8325df5b71846ce36f6bdbd9aad40f3eece228be98b37443ec27"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/corpus_rules.py",
+      "bytes": 13566,
+      "sha256": "2171fe84c67f5c2c7d233b71c332151d4bfef402e7d857e88d67b86f8a666a3b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/environment.lock.txt",
+      "bytes": 1215,
+      "sha256": "73c646842eaa969872ef7d7d899ff5563a1db941a25e6a72d902758f4e2e3b82"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/evaluation.lock.txt",
+      "bytes": 996,
+      "sha256": "066d6a4e4dd220d97fdf293e3db6f0f2ab3ca36164af5f6f77c2ee8b3f4e693c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/frozen_protocol.json",
+      "bytes": 2942,
+      "sha256": "34f537003a0eb38fec61b9e32fa81b2cf8993be3641268a9632f161a58de5b89"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/grpo_client.py",
+      "bytes": 1683,
+      "sha256": "5d2e7d5cbca242d896ef050a072645321bfda5959ca0fd8578a9641321a9b59d"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/grpo_reward_worker.py",
+      "bytes": 4848,
+      "sha256": "175f2fa92198a5105ee9fd6ca07fcc4960938eefb7bcc9f4f5ab0adc464478e9"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/grpo_rewards.py",
+      "bytes": 2581,
+      "sha256": "06445b82a16c737a00a9312dca6b461ad8166ea8add4d2a16ef621e5309c7a76"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/machine.local.json",
+      "bytes": 226,
+      "sha256": "32c450b994a3fc9aa51ec90418ad59118e793363eabd6fa5bcb631af7c2de16e"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/mlx_vlm_source.zip",
+      "bytes": 2820075,
+      "sha256": "ae3ef8a9e672089fcc0063ef0b505a4af565da27b0a89b9ae32b9e838ad4e4ff"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/run_ek2_sft.py",
+      "bytes": 15434,
+      "sha256": "a89af882392018c28d91e49dc8b0688e468843cf1b0370127600c47924106b31"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/run_sft_epochs.py",
+      "bytes": 12830,
+      "sha256": "4578afb96c7be149e8bc411fb68786162db4e93b9ccc7c0b160f7a2c3002dd28"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/run_valid_comparison.py",
+      "bytes": 8333,
+      "sha256": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/runtime_source_manifest.json",
+      "bytes": 188372,
+      "sha256": "c62228d2316616481053fa41002a2e6bc743a563ecec735d09c0b1796aa75986"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/inputs/training_orders.json",
+      "bytes": 136885,
+      "sha256": "bbb15b9f723c14ae7c5820373c5fc9e5d97e934bdea7a359e73811901b268f06"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/epoch_01_translations.local.jsonl",
+      "bytes": 132815,
+      "sha256": "e3c075a19bcc6395d54dff0bfac6c7069e21bb0fc5a605238956bf2a3a6518f1"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/epoch_02_translations.local.jsonl",
+      "bytes": 131933,
+      "sha256": "0b5db8b52284546268797b34f74f33277a690061ebf6cc07089d0fa7f81566f7"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/epoch_03_translations.local.jsonl",
+      "bytes": 130606,
+      "sha256": "862b3b6ac7e1e101c79f2f4346924a2162f4587eaa45602991bcdadfd5a24a9f"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/epoch_04_translations.local.jsonl",
+      "bytes": 130887,
+      "sha256": "303af2f0259ee24e9ca0a71464e8b56a4d09c8c3a67eaf728df5d009c560b6fa"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/epoch_results.jsonl",
+      "bytes": 2334,
+      "sha256": "a50eb05de8e0ee59197c3943ed84a2d6c877e87cbbd1022d9e5048c3b604cb62"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/replay_equality.json",
+      "bytes": 287,
+      "sha256": "4a3623c3efbd56996fc5d00fc045dc7350cfd7df749372c24d5f4b5ccb6673fd"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/result.json",
+      "bytes": 3271,
+      "sha256": "5a61fe5dfdb5c1d43cf2501d9e698c952ec0ee5f5917b23fb43a55cf0414a14b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/valid_step_0000.json",
+      "bytes": 24169,
+      "sha256": "0a18403bf4fad7a98b4e19ab11fc710a716c571ae8ff6abbfb0f0fd57436db4b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/valid_step_0250.json",
+      "bytes": 24181,
+      "sha256": "7622a95a2961e520d4331daaa576c5c45fd1d45f7abe92131097bc2f35769baa"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/valid_step_0500.json",
+      "bytes": 24187,
+      "sha256": "d8d36eb9551bf0024998d64617bc8f49fd6b9289e94ce9e17b5930e97fd7c2f8"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/valid_step_0750.json",
+      "bytes": 24183,
+      "sha256": "aa570b317db4bd0750735978e03c9fd218d470d10f3def1924532d4e3d3eb18a"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/valid_step_1000.json",
+      "bytes": 24176,
+      "sha256": "6faa02395f7188dafd07274222795080bf2e1fad7499f8888fd67bac865bf90e"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/valid_step_1006.json",
+      "bytes": 24184,
+      "sha256": "37590a508f37c06fb25fd3db53f002dfa7f7c625af2bb32d2542cce3ffd083df"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/valid_step_2012.json",
+      "bytes": 24156,
+      "sha256": "6311a05992b71ba8c04a06cdda572300cb71682d7fcd445f5d1258aab289f7d2"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/valid_step_3018.json",
+      "bytes": 24149,
+      "sha256": "12cd6a6567342c35d8d7b0b6dcefa5dccea3dd7fcf0d88990809f363fb7162a5"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/outputs/valid_step_4024.json",
+      "bytes": 24152,
+      "sha256": "3c812e2eb6efc9c4c104319f99937a4934b8ebce1e70eb851b7828ae6aa72565"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/logs/comet_worker.log",
+      "bytes": 461,
+      "sha256": "c6185cd8167fa3996f0871a2aafc7019da6594e892947558f990ed71e0ff96cb"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/logs/events.jsonl",
+      "bytes": 40520,
+      "sha256": "f2ea4727335ce3cd1883651018e4b1c5bcd6ba2b84024e6339879b2f0089c3ff"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_sft_epochs_01/logs/train_steps.jsonl",
+      "bytes": 1245251,
+      "sha256": "f8c86e92fc46144fe86da2dbc9e7a7b5f2efb2da975b5519145e698373b5352d"
+    }
+  ],
+  "notes": [
+    "null 表示尚未记录；不要用框架默认值补填。创建模板不表示已经运行。文件清单项使用仓库相对 path、bytes、sha256。",
+    "Repository has no HEAD at run start. Exact runner/config bytes and installed MLX-VLM source are snapshotted; no shared package or model file is modified."
+  ],
+  "started_utc": "2026-09-22T06:35:05+00:00",
+  "finished_utc": "2026-09-22T08:24:23+00:00"
+}

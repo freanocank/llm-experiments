@@ -1,0 +1,37 @@
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+数据集 data/processed/dataset.jsonl：1717 条（sha256=80b3f7459bd41130…）
+== 0.5B-Instruct tokenizer 主检查（1717 条，0.9s）==
+  inner 序列出现次数直方图：{'1': 1717}
+  span0 命中=1717/1717；status={'ok': 1717}
+  偏移范围=[24, 24]；与旧 first-match 一致=1717/1717
+  span 在范围内=1717/1717；解码含术语=1717/1717；多 token span=772
+
+== 真实冻结输入的实际 term token span（≥2 条，可复核）==
+  [ace/cond0_noctx] inner_len=96 inner_span=[92, 92]→[578] 'ace'
+      chat_len=125 offset=24 span=[116, 116]→[578] 'ace' （旧 first-match offset=24）
+  [aggro/cond0_noctx] inner_len=97 inner_span=[92, 93]→[15718, 299] 'aggro'
+      chat_len=126 offset=24 span=[116, 117]→[15718, 299] 'aggro' （旧 first-match offset=24）
+
+== 负向控制（真实 token 序列）==
+  no_match=no_match multiple_matches=multiple_matches out_of_range=span_out_of_range strict_raises=True → all_fail_closed=True
+
+== 旧代码烟测产物对比（8/8 一致）==
+  ace/cond0_noctx: 旧 span=[116, 116] 新 span=[116, 116] offset=24 equal=True
+  ace/cond1_default: 旧 span=[126, 126] 新 span=[126, 126] offset=24 equal=True
+  ace/cond2_gaming: 旧 span=[128, 128] 新 span=[128, 128] offset=24 equal=True
+  ace/cond3_glossary: 旧 span=[138, 138] 新 span=[138, 138] offset=24 equal=True
+  ace/cond4_frame_everyday: 旧 span=[129, 129] 新 span=[129, 129] offset=24 equal=True
+  ace/cond5_frame_gaming: 旧 span=[129, 129] 新 span=[129, 129] offset=24 equal=True
+  ace/cond6_glossary_explain: 旧 span=[151, 151] 新 span=[151, 151] offset=24 equal=True
+  ace/cond7_glossary_clean: 旧 span=[151, 151] 新 span=[151, 151] offset=24 equal=True
+
+== 额外 instruct tokenizer 抽查（同项检查）==
+  models/Qwen2.5-1.5B-Instruct: occ={'1': 1717} status={'ok': 1717} offset=[24,24] 旧偏移一致=1717/1717 失败=0
+  models/Qwen2.5-7B-Instruct: occ={'1': 1717} status={'ok': 1717} offset=[24,24] 旧偏移一致=1717/1717 失败=0
+  models/Qwen2.5-14B-Instruct: occ={'1': 1717} status={'ok': 1717} offset=[24,24] 旧偏移一致=1717/1717 失败=0
+  models/Llama-3.2-1B-Instruct: occ={'1': 1717} status={'ok': 1717} offset=[30,30] 旧偏移一致=1717/1717 失败=0
+
+写出 results/repair_20260917/dsh003/evidence/chat_span_verification.json
+
+REQUIRED_CHECKS_PASSED=True
+VERIFY_EXIT=0

@@ -1,0 +1,469 @@
+{
+  "scope": "SINGLE_SEED_VALIDATION_DEVELOPMENT_ONLY",
+  "records": 200,
+  "groups": 21,
+  "results": {
+    "reference": {
+      "rank": 8,
+      "learning_rate": 1e-05,
+      "steps": 1006,
+      "trainable_parameters": 8116224,
+      "supervised_tokens_seen": 39688,
+      "endpoint_valid_loss": 1.3442151551338242,
+      "training_token_weighted_loss": 1.2986757854355175,
+      "training_update_seconds": 569.9740635821945,
+      "peak_training_metal_gb": 10.375120946,
+      "selected_adapter": "adapters/2026-09-22_sft_01/step-1006",
+      "timing_scope": "Historical serial run",
+      "format_risk_records": 10,
+      "caps": 0,
+      "empty": 0
+    },
+    "rank16": {
+      "status": "PASS",
+      "arm": "rank16",
+      "rank": 16,
+      "learning_rate": 1e-05,
+      "steps": 1006,
+      "supervised_tokens_seen": 39688,
+      "changed_adapter_tensors": 248,
+      "trainable_parameters": 16232448,
+      "training_token_weighted_loss": 1.2794398566285474,
+      "baseline_valid_loss": 1.6181399018404363,
+      "endpoint_valid_loss": 1.342626456070368,
+      "selected_step": 1006,
+      "selection": "Primary translation comparison uses step 1006 in every arm, regardless of intermediate losses",
+      "selected_adapter": "adapters/2026-09-22_sft_rank16_01/step-1006",
+      "checkpoints": [
+        {
+          "step": 250,
+          "loss": 1.3765661474039306,
+          "path": "adapters/2026-09-22_sft_rank16_01/step-0250",
+          "sha256": "510f795b2b622f97086692b9ab09b3b6d17a54bc5f12338dfddf7b8934578d39",
+          "optimizer_sha256": "f03678dd92c962f7b602c15da06b62a678c6486efa19aa091a245e0093c74ed0"
+        },
+        {
+          "step": 500,
+          "loss": 1.3737720607179116,
+          "path": "adapters/2026-09-22_sft_rank16_01/step-0500",
+          "sha256": "7bf81cc1a97db9f62f6c6b2daa6d85ad857e201f89e0a6b4d5b65fed35e7f182",
+          "optimizer_sha256": "5d9ee71e590fcc43b6a520a0a3440d0b44fc99bd826e1f69ca4d862e86d4c4d6"
+        },
+        {
+          "step": 750,
+          "loss": 1.3523147581634254,
+          "path": "adapters/2026-09-22_sft_rank16_01/step-0750",
+          "sha256": "ce22cab66a02df443741af498e82731133865e1387c3d8997d6c8f4e093acf7a",
+          "optimizer_sha256": "8eac77eec115653b4c854629acf4a67ce34b1a556a3b5c18ccd39043e1b924b3"
+        },
+        {
+          "step": 1000,
+          "loss": 1.346915817562637,
+          "path": "adapters/2026-09-22_sft_rank16_01/step-1000",
+          "sha256": "865aeadadfcdd13ab9b24210e4fa5394e911e51ad1e275210147f970d805b5c2",
+          "optimizer_sha256": "a65d841bc4e7f13da75dd3b62f763ed9a59dcc1ab881705e20a16ad20330b51b"
+        },
+        {
+          "step": 1006,
+          "loss": 1.342626456070368,
+          "path": "adapters/2026-09-22_sft_rank16_01/step-1006",
+          "sha256": "eb63427cf65d36dddeb69f62fc2ae391427891ba0fad847d5b2f29be02679d8b",
+          "optimizer_sha256": "2b1ae7dd2ea2f5fa33a655f482ba6c7b5daeadcad43e069463adcc31bfd2ee84"
+        }
+      ],
+      "training_update_seconds": 1034.2445812951773,
+      "training_validation_wall_seconds": 1273.5449298750027,
+      "peak_training_metal_gb": 10.474482918,
+      "process_max_rss_bytes": 3642081280,
+      "reload_loss_difference": 0.0,
+      "reload_greedy_equal": true,
+      "base_weight_unchanged": true,
+      "original_base_probe_tokens": [
+        96181,
+        96347,
+        3709,
+        58,
+        23141,
+        10136,
+        2162,
+        45658,
+        402,
+        1034,
+        452,
+        467,
+        8547,
+        27045,
+        60,
+        3709,
+        96220,
+        97872,
+        96606,
+        117671,
+        135400,
+        6115
+      ],
+      "translations": 200,
+      "caps": 0,
+      "empty": 0,
+      "format_risk_records": 11,
+      "COMET_BLEU": "PENDING_SEPARATE_SCORING",
+      "test_generation": "NOT_RUN",
+      "timing_scope": "May overlap another MLX job on the same GPU; not a serial speed benchmark",
+      "COMET": 0.8251157929003239,
+      "BLEU": 41.30104068287059,
+      "chrF": 52.22114964758935
+    },
+    "lr5e6": {
+      "status": "PASS",
+      "arm": "lr5e6",
+      "rank": 8,
+      "learning_rate": 5e-06,
+      "steps": 1006,
+      "supervised_tokens_seen": 39688,
+      "changed_adapter_tensors": 248,
+      "trainable_parameters": 8116224,
+      "training_token_weighted_loss": 1.3249905040579917,
+      "baseline_valid_loss": 1.6181399018404363,
+      "endpoint_valid_loss": 1.3506210966271515,
+      "selected_step": 1006,
+      "selection": "Primary translation comparison uses step 1006 in every arm, regardless of intermediate losses",
+      "selected_adapter": "adapters/2026-09-22_sft_lr5e6_01/step-1006",
+      "checkpoints": [
+        {
+          "step": 250,
+          "loss": 1.3940247725334993,
+          "path": "adapters/2026-09-22_sft_lr5e6_01/step-0250",
+          "sha256": "74c7ec00558c9e54f1b1f14b735b4855d29d258e40398c1e20f5023228b33ad6",
+          "optimizer_sha256": "ca6cf79367d8c638cf439d98539bb22eee11dc8cd6fb1ba2675de253ae74947b"
+        },
+        {
+          "step": 500,
+          "loss": 1.379813157606843,
+          "path": "adapters/2026-09-22_sft_lr5e6_01/step-0500",
+          "sha256": "f1b29902c3cdf7bd11077ea6a5503b5b6059dd93ae57c5958a39d9aeb82e65aa",
+          "optimizer_sha256": "99a50333073de42b49b3708f45b4ad6e152aef37597327460c03f180a60be462"
+        },
+        {
+          "step": 750,
+          "loss": 1.3620157739659282,
+          "path": "adapters/2026-09-22_sft_lr5e6_01/step-0750",
+          "sha256": "f73c09c04aedded7da1e07d70af906c0e79b642365b02ef71ce001c636748c49",
+          "optimizer_sha256": "c133cb4122b7a1afcf41bb3e0b91935448d4142bd5449f682f78311371ea2916"
+        },
+        {
+          "step": 1000,
+          "loss": 1.3533678666568547,
+          "path": "adapters/2026-09-22_sft_lr5e6_01/step-1000",
+          "sha256": "37299f73e9cd4480f80f83dcb1dbb2bddffa69775d13360e9b061db63bc5f969",
+          "optimizer_sha256": "2ac0aa9c308652fda05dae56886232c2f8c9adb46fb606079340e3b08b67b60c"
+        },
+        {
+          "step": 1006,
+          "loss": 1.3506210966271515,
+          "path": "adapters/2026-09-22_sft_lr5e6_01/step-1006",
+          "sha256": "a1856da567a29a4fccb839e87c885ff3741e4086031fb8e9103ff6ebfb294c62",
+          "optimizer_sha256": "540d4f868c3a38f49f6eed287e7f976b65ec1d27d5c89c19bcc55a3731a81492"
+        }
+      ],
+      "training_update_seconds": 1042.3310497045168,
+      "training_validation_wall_seconds": 1272.31168074999,
+      "peak_training_metal_gb": 10.375617618,
+      "process_max_rss_bytes": 3338158080,
+      "reload_loss_difference": 0.0,
+      "reload_greedy_equal": true,
+      "base_weight_unchanged": true,
+      "original_base_probe_tokens": [
+        96181,
+        96347,
+        3709,
+        58,
+        23141,
+        10136,
+        2162,
+        45658,
+        402,
+        1034,
+        452,
+        467,
+        8547,
+        27045,
+        60,
+        3709,
+        96220,
+        97872,
+        96606,
+        117671,
+        135400,
+        6115
+      ],
+      "translations": 200,
+      "caps": 0,
+      "empty": 0,
+      "format_risk_records": 9,
+      "COMET_BLEU": "PENDING_SEPARATE_SCORING",
+      "test_generation": "NOT_RUN",
+      "timing_scope": "May overlap another MLX job on the same GPU; not a serial speed benchmark",
+      "COMET": 0.8315722849965096,
+      "BLEU": 42.23533311540192,
+      "chrF": 52.70848164754104
+    }
+  },
+  "aggregate_metrics": {
+    "COMET": {
+      "base": 0.8167802879214286,
+      "reference": 0.8294137664139271,
+      "deepseek": 0.8465676185488701,
+      "rank16": 0.8251157929003239,
+      "lr5e6": 0.8315722849965096
+    },
+    "BLEU": {
+      "base": 37.00481644594096,
+      "reference": 41.666115255369554,
+      "deepseek": 46.34728957175113,
+      "rank16": 41.30104068287059,
+      "lr5e6": 42.23533311540192
+    },
+    "chrF": {
+      "base": 47.93549191556446,
+      "reference": 52.41026872985801,
+      "deepseek": 55.410353313145556,
+      "rank16": 52.22114964758935,
+      "lr5e6": 52.70848164754104
+    }
+  },
+  "contrasts": {
+    "rank16_minus_reference": {
+      "COMET": {
+        "delta": -0.0042979735136031705,
+        "paired_group_bootstrap_95_percent": [
+          -0.008336529037711421,
+          -0.0007915493602077474
+        ]
+      },
+      "BLEU": {
+        "delta": -0.3650745724989619,
+        "paired_group_bootstrap_95_percent": [
+          -1.32296385573383,
+          0.5210499160200803
+        ]
+      },
+      "chrF": {
+        "delta": -0.18911908226866103,
+        "paired_group_bootstrap_95_percent": [
+          -0.900034318000151,
+          0.5029591325923235
+        ]
+      }
+    },
+    "rank16_minus_deepseek": {
+      "COMET": {
+        "delta": -0.021451825648546197,
+        "paired_group_bootstrap_95_percent": [
+          -0.03054133429481204,
+          -0.01172426727342794
+        ]
+      },
+      "BLEU": {
+        "delta": -5.046248888880541,
+        "paired_group_bootstrap_95_percent": [
+          -6.206628936242801,
+          -2.8049710722959817
+        ]
+      },
+      "chrF": {
+        "delta": -3.1892036655562066,
+        "paired_group_bootstrap_95_percent": [
+          -4.104697571098074,
+          -2.2501601022190543
+        ]
+      }
+    },
+    "lr5e6_minus_reference": {
+      "COMET": {
+        "delta": 0.002158518582582536,
+        "paired_group_bootstrap_95_percent": [
+          -0.0041405958366304675,
+          0.008771236951944828
+        ]
+      },
+      "BLEU": {
+        "delta": 0.5692178600323672,
+        "paired_group_bootstrap_95_percent": [
+          -0.17198585539780567,
+          1.4184984148194328
+        ]
+      },
+      "chrF": {
+        "delta": 0.29821291768303126,
+        "paired_group_bootstrap_95_percent": [
+          -0.24695769403655668,
+          0.9384746142523962
+        ]
+      }
+    },
+    "lr5e6_minus_deepseek": {
+      "COMET": {
+        "delta": -0.01499533355236049,
+        "paired_group_bootstrap_95_percent": [
+          -0.02202433775158614,
+          -0.00826186892428918
+        ]
+      },
+      "BLEU": {
+        "delta": -4.111956456349212,
+        "paired_group_bootstrap_95_percent": [
+          -5.3273733346324095,
+          -1.84722095820759
+        ]
+      },
+      "chrF": {
+        "delta": -2.7018716656045143,
+        "paired_group_bootstrap_95_percent": [
+          -3.6971546247191416,
+          -1.5135763510576394
+        ]
+      }
+    }
+  },
+  "change_counts": {
+    "rank16": {
+      "higher": 51,
+      "lower": 67,
+      "equal_within_1e_8": 82,
+      "identical_texts": 82
+    },
+    "lr5e6": {
+      "higher": 63,
+      "lower": 57,
+      "equal_within_1e_8": 80,
+      "identical_texts": 80
+    }
+  },
+  "loss_curves": {
+    "reference": [
+      {
+        "step": 0,
+        "loss": 1.6181399018404363
+      },
+      {
+        "step": 250,
+        "loss": 1.3810561084929358
+      },
+      {
+        "step": 500,
+        "loss": 1.3754074745335307
+      },
+      {
+        "step": 750,
+        "loss": 1.3542382793625607
+      },
+      {
+        "step": 1000,
+        "loss": 1.3472935071059555
+      },
+      {
+        "step": 1006,
+        "loss": 1.3442151551338242
+      }
+    ],
+    "rank16": [
+      {
+        "step": 0,
+        "loss": 1.6181399018404363
+      },
+      {
+        "step": 250,
+        "loss": 1.3765661474039306
+      },
+      {
+        "step": 500,
+        "loss": 1.3737720607179116
+      },
+      {
+        "step": 750,
+        "loss": 1.3523147581634254
+      },
+      {
+        "step": 1000,
+        "loss": 1.346915817562637
+      },
+      {
+        "step": 1006,
+        "loss": 1.342626456070368
+      }
+    ],
+    "lr5e6": [
+      {
+        "step": 0,
+        "loss": 1.6181399018404363
+      },
+      {
+        "step": 250,
+        "loss": 1.3940247725334993
+      },
+      {
+        "step": 500,
+        "loss": 1.379813157606843
+      },
+      {
+        "step": 750,
+        "loss": 1.3620157739659282
+      },
+      {
+        "step": 1000,
+        "loss": 1.3533678666568547
+      },
+      {
+        "step": 1006,
+        "loss": 1.3506210966271515
+      }
+    ]
+  },
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "sources": {
+    "rank16": {
+      "run": "runs/2026-09-22_sft_rank16_01",
+      "manifest_sha256": "1e80b68ee7fbd19a4c39d244c0527f6eb9ea9b59494ff37beeb4a9e4e852f6a1"
+    },
+    "lr5e6": {
+      "run": "runs/2026-09-22_sft_lr5e6_01",
+      "manifest_sha256": "0c7c82ef289077ecac2564250eddb3c40c0aedf4449a4ae485ee77a42379d53e"
+    }
+  },
+  "reference_comparison_sha256": "c2242036836faf2f841646befb8402fcf6456f52a4a8ed018b428585b09207e2",
+  "bootstrap": {
+    "unit": "leakage_group",
+    "resamples": 2000,
+    "seed": 42,
+    "same_draws_all_systems": true,
+    "multiplicity_adjustment": false
+  },
+  "checks": {
+    "all_run_hashes_verified": true,
+    "matched_order_and_supervised_tokens": true,
+    "all_200_pairs_reconciled": true,
+    "public_sacrebleu_resamples_checked": true
+  },
+  "comet_worker": {
+    "status": "ready",
+    "device": "mps",
+    "load_seconds": 9.574215125001501
+  },
+  "packages": {
+    "sacrebleu": "2.6.0",
+    "numpy": "1.26.4",
+    "unbabel-comet": "2.2.7"
+  },
+  "limitations": [
+    "One training seed; rank changes random tensor shapes",
+    "Validation is reused for development",
+    "Descriptive intervals, no multiple-comparison correction",
+    "COMET differences are not human win rates",
+    "Known reference issue retained; project references are not certified gold",
+    "Concurrent GPU timings cannot establish intrinsic speed or energy improvements",
+    "No test/challenge generation and no new DeepSeek API calls"
+  ]
+}

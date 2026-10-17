@@ -1,0 +1,123 @@
+{
+  "audit": {
+    "utc": "2026-10-12T08:01:14.754601+00:00",
+    "status": "PASS",
+    "checks": [
+      "original inputs and new protocol/prepared input hashes unchanged",
+      "all2600 transformed triples and1300 original outputs reconciled with full body preservation for header condition",
+      "all scores linked to full new inputs or identical frozen original triples; no dropped rows",
+      "78 aggregate values independently recomputed with public SacreBLEU and arithmetic means",
+      "group+round bootstrap uses the original fixed algorithm, with public API spotchecks in the analyzer"
+    ],
+    "neural_scores_recomputed_here": false,
+    "new_COMET_unique_full_inputs": 842,
+    "new_generation_or_API_or_training": false,
+    "conditions": {
+      "header_only": {
+        "logical_rows": 1300,
+        "headers_removed": 175,
+        "all_IDs_order_and_full_suffix_roundtrips": true,
+        "input_transform_independently_reconstructed": true,
+        "all39_aggregates_independently_recomputed": true,
+        "all_score_links_verified": true,
+        "leftover_marker_rows": 0
+      },
+      "visible_text_sensitivity": {
+        "logical_rows": 1300,
+        "headers_removed": 175,
+        "all_IDs_order_and_full_suffix_roundtrips": true,
+        "input_transform_independently_reconstructed": true,
+        "all39_aggregates_independently_recomputed": true,
+        "all_score_links_verified": true,
+        "leftover_marker_rows": 33
+      }
+    },
+    "files": [
+      {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-format-ablation-20261012/summary.json",
+        "sha256": "402725330e1ff1f003437b0cd4babc8c000f0d866d8b141d2f1145a98125f5b8"
+      },
+      {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-format-ablation-20261012/new-comet-scores.jsonl",
+        "sha256": "51a7d75a2d1b58f25cf88c1c813c36ee85f12a36c93df0bcb451051f29428075"
+      },
+      {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-format-ablation-20261012/逐条去格式对照.csv",
+        "sha256": "a482a25b2e27574b63555dc1937f65e7d2172f597204ab5b8f6eb4508ec81c88"
+      },
+      {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-format-ablation-20261012/汇总.csv",
+        "sha256": "4c7fbe1b4d520cbc08d032eaf48006d65a67809c840c8451af252c60b729a021"
+      },
+      {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/audit_challenge_format_ablation_20261012.py",
+        "sha256": "78ec33fc6f223456aef1e6f5f9b211994fee4b9304d39e0f0aa5aa6103f097d1"
+      }
+    ]
+  },
+  "table": [
+    {
+      "condition": "original",
+      "metric": "COMET",
+      "seed44": 0.8648717707395553,
+      "DeepSeek_ten_mean": 0.8480146042406559,
+      "delta": 0.016857166498899456
+    },
+    {
+      "condition": "original",
+      "metric": "BLEU",
+      "seed44": 58.048699516817265,
+      "DeepSeek_ten_mean": 54.85921692198225,
+      "delta": 3.189482594835013
+    },
+    {
+      "condition": "original",
+      "metric": "chrF",
+      "seed44": 72.53750875278496,
+      "DeepSeek_ten_mean": 69.77974356540327,
+      "delta": 2.7577651873816933
+    },
+    {
+      "condition": "header_only",
+      "metric": "COMET",
+      "seed44": 0.8648717707395553,
+      "DeepSeek_ten_mean": 0.8550466166138649,
+      "delta": 0.009825154125690405
+    },
+    {
+      "condition": "header_only",
+      "metric": "BLEU",
+      "seed44": 58.048699516817265,
+      "DeepSeek_ten_mean": 56.74480369289601,
+      "delta": 1.303895823921259
+    },
+    {
+      "condition": "header_only",
+      "metric": "chrF",
+      "seed44": 72.53750875278496,
+      "DeepSeek_ten_mean": 70.55370193064527,
+      "delta": 1.9838068221396838
+    },
+    {
+      "condition": "visible_text_sensitivity",
+      "metric": "COMET",
+      "seed44": 0.8140746700763702,
+      "DeepSeek_ten_mean": 0.8100456914901734,
+      "delta": 0.004028978586196885
+    },
+    {
+      "condition": "visible_text_sensitivity",
+      "metric": "BLEU",
+      "seed44": 37.67637350238384,
+      "DeepSeek_ten_mean": 36.94875807790477,
+      "delta": 0.7276154244790689
+    },
+    {
+      "condition": "visible_text_sensitivity",
+      "metric": "chrF",
+      "seed44": 32.356544616632895,
+      "DeepSeek_ten_mean": 31.749441192641974,
+      "delta": 0.607103423990921
+    }
+  ]
+}

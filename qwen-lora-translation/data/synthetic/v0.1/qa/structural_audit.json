@@ -1,0 +1,173 @@
+{
+  "checked_utc": "2026-09-21T11:15:52.117683+00:00",
+  "status": "PASS_STRUCTURAL_CHECKS",
+  "dataset_id": "LANTERN_REACH_SYNTH_V01",
+  "record_counts": {
+    "train": 240,
+    "valid": 40,
+    "test": 60,
+    "control": 30
+  },
+  "group_counts": {
+    "train": 30,
+    "valid": 8,
+    "test": 12,
+    "control": 6
+  },
+  "test_strata": {
+    "challenge": 30,
+    "routine": 30
+  },
+  "format_coverage": {
+    "rows_with_braces": 25,
+    "rows_with_digit_tokens": 26,
+    "rows_with_icu": 2,
+    "rows_with_tags": 10,
+    "rows_with_printf": 4,
+    "rows_with_line_breaks": 3
+  },
+  "term_occurrence_coverage": {
+    "train": {
+      "thread": 10,
+      "echo_shard": 16,
+      "resonance": 10,
+      "nightglass": 12,
+      "quiet_step": 10,
+      "gloam": 8,
+      "lanternmark": 9,
+      "waylight": 9,
+      "bell_warden": 8,
+      "morrow": 3,
+      "ashbound": 10,
+      "bellhaven": 8
+    },
+    "valid": {
+      "morrow": 1,
+      "echo_shard": 1,
+      "gloam": 1,
+      "lanternmark": 3,
+      "bell_warden": 2,
+      "bellhaven": 1,
+      "thread": 1,
+      "nightglass": 1,
+      "resonance": 1
+    },
+    "test": {
+      "lanternmark": 7,
+      "bell_warden": 3,
+      "bellhaven": 2,
+      "resonance": 2,
+      "morrow": 2,
+      "thread": 5,
+      "quiet_step": 2,
+      "echo_shard": 5,
+      "waylight": 1,
+      "nightglass": 3,
+      "gloam": 1,
+      "ashbound": 2
+    },
+    "control": {}
+  },
+  "duplicate_ids": [],
+  "normalized_source_duplicates": [],
+  "value_masked_source_duplicates": [],
+  "exact_normalized_target_duplicates": [],
+  "overlapping_groups": {},
+  "near_duplicate_threshold": 0.8,
+  "near_duplicate_candidates": [],
+  "closest_cross_split_pairs": [
+    {
+      "left": "LR01-VA08-02",
+      "right": "LR01-TE12-02",
+      "left_split": "valid",
+      "right_split": "test",
+      "word_sequence_ratio": 0.521739
+    },
+    {
+      "left": "LR01-TR11-01",
+      "right": "LR01-VA07-03",
+      "left_split": "train",
+      "right_split": "valid",
+      "word_sequence_ratio": 0.48
+    },
+    {
+      "left": "LR01-TR22-07",
+      "right": "LR01-CO04-03",
+      "left_split": "train",
+      "right_split": "control",
+      "word_sequence_ratio": 0.428571
+    },
+    {
+      "left": "LR01-TR21-01",
+      "right": "LR01-VA08-04",
+      "left_split": "train",
+      "right_split": "valid",
+      "word_sequence_ratio": 0.421053
+    },
+    {
+      "left": "LR01-TE05-04",
+      "right": "LR01-CO05-05",
+      "left_split": "test",
+      "right_split": "control",
+      "word_sequence_ratio": 0.421053
+    },
+    {
+      "left": "LR01-TR09-01",
+      "right": "LR01-TE10-05",
+      "left_split": "train",
+      "right_split": "test",
+      "word_sequence_ratio": 0.4
+    },
+    {
+      "left": "LR01-TR09-02",
+      "right": "LR01-TE10-05",
+      "left_split": "train",
+      "right_split": "test",
+      "word_sequence_ratio": 0.4
+    },
+    {
+      "left": "LR01-TR07-03",
+      "right": "LR01-TE04-02",
+      "left_split": "train",
+      "right_split": "test",
+      "word_sequence_ratio": 0.384615
+    },
+    {
+      "left": "LR01-TR18-03",
+      "right": "LR01-TE02-05",
+      "left_split": "train",
+      "right_split": "test",
+      "word_sequence_ratio": 0.380952
+    },
+    {
+      "left": "LR01-TR25-01",
+      "right": "LR01-VA04-05",
+      "left_split": "train",
+      "right_split": "valid",
+      "word_sequence_ratio": 0.380952
+    },
+    {
+      "left": "LR01-TR13-01",
+      "right": "LR01-CO04-05",
+      "left_split": "train",
+      "right_split": "control",
+      "word_sequence_ratio": 0.380952
+    },
+    {
+      "left": "LR01-TR08-01",
+      "right": "LR01-TE06-02",
+      "left_split": "train",
+      "right_split": "test",
+      "word_sequence_ratio": 0.380952
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "References were authored by the same assistant as the sources, with no independent human review; structural PASS is not linguistic certification.",
+    "Group IDs and lexical similarity checks cannot prove the absence of all semantic overlap; independently inspect the highest-similarity pairs.",
+    "The format parser supports the named-variable, printf, rich-text and unquoted ICU subset present here, not every game formatting language.",
+    "Digit-token equality does not verify every written-out number or the logical meaning of a sentence.",
+    "Challenge difficulty is uncalibrated; no baseline has been run and no example was selected because a baseline failed it.",
+    "240 training examples can support a pilot but cannot guarantee measurable gains on an already strong 27B model."
+  ]
+}

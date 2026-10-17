@@ -1,0 +1,34 @@
+{
+  "status": "ALL_FOUR_FULL_TEXTS_ACTUALLY_READ",
+  "utc": "2026-10-09T09:53:40.472535+00:00",
+  "rows": [
+    {
+      "segment_id": "EK2-03729e49d96060c364d8",
+      "finding": "凡人仍缩为人类。原“现在是”变为“现在已成为”，错误token仍是“的人类”；完整前缀不同，公共起始3 token。这只说明两次条件输入不同。",
+      "human_gold": false
+    },
+    {
+      "segment_id": "EK2-964d0ce2e934a622d2fc",
+      "finding": "已经到来仍无原文依据。原负例和实际生成在该错误之前22个回答token及prompt完全相同，错误两token也相同。不能用前缀没覆盖解释这一例。实际输出还丢失AltPriestTermPlural动态字段，另保留为退化。",
+      "human_gold": false
+    },
+    {
+      "segment_id": "EK2-5428d2afd1ece137c39f",
+      "finding": "实际用仆人替代侍女，字面目标不再出现。这一变化在UL前已发生，是保留控制，不是本轮新增修复；不为其虚构错误位置或新负例。",
+      "human_gold": false
+    },
+    {
+      "segment_id": "EK2-25559f333d531b5ce20d",
+      "finding": "未获许可仍误作没来得及。先前地名和首句改写导致前缀不同；受罚词元仍是“还没来得及”。实际输出把“退去的不是水”改成“这里没有水”，也不能当整体改善。",
+      "human_gold": false
+    }
+  ],
+  "conclusion": "Two persistent errors occur under changed prefixes; one persists under the exact trained prefix. Mismatch cannot be a complete explanation or causal proof.",
+  "next_bounded_direction": "Only replace the UL conditioning sequences for the two mismatched cases with their already cached genuine outputs; preserve DPO61, all four masks by meaning, alpha and budget. Register separately before execution.",
+  "forbidden_inferences": [
+    "No new accuracy estimate",
+    "No prefix-mismatch causality",
+    "No newly generated or rewritten reference",
+    "No automatic alpha or epoch increase"
+  ]
+}

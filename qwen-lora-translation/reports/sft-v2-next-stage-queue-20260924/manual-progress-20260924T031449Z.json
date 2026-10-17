@@ -1,0 +1,25 @@
+{
+  "utc": "2026-09-24T03:14:49.502726+00:00",
+  "trigger": "USER_REQUESTED_MANUAL_PROGRESS_CHECK",
+  "completed_continuation_audit": "reports/sft-v2-next-stage-queue-20260924/continuation-independent-audit-20260924.json",
+  "curve_verification": "reports/sft-v2-next-stage-queue-20260924/continuation-final-curve-verification.json",
+  "rank32_steps": 657,
+  "rank32_target": 6928,
+  "rank32_run_manifest_sha256": "0110b14567d8c45189c9475c5de46915f17484ba3c0fe5524ac5c867a0bc26c1",
+  "last_record": {
+    "step": 657,
+    "segment_id": "EK2-7f9ac773f29c5af0fc6f",
+    "loss": 1.58619225025177,
+    "gradient_norm_before_clip": 36.11695861816406,
+    "seconds": 1.6910783749772236,
+    "complete_tokens": 192,
+    "supervised_tokens": 50,
+    "peak_metal_gb": 17.362139118,
+    "active_metal_gb": 4.07869923
+  },
+  "process_snapshot": "  PID  PPID  ELAPSED      TIME  %CPU    RSS STAT COMMAND\n65220 85807 02:11:45   0:00.12   0.0  19504 Ss+  /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_sft_v2_next_stage_queue_20260924.py\n84762 65220    12:00  11:19.64  87.8 4047872 R+   /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_expanded_sft_depth32_v2.py --protocol configs/sft_v2_rank32_20260924.json --arm expanded_depth32_lore_ui_rank32 --run-dir runs/2026-09-24_sft_v2_rank32_01\n67585 85807 02:01:01   0:00.34   0.0  16784 Ss+  /workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python -u scripts/run_strong_sft_grpo_queue_20260924.py\n",
+  "memory_pressure": "The system has 51539607552 (3145728 pages with a page size of 16384).\nSystem-wide memory free percentage: 59%\n",
+  "G": "WAITING_FOR_SFT_QUEUE_AND_AUDIT",
+  "Excel": "PENDING",
+  "scheduled_checks": "DISABLED_BY_USER"
+}

@@ -1,0 +1,94 @@
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 7338.30it/s]
+[xfam-yi15-9b] 整词口径补测 | 01-ai/Yi-1.5-9B | 单元=1568 | 已有=0
+    [flush] 50 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 50 单元，61s，1.22s/单元
+    [flush] 100 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 100 单元，120s，1.20s/单元
+    [flush] 150 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 150 单元，180s，1.20s/单元
+    [flush] 200 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 200 单元，241s，1.20s/单元
+    [flush] 250 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 250 单元，302s，1.21s/单元
+    [flush] 300 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 300 单元，363s，1.21s/单元
+    [flush] 350 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 350 单元，424s，1.21s/单元
+    [flush] 400 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 400 单元，485s，1.21s/单元
+    [flush] 450 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 450 单元，546s，1.21s/单元
+    [flush] 500 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 500 单元，607s，1.21s/单元
+    [flush] 550 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 550 单元，668s，1.21s/单元
+    [flush] 600 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 600 单元，729s，1.21s/单元
+    [flush] 650 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 650 单元，789s，1.21s/单元
+    [flush] 700 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 700 单元，850s，1.21s/单元
+    [flush] 750 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 750 单元，911s，1.22s/单元
+    [flush] 800 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 800 单元，973s，1.22s/单元
+    [flush] 850 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 850 单元，1035s，1.22s/单元
+    [flush] 900 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 900 单元，1097s，1.22s/单元
+    [flush] 950 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 950 单元，1159s，1.22s/单元
+    [flush] 1000 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1000 单元，1220s，1.22s/单元
+    [flush] 1050 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1050 单元，1281s，1.22s/单元
+    [flush] 1100 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1100 单元，1343s，1.22s/单元
+    [flush] 1150 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1150 单元，1404s，1.22s/单元
+    [flush] 1200 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1200 单元，1466s，1.22s/单元
+    [flush] 1250 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1250 单元，1528s，1.22s/单元
+    [flush] 1300 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1300 单元，1589s，1.22s/单元
+    [flush] 1350 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1350 单元，1651s，1.22s/单元
+    [flush] 1400 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1400 单元，1712s，1.22s/单元
+    [flush] 1450 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1450 单元，1774s，1.22s/单元
+    [flush] 1500 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1500 单元，1835s，1.22s/单元
+    [flush] 1550 条 → wordlevel_xfam-yi15-9b.jsonl
+    已 1550 单元，1897s，1.22s/单元
+    [flush] 1568 条 → wordlevel_xfam-yi15-9b.jsonl
+
+==============================================================================
+整词口径 vs 首 token 口径（xfam-yi15-9b）
+==============================================================================
+条件                            n    首token:偏游戏       整词:偏游戏         整词未归一:偏游戏
+cond0_noctx                 216         1.9%         6.9%             7.4%
+cond1_default               216         1.9%         4.2%             3.2%
+cond2_gaming                216         1.9%        16.2%            12.5%
+cond3_glossary              216         2.8%        89.4%            83.8%
+cond4_frame_everyday        216         1.9%         9.3%             7.4%
+cond5_frame_gaming          216         1.9%        16.2%            13.0%
+cond6_glossary_explain      216         2.8%        84.3%            80.1%
+
+贪婪生成口径（命中率）
+条件                            n      日常义      游戏义      未命中
+cond0_noctx                 216    50.5%     2.8%    46.8%
+cond1_default               216    60.2%     1.9%    38.0%
+cond2_gaming                216    43.5%     6.0%    50.5%
+cond3_glossary              216    14.8%    69.4%    15.7%
+cond4_frame_everyday        216    50.0%     3.2%    46.8%
+cond5_frame_gaming          216    50.0%     7.4%    42.6%
+cond6_glossary_explain      216    19.9%    71.3%     8.8%
+
+【关键对照】候选含多 token 的单元（首 token 碎片伪影最重）
+  n=1512
+  偏游戏义占比：首token 2.1% → 整词(归一) 32.3% → 整词(未归一) 29.6%
+
+产物：/workspace/term-sense-interp/results/analysis/wordlevel_xfam-yi15-9b.jsonl
+用时 1919s

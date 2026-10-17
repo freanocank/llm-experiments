@@ -1,0 +1,40 @@
+{
+  "status": "FROZEN_BEFORE_NEW_REGRESSION_OUTPUTS",
+  "utc": "2026-09-28T08:01:09+00:00",
+  "protocol": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/replay_lr_20260928.json",
+    "sha256": "dae321bcafbe01472653bde7acd9ff16ad552c5c963c271f1183174d8315bdd5",
+    "bytes": 8593
+  },
+  "eligibility": {
+    "random_matched_half_lr": {
+      "gates": {
+        "full_COMET": true,
+        "no_caps": true,
+        "no_empty": true,
+        "no_large_dynamic_repetition": true,
+        "COMET_point_not_below_parent": true,
+        "BLEU_point_not_below_parent": false,
+        "raw_syntax_review_count_not_above_parent": true
+      },
+      "eligible": false
+    },
+    "targeted_half_lr": {
+      "gates": {
+        "full_COMET": true,
+        "no_caps": true,
+        "no_empty": true,
+        "no_large_dynamic_repetition": true,
+        "COMET_point_not_below_parent": false,
+        "BLEU_point_not_below_parent": false,
+        "raw_syntax_review_count_not_above_parent": true
+      },
+      "eligible": false
+    }
+  },
+  "provisional_candidate": null,
+  "eligible_order": [],
+  "decision": "NO_ENDPOINT_PASSES_DEV_GATE",
+  "interpretation": "point-value exploration, not statistical noninferiority or human quality certification",
+  "regression_policy": "evaluate both new endpoints, do not reselect using regression scores"
+}

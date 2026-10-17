@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "MLX affine 4-bit; LoRA float32",
+    "device": "Apple Metal GPU"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "repetition_penalty": 1,
+    "max_new_tokens": 512,
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "other_stop_rules": [],
+    "postprocessing": "strip outer whitespace only; preserve raw text"
+  },
+  "run_id": "2026-09-24_sft_v2_rank16_epochs_01",
+  "created_utc": "2026-09-24T00:56:22.137290+00:00",
+  "status": "complete",
+  "validation_status": "CONTINUATION_AND_BOTH_CHECKPOINT_GENERATIONS_COMPLETE_SCORING_PENDING",
+  "question": "The rank16 endpoint still had declining validation loss; bounded extra exposure may improve full-200 COMET and BLEU, or reveal overfitting.",
+  "baseline_run_id": "2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01",
+  "changes_from_baseline": [
+    "Continue same dataset and Adam from 6928 to 10392; compare fixed 1/1.25/1.5-epoch endpoints"
+  ],
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies_file": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/environment.lock.txt"
+  },
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/adapter_modules.json",
+      "bytes": 59869,
+      "sha256": "d7d4ac087cf65f1069e63efb1db25b53e58990deadd8e9476b24c02d3bef2eeb"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/config.json",
+      "bytes": 4475,
+      "sha256": "371e1b57ca6d1a79720d44ebc1d3db9f79deab60f174e8b2d9032e400156c3df"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/corpus_rules.py",
+      "bytes": 13566,
+      "sha256": "2171fe84c67f5c2c7d233b71c332151d4bfef402e7d857e88d67b86f8a666a3b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/environment.lock.txt",
+      "bytes": 1215,
+      "sha256": "73c646842eaa969872ef7d7d899ff5563a1db941a25e6a72d902758f4e2e3b82"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/frozen_protocol.json",
+      "bytes": 4475,
+      "sha256": "371e1b57ca6d1a79720d44ebc1d3db9f79deab60f174e8b2d9032e400156c3df"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/machine.local.json",
+      "bytes": 225,
+      "sha256": "f6b9a66bc5e59a2ae4ec30aef24f05c386cef9f941816806cccbbef24496e674"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/mlx_vlm_source.zip",
+      "bytes": 2820075,
+      "sha256": "bf7d524259ff994f8f7b5361a57a57513a12f52ba0ab50abc74acd01a9e03997"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/run_ek2_sft.py",
+      "bytes": 15445,
+      "sha256": "f4113dff143b1393df63b0eaffed8ebb79809da23741d9283092c916527f0d3c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/run_expanded_sft_depth32_v2.py",
+      "bytes": 17031,
+      "sha256": "c078192fdc70af6949161c424c2cf9de8e4bd4fbc5273b79f759fe26bc8904a1"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/run_sft_v2_rank16_epochs_20260924.py",
+      "bytes": 18178,
+      "sha256": "e797d3eb69370a70f3a040fb9012c8ac21cf0bbbe96e76e826b8b25068bce024"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/run_valid_comparison.py",
+      "bytes": 8333,
+      "sha256": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/runtime_source_manifest.json",
+      "bytes": 188372,
+      "sha256": "c62228d2316616481053fa41002a2e6bc743a563ecec735d09c0b1796aa75986"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/inputs/training_orders.json",
+      "bytes": 554321,
+      "sha256": "125c0cc9a8566ed48eb037febf5dc1357ad664a357c498b0881d164b498e9e63"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/outputs/checkpoint_progress.json",
+      "bytes": 1208,
+      "sha256": "0e6c0528d12ec8b4a848c5e5390ea15b53fbd66876ab8ef2f422bd79a9c75b0a"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/outputs/first_update_replay_check.json",
+      "bytes": 220,
+      "sha256": "670858286493861b1bbb4ad2e08535dee582b5cd2974fd70c787f54215735185"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/outputs/recovery_checkpoints.jsonl",
+      "bytes": 2154,
+      "sha256": "9742c17712ebf3daf08bfedd6383955cb33db06428673e576f079f76ddf108d9"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/outputs/result.json",
+      "bytes": 2674,
+      "sha256": "66d582d21917dcd16047ec4409cec0604fcb4be203889eb55c248b380b40182d"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/outputs/resume_check.json",
+      "bytes": 150,
+      "sha256": "71412b434fd8e2cc6cc492464c2820dd67079c1c228e1078cb42e5fd6656c8a5"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/outputs/step_10392_translations.local.jsonl",
+      "bytes": 131174,
+      "sha256": "14679162caf37ec835c7348c25cbfbd29c48b8527fb54812b89e0761eabab28b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/outputs/step_8660_translations.local.jsonl",
+      "bytes": 130991,
+      "sha256": "54675812d2ccd6a10146220ff0076e44ad641524753982d0633fbc40b1af6886"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/outputs/valid_step_10392.json",
+      "bytes": 24210,
+      "sha256": "2e6b6c3226aec13c2b39bf957800ea8ab5022283d894b17d829c59843b4da604"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/outputs/valid_step_6928.json",
+      "bytes": 24210,
+      "sha256": "af275a353d7194a3ab0fca6ab17488d5a65ab3592d5a6602aab816e47a3a083a"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/outputs/valid_step_8660.json",
+      "bytes": 24210,
+      "sha256": "036401b846390228d0b00d4acef4f32b32285b90f2aaceaaa39e32ea0ffb9405"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/logs/events.jsonl",
+      "bytes": 34118,
+      "sha256": "a5470b03218fdb5900baaadeb30b6e4b7cbedf718630572a938d2a609850a533"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_sft_v2_rank16_epochs_01/logs/train_steps.jsonl",
+      "bytes": 1135093,
+      "sha256": "4d3e31d908484fd325997bd78a7cd4bcc6981fda049166019df9104c15433e19"
+    }
+  ],
+  "notes": [
+    "Original parent artifacts remain immutable.",
+    "Only development validation; no final test/challenge.",
+    "Repository has no HEAD at run start. Exact runner/config bytes and installed MLX-VLM source are snapshotted; no shared package or model file is modified."
+  ],
+  "started_utc": "2026-09-24T01:03:06+00:00",
+  "command": "/home/researcher/venvs/mlx-vlm/bin/python /workspace/llm-translation-lab/qwen-lora-translation/scripts/run_sft_v2_rank16_epochs_20260924.py --protocol configs/sft_v2_rank16_epochs_20260924.json --run-dir runs/2026-09-24_sft_v2_rank16_epochs_01",
+  "finished_utc": "2026-09-24T03:02:14+00:00"
+}

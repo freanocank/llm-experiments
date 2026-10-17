@@ -1,0 +1,107 @@
+--- scripts/analyze_sft_v2_epochs_20260924.py
++++ scripts/analyze_sft_v2_low_lr_20260924.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Score both preregistered continuation endpoints without selecting by COMET."""
++"""Score fixed low-LR endpoints and compare matched high-LR cached outputs."""
+ import argparse
+ import json
+ from pathlib import Path
+@@ -51,6 +51,20 @@
+     selected = min(result['checkpoints'], key=lambda c: (c['loss'], c['step']))
+     if selected['step'] != result['selected_step'] or selected['path'] != result['selected_adapter']:
+         raise ValueError('Validation-loss selection mismatch')
++    lrcheck = json.loads((run / 'outputs/learning_rate_restore_check.json').read_text())
++    if lrcheck['status'] != 'PASS' or not lrcheck['moments_and_counter_exact'] or lrcheck['optimizer_reset']:
++        raise ValueError('Low-LR Adam restore check failed')
++    if abs(lrcheck['effective_learning_rate'] - config['learning_rate']) > 1e-11 or any(abs(s['learning_rate'] - config['learning_rate']) > 1e-11 for s in steps):
++        raise ValueError('Effective learning rate differs from protocol')
++    control_config = json.loads((ROOT / config['matched_control_protocol']).read_text())
++    fields = ['model','base_sha256','dataset','dataset_manifest_sha256','seed','rank','last_blocks','lora_direct_scale','dropout','batch_size','lr_schedule','gradient_clip_norm','max_sequence_tokens','truncation','parent_run','parent_manifest_sha256','initial_adapter','initial_step','train_count','first_epoch_supervised_tokens','additional_steps','validation_steps','comparison_steps','checkpoint_selection','sample_order','order_file','runtime_helpers','technical_probe','recovery_every_new_steps','reference_report','new_supervised_tokens','test_challenge','no_new_api_calls']
++    if any(config[k] != control_config[k] for k in fields) or config['learning_rate'] != 1e-6 or control_config['learning_rate'] != 5e-6:
++        raise ValueError('Matched learning-rate ablation differs in other settings')
++    high_run = ROOT / config['matched_control_run']
++    verify_run(ROOT, high_run)
++    high_steps = read_jsonl(high_run / 'logs/train_steps.jsonl')
++    if [(r['step'], r['segment_id'], r['supervised_tokens']) for r in steps] != [(r['step'], r['segment_id'], r['supervised_tokens']) for r in high_steps]:
++        raise ValueError('Matched control order or budget differs')
+     return manifest, result, config, steps
+ 
+ 
+@@ -72,8 +86,20 @@
+     for old, row in zip(controls, canonical):
+         if (old['segment_id'], old['group_id'], old['source'], old['reference']) != (row['segment_id'], row['leakage_group_id'], row['source'], row['target']):
+             raise ValueError('Validation identity or full text differs')
++    high_report = ROOT / config['matched_control_report']
++    high_manifest = json.loads((high_report / 'analysis-manifest.json').read_text())
++    for item in high_manifest['files']:
++        if sha(high_report / item['path']) != item['sha256']:
++            raise ValueError('Matched high-LR scoring cache changed')
++    high_rows = json.loads((high_report / 'comparison.local.json').read_text())
++    high_summary = json.loads((high_report / 'summary.json').read_text())
++    if len(high_rows) != 200 or high_summary['sources']['run'] != config['matched_control_run']:
++        raise ValueError('Matched high-LR comparator incomplete or wrong run')
++    for old, high in zip(controls, high_rows):
++        if any(old[k] != high[k] for k in ('segment_id','group_id','source','reference')):
++            raise ValueError('Matched high-LR identity or full text differs')
+     raw = {}
+-    for step, arm in [(8660, 'epoch_1p25'), (10392, 'epoch_1p5')]:
++    for step, arm in [(8660, 'low_lr_1p25'), (10392, 'low_lr_1p5')]:
+         rows = read_jsonl(run / f'outputs/step_{step}_translations.local.jsonl')
+         if [(r['segment_id'], r['group_id']) for r in rows] != [(r['segment_id'], r['group_id']) for r in controls]:
+             raise ValueError('Translation identity/order incomplete')
+@@ -85,7 +111,9 @@
+     output.mkdir(parents=True)
+     sources = {'run': str(run.relative_to(ROOT)), 'run_manifest_sha256': sha(run / 'run-manifest.json'),
+                'control_report': config['reference_report'],
+-               'control_report_manifest_sha256': sha(ROOT / config['reference_report'] / 'analysis-manifest.json')}
++               'control_report_manifest_sha256': sha(ROOT / config['reference_report'] / 'analysis-manifest.json'),
++               'matched_high_lr_report': config['matched_control_report'],
++               'matched_high_lr_report_manifest_sha256': sha(high_report / 'analysis-manifest.json')}
+     write_json(output / 'analysis-started.json', {'utc': utc(), 'sources': sources})
+     # Preserve the exact full requests before the scorer checks capacity.
+     requests = {arm: [{'src': r['source'], 'ref': r['reference'], 'mt': o['raw_text'].strip()} for r, o in zip(controls, rows)] for arm, rows in raw.items()}
+@@ -110,6 +138,9 @@
+     for arm, rows in raw.items():
+         texts[arm] = [r['raw_text'].strip() for r in rows]
+         comet[arm] = np.array([r['COMET'] for r in rows])
++    for source_arm, arm in [('epoch_1p25', 'high_lr_1p25'), ('epoch_1p5', 'high_lr_1p5')]:
++        texts[arm] = [r[source_arm] for r in high_rows]
++        comet[arm] = np.array([r[source_arm + '_COMET'] for r in high_rows])
+     aggregate, boot, signatures, groups, _ = paired_metrics(texts, comet, controls)
+     for metric in aggregate:
+         if abs(aggregate[metric]['epoch_1p0'] - control_summary['aggregate_metrics'][metric][control_arm]) > 1e-8:
+@@ -117,8 +148,12 @@
+         for arm in raw:
+             if abs(aggregate[metric][arm] - worker_metrics[arm][metric]) > 1e-8:
+                 raise ValueError('Worker and aggregate metric disagree')
++    for source_arm, arm in [('epoch_1p25', 'high_lr_1p25'), ('epoch_1p5', 'high_lr_1p5')]:
++        for metric in aggregate:
++            if abs(aggregate[metric][arm] - high_summary['aggregate_metrics'][metric][source_arm]) > 1e-8:
++                raise ValueError('Cached high-LR metrics do not reproduce')
+     contrasts, deltas = {}, {}
+-    for candidate, reference in [('epoch_1p25', 'epoch_1p0'), ('epoch_1p5', 'epoch_1p0'), ('epoch_1p5', 'epoch_1p25'), ('epoch_1p25', 'deepseek_original'), ('epoch_1p5', 'deepseek_original')]:
++    for candidate, reference in [('low_lr_1p25', 'high_lr_1p25'), ('low_lr_1p5', 'high_lr_1p5'), ('low_lr_1p25', 'epoch_1p0'), ('low_lr_1p5', 'epoch_1p0'), ('low_lr_1p5', 'low_lr_1p25'), ('low_lr_1p25', 'deepseek_original'), ('low_lr_1p5', 'deepseek_original')]:
+         key = candidate + '_minus_' + reference
+         deltas[key] = {m: (boot[m][candidate] - boot[m][reference]).tolist() for m in aggregate}
+         contrasts[key] = {m: {'delta': aggregate[m][candidate] - aggregate[m][reference],
+@@ -141,7 +176,7 @@
+                'both_development_means_above_original_deepseek': {arm: all(aggregate[m][arm] > aggregate[m]['deepseek_original'] for m in ['COMET', 'BLEU']) for arm in raw},
+                'limitations': ['Same repeatedly inspected development set; no final test or challenge',
+                               'One training seed; intervals unadjusted for repeated exploration',
+-                              'Only exposure duration changes; additional updates and tokens are expected',
++                              'Versus high-LR at the same endpoint only continuation LR changes; versus epoch1 LR and exposure both change',
+                               'Original DeepSeek single cache kept distinct from ten repeats and shared-assets batch',
+                               'Metric directions are not human judgments']}
+     write_json(output / 'summary.json', summary)
+@@ -150,8 +185,8 @@
+     write_json(output / 'training_steps.json', steps)
+     for name in [Path(__file__).name, 'analyze_sft_ablation.py', 'compare_expanded_candidate.py', 'grpo_client.py', 'grpo_reward_worker.py', 'grpo_rewards.py', 'sft_support.py']:
+         shutil.copyfile(ROOT / 'scripts' / name, output / name)
+-    lines = ['# v2 rank16续训：1／1.25／1.5轮', '', '同一200条开发验证，21组；最终test/challenge未使用。全部端点均报告，选点仍按预先规定的验证loss。', '', '| 系统 | COMET | BLEU | chrF |', '|---|---:|---:|---:|']
+-    for arm in ['epoch_1p0', 'epoch_1p25', 'epoch_1p5', 'deepseek_original']:
++    lines = ['# v2 rank16低学习率续训：1e-6 对照 5e-6', '', '同一200条开发验证，21组；最终test/challenge未使用。全部端点均报告，选点仍按预先规定的验证loss。', '', '| 系统 | COMET | BLEU | chrF |', '|---|---:|---:|---:|']
++    for arm in ['epoch_1p0', 'low_lr_1p25', 'high_lr_1p25', 'low_lr_1p5', 'high_lr_1p5', 'deepseek_original']:
+         lines.append(f"| {arm} | {aggregate['COMET'][arm]:.6f} | {aggregate['BLEU'][arm]:.3f} | {aggregate['chrF'][arm]:.3f} |")
+     lines += ['', f"最低验证loss选中累计第{result['selected_step']}步。差异区间、全部全文译文和未填写的人工评价字段保留在本目录。", '', '分数属于开发探索；均值超过对照也不等于最终测试获胜。']
+     (output / 'README_ZH.md').write_text('\n'.join(lines) + '\n')

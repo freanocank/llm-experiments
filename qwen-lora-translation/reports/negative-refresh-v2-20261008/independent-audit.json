@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-08T13:12:41+00:00",
+  "training": [
+    {
+      "arm": "refreshed53_dpo",
+      "steps": 44,
+      "pairs": 53,
+      "examples_seen": 88,
+      "budget": {
+        "chosen": 7731,
+        "rejected": 7532
+      },
+      "legacy44_references_and_pair_fields_exact": true,
+      "new9_reference_cache_finite": true,
+      "same_chosen_order_update_exposure_budget": true,
+      "refreshed_negatives": 2,
+      "rejected_tokens_not_matched": true,
+      "run_manifest": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-08_negative_refresh_dpo_v2_01/run-manifest.json",
+        "sha256": "a4fdc4d94bd7209e7338f332d60c36837c4bd6455abbb3225586bac4e1b27f4e",
+        "bytes": 10491
+      }
+    }
+  ],
+  "checks": [
+    {
+      "split": "dev200",
+      "records": 200,
+      "systems": 25,
+      "all_full_corpus_metrics_and_pairwise_intervals_recomputed_three_bootstrap_draws_cross_checked": true
+    },
+    {
+      "split": "regression300",
+      "records": 300,
+      "systems": 25,
+      "all_full_corpus_metrics_and_pairwise_intervals_recomputed_three_bootstrap_draws_cross_checked": true
+    }
+  ],
+  "new_raw_output_links_verified": 500,
+  "all_cached_results_unchanged": true,
+  "dev_selection_independently_recomputed_before_regression": true,
+  "summary": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/negative-refresh-v2-20261008/summary.json",
+    "sha256": "26915a492dbb4bc31eeb570807dab491bb4ece351a14e836b4058e04913eb42a",
+    "bytes": 52783
+  }
+}

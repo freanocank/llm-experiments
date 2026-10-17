@@ -1,0 +1,164 @@
+{
+  "scope": "Frozen local aligned EK2 corpus; no new files or human review",
+  "source_files": {
+    "original_summary": {
+      "path": "data/prepared/ek2-real-v0.1/summary.json",
+      "sha256": "1f9a881e0a519df8b91411a721b0f3c680c4954d8734d2753578fe1b4af3f324"
+    },
+    "original_annotations": {
+      "path": "data/prepared/ek2-real-v0.1/annotations.jsonl",
+      "sha256": "528249cf6ed57a2d7eaf66d74d4c5d44c441ae935dd51647382de38d5223472e"
+    },
+    "original_sft_train": {
+      "path": "data/prepared/ek2-real-v0.1/canonical/train_sft.jsonl",
+      "sha256": "79cfc4dc0f5d124f4c58389eb42b05f5ee924a224fc39c9266710e2f0d4f40f7"
+    },
+    "v1_summary": {
+      "path": "data/prepared/ek2-expanded-sft-v1/summary.json",
+      "sha256": "7916f13d9be23e95be0aa9afe1f1b7deb1bf40b0d8a66bf3bc4cee7725dba21e"
+    },
+    "v1_decisions": {
+      "path": "data/prepared/ek2-expanded-sft-v1/selection_decisions.jsonl",
+      "sha256": "7a2be4c46af6d1be55079c80580386264ba817dc099c46edbb6274d6f4e1307c"
+    },
+    "v2_summary": {
+      "path": "data/prepared/ek2-expanded-sft-v2-lore-ui/summary.json",
+      "sha256": "3949860b2a8e6ac5a2935b6d52fe5e684f8bf297b6ae134b2b665c39c5416162"
+    },
+    "v2_decisions": {
+      "path": "data/prepared/ek2-expanded-sft-v2-lore-ui/selection_decisions.jsonl",
+      "sha256": "96e99939df1f7fa3054faa43d3ad6fbd1bab64b6d4b97bae3b30082445eb5d68"
+    },
+    "v2_train": {
+      "path": "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+      "sha256": "4957f1a525bd2afa6d230f1f63e3b583ba962dfdfc822185c818a095ca0cd3f3"
+    },
+    "qe_result": {
+      "path": "reports/reserve-qe-20260922/result.json",
+      "sha256": "c8ad7ee86312b824ae0a33c5642769ae9e7b008fee958944d76291722f189476"
+    },
+    "epoch_comparison": {
+      "path": "reports/sft-epochs-2026-09-22/summary.json",
+      "sha256": "282ba57fc6c8d17cfe3a646f9d3559010135423d93002d594cc3ce6007be39a1"
+    }
+  },
+  "arithmetic": {
+    "aligned_pairs": 12427,
+    "initially_eligible_pairs": 11864,
+    "initial_held_quality_review": 563,
+    "frozen_validation_test_challenge": 600,
+    "frozen_grpo_train": 1003,
+    "original_sft_train": 1006,
+    "qe_scored_reserve": 9255,
+    "v1_total": 6463,
+    "v2_total": 6928,
+    "v2_reserve_selected": 5922,
+    "same_screen_clean_capped_remainder": 1011,
+    "clean_capped_remainder_supervised_tokens": 24845,
+    "v2_supervised_tokens": 193092,
+    "one_epoch_step_increase_fraction": 0.1459295612009238,
+    "same_screen_no_group_cap_ceiling": 7939,
+    "qe_suspected_error_tail_not_currently_trainable": 2314,
+    "other_repeated_or_spotcheck_hold": 8,
+    "initially_eligible_ceiling_if_all_reserve_accepted": 10261,
+    "ceiling_if_grpo_train_repurposed": 11264
+  },
+  "clean_capped_remainder": {
+    "rows": 1011,
+    "groups": 12,
+    "novel_groups_vs_v2": 0,
+    "top_four_group_rows": 752,
+    "top_four_share": 0.7438180019782393,
+    "text_types": {
+      "event_other": 51,
+      "event_narrative": 25,
+      "lore_description": 176,
+      "mechanics_tooltip": 137,
+      "item_description": 225,
+      "ui_misc": 113,
+      "decision_ui": 27,
+      "decision_description": 6,
+      "event_choice": 46,
+      "flavor_text": 200,
+      "event_title": 5
+    },
+    "max_group_size_if_all_added": 712,
+    "no_frozen_holdout_or_grpo_id_or_group_overlap": true,
+    "no_frozen_holdout_or_grpo_exact_source_overlap": true
+  },
+  "qe_tail": {
+    "rows": 2314,
+    "groups": 535,
+    "novel_groups_vs_v2": 111,
+    "interpretation": "MetricX-QE high-score suspected-error pool, not independently adjudicated bad translations"
+  },
+  "retain_v2_incremental_group_cap_scenarios": {
+    "150": {
+      "additional_rows_after_retaining_v2": 346,
+      "total_rows_after_retaining_v2": 7274,
+      "new_independent_groups": 0
+    },
+    "200": {
+      "additional_rows_after_retaining_v2": 553,
+      "total_rows_after_retaining_v2": 7481,
+      "new_independent_groups": 0
+    },
+    "300": {
+      "additional_rows_after_retaining_v2": 693,
+      "total_rows_after_retaining_v2": 7621,
+      "new_independent_groups": 0
+    },
+    "400": {
+      "additional_rows_after_retaining_v2": 699,
+      "total_rows_after_retaining_v2": 7627,
+      "new_independent_groups": 0
+    },
+    "500": {
+      "additional_rows_after_retaining_v2": 799,
+      "total_rows_after_retaining_v2": 7727,
+      "new_independent_groups": 0
+    },
+    "800": {
+      "additional_rows_after_retaining_v2": 1011,
+      "total_rows_after_retaining_v2": 7939,
+      "new_independent_groups": 0
+    }
+  },
+  "overfitting_observation_1006_row_four_epoch": [
+    {
+      "epoch": 1,
+      "training_token_weighted_loss": 1.2986757854355175,
+      "valid_loss": 1.3442151551338242,
+      "COMET": 0.8294137664139271,
+      "BLEU": 41.666115255369554
+    },
+    {
+      "epoch": 2,
+      "training_token_weighted_loss": 0.9833643737404735,
+      "valid_loss": 1.4678724564897898,
+      "COMET": 0.8249467933177947,
+      "BLEU": 41.66781131474387
+    },
+    {
+      "epoch": 3,
+      "training_token_weighted_loss": 0.6850017711693629,
+      "valid_loss": 1.5778222169425655,
+      "COMET": 0.8188334105908871,
+      "BLEU": 40.61936138711141
+    },
+    {
+      "epoch": 4,
+      "training_token_weighted_loss": 0.4460392120615456,
+      "valid_loss": 1.770328003937876,
+      "COMET": 0.8087365272641182,
+      "BLEU": 38.65524508861642
+    }
+  ],
+  "limits": [
+    "QE screen is triage, not human translation-quality certification.",
+    "Adding more rows to existing large groups may add little independent scene diversity.",
+    "The 10,261 ceiling admits QE-suspected errors and is not a recommendation to train on all rows.",
+    "Repurposing GRPO rows breaks the independent SFT-versus-GRPO training-data comparison.",
+    "Four-epoch overfitting was observed on a smaller 1,006-row run with different settings; it does not prove the same threshold for larger runs."
+  ]
+}

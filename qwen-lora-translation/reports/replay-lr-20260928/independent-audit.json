@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "utc": "2026-09-28T08:11:23+00:00",
+  "training": [
+    {
+      "arm": "random_matched",
+      "steps": 256,
+      "supervised_tokens": 13616,
+      "rows_order_and_tokens_equal_control": true,
+      "LR_exactly_half_control": true,
+      "run_manifest": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_sft_replay_half_lr_random_matched_01/run-manifest.json",
+        "sha256": "fb38ef96913e135f505d62b9408004abf946883a7f23e43680ff7773fb4dc722",
+        "bytes": 4637
+      }
+    },
+    {
+      "arm": "targeted",
+      "steps": 256,
+      "supervised_tokens": 13616,
+      "rows_order_and_tokens_equal_control": true,
+      "LR_exactly_half_control": true,
+      "run_manifest": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_sft_replay_half_lr_targeted_01/run-manifest.json",
+        "sha256": "2efdf94e444a2b6a2723f651ce1dfad36eb3c987154d895c4a0a9f5a98abb563",
+        "bytes": 4535
+      }
+    }
+  ],
+  "checks": [
+    {
+      "split": "dev200",
+      "records": 200,
+      "systems": 16,
+      "full_metrics_and_all_pairwise_intervals_recomputed": true
+    },
+    {
+      "split": "regression300",
+      "records": 300,
+      "systems": 16,
+      "full_metrics_and_all_pairwise_intervals_recomputed": true
+    }
+  ],
+  "new_raw_output_links_verified": 1000,
+  "all_cached_results_unchanged": true,
+  "dev_selection_independently_recomputed_before_regression": true,
+  "summary": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/replay-lr-20260928/summary.json",
+    "sha256": "4e1edc3bd0503919d58a0bd8199404d09ac21a01879c5eb65ef1fc9416c0f7b2",
+    "bytes": 33125
+  }
+}

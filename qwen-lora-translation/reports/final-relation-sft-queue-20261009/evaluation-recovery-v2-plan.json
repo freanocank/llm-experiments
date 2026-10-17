@@ -1,0 +1,60 @@
+{
+  "status": "REGISTERED_BEFORE_RECOVERY_CALCULATION",
+  "original_failure": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-queue-20261009/queue-failure.txt",
+  "original_capacity": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-20261009/regression300.capacity.json",
+  "immutable_dev_copies": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-20261009/dev200.analysis-manifest.json",
+      "copy": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-evaluation-v2-20261009/dev200.analysis-manifest.json",
+      "sha256": "25fcf92eb3ce4da8d5e353cbe5431bfd3a57660eaa9a137dd336a05536aac2e6"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-20261009/dev200.comparison.json",
+      "copy": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-evaluation-v2-20261009/dev200.comparison.json",
+      "sha256": "7af2bf2ba8a2948ffb0a35d0990b6ec70ea5b50abc7b0bfb6ecf669a02a0c4c7"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-20261009/dev200.summary.json",
+      "copy": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-evaluation-v2-20261009/dev200.summary.json",
+      "sha256": "362e55acd8a72db7b685a0f7152f4374cfdfb9c190bbd0b09e35a41690ddd90e"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-20261009/dev200.scorer-parity.json",
+      "copy": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-evaluation-v2-20261009/dev200.scorer-parity.json",
+      "sha256": "a2956edf8c6555d80313b88376adeb88deec4f46b07f1625fc29fa215a37d287"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-20261009/dev-selection.json",
+      "copy": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-evaluation-v2-20261009/dev-selection.json",
+      "sha256": "6a140fd41dcd276a5183f2be111f34d6b99e3ee06332fdf26f7db9e4cbbc3909"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-20261009/dev200__relation14_sft.scores.json",
+      "copy": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-evaluation-v2-20261009/dev200__relation14_sft.scores.json",
+      "sha256": "41b65e6455e6c579ca92bd374324a5f96c175a77ab8415001446a46657ee5f3b"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-20261009/dev200.bootstrap.npz",
+      "copy": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-evaluation-v2-20261009/dev200.bootstrap.npz",
+      "sha256": "ecd3a704781038b82a2389d6987e69e8e20652208ffe17975697bdbe62c0df35"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-20261009/dev200.capacity.json",
+      "copy": "/workspace/llm-translation-lab/qwen-lora-translation/reports/final-relation-sft-evaluation-v2-20261009/dev200.capacity.json",
+      "sha256": "b5445bb9edf71c5f7dd303c9172ce090ca6b427077bb141c5fdcace7deace7f4"
+    }
+  ],
+  "recovery": "evaluation-reporting only: native COMET is unavailable for the whole300; all300 full outputs retained for BLEU/chrF; no subset COMET",
+  "new_training_updates": 0,
+  "new_translations": 0,
+  "new_API_calls": 0,
+  "new_COMET_calls": 0,
+  "selection": "original dev-only decision kept unchanged; terminal decision incorporates retained cap/repetition and uncertainty",
+  "cases_amendment": "Keep top4 gain/drop COMET for dev only. Regression COMET is absent for all300, so no new COMET ranking can be calculated. Keep fixed4 SHA samples plus every structural, literal, repetition, cap or empty candidate. Do not fabricate alternative rankings.",
+  "files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/analyze_final_relation_sft_evaluation_v2_20261009.py",
+      "sha256": "1ad140f74c85c1408be8d5563e4c20cafd83a99b321f95726915e528ee67e8f6"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "mode": "train",
+  "arm": "G",
+  "groups": 1003,
+  "rollouts": 4012,
+  "optimizer_updates": 963,
+  "zero_variance_groups": 40,
+  "changed_adapter_tensors": 496,
+  "selected_step": 750,
+  "selected_adapter": "adapters/2026-09-27_metricx_half_lr_seed43_train_01/step-0750",
+  "selected_valid_MetricX": 2.546911066658795,
+  "checkpoints": [
+    {
+      "step": 250,
+      "valid_MetricX": 2.6036176078394053,
+      "valid_BLEU": 45.66791902050279,
+      "valid_chrF": 55.09879989523964,
+      "path": "adapters/2026-09-27_metricx_half_lr_seed43_train_01/step-0250",
+      "sha256": "b7dfa5997e0f3f5236bc36185a4ef257f9d54fcabbebed27802e89054195219c"
+    },
+    {
+      "step": 500,
+      "valid_MetricX": 2.5515151371434333,
+      "valid_BLEU": 45.82988251378063,
+      "valid_chrF": 55.12862592361504,
+      "path": "adapters/2026-09-27_metricx_half_lr_seed43_train_01/step-0500",
+      "sha256": "b2f28c5feea98ad36c230ce598f5401622a09d6bcc19d7789a28de586911eb85"
+    },
+    {
+      "step": 750,
+      "valid_MetricX": 2.546911066658795,
+      "valid_BLEU": 46.30495919885352,
+      "valid_chrF": 55.494443989195595,
+      "path": "adapters/2026-09-27_metricx_half_lr_seed43_train_01/step-0750",
+      "sha256": "6874c495e7d00197d5b459c9beacf4ced03befd5f8113b85fc1e31b3a81b628a"
+    },
+    {
+      "step": 1003,
+      "valid_MetricX": 2.5991050127521156,
+      "valid_BLEU": 46.588499016734104,
+      "valid_chrF": 55.7117005790918,
+      "path": "adapters/2026-09-27_metricx_half_lr_seed43_train_01/step-1003",
+      "sha256": "103cd009aaa82e9d9429a5d22e29d48639dab9aef5951e18b2a057002d214851"
+    }
+  ],
+  "reload_loss_difference": 0.0,
+  "reload_greedy_tokens_equal": true,
+  "base_hash_unchanged": true,
+  "smoke_max_logp_difference": null,
+  "smoke_max_mean_logp_difference": null,
+  "training_floating_dtype": "float32",
+  "validation_floating_dtype": "native checkpoint BF16/FP32",
+  "training_mlx_enable_tf32": "0",
+  "evaluation_mlx_enable_tf32": "1",
+  "native_subprocess_reload": {
+    "loss": 2.7927956581115723,
+    "reload_loss_difference": 0.0,
+    "reload_greedy_tokens_equal": true,
+    "generation": {
+      "segment_id": "EK2-6bb58adb6256e3dddedf",
+      "token_ids": [
+        105188,
+        97941,
+        96154,
+        110459,
+        96335,
+        3709,
+        129324,
+        1710
+      ],
+      "text": "[local translation]",
+      "eos": true,
+      "hit_cap": false
+    }
+  },
+  "native_precision_round_trip_exact": true,
+  "peak_metal_gb": 24.29595991,
+  "process_max_rss_bytes": 3753181184,
+  "training_validation_reload_seconds": 7698.842873667018,
+  "test_generated": false,
+  "swap_at_end": "vm.swapusage: total = 41984.00M  used = 40694.69M  free = 1289.31M  (encrypted)"
+}

@@ -1,0 +1,31 @@
+{
+  "status": "PASS_IMPLEMENTATION_REVIEW_NOT_GPU",
+  "utc": "2026-10-09T11:57:11.439290+00:00",
+  "files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_precision_free_generation_20261009.py",
+      "sha256": "3570de7afec84a90eabe1fcb6c3b093f464ee5c06e4a8964ee555fe72936ea38"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_precision_free_queue_20261009.py",
+      "sha256": "822e233c31e1d3c2962622e5cc800d572f8f3362a6cbe66007453f934e679bfb"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/audit_precision_free_generation_20261009.py",
+      "sha256": "52e4eacbbe797f8363d25e895e99978af22bb242c498a0f4ba2f7c78e317f4cf"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/prepare_precision_free_review_20261009.py",
+      "sha256": "cff6c5a59f8a3f6df730e62365ebe82de93a8a1d5e199f93ebbd9c8479600090"
+    }
+  ],
+  "notes": [
+    "Same full-prompt then argmax cache loop as frozen source, EOS/max512 and exceptions preserved.",
+    "Each new condition a fresh process; TF32 flag set before MLX import, no old overriding generator imported.",
+    "Only floating parameters promoted, packed integer preservation helper reused.",
+    "All27 references remain audit-only; generation uses original prompt tokens.",
+    "81 outputs plus original27 retained and decoded independently before full review; no metric or optimizer.",
+    "Check24GiB observed peak, preserve failure and stop; no workbook export overlap."
+  ],
+  "new_generation": 0
+}

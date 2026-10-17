@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "run_id": "2026-09-23_sft_expanded_fresh_01",
+  "created_utc": "2026-09-22T16:32:17.612018+00:00",
+  "status": "complete",
+  "validation_status": "TRAINING_RELOAD_AND_VALIDATION_GENERATION_PASSED_SCORING_PENDING",
+  "question": "Does screened real data expansion improve held-out project translation? expanded_fresh",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies_file": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/environment.lock.txt"
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "MLX affine 4-bit; LoRA float32",
+    "device": "Apple Metal GPU"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "repetition_penalty": 1,
+    "max_new_tokens": 512,
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "other_stop_rules": [],
+    "postprocessing": "strip outer whitespace only; preserve raw text"
+  },
+  "command": "/home/researcher/venvs/mlx-vlm/bin/python scripts/run_expanded_sft.py --protocol /workspace/llm-translation-lab/qwen-lora-translation/configs/sft_expanded_20260923.json --arm expanded_fresh --run-dir /workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01",
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/adapter_modules.json",
+      "bytes": 29858,
+      "sha256": "18e86b77f4405c3666ab89093bb84d24444c04dccf68aa01ccd61c4770d3269c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/config.json",
+      "bytes": 1928,
+      "sha256": "bfd3eefce4131b30669eafd53b0340468a2e94d112117a97361d91ec1aac554b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/corpus_rules.py",
+      "bytes": 13566,
+      "sha256": "2171fe84c67f5c2c7d233b71c332151d4bfef402e7d857e88d67b86f8a666a3b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/environment.lock.txt",
+      "bytes": 1215,
+      "sha256": "73c646842eaa969872ef7d7d899ff5563a1db941a25e6a72d902758f4e2e3b82"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/frozen_protocol.json",
+      "bytes": 1828,
+      "sha256": "e891296aff902be71c89991dc62f1416d9b549db61202805b67b517184a05229"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/machine.local.json",
+      "bytes": 225,
+      "sha256": "00a0b0cf77ed665cc9f842dfcaf336fc17f0fa36ab409db74906c3f1bcb0346d"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/matched_control.json",
+      "bytes": 519,
+      "sha256": "ff8f5957c844bc90485de9a5955f73bc9f3e426e5770934b77dc10038ec46b3f"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/mlx_vlm_source.zip",
+      "bytes": 2820075,
+      "sha256": "dec65aec99ae04acccd1336df96b892ee28276ff3f7c357738cf17dc4683bc71"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/run_ek2_sft.py",
+      "bytes": 15445,
+      "sha256": "f4113dff143b1393df63b0eaffed8ebb79809da23741d9283092c916527f0d3c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/run_expanded_sft.py",
+      "bytes": 15212,
+      "sha256": "9383c8cbbaa34214639fe283a5216d3f670906d8244eb6e075ffa9cc5dcf8cc5"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/run_valid_comparison.py",
+      "bytes": 8333,
+      "sha256": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/runtime_source_manifest.json",
+      "bytes": 188372,
+      "sha256": "c62228d2316616481053fa41002a2e6bc743a563ecec735d09c0b1796aa75986"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/inputs/training_order.json",
+      "bytes": 206834,
+      "sha256": "228d8a1ac11cd1046885a30b179067e8609f9007400812060ace68b486c8a353"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/outputs/result.json",
+      "bytes": 3692,
+      "sha256": "1067fe449dd2f54a286a414db1f2f5ce608b8a24e72a0cee73721fedf3733192"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/outputs/translations.local.jsonl",
+      "bytes": 133520,
+      "sha256": "6d62e8aec20fb92413f2015b996b810ee2266ebd190dde88041577121cb1b56a"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/outputs/valid_step_0000.json",
+      "bytes": 24182,
+      "sha256": "859e4998943c13477f8d427fa5921e2bb75585994c2165986909e63cca30f47b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/outputs/valid_step_1000.json",
+      "bytes": 24185,
+      "sha256": "572413276694a3afc2257cf30eaf464bf929e79789d03021d513bf8fa9b42189"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/outputs/valid_step_2000.json",
+      "bytes": 24199,
+      "sha256": "7850c8dc9b02be58bf0afb8041f2b827447f44699082b9d511a9cbab941c3679"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/outputs/valid_step_3000.json",
+      "bytes": 24188,
+      "sha256": "0f2b23e82f0d9bc0c2eb147f569400ec1c473305e0af9710868335e2e6842e29"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/outputs/valid_step_4000.json",
+      "bytes": 24196,
+      "sha256": "ffbdc8dbf6288293ddb06242805fb75cb1df0efb66acce3f9aae25edf79509df"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/outputs/valid_step_5000.json",
+      "bytes": 24197,
+      "sha256": "4609199d32d0473509dc9f7baafbb03fce20f6ec95a44a7bfcffde0dac93b987"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/outputs/valid_step_6000.json",
+      "bytes": 24201,
+      "sha256": "a0e8632da3e0d2d5242c8870b2d84a71491cbe9804becad964865575853c0e2d"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/outputs/valid_step_6463.json",
+      "bytes": 24192,
+      "sha256": "b8c0da5c1e7c9db0620ae3820e9f3771d2b3d2c04e6074d2d9e9e1b5a0e6bcf3"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/logs/events.jsonl",
+      "bytes": 54629,
+      "sha256": "12217948f3eda66b8fa96c07b30096f7d9cbd2e01d7992064c6d13cf3643e90d"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_fresh_01/logs/train_steps.jsonl",
+      "bytes": 1780554,
+      "sha256": "021c389e407866c6944aec76f12135737581f0800c7d29ed93df4e4a27179240"
+    }
+  ],
+  "notes": [
+    "null 表示尚未记录；不要用框架默认值补填。创建模板不表示已经运行。文件清单项使用仓库相对 path、bytes、sha256。",
+    "Repository has no HEAD at run start. Exact runner/config bytes and installed MLX-VLM source are snapshotted; no shared package or model file is modified."
+  ],
+  "started_utc": "2026-09-22T16:32:18+00:00",
+  "finished_utc": "2026-09-22T18:20:18+00:00"
+}

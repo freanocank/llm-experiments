@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "experiment_id": "translation-norm-intervention",
+  "run_id": "2026-10-17_radial_qwen15b_fp32_01",
+  "created_utc": "2026-10-17T09:50:33.331532+00:00",
+  "status": "interrupted",
+  "validation_status": "incomplete",
+  "question": "Does one-shot positive radial scaling affect word-sense translation and downstream computation on the independently reported 1.5B fallback?",
+  "baseline_run_id": null,
+  "changes_from_baseline": [
+    "One source-token radial intervention at decoder block input"
+  ],
+  "code": {
+    "commit": "ac169967f88ecf3b594eaa1d0582835384913abb",
+    "dirty": true,
+    "dirty_scope": "Uncommitted historical projects and publication maintenance; frozen execution modules match this preparation commit."
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS Apple Silicon CPU",
+    "dependencies_file": null,
+    "threads": 4
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": null,
+    "tokenizer_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "tokenizer_revision": null,
+    "dtype": "float32",
+    "device": "cpu",
+    "identity_file": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/model-identity.json"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "seed": 0,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 16,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "other_stop_rules": [],
+    "postprocessing": "Tokenizer decoding only; raw IDs retained."
+  },
+  "command": "python run_experiment.py --model <LOCAL_QWEN2_5_1_5B_INSTRUCT> --run runs/2026-10-17_radial_qwen15b_fp32_01",
+  "inputs": [
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/cases.jsonl",
+      "bytes": 554772,
+      "sha256": "39747e1337d66d2ddb122b3b0fcc628a3433dd3eb59a702970fd00b5f4879002"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/code/diagnose_cache.py",
+      "bytes": 4186,
+      "sha256": "e3cb470aba1bf78df5a8b04b8f756cd878dbb6b5d665628daf1327076a611e5b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/code/model_ops.py",
+      "bytes": 8575,
+      "sha256": "178614e572b8c3648021492228f6c492e31e05046fd0a88482cd8a23c046d124"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/code/prepare_run.py",
+      "bytes": 12256,
+      "sha256": "e18783e1b4dea5e0f3cccf27951f298b9835a42897146350bacad800c04ce42d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/code/radial_intervention.py",
+      "bytes": 5330,
+      "sha256": "a3d2f3231192a86fdd159ac9671c68059a4886181021c44ac6df715c3f9b5643"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/code/run_experiment.py",
+      "bytes": 13352,
+      "sha256": "0e68e8a1a9499acdb514c6175fafaed3051a64df4ef336ca29e5309b2723de5f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/code/test_radial_intervention.py",
+      "bytes": 2775,
+      "sha256": "8440d1c10f1243224f1d6dafbe6aa55528c3c3de4b62cf353406d6c0fa44bc7e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/code/test_run_persistence.py",
+      "bytes": 1675,
+      "sha256": "0f2efbf8d6f0b5beb83c66ea6b1e045479fb06fb08c994904632aa76ae1481e0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/code/trace_ops.py",
+      "bytes": 4213,
+      "sha256": "66c2f391ea45084d41ded1106983e4ca17ef457ba6ae001e29e402ba765d27ab"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/experiment_spec.md",
+      "bytes": 29544,
+      "sha256": "fac2dd568f63ba9d8f47f8a71be5ec95994a85cfa5cac48ebf4c50169f1e1c11"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/fallback-amendment.json",
+      "bytes": 688,
+      "sha256": "88d08570a068204c0b18d5e48dc35a4bacb1c7aade2830a0db1c1a0f50849755"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/model-identity.json",
+      "bytes": 1027,
+      "sha256": "d226d117f2b3e305a9e92e281ab1e3b525b0c1baf3530809c6e693c78c088791"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/protocol.json",
+      "bytes": 2036,
+      "sha256": "e1cdf1fb0fc7fe25663bfbb1200492e5d4b39e7b2d3a5ae782440812bce6f689"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/frozen/starter_cases.jsonl",
+      "bytes": 3347,
+      "sha256": "ea3317060db49cc423c58ac1adc9e8920b8db599d57789a06b626755ca1c4ab7"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/execution.log",
+      "bytes": 451,
+      "sha256": "3c3c1a1d4d0785cabeda5174a9279cda41b59b45e354c391039822f4b3a681b9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/interruption.json",
+      "bytes": 306,
+      "sha256": "1d4534504ee38867982263a22c34a48e7b29a3bc6c520ca3acfe730feeed08da"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/baseline__clean__LNone__a1.0.npz",
+      "bytes": 545482,
+      "sha256": "2d86dc388f7e8026bd03dde1341d68a407b9b280a3e074410c6a3d1ec5c2e903"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/smoke__target__L15__a0.5.npz",
+      "bytes": 545999,
+      "sha256": "7930db19cf64138765e127cef849ed6d6ceb6051529c14dbf49a1a675afab960"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/smoke__target__L15__a1.0.npz",
+      "bytes": 545482,
+      "sha256": "2d86dc388f7e8026bd03dde1341d68a407b9b280a3e074410c6a3d1ec5c2e903"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/smoke__target__L15__a2.0.npz",
+      "bytes": 545914,
+      "sha256": "d9c41e7e044b189db0a8cedbebe97fc015b11ac479717c2e4c9be3a542b81db0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/smoke__target__L23__a0.5.npz",
+      "bytes": 545735,
+      "sha256": "ceac6fe1462087ee9f456d1811b99ad61d631910cf7feb187b8462d57179c04a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/smoke__target__L23__a1.0.npz",
+      "bytes": 545482,
+      "sha256": "2d86dc388f7e8026bd03dde1341d68a407b9b280a3e074410c6a3d1ec5c2e903"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/smoke__target__L23__a2.0.npz",
+      "bytes": 545653,
+      "sha256": "be1466cd53c81e18cc5258e206f97ac03a7595b697f1abe27e63551507cc6439"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/smoke__target__L7__a0.5.npz",
+      "bytes": 544930,
+      "sha256": "c1b63eb05886c14b2d30713aadf5574dff399ba06ee43d52b6c36f3eb8b91e0b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/smoke__target__L7__a1.0.npz",
+      "bytes": 545482,
+      "sha256": "2d86dc388f7e8026bd03dde1341d68a407b9b280a3e074410c6a3d1ec5c2e903"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/smoke__target__L7__a2.0.npz",
+      "bytes": 545867,
+      "sha256": "a84730b37f86eeeb5df6be4679945a27819d603530b72c75a1358c3aa07c7450"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/technical__terminal_source__L27__a0.5.npz",
+      "bytes": 545482,
+      "sha256": "2d86dc388f7e8026bd03dde1341d68a407b9b280a3e074410c6a3d1ec5c2e903"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_finance_01/technical__terminal_source__L27__a2.0.npz",
+      "bytes": 545482,
+      "sha256": "2d86dc388f7e8026bd03dde1341d68a407b9b280a3e074410c6a3d1ec5c2e903"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_river_01/baseline__clean__LNone__a1.0.npz",
+      "bytes": 545174,
+      "sha256": "96ca9e4cecbaaca07206fc5e62a1ea651bcade88e80e7a401c90fcd462dffc02"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_river_01/smoke__target__L15__a0.5.npz",
+      "bytes": 545131,
+      "sha256": "afc624c6d3d286776f12e7d6b5ada40f29efbb8f6e85d9dc219898e4293ec182"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_river_01/smoke__target__L15__a1.0.npz",
+      "bytes": 545174,
+      "sha256": "96ca9e4cecbaaca07206fc5e62a1ea651bcade88e80e7a401c90fcd462dffc02"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_river_01/smoke__target__L15__a2.0.npz",
+      "bytes": 545517,
+      "sha256": "49fadf7ddc4c3f5ad1ddad0dfb912fe4b9d239bd76015a26f3a609edda0b266d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_river_01/smoke__target__L23__a0.5.npz",
+      "bytes": 545230,
+      "sha256": "3d8936fbf1fa2c93f3f8ca14db3c8938ab28b31a7f1ec7f58af27dae88522a9c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_river_01/smoke__target__L23__a1.0.npz",
+      "bytes": 545174,
+      "sha256": "96ca9e4cecbaaca07206fc5e62a1ea651bcade88e80e7a401c90fcd462dffc02"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_river_01/smoke__target__L23__a2.0.npz",
+      "bytes": 544853,
+      "sha256": "835e7d1efa66aeb566505cf63a1c33f2ed7ebc374c2c0f1253381bf5901f3920"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_river_01/smoke__target__L7__a0.5.npz",
+      "bytes": 545058,
+      "sha256": "3658ea7686059f78e594c7167492ed509171f11062661639f9c439968b98a255"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_river_01/smoke__target__L7__a1.0.npz",
+      "bytes": 545174,
+      "sha256": "96ca9e4cecbaaca07206fc5e62a1ea651bcade88e80e7a401c90fcd462dffc02"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/logits/bank_river_01/smoke__target__L7__a2.0.npz",
+      "bytes": 544801,
+      "sha256": "950c60f3bf41213b490ef95cc0cd81e9429decfc6644a6ef0bf217ff90a7283f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/prefix-probes.jsonl",
+      "bytes": 1326,
+      "sha256": "9e86a0a6737dcc18b7a399efba880fff442a79c50da8c26dd5e1c9261ce6a04f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/results.jsonl",
+      "bytes": 70512,
+      "sha256": "0663359c2697a196857a15d6d31e64ec576f3c94acd756d477f0c95032816de9"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/status.json",
+      "bytes": 306,
+      "sha256": "1d4534504ee38867982263a22c34a48e7b29a3bc6c520ca3acfe730feeed08da"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/technical-checks.jsonl",
+      "bytes": 8132,
+      "sha256": "ecfccd729f6058612c27027920b1491703920b2b7e8b647585999b873edfc092"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/traces/bank_finance_01__L15__a0.5.json",
+      "bytes": 104707,
+      "sha256": "5d3597d4a3e807207df6dc74c8e001f5629602cad44b04e241a51c2be18bc38d"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/traces/bank_finance_01__L15__a2.0.json",
+      "bytes": 104711,
+      "sha256": "2849be531e518bc8cfe901d5d31e0cd9994ae20df920437fce5e8639abe2c066"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_qwen15b_fp32_01/partial-record-audit.json",
+      "bytes": 302,
+      "sha256": "b84fec0d64af5f581e9133e053940a9bf8e1c30d49a3a26de3d3b3c2dbe31923"
+    }
+  ],
+  "notes": [
+    "Smaller-model fallback is separately reported; the failed 7B engineering attempts do not provide a semantic result.",
+    "Local full weight hashes identify the model; immutable upstream revision unavailable.",
+    "Synthetic cases and automatic accepted-form labels are not human-certified gold.",
+    "14 core and persistence fault checks passed before first pretrained-model inference.",
+    "The first CPU FP32 smoke case passed all numerical gates. Serial execution is switching to a bounded same-model MPS FP32 diagnostic before the full sweep; this CPU partial batch is retained."
+  ]
+}

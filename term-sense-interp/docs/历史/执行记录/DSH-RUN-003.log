@@ -1,0 +1,2222 @@
+dsh: reasoning:
+Let me explore the workspace to understand the situation.
+dsh: reasoning:
+No git repository. So "保存本轮前副本/unified diff" means save a copy before the change and a unified diff.
+
+Let me look at the scripts.
+dsh: reasoning:
+Now let me understand the problem:
+
+1. `chat_prefix_len` finds the inner token subsequence in `full_ids` and returns the start index. But it uses the FIRST match only, and returns 0 if no match at all. The task says: fail closed — if there's no unique verifiable match, raise a clear error, or mark probe position and margin_term as missing, recording the reason; never assume offset 0.
+
+2. The requirement: create a shared pure-Python helper that first checks the full inner token sequence appears in chat ids exactly once, then offsets the span and validates range. Don't compute token positions from text character counts.
+
+Let me check other files: `_terms_util.find_term_span`, `prompts.instruct_prompt_from_record`, `_readout.py`, DSH-TASK-001/002 for context, existing tests/test_repair.py, and DSH's prior report (DSH-REPORT-001.md) for conventions.
+
+Also check results/repair_20260917 to see dir structure and what DSH001/DSH002 are doing.
+dsh: reasoning:
+Let me read DSH-TASK-001.md, DSH-TASK-002.md, DSH-REPORT-001.md, DSH-RUN-003.log, tests/test_repair.py, and prompts.py (instruct_prompt_from_record, build_prompt_instruct) for context. Also the audit script 23_dsh_audit.py / 26_dsh_smoke_verify.py may check that chat_prefix_len. Let me also look at DSH002's task to know what files it's working on (docs and 23-27 scripts) — I must not touch those.
+
+Let me read the key ones.
+dsh: reasoning:
+Now let's read prompts.py (relevant functions), _readout.py, tests/test_repair.py, and DSH-REPORT-001.md. Also look at the audit script 23/26 which may reference `chat_prefix_len` (I must not edit but should know).
+dsh: reasoning:
+Now let's look at DSH-REPORT-001.md for conventions (report style, evidence layout). Also look at the other extract scripts that already solved this (02_extract.py, 02_extract_big.py, 02_extract_hf.py) — maybe one of them has a longer/more careful approach. Let me grep for chat_prefix_len and find_term_span usages across scripts.
+dsh: reasoning:
+Now, let me read DSH-REPORT-001.md to see the report format expected, plus check the audit scripts 23-27 to know how they verify the extractors (since DSH002 is modifying those; they might check `chat_prefix_len` behavior and the audit might need to see failure marking fields).
+
+Actually crucial: DSH-TASK-003 says "or 将探针位置及 margin_term 标记缺失并记录原因". The audit script 26_dsh_smoke_verify.py might check that margin_term is present. But DSH002 is modifying 23-27 scripts, so I must not touch them. Still I should read them to understand expectations (read-only is fine).
+
+Let me read 26_dsh_smoke_verify.py and 23_dsh_audit.py to see how they treat instruct output fields.
+dsh: reasoning:
+Now let's read DSH-REPORT-001.md (large). Let me read at least the structure, maybe first 150 lines, to match report conventions. Also, I want to check whether there is an existing helper naming convention (e.g. `_chat_span.py`). The task says "必要时新增共享定位 helper" — I'll create `scripts/_chat_span.py`.
+
+Also check DSH002's report if exists (DSH-REPORT-002.md doesn't exist yet based on listing — only DSH-REPORT-001.md exists). DSH002 is running now, modifying docs and scripts 23-27. I must avoid those files.
+
+Wait — the task says "当前 DSH002 正修改文档与23-27等审计脚本" — and `results/repair_20260917/dsh002` exists with dirs. I should not touch it. Fine.
+
+Important consideration: How should the fix fail closed? The task says: "应 fail closed：无唯一可验证匹配时抛明确错误，或将探针位置及 margin_term 标记缺失并记录原因；不得假设偏移0."
+
+So options: raise clear error, OR mark probe position and margin_term as missing and record reason. The best approach for a long-running extraction script: fail closed for the offset computation (raise error) would abort the whole run on one bad record. Alternatively, record missing values and continue. Hmm. The task allows either. I think a robust design:
+
+- Pure-Python helper module `scripts/_chat_span.py` with:
+  - `locate_unique_subsequence(full_ids, inner_ids)` → list of start positions of all occurrences; raise/return None if not exactly one.
+  - `resolve_chat_span(tok, inner_text, full_ids, span0)` → resolve offset by finding inner token sequence once, then shift span0, validate range (0 <= start <= end < len(full_ids)), also validate that the shifted span still points at term? Return a result object with status and reason.
+
+Let me think about the actual semantics carefully.
+
+Current code:
+```python
+def chat_prefix_len(tok, inner: str, full_ids: list[int]) -> int:
+    inner_ids = tok(inner, add_special_tokens=False)["input_ids"]
+    for start in range(len(full_ids) - len(inner_ids) + 1):
+        if full_ids[start:start + len(inner_ids)] == inner_ids:
+            return start
+    return 0
+```
+
+This finds the first occurrence of inner_ids in full_ids, i.e., the chat prefix length (assuming the content appears as a contiguous block). Problems:
+1. If no match → returns 0 → wrong offsets (assumes offset 0).
+2. If multiple matches → returns first, which might be wrong (though the content block usually is unique as a full prompt; but the term itself may repeat, and content could match elsewhere? Actually the full content is the user message; the chat template wraps it with `<|im_start|>user\n ... <|im_end|>\n<|im_start|>assistant\n`. The content itself could in principle appear twice? Once as the user message... unlikely. But a wrapped version with add_generation_prompt only appends at end. The risk: the tokenizer may add special tokens inside or the tokenization of content alone vs as part of the template may differ (e.g., BPE merge across boundary with `<|im_start|>user\n` prefix — the "\n" following "user" could merge with the first char? Not likely since special tokens are atomic. But Qwen template is `<|im_start|>user\n{content}<|im_end|>\n`. The content tokenization could differ at boundaries: first content char could merge with "\n" (Qwen BPE does have tokens like "\n\n"? Actually a leading "\n" + char might merge? Possibly. So requiring the full inner sequence to appear exactly once is the verification requested. The task explicitly says: "最好共用纯Pythonhelper，先检验完整inner token序列在chatids中有且仅有一处，再将span偏移并校验范围。"
+
+So the helper must:
+1. Compute inner_ids = tok(inner, add_special_tokens=False)["input_ids"].
+2. Find all occurrences of inner_ids as contiguous subsequence in full_ids. Must be exactly one → offset = that start.
+3. Else: no match or multiple matches → fail closed (error or mark missing with reason).
+4. Then span = span0 shifted by offset; validate that 0 <= start <= end < len(full_ids). Also maybe validate the shifted span corresponds to the term in the chat ids: we can decode the tokens at the shifted span and check it matches the term surface form? The task says "再将span偏移并校验范围" — validate the range. The range check is the key: shifted span must be within the chat ids. But also we could cross-check that the token slice at the shifted span, when decoded, contains the term text (normalized). That'd be a stronger verification. However, find_term_span uses decoded text matching from `to_str_tokens` with `strip().lower()`. The span returned (j, end) is in the tokenization of the inner prompt (text-only). Shifted by offset, chat_ids[off+j : off+end+1] should decode to something equal (mod white space/case) to the concatenation of strs[j..end]. We could verify: `tok.decode(full_ids[new_start:new_end+1]).strip().lower()` contains the term's surface form matched. Hmm, but decoding the span alone may not equal the matched text due to leading space handling; e.g. term "aggro" tokens ["agg","ro"] decode to "aggro", but with a leading space token " aggro" splits into [" ag","gro"] which decode to " aggro". The `find_term_span` strips tokens. So a robust cross-check: decode the span and strip, lowercase, then check that one of the surface_forms is a prefix of the decoded combined text (like find_term_span's logic). Actually simpler: verify that the decoded span text (whitespace-stripped, lowercased) starts with the matched surface form. Since find_term_span's buf[:n] == target, the matched text is a prefix.
+
+But careful: the term might be multi-token and the span could include the leading space token whose decode is " aggro" — stripping and matching handles it.
+
+Hmm, but the task only requires range validation. Adding a semantic cross-check could be seen as stronger verification, but it risks false failures (e.g., decoding individual tokens in sequence may not reproduce the exact text? Generally decode of a list of ids does BPE-join correctly, giving e.g. " aggro" — fine). Risk: if tokenization of the content inside the chat template differs slightly at the boundaries (e.g. first token of content merged with preceding "\n"), then the full inner sequence wouldn't be found uniquely, and we fail closed anyway. If it is found, the token ids are identical to text-only tokenization, so decode should match.
+
+Wait, there's a subtlety: does the inner prompt tokenization as part of the chat template produce the exact same ids? For Qwen2.5, `apply_chat_template` with default tokenize uses `tokenizer(text)` on the full rendered string (or per-message?). Transformers' `apply_chat_template` calls `tokenizer.encode(rendered_chat)` or per-message tokenization depending on version/`tokenize=True` — actually modern transformers (>=4.44?) tokenizes the whole rendered string when `return_assistant_tokens_mask=False`? Let me check: In transformers `apply_chat_template`, there's logic: if `tokenize=True`, it calls `self.tokenizer(...)` on the full `rendered` string (via `_encode`?). Some versions tokenize each message separately to compute masks. Let me check the installed transformers version and behavior empirically later.
+
+Actually the potential mismatch is precisely why they check the sequence exists. If it doesn't exist (tokenization differs at boundary), we fail closed with a clear reason. That's acceptable per task, though if it fails for all records, then the extraction can't run at all. We need to know empirically: run the helper against the local 0.5B-Instruct tokenizer for real frozen inputs and verify. Task: "再用本地0.5B-Instruct tokenizer验证至少2条真实冻结输入的实际term token span". So we'll do that.
+
+Now, design decision: raise vs mark missing. The task says either. Let's think about what's best for the extraction scripts:
+
+Option A: raise a clear error immediately at the first record that can't be verified. Pros: never writes wrong data. Cons: one odd record kills a long run; also existing normal inputs must not change offsets — fine.
+
+Option B: mark missing: set `term_start=term_end=None`, `margin_term=None`, plus `term_span_status="unverifiable"`, `term_span_reason=...`. Continue. Pros: run completes with explicit missingness; downstream analyses treat None as missing. Cons: silently? No — explicit.
+
+Task text: "应 fail closed：无唯一可验证匹配时抛明确错误，或将探针位置及 margin_term 标记缺失并记录原因；不得假设偏移0。"
+
+The audit script 26 computes `term_end` diffs between HF and big; None values might break the comparison (JSON diff of None?). Let me check 25_dsh_compare_extract.py to see how it compares margin_term/term_end. But that's DSH002's file being modified — read-only anyway.
+
+I lean toward: raise by default (strict fail-closed), with an explicit opt-in `--allow-missing-term-span` flag that instead records missing values + reason. Hmm, but that could be considered adding complexity. Actually, think about the acceptance: "两脚本新加的 chat_prefix_len 找不到 inner token 子序列时返回0，仍会写错术语位置，这是验收不通过项。应 fail closed：无唯一可验证匹配时抛明确错误，或将探针位置及 margin_term 标记缺失并记录原因".
+
+A clean approach: helper returns a result object; scripts call it; on failure they record `term_span_status` + `term_span_reason` and set span to None. But then margin_term is None and the row still gets written with term_start/term_end None — that's "marked missing with reason". This is fail-closed in the sense that nothing wrong is written, and no false offset 0.
+
+But raising an error is arguably stronger: the user explicitly allowed either. Which is more appropriate? Consider the DSH002 side: audit scripts may verify instruct outputs. If the fix raises, then a full extraction run on existing normal inputs must not raise — task says "检查修复后的脚本对已有正常输入不会改变偏移值". We verify that.
+
+Hmm, one important consideration: A silent-missing approach that continues could hide systematic breakage (e.g., tokenizer version change breaking all matches) — you'd get all-None margin_term, and analysis would show no data. That's visible, not silent, if counted and printed. We can print a warning summary and write a sidecar/log. But a hard error is the clearest fail-closed.
+
+Maybe the best design combining both: the helper raises a specific exception `ChatSpanError`; the scripts catch it per record and mark the row missing with reason (default), OR re-raise if `--strict-term-span` is set. Hmm, that's a policy knob that may confuse.
+
+Let me re-read: "应 fail closed：无唯一可验证匹配时抛明确错误，或将探针位置及 margin_term 标记缺失并记录原因；不得假设偏移0。" The "或" gives me latitude. I think the most defensible and simplest: **raise** a clear error. Because the extraction is an experiment run; a wrong offset silently corrupts results, and a missing margin_term for one record is also a data-quality event that should be investigated. But then a single record with e.g. duplicated content kills the whole run... Though the failure would only happen if the content token sequence isn't uniquely locatable, which for our prompts basically means the term repeats and... no wait, uniqueness is of the whole content sequence, not the term. The whole content appears once (it's the user message) unless the rendered chat contains it twice (it doesn't). So the "no match" case would indicate boundary tokenization mismatch; "multiple match" case would be extremely rare. So raising is unlikely to be triggered on normal data. And if it is, the run should stop and ask.
+
+Hmm, but wait: there's a subtle real risk of multiple matches: the content sequence could appear once as user content... could the sequence appear also in the assistant generation prompt? No. Could the content token sequence appear as a subsequence somewhere else? The full prompt is long and unique. So unique.
+
+Yet the "no match" case is plausible: if the tokenizer merges the "\n" before content with the content's first token, or the template inserts content differently. Let me test empirically with the 0.5B-Instruct tokenizer.
+
+However, there's another consideration: the task says "或将探针位置及 margin_term 标记缺失并记录原因" — maybe they expect that for robustness in a long batch, marking missing is preferable. But an explicit error is also acceptable. Given the acceptance wording lists raising first, I'll implement a **strict, dual-mode** design:
+
+- Helper `_chat_span.py` provides:
+  - `class ChatSpanError(RuntimeError)` (subclass of ValueError? Let's make it a RuntimeError so it's clearly fatal; but tests may want it as exception. Name it `ChatSpanError(RuntimeError)`.)
+  - `find_unique_offset(full_ids, inner_ids) -> int | None`? Let's design functions:
+    - `all_occurrences(haystack, needle) -> list[int]`
+    - `resolve_inner_offset(tok, inner_text, chat_ids) -> int` raises ChatSpanError with detailed reason (empty inner, no occurrence count, multiple occurrence positions).
+    - `resolve_chat_span(tok, inner_text, chat_ids, span0) -> tuple[(int,int)|None, status, reason]`? Hmm.
+
+Let me look at how the scripts use it and design a clean API:
+
+```python
+def locate_chat_span(tok, inner_text, chat_ids, span0):
+    """Return (span, reason). span is (start, end) in chat_ids, or None when unverifiable."""
+```
+
+Actually, better: a small dataclass result:
+
+```python
+@dataclass(frozen=True)
+class ChatSpan:
+    span: tuple[int, int] | None
+    status: str   # "ok" | "no_unique_match" | "span_out_of_range"
+    reason: str   # "" when ok
+    offset: int | None
+    occurrences: list[int]
+```
+
+Hmm, but the task says both scripts should share a pure-Python helper. "纯Python" here likely means no torch/model dependency, only tokenizer callable — pure Python logic. The helper needs the tokenizer to encode inner text. Could accept `inner_ids` directly to be pure, plus a convenience wrapper that encodes. To keep it testable with a fake tokenizer, both are fine.
+
+Let me design:
+
+```python
+# scripts/_chat_span.py
+"""chat 模板偏移的唯一定位（无 torch 依赖，纯 Python + tokenizer 接口）。"""
+
+class ChatSpanError(RuntimeError):
+    """chat 序列里找不到唯一的 inner token 子序列，或偏移后 span 越界。"""
+
+
+def find_occurrences(haystack: Sequence[int], needle: Sequence[int]) -> list[int]:
+    ...
+
+
+def resolve_offset(inner_ids, chat_ids) -> int:
+    """返回 inner_ids 在 chat_ids 中唯一出现的位置；不唯一/找不到则抛 ChatSpanError。"""
+
+
+def shift_span(span, offset, chat_len) -> tuple[int,int]:
+    """把 inner 文本上的 span 平移到 chat 序列下标，并校验范围。"""
+
+
+def resolve_chat_span(tok, inner_text, chat_ids, span0) -> ChatSpan:
+    ...
+```
+
+For the "mark missing" path, scripts catch `ChatSpanError` and record `term_span_status="missing"`, `term_span_reason=str(e)`, `margin_term=None`, term_start/term_end None. Which mode?
+
+Decision: I'll implement **both**, controlled by the helper returning a result object with explicit status, and the scripts choose:
+- Default: mark missing and record reason (continue run) — because a long extraction run shouldn't be aborted by an unverifiable record, and the fields explicitly record the reason. This satisfies "将探针位置及 margin_term 标记缺失并记录原因".
+- Add `--strict-term-span` flag to abort with the clear error (satisfies "抛明确错误").
+
+Hmm, adding a CLI flag... is that over-engineering? It gives both accepted behaviors and is cheap. But maybe simpler is better. Let me think about what the reviewers (Codex) would accept. The task says "应 fail closed：无唯一可验证匹配时抛明确错误，或将探针位置及 margin_term 标记缺失并记录原因". Both are explicitly OK. The key: no silent 0. The concern with "mark missing" is that downstream `margin_term` becomes None and analyses might drop those rows silently. But we record the reason in the row + print a warning line + count summary at end.
+
+I think the cleanest that maximizes acceptance: **raise by default** (hard fail-closed), because that's listed first and it's unambiguous "fail closed". But wait — the big script is designed for 14B long runs; aborting mid-run is painful but correct. And there's the resume mechanism (load_done_keys) so a rerun skips done rows.
+
+Hmm, let me reconsider: If the helper raises during a 14B run after 2 hours, you lose the run. But you'd want to know. Also, the task explicitly says "无唯一可验证匹配时抛明确错误" as the primary option. I'll go with raising a clear error as the primary, and ALSO record status fields in output rows for successful resolution (`term_span_status="ok"`, maybe `term_span_offset`). Hmm, adding fields to rows: is that safe for downstream/audit? Extra fields are generally fine for JSONL. But the audit 25_dsh_compare_extract compares fields; adding fields shouldn't break it. Let me check 25_dsh_compare_extract.py quickly to be safe.
+
+Also check whether `_run_guard.prepare_run` computes a fingerprint over input records (prompt drift) — adding fields to output rows doesn't matter. Fine.
+
+Let me now also consider: Is `find_term_span` itself guaranteed to find the last occurrence in *text*? It returns None if term not found. Then span is None, currently term_start/margin_term are None with no status field. Should we also record a status for "term not found in text"? The task focuses on the chat offset. But for completeness, we could set status "term_not_found" when span0 is None. That's a nice touch and doesn't change existing behavior for normal inputs. But careful: the task says don't change offsets for existing normal inputs — adding fields is fine.
+
+Now the critical requirement: "检查修复后的脚本对已有正常输入不会改变偏移值". So I need to verify: for real frozen inputs, the new code computes the same offset/span as old code (when old code succeeded). We can do this without loading the model: use the 0.5B-Instruct tokenizer over real records, compute old `chat_prefix_len` and new helper offset, compare for all records (or a subset). The task says "至少2条真实冻结输入" for the actual term token span verification; we can do the offset-equivalence check over many (e.g. all 224*8? that's ~1653 records — tokenizer only, fast enough; but dataset might be large). Let's check dataset size and whether 0.5B-Instruct model exists locally.
+
+Let me look at models dir and data/processed/dataset.jsonl.
+
+Also: "不必再次加载模型" — we may only use tokenizer, no model loading, no GPU. Good.
+
+Also "提供可复核结果与退出码" — run tests and verification script with exit codes, save logs.
+
+Also deliverables:
+- `review/DSH-REPORT-003.md`
+- `results/repair_20260917/dsh003/` with before-copy, unified diff, evidence, logs.
+- New tests: `tests/test_chat_position.py` covering: unique match, legal zero offset at start, no match, duplicate match, span out of range.
+- Keep existing changes intact; don't touch tests/test_repair.py, docs, scripts 23-27, DSH config, data, models.
+
+"保存本轮前副本/unified diff" — save before copies of the two scripts (and note new helper/tests are new files) + unified diff.
+
+Now let me check details:
+- Which local 0.5B-Instruct model? `models/` listing.
+- dataset.jsonl records format (term, condition, prompt, sentence, cand_*).
+- Frozen inputs: the dataset file is `data/processed/dataset.jsonl`.
+
+Let me look.
+dsh: reasoning:
+The compare script counts `a_nonnull` vs `b_nonnull` and only compares numeric pairs. If new rows have term_start/term_end None with a status reason, the comparison shows nonnull mismatch — acceptable, and reveals missingness.
+
+Now let me check dataset record structure and the 0.5B-Instruct tokenizer. Also check whether transformers' apply_chat_template tokenization reproduces the full inner sequence (critical design validation) — I need to run a quick tokenizer-only experiment.
+
+Let me first check the venv Python and transformers version.
+
+Also, importantly: I should check if there are already existing instruct outputs in results/baseline for 0.5B-Instruct, and whether any historic rows used the buggy code, to determine "已有正常输入不会改变偏移值". Also check whether `chat_prefix_len` was added by DSH001 (recent, Sep 17 15:12) and whether any results were produced with it (dsh001_smoke_15bi.jsonl at 15:13). Those smoke outputs were produced with the current buggy code — but likely the offsets were fine for those (since match found). Let me verify by comparing offsets from the smoke file? Actually the smoke file has term_start/term_end; I can recompute with the fixed code and compare without a model — that's a great equivalence check on real frozen inputs. The smoke file corresponds to a subset of the dataset (records from the frozen dataset). Let me look at it and the smoke dataset used.
+
+Let's look at scripts/24_dsh_make_smoke_dataset.py (read-only) and dsh001_smoke_15bi.jsonl.
+dsh: reasoning:
+Good. The smoke artifacts contain term_start/term_end computed with the current buggy function (which returned a real offset because match was found — assuming match found). I can verify equivalence.
+
+Interesting: `prompt_len` 125 for cond0 ace instruct. Let me now run a quick tokenizer-only experiment with Qwen2.5-0.5B-Instruct to check:
+1. Does the inner token sequence appear exactly once in chat ids for all 1717 dataset records?
+2. Old offset vs new offset (unique occurrence) equality.
+3. Check dsh001 smoke rows: recompute term_start/term_end and compare to the artifact.
+
+Let me check the venv and transformers version first, and check environment (no network). Let me write a quick throwaway script in /tmp (allowed? workspace-write only allows workspace + platform temp areas; /tmp is typically writable as platform temp). I'll use a temp dir inside the workspace to be safe, e.g. `results/repair_20260917/dsh003/tmp/` — but deliverables should be organized. Actually I can write the verification script as a real deliverable later. For exploration, use `$(mktemp -d)` (platform temp, likely writable) or workspace `.dsh003_tmp`. Let's use a workspace tmp dir then clean up, or just do inline python with heredoc via bash. Inline is fine (no file creation). Let me run a quick check.
+
+Also let me record hashes of the two scripts before modification.
+
+First, set up the todo list. Then baseline hashes and before-copies.
+
+Plan:
+1. Recon (done mostly).
+2. Hash + copy before versions to results/repair_20260917/dsh003/before/.
+3. Write scripts/_chat_span.py helper.
+4. Patch both instruct scripts.
+5. Write tests/test_chat_position.py.
+6. Run tests (new + existing test_repair.py to ensure nothing broke) with exit codes/logs.
+7. Run tokenizer-only verification: 0.5B-Instruct on real frozen inputs (at least 2 records, and full-dataset offset equivalence check), save JSON evidence.
+8. Unified diff + sha256 + report.
+9. Stop.
+
+Let me create the todo list and start.
+dsh: reasoning:
+Let me run the tokenizer experiment. First check python version and transformers.
+dsh: reasoning:
+transformers 5.17.0 — quite new. Let me test apply_chat_template behavior with Qwen2.5-0.5B-Instruct tokenizer on the dataset's first record's instruct prompt.
+
+I need to import prompts.instruct_prompt_from_record which imports terms. Let me run inline python with sys.path.
+
+Check: number of occurrences of inner ids in chat ids across all 1717 records, and old offset behavior.
+
+Note: dataset.jsonl records' prompts are base-style; instruct_prompt_from_record rebuilds from record. Fine.
+
+Let me write the inline script.
+dsh: reasoning:
+Excellent. For all 1717 records, the inner sequence appears exactly once; the old function found the same offset. So the fix will not change offsets for these normal inputs.
+
+Note: chat template includes a system message (Qwen2.5 default template includes system prompt with `add_generation_prompt=True`). Prefix = 24 tokens.
+
+Now let's also check other instruct models' tokenizers? The task only requires 0.5B-Instruct verification. But it's worth checking the 1.5B-Instruct and maybe others since instructions say the extraction scripts are used with 1.5B/14B. Extra robustness: check all *-Instruct / *-Chat models' tokenizers available locally for the same uniqueness property, purely tokenizer-only. That's cheap and strengthens evidence. But careful about loading tokenizers of 14B — tokenizer only, fine, no weights. Actually `AutoTokenizer.from_pretrained` on local dir is cheap. Let's include 1.5B-Instruct, 7B-Instruct, 14B-Instruct, Yi-1.5-9B-Chat, InternLM2.5-1.8B-chat, Llama-3.2-1B-Instruct in verification. But Llama tokenizer requires `tokenizer.json`? It exists probably. Also gated? Local files only. Let me check quickly later; if some fail, note it. The primary required verification is 0.5B-Instruct.
+
+Now let's check the term span behavior: for the 2+ real frozen inputs, verify actual term token span using the tokenizer:
+- Compute span0 via find_term_span with TokWrapper.
+- offset via helper.
+- chat span = (span0[0]+off, span0[1]+off).
+- Verify decode of chat_ids[span[0]:span[1]+1] normalized contains term (e.g. strip/lower contains term or one of surface forms).
+- Show the term's text appears at the end of the chat sequence (the term is on the last line before "」译作").
+
+Wait: in the instruct prompt, the term line is `「{term}」译作` at the end. find_term_span takes the LAST occurrence in text. The term appears in the last line. Good.
+
+Now an important nuance for the helper design. What exactly to verify?
+
+The helper receives:
+- `tok`
+- `inner_text` (the chat prompt text)
+- `chat_ids`
+- `span0` (span in inner-text token coordinates, from find_term_span)
+
+Step 1: inner_ids = tok(inner_text, add_special_tokens=False)["input_ids"]. If empty → error (no verifiable match).
+Step 2: occurrences = all start positions where chat_ids[s:s+len(inner_ids)] == inner_ids. If len != 1 → error with count and positions.
+Step 3: offset = occurrences[0]; new span = (span0[0]+offset, span0[1]+offset).
+Step 4: validate 0 <= start <= end < len(chat_ids). If not → error.
+Step 5 (optional stronger check): verify the spanned tokens decode to text that starts with the matched surface form (case-insensitive, whitespace-stripped). This catches a subtly inconsistent span0 (e.g. span computed on a different prompt text than the chat content). Should I include? The task says "再将span偏移并校验范围" — range validation is required; a decode cross-check is extra. It could be valuable: if `inner_text` differs from what was passed to find_term_span (e.g. caller bug), the decode check catches it. But false-failure risk: the decoded span could be e.g. " ace" → strip → "ace" ✓. Multi-token subword: decode(["agg","ro"]) = "aggro" ✓. Byte fragments: if the term's first char is a byte-fragment token, decode is still the char... Actually the term line in the instruct prompt is `「{term}」译作`, so the term is preceded by `「` and followed by `」`; BPE tokenization: `「ace` might merge? Qwen tokens for `「` then "ace"? Could be `「a`?? Hmm, if `「ace」` tokenizes as [`「`, `ace`, `」`] fine; or [`「`, `ac`, `e」`]. find_term_span handles matching from decoded tokens with the startswith rule; a token containing `「ace` would not be `first` since target "ace" doesn't start with "「ace"... Actually the loop: `for j, first in enumerate(strs): if not first or not target.startswith(first): continue`. If first = "「ace" then target.startswith("「ace") is False → skipped. So find_term_span can't match a term glued with the preceding 「 in the same token. Hmm, but this is pre-existing behavior; if find_term_span returns None, the term span is missing (None) — pre-existing. Let me check empirically how many records fail to get span0 with the 0.5B tokenizer. That's important for deciding the missing-status recording.
+
+The decode cross-check: decode(chat_ids[s0:e0+1]).strip().lower() and check whether any surface form is a prefix of it or it's a prefix... Let me think: find_term_span's matched text `buf` starts with target and may include trailing pieces of a token that extends beyond the term (e.g. token "e」" contains the final 'e' plus '」'; then buf = "ace」" and buf[:3]=="ace" ✓, span end = that token). So decode of span = "ace」" (plus maybe leading space). Normalized by stripping whitespace: "ace」" — startswith("ace") ✓. So check: `decoded.strip().lower()` startswith one of `surface_forms(term)`... but if there is a leading space token " ace", decode = " ace」" → strip → "ace」" ✓.
+
+But careful with a term like "ace" where find_term_span matched via a form "aces" (surface form) in a sentence (not the final line). Since find_term_span takes the LAST occurrence, and the final line is the term itself, the last occurrence is the term line. Unless the term is glued to 「. Let me just empirically test.
+
+However: the helper should not depend on `_terms_util.surface_forms` if we want it pure/simple? `_chat_span.py` can import from `_terms_util` — both are in scripts/, pure Python. But a hidden constraint: "最好共用纯Pythonhelper" means no torch. Importing `_terms_util` is fine. Yet, to keep the helper focused and avoid coupling, I could pass the expected surface forms / matched text as an optional `expect_text` parameter. Hmm.
+
+Simplest robust API:
+
+```python
+def resolve_chat_span(tok, inner_text, chat_ids, span0, expect=None) -> ChatSpanResult
+```
+
+Where `expect` is optional text to cross-check. Scripts can pass the term and helper can use `surface_forms`? That couples the helper to terms logic. Alternatively the scripts pass `expect_forms=surface_forms(rec["term"])`. Hmm, but extra complexity in caller.
+
+Let me step back and keep the scope tight: the acceptance criteria are (1) no silent 0; (2) unique match check; (3) shift + range validation; (4) tests for 5 scenarios; (5) real tokenizer verification. A decode cross-check is optional. But I think a *bounded* extra check adds real value and is cheap: verify that the shifted span's decoded text (stripped, lowercased) is non-empty and matches the inner span's decoded text exactly. That is: `tok.decode(chat_ids[s0:e0+1]) == tok.decode(inner_ids[span0[0]:span0[1]+1])`. Since the ids are literally identical (the offset was found by exact id equality), this is guaranteed by construction. So it's a tautology — useless.
+
+A meaningful cross-check would be against the term text, not the ids. Given find_term_span already verified text matching, and the offset step verifies id equality, the composition is sound. I'll include an optional `expect` check that the decoded shifted span contains the expected surface form, used by the scripts with the term. Hmm — but for terms glued to 「 this could false-fail where find_term_span succeeded... Let me check empirically whether decode of the matched span contains the term for all records. Let me test.
+
+Actually, let me first check span0 availability and decode content across all 1717 records with the 0.5B tokenizer. This informs the design.
+dsh: reasoning:
+Excellent: for all 1717 records with the 0.5B-Instruct tokenizer:
+- find_term_span finds a span (never None)
+- unique chat offset
+- decode of span (stripped, lowercased) starts with a surface form of the term.
+
+So the cross-check is safe for the full dataset with this tokenizer. But with other tokenizers (e.g., Llama, InternLM) the term could be glued with 「 or the term might decode oddly. Hmm, the cross-check could false-fail on other models where find_term_span matched a different occurrence (e.g., in the sentence) — but it takes the LAST occurrence, and the term line is last... unless the term doesn't appear at the end in the expected way for some conditions? All prompts end with `「{term}」译作`.
+
+Risk of false failure: tokenizer where `「` merges with the first char of the term, e.g. Llama SentencePiece where `「` might merge into a token like `「a`, so token "「 ace"? Then find_term_span: `target.startswith(first)` for first="「a" is False → skipped; but maybe the token after could be "ce" and `target.startswith("ce")` False. So find_term_span would return the occurrence in the sentence (earlier) instead of the last line — span0 would point at the sentence occurrence! Then the decode cross-check against the term... the sentence occurrence also decodes to the term form (since it IS the term in the sentence), so the cross-check passes but the span is in the wrong place — but that's a pre-existing find_term_span issue, not ours. Wait, actually that would be a serious issue for those models — but it's not in scope for this task (and the existing extractors share find_term_span). Hmm, but does it matter? The task says only fix the silent offset failure. Let's not expand scope.
+
+However, if I add a decode cross-check that involves "span in the last line", i.e. check that the span is near the end of the prompt (that the text after the span is `」译作`), that would catch this class of issue and fail closed. But that could break models where it currently "works" by luck... Hmm. Actually think about it: is the term line guaranteed to be the last occurrence found by find_term_span? find_term_span takes max over (j, end) — the LAST occurrence. The term appears in the term line at the end of the prompt. For the last line to not be found, the term must be glued to 「 or 」 in a token. Then the found occurrence would be an earlier one in the sentence. In that case, the probe reading would be at the wrong position — exactly the same class of error as this task ("静默定位失败"). But scope-wise, the task is specifically about chat_prefix_len returning 0. Adding a "span points at the term line near the end of prompt" check might be valuable but risks false failures with legitimate models and requires knowing the prompt structure.
+
+Hmm, but wait. The instruct prompt format is `「{term}」译作` at the very end. We could validate the shifted chat span by checking that the shifted span is within the final portion and that decoding the tokens *after* the span yields "」译作"-ish. That's a strong verification of the probe position. But is that over-engineering / scope creep? The task says: "最好共用纯Pythonhelper，先检验完整inner token序列在chatids中有且仅有一处，再将span偏移并校验范围。不凭文本字符数算token位置。" — Only uniqueness + shift + range validation required.
+
+I'll implement uniqueness + shift + range validation, plus an optional `expect_text` cross-check (contained-in-decode) that the scripts pass with the term, since it's cheap and catches the "span0 came from a different text" case. Hmm, but which text to check? `expect_text=rec["term"].lower()` — check that decoded span (stripped/lower) startswith one of surface forms? To keep helper free of `_terms_util`, accept `expect_forms: Sequence[str] | None` and check `any(dec.startswith(form) ...)`. Or simply pass `expect_text` and check `form in dec`. Since decode of span may include trailing 」, "ace" in "ace」" ✓; if the term spans tokens with a trailing glue, "ace" in "ace」" ✓. What if the tokenization splits the term such that span decode is "a" + "ce」" = "ace」" ✓. What if the term occurrence found is in the sentence and the sentence has "aces" → decode "aces" contains "ace" ✓ (substring). So `expect in decoded` works.
+
+Hmm, hold on. Is this check redundant with the offset uniqueness check? The offset is computed by exact id equality of the entire inner sequence, then span0 is shifted. The only failure mode it catches is caller passing span0 computed on a different prompt/tokenizer — i.e., a programming error. It's cheap insurance but adds a parameter and possible false failures on exotic tokenizers where the decoded span doesn't contain the term text (byte-fragment tokens for Chinese? The term is English here, and candidates are Chinese; find_term_span already matched decoded text, so decode at those indices must contain the form... unless find_term_span's `to_str_tokens` uses a different decode path than `tok.decode(ids[i:j+1])`. `to_str_tokens` decodes each token individually and concatenates; find_term_span's `buf` is the concatenation of individually decoded tokens (with `.strip()` applied per token!). Ah — that's a subtle difference: `strs = [s.strip().lower() for s in ...]`, so buf has inner spaces stripped. If a token decodes to " ace" then strip → "ace" ✓; concatenation equals decode of the slice modulo leading whitespace. Fine for the startswith check since we strip the whole decode too.
+
+OK, decision: include an optional `expect_forms` validation. Hmm, let me reconsider simplicity vs. acceptance. The reviewer values: explicit fail-closed, no silent wrong offsets, tests, real verification. An extra check that's well-documented and tested (maybe one test case) is fine. But it also adds an undocumented failure mode: if `expect_forms` given and check fails → ChatSpanError → missing/abort. I'd rather keep the helper tight and predictable. The task explicitly enumerated what to verify. I'll include the optional check but make it clearly secondary and only used... hmm.
+
+Let me think about what's most defensible. "先检验完整inner token序列在chatids中有且仅有一处，再将span偏移并校验范围" — this is the required logic. Extra checks could be seen as noise. But there is one more check that is *strongly* relevant and cheap: after shifting, verify the shifted span is consistent with the inner span by comparing ids — tautological. So no.
+
+I'll add a small optional `expect_forms` parameter, documented as "可选的二次校验：偏移后的 token 片段解码必须仍然包含术语表层形式（防止 span0 来自另一段文本）". Used by both scripts with `surface_forms(rec["term"])`. Both scripts already import from `_terms_util`; I'll add `surface_forms` import. This makes the scripts' probe position verifiable in two independent ways, which is nice for the report.
+
+Wait, but there's a risk: for models with a tokenizer that glues 「 to the term, find_term_span may return the sentence occurrence rather than the final line, and the expect check would pass (since it IS a term occurrence) — no false failure. For models where the term's last occurrence matches but decoding differs weirdly, it could false-fail. Empirically on the 0.5B tokenizer, 0 mismatches on all 1717. I can also check other *-Instruct/*-Chat tokenizers cheaply to ensure no false failures across the model families used in this project. Let's do that as part of the verification evidence. If some model family fails the expect check, I can decide to drop it or keep it only as a required check... Let's test across available local tokenizers.
+
+Actually, let me reconsider once more. The "missing" path records a reason per record; if the expect check false-fails on some model, the script would silently produce None spans for those records (or abort). That could be worse than the original bug? No — None is not wrong data; but it degrades coverage. With the strict-abort default it stops the run. Hmm.
+
+Let me look at the problem from the "验收" standpoint. Codex will check:
+1. No `return 0` fallback.
+2. Unique match required.
+3. Span shifted and range-checked.
+4. Errors not silent.
+5. Tests cover 5 cases.
+6. Real tokenizer verification of ≥2 records.
+7. Offsets unchanged for existing normal inputs.
+
+An optional extra check doesn't hurt if it passes on the real models. I'll test across tokenizers and decide.
+
+Let me now check all local instruct/chat tokenizers for: occurrence uniqueness, span0 found, expect check pass. This is tokenizer-only. Note: 14B-Instruct tokenizer loading is cheap. Llama-3.2 may require `tokenizer.json`; local files exist? Let's check dirs first and run. Also InternLM2.5-1.8B-chat might need `trust_remote_code`? For tokenizer, probably not.
+
+Let's run this check.
+dsh: reasoning:
+InternLM2.5-1.8B-chat may need trust_remote_code for its tokenizer (tokenization_internlm2.py). The instruct extraction scripts use `AutoTokenizer.from_pretrained(mp, local_files_only=True)` — for InternLM that might fail without trust_remote_code. But that's the existing behavior; the scripts 02_extract_instruct* probably were only run with Qwen instructs. Not my concern.
+
+Let me check uniqueness/expect across Qwen 0.5B/1.5B/7B/14B-Instruct + Llama-3.2-1B-Instruct tokenizers (all standard). Keep it quick: sample maybe 200 records each? Full 1717 × 5 tokenizers = 8585 encodes of ~100-400 tokens; fast enough (a few seconds each). Let's do full for Qwen, and note Llama results (may be slow with BPE? fine).
+
+Actually — before that, let me finalize the design and start writing files. But this check informs the expect-check decision. Run it now in background? It's quick; run inline.
+
+Also note the VLM-ish? No.
+
+Let me run the multi-tokenizer check.
+dsh: reasoning:
+All tokenizers: unique match, span0 found, expect check passes. Great — the extra expect check is safe.
+
+Note Llama-3.2 template may not include a system message, but uniqueness holds.
+
+Now, design the helper module `scripts/_chat_span.py`.
+
+Requirements:
+- Pure Python (no torch, no transformers import).
+- Shared by both scripts.
+- Functions:
+  - `class ChatSpanError(RuntimeError)` — clear error.
+  - `find_inner_offset(inner_ids, chat_ids)` → int, raises ChatSpanError when count != 1 (0 or >1), with message including needle length, occurrence count, first few positions, chat length.
+  - `shift_span(span, offset, chat_len)` → tuple, raises ChatSpanError on out-of-range or inverted span.
+  - `resolve_chat_span(tok, inner_text, chat_ids, span0, expect_forms=None)` → returns a result.
+  
+What should `resolve_chat_span` return? Two possible consumers:
+- scripts want to mark missing with reason instead of crashing (if we go that route), or raise.
+- tests want to assert each scenario.
+
+I'll make a dataclass:
+
+```python
+@dataclass(frozen=True)
+class ChatSpanResult:
+    span: tuple[int, int] | None
+    status: str          # "ok" | "term_not_found" | "no_unique_match" | "span_out_of_range" | "expect_mismatch"
+    reason: str          # 人话原因；ok 时为空
+    offset: int | None
+    n_matches: int
+    matches: tuple[int, ...]
+```
+
+Hmm, maybe simpler: an exception-based API plus a convenience wrapper for the scripts. Let me think about how the scripts should behave. Let me decide the scripts' policy clearly:
+
+**Policy**: default = record missing + reason, continue (allowed by task); plus `--strict-term-span` to abort on the first unverifiable record. Hmm, wait. Actually, let me reconsider the "raise by default" option once more.
+
+Arguments for "mark missing and continue" as default:
+- Batch extraction scripts are long-running (14B!) and resume-based; a single pathological record shouldn't kill hours of work.
+- Fields explicitly say `margin_term: null` + `term_span_status: "unverified"` + reason; analyses see None and can exclude.
+- Task explicitly allows it.
+
+Arguments for "raise by default":
+- Strongest fail-closed; nothing questionable written.
+- Simpler mental model.
+
+Actually, we could have both without a CLI flag: raise at the point of failure BUT ensure it never happens for valid input. Since a non-unique match indicates a real problem, aborting is defensible and is the first option in the task. The downside (losing a run) is mitigated by resume.
+
+Hmm. The task's phrase "或将探针位置及 margin_term 标记缺失并记录原因" suggests they'd accept a per-record missing marking. Since the audit scripts check nonnull counts, missing data is visible.
+
+I think both is best, and a CLI flag is a small, clear addition: `--strict-term-span` (default off? or on?). Which default? Let me think about which one Codex would consider "correct by default". The task title: "修复验收发现的静默定位失败" — the failure was silent. Both options are non-silent. The sentence "应 fail closed：无唯一可验证匹配时抛明确错误，或将探针位置及 margin_term 标记缺失并记录原因；不得假设偏移0" gives freedom.
+
+I'll do: **default = record missing with explicit reason (never writes a guessed offset), plus `--strict-term-span` to raise the clear error and abort**. And at the end of the run, print a summary of any missing spans; if any, print a prominent warning and write counts into the run manifest? The manifest is produced by `_run_guard.finish_run` — I shouldn't modify `_run_guard.py` (not in scope; it's shared with other DSH work — actually it's not in my allowed file list either). I can add a sidecar? Hmm, don't over-engineer. Print the summary and include per-row status.
+
+Wait, but there's a subtlety: `--force` and resume. If rows with missing spans are written, a later rerun with `--force`... fine.
+
+Another subtlety: the JSON row fields. Add:
+- `term_span_status`: "ok" | "unverified"
+- `term_span_reason`: "" or reason string
+- `term_span_offset`: int | None (the chat prefix offset; useful evidence)
+- `term_span_matches`: number of occurrences found? Could be useful: `term_span_match_count`. Hmm, keep it lean: status, reason, offset. Maybe also `term_span_source`: "chat_ids_unique_match". Hmm.
+
+I'd rather add a compact set:
+```python
+term_span_status="ok" or "unverified",
+term_span_reason="",
+term_span_offset=_off,
+```
+and when missing: `term_start=None, term_end=None, margin_term=None, term_span_offset=None`.
+
+For one-shot verification, holding the status per record in the row is good.
+
+Now, the helper API. I'll write it so that both the "raise" path and the "missing" path are available:
+
+```python
+def resolve_chat_span(tok, inner_text, chat_ids, span0, *, expect_forms=None) -> ChatSpan:
+    """Resolve term span from inner-text coordinates to chat ids coordinates.
+
+    Raises ChatSpanError if the inner token sequence is not found exactly once,
+    or the shifted span is out of range / does not decode to the expected form.
+
+    If span0 is None, returns ChatSpan(span=None, status="term_not_found", ...)
+    without raising (caller decides).
+    """
+```
+
+Hmm, should span0=None be a status instead of raise? `find_term_span` returning None means the term wasn't found in text — pre-existing behavior writes None. I'll return status "term_not_found" (not raise) so the caller can record it. That's not the chat-offset bug, but recording a reason is strictly better than the current silent None. Hmm — careful: if span0 is None, the current code sets term_start/term_end None and margin_term None. Adding a reason field is fine.
+
+Then:
+- Uniqueness failure → raise ChatSpanError (catchable by caller to mark missing).
+- Range failure → raise ChatSpanError.
+- Expect mismatch → raise ChatSpanError.
+- Success → return ChatSpan with span, offset, status="ok".
+
+And a convenience for callers:
+
+```python
+def resolve_chat_span_or_missing(...) -> ChatSpan:  # catches ChatSpanError
+```
+
+Hmm. Maybe cleaner: `resolve_chat_span` never raises and always returns a result with status; plus `require_chat_span(...)` that raises. But then a caller could ignore the status... The scripts won't.
+
+Let me design for clarity and testability:
+
+```python
+STATUS_OK = "ok"
+STATUS_TERM_NOT_FOUND = "term_not_found"
+STATUS_NO_UNIQUE_MATCH = "no_unique_match"
+STATUS_SPAN_OUT_OF_RANGE = "span_out_of_range"
+STATUS_EXPECT_MISMATCH = "expect_mismatch"
+
+@dataclass(frozen=True)
+class ChatSpan:
+    span: tuple[int,int] | None
+    status: str
+    reason: str
+    offset: int | None = None
+    match_count: int = 0
+    matches: tuple[int, ...] = ()
+
+def locate_inner_offset(inner_ids, chat_ids) -> tuple[int, tuple[int, ...]]:
+    """返回 (offset, 全部出现位置)；出现次数≠1 时抛 ChatSpanError。"""
+
+def resolve_chat_span(tok, inner_text, chat_ids, span0, expect_forms=None) -> ChatSpan:
+    """不抛异常的包装：任何不可验证都返回 status≠ok 的结果（reason 记录原因）。
+    唯一/范围/二次校验的判定在偏移函数里，抛 ChatSpanError；本函数捕获并转成结果。"""
+
+def require_chat_span(tok, inner_text, chat_ids, span0, expect_forms=None) -> ChatSpan:
+    """严格模式：status≠ok 时抛 ChatSpanError。"""
+```
+
+Hmm, that's two public functions doing similar things. Alternative: single `resolve_chat_span(..., strict: bool=False)`.
+
+Maybe simplest:
+
+```python
+def resolve_chat_span(tok, inner_text, chat_ids, span0, *, expect_forms=None, strict=False) -> ChatSpan
+```
+- span0 None → status term_not_found (never raises even in strict? Better: strict raises ChatSpanError for any non-ok).
+- internal failures → if strict: raise; else return status.
+
+I think that's clean and testable: tests can call with strict=False and check status/reason, and with strict=True to check it raises.
+
+Hmm, but "fail closed" purists might say the default should raise. We have the CLI flag `--strict-term-span` in the scripts mapping to strict=True. Document clearly.
+
+Wait — maybe invert: make the helper strict by default (raise) and add `on_error="record"`? Let me not overthink. I'll implement:
+
+- `find_unique_offset(inner_ids, chat_ids) -> int` — raises `ChatSpanError` if not exactly one occurrence. This is the core primitive; tests cover no-match/duplicate directly.
+- `shift_span(span, offset, chat_len) -> tuple[int,int]` — raises `ChatSpanError` if out of range (tests cover span beyond range).
+- `resolve_chat_span(tok, inner_text, chat_ids, span0, *, expect_forms=None) -> ChatSpan` — core resolution, raises ChatSpanError on any unverifiable condition; returns status="ok" on success; returns status="term_not_found" when span0 is None (no raise).
+- `resolve_chat_span_or_missing(...) -> ChatSpan` — thin wrapper catching ChatSpanError → status from `exc.status`, reason=str(exc). Used by scripts in default mode.
+- `ChatSpanError(RuntimeError)` with `.status` attribute.
+
+That gives both paths, minimal API surface, easy tests. Scripts import `resolve_chat_span_or_missing` and `resolve_chat_span` (for strict mode).
+
+Now, the expect check: `expect_forms` iterable of surface forms. Check: decoded shifted span, `.strip().lower()`, startswith any form (same rule as find_term_span's buf[:n]==target). If none → ChatSpanError(status="expect_mismatch", reason=...).
+
+Wait, one more consideration on the uniqueness check: the needle (inner_ids) could appear as a subsequence of a longer token sequence? We check exact contiguous equality, which is what "inner token 子序列" means here. Also, if `inner_ids` is empty (empty prompt) → no occurrence can be verified → error status "empty_inner".
+
+Also, should we check that the offset is not 0? No — offset 0 is legal only if verified by an actual unique match at position 0. That's the "开头合法零偏移" test case: chat_ids starts exactly with inner_ids → offset 0 is legitimate (verified), not assumed. Good.
+
+Now, `tok` interface: `tok(text, add_special_tokens=False)["input_ids"]`. Keep that.
+
+Implementation of occurrences: use a straightforward sliding window; the prompts are short. Could use bytes search for speed: convert ids to tuple and use tuple comparison. Fine.
+
+Now the scripts' changes:
+
+In `02_extract_instruct.py`:
+- Remove local `chat_prefix_len`.
+- Import helper + `surface_forms`.
+- Add `--strict-term-span` arg.
+- Per record:
+```python
+span0 = find_term_span(w, rec["chat_prompt"], rec["term"])
+cs = (resolve_chat_span(tok, rec["chat_prompt"], ids, span0,
+                        expect_forms=surface_forms(rec["term"]))
+      if args.strict_term_span else
+      resolve_chat_span_or_missing(tok, rec["chat_prompt"], ids, span0,
+                                   expect_forms=surface_forms(rec["term"])))
+span = cs.span
+```
+Hmm, this conditional duplication is ugly. Better: `resolve_chat_span(..., strict=args.strict_term_span)`. Let me include `strict` kwarg in `resolve_chat_span` — actually let me restructure:
+
+```python
+def resolve_chat_span(tok, inner_text, chat_ids, span0, *, expect_forms=None)  # raises
+def resolve_chat_span_or_missing(tok, inner_text, chat_ids, span0, *, expect_forms=None) -> ChatSpan  # never raises
+```
+Scripts:
+```python
+resolver = resolve_chat_span if args.strict_term_span else resolve_chat_span_or_missing
+cs = resolver(tok, rec["chat_prompt"], ids, span0, expect_forms=surface_forms(rec["term"]))
+```
+That's clean enough. Actually simpler: in scripts, always call `resolve_chat_span_or_missing`, and if `args.strict_term_span and cs.status != "ok"` → raise ChatSpanError(cs.reason, status=cs.status). Hmm. The resolver-selection line is fine.
+
+Hmm, wait. Should `strict` be a flag at all? Let me think about the risk of the flag being seen as scope creep... It's small and documented. Also, a `--strict-term-span` flag gives back the "抛明确错误" path required as an option. I'll include it in both scripts.
+
+- Track `missing_span` count and reasons; print at end:
+```
+[t] 术语位校验：ok=N / term_not_found=0 / no_unique_match=0 / span_out_of_range=0 / expect_mismatch=0
+```
+If missing>0 → print ⚠️ with examples. This makes it non-silent.
+
+- Row fields: add `term_span_status=cs.status`, `term_span_reason=cs.reason`, `term_span_offset=cs.offset` (None when not ok), `term_span_matches=cs.match_count`? Maybe include match_count as it's diagnostic and cheap. Hmm, keep: status, reason, offset. match_count could help debugging but let's include it — no, lean. Actually for "记录原因" the reason string contains counts already (e.g. "inner token 序列在 chat 序列中出现 3 次（位置 [24, 30, 55]）；无法唯一定位"). Fine without a numeric field.
+
+Hmm, but there's a subtlety: row fields differ between versions; the audit script 25 compares only known fields, fine.
+
+- The readout position is unaffected.
+
+`02_extract_instruct_big.py`: same changes; note this script writes rows without `chat_template: true` field (only `instruct=True`). Fine, don't change unrelated things. Wait, actually it should perhaps also record chat_template=True, but out of scope.
+
+Also the manifest fingerprint (`prepare_run`) — does it include record fields? It compares records' prompts to detect drift: `prepare_run(out_path, records, mp, {...}, __file__)`. Since we don't change records, fine.
+
+One more thing: `02_extract_instruct.py` currently has `chat_prefix_len` defined *between* imports; removing it is clean.
+
+Now, potential concern: "原有未提交改动要保留" — we keep everything else.
+
+Another concern: `--strict-term-span` addition changes argparse; no conflict.
+
+Now the tests `tests/test_chat_position.py`:
+
+Synthetic token sequences covering:
+1. 唯一匹配 (unique match): inner appears exactly once in the middle → offset correct, span shifted.
+2. 开头合法零偏移 (legal zero offset at start): chat_ids starts with inner → offset 0 verified, span correct.
+3. 无匹配 (no match) → status no_unique_match (non-strict) / raises (strict).
+4. 重复匹配 (duplicate match) → status no_unique_match, reason mentions count/positions.
+5. span 越界 (span out of range) → status span_out_of_range.
+
+Plus maybe: term_not_found when span0 None; expect_forms mismatch; empty inner; ChatSpanError type. Keep focused but a few extras are fine.
+
+Use a FakeTokenizer:
+```python
+class FakeTok:
+    def __init__(self, table): self.table = table
+    def __call__(self, text, add_special_tokens=False): return {"input_ids": list(self.table[text])}
+```
+
+Test module must import from scripts path like test_repair.py does.
+
+Test approach for synthetic sequences: build inner_ids e.g. [11,12,13], chat_ids = [1,2] + inner + [3,4]. With a fake tokenizer mapping text→inner_ids. span0 = (0,1) → shifted (2,3). Verify.
+
+Zero offset: chat_ids = inner + [9]. offset 0 → span (0,1).
+
+No match: chat = [1,2,3], inner=[11,12] → raises/status.
+
+Duplicate: chat = [11,12, 5, 11,12] → 2 occurrences → status with count=2.
+
+Out of range: craft span0=(5,6) with inner length 3 and offset 0 → end 6 >= len(chat)=3 → out of range. Or span0=(-1,1). Also test `shift_span` directly.
+
+Expect mismatch: expect_forms=("zzz",) → status expect_mismatch.
+
+Strict: `with self.assertRaises(ChatSpanError)`.
+
+Also test that the two scripts no longer contain the silent `return 0` pattern and use the helper — like test_repair does with source assertions. That's a good acceptance test: read script source, assert `"return 0" not in chat_prefix_len`... simpler: assert `"chat_prefix_len" not in src` and `"_chat_span"` in src. And maybe assert that the old silent-0 fallback string isn't present. Let me add a source-level test:
+
+```python
+def test_instruct_scripts_use_shared_helper_without_silent_zero(self):
+    for name in ("02_extract_instruct.py", "02_extract_instruct_big.py"):
+        src = (S/name).read_text(encoding="utf-8")
+        self.assertIn("resolve_chat_span", src)
+        self.assertNotIn("chat_prefix_len", src)
+        self.assertNotIn("return 0\n", ...)  # too broad
+```
+`chat_prefix_len` absence is the key; plus assert `"term_span_status"` in src.
+
+Also, importantly: test that both scripts import the same helper: `from _chat_span import ...`.
+
+Now, the real-tokenizer verification script. Deliverable: a script under results/repair_20260917/dsh003/? The task says "再用本地0.5B-Instruct tokenizer验证至少2条真实冻结输入的实际term token span；不必再次加载模型。提供可复核结果与退出码。" and "保存...结果...到 results/repair_20260917/dsh003/". Where should the verification tool live? Allowed files: only the two scripts + optional shared helper + tests/test_chat_position.py. "只修改 scripts/02_extract_instruct.py、02_extract_instruct_big.py，必要时新增共享定位 helper 和独立 tests/test_chat_position.py" — so I can only *modify* those and *add* the helper and the test file. A verification script would be another new file... Hmm. The deliverable dir results/repair_20260917/dsh003/ can contain evidence files (JSON/md/log). But a runner script is code. To stay strictly within bounds, I should run verification via an inline heredoc command (logging stdout to the evidence dir), or put the verification script inside `results/repair_20260917/dsh003/` (an artifact dir, not scripts/). The task says results dir is mine to write. I think putting a reproducibility script in `results/repair_20260917/dsh003/verify_chat_span.py` is acceptable — it's not modifying project code, it's evidence. Hmm, but "仅在文档指定的独立文件范围内修复" — the doc specifies the deliverable dir; evidence scripts there are fine and make results reproducible ("可复核"). Actually, the test file could also serve as the verification harness if I add a real-tokenizer test to tests/test_chat_position.py — but that test would require the model dir to exist (it does locally), making the test env-dependent. Better: keep tests synthetic/unit (plus source checks) and put the real-tokenizer verification in the dsh003 evidence script. Hmm, but the task explicitly says "再用本地0.5B-Instruct tokenizer验证至少2条真实冻结输入..." — it doesn't say where. Evidence dir script + JSON output + log is the most reviewable.
+
+Alternatively, add a skippable integration test class in tests/test_chat_position.py that runs only if the local model dir exists (`unittest.skipUnless`). That would make the real-tokenizer verification part of the test suite, runnable/reviewable, and provide the exit code. Plus the evidence dir logs. Hmm, that's attractive: "提供可复核结果与退出码" — a test that runs the real tokenizer and asserts span properties gives both.
+
+Risk: test suite becomes dependent on local model files; but with skipUnless it's safe in other environments. Also the verification must show actual term token spans (values), not just pass/fail. The test can assert relations (offset equality, decode contains term, span within range, old==new) — and the evidence script prints the actual numbers + JSON.
+
+Plan: 
+- `tests/test_chat_position.py`: synthetic cases + script source checks + optional real-tokenizer integration test (skipUnless model dir exists) for ≥2 frozen records: asserts unique match, span in range, decoded span contains term, and against "old algorithm" recomputation. The integration test can compare against the *old* algorithm's first-match result across the whole 1717-record dataset? That might take ~30-60s. Let me time the previous full-dataset run: the multi-tokenizer run above did 5 tokenizers × 1717 records in maybe a minute or two; a single tokenizer full pass was quick. For a test, sample e.g. 40 records (spread across terms/conditions) to keep it fast, and the evidence script does the full 1717.
+- `results/repair_20260917/dsh003/verify_chat_span.py`: full verification producing JSON + console output (exit non-zero on any unexpected), plus logs. Hmm — is a script in results acceptable? I'll name it `results/repair_20260917/dsh003/evidence/verify_0p5b_chat_span.py` with clear docstring. It's evidence tooling, reproducible.
+
+Wait, actually, I could avoid a new script file entirely by running a heredoc in bash and saving stdout+JSON. But "可复核" is better served by a saved script. Also DSH-REPORT-001 evidence included scripts? Not sure. Let me check dsh001 for any helper scripts... `artifacts` only has jsonl. Hmm. But the task says only modify specified files — creating a new file under results/ is writing within my designated output dir, which the task instructs me to populate. I'll do it.
+
+Let me now also think about whether `_chat_span.py` should live in scripts/ (allowed: "必要时新增共享定位 helper"). Yes: `scripts/_chat_span.py` follows project convention (`_terms_util.py`, `_readout.py`, `_run_guard.py`).
+
+Now, the "before copy" step: copy the two scripts (and note tests/test_repair.py isn't modified; but I could include its hash in the round-start hash list) into `results/repair_20260917/dsh003/before/`. Then generate unified diff with `diff -u before/... scripts/...`.
+
+Also record `hashes_round_start.txt` for: the two scripts, tests/test_repair.py, scripts/_terms_util.py, prompts.py, data/processed/dataset.jsonl, and maybe the DSH002-touched files (to prove I didn't touch them: hash before/after for scripts/23-27 and docs). That's good evidence for "不触碰其他 DSH 文件". Let me record hashes of all files I promise not to touch (23_dsh_audit.py, 24, 25, 26, 27, HANDOFF.md, README.md, notes/*, tests/test_repair.py, data/processed/dataset.jsonl, results baseline files). Then re-check at the end.
+
+Given DSH002 is concurrently modifying files, hashing them now and at the end may show changes caused by DSH002, not me. That's expected; I'll note it. Better: record the specific files' hashes now and at the end, and mark that any differences are DSH002's concurrent work (I won't have touched them). Actually the safest evidence: for files I don't touch, mtimes/hashes may change due to DSH002 — I can't control that. I'll note it in the report and only claim that my diff touches exactly my allowed files (the unified diff proves that).
+
+Let's now write the code.
+
+First, the helper module. Let me write it carefully with Chinese docstrings matching project style (the project uses Chinese comments).
+
+```python
+# -*- coding: utf-8 -*-
+"""chat 模板偏移的唯一定位 —— **全项目唯一实现**（02_extract_instruct*.py 共用）。
+
+## 问题
+
+`_terms_util.find_term_span` 只能在**prompt 文本自己的 token 坐标**上定位术语
+（它吃文本、自己分词）。但真正喂给模型的是 chat 模板渲染后的序列：
+
+    <|im_start|>system\n...<|im_end|>\n<|im_start|>user\n<prompt><|im_end|>\n<|im_start|>assistant\n
+
+内容前面多了 24 个 token（Qwen2.5，实测），所以文本坐标必须整体平移。
+早期实现 `chat_prefix_len()` 在找不到 inner token 子序列时**返回 0**，
+等于假设"没有前缀"：偏移少 24，`margin_term` 读在别的位置上，
+而且**不报错**（P33 同类：读数落点错位，静默）。
+
+## 现在的判据（fail closed）
+
+1. 把完整 prompt 文本重新分词成 `inner_ids`（`add_special_tokens=False`，与模板内一致）；
+2. 要求 `inner_ids` 在 chat ids 里**有且仅有一处**连续匹配：0 处或多处都不可验证；
+3. 通过后把文本 span 平移 offset，并要求 `0 <= start <= end < len(chat_ids)`；
+4. （可选）二次校验：平移后的 token 片段解码后仍以术语表层形式开头，
+   防止 span0 来自另一段文本/另一次分词。
+
+任何一步不满足都**不猜偏移**：抛 `ChatSpanError`（strict），或由调用方
+用 `resolve_chat_span_or_missing` 转成 `status != "ok"` 的结果，
+把 `term_start/term_end/margin_term` 标成缺失并记录 `reason`。
+
+纯 Python：只要求 tokenizer 支持 `tok(text, add_special_tokens=False)["input_ids"]`，
+不 import torch / transformers。
+"""
+```
+
+Then constants and dataclass. Let me write the code:
+
+```python
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Callable, Iterable, Sequence
+
+STATUS_OK = "ok"
+STATUS_TERM_NOT_FOUND = "term_not_found"
+STATUS_EMPTY_INNER = "empty_inner"
+STATUS_NO_UNIQUE_MATCH = "no_unique_match"
+STATUS_SPAN_OUT_OF_RANGE = "span_out_of_range"
+STATUS_EXPECT_MISMATCH = "expect_mismatch"
+
+STATUSES = (STATUS_OK, STATUS_TERM_NOT_FOUND, STATUS_EMPTY_INNER,
+            STATUS_NO_UNIQUE_MATCH, STATUS_SPAN_OUT_OF_RANGE, STATUS_EXPECT_MISMATCH)
+
+
+class ChatSpanError(RuntimeError):
+    """chat 序列里无法唯一定位 inner token 序列（或平移后越界）。"""
+
+    def __init__(self, message: str, *, status: str) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+@dataclass(frozen=True)
+class ChatSpan:
+    """定位结果。`span is None` 且 `status != "ok"` 时，调用方必须把读数标缺失。"""
+
+    span: tuple[int, int] | None
+    status: str
+    reason: str = ""
+    offset: int | None = None
+    match_count: int = 0
+    matches: tuple[int, ...] = ()
+
+    @property
+    def ok(self) -> bool:
+        return self.status == STATUS_OK and self.span is not None
+```
+
+Functions:
+
+```python
+def _occurrences(haystack: Sequence[int], needle: Sequence[int]) -> tuple[int, ...]:
+    n, m = len(haystack), len(needle)
+    if m == 0 or m > n:
+        return ()
+    h = list(haystack)
+    nd = list(needle)
+    return tuple(i for i in range(n - m + 1) if h[i:i + m] == nd)
+
+
+def find_unique_offset(inner_ids: Sequence[int], chat_ids: Sequence[int]) -> int:
+    """返回 inner_ids 在 chat_ids 中唯一出现的位置；不唯一则抛 ChatSpanError。"""
+    if not inner_ids:
+        raise ChatSpanError("inner token 序列为空，无法验证偏移。", status=STATUS_EMPTY_INNER)
+    matches = _occurrences(chat_ids, inner_ids)
+    if len(matches) != 1:
+        where = "未出现" if not matches else f"出现 {len(matches)} 次（位置 {list(matches[:5])}）"
+        raise ChatSpanError(
+            f"inner token 序列（{len(inner_ids)} 个 token）在 chat 序列（{len(chat_ids)} 个 token）中{where}，"
+            f"无法唯一定位；拒绝假设偏移 0。",
+            status=STATUS_NO_UNIQUE_MATCH)
+    return matches[0]
+```
+
+Hmm, `status` when matches==0 vs >1: same status "no_unique_match"? The tests ask for "无匹配" and "重复匹配" as separate cases. They can distinguish via `match_count` and reason. But maybe distinct statuses are clearer:
+- `STATUS_NO_MATCH = "no_match"` (0 occurrences)
+- `STATUS_MULTIPLE_MATCHES = "multiple_matches"` (>1)
+That gives more precise reasons and makes tests explicit. Let's do that — clearer diagnostics. Then `no_unique_match` isn't needed. Statuses:
+
+```
+ok / term_not_found / empty_inner / no_match / multiple_matches / span_out_of_range / expect_mismatch
+```
+
+`ChatSpan.match_count` and `matches` filled for failures too (in the or_missing path), so caller can record.
+
+```python
+def shift_span(span, offset: int, chat_len: int) -> tuple[int, int]:
+    if span is None:
+        raise ChatSpanError("文本 span 缺失，无法平移。", status=STATUS_TERM_NOT_FOUND)
+    start, end = int(span[0]) + offset, int(span[1]) + offset
+    if not (0 <= start <= end < chat_len):
+        raise ChatSpanError(
+            f"平移后 span=({start},{end}) 超出 chat 序列范围 [0,{chat_len})；拒绝写出越界读数。",
+            status=STATUS_SPAN_OUT_OF_RANGE)
+    return (start, end)
+```
+
+```python
+def resolve_chat_span(tok, inner_text, chat_ids, span0, *, expect_forms=None) -> ChatSpan:
+    """严格解析：任何不可验证都抛 ChatSpanError；span0=None 返回 term_not_found。"""
+    if span0 is None:
+        return ChatSpan(span=None, status=STATUS_TERM_NOT_FOUND,
+                        reason="find_term_span 在 prompt 文本里没有定位到术语。")
+    inner_ids = list(tok(inner_text, add_special_tokens=False)["input_ids"])
+    matches = _occurrences(chat_ids, inner_ids)
+    offset = find_unique_offset(inner_ids, chat_ids)   # 再次扫描？重复计算
+```
+
+Better compute matches once and raise with detail without calling find_unique_offset twice. Refactor: have `_unique_offset_or_raise(inner_ids, chat_ids) -> tuple[int, tuple[int,...]]`:
+
+```python
+def _unique_offset_or_raise(inner_ids, chat_ids):
+    if not inner_ids: raise ...
+    matches = _occurrences(chat_ids, inner_ids)
+    if len(matches) != 1:
+        status = STATUS_NO_MATCH if not matches else STATUS_MULTIPLE_MATCHES
+        raise ChatSpanError(..., status=status)
+    return matches[0], matches
+```
+
+And public `find_unique_offset(inner_ids, chat_ids) -> int` returns just the offset (raises). Public per the task's "先检验完整inner token序列在chatids中有且仅有一处" — exposing it as a public function is good for tests and reuse.
+
+So:
+
+```python
+def find_unique_offset(inner_ids, chat_ids) -> int:
+    return _unique_offset_or_raise(inner_ids, chat_ids)[0]
+```
+
+Then:
+
+```python
+def resolve_chat_span(tok, inner_text, chat_ids, span0, *, expect_forms=None) -> ChatSpan:
+    if span0 is None:
+        return ChatSpan(None, STATUS_TERM_NOT_FOUND, "文本分词里没有定位到术语（find_term_span 返回 None）。")
+    inner_ids = list(tok(inner_text, add_special_tokens=False)["input_ids"])
+    offset, matches = _unique_offset_or_raise(inner_ids, chat_ids)
+    span = shift_span(span0, offset, len(chat_ids))
+    if expect_forms:
+        decoded = tok.decode(chat_ids[span[0]:span[1] + 1]).strip().lower()
+        forms = tuple(str(f).strip().lower() for f in expect_forms if str(f).strip())
+        if forms and not any(decoded.startswith(f) for f in forms):
+            raise ChatSpanError(
+                f"平移后 span={span} 解码为 {decoded!r}，不以术语表层形式 {forms[:3]} 开头；"
+                f"span0 可能来自另一段文本或另一次分词。",
+                status=STATUS_EXPECT_MISMATCH)
+    return ChatSpan(span=span, status=STATUS_OK, offset=offset, match_count=len(matches), matches=matches)
+```
+
+Wait: `tok.decode(chat_ids[...])` — chat_ids may be a tensor (from apply_chat_template). In the scripts, `ids` is a list already (enc.input_ids is a list in transformers? For fast tokenizers, `.input_ids` is a list of ints). In transformers 5.x, `apply_chat_template(..., tokenize=True)` returns BatchEncoding with input_ids list. Yes it's a list. But to be safe, cast to list at the script call: `ids = list(...)`? The scripts currently use ids for torch.tensor([ids]) — works with list. If I cast to list, behavior unchanged. Hmm, don't change unnecessarily: helper can do `chat_ids = list(chat_ids)` internally. I'll normalize inside helper: `chat = [int(x) for x in chat_ids]`? That's O(n) copies — fine (n ~ 400). Actually `tok.decode` accepts a list of ints or tensor; a slice of a list is fine. Let me normalize once at the start of resolve: `chat_ids = list(chat_ids)` and `inner_ids` list. Then use everywhere. But `shift_span(span0, offset, len(chat_ids))` fine.
+
+For `_occurrences`, accept Sequence[int] and normalize inside.
+
+`resolve_chat_span_or_missing`:
+
+```python
+def resolve_chat_span_or_missing(tok, inner_text, chat_ids, span0, *, expect_forms=None) -> ChatSpan:
+    """不抛异常的包装：失败时返回 status != "ok" 的结果，由调用方记录缺失原因。"""
+    try:
+        return resolve_chat_span(tok, inner_text, chat_ids, span0, expect_forms=expect_forms)
+    except ChatSpanError as exc:
+        return ChatSpan(span=None, status=exc.status, reason=str(exc))
+```
+
+Hmm — for failures, it'd be nice to include match_count/matches. The exception could carry them. Let me add optional attributes to ChatSpanError: `match_count`, `matches`. Then the wrapper fills them. Nice:
+
+```python
+class ChatSpanError(RuntimeError):
+    def __init__(self, message, *, status, match_count=0, matches=()):
+```
+
+Then wrapper: `ChatSpan(None, exc.status, str(exc), match_count=exc.match_count, matches=exc.matches)`.
+
+Also the `expect_forms` check needs `tok.decode`; a tokenizer interface requirement. Document it.
+
+Now, the helper should also provide a small `summarize_statuses`? The scripts can count themselves. Not needed.
+
+Now script modifications.
+
+`02_extract_instruct.py`:
+
+Replace the `chat_prefix_len` function and import block:
+
+```python
+from _chat_span import (  # noqa: E402
+    resolve_chat_span,
+    resolve_chat_span_or_missing,
+)
+from _terms_util import find_term_span, surface_forms  # noqa: E402
+```
+
+Note the file has odd import ordering (function between imports). I'll clean it up so imports are contiguous: `from _terms_util import ...`, then `from _chat_span import ...`, then `from _run_guard import ...`, `from prompts import ...`. Careful: moving `from _run_guard import prepare_run, finish_run` from line 82 up — that's just import reordering, no behavior change. Fine and improves readability.
+
+Add argparse flag:
+```python
+ap.add_argument("--strict-term-span", action="store_true",
+                help="术语位无法唯一验证时直接报错中止（默认：写缺失+原因，不猜偏移）")
+```
+
+Loop:
+```python
+        span0 = find_term_span(w, rec["chat_prompt"], rec["term"])
+        _resolver = resolve_chat_span if args.strict_term_span else resolve_chat_span_or_missing
+        cs = _resolver(tok, rec["chat_prompt"], ids, span0,
+                       expect_forms=surface_forms(rec["term"]))
+        span = cs.span
+        status_counts[cs.status] = status_counts.get(cs.status, 0) + 1
+        if not cs.ok and len(missing_examples) < 3:
+            missing_examples.append({...})
+```
+
+`cand_ok`, `margin_term` as before using `span`.
+
+Row:
+```python
+            term_start=(span[0] if span else None), term_end=(span[1] if span else None),
+            term_span_status=cs.status, term_span_reason=cs.reason,
+            term_span_offset=cs.offset,
+```
+
+End of run print:
+```python
+    bad = {k: v for k, v in status_counts.items() if k != "ok"}
+    if bad:
+        print(f"[{args.tag}] ⚠️ 术语位校验未通过 {sum(bad.values())} 条：{bad}；这些行的 term_start/term_end/margin_term 为 None（原因见 term_span_reason）", flush=True)
+    else:
+        print(f"[{args.tag}] ✅ 术语位校验全部通过（{status_counts.get('ok', 0)} 条唯一匹配）", flush=True)
+```
+
+Also print the offset calibration in the probe section? The existing probe section prints base_len → chat len. Could augment: `probe 偏移 = chat_prefix_len` — but we removed that function. The probe print at line 138: `base prompt {base_len} token → chat 后 {len(probe_ids)} token`. It'd be good to print the verified probe offset using the helper (with span0 for record 0). Let me add:
+```python
+    probe_span0 = find_term_span(TokWrapper(tok), probe_prompt, records[0]["term"])  # careful: TokWrapper defined below
+```
+Hmm, TokWrapper is defined after; restructure: define TokWrapper class before main (it's already before main, at line 86 — yes before main). Actually in 02_extract_instruct.py, TokWrapper is defined at line 86, before main at 95. So inside main after probe encoding, I can compute:
+```python
+    probe_cs = resolve_chat_span(tok, probe_prompt, probe_ids, find_term_span(TokWrapper(tok), probe_prompt, records[0]["term"]), expect_forms=surface_forms(records[0]["term"]))
+    print(f"[{args.tag}] chat 前缀偏移（唯一匹配校验通过）= {probe_cs.offset} token")
+```
+But this is an extra verification that would raise in strict mode (or return missing). It's good evidence in the log. However, careful with `strict` semantics: probe resolution failure shouldn't necessarily abort... Let's use `resolve_chat_span_or_missing` for the probe print and print the status. Hmm, simpler: keep the probe print but add offset + status. This is extra but useful for "读数位标定" evidence. But it also adds code to both scripts. Let me weigh: the report needs evidence that offsets are verified. The per-record status counts already print at the end. The probe print is nice for logs but not necessary. I'll add a single line showing the offset for the probe record (using or_missing with a print of status), low complexity.
+
+Hmm, actually let me not touch the calibration block too much. I'll add the probe offset line since it directly replaces the old (broken) implicit assumption. Fine.
+
+For `02_extract_instruct_big.py`: same changes; its `_W` wrapper is defined before main. Add `--strict-term-span`, use helper, add row fields, status counts, final print.
+
+Now, `surface_forms` import in both.
+
+Potential issue: `surface_forms` returns sorted forms long-first. Good.
+
+Now, the tests.
+
+```python
+# tests/test_chat_position.py
+"""DSH-003：chat 模板术语位定位的 fail-closed 回归测试。"""
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+S = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(S))
+
+from _chat_span import (  # noqa: E402
+    ChatSpanError, resolve_chat_span, resolve_chat_span_or_missing, shift_span,
+    STATUS_OK, STATUS_NO_MATCH, STATUS_MULTIPLE_MATCHES, STATUS_SPAN_OUT_OF_RANGE,
+    STATUS_TERM_NOT_FOUND, STATUS_EXPECT_MISMATCH, STATUS_EMPTY_INNER,
+)
+
+
+class FakeTok:
+    """最小 tokenizer 接口：文本 → 预置 id 序列；decode 用字符表。"""
+    def __init__(self, table=None, vocab=None):
+        self.table = table or {}
+        self.vocab = vocab or {}
+    def __call__(self, text, add_special_tokens=False):
+        return {"input_ids": list(self.table[text])}
+    def decode(self, ids):
+        return "".join(self.vocab.get(i, "") for i in ids)
+```
+
+Test cases:
+
+1. unique match:
+```python
+def test_unique_match_shifts_span(self):
+    inner = [11, 12, 13]
+    chat = [1, 2] + inner + [3, 4]
+    tok = FakeTok({"P": inner}, {11: "a", 12: "c", 13: "e"})
+    cs = resolve_chat_span(tok, "P", chat, (0, 1), expect_forms=("ace",))
+    self.assertTrue(cs.ok); self.assertEqual(cs.offset, 2); self.assertEqual(cs.span, (2, 3))
+```
+Wait: span0=(0,1) shifts to (2,3) ✓ decode = vocab[11]+vocab[12] = "ac" — expect_forms ("ace",) → startswith fails! Need the expect text to match. Use span0=(0,2) → span=(2,4) → decode "ace" ✓. Let me use span0=(0,2), span=(2,4). And chat = [1,2,11,12,13,3,4] len 7.
+
+2. zero offset at start legal:
+```python
+chat = inner + [3,4]; span0=(0,2) → span=(0,2), offset=0
+```
+Assert `cs.offset == 0` and `cs.ok`. Also assert that zero offset is *verified* (match_count==1).
+
+3. no match:
+```python
+chat = [1,2,3,4]; inner=[11,12] → status no_match, span None, message mentions 拒绝假设偏移 0
+with self.assertRaises(ChatSpanError) strict
+```
+Test both `resolve_chat_span` raising and `resolve_chat_span_or_missing` returning status + reason. Also assert the reason contains "偏移 0" or "未出现".
+
+4. duplicate match:
+```python
+chat = [11,12, 7, 11,12]; inner=[11,12] → status multiple_matches, match_count=2, matches (0,3)
+```
+
+5. span out of range:
+```python
+inner=[11,12,13]; chat=[1]+inner  (len 4); span0=(0,2) offset=1 → span=(1,3) ok... 
+```
+For out-of-range: span0=(2,3) with inner len 3 → offset 1 → (3,4) where chat_len=4 → end 4 >= 4 → out of range ✓. Or directly test shift_span((0,1), 5, 4). I'll test via resolve with a span0 beyond inner length (simulating bad span) and via `shift_span` unit. Also test negative start? `span0=(-1,1)` → start = -1+offset... Let's include both `shift_span((0,1), 4, 4)` raises and resolve with span0=(2,3), chat len 4, offset 1.
+
+6. term_not_found: span0 None → status term_not_found, no raise even in strict mode? I said resolve returns it without raising. Test that.
+
+7. expect mismatch: decoded span doesn't start with expected forms → status expect_mismatch / raises.
+
+8. empty inner: tokenizer returns [] → status empty_inner.
+
+9. source-level checks on the two scripts:
+```python
+class ScriptWiringTests(unittest.TestCase):
+    def test_scripts_use_shared_helper_and_never_default_to_zero(self):
+        for name in ("02_extract_instruct.py", "02_extract_instruct_big.py"):
+            src = (S / name).read_text(encoding="utf-8")
+            self.assertIn("resolve_chat_span", src)
+            self.assertNotIn("chat_prefix_len", src)
+            self.assertIn("term_span_status", src)
+            self.assertIn("--strict-term-span", src)
+```
+Also maybe assert that the helper module contains no `return 0` fallback in chat_prefix context... The absence assertion is enough.
+
+10. Real tokenizer integration (skipUnless model exists):
+```python
+MODEL = Path(...)/"models/Qwen2.5-0.5B-Instruct"
+@unittest.skipUnless((MODEL/"tokenizer_config.json").exists(), "本地 0.5B-Instruct tokenizer 不存在")
+class RealTokenizerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls): ...
+    def test_two_frozen_records_have_verifiable_term_span(self):
+        # 取数据集前两条不同术语/条件，重建 instruct prompt，跑 helper
+        # 断言 ok、offset 与旧实现 first-match 相同、span 在范围内、解码含术语
+```
+Which records? "至少2条真实冻结输入" — pick e.g. the first record and one from the smoke set (a multi-sub-token term like "aggro"?). Let me pick records deterministically: index 0 (ace/cond0) and a record whose term is multi-token, e.g. find "snowball"/"aggro"/"kite" cond2. Let me pick from the dataset: first record + the record for term "bomb" cond3, or simply records[0] and records[500]. Better to have a documented choice: "首条 + 一条多 sub-token 术语（span 跨多个 token）". I'll select by: records[0], and the first record in the full list whose chat span covers ≥2 tokens (multi-token) — deterministic given term order. For evidence, the verification script will print which records.
+
+Integration test also checks old-vs-new offset equality across a sample (say every 40th record → ~43 records) to keep fast? Actually the full 1717 tokenizer pass took a few seconds (the earlier full run over 1717 with find_term_span + chat template seemed quick). Let me time it. The multi-model run did 8585 iterations and finished within the tool call (probably <60s). So a single model full pass is ~5-10s. The test could do the full 1717 — but tests should stay fast; ~10-20s is acceptable for this project's test suite? test_repair.py runs torch stuff too. Hmm, keep integration test to a bounded sample (e.g. 25 records spread evenly: `recs[::70]`) plus assert full-dataset check in the evidence script. Hmm, but "检查修复后的脚本对已有正常输入不会改变偏移值" — the full check belongs in the evidence script, which is the "可复核结果". The test can do a subset. Actually, why not full in the test too? It's deterministic, no model loading. Let me time the earlier full pass: I'll measure in the evidence script and decide. If ≤ 20s, include full in the evidence script, subset in tests.
+
+Wait, one important thing: the integration test verifying "old implementation gives same offset" must reimplement the old first-match logic (not call the removed `chat_prefix_len`). That's fine — a tiny inline reimplementation with a comment. Also compare against the *recorded artifact* `results/repair_20260917/dsh001/artifacts/dsh001_smoke_15bi.jsonl`? That file has term_start/term_end from the old code, but the smoke dataset is `results/repair_20260917/dsh001/smoke/dataset_smoke.jsonl` and the run used 4 terms — mapping rows to records is possible by (term, condition). That's a nice "no offset change on existing normal inputs" check against real prior outputs. But note: the smoke dataset's records are base-style records; the run recomputed chat_prompt via instruct_prompt_from_record. So I can load smoke dataset + artifact, recompute spans with the new helper, and compare term_start/term_end/prompt_len. This is strong evidence and belongs in the evidence script (not necessarily the test). Let me include it in the evidence script. Note those outputs were produced with the *old buggy* code but matches were found, so equal offsets expected.
+
+Hmm wait, is `dsh001_smoke_15bi.jsonl` from 1.5B-Instruct? Tag "dsh001_smoke_15bi" — likely 1.5B-Instruct. Then to compare I'd need the 1.5B-Instruct tokenizer, not 0.5B. The evidence script can do both: 0.5B-Instruct (required) and 1.5B-Instruct (compare to artifact). Tokenizer-only, cheap. Task says use local 0.5B-Instruct tokenizer; using 1.5B tokenizer additionally is harmless (no model load). The dsh001 smoke logs will tell which model. Let me check the log.
+
+Let me read logs/dsh001_smoke_15bi.log.
+
+Also need to know the smoke dataset path and whether the run used `--dataset results/.../smoke/dataset_smoke.jsonl`. Check the log.
+
+Let me also verify the exit-code expectations: tests should exit 0; verification script exit 0 on all checks pass, non-zero if any mismatch.
+
+Let me look at the smoke log now.
+dsh: reasoning:
+Interesting! `models/Qwen2.5-0.5B-Instruct` resolves to `/home/researcher/.cache/term-sense-interp-models/Qwen2.5-0.5B-Instruct` — the models/ dir entries are probably symlinks. Good to know; the tokenizer path works either way.
+
+The smoke run used 0.5B-Instruct with 8 units (terms ace anchor bomb tank × cond0/cond1?). Let me check the smoke dataset. Then I can compare artifacts directly with the 0.5B-Instruct tokenizer.
+
+Note: `resolve_model_path` resolves the symlink to the cache. Fine.
+
+Let me check the smoke dataset contents and the model symlinks.
+dsh: reasoning:
+The artifact only has 8 rows (ace only; the run used `--limit 8` probably). Great: I can compare new offsets against these 8 real prior outputs. That's exactly "检查修复后的脚本对已有正常输入不会改变偏移值" with real recorded outputs.
+
+Let me confirm the run command from the run.json (identity has args?). Let me grep run.json for command/dataset. Not critical but good for evidence. Let me check quickly.
+
+Now let me start writing. First save before-copies and hashes.
+
+Directory layout for dsh003:
+```
+results/repair_20260917/dsh003/
+  README.md
+  before/
+    02_extract_instruct.py.before_dsh003
+    02_extract_instruct_big.py.before_dsh003
+    hashes_round_start.txt
+  diff/
+    scripts.unified.diff
+    diff_sha256.txt
+  evidence/
+    verify_0p5b_chat_span.py
+    chat_span_verification.json
+    offset_equivalence_full_dataset.json (or included in above)
+    prior_artifact_span_compare.json
+    hashes_round_end.txt
+  logs/
+    01_new_tests.log
+    02_existing_tests.log
+    03_verify_tokenizer.log
+    ...
+```
+
+Let me now write the helper file. Note: I must be careful with the read-before-write policy — the helper is new, so write is fine. The two scripts were read already.
+
+Let me write `scripts/_chat_span.py`.
+
+One thing about type hints: Python 3.12, project uses `from __future__ import annotations` and `tuple[int,int] | None`. Fine.
+
+Let me write it.
+dsh: reasoning:
+Now write the helper. Let me be careful about the exact semantics and Chinese docstrings.
+dsh: reasoning:
+Wait, there's a bug: `_unique_offset_or_raise` raises with `matches=matches` where matches is a tuple already; ChatSpanError does `tuple(matches)` fine.
+
+Another: `shift_span` signature says `span: tuple[int,int]` but handles None. Type hint could be `tuple[int, int] | None`. Let me fix the annotation for accuracy.
+
+Also, in `_unique_offset_or_raise`, `ChatSpanError(..., matches=())` — fine.
+
+Let me fix the shift_span annotation.
+dsh: reasoning:
+Now modify `02_extract_instruct.py`.
+
+Changes:
+1. Header docstring: add a short note about the fail-closed fix (documentation in the script itself; allowed since it's the script file). Maybe add a paragraph "## 术语位偏移（DSH003 修复）".
+2. Imports: remove the inline `chat_prefix_len` function; import helper and surface_forms.
+3. argparse: add `--strict-term-span`.
+4. Probe calibration: print verified offset.
+5. Loop: resolve span via helper; status counting.
+6. Row fields.
+7. Final summary print.
+
+Let me write the edits.
+
+First the import block. Current lines 60-83:
+
+```python
+from _readout import (  # noqa: E402
+    atomic_write_jsonl,
+    first_token_id,
+    load_done_keys,
+    resolve_model_path,
+)
+from _terms_util import find_term_span  # noqa: E402
+
+
+def chat_prefix_len(tok, inner: str, full_ids: list[int]) -> int:
+    """..."""
+    inner_ids = tok(inner, add_special_tokens=False)["input_ids"]
+    for start in range(len(full_ids) - len(inner_ids) + 1):
+        if full_ids[start:start + len(inner_ids)] == inner_ids:
+            return start
+    return 0
+from _run_guard import prepare_run, finish_run
+from prompts import instruct_prompt_from_record  # noqa: E402
+```
+
+Replace with:
+
+```python
+from _chat_span import resolve_chat_span, resolve_chat_span_or_missing  # noqa: E402
+from _readout import (  # noqa: E402
+    atomic_write_jsonl,
+    first_token_id,
+    load_done_keys,
+    resolve_model_path,
+)
+from _run_guard import finish_run, prepare_run  # noqa: E402
+from _terms_util import find_term_span, surface_forms  # noqa: E402
+from prompts import instruct_prompt_from_record  # noqa: E402
+```
+
+Then add a docstring paragraph. Let me add to the module docstring after the "读数位要重新标定" section:
+
+```
+## 术语位偏移（DSH003 修复：不再静默假设偏移 0）
+
+文本 span（`find_term_span`）只在 prompt 文本自己的 token 坐标上；喂给模型的
+chat 序列前面还有一段模板前缀，必须整体平移。平移量由 `_chat_span` 验证：
+完整 prompt 的 token 序列必须在 chat 序列里**有且仅有一处**匹配，再平移并校验范围。
+无匹配/重复匹配/越界一律 fail closed——默认把 `term_start/term_end/margin_term`
+标缺失并把原因写进 `term_span_reason`，`--strict-term-span` 时直接报错中止；
+**绝不退回偏移 0**。
+```
+
+Then in main add the flag.
+
+Probe section (lines 132-140):
+```python
+    probe_prompt = records[0]["chat_prompt"]
+    enc = tok.apply_chat_template(...)
+    probe_ids = ...
+    base_len = ...
+    tail = ...
+    print(...)
+    print(f"[{args.tag}] → 答案位 = 末位（assistant 起始之后）", flush=True)
+```
+Add after: 
+```python
+    probe_span0 = find_term_span(TokWrapper(tok), probe_prompt, records[0]["term"])
+    probe_cs = resolve_chat_span_or_missing(tok, probe_prompt, probe_ids, probe_span0,
+                                            expect_forms=surface_forms(records[0]["term"]))
+    print(f"[{args.tag}] 术语位偏移（唯一匹配校验）：status={probe_cs.status} "
+          f"offset={probe_cs.offset} span={probe_cs.span}"
+          + (f"；{probe_cs.reason}" if not probe_cs.ok else ""), flush=True)
+```
+Wait, `TokWrapper` is defined at line 86-92 before main. Yes.
+
+Note `probe_ids` may be a tensor/list; helper normalizes. `probe_span0` uses TokWrapper which tokenizes the text alone — consistent with the loop.
+
+Loop changes:
+
+```python
+        # 术语位置：先在模板前文本上定位，再补 chat 前缀偏移，
+        # 使 term_start/term_end 落在**真实输入序列**的下标上。
+        # 偏移必须唯一可验证（_chat_span）：不唯一/越界就标缺失并记录原因，绝不猜 0。
+        span0 = find_term_span(w, rec["chat_prompt"], rec["term"])
+        resolver = resolve_chat_span if args.strict_term_span else resolve_chat_span_or_missing
+        cs = resolver(tok, rec["chat_prompt"], ids, span0,
+                      expect_forms=surface_forms(rec["term"]))
+        span = cs.span
+        status_counts[cs.status] = status_counts.get(cs.status, 0) + 1
+        if not cs.ok and len(missing_examples) < 3:
+            missing_examples.append(f"{rec['term']}/{rec['condition']}:{cs.status}")
+        readout = len(ids) - 1
+```
+
+Initialize before loop: `status_counts: dict[str, int] = {}` and `missing_examples: list[str] = []`. Where? Right before `w = TokWrapper(tok)`.
+
+Rows: add fields.
+
+After loop / before atomic_write final:
+```python
+    ok_n = status_counts.get("ok", 0)
+    bad_n = len(records) - ... 
+```
+Careful: `rows` may include previously completed rows from resume, and `records` may include skipped ones. status_counts counts only newly processed records. That's fine; print clearly: "本轮处理 N 条".
+
+Actually `i` at the end equals len(records) if no early continue... The loop enumerates all records, skipping done ones. Let me count processed = sum(status_counts.values()).
+
+Final print:
+```python
+    processed = sum(status_counts.values())
+    bad = {k: v for k, v in sorted(status_counts.items()) if k != "ok"}
+    if bad:
+        print(f"[{args.tag}] ⚠️ 本轮 {processed} 条中术语位未通过唯一验证 {sum(bad.values())} 条：{bad}；"
+              f"这些行的 term_start/term_end/margin_term 为 None，原因见 term_span_reason"
+              f"（示例：{missing_examples}）", flush=True)
+    else:
+        print(f"[{args.tag}] ✅ 本轮 {processed} 条术语位全部通过唯一匹配验证", flush=True)
+```
+
+Also should we write a sidecar status file? The task says record reason in rows; print warning. Enough.
+
+One more consideration: `_run_guard.finish_run(manifest, rows)` — rows now have extra fields; the manifest's completion check is key-based (per test_repair), fine.
+
+Now let me apply the edits.
+dsh: reasoning:
+Oops, I wrote "D33 同类" but the original docstring said "P33 同类". P33 is a known reference in this project. Let me fix that typo.
+dsh: reasoning:
+Now the main loop. Let me view the current state of the file around the loop to make precise edits.
+dsh: reasoning:
+Now check the file for syntax and read the header area to make sure the docstring edit didn't break anything (the module docstring contains `\\n` sequences). Let me run a syntax check and view the top.
+
+Also, there's a subtlety with the docstring: the module docstring is a regular string, `\\n` renders as `\n` literal backslash-n. Fine.
+
+Now `02_extract_instruct_big.py`. Let me apply similar edits.
+
+Current structure:
+- imports at lines 38-56 including the `chat_prefix_len` function.
+- main: argparse at 69-76, loop at 110-160.
+
+Changes analogous. Also add the probe offset print? The big script doesn't have the calibration print. It doesn't build a probe prompt; it just processes records. I could add a per-run summary only. Actually, the big script currently has no probe calibration block. I'll keep it simple: no probe print, but the final status summary.
+
+Let me write the edits.
+dsh: reasoning:
+Now verify both scripts compile and diff them. Let me run py_compile and view the diff.
+dsh: reasoning:
+The diff looks good. Note the docstring change is fine.
+
+Now write the tests. Let me design the synthetic test cases carefully, with a fake tokenizer.
+
+Fake tokenizer interface:
+```python
+class FakeTok:
+    def __init__(self, table=None, vocab=None):
+        self.table = dict(table or {})
+        self.vocab = dict(vocab or {})
+    def __call__(self, text, add_special_tokens=False):
+        return {"input_ids": list(self.table[text])}
+    def decode(self, ids):
+        return "".join(self.vocab.get(i, "") for i in ids)
+```
+
+Tests:
+
+```python
+class UniqueMatchTests(unittest.TestCase):
+    def test_unique_match_middle(self):
+        inner = [11, 12, 13]
+        chat = [1, 2] + inner + [3, 4]
+        tok = FakeTok({"PROMPT": inner}, {11: "a", 12: "c", 13: "e"})
+        cs = resolve_chat_span(tok, "PROMPT", chat, (0, 2), expect_forms=("ace",))
+        self.assertTrue(cs.ok)
+        self.assertEqual(cs.status, STATUS_OK)
+        self.assertEqual(cs.offset, 2)
+        self.assertEqual(cs.span, (2, 4))
+        self.assertEqual(cs.match_count, 1)
+        # 直接调唯一偏移函数也给同一结果
+        self.assertEqual(find_unique_offset(inner, chat), 2)
+
+    def test_legal_zero_offset_at_start(self):
+        inner = [11, 12, 13]
+        chat = inner + [3, 4]
+        ...
+        self.assertEqual(cs.offset, 0)   # 0 是验证出来的，不是猜的
+        self.assertEqual(cs.span, (0, 2))
+        self.assertEqual(cs.match_count, 1)
+```
+
+No match:
+```python
+    def test_no_match_fails_closed(self):
+        tok = FakeTok({"PROMPT": [11, 12]}, {11: "a", 12: "c"})
+        chat = [1, 2, 3, 4]
+        cs = resolve_chat_span_or_missing(tok, "PROMPT", chat, (0, 1), expect_forms=("ac",))
+        self.assertFalse(cs.ok); self.assertIsNone(cs.span); self.assertIsNone(cs.offset)
+        self.assertEqual(cs.status, STATUS_NO_MATCH)
+        self.assertIn("拒绝假设偏移 0", cs.reason)
+        with self.assertRaises(ChatSpanError) as ctx: resolve_chat_span(...)
+        self.assertEqual(ctx.exception.status, STATUS_NO_MATCH)
+```
+
+Duplicate:
+```python
+    def test_duplicate_match_is_rejected(self):
+        inner = [11, 12]
+        chat = inner + [7, 8] + inner
+        cs = resolve_chat_span_or_missing(...)
+        status == STATUS_MULTIPLE_MATCHES; match_count == 2; matches == (0, 4)
+        reason contains "2 次"
+        strict raises
+```
+
+Out of range:
+```python
+    def test_span_out_of_range(self):
+        # span0 的末位超出 inner 长度 → 平移后越界
+        inner = [11,12,13]; chat = [9] + inner  # len 4
+        cs = resolve_chat_span_or_missing(tok, "P", chat, (2, 3))  # offset 1 → (3,4) 越界
+        status == STATUS_SPAN_OUT_OF_RANGE
+        with assertRaises for shift_span((0,1), 4, 4)
+```
+Careful: expect_forms not used in this case to avoid interference (range check occurs before expect check anyway).
+
+Also negative start test: shift_span((-1, 0), 0, 5) raises.
+
+Other edge cases:
+- term_not_found: span0 None → status term_not_found, reason mentions find_term_span; no raise in resolve_chat_span.
+- empty_inner: FakeTok with inner [] → status empty_inner.
+- expect_mismatch.
+- strict mode raises ChatSpanError for each failure? At least one.
+
+Script wiring tests:
+```python
+class ScriptWiringTests(unittest.TestCase):
+    def test_both_instruct_scripts_use_verified_helper(self):
+        for name in ("02_extract_instruct.py", "02_extract_instruct_big.py"):
+            src = (S / name).read_text(encoding="utf-8")
+            with self.subTest(script=name):
+                self.assertIn("from _chat_span import", src)
+                self.assertIn("resolve_chat_span_or_missing", src)
+                self.assertIn("term_span_status=cs.status", src)
+                self.assertIn("--strict-term-span", src)
+                self.assertNotIn("chat_prefix_len", src)
+                self.assertNotIn("return 0", src.replace("return 0\n\n\nif __name__", ""))  # hmm
+```
+`return 0` appears in `main()`'s final `return 0`! So don't assert that. Assert `chat_prefix_len` absent is the key. Also assert the helper's absence of a silent-zero fallback: the helper contains "拒绝假设偏移 0".
+
+Also assert both scripts compute span from `cs.span` and not `span0[0] + _off`:
+```python
+self.assertNotIn("_off", src)
+```
+Hmm "_off" might appear elsewhere. Let me check: no.
+
+Real tokenizer integration test (skipUnless):
+```python
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = ROOT / "models" / "Qwen2.5-0.5B-Instruct"
+DATASET = ROOT / "data" / "processed" / "dataset.jsonl"
+SMOKE = ROOT / "results" / "repair_20260917" / "dsh001" / "artifacts" / "dsh001_smoke_15bi.jsonl"
+SMOKE_DS = ROOT / "results" / "repair_20260917" / "dsh001" / "smoke" / "dataset_smoke.jsonl"
+```
+Integration test 1: two real frozen records (first record and first multi-sub-token term record) — verify cs.ok, span within range, decoded span contains term, and offset equals old first-match implementation.
+
+To load the tokenizer and prompts, import inside the test (so module import doesn't fail if transformers missing in some env, though it's installed). Use `unittest.skipUnless(MODEL.exists(), ...)` on the class; but `setUpClass` imports transformers → if import fails, that's an error not skip. Add try/except ImportError → raise unittest.SkipTest.
+
+I'll implement:
+```python
+@unittest.skipUnless((MODEL / "tokenizer_config.json").exists(), "本地 0.5B-Instruct tokenizer 不存在")
+class RealTokenizerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            from transformers import AutoTokenizer
+        except ImportError as exc:
+            raise unittest.SkipTest(f"transformers 不可用：{exc}")
+        cls.tok = AutoTokenizer.from_pretrained(str(MODEL), local_files_only=True)
+        cls.records = [json.loads(l) for l in DATASET.read_text(encoding="utf-8").splitlines() if l.strip()]
+        from prompts import instruct_prompt_from_record
+        cls.instruct = instruct_prompt_from_record
+```
+Wait — `sys.path` has scripts inserted at module import, so `from prompts import ...` works.
+
+Helper to build chat ids:
+```python
+    def _chat_ids(self, prompt):
+        enc = self.tok.apply_chat_template([{"role": "user", "content": prompt}],
+                                            add_generation_prompt=True, tokenize=True)
+        return list(enc.input_ids if hasattr(enc, "input_ids") else enc)
+```
+
+Old implementation copy for equivalence:
+```python
+def _old_first_match_offset(inner_ids, chat_ids):
+    """旧 chat_prefix_len 的行为（找不到返回 0）——只用于对比，不参与定位。"""
+    for start in range(len(chat_ids) - len(inner_ids) + 1):
+        if chat_ids[start:start + len(inner_ids)] == inner_ids:
+            return start
+    return 0
+```
+
+Test A: two chosen records:
+```python
+    def test_two_frozen_records_term_span(self):
+        picked = [self.records[0]]
+        picked.append(next(r for r in self.records if len(self.prompts...)))
+```
+Selecting multi-token: need span0 length > 1. Compute per record; pick the first record whose span0 (via find_term_span) has end > start. Let me just pick records[0] and the first record in dataset whose term is "bomb" and condition "cond3_glossary"? Simpler and deterministic: `[self.records[0], self.records[400]]` — but I want a multi-sub-token term for demonstrating a span > 1 token. In the earlier full-dataset scan, multi_tok=772 of 1717, so records[400] is likely multi-token but not guaranteed. Let me select deterministically: iterate records, find the first whose span0 covers ≥2 tokens, and use it. Then assert `span[1] > span[0]` for that one. That's self-validating.
+
+For each picked record:
+- prompt = instruct_prompt_from_record(rec)
+- ids = chat ids
+- span0 = find_term_span(TokWrapper, prompt, term)
+- cs = resolve_chat_span(tok, prompt, ids, span0, expect_forms=surface_forms(term))
+- assert cs.ok, 0 <= span[0] <= span[1] < len(ids)
+- decoded = tok.decode(ids[span[0]:span[1]+1]).strip().lower(); assert any(form in decoded / startswith)
+- assert cs.offset == _old_first_match_offset(inner_ids, ids)  (equivalence with old when it worked)
+- assert inner_ids == ids[cs.offset:cs.offset+len(inner_ids)]
+- Also verify that the term is at the END of the prompt content: `ids[span[1]+1:...]` decode contains "」译作" — good strong check that the probe is on the term line. Hmm, is that guaranteed? The prompt ends with `「{term}」译作`. The token after the term span may be `」译作` (or part of it). Since find_term_span may include trailing token pieces in the span (end covers the token containing the final char), decoding after span should be `」译作` possibly minus pieces... Let me not over-assert; instead assert that the tail of the *content* after the span contains "译作": `tok.decode(ids[span[1]+1:])` starts with... hmm, the chat template tail after content adds `<|im_end|>` etc. Let me assert `"译作" in tok.decode(ids[span[1]+1: cs.offset + len(inner_ids)])`. If the span's end token includes the "」" as a trailing piece, then the text after span might be "作" only... Since the term is matched from decoded tokens where buf[:n] == target, the last token may extend beyond the term (e.g. "e」" or "e」译作"). Then the text after span may be empty or missing "译作". Risky. Let me check empirically for the picked records and only assert what holds generally: `"译作" in tok.decode(inner_ids[span0[1]:])` (tail of the inner text from the text-span end) — by construction of the prompt the term line ends with 译作. Actually the whole prompt ends with 「term」译作, and span0 is the last occurrence, so text after span0 in the content includes "译作" unless the last token contains all of it. Let me just assert `"译作" in tok.decode(inner_ids[span0[1]:]) or "译作" in tok.decode(inner_ids[span0[0]:])`. Hmm, overcomplicating. I'll skip this assertion in the test and do it in the evidence script where I can inspect actual values.
+
+Simpler: assert decoded span contains the term (startswith any surface form). That's the point.
+
+Test B (equivalence across a frozen sample): compare new offsets to old first-match offsets for, say, every 70th record (~25 records) — or full 1717. Let me time full: measure in evidence script. For the test, 25 records is fine; the evidence script does full 1717 and also the prior artifact comparison.
+
+Actually, the requirement "检查修复后的脚本对已有正常输入不会改变偏移值" is best evidenced by (a) full dataset tokenizer-only comparison new vs old in the evidence script, and (b) the 8-row prior artifact comparison. The test can do the sample.
+
+Hmm, wait. There's a subtle thing to be careful about in "old vs new": old code returned first occurrence; new requires exactly one; if there were multiple, old != new but new fails (missing). For the full dataset all are unique, so equality holds. Test asserts equality where cs.ok.
+
+Now, one more test: the actual scripts' behavior on unverifiable input cannot be tested without loading a model (extraction loop). We can't easily test the script end-to-end without a model. But we can test the helper + source wiring. That's what the task asks (synthetic token sequences). Good.
+
+Let me now write tests/test_chat_position.py.
+
+Note the project's test_repair.py style is compact with assertions; but I'll write readable code with clear names. Tests must not modify anything.
+
+Let me write it.
+dsh: reasoning:
+There's a leftover weird line I wrote by accident:
+
+```python
+self.assertIn("不存在" if False else "不以术语表层形式", cs.reason)
+```
+
+That's nonsense — I must fix it to `self.assertIn("不以术语表层形式", cs.reason)`.
+
+Also, in `test_two_frozen_records_have_verifiable_term_span` and `_resolve`, I use an ugly `type("W", (), {...})()` hack. Let me define a proper small `_StrTokens` class in the test module.
+
+Also `RealTokenizerTests.test_two_frozen_records...`: loops to find multi; calls `self._resolve` again at the end — fine but re-tokenizes; acceptable.
+
+Let me clean these up.
+dsh: reasoning:
+Now let me run the new test file and see. Also run the existing test_repair.py to ensure nothing broke.
+
+Note: `test_helper_has_no_silent_zero_fallback` asserts `"return 0" not in src` for `_chat_span.py`. Let me check the helper — I don't think it contains "return 0". Right.
+
+Let me run.
+dsh: reasoning:
+Interesting failures — and a surprise! The failure output shows that the actual files on disk contain MORE than what I wrote: e.g., `from _lens import check_lens_logits, make_lens_hf`, `lens_error=...`, `output_hidden_states=True`, hook code, `lens_error=lens_error`, and the `_norm_hook`. That means **another DSH (DSH001? or a concurrent process) modified these same files between my read and my write**! Wait — my edits were applied to the files as they existed at the time of my edits (read tool results showed the older version). But the failure output reads the file *now*, and it contains additional changes not mine. Hmm, actually wait. Let me think.
+
+Timeline: I read both files at the start (15:19-15:20). The file listing showed:
+- 02_extract_instruct.py modified at 15:12
+- 02_extract_instruct_big.py modified at 15:12
+
+Hmm, but the failure message shows content that includes lens checks (`lens = make_lens_hf(model)`, `check_lens_logits`) that were NOT in my read. So between my read (at the beginning of this session) and now, someone/something modified these files?! But my `edit` calls succeeded... The edit tool matched old_string exactly on the then-current content. If another process had modified the file concurrently, my edits would still apply if the anchors were unchanged, but the resulting file now shows that extra content — meaning the other writer wrote its changes and my edits were applied on top? Or my edits were applied and then the other writer wrote the file again?
+
+Wait, actually look more carefully: the current file contains `from _lens import check_lens_logits, make_lens_hf` AND my `_chat_span` changes AND `lens_error` fields. So the file is a merge of mine and someone else's. Did my `edit` calls possibly see a newer version? The edit tool applies to the current file content, so if another agent appended lens code before my edits, then my edits would have applied to that newer version and the result contains both. But my `read` at the start showed no lens code...
+
+Hold on. Let me re-check: maybe I misread. The initial read of 02_extract_instruct.py showed 215 lines with no lens import and `from _lens import` absent. But then the diff I generated (before copy) showed the before file also without lens. Hmm, and the failure output shows the *current* file with lens code. So the current file has additional changes beyond mine.
+
+Wait, maybe the diff output I saw earlier was truncated at 120 lines — the earlier diff showed only up to line ~224 changes, all mine. Did I look at the whole diff? I used `head -120`. So the diff might contain more hunks (lens-related) below! That would mean the before-copy... no, the before-copy was made from the file as it was at 15:22, which matched my initial read (215 lines, no lens).
+
+Hmm, but wait, the before-copy I made was at 15:22, AFTER my initial read at ~15:19. Could DSH001/another agent have modified the scripts between 15:19 and 15:22? The file listing showed the scripts' mtime as 15:12 in the first ls. So no.
+
+Then how does the current file contain lens code? Let me actually read the current file. Maybe the test's `src` read is of a DIFFERENT file — no, it's `S / name` = scripts/02_extract_instruct.py.
+
+Hmm! Wait. Maybe I'm wrong and the initial read was of a *stale cached* version? The read tool output at the beginning clearly showed 215 lines without lens. And my edits (old_string matches) worked on... the content the edit tool sees. If the file had lens code, my old_string `ap.add_argument("--limit"...)` etc. would still match.
+
+Let me just read the current files and check mtimes. It's possible that another DSH agent (perhaps DSH001 resumed? or the "user" harness?) wrote these files concurrently during my session. Actually — the system reminder says DSH002 is working on docs and 23-27 scripts. But maybe another DSH (004?) is working on the instruct scripts with lens/self-check additions. The task said "其他DSH正在工作，不要触碰其文件" — and my assigned files ARE 02_extract_instruct*.py. If another DSH is concurrently editing MY files, that's a conflict.
+
+Wait, let me reconsider: maybe the lens code was in the file all along and my initial read... no, I have the exact initial content in the conversation: 215 lines, no lens.
+
+Hmm, hold on. Let me look at the test failure content again: it says `lens = make_lens_hf(model)` and `check_lens_logits`, `lens_error` field. Also `_norm_hook` in the big script. These look like changes from DSH001's task item ("末层归一化与一致性检查") — which was already in test_repair.py (`test_lens_missing_norm_fails`). So maybe these lens changes were part of the "已有修复" from DSH001 at 15:12... but the initial read didn't show them!
+
+Unless... the initial `read` returned a cached/stale version? Let me check: the initial read of 02_extract_instruct.py had 215 lines and file listing said 9789 bytes, mtime 15:12. The current failure text is much longer (with lens code). Let me check the file size now.
+
+Possibility: The `edit` tool's write mechanism merged with concurrent changes? Unlikely.
+
+Alternative possibility: **I read `02_extract_instruct.py` at the very start, but the file was updated by another process right after** (between 15:19 and 15:23). The ls at 15:19 showed mtime 15:12; a concurrent DSH could have written at 15:20-15:23, after my ls. My edits then applied to the updated file (they succeeded because anchors still existed). The `before` copy at 15:22... if the other writer wrote before 15:22, my before copy would contain the lens code. Let me check the before copy content and size!
+
+Let me investigate the current state right now: sizes, mtimes, diff between before copy and current files, grep for lens in before copy.
+
+This is important: I might be clobbering another DSH's concurrent work, or they clobbering mine. Let me check.
+dsh: reasoning:
+Confirmed: another agent (a concurrent DSH — likely DSH001 continuing or a new DSH-004 with lens self-check work) is editing **the same two files** concurrently, and their edits landed between my initial read (15:19) and now (15:24). The current files contain both their lens changes and my chat-span changes. Wait — how did both sets of changes end up in the same file?
+
+Timeline reconstruction:
+- 15:12: files last written (my initial read version, 9789 / 7277 bytes).
+- 15:19-15:20: I read the files (215 / 169 lines).
+- 15:22: I copied the before versions (still 215/169 lines, matching my read).
+- ~15:23: I applied my edits to 02_extract_instruct.py via the edit tool. Result: 12610 bytes.
+- Between my edits and now: another writer added lens code to both files, and the current content has BOTH. For that to happen, the other writer must have read the file *after* my edits and then written its own version based on the post-my-edit content (i.e., it merged/applied its edits on top of mine). Or the edit tool... no.
+
+Actually the current file has both my changes and their lens changes — consistent with the other agent applying its edits after mine (its edit anchors matched, and it preserved my content). The other agent is likely doing its own DSH task with edits to these same files, and it's working sequentially through its own edit plan.
+
+Wait, but my edit times: I made the last edit to 02_extract_instruct.py before the compile check at 15:23. The file mtime is now 15:23 for instruct.py and 15:24 for big.py. My edits to big.py were around 15:23-15:24. Hmm, so maybe the other agent's lens edits were applied before mine? But then my initial read (15:19) should have shown lens code. Unless the other agent's edits were applied at 15:23 *and* my edit tool calls operated on a snapshot... The final file contains both — meaning the write ordering interleaved: e.g., other agent wrote at 15:23:10 (with lens code, no chat_span), then my edit at 15:23:20 applied to that content (my anchors existed), preserving lens code. That's most likely: the edit tool reads the current file at edit time, so my edit was applied on top of their version.
+
+But wait — if their version (with lens) was written before my first edit, my earlier `read` at 15:19 would have been stale? No: my read was at 15:19; their write was at 15:23; my first edit was after 15:23? Let me reconstruct from my actions: I made the docstring edit to instruct.py first, then import edit, then args edit, then probe edit, then loop edit. The compile check happened after all edits. The big.py edits came after. The mtimes: instruct.py 15:23, big.py 15:24. Hmm, my edits to big.py were the last thing (15:23-15:24). So it's plausible that their lens edits to instruct.py happened around 15:22-15:23 (between my before-copy and my edits) and to big.py at ~15:24 after my edits.
+
+Regardless of exact ordering, the facts are:
+1. Another agent is concurrently editing the same two files (violating my task's assumption of exclusive file ownership).
+2. The current files contain both changes and my tests fail because:
+   - `chat_prefix_len` string appears in my new docstring (I documented the old function name!). The test asserts it's absent — but my own docstring mentions it. Similarly `_off` appears in... let me check: test says `_off` unexpectedly found in big.py source. Where? Maybe in `_norm_hook`? "grabbed_norm" contains... no. `_off` as substring: "…offset…"? No, `_off` requires underscore immediately before "off": e.g. `term_span_offset` contains "_off"! Yes! `term_span_offset` contains `_off`. My test assertion `assertNotIn("_off", src)` is wrong — it matches `term_span_offset`. I need a better assertion (e.g. `assertNotIn("span0[0] + _off", src)`).
+   - `chat_prefix_len` appears in my docstring — I should either remove the mention or make the test assertion smarter (assert the *function* isn't defined: `assertNotIn("def chat_prefix_len", src)`). Better: keep documentation of the historical bug (valuable) and test `def chat_prefix_len` absence.
+
+Also the multi-match test: chat = [11,12,7,11,12], inner=[11,12] → occurrences at 0 and 3 (overlapping? positions: 0: [11,12]; 3: [11,12]) → (0,3) not (0,4). My test expectation was wrong. Fix to (0, 3). And in the other test, chat = inner + [7,8] + inner = [11,12,7,8,11,12] → occurrences (0,4) — that one passed.
+
+Now, the bigger issue: the concurrent writer. What should I do?
+
+Options:
+A. Continue, adapting to the merged content: my changes are in both files; the other agent's lens changes are also there. My verification and report can note the concurrency. But there's a risk the other agent overwrites my changes later (they might have a stale buffer and write the whole file). Also my task says "其他DSH正在工作，不要触碰其文件" — but the file list assigned to me explicitly includes 02_extract_instruct*.py. The other DSH touching these files is their problem; my job is to fix these files as instructed.
+
+Hmm wait, wait. Let me reconsider. Maybe there is no other agent. Maybe **DSH001 report mentioned the instruct scripts need lens self-check** and those changes were already committed at 15:12 in the *working copy*, but my initial read... no, the initial read clearly showed no lens. The before-copy has no lens. So the lens changes definitely arrived after 15:22.
+
+Could *I* have caused it? No.
+
+Is there another explanation: a background job from a previous session still running that writes these files? Unlikely.
+
+So there's a concurrent DSH editing the same files right now. This is a real hazard. What's the best action?
+
+1. Don't fight over the files: my changes are already applied and preserved. I should NOT rewrite the whole files (write tool) — that would clobber the other agent's concurrent edits. Instead use targeted `edit` calls only, and re-read immediately before editing.
+2. Re-verify at the end that my changes are still present (hash/grep) and that the other agent didn't clobber. If they do clobber, I need to re-apply.
+3. Note in the report: concurrent edits to the same files by another DSH were observed; my diff is computed against my before-copy, and the final file also contains another worker's lens self-check changes (not mine). This is honest and important for review.
+
+Hmm, but "保存本轮前副本/unified diff" — the unified diff against my before-copy now includes the other agent's lens changes too, which would misattribute. I should structure the diff carefully:
+- `diff before/... current` shows everything (mine + theirs).
+- I can additionally produce a diff that isolates *my* changes, e.g., `diff -u` between the current file and a "would-be current minus my changes"? That's hard.
+
+Better approach: produce a per-hunk attribution: my changes are exactly the chat-span-related hunks; the lens hunks are the other worker's. I can generate the full unified diff and mark it in the report/README with an attribution note, plus provide `before/` and current hashes.
+
+Alternatively, I can *reconstruct* the file state as "before + only my changes"? No — that would clobber the other's work if I wrote it.
+
+Hmm. Actually, wait. Let me reconsider the ordering more carefully by checking whether the other agent's edits are still in progress. Let me look at mtimes now and monitor for a few minutes. If the other agent is still actively editing, there's a race: my final verification could be invalidated. I could wait until their writes settle (but I can't coordinate).
+
+Actually, hold on. Is it possible that the "other agent" is DSH002 (documented as working on docs + 23-27)? No, the lens changes are in 02_extract_instruct*.py. Maybe there's a DSH004 doing "末层自校验" work on the extract scripts (the task 001 item 3 mentioned "末层重建误差" and the lenses). Hmm, DSH001's report may have listed a pending item.
+
+Let me check review/ for new task files (DSH-TASK-004.md?) and running processes. Also check for any lock files. Let me look at the review dir listing again and `ps aux | grep`.
+
+Let me do that now.
+dsh: reasoning:
+Now it's clearer: DSH002 (running concurrently) just ran smoke tests with the instruct scripts (`results/baseline/dsh002_smoke_15bi.jsonl` etc.) and is modifying `scripts/02_extract_instruct*.py` — apparently adding lens self-checks (consistent with DSH002's task item 8: "检查所有新增 23-26 脚本及本轮变更 diff，保证测试有断言..." and maybe it noticed the instruct scripts lacked lens self-check). It created new scripts 28/29 and ran smoke tests at ~15:23.
+
+Wait, actually, DSH002's task says it should check "所有新增 23-26 脚本及本轮变更 diff" — but it's now touching 02_extract_instruct*.py too. Hmm, and my task said "当前 DSH002 正修改文档与23-27等审计脚本，你不能碰这些文件" — the task author believed DSH002 was working on docs and 23-27 scripts, but it's also touching 02_extract_instruct*.py (probably because its smoke test found the scripts lacking the lens self-check... or because DSH002's round includes running the smoke tests with the instruct extractors).
+
+Hmm wait, look at the timeline: DSH002's smoke artifacts `dsh002_smoke_15bi.jsonl` exist and its lock files. It likely ran the instruct extractors at 15:23 and modified them (adding lens consistency checks) right after I applied my first edits... Actually more likely: DSH002 modified the instruct scripts FIRST (at ~15:22-15:23), then ran them. And my edits were applied on top of DSH002's versions between its edits, which explains the merged content.
+
+Hmm, but my before-copy at 15:22 had no lens. DSH002's edits must have come right after 15:22.
+
+Wait, actually there's an important alternative: maybe DSH002 made its changes and then MY edits were applied on top; the resulting file contains both. Either way, the files currently contain both sets.
+
+Critical question: is my current version the one that was smoke-tested by DSH002 (i.e., did its smoke run use my chat_span changes)? The artifact `dsh002_smoke_15bi.jsonl` may contain `term_span_status` fields — let me check. If yes, DSH002's smoke test actually exercised my fix (nice evidence). Let me check the artifact.
+
+Also: `results/baseline/dsh002_smoke_15bi.jsonl` — check fields and mtime.
+
+Now, what should I do? The user instruction: "仅在文档指定的独立文件范围内修复，其他DSH正在工作，不要触碰其文件。" My assigned files include 02_extract_instruct*.py. DSH002 is also touching them (unexpected). I should:
+1. Keep my changes; don't revert DSH002's (it's their work, and reverting would break their smoke evidence).
+2. Fix my tests' wrong assertions (`chat_prefix_len` mention, `_off` substring, tuple (0,3)).
+3. Re-verify at the end that both sets of changes coexist and that my chat-span logic is intact.
+4. Document the concurrency in the report: diff is against the before-copy; the final files also contain DSH002's concurrent lens self-check hunks; my changes are the chat-span hunks. Also note the risk: if DSH002 writes a stale full-file version, my changes could be lost; I should re-check right before finishing and note the final hash. Possibly also produce a patch file of just my changes (`dsh003_chat_span.patch`) that can be re-applied if clobbered.
+
+Given the race, I should re-verify my edits are still intact near the end, and record the file hashes at that moment. If DSH002 clobbers my changes later, my report's hashes will show the version I verified. I could also keep a copy of my "after" versions in the dsh003 dir (`after/`) as evidence — that's a good idea: `results/repair_20260917/dsh003/after/02_extract_instruct.py` etc. Then the unified diff is `before → after-snapshot` with exactly the merged state I verified. Hmm, but the diff would include DSH002's lens hunks, misattributed to me. I can generate a *filtered* diff? Let me think.
+
+Option: produce two diffs:
+1. `scripts_full.unified.diff`: before-copy → current file (all changes, mine + DSH002's) — labeled clearly.
+2. `dsh003_chat_span_only.diff`: a diff containing only my hunks. I can generate this by creating a "before + only my changes" version from the *current* file by reverting DSH002's hunks? Too fragile.
+
+Alternative: Use the diff I already captured? I have the diff output at the time when my edits were the only ones... but I only ran `diff | head -120`. I could reconstruct: the state right after my edits = before + my changes, which I can't recover now since DSH002's changes merged in.
+
+Hmm, but actually — maybe I can identify my hunks precisely: they're all in known regions (docstring paragraph, import block, argparse flag, probe print, loop span resolution, row fields, summary print). DSH002's hunks are the `_lens` import, lens creation, lens_error computation, row field. I can generate a diff of before vs current and then, in the report, annotate which hunks are mine vs DSH002's. That's honest and reviewable.
+
+Better: create `dsh003_chat_span.patch` by extracting my hunks from the full diff and dropping DSH002's hunks. Since the hunks are separate (different line regions), I can split the unified diff by hunks and keep the chat-span ones. That's doable and gives a clean, applicable record of my changes. But if my hunks and DSH002's hunks overlap in the same hunk context, splitting is messy. Let me look at the full diff first.
+
+Actually, hmm, hold on. Let me reconsider whether DSH002's changes will keep evolving. If DSH002 is mid-flight, the final file might change again. My safest approach:
+- Finish my work based on the current merged content.
+- At the very end, re-read/hash the files and record them as `after/` snapshots.
+- Generate the diff from before → after snapshot.
+- Annotate hunks: mine vs DSH002's.
+- Note in the report + README that 02_extract_instruct*.py have a concurrent writer (DSH002) and that if the verification is re-run, the recorded hashes identify the exact verified revision.
+
+Also, I should not touch DSH002's new scripts (28/29) or its artifacts — right.
+
+One more important consideration: my test `test_scripts_use_shared_helper` failure was due to my own docstring mentions, not DSH002. Fix those.
+
+Let me now fix the tests:
+1. `assertNotIn("chat_prefix_len", src)` → `assertNotIn("def chat_prefix_len", src)`. Good: the historical mention in docstrings is intentional.
+2. `assertNotIn("_off", src)` → `assertNotIn("span0[0] + _off", src)` and `assertNotIn("chat_prefix_len(", src)`.
+3. `matches == (0, 4)` in `test_multiple_matches_strict_raises_and_differs_from_old` → `(0, 3)`.
+
+Also check the first multi-match test: chat = [11,12,7,8,11,12] → occurrences (0,4) ✓ passed.
+
+Let me apply these fixes and rerun.
+
+Also note: `test_two_frozen_records_have_verifiable_term_span` passed even with the merged file. Good.
+
+Let me also check the DSH002 smoke artifact to see if it contains my fields (interesting evidence).
+dsh: reasoning:
+Very interesting and useful: DSH002's smoke run (15:24) already used my merged code and produced rows with `term_span_status: "ok"`, `term_span_offset: 24`, identical `term_start/term_end` (116,116) to the earlier DSH001 artifact. That's independent evidence that:
+- The merged script runs end-to-end (0.5B-Instruct, 8 units, HF and big variants).
+- Offsets match the old artifact (116 = 92 + 24).
+- The fix didn't break the run.
+
+But careful: DSH002 ran it, not me, and it also added the lens code. I can cite DSH002's smoke artifact as *concurrent evidence* (not my own run), with the caveat. Actually — I shouldn't claim it as my evidence, but I can mention it in the report as observed. Hmm, but wait: was that artifact produced with my chat-span code? It has `term_span_status`/`term_span_offset` fields which only my code writes. So yes: DSH002's run at 15:24 executed the merged scripts including my changes. That's a real (if third-party) end-to-end validation. Nice.
+
+However, there's a risk: DSH002 may still be editing. Also DSH002 might have expected to own those files and may revert my changes. I need to check right before finishing.
+
+Now let me fix my tests. Then generate the evidence.
+
+Also, one thought: should I be worried that DSH002 will run `git`-less "restore" of the files? Nothing I can do; I'll snapshot my verified state into dsh003/after/ and include a patch.
+
+Let me fix the tests now.
+dsh: reasoning:
+Two remaining failures are both about my own documentation mentioning the old function name/`return 0`:
+
+1. `test_helper_has_no_silent_zero_fallback`: asserts `"return 0" not in src` — the helper docstring says the historical bug **`return 0`**. I should assert the *code* has no `return 0` — better assert `"\n    return 0" not in src` or `"        return 0" not in src`. Simplest: assert no `return 0` outside the docstring... Cleaner: change the assertion to check the helper's actual code via `inspect.getsource` of the functions? That's more robust:
+
+```python
+import inspect
+src = inspect.getsource(_chat_span)
+self.assertNotIn("return 0", src.split('"""', 2)[2])   # 去掉模块 docstring 后不应再有 return 0
+```
+`inspect.getsource(_chat_span)` returns the full module source; splitting on `"""` removes the module docstring. That works but is a bit tricky because function docstrings also contain `"""`... The module docstring is the first triple-quoted block. `src.split('"""', 2)` → parts[2] is everything after the module docstring's closing quotes. Function docstrings remain but they don't contain "return 0". Fine. Actually simpler: read the file source and check the module docstring boundaries. Or even simpler: `self.assertNotIn("return 0", src.replace('**`return 0`**', ""))`. Hmm hacky.
+
+I'll use inspect.getsource of the helper and check the *bytecode-free* approach... Actually the cleanest: assert that the helper has no `return 0` statement by inspecting its AST:
+
+```python
+import ast
+tree = ast.parse(src)
+returns = [n for n in ast.walk(tree) if isinstance(n, ast.Return) and isinstance(n.value, ast.Constant) and n.value.value == 0]
+self.assertEqual(returns, [])
+```
+That's precise: no `return 0` AST node anywhere in the module, while the docstring text can mention it. Nice and robust. Same for the scripts: check that neither script contains a `return 0` inside a function named chat_prefix_len — but we already assert `def chat_prefix_len` absent. I can also AST-check the scripts for a function named chat_prefix_len. Let me add an AST-based helper check.
+
+2. `test_scripts_use_shared_helper` failing on `assertNotIn("chat_prefix_len(", src)` — my docstring says `` `chat_prefix_len()` ``. I'll drop that assertion (the `def chat_prefix_len` absence plus AST check is what matters).
+
+Let me rewrite `ScriptWiringTests`:
+
+```python
+class ScriptWiringTests(unittest.TestCase):
+    """两个提取脚本必须共用 helper，且不再有静默 return 0 的旧函数。"""
+
+    def test_scripts_use_shared_helper(self):
+        for name in (...):
+            src = ...
+            self.assertIn("from _chat_span import", src)
+            self.assertIn("resolve_chat_span_or_missing", src)
+            self.assertIn("term_span_status=cs.status", src)
+            self.assertIn("term_span_reason=cs.reason", src)
+            self.assertIn("--strict-term-span", src)
+            tree = ast.parse(src)
+            funcs = {n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
+            self.assertNotIn("chat_prefix_len", funcs)   # 旧函数必须整个消失
+            self.assertNotIn("span0[0] + _off", src)
+
+    def test_no_silent_zero_return_in_chat_span_helper(self):
+        src = (S / "_chat_span.py").read_text(encoding="utf-8")
+        tree = ast.parse(src)
+        zero_returns = [n for n in ast.walk(tree)
+                        if isinstance(n, ast.Return) and isinstance(n.value, ast.Constant)
+                        and n.value.value == 0]
+        self.assertEqual(zero_returns, [], "helper 里不允许出现 return 0")
+        self.assertIn("拒绝假设偏移 0", src)   # 文档里保留了历史 bug 的说明
+```
+
+Wait, an AST Return with value None is `ast.Constant(value=None)`; checking `n.value.value == 0` catches int 0. Good.
+
+Add `import ast` at top.
+
+Let me apply these edits.
+dsh: reasoning:
+All 19 tests pass in 1.7s. Now let me run the existing test suite (tests/test_repair.py) to make sure I haven't broken anything. Note DSH002 may also have modified test_repair.py? Earlier the task said I cannot change tests/test_repair.py; DSH002 might. Let me hash it and run.
+dsh: reasoning:
+Both test files pass. Note: `test_repair.py` includes `test_big_extractor_reports_term_end_not_term_pos` which reads 02_extract_big.py — unaffected.
+
+Now let me update the todo list and write the evidence verification script (full-dataset tokenizer-only verification + real term span evidence + prior artifact comparison).
+
+Design of `results/repair_20260917/dsh003/evidence/verify_0p5b_chat_span.py`:
+
+Usage:
+```
+.venv/bin/python results/repair_20260917/dsh003/evidence/verify_0p5b_chat_span.py \
+  --model models/Qwen2.5-0.5B-Instruct \
+  --dataset data/processed/dataset.jsonl \
+  --json results/repair_20260917/dsh003/evidence/chat_span_verification.json
+```
+Outputs a table of ≥2 real records' actual spans and a full-dataset equivalence check.
+
+Checks:
+1. For all 1717 records (0.5B-Instruct tokenizer):
+   - inner_ids = tokenize chat_prompt
+   - chat_ids = apply_chat_template
+   - occurrences of inner_ids in chat_ids: record histogram; require exactly 1 per record.
+   - span0 = find_term_span; require not None.
+   - cs = resolve_chat_span_or_missing(...); require ok.
+   - old = old first-match offset; require cs.offset == old (offset unchanged for existing normal inputs).
+   - record min/max offset; verify offset equals the length of the prefix, and span decode contains term.
+   - count multi-token spans.
+2. Negative control on *real* chat ids (not just synthetic): construct adversarial inputs to prove fail-closed on real sequences:
+   - no-match: append an extra sentinel token? Hmm — we need a case where the helper fails. E.g. take chat_ids and mutate one inner token (change first inner token id to a different id) → the exact inner sequence no longer matches uniquely → status no_match. This simulates tokenizer drift.
+   - multiple matches: build chat_ids = inner + [eos] + inner (a synthetic sequence, but using real inner ids of a real record) → status multiple_matches. This is a real-token-id sequence (not valid chat template, but the check is about the algorithm).
+   - span out of range: pass span0 shifted beyond. Use a real record with span0=(end, end) but chat_ids truncated to length end? E.g. pass a truncated chat sequence → range failure. Let me do: take chat_ids[:span0[1]] (drop last tokens) so the shifted span's end is out of range... careful the inner match then likely fails first (no_match). Instead call `shift_span(span0, offset, chat_len=span0[1]+offset)` directly → out of range. That's a direct unit-level check on the real numbers, fine.
+3. Prior artifact comparison: DSH001 smoke artifact (8 rows) — new helper span == recorded term_start/term_end, prompt_len equal. Also DSH002 smoke artifact (8 rows, produced at 15:24 with the merged code) — verify term_span_status=ok and term_span_offset=24 and spans equal to DSH001's. Careful: DSH002's artifact might change while I run; treat as observed evidence with hash. Hmm, since DSH002 is an active writer, maybe don't depend on its file in my evidence script; I can mention it in the report with a hash. But including an optional check "if file exists" is fine; if it changes under me, re-run. Let me include only the DSH001 artifact (stable, old code) in the script and handle DSH002's in the report.
+4. Also verify 1.5B-Instruct tokenizer for extra coverage? The task asks for 0.5B-Instruct at minimum. Hmm, the prior artifact was produced with the 0.5B-Instruct model (log says models/Qwen2.5-0.5B-Instruct). So 0.5B suffices for artifact comparison. I could add other tokenizers as an optional extra with `--extra-models`. Earlier I already checked 5 tokenizers ad hoc; let me include an optional loop over Qwen 1.5B/7B/14B-Instruct + Llama-3.2-1B-Instruct tokenizers as a secondary table in the JSON (uniqueness + expect check). That strengthens the evidence that the fix won't break other model runs. It's tokenizer-only and takes ~30s. Let me include with a flag `--extra-models` default list, but skip gracefully if load fails (e.g. InternLM needs trust_remote_code → skip; don't include it). Actually, to keep runtime moderate, include the 4 extra models but only check a sample? Full 1717 × 4 was ~40s earlier. Acceptable for an evidence script. I'll include full and print timing.
+
+Exit code: 0 if all required checks pass; 1 if any fails. Print a summary.
+
+The script imports from scripts/ (`_chat_span`, `_terms_util`, `prompts`). It should insert the scripts path.
+
+Record output JSON:
+```json
+{
+  "generated_at": "...",
+  "model": "...",
+  "dataset": "...", "dataset_sha256": "...",
+  "n_records": 1717,
+  "occurrence_histogram": {"1": 1717},
+  "span0_found": 1717,
+  "resolve_status_counts": {"ok": 1717},
+  "offset_min": 24, "offset_max": 24,
+  "offset_equals_old_first_match": 1717,
+  "span_decode_contains_term": 1717,
+  "multi_token_spans": 772,
+  "actually_verified_records": [ {term, condition, prompt_len, offset, span, span_tokens_decoded, term, ...}, ... ],
+  "negative_controls": {...},
+  "prior_artifact": {...},
+  "extra_tokenizers": {...},
+  "checks": {"all": true, ...}
+}
+```
+
+The "actual term token span" evidence for ≥2 records: include the token ids and decoded pieces at the span, e.g.:
+```
+{"term":"ace","condition":"cond0_noctx","prompt_len":125,"offset":24,"term_span":[116,116],
+ "span_token_ids":[3546],"span_decoded":"ace","text_span_inner":[92,92]}
+```
+Let me also record for each picked record: `inner_ids_len`, `occurrences` etc.
+
+Also the report should include exact commands and exit codes.
+
+Let me now write this evidence script. Keep it clean, ~200 lines.
+
+One important detail: the script must not modify the dataset or results baseline. It only reads. Output JSON into dsh003/evidence.
+
+Let me write it.
+
+Also note: the `models/Qwen2.5-0.5B-Instruct` is a symlink; `AutoTokenizer.from_pretrained` works. I'll use `resolve_model_path` from `_readout` for consistency with the extractor? `_readout.resolve_model_path` handles cache layout. Yes, use it.
+
+Another detail: `apply_chat_template` returns BatchEncoding; list() it.
+
+Let me write the script now.
+dsh: reasoning:
+Wait, there's an issue with `negative_controls` #1: `chat_ids.index(inner_ids[0])` finds the first occurrence of the first inner token, which may be in the prefix (e.g. token id of the first content token might also appear in the system prompt). That would mutate a prefix token rather than an inner token, and the inner sequence might still match → status ok → control fails. Better: use the known unique offset: `start = old_first_match_offset(inner_ids, chat_ids)`, and mutate `chat_ids[start]`. But `chat_ids[start]` is inner_ids[0]; changing it to a different id guarantees the match at that position is broken, and since there was only one occurrence, no match remains. But could the mutated value create a *new* accidental occurrence elsewhere? Extremely unlikely, and the check asserts status == no_match; if it weren't, the check would fail loudly and I'd investigate.
+
+Let me fix: `start = old_first_match_offset(inner_ids, chat_ids)` (which equals the verified offset for record 0). Also ensure the mutated id differs from the original: `(inner_ids[0] + 1) % ...` — careful: `(x+1) % (max(chat)+2)` could theoretically equal x? No, +1 mod larger number never equals x. Fine.
+
+Second issue: `negative_controls` #3 uses `shift_span(span0, cs.offset, span0[1] + cs.offset)`: chat_len = span0[1]+offset, and shifted end = span0[1]+offset → `end < chat_len` fails → out of range ✓.
+
+Third: `required_ok` uses `all("failures" not in v or not v.get("failures") for v in extra.values())` — my extra dict has "failures" key always. OK.
+
+Also `check_records` `offset_min` could be None if no records; fine with limit>0.
+
+Another issue: in `check_records`, `stats["n_records"]` is only incremented for ok records (after the `continue`). But `main["n_records"]` should equal the number of checked records for the required checks (`span0_found == n_records`). If a record fails, n_records won't count it, and `occurrence_histogram` still counts it → the check `set(occurrence_histogram) == {"1"}` would catch non-unique, but a failed record with unique occurrence would make status_counts contain a non-ok status (caught) or a range failure (caught by span_in_range count vs n_records). Hmm, but "n_records" semantics should be "records checked". Let me rename: count total checked as `n_checked` and ok as `n_ok`. Simpler: increment `n_records` at the start of the loop, and use `n_records` as total; failures counted separately. Then required checks: `span0_found == n_records`, `status_counts == {"ok": n_records}`, `offset_equals_old_first_match == n_records`, `span_in_range == n_records`, `span_decode_contains_term == n_records`, `not failures`. Let me restructure:
+
+```python
+for rec in picked:
+    stats["n_records"] += 1
+    ...
+```
+And keep `stats["records"]` only for ok records (used for picks); failures go to `failures`.
+
+Let me fix these two things.
+
+Also `check_records` prints `main['n_records']` = total. Good.
+
+One more: `picks` uses `main["records"][0]` — the first record; and the first multi-token one. But if record 0 fails, records list starts from the first ok record. Fine.
+
+Let me edit the file.
+dsh: reasoning:
+Now also fix `check_records` to add failure detail for the old-match mismatch and decoded mismatch — currently `stats["failures"].append({**detail, ...})` — but those records don't `continue`; they get appended to failures AND records. Hmm: for the old-match mismatch, I append to failures but still add to records and count. That's intentional: a mismatch in old-vs-new offset should count as failure. But there's a subtle bug: if `cs.offset != old`, I append an *additional* failure with `old_first_match_offset` — fine.
+
+But note: when `cs.ok` is false, I `continue` before appending to `records`. Fine.
+
+Now, `required_ok` checks `not main["failures"]` — good.
+
+Let me also double check `build_report`'s required check for `span0_found == n_records`: yes.
+
+Now run the evidence script with `--limit` small first for a smoke test, then full. Note: it runs tokenizers for extra models; the 14B tokenizer load is fine.
+
+Let me smoke test with --limit 8 --no-extra first.
+dsh: reasoning:
+The smoke test works. But note: with `--limit 8`, the "≥2 real records" printed only 1 record because the first 8 records are all single-token spans (ace conditions) — `picks` found no multi-token among them. The requirement says verify at least 2 real frozen inputs; the picks list should ensure at least 2 entries even if no multi-token. Let me fix `picks`:
+
+```python
+picks = main["records"][:1]
+multi = [d for d in main["records"] if d["span"][1] > d["span"][0]][:1]
+for d in multi:
+    if d not in picks: picks.append(d)
+if len(picks) < 2:
+    picks += [d for d in main["records"] if d not in picks][:2 - len(picks)]
+```
+So for full run, picks = [record0, first multi-token] (2 records). With --limit 8, picks = [rec0, rec1] (2 records).
+
+Also print all picks (not just picks[:2]) — but keep to 2 for the report. Actually print all picks (which is ≤2-3). Let me implement the fallback and print `picks[:2]`.
+
+Also note for the full run the first multi-token record could be record 1? Let's see: records ordered by term alphabetically then conditions; "aggro" might have multi-token spans. Fine.
+
+Let me update.
+dsh: reasoning:
+Now run the full verification (all 1717 records, with extra tokenizers), saving JSON and log. This takes maybe 1-3 minutes. Let me run it in the background and continue with other work (unified diff, after snapshot, report skeleton) while it runs.
+
+Actually the tool call may take a while; use run_in_background: true and redirect output to a log file. Then continue with diff/report.
+
+Command:
+```
+cd /workspace/term-sense-interp && .venv/bin/python results/repair_20260917/dsh003/evidence/verify_0p5b_chat_span.py --json results/repair_20260917/dsh003/evidence/chat_span_verification.json > results/repair_20260917/dsh003/logs/03_verify_tokenizer.log 2>&1; echo "EXIT=$?" >> log
+```
+Note: I want the exit code recorded in the log. Use a wrapper: `(...; echo EXIT=$?) > log 2>&1`.
+
+Let me start it in background.
+
+Meanwhile:
+1. Save tests logs (rerun tests with tee to log).
+2. Generate after snapshots + unified diffs.
+3. Check concurrent file state again.
+
+Careful about writing `after/` snapshots: if DSH002 keeps editing, snapshots taken now may become stale. I'll take them at the end too. For the diff, I'll generate now and re-generate at the very end if hashes changed.
+
+Let me start the background verification now.
+dsh: reasoning:
+While that runs, let me save test logs and generate diffs. Note test run doesn't need models (fast).
+
+Let me run both test files and tee logs.
+dsh: reasoning:
+The instruct files' mtimes haven't changed since 15:23/15:24 — DSH002 hasn't touched them since. Good; but I'll re-check at the end.
+
+Now generate:
+- `after/` snapshots of the two scripts (the verified merged state) + hashes.
+- Unified diff before → after (full), and a hunk-attribution document.
+
+For hunk attribution, let me look at the full diff and split hunks manually. DSH002's hunks involve `_lens` import, `lens = make_lens_hf(model)`, `lens_error` computations, `output_hidden_states=True` / hook, `lens_error=lens_error` fields. My hunks: docstring, `_chat_span` import + removal of chat_prefix_len, `--strict-term-span`, probe offset print, loop span resolution, term_span_* fields, final status print.
+
+Some hunks are adjacent/merged (e.g. the import hunk contains both my `_chat_span` import and DSH002's `_lens` import). So a clean split isn't possible without rewriting. I'll produce a single `scripts.unified.diff` (before → after) and annotate in the README/report which changes are DSH003's and which are DSH002's concurrent lens self-check. Plus I'll produce a separate `dsh003_chat_span_changes.md` listing my exact changes by function/region with code snippets, so it's clear.
+
+Actually, better: I can produce a "chat-span-only" diff by creating a temporary reconstructed file = after file with DSH002's specific lines removed. Hmm, fragile. Alternative: create the diff between the *before* file and a hypothetical "before + my changes only" — I can reconstruct that by applying the inverse of DSH002's changes to the current file. DSH002's changes are identifiable but intertwined. I'll skip it; the annotation approach plus the helper/tests (which are entirely mine) is clear.
+
+Let me generate the diffs now. Use `diff -u --label a/scripts/... --label b/scripts/...`.
+
+Also save `after/` snapshots.
+
+Then write README.md for dsh003 and review/DSH-REPORT-003.md.
+
+Let me first check the background job status.
+dsh: reasoning:
+The background verification finished. Let me read the log.
+dsh: reasoning:
+Excellent. Full verification passed:
+- 1717/1717 records: unique occurrence, ok status, offset 24 (Qwen), identical to old first-match offsets, span in range, decode contains term, 772 multi-token spans.
+- Real evidence: ace/cond0 (single token) and aggro/cond0 (2 tokens: [15718, 299] → 'aggro').
+- Negative controls fail closed.
+- Prior artifact 8/8 identical.
+- Extra tokenizers: Qwen 1.5B/7B/14B → offset 24; Llama-3.2-1B-Instruct → offset 30; all unique/ok/equal.
+
+Total runtime was fast (0.9s main + extra tokenizers + loads ≈ maybe 30s).
+
+Now the "verify offsets unchanged" evidence is strong. Note the evidence script's `check_records` has a subtle flaw: if cs.offset != old, I append a failure but the counter `offset_equals_old_first_match` stays lower → required check catches it. Good.
+
+Now let me generate the unified diffs. Then write the README and the report.
+
+Diff files:
+- `diff/scripts.unified.diff` — both instruct scripts before→after.
+- `diff/new_files.unified.diff` — new files (helper + tests) vs /dev/null. Use `diff -u /dev/null file` with labels.
+- `diff/diff_sha256.txt`.
+
+Let me also verify which parts of the current scripts are DSH002's vs mine, so I can annotate. Let me view the full diff of the instruct scripts.
+dsh: reasoning:
+The diff is clean and clearly shows both sets of changes. The DSH002 lens hunks are:
+- `+from _lens import check_lens_logits, make_lens_hf`
+- `+    lens = make_lens_hf(model)`
+- `+out = model(ids_t, output_hidden_states=True)` + lens_error block
+- `+lens_error=lens_error,`
+
+Everything else is mine.
+
+Let me check the big script diff too (quickly) and then create the combined diff + sha256.
+
+Then write:
+1. `results/repair_20260917/dsh003/README.md` — deliverable index, commands, results, boundaries, concurrency note.
+2. `review/DSH-REPORT-003.md` — the report (in Chinese, following DSH-REPORT-001 style). Let me read DSH-REPORT-001.md's structure briefly to match conventions (headings, section names).
+
+Let me read a portion of DSH-REPORT-001.md.
+dsh: reasoning:
+Good — I understand the report style. Let me now write the report and README.
+
+But first, let me handle a few remaining verification items:
+
+1. **Syntax/compile check for all modified/new files** — done for the 3 python files; also the evidence script compiles (it ran).
+
+2. **argparse sanity**: verify both scripts accept `--strict-term-span` and that `--help` works without loading models (argparse handles it before model load). `python scripts/02_extract_instruct.py --help` → exit 0 (it imports torch/transformers, which is fine, no model load). Let me run both `--help` and capture exit codes as evidence. This also proves the scripts still import correctly with the helper.
+
+3. **A true "fail closed" end-to-end check**: Can I demonstrate the script behavior when verification fails, without loading a model? Not easily end-to-end (model loads before the loop). But the helper + tests cover it; plus the negative controls use real token sequences. Good enough.
+
+Hmm, actually there's a way: use a tiny fake dataset + the 0.5B model? That loads the model (0.5B, allowed — DSH001 did smoke tests with it; task says don't run 14B, don't download). But the task says "不必再次加载模型" (no need), not "must not". DSH002 already ran the merged scripts end-to-end (evidence artifact). I don't need to load a model. But a fail-closed end-to-end demonstration would be nice... I could run the script with a synthetic dataset that triggers a failure? To trigger a failure, I'd need the inner sequence not to match — impossible with a normal tokenizer. Could I monkeypatch? Not worth it. The unit + real-token-sequence negative controls + DSH002's smoke run are sufficient.
+
+Actually, wait. There IS a way to test the *strict* fail-closed path end-to-end without a model run: import the script module and call... no, `main()` loads the model. Skip.
+
+4. **Check the "existing normal inputs don't change offsets"** — done (1717/1717 + 8/8 prior artifact).
+
+5. **Check no other files modified by me**: I'll produce a list of every file I created/modified. Let me verify against mtimes: my files are scripts/_chat_span.py, scripts/02_extract_instruct.py, scripts/02_extract_instruct_big.py, tests/test_chat_position.py, plus results/repair_20260917/dsh003/**. Nothing else. I should verify I didn't accidentally touch data/models/results baseline. Let me run a `find -newermt` check for files modified in the last hour excluding my scope and DSH002's known outputs, to be sure (DSH002's files will show up but that's expected).
+
+6. **Round-start / round-end hashes** for protected files: data/processed/dataset.jsonl, data/raw/gaming_polysemy_terms.json, results/baseline historical files, tests/test_repair.py, scripts 23-27, docs. But DSH002 is actively modifying 23-27 and docs, so hashes for those will differ from a "round start" snapshot if taken now vs later; I can't attribute. What I CAN do:
+   - Hash the protected data files now and at the end (must be unchanged by me).
+   - Hash tests/test_repair.py now and at the end (must be unchanged by me; DSH002 shouldn't touch it either).
+   - Note in the report that scripts 23–27 / docs are being edited concurrently by DSH002 and are therefore not claimed as unchanged, but I have not touched them; my diff set is limited to the 4 files.
+   - The unified diff files themselves constitute proof of my file set.
+
+Let me create `evidence/hashes_round_start.txt` (now) and `hashes_round_end.txt` (at the end) for: data files, test_repair.py, _terms_util.py, prompts.py, _readout.py, _run_guard.py, and the historical baseline artifacts I compared against (dsh001 smoke files). Also list my 4 files.
+
+Note: "round start" is a bit late now (I already modified files), but I have the before-copies with their original hashes. I'll record data hashes now (unchanged since session start presumably) and note the timestamps. For the two instruct scripts, the round-start hashes are in before/before_sha256.txt.
+
+7. Also: mtime check that I didn't modify data/results baseline. The dsh001 artifact is read-only by me.
+
+Let me do these checks now, then write the README/report.
+
+Also: should I add the DSH002 smoke artifact cross-check into my evidence script? I'd rather mention it in the report as an observed concurrent end-to-end run with hashes. Let me capture its hash + rows now for the report. But careful: it may still be rewritten by DSH002. I'll record the hash and note the timestamp.
+
+Let me gather all this evidence.
+dsh: reasoning:
+All good. Now let me capture the DSH002 smoke artifact details for cross-reference in the report (hash, timestamp, fields).
+
+Then write the README and report.
+
+Let me get the DSH002 smoke rows summary + hash.
+dsh: reasoning:
+Now write the deliverables. Let me write `results/repair_20260917/dsh003/README.md` first, then `review/DSH-REPORT-003.md`.
+
+README content:
+- Purpose, scope/boundaries (files touched).
+- Deliverables index.
+- Exact commands + exit codes.
+- Key results table.
+- **Concurrency note** about DSH002 editing the same two files (timeline + evidence) and what it means for the diff (includes DSH002's lens hunks).
+- Reproduce instructions.
+
+DSH-REPORT-003.md content (following the DSH-REPORT-001 style):
+- Header with task, executor, date, one-line conclusion.
+- 一、完成项对照 table.
+- 二、问题与根因.
+- 三、修复方案（helper 判据 + 两脚本接线 + 缺失标记字段 + strict 模式）.
+- 四、测试（5 类合成用例 + source wiring + 真实 tokenizer）与退出码.
+- 五、真实冻结输入验证结果（0.5B-Instruct，1717 条 + 2 条明细 + 负向控制 + 旧产物 8/8）.
+- 六、额外 tokenizer 抽查.
+- 七、边界与并发说明（DSH002 同时改了这两个文件；我的 diff 含其 lens hunks；文件哈希列出）.
+- 八、未做/限制.
+- 九、证据路径索引 + 命令.
+- 十、下一轮建议.
+
+I need the exact numbers:
+- tests: 19 new tests, 0 fail; 20 existing tests, 0 fail.
+- full dataset: 1717/1717 unique; status ok 1717; offset 24 for Qwen 0.5B; 772 multi-token spans; old-first-match equal 1717/1717; decode contains term 1717/1717; span in range 1717/1717.
+- evidence records: ace/cond0_noctx: inner [92,92] → [578] 'ace'; chat [116,116]; aggro/cond0_noctx: inner [92,93] → [15718,299] 'aggro'; chat [116,117].
+- negative controls: no_match, multiple_matches, span_out_of_range, strict raises → all fail closed.
+- prior artifact: 8/8 equal.
+- extra tokenizers: Qwen 1.5B/7B/14B offset 24, Llama-3.2-1B-Instruct offset 30; all 1717 ok.
+- hashes: before/after for the 4 files.
+
+Let me also include the exact file hashes:
+before:
+- 02_extract_instruct.py 7cbf386e... (before)
+- 02_extract_instruct_big.py 929964ab...
+after:
+- 02_extract_instruct.py cf9df8d8f0b94d56e491a03351ee43f8aea020e020f6dfc2b1089c11620a7f7e
+- 02_extract_instruct_big.py 61b8bcd943b3b3f1c97734b9859b1c5a36c9a535094220d92d09c33b11b1a774
+- _chat_span.py 1fc69db95133fc2c9f530513738b44b5c6d9b7b279e091fd8a99d5cf5efbf82b
+- test_chat_position.py d6c9c0fbc5c4c5da290e71855204eeeb82a680ff28afb7d06ccd1932cd0bdcb2
+
+Also note: my py_compile created `__pycache__` files (scripts/__pycache__, tests/__pycache__). These are byproducts, fine (project already has __pycache__).
+
+Wait — one more important detail: I ran `py_compile` on `results/.../verify_0p5b_chat_span.py`, which creates `__pycache__` in that evidence dir. Minor; could clean up. Let me remove `results/repair_20260917/dsh003/evidence/__pycache__` to keep evidence clean (it's my own dir). Also tests/__pycache__ existed before.
+
+Let me also double check no other files were modified by me. I'll do a final check of mtimes of my session files.
+
+One more consideration for the report: "检查修复后的脚本对已有正常输入不会改变偏移值" — I verified via tokenizer recomputation (1717/1717 identical to old first-match) and against DSH001's recorded artifact (8/8 identical term_start/term_end). Note that the old function's *return* value is only equal because every record had exactly one match; the fix preserves those values and fails closed otherwise.
+
+Let me write the README now.
+dsh: reasoning:
+Now write `review/DSH-REPORT-003.md`. Note DSH-REPORT-002.md doesn't exist yet (DSH002 may write it). I write DSH-REPORT-003.md as instructed.
+
+Before that, let me finalize evidence: hashes_round_end.txt, diff_sha256.txt, and cleanup the pycache in evidence. Also need to double-check current file hashes are unchanged (no further DSH002 writes) right before writing the report's hash values — I'll do a final check after writing the report, and update if needed.
+
+Let me create diff_sha256.txt and hashes_round_end.txt now.
+dsh: reasoning:
+Interesting: `tests/test_repair.py` changed during my session (hash a254ecbd → 90275c02). That's DSH002 modifying it (I did not touch it — my task forbids it). Note: I ran test_repair.py at 15:25 with the a254ecbd version... and it passed. Now it's a new version. Let me check whether the new version still passes (with my changes) — it may have added tests referencing things. Let me diff? I can't diff against a copy (I don't have the old copy... wait, DSH001 saved `tests_before_dsh001`). Anyway, DSH002 changed it.
+
+Important: I must not touch it. But I should re-run the existing tests now to make sure the current version passes with my changes, and report that the file changed concurrently. Let me re-run test_repair.py now and record the new hash + result. If a failure appears due to DSH002 edits, that's their in-progress state; I should note it.
+
+Let me look at what changed — read the current test_repair.py to see if it has new tests relevant to my work (e.g. it might now reference `_chat_span` or `term_span_status`!). If DSH002 added tests expecting certain behavior, my implementation must satisfy them. Let me check.
+
+Note: the round-end hash check will show this difference; I'll document it as DSH002's concurrent edit (with the observed mtime), not mine. Let me get mtimes.
+
+Let me re-run the tests and inspect.
+dsh: reasoning:
+Whoa — the failure output shows test_repair.py's `AnalysisTests` (or similar) now contains a test asserting `'"key_set_equal": True'` is NOT in the source of `25_dsh_compare_extract.py`... and it found it in the source. Wait, look at the assertion: `AssertionError: '"key_set_equal": True' unexpectedly found in '#!/usr/bin/env python...` — testing source text of scripts/25_dsh_compare_extract.py. So DSH002 added a source-level test that checks 25_dsh_compare_extract.py doesn't hardcode `"key_set_equal": True`. But the file on disk (which DSH002 is editing) still contains that string — because DSH002 is mid-edit: it updated test_repair.py first, and hasn't finished updating 25_dsh_compare_extract.py.
+
+Wait, but earlier (15:25) when I ran test_repair.py it passed 20 tests. Now it has 26 tests and 1 fails because 25_dsh_compare_extract.py hasn't been updated yet (or is being updated right now).
+
+Hmm, but hold on. The failure output quotes the *new* 25_dsh_compare_extract.py content... Actually no. The AssertionError message contains the source text passed to assertNotIn. It shows the NEW 25_dsh_compare_extract.py source (with the DSH002 header "⚠️ **DSH 002 修正**" and dynamic key_set_equal). Hmm, wait, that means the file DOES contain the new content, and the assertion `assertNotIn('"key_set_equal": True', src)` found `'"key_set_equal": True'` somewhere in it. Let me look: in the new source there is:
+
+```python
+"n_units": len(a), "key_set_equal": set(a) == set(b), "atol": args.atol,
+```
+
+Hmm, that's `"key_set_equal": set(a) == set(b)` — not `"key_set_equal": True`. But the docstring at the top says:
+
+```
+⚠️ **DSH 002 修正**：上一版无论差多大都返回 0，报告里还写死了
+`"key_set_equal": True`，等于"只打印 PASS"。现在：
+```
+
+There it is! The docstring mentions `"key_set_equal": True` and the test asserts that exact string is absent from the file. So DSH002's own docstring trips its own new test. This is a bug in DSH002's concurrently-updated test (mid-flight). Not my file, not my task.
+
+This confirms: DSH002 is actively working and currently has a red test suite. I must not touch tests/test_repair.py or 25_dsh_compare_extract.py (both DSH002's files).
+
+But note the task-003 completion criteria: I shouldn't be blocked by DSH002's in-flight state. My report should:
+- Record that tests/test_repair.py was modified concurrently by DSH002 during my session (hash a254ecbd → 90275c02), and that at my check time its suite had 1 failure which is unrelated to my changes (it's a source-text assertion in DSH002's new test about 25_dsh_compare_extract.py).
+- Provide the result of my own test file (19/19 pass) and of test_repair.py as it was when I ran it the first time (20/20 pass at 15:25 with the then-current version).
+
+Hmm, hold on. Maybe I should wait a bit and re-run, since DSH002 may fix it. But I can't wait indefinitely. I'll re-check at the end and report the state at that moment.
+
+Actually, let me look closer at whether the failure is truly unrelated to my changes: the failing test reads `scripts/25_dsh_compare_extract.py` source. My changes don't touch that file. So yes, unrelated.
+
+Let me also verify the current test_repair.py tests related to my scripts (`test_big_extractor_reports_term_end_not_term_pos` etc.) pass — the suite ran 26 tests with only 1 failure, so the rest pass.
+
+Let me capture the current test_repair failure details to a log with the exact test name and exit code, for honest reporting. I already have the output but not saved to a file. Let me re-run with output to a log file `logs/02b_existing_tests_concurrent_update.log` and extract the failing test name.
+
+Wait, actually, I need to be careful: my earlier `logs/02_existing_tests.log` says 20 tests, OK, from the pre-DSH002 version. I'll keep it (that was the state when I ran it, but the file then changed). I'll add a new log capturing the concurrent state.
+
+Let me run and save.
+dsh: reasoning:
+Interesting: the `TEST_REPAIR_EXIT=0` shown is the exit of the `grep` pipeline, not of unittest — my `${PIPESTATUS[0]}` inside the subshell after `grep` gives grep's status? Actually `PIPESTATUS[0]` refers to the first command in the *last* pipeline, which is `.venv/bin/python -m unittest ...` — hmm, but the pipeline is `python ... | grep ... | head`, so PIPESTATUS[0] should be python's exit. It says 0... but wait, the test output shown is truncated by `head -20`, which may cause SIGPIPE... The listed tests show 20 lines; the run has 26 tests, so the tail (including the failure and "Ran 26 tests") was cut by head. And PIPESTATUS[0] = 0?? That can't be right if it failed... unless the test suite now PASSES.
+
+Notice: test_repair.py hash changed again (90275c02 → 9481133e) and it now includes `DSH002Tests` including `test_instruct_extractors_write_lens_error` (passing) and presumably a test about `key_set_equal` that now passes because DSH002 updated 25_dsh_compare_extract.py? But the hash of 25_dsh_compare_extract.py is still 379343db — the same as at round start! Hmm, so it wasn't updated. Wait, earlier the failure message showed the NEW 25 content... that means the file WAS updated before my earlier run, and now it's... the old hash? Let me re-check: at round start hash was 379343db. Now it's 379343db — same. But the failure output showed new content with `problems` list, `--strict`, etc. That's inconsistent...
+
+Hmm, unless `ls -la` shows mtime 15:25 for 25_dsh_compare_extract.py — wait it says scripts/25 mtime 15:25 but hash 379343db equals the round-start hash at 15:26. That would mean the file content at 15:26 (round start) was the NEW version already! Let me check: I recorded hashes_round_start.txt at 15:26:27; the 25_dsh_compare_extract.py hash there is 379343dbc... And the earlier read of 25_dsh_compare_extract.py (in my recon at ~15:20) showed the OLD version (131 lines, no `--strict`). Hmm, and the first test_repair run at 15:25 passed 20 tests. Then at 15:26 the new test_repair (26 tests) failed on `"key_set_equal": True` in the source of 25... but if 25's content already had the new version (with the docstring mentioning the string), the assertion fails — consistent!
+
+So timeline: DSH002 updated 25_dsh_compare_extract.py at ~15:25-15:26 (new content, hash 379343db at 15:26:27), then added tests in test_repair.py that tripped on its own docstring. Now test_repair.py was updated again (9481133e at 15:26) — presumably fixing the assertion (e.g. checking the config line rather than the docstring). And now the suite passes (exit 0 within the head-truncated pipeline; but I should verify properly without head truncation).
+
+Let me re-run test_repair.py cleanly and save the log with the real exit code.
+dsh: reasoning:
+Now the concurrently-updated test_repair.py (26 tests) passes fully. DSH002 apparently fixed the assertion by the time I re-ran.
+
+So the current state: test_repair.py 26/26 OK. My new test file 19/19 OK. 
+
+Important: does the current test_repair.py contain tests that touch my files? Yes: `test_instruct_extractors_write_lens_error` (DSH002) — passes. Let me grep the new test_repair.py for any assertion about chat_prefix_len / term_span etc. Earlier grep showed no matches for chat_span/term_span/chat_prefix. Good — DSH002's tests don't conflict with mine.
+
+Let me now record final hashes and check whether DSH002 modified the instruct scripts again since my after-snapshot (hashes: instruct cf9df8d8, big 61b8bcd9). Let me check now.
+
+Also, given DSH002 is actively editing, I should re-run my tests at the very end against the current file state and re-snapshot if hashes changed. Let me check.
+dsh: reasoning:
+All stable and matching snapshots.
+
+Now update `hashes_round_end.txt` (test_repair.py hash changed due to DSH002) — it already recorded the 15:26 value? I generated it at ~15:27; it showed test_repair 90275c02 in the diff. Now it's 9481133e. The round-end file is a snapshot; I'll regenerate it at the very end and note concurrent edits in a separate evidence note (e.g. `evidence/concurrent_writes_note.md`).
+
+Let me create the concurrency note file documenting observed changes by other DSH during my session:
+- scripts/02_extract_instruct.py & big: lens self-check hunks added by DSH002 at ~15:23-15:24 (after my before-copy at 15:22).
+- scripts/25_dsh_compare_extract.py: rewritten by DSH002 at ~15:25.
+- tests/test_repair.py: updated twice (a254ecbd → 90275c02 → 9481133e) by DSH002 around 15:26.
+- results/baseline/dsh002_smoke_*.jsonl: DSH002 smoke run 15:24.
+- scripts/28_dsh_verify_claims.py, scripts/29_dsh_verify_round.py: created by DSH002.
+- notes/16, review/DSH-RUN-002.log etc.
+
+I'll note these are NOT my changes, recorded for attribution.
+
+Also record the DSH002 smoke artifacts cross-check (with hashes) as supporting evidence that the merged scripts ran end-to-end and produced `term_span_status=ok`, `term_span_offset=24`, spans equal to the old artifact.
+
+Wait — I should double check the DSH002 smoke artifacts' spans equal the DSH001 artifact spans: DSH001 ace rows: 116,126,128,138,129,129,151,151. Let me compare quickly for the report. Let me run a comparison and save it as evidence JSON.
+
+Then write the report.
+
+Let me do the cross-check + concurrency note now.
+dsh: reasoning:
+Now write the concurrency note and then the report. Let me write the concurrency note quickly.
+dsh: reasoning:
+Now write `review/DSH-REPORT-003.md`. Comprehensive but concise, following the DSH-REPORT-001 style, in Chinese. Include:
+
+Header with task, executor, date, conclusion.
+Sections:
+1. 完成项对照 (table: task items → status → evidence)
+2. 问题与根因 (the silent return 0; why offsets matter; impact scope)
+3. 修复方案 (helper API; two modes; new row fields; strict flag)
+4. 测试 (19 tests list categories; 5 required synthetic cases; source wiring; real tokenizer; exit codes)
+5. 真实冻结输入验证 (1717 table; 2 records detail; negative controls; prior artifact 8/8; extra tokenizers)
+6. 边界与并发 (only 4 files; DSH002 concurrent changes; hashes)
+7. 限制与未做 (no model load; the fix doesn't retro-repair already-written rows without the status fields — old rows were correct only where chat_prefix_len found a match; note the audit consequence: old instruct outputs can't be distinguished; recommend new tag rerun or verify with evidence script; no 14B; the helper's expect_forms is optional)
+8. 证据路径索引 + commands + exit codes
+9. 下一轮建议
+
+Important honesty points:
+- This fix does not change any numeric readouts for the frozen dataset + the 4 local instruct tokenizers tested; it only prevents future silent wrong offsets.
+- Historic instruct outputs were produced with the buggy function; for the tested tokenizers all 1717 records had exactly one match, so the old offsets were the same as verified ones — but that's only proven for these tokenizers/prompts. If a future tokenizer/template breaks the assumption, the new code stops rather than writing wrong data.
+- DSH002's lens changes are in the same files; attribution.
+- Tests/test_repair.py changed under me; I did not modify it; final run 26/26 OK.
+- The evidence script lives in results dir (not scripts/) — explain why (file-scope restriction).
+
+Let me also mention the exact new fields:
+`term_span_status`, `term_span_reason`, `term_span_offset`.
+
+And the exit codes:
+- new tests 19 OK exit 0 (log 01)
+- existing tests 20 OK exit 0 at 15:25 (log 02, pre-DSH002 edit) and 26 OK exit 0 after DSH002 updated it (log 02b)
+- verify script exit 0 (log 03)
+- py_compile exit 0; --help exit 0 both scripts
+
+Let me get exact test log timestamps? Not necessary.
+
+Also mention that `term_start/term_end/margin_term` are null when status != ok and the reason field carries the message; and that the run prints a warning with counts.
+
+Also note the audit script 25 only counts nonnull for term_start/term_end; if a future run has missing spans, the audit table will show the nonnull gap (visible, not silent).
+
+Let me write it.
+dsh: reasoning:
+Now final steps:
+1. Re-run all tests + verification one final time against the current files (to ensure nothing changed under me), regenerate round-end hashes, and re-check the instruct scripts' hashes.
+2. Update README/report if hashes changed.
+3. Make sure the `dsh003` dir has no stray files, and pycache is cleaned.
+
+Also I should double check my README references `hashes_round_end.txt` — fine.
+
+One thing: my report says "log 02b ... 26 项，exit 0". That's accurate now. Also mentions test_repair hashes; fine.
+
+Let me also double check the DSH-RUN-003.log is being written by the harness (not my concern).
+
+Let me run the final verification pass:
+- hashes of my 4 files (must equal after/).
+- run new tests + existing tests again.
+- re-run evidence script? It takes ~40s; the inputs (dataset, tokenizers, scripts) are unchanged since the last run except DSH002 stuff. The evidence script imports `_chat_span` and `prompts`, not the instruct scripts, so DSH002 changes don't affect it. But re-running gives a final clean log with the current state. Let me re-run it to be safe (background? it's ~40s, just run in foreground with a generous timeout).
+
+Actually, let me consider: the evidence JSON includes `dataset_sha256` and per-record details; re-running yields identical results. The only change could be if DSH002 touched prompts.py or _terms_util.py — round-end hashes will tell. Let me first check those hashes.
+
+Let me run the final checks.
+dsh: reasoning:
+Only tests/test_repair.py changed (DSH002's edit), as documented. Data files, prompts.py, _terms_util.py, _readout.py, _run_guard.py, 23-27 scripts, and the dsh001 artifacts all unchanged. Good.
+
+Wait — 25_dsh_compare_extract.py is now the DSH002-updated version, and its hash at round start (15:26) equals round end — unchanged during the window. Fine.
+
+Now run the final test suite + evidence verification once more against the frozen current state, and confirm my 4 files' hashes still match after snapshots.
+dsh: reasoning:
+Everything passes on the final run. Now let me do final housekeeping:
+
+1. Clean up any `__pycache__` created by py_compile in my dirs (evidence dir). Also check the workspace for stray files I created (e.g., `.vim`? no).
+2. Verify the final file list in dsh003.
+3. Check that no data/models/results baseline files were modified by me: compare hashes for the historical files. Let me check `results/baseline` files' mtimes vs my session (nothing from me writes there). My scripts/evidence only read. The `logs` are in dsh003. OK.
+
+Wait — DSH002's smoke run wrote `results/baseline/dsh002_smoke_*` (not mine). Fine.
+
+4. Also verify that I didn't leave `results/repair_20260917/dsh003/evidence/__pycache__` (I removed it earlier; the last verify run imports from scripts, so it may create `scripts/__pycache__/_chat_span...` — that already exists in the project's pycache; acceptable, but cleaning my own additions would be nice. `scripts/__pycache__` already had many files; adding `_chat_span.cpython-312.pyc` is harmless. Actually py_compile earlier created them. Leave them; the project already commits pycache dirs (present in the tree).
+
+5. The report references `logs/02_existing_tests.log` (20 tests) — that file still exists from earlier. Good.
+
+6. One more check: the `README.md` says diff has 4 files; verify.
+
+7. Update the todo list to completed.
+
+8. Check `git`-less "unified diff" requirement satisfied: diff/ has 4 unified diffs + sha256.
+
+Let me do the final directory listing and cleanup.
+dsh: reasoning:
+All deliverables in place. One more consideration: the `logs/02_existing_tests.log` from the earlier 20-test run — the report references it. Good.
+
+Also let me double-check the README's statement about hashes: it says `after/` includes DSH002 lens changes. Correct.
+
+Let me also quickly verify the report renders the exit codes and that I didn't state anything false:
+- "Ran 19 tests … OK exit 0" ✓
+- logs/02 was 20 tests OK exit 0 at ~15:25 ✓
+- 02b 26 tests OK exit 0 ✓
+- verify exit 0 ✓
+
+One more sanity check on the final scripts: view the loop region of the big script to make sure the merged file is coherent (my changes + DSH002's). Already exercised by DSH002's smoke run and compile. Fine.
+
+Also, should I add a final note to the report about `tests/test_repair.py` hash change in round-end? The report's section 六 mentions DSH002 updated it twice. ✓. The round-end hash file records the final value 9481133e. ✓.
+
+Let me now double-check one potential issue in my evidence script: `ROOT = Path(__file__).resolve().parents[4]`.
+Path: /workspace/term-sense-interp/results/repair_20260917/dsh003/evidence/verify_0p5b_chat_span.py
+parents[0] = evidence, [1] = dsh003, [2] = repair_20260917, [3] = results, [4] = term-sense-interp ✓.
+
+And the `--limit` run earlier worked, so paths are right.
+
+Final check of one detail in the task: "保存本轮前副本/unified diff和 review/DSH-REPORT-003.md、results/repair_20260917/dsh003/" ✓ all done.
+
+"检查修复后的脚本对已有正常输入不会改变偏移值" ✓ (1717 + 8 prior rows).
+
+"完成后停止" — I should stop after reporting.
+
+Let me update the todo list to all completed and write the final summary to the user.
+
+Actually, one more useful check: ensure that the two scripts' docstring line "旧实现 chat_prefix_len() 找不到匹配就 return 0" isn't confusing for the source-level test... already handled via AST.
+
+Also: should I clean up `scripts/__pycache__/_chat_span.cpython-312.pyc`? It's a normal byproduct of running tests; the directory already contains pycache for all scripts. Leave.
+
+One more: DSH002 might still clobber my changes after I stop. I've documented the exact hashes and have `after/` snapshots + a patchable diff. Good enough.
+
+Let me finalize the todos and give the summary in Chinese (user wrote in Chinese).
+DSH-TASK-003 已执行完毕，仅动了任务书指定的独立文件范围。
+
+## 修改文件（4 个）
+
+| 文件 | 前 SHA-256 | 后 SHA-256 |
+|---|---|---|
+| `scripts/_chat_span.py`（新增共享 helper，纯 Python） | — | `1fc69db9…efbf82b` |
+| `scripts/02_extract_instruct.py` | `7cbf386e…` | `cf9df8d8…620a7f7e` |
+| `scripts/02_extract_instruct_big.py` | `929964ab…` | `61b8bcd9…b11b1a774` |
+| `tests/test_chat_position.py`（新增独立测试） | — | `d6c9c0fb…2cd0bdcb2` |
+
+`chat_prefix_len`（找不到就 `return 0`）**整个删除**。新判据：完整 inner token 序列必须在 chat 序列里有且仅有一处 → 平移 → `0 <= start <= end < len(chat_ids)` → 可选二次校验（解码须以术语表层形式开头）。不满足即 fail closed：默认把 `term_start/term_end/margin_term` 写 `null` 并在行内记 `term_span_status/term_span_reason/term_span_offset` + 结束打印分类计数；`--strict-term-span` 直接抛 `ChatSpanError` 中止。**偏移 0 只在被唯一匹配验证过时才可能出现。**
+
+## 验证证据与退出码
+
+- 新增测试 **19/19 OK exit 0**（唯一匹配、开头合法零偏移、无匹配、重复匹配、span 越界，外加空序列/术语找不到/二次校验不符/严格模式抛错/AST 接线断言）；既有 `test_repair.py` **26/26 OK exit 0**。
+- 本地 **Qwen2.5-0.5B-Instruct tokenizer**（不加载权重）全量 1717 条冻结输入：出现次数 `{1:1717}`、状态 `{ok:1717}`、偏移全 24、**与旧 first-match 偏移逐条相同 1717/1717**、span 解码含术语 1717/1717、多 token span 772。两条实际 span：`ace/cond0_noctx` 文本 `[92,92]→[578]` / chat `[116,116]`；`aggro/cond0_noctx` 文本 `[92,93]→[15718,299]` / chat `[116,117]`。
+- 负向控制在真实 token 序列上全部 fail closed；DSH001 旧产物 8/8 span 复现；额外 1.5B/7B/14B-Qwen（偏移 24）与 Llama-3.2-1B-Instruct（偏移 30）抽查全过。验证脚本 `REQUIRED_CHECKS_PASSED=True, VERIFY_EXIT=0`。
+
+## 需要你知道的并发情况
+
+DSH-002 在本轮进行中也编辑了 `02_extract_instruct*.py`（加了 `_lens` 末层自校验/`lens_error`/hook），与我改的 chat-span 代码合并进同一文件；因此 `diff/` 里的 diff 同时含两方 hunk（归属已逐项标注）。旁证：DSH-002 用合并后脚本跑了 0.5B 烟测，16 行 `term_span_status=ok`、偏移 24，span 与旧产物逐条相同——合并版本可端到端跑通。`tests/test_repair.py` 也被 DSH-002 更新两次（我未触碰，更新后 26 项仍全过）。
+
+产物：`review/DSH-REPORT-003.md`、`results/repair_20260917/dsh003/`（`before/`、`after/`、`diff/` 4 份 unified diff + sha256、`evidence/`、`logs/`、并发写入说明）。原始数据/模型/历史 JSONL 未改，未跑 14B、未下载、未创建 goal。

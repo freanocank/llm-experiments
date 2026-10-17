@@ -1,0 +1,26 @@
+{
+  "protocol": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/dpo_retention_20260929.json",
+    "sha256": "efd52d9efacc0f427461a9bf2e409acd05a9336512a2179c1159ceb5543da449",
+    "bytes": 10095
+  },
+  "order": [
+    "dpo_control",
+    "anchored"
+  ],
+  "GPU_serial": true,
+  "finite_queue_only": true,
+  "automatic_monitoring": false,
+  "new_translations": 500,
+  "phases": [
+    "exact control54 replay",
+    "anchored54 from same parent with freshAdam",
+    "independent training audit",
+    "dev200 generation/full scores",
+    "freeze dev gate",
+    "regression300 generation/full scores",
+    "independent output audit",
+    "semantic cases and curves",
+    "append Excel preserving all old notes"
+  ]
+}

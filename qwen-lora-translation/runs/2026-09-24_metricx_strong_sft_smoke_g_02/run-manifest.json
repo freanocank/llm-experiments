@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "MLX affine 4-bit packed weights; training floating arithmetic FP32; validation restored to native BF16/FP32",
+    "device": "Apple Metal GPU"
+  },
+  "generation": {
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 1,
+    "seed": 42,
+    "repetition_penalty": 1,
+    "max_new_tokens": 512,
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "other_stop_rules": [],
+    "postprocessing": "outer whitespace strip for rewards only; raw text and all sampled tokens retained"
+  },
+  "run_id": "2026-09-24_metricx_strong_sft_smoke_g_02",
+  "status": "complete",
+  "validation_status": "GRPO_TECHNICAL_PASS",
+  "created_utc": "2026-09-24T05:31:55+00:00",
+  "question": "At a fixed stronger v2 rank16 SFT starting point, does the already recorded full MetricX multi-reward GRPO improve full-200 COMET and BLEU?; technical smoke recovery attempt 02",
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies_file": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/environment.lock.txt"
+  },
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/adapter_modules.json",
+      "bytes": 59869,
+      "sha256": "d7d4ac087cf65f1069e63efb1db25b53e58990deadd8e9476b24c02d3bef2eeb"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/config.json",
+      "bytes": 9610,
+      "sha256": "3020b7f2b468263fc9c2e56980d92b7f1ba0b4296dd0ea252f67133e3c078e7d"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/environment.lock.txt",
+      "bytes": 1215,
+      "sha256": "73c646842eaa969872ef7d7d899ff5563a1db941a25e6a72d902758f4e2e3b82"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/frozen_protocol.json",
+      "bytes": 9404,
+      "sha256": "998316f9d71cd979e6794478b241be3566d576f2df050da225b2eb2f6865911a"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/grpo_client.py",
+      "bytes": 2373,
+      "sha256": "dc88fb14ba8747538a79346abefb21f372a0cd2858cdb1389417c4fd5cbd4826"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/grpo_native_eval.py",
+      "bytes": 3590,
+      "sha256": "e3438abd12a3f3510f335456144dc59964a9eabf3fcb092a2d77048054cb5e4d"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/grpo_policy.py",
+      "bytes": 3611,
+      "sha256": "b77621bed6c8675c13259d61362a029f0c487710dba1ad73eae082f7f3d42a34"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/grpo_precision.py",
+      "bytes": 2127,
+      "sha256": "3f91ad7b52aac121f9c10063f8b8d65ed9bac12be27104dc9d1fbd56060831dd"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/grpo_rewards.py",
+      "bytes": 3177,
+      "sha256": "3d74e1c83de23fe7a4040223b3a6c177979ca3a47600455a95db8b5b0163236f"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/machine.local.json",
+      "bytes": 225,
+      "sha256": "3c2d70b0334cf1490355aeb5573744c2fc8f2dde0cd9157401c99f0f3a77882d"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/metricx_models_device.py",
+      "bytes": 7315,
+      "sha256": "6989150b6a1dc87e24b3e3738cd8f3d6444cc72fe4a45739362ea431325333a0"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/metricx_reward_worker.py",
+      "bytes": 6138,
+      "sha256": "9a6568566a36d47b56ef3e504d1bfadea02357609d734c0729682312636a91d8"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/metricx_rewards.py",
+      "bytes": 2202,
+      "sha256": "31bd6c194db347804204dd18abcd5504cbb648162e3408821301c4daf6673098"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/metricx_tokenizer_20260922.local.json",
+      "bytes": 3628,
+      "sha256": "740fc51ee86c7afb86f884f02c78dc1ffd6500ea9ab348850313e41cf5dc4198"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/metricx_weights_20260922.local.json",
+      "bytes": 1483,
+      "sha256": "9271caa06d1b6478f04202d2e2deec2d9e6055fb8fec8565a5752d357d4c6c6c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/mlx_vlm_source.zip",
+      "bytes": 2820075,
+      "sha256": "02966005d1866f0e394eb7fbb82e001b1fd250889b135806c5a334c9b7274ee1"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/native_0050_probe.local.json",
+      "bytes": 4143,
+      "sha256": "557d9a67dcb0f44f7259ef7ea354e50c31f6197c73382274055d5e1eb8580f2a"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/objective_math_checks.json",
+      "bytes": 91,
+      "sha256": "a254661d52371df07e940d56157376a2f2ecf51f1b7862c3299d4fb1bad82c6e"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/precision_policy.json",
+      "bytes": 121148,
+      "sha256": "4a332b47c681d0d30f2d3735e1ec2df67d54f424eaa056a951724108fea2a011"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/prompt_audit.json",
+      "bytes": 143,
+      "sha256": "a5e2589fa2f8991a159bf6f46b94602458daead0975cac269073edbe8a1c4ce7"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/reward_environment.lock.txt",
+      "bytes": 996,
+      "sha256": "d8b131dc3cb4227e2d3c15b1782976af4be3372519d64c602ac4e277666ee0c6"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/run_ek2_sft.py",
+      "bytes": 15445,
+      "sha256": "f4113dff143b1393df63b0eaffed8ebb79809da23741d9283092c916527f0d3c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/run_expanded_sft_depth32_v2.py",
+      "bytes": 17031,
+      "sha256": "c078192fdc70af6949161c424c2cf9de8e4bd4fbc5273b79f759fe26bc8904a1"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/run_metricx_grpo_v2_rank16_20260924.py",
+      "bytes": 27226,
+      "sha256": "29f216457fd14b729e62fdc83438f5bb097023ce5a85c842134d7c3f6c96bea6"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/run_valid_comparison.py",
+      "bytes": 8333,
+      "sha256": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/runtime_source_manifest.json",
+      "bytes": 188372,
+      "sha256": "c62228d2316616481053fa41002a2e6bc743a563ecec735d09c0b1796aa75986"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/inputs/training_order.json",
+      "bytes": 1618,
+      "sha256": "f760b791cb03c5b7435763e23c7c9931e920b4ac829d44ebee345a68e8ed80b1"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/outputs/native_0050_probe.local.json",
+      "bytes": 974,
+      "sha256": "d6d4b38f93dc3efdba0601ae43137c6bc13c567c8f02c5a910ffdb8574423b1c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/outputs/reload_probe.local.json",
+      "bytes": 373,
+      "sha256": "5d71a7c9a91e96565ccbb919b04b35be8ed59f6628107d47bac778c6bc5da419"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/outputs/result.json",
+      "bytes": 1855,
+      "sha256": "2064e2d415001f48c96c0be2298d76a56ac3305ec017fb73876ec00ce441d301"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/outputs/rollouts.local.jsonl",
+      "bytes": 358057,
+      "sha256": "9c91a511cc134a31e039214462d7998fb15efcedbead55fcbdce9279ed1ffcbf"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/outputs/unscored_rollouts.local.jsonl",
+      "bytes": 293773,
+      "sha256": "126be428b29a9ea4debd1fdd60d037bf8fb2ee76a937b054ab914ac907c3ea1d"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/logs/events.jsonl",
+      "bytes": 6765,
+      "sha256": "85a580203aff2f5d3e702b626490225abbe16fda46fd7a5df480582c61e0f643"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/logs/native_0050_probe.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/logs/reward_worker.log",
+      "bytes": 550,
+      "sha256": "692c4aa52980c99af57e6b74353ba6fbd13659db43142f1f08e5545683bc4cf8"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_02/logs/train_steps.jsonl",
+      "bytes": 43486,
+      "sha256": "3f216571a3daac9c683b546008e24a6b7ee08d8718613839e92703fb1877de2c"
+    }
+  ],
+  "notes": [
+    "Distinct G arm; original B/C/D/F and prior results immutable.",
+    "Original G smoke interrupted after 12 groups without a recovery checkpoint. This new 50-group smoke resets to the same declared SFT step6928; no partial smoke weights used.",
+    "Runner, training data, seed, reward weights and optimizer settings unchanged; detached finite process recovery only.",
+    "Repository has no HEAD at run start. Exact runner/config bytes and installed MLX-VLM source are snapshotted; no shared package or model file is modified."
+  ],
+  "baseline_run_id": "2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01",
+  "changes_from_baseline": [
+    "New objective GRPO with fixed all32 rank16 capacity and full MetricX multi-reward weights"
+  ],
+  "started_utc": "2026-09-24T05:32:52+00:00",
+  "command": "/home/researcher/venvs/mlx-vlm/bin/python scripts/run_metricx_grpo_v2_rank16_20260924.py --mode smoke --arm G --run-dir runs/2026-09-24_metricx_strong_sft_smoke_g_02 --config configs/grpo_strong_v2_rank16_20260924.json",
+  "finished_utc": "2026-09-24T05:40:55+00:00"
+}

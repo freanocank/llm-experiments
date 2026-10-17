@@ -1,0 +1,14 @@
+/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/torchmetrics/utilities/imports.py:23: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+{"utc": "2026-09-22T05:18:17+00:00", "phase": "failed", "error": "TypeError", "message": "RegressionMetric.__init__() got an unexpected keyword argument 'class_identifier'"}
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/score_valid_comet.py", line 151, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/score_valid_comet.py", line 147, in main
+    try:run(args,rec)
+        ^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/score_valid_comet.py", line 81, in run
+    model=RegressionMetric(**hparams)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: RegressionMetric.__init__() got an unexpected keyword argument 'class_identifier'

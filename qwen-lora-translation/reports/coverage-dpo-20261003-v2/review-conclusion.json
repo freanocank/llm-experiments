@@ -1,0 +1,106 @@
+{
+  "status": "COMPLETED",
+  "utc": "2026-10-03T14:56:51.038104+00:00",
+  "goal_achieved": false,
+  "selected_endpoint": null,
+  "selection_frozen_before_regression": true,
+  "new_outputs": 1000,
+  "full_new_COMET_scores": 1000,
+  "scientific_audit": "PASS",
+  "illustrative_assistant_cases": 21,
+  "human_gold": false,
+  "human_input_cells": "LEFT_BLANK",
+  "case_review_source_hashes": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/coverage-dpo-20261003-v2/dev200.case-review.json",
+      "sha256": "4a40fa148f101f296207275c0effce495a024531c535c7f33d7a62d6caedbdb7"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/coverage-dpo-20261003-v2/regression300.case-review.json",
+      "sha256": "8c550ca82816a6dd569c123cc10b61d34f12171c8dc46670227207bc2b7ce55c"
+    }
+  ],
+  "metrics": [
+    [
+      "开发200",
+      "44对正例SFT",
+      0.8480715623497963,
+      46.50998977179766,
+      55.71589004570588
+    ],
+    [
+      "开发200",
+      "44对DPO",
+      0.8483373831212521,
+      45.50895618679836,
+      55.21178823447269
+    ],
+    [
+      "开发200",
+      "DeepSeek十轮均值",
+      0.8462743439972401,
+      46.5290308876895,
+      55.26335812341712
+    ],
+    [
+      "已暴露回归300",
+      "44对正例SFT",
+      0.8356746309002241,
+      47.444952169683226,
+      58.30919951412824
+    ],
+    [
+      "已暴露回归300",
+      "44对DPO",
+      0.8350023288528124,
+      46.91004508044169,
+      57.7968266942216
+    ],
+    [
+      "已暴露回归300",
+      "DeepSeek十轮均值",
+      0.8459113655785719,
+      48.85476016497164,
+      59.26554605096196
+    ]
+  ],
+  "limitations": [
+    "Exposed development and regression only; no independent confirmation",
+    "44-versus27 changes data volume, supervised tokens, and optimizer updates",
+    "Positive and negative cases retained; no population error-rate inference",
+    "Single-pair clipping diagnosis is CPU-derived, not alternative-beta training or causal evidence"
+  ],
+  "next_direction": "effective batch2 sequential raw-gradient accumulation then one global clip",
+  "next_GPU_probe": "NOT_RUN",
+  "next_formal_training": "NOT_RUN",
+  "workbook": {
+    "status": "PASS",
+    "utc": "2026-10-03T14:50:41.935431+00:00",
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/workbook-2026-09-22/outputs/export-04/实验记录与译文评价.xlsx",
+    "sha256": "b42d5cb5f908a2792a8d46145e652f743900fc93eb534b54517b668b429ed420",
+    "backup": "/workspace/llm-translation-lab/qwen-lora-translation/reports/workbook-2026-09-22/outputs/export-04/.backups/coverage-dpo-2026-10-03T14-47-25.372Z.xlsx.bak",
+    "backup_sha256": "d68ec1ebe268ea7272a800101bf6da25f6b9d625ea102bf791f3a726d0900d61",
+    "sheets": 94,
+    "charts": 172,
+    "manual_blank_cells": {
+      "覆盖偏好开发逐条": 400,
+      "覆盖偏好回归逐条": 600,
+      "覆盖偏好数据": 88
+    },
+    "old_cells_and_styles_preserved": 1392178,
+    "old_charts_preserved": 166,
+    "checks": {
+      "committed_receipt": true,
+      "current_equals_checked_stage": true,
+      "backup_equals_checked_original": true,
+      "zip_crc_ok": true,
+      "sheets_94": true,
+      "charts_172": true,
+      "blank_manual_inputs_覆盖偏好开发逐条": true,
+      "blank_manual_inputs_覆盖偏好回归逐条": true,
+      "blank_manual_inputs_覆盖偏好数据": true,
+      "new_manual_cells_1088": true,
+      "preservation_applies_to_exact_saved_bytes": true
+    }
+  }
+}

@@ -1,0 +1,6 @@
+复现命令（等价于 HANDOFF 旧文档给的续跑命令路径）：
+  _run_guard.prepare_run(results/analysis/freegen_freegen-14bi.jsonl, 1653 单元, models/Qwen2.5-14B-Instruct, ...)
+输出文件存在 = True  运行指纹存在 = False
+结论：被拒绝 → RuntimeError: 保留旧产物 freegen_freegen-14bi.jsonl：没有运行指纹，不能混入新结果。请使用新 tag。
+
+→ 旧 tag 不能续跑，也不能自动追加；必须换新 tag + 新数据集。

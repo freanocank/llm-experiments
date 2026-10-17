@@ -1,0 +1,43 @@
+{
+  "utc": "2026-10-08T14:50:55+00:00",
+  "status": "FAILED_CPU_ASSERTION_BEFORE_ANY_DATASET_OR_GPU_OUTPUT",
+  "reason": "Incorrect assumption that 61 unique items imply61groups. Original53 have24groups; new8 have8disjoint groups; union32groups. No heldout overlap.",
+  "items": 61,
+  "actual_groups": 32,
+  "new_training_updates": 0,
+  "new_GPU_calls": 0,
+  "original_script": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/prepare_deployment_round2_20261008.py",
+    "sha256": "b79c271ea46b0b922549efef2885e91f0de5516e2b70462c69834d982919b010",
+    "bytes": 20260
+  },
+  "inputs": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/preference-pairs.json",
+      "sha256": "86a249272708b85ba16e7347e7bf5ad393c8d0eade079a549497e2949cdccd0a",
+      "bytes": 539998
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/canonical/train_sft.jsonl",
+      "sha256": "8bae9230e724f4c197ece85b5a3df47b713a3cbf39480afd0cc833aaae56472e",
+      "bytes": 154851
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/accepted-candidates.json",
+      "sha256": "490c55b69ebbfe03e66b179334c6c0a9ab21b544b43f6f2596813fa9a3c46a3b",
+      "bytes": 64861
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/mining-audit.json",
+      "sha256": "885ee3a5a14899dd5064d4bcb082c888c2212108080ed39061e0ddc5b1ab5c5f",
+      "bytes": 5328
+    }
+  ],
+  "failures": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-round2-preparation-20261008/failure-1791470900619679000.txt",
+      "sha256": "1941b5e4202d7e2df8c06d0c0b7529c2cf4b4053ed40c38839c8901bc8f3b381",
+      "bytes": 465
+    }
+  ]
+}

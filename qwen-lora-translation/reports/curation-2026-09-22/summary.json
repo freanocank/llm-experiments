@@ -1,0 +1,354 @@
+{
+  "dataset_version": "ek2-real-v0.1",
+  "created_utc": "2026-09-21T16:25:52+00:00",
+  "status": "EXPORTED_AUTOMATIC_CURATION_NOT_LQE_OR_INDEPENDENT_GOLD",
+  "input_pairs": 12427,
+  "eligible_pairs": 11864,
+  "selected_pairs": 2609,
+  "hold_pairs": 563,
+  "reserve_pairs": 9255,
+  "split_targets": {
+    "test": 300,
+    "valid": 200,
+    "challenge": 100,
+    "train_sft": 1000,
+    "train_grpo": 1000
+  },
+  "splits": {
+    "test": {
+      "rows": 300,
+      "groups": 23,
+      "text_types": {
+        "lore_description": 42,
+        "mechanics_tooltip": 41,
+        "event_choice": 63,
+        "ui_misc": 30,
+        "event_narrative": 80,
+        "event_other": 36,
+        "decision_description": 4,
+        "item_description": 1,
+        "decision_ui": 1,
+        "event_title": 2
+      },
+      "strata": {
+        "lore_culture_religion": 42,
+        "mechanics_decisions_ui": 77,
+        "narrative_dialogue": 181
+      },
+      "complexity": {
+        "low": 121,
+        "medium": 161,
+        "high": 18
+      },
+      "complete_tokens": {
+        "min": 105,
+        "p50": 148,
+        "p90": 276,
+        "p95": 309,
+        "p99": 477,
+        "max": 499
+      },
+      "supervised_tokens": {
+        "min": 4,
+        "p50": 23,
+        "p90": 79,
+        "p95": 100,
+        "p99": 179,
+        "max": 185
+      }
+    },
+    "valid": {
+      "rows": 200,
+      "groups": 21,
+      "text_types": {
+        "event_other": 44,
+        "event_narrative": 22,
+        "mechanics_tooltip": 23,
+        "ui_misc": 21,
+        "lore_description": 32,
+        "event_choice": 51,
+        "decision_ui": 4,
+        "event_title": 3
+      },
+      "strata": {
+        "narrative_dialogue": 120,
+        "mechanics_decisions_ui": 48,
+        "lore_culture_religion": 32
+      },
+      "complexity": {
+        "low": 106,
+        "medium": 77,
+        "high": 17
+      },
+      "complete_tokens": {
+        "min": 101,
+        "p50": 149,
+        "p90": 283,
+        "p95": 357,
+        "p99": 441,
+        "max": 526
+      },
+      "supervised_tokens": {
+        "min": 5,
+        "p50": 21,
+        "p90": 89,
+        "p95": 121,
+        "p99": 155,
+        "max": 210
+      }
+    },
+    "challenge": {
+      "rows": 100,
+      "groups": 40,
+      "text_types": {
+        "event_choice": 13,
+        "event_other": 6,
+        "lore_description": 14,
+        "event_narrative": 43,
+        "mechanics_tooltip": 8,
+        "decision_description": 7,
+        "ui_misc": 7,
+        "decision_ui": 1,
+        "event_title": 1
+      },
+      "strata": {
+        "narrative_dialogue": 63,
+        "lore_culture_religion": 14,
+        "mechanics_decisions_ui": 23
+      },
+      "complexity": {
+        "medium": 16,
+        "high": 73,
+        "low": 11
+      },
+      "complete_tokens": {
+        "min": 103,
+        "p50": 331,
+        "p90": 413,
+        "p95": 478,
+        "p99": 606,
+        "max": 614
+      },
+      "supervised_tokens": {
+        "min": 5,
+        "p50": 110,
+        "p90": 153,
+        "p95": 168,
+        "p99": 237,
+        "max": 249
+      }
+    },
+    "train_sft": {
+      "rows": 1006,
+      "groups": 15,
+      "text_types": {
+        "event_narrative": 229,
+        "lore_description": 148,
+        "mechanics_tooltip": 85,
+        "ui_misc": 161,
+        "event_other": 159,
+        "event_choice": 178,
+        "event_title": 35,
+        "decision_description": 7,
+        "decision_ui": 4
+      },
+      "strata": {
+        "narrative_dialogue": 601,
+        "lore_culture_religion": 148,
+        "mechanics_decisions_ui": 257
+      },
+      "complexity": {
+        "medium": 428,
+        "low": 469,
+        "high": 109
+      },
+      "complete_tokens": {
+        "min": 101,
+        "p50": 152,
+        "p90": 308,
+        "p95": 350,
+        "p99": 447,
+        "max": 504
+      },
+      "supervised_tokens": {
+        "min": 4,
+        "p50": 24,
+        "p90": 96,
+        "p95": 118,
+        "p99": 161,
+        "max": 210
+      }
+    },
+    "train_grpo": {
+      "rows": 1003,
+      "groups": 25,
+      "text_types": {
+        "event_other": 226,
+        "event_narrative": 177,
+        "mechanics_tooltip": 123,
+        "event_choice": 150,
+        "event_title": 19,
+        "ui_misc": 169,
+        "lore_description": 99,
+        "decision_ui": 18,
+        "decision_description": 13,
+        "item_description": 9
+      },
+      "strata": {
+        "narrative_dialogue": 572,
+        "mechanics_decisions_ui": 332,
+        "lore_culture_religion": 99
+      },
+      "complexity": {
+        "medium": 520,
+        "low": 408,
+        "high": 75
+      },
+      "complete_tokens": {
+        "min": 100,
+        "p50": 153,
+        "p90": 253,
+        "p95": 327,
+        "p99": 462,
+        "max": 662
+      },
+      "supervised_tokens": {
+        "min": 4,
+        "p50": 27,
+        "p90": 70,
+        "p95": 106,
+        "p99": 177,
+        "max": 281
+      }
+    }
+  },
+  "all_text_types": {
+    "ui_misc": 1866,
+    "mechanics_tooltip": 1500,
+    "event_narrative": 1878,
+    "lore_description": 1243,
+    "item_description": 1195,
+    "decision_description": 284,
+    "decision_ui": 342,
+    "event_other": 1340,
+    "event_title": 179,
+    "event_choice": 2281,
+    "flavor_text": 319
+  },
+  "all_complexity": {
+    "low": 5844,
+    "medium": 5584,
+    "high": 999
+  },
+  "hold_reasons_nonexclusive": {
+    "development_or_unfinished_text": 6,
+    "duplicate_source_target_pair": 262,
+    "existing_assistant_semantic_hold": 1,
+    "markup_mismatch": 64,
+    "source_markup_balance_review": 98,
+    "escaped_newline_count_difference": 124,
+    "target_markup_balance_review": 44,
+    "same_source_multiple_reference_variants": 83,
+    "target_unparsed_brackets": 6,
+    "target_unparsed_reference": 2,
+    "extreme_long_target": 1,
+    "extreme_short_target": 1,
+    "large_untranslated_latin_span_review": 1
+  },
+  "grouping": {
+    "groups": 1228,
+    "edge_reasons": {
+      "story_or_fallback_file": 11062,
+      "source_exact": 293,
+      "template_family": 1040,
+      "source_trigram_jaccard_gte_0.75": 4768
+    },
+    "script_files": 542,
+    "parse_issues": [],
+    "cross_split_edges": 0,
+    "method": "resolved event/decision owner and transitive event references; whole-file fallback only for unresolved owners; exact source + masked template + exact word-trigram Jaccard >= 0.75"
+  },
+  "provenance_audit": {
+    "verified_pairs": 12427,
+    "source_parse_issues": 0,
+    "target_parse_issues": 0
+  },
+  "tokenizer": {
+    "complete_length_limit": 1024,
+    "all_prefix_mismatches": 0,
+    "active_prefix_mismatches": 0,
+    "active_target_truncations": 0,
+    "tokenizer_sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "config_sha256": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+    "active_complete_tokens": {
+      "min": 100,
+      "p50": 153,
+      "p90": 304,
+      "p95": 359,
+      "p99": 463,
+      "max": 662
+    },
+    "active_supervised_tokens": {
+      "min": 4,
+      "p50": 26,
+      "p90": 95,
+      "p95": 122,
+      "p99": 173,
+      "max": 281
+    }
+  },
+  "selection": {
+    "seed": 42,
+    "stratum_target": {
+      "narrative_dialogue": 0.6,
+      "mechanics_decisions_ui": 0.25,
+      "lore_culture_religion": 0.15
+    },
+    "unit": "complete eligible groups; group sizes may overshoot row targets",
+    "max_group_rows_per_split": {
+      "test": 15,
+      "valid": 10,
+      "challenge": 15,
+      "train_sft": 100,
+      "train_grpo": 100
+    },
+    "order": [
+      "test",
+      "valid",
+      "challenge",
+      "train_sft",
+      "train_grpo"
+    ],
+    "challenge_rule": "separate remaining groups with >=50% source-complexity-high rows, selected without model outputs"
+  },
+  "source_assets": [
+    {
+      "name": "prose_candidates.jsonl",
+      "sha256": "9ae18a976268dfe687b8c0a10b998a757c42e3a52049321da22dc9841509350a",
+      "bytes": 17096392
+    },
+    {
+      "name": "ek2-0.20.0.0-english-2026-09-21.zip",
+      "sha256": "de4a5944a06d8203ecec3e0a1fe616d3f20bbad5c10ce25461224f43b74ffb51",
+      "bytes": 1605538
+    },
+    {
+      "name": "2026_09_21_18_01_28_684a40.zip",
+      "sha256": "fb6543b16bd349d13897e8f78911a446646d81dae9bba8e1b5f2c488a3ea694d",
+      "bytes": 2751178
+    },
+    {
+      "name": "translation_v1.json",
+      "sha256": "53d293f1e1310430971654e4135eb21e1e4e15a2420f50d2532b77e080c258d2",
+      "bytes": 1198
+    }
+  ],
+  "scope_limits": [
+    "Automatic source-feature labels and conservative screening, not semantic correctness grades.",
+    "References retained verbatim from the project; no synthetic replacements.",
+    "Historical source revision at translation time remains unknown.",
+    "Grouping covers inspected scripts and the stated similarity rule; unresolved external scripted indirection or semantic paraphrase may remain.",
+    "Initial pool excludes short strings, earlier alignment quarantine and unaligned keys.",
+    "No model inference, gradients, training, COMET scoring or paid API calls."
+  ]
+}

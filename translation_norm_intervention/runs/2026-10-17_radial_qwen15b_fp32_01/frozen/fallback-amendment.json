@@ -1,0 +1,18 @@
+{
+  "decision": "Use the original specification's smaller-family-model fallback, independently reported",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "float32",
+  "device": "cpu",
+  "reasons": [
+    "7B BF16 cache/full-recompute gate failed; FP16 produced nonfinite logits.",
+    "7B FP32 MPS and CPU paths did not produce scored records within their loading diagnostics."
+  ],
+  "unchanged": [
+    "All 60 cases and lemma split",
+    "Hook location and one-shot intervention",
+    "Layer and alpha scan",
+    "0.25 cached/full-recompute logit gate",
+    "Exploration-only condition selection rule"
+  ],
+  "scope": "No 7B semantic result or cross-model equivalence is claimed."
+}

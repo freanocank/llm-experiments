@@ -1,0 +1,172 @@
+{
+  "checked_at": "2026-09-17T23:12:54.440991+08:00",
+  "checks": {
+    "frame_only_text_difference_terms": 216,
+    "lens_7b": {
+      "rows": 1717,
+      "eligible_rows": 1653,
+      "terms": 216,
+      "depth": 28,
+      "summary_max_error": 0,
+      "max_recorded_lens_reconstruction_error": 0.13985729217529297,
+      "max_final_margin_difference": 0.13894081115722656,
+      "position": "last prompt token",
+      "layer_convention": "number of completed blocks"
+    },
+    "lens_14b": {
+      "rows": 1717,
+      "eligible_rows": 1653,
+      "terms": 216,
+      "depth": 48,
+      "summary_max_error": 0,
+      "max_recorded_lens_reconstruction_error": 0.16347503662109375,
+      "max_final_margin_difference": 0.1337890625,
+      "position": "last prompt token",
+      "layer_convention": "number of completed blocks"
+    },
+    "patch_15b": {
+      "rows": 8800,
+      "raw_terms": 220,
+      "analysis_terms": 216,
+      "excluded_targets_present": [
+        "burst",
+        "lock",
+        "push",
+        "tempo"
+      ],
+      "usable_raw_layers": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "analysis_completed_blocks": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25
+      ],
+      "excluded_final_rows": 1100,
+      "self_max_shift": 0.0,
+      "distance_ratio_min": 0.9813953488372092,
+      "distance_ratio_max": 1.0268817204301075,
+      "negative_recovery_denominators": 22,
+      "near_zero_denominators": 9,
+      "position": "last prompt token",
+      "layer_convention": "zero-based block output; add 1 for charts",
+      "random_directions_per_term_layer": 1,
+      "donors_per_term": 1,
+      "valid_targets_with_excluded_donor": [
+        "burn",
+        "lobby",
+        "punish",
+        "taunt"
+      ]
+    },
+    "patch_7b": {
+      "rows": 8800,
+      "raw_terms": 220,
+      "analysis_terms": 216,
+      "excluded_targets_present": [
+        "burst",
+        "lock",
+        "push",
+        "tempo"
+      ],
+      "usable_raw_layers": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "analysis_completed_blocks": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25
+      ],
+      "excluded_final_rows": 1100,
+      "self_max_shift": 0.0,
+      "distance_ratio_min": 0.9878048780487805,
+      "distance_ratio_max": 1.0166666666666666,
+      "negative_recovery_denominators": 18,
+      "near_zero_denominators": 2,
+      "position": "last prompt token",
+      "layer_convention": "zero-based block output; add 1 for charts",
+      "random_directions_per_term_layer": 1,
+      "donors_per_term": 1,
+      "valid_targets_with_excluded_donor": [
+        "burn",
+        "lobby",
+        "punish",
+        "taunt"
+      ]
+    },
+    "seven_b_patch_lens_join": "216 identical target/source answer positions and baseline output margins"
+  },
+  "sources": [
+    {
+      "path": "results/baseline/completion-7b-lens-v1.jsonl",
+      "sha256": "c16e9a918306705c9f59d37d675fc2d2824723fad009402179f3d6cd1eedbded",
+      "run_manifest": "results/baseline/completion-7b-lens-v1.run.json",
+      "manifest_sha256": "bd362750303cb413371a1f6e12a6b664a8f2cc42275b7e1f3df959f81a115dc9",
+      "signature": "e21203ee9573a2027ada5c83968b37f6fc6ea418b66ff469ec35c90f457c8e0a"
+    },
+    {
+      "path": "results/baseline/completion-14b-lens-v1.jsonl",
+      "sha256": "9d4ef718ebc56e778a386d81f6a9dc624669dafd0f580f66850fd9b53f9b14ad",
+      "run_manifest": "results/baseline/completion-14b-lens-v1.run.json",
+      "manifest_sha256": "a4083cd08aea1576ab20fb9971130e9b70977dee963fe7a2fa8d6dfd973393ab",
+      "signature": "82694ca693f44718a93ddcebfa788856e4653e8937e52d97e4097d26b6f5a5f2"
+    },
+    {
+      "path": "results/patching/completion-15b-patch-v2.jsonl",
+      "sha256": "0374ccabc8d3328ae037a23d8f76a17086a30d873dadeae72bf791a06e19de1f",
+      "run_manifest": "results/patching/completion-15b-patch-v2.run.json",
+      "manifest_sha256": "aa592cb07ccfe474cf54608b5d51f6e25e7377eaa4285e84cf781de4e64ccd0c",
+      "signature": "00717dd6b47ae6a22c88b51861902b30cf8b888d99a1b2fe4a017d668de37c2d"
+    },
+    {
+      "path": "results/patching/completion-7b-patch-v2.jsonl",
+      "sha256": "8c72e52b3cf5a5ee7534c0d75b0b372e9db5a622b661790730a316e2fc955305",
+      "run_manifest": "results/patching/completion-7b-patch-v2.run.json",
+      "manifest_sha256": "901434ac1508d9e199ab8ec47163739f36b9faa84de96e43e753be1141353bb2",
+      "signature": "92d25d89af9dda0c2024f319e85c8d27a59b2a2da5343c409ab849b01e1a6b40"
+    }
+  ],
+  "protected_files_unchanged": 68,
+  "dataset_sha256": "80b3f7459bd411303dbfcf9619d39508787cf7c7807858174e8062b8ba79977f",
+  "analysis_script_sha256": "8de31a45482340d12d3032189f6772b691fb1b2fa44f89533b4f24f80d17c343",
+  "bootstrap": {
+    "seed": 20260917,
+    "replicates": 5000,
+    "unit": "term paired within model",
+    "interval": "95% pointwise percentile; resampling sensitivity within authored terms, not population coverage; no layer-onset significance claim"
+  },
+  "exclusions": [
+    "burst",
+    "drop",
+    "flash",
+    "life",
+    "lock",
+    "push",
+    "skip",
+    "tempo"
+  ],
+  "flagged_sensitivity_only": [
+    "bomb",
+    "tank"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-09T06:52:16.109637+00:00",
+  "all61_train_ids_groups_and_normalized_sources_fresh_checked": true,
+  "challenge_body_opened": false,
+  "checks": {
+    "dev200": {
+      "rows": 200,
+      "ID_overlap": 0,
+      "group_overlap": 0,
+      "source_check": "ZERO_NFKC_SOURCE_OVERLAP",
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/canonical/valid.jsonl",
+        "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+        "bytes": 483903
+      }
+    },
+    "exposed_regression300": {
+      "rows": 300,
+      "ID_overlap": 0,
+      "group_overlap": 0,
+      "source_check": "ZERO_NFKC_SOURCE_OVERLAP",
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+        "sha256": "e09d7f0933ea6daf04d776ad1bb278f0e043f752c7456197d1c5cf1b613b1213",
+        "bytes": 571480
+      }
+    },
+    "challenge_identity_only": {
+      "rows": 100,
+      "ID_overlap": 0,
+      "group_overlap": 0,
+      "source_check": "BODY_NOT_OPENED",
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/ids/challenge.jsonl",
+        "sha256": "39315fabb444cf7127b3edbf62426c6e45794ce06bc3e921f8cb756d19465834",
+        "bytes": 9300
+      }
+    }
+  },
+  "pair_sha256": "93441206ef84afb2c2b2c40447061df72b557af184fa448e3cf03e59fc9e45ef",
+  "protocol_sha256": "d7e551bcc14d70c9d0da44d183922ef272d0855a2f314be1365590ddf982260a",
+  "GPU_runs": 0
+}

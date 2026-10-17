@@ -1,0 +1,85 @@
+{
+  "scope": "TRAINING_SIDE_MECHANISM_NOT_INDEPENDENT_CONFIRMATION",
+  "base": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "prompts": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/generation-prompts.jsonl",
+  "rows": 27,
+  "selected_new8": [
+    "EK2-595784b9dbe8d4782911",
+    "EK2-7098e971ce9cf6114767",
+    "EK2-5428d2afd1ece137c39f",
+    "EK2-964d0ce2e934a622d2fc",
+    "EK2-c78d955f9360afd91369",
+    "EK2-03729e49d96060c364d8",
+    "EK2-25559f333d531b5ce20d",
+    "EK2-e321fbb887614e9c288c"
+  ],
+  "unselected_same_mining_pool_rows": 19,
+  "generation": {
+    "native": true,
+    "MLX_ENABLE_TF32": "1",
+    "greedy": true,
+    "max_new_tokens": 512,
+    "eos_ids": [
+      248044,
+      248046
+    ],
+    "cross_sample_cache_reuse": false,
+    "reference_input": false
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "preserve_thinking": false
+  },
+  "dev_decision_remains_frozen": true,
+  "no_metrics_or_new_training": true,
+  "no_API_costs_or_downloads": true,
+  "challenge_body_read": false,
+  "utc": "2026-10-08T22:00:26+00:00",
+  "status_at_registration": "BEFORE_CURRENT_FORMAL_TRAINING_COMPLETE_BEFORE_ALL_NEW_GENERATION",
+  "adapter": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-09_error_span_anchor_dpo_01/step-0044",
+  "review_rule": "Read all27 full source/project reference/new span endpoint plus frozen ordinary61 and priority61. G750 and44 retained, inspect eight target errors. Not human gold or independent accuracy.",
+  "runtime_endpoint_hash": "Captured only after current500 audit completes; no endpoint reselection",
+  "read_all_source_reference_outputs": false,
+  "inputs": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/generation-prompts.jsonl",
+      "sha256": "22d1cf2e1c6df922cf559675e0793c9aaf7f35543a68c3fda15f075e7201d407",
+      "bytes": 86874
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/generated-candidates.jsonl",
+      "sha256": "e8d8ef44d7613e8cb28afda547765ebb60b25f73ead0f625aef6b4423fd1631a",
+      "bytes": 76858
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-round2-greedy-diagnostic-v2-20261008/generated-candidates.jsonl",
+      "sha256": "a2efde84891993c2f376eb31fe2840cca4523d829b03da80655ba5159b761f8d",
+      "bytes": 39846
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-priority-greedy-diagnostic-20261009/generated-candidates.jsonl",
+      "sha256": "2a6ef08e5f149ba5646906e2852f031ce72743f8d0033b131cfc150f1467f20a",
+      "bytes": 39746
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/error_span_anchor_20261009.json",
+      "sha256": "3e3be97d733b40ca18443e16bf524ec243122906c5761c8e138fae3f1bff7877",
+      "bytes": 7960
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/error_span_anchor_execution_20261009.json",
+      "sha256": "64b8f5ee041f660595a97b34e5eeb081b16ce248d52d61ec58fe95248491bfa0",
+      "bytes": 9999
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_error_span_anchor_greedy_20261009.py",
+      "sha256": "4b4e67a7d3ca752e02b91f83a4f3a6066d4b26940cfa576f005c36b0d745c8c8",
+      "bytes": 4949
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/generate_deployment_errors_20261008.py",
+      "sha256": "9801e0e73e9f09d90805b286f08f7625d24f2561b4e25717319333cefb6e10a9",
+      "bytes": 10353
+    }
+  ]
+}

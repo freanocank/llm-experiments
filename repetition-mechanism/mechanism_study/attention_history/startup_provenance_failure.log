@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/repetition-mechanism/attention_history/code/run.py", line 180, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/llm-translation-lab/repetition-mechanism/attention_history/code/run.py", line 67, in main
+    for name,sha in parent['files'].items():assert digest(ROOT/name)==sha,name
+                                                   ^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/repetition-mechanism/code/common.py", line 23, in digest
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/llm-translation-lab/repetition-mechanism/fixed_answer_readouts.csv'

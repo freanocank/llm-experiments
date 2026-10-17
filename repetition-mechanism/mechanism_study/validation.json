@@ -1,0 +1,48 @@
+{
+  "validated_utc": "2026-09-18T18:27:24.031491+00:00",
+  "status": "PASS",
+  "behavior_rows": 24,
+  "observation_specs": 72,
+  "observations_run": 65,
+  "observation_skips": [
+    "qwen7b_base_chat__craft__shots8__natural_firstline",
+    "qwen7b_base_chat__support__shots8__natural_firstline",
+    "qwen7b_base_chat__craft__shots0__natural_firstline",
+    "qwen7b_base_plain__craft__shots0__natural_firstline",
+    "qwen7b_base_chat__support__shots0__natural_firstline",
+    "qwen7b_base_plain__support__shots0__natural_firstline",
+    "qwen7b_base_chat__craft__shots1__natural_firstline"
+  ],
+  "natural_replays": 41,
+  "max_final_lens_error": 0.0625,
+  "patches": 288,
+  "self_patches": 48,
+  "self_exact": true,
+  "random_patches": 144,
+  "max_random_distance_error": 0.00021141180273645,
+  "loop_history_probes": 42,
+  "loop_cases": 7,
+  "loop_patch_cases": 3,
+  "families": {
+    "base": {
+      "elapsed_seconds": 86.97,
+      "vectors": 47
+    },
+    "instruct": {
+      "elapsed_seconds": 893.59,
+      "vectors": 60
+    }
+  },
+  "checks": [
+    "source hashes",
+    "complete factorial",
+    "unique observation and patch IDs",
+    "saved vector shapes and finite values",
+    "natural replay next token",
+    "final readout identity tolerance",
+    "exact self replacement logits and generated sequence",
+    "single intervention hook",
+    "random distances after BF16",
+    "full-cycle scores and matching-prefix independent recomputation"
+  ]
+}

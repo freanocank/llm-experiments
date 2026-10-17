@@ -1,0 +1,3293 @@
+{
+  "signature": "b9679c58c57396aae98c05c9e14b4bf8a1d8c242829eb111df38553037af3244",
+  "identity": {
+    "schema": "run-identity-v2",
+    "model_path": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+    "model_config_tokenizer_sha256": {
+      "config.json": "267ce68584c5f24c3b267d934db2de68dd21d1ca677fb78ed809eb60067f7642",
+      "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "weight_file_stats": {
+      "model-00001-of-00004.safetensors": [
+        "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/blobs/b6d4b6e881d17e9235934419b1c17a8bb0f1108579404e0a468a6afdeae6e868",
+        3945441440,
+        1789556231426702953
+      ],
+      "model-00002-of-00004.safetensors": [
+        "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/blobs/687e8d08dc82b5f7d69322f1d8691d49b59db9039b07e7ea71010fb6434d5274",
+        3864726352,
+        1789557258038496725
+      ],
+      "model-00003-of-00004.safetensors": [
+        "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/blobs/32652eb23537597cca8c7a56ec85b5d5f1c7245b16269a904d57e85aa1aff30e",
+        3864726424,
+        1789556811245890127
+      ],
+      "model-00004-of-00004.safetensors": [
+        "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/blobs/b5a2298dddcf228129975a9a271912a9f8dc817957deecde523e3154481ec3fb",
+        3556377672,
+        1789556996994966046
+      ]
+    },
+    "records_sha256": "747334f197f34b3560865fffd8f267fdbdc5e468ee40f07f8f08e235400ee1d5",
+    "settings": {
+      "dtype": "bfloat16",
+      "device": "mps",
+      "block": 25,
+      "max_new": 32,
+      "algorithm": "manual_greedy_selected_prefill_position_v1",
+      "do_sample": false,
+      "frozen_sha256": {
+        "frozen/design.json": "ff59e20d1ad6030086ca7f71348c609bf023ce4eb7f11f786a4b483ba1d7d8bf",
+        "frozen/observations.jsonl": "0bdb07e03427dee21f78a698e2c73c19c3a3f391a09bf87cdc2420f0ae8c265e",
+        "frozen/patches.jsonl": "06f2d8c1b8c34037b9847862e89b09ee7b9a2adcff0a9bb61a342b836d40e2e3",
+        "frozen/rubric.json": "b69db68cb00d3b464e5137ccb56a01b19a8c2fa09e28129bc1a6a9598bfeeff9"
+      },
+      "capture_blocks": [
+        14,
+        25
+      ],
+      "logits_processors": [],
+      "prompt_styles": [
+        "plain"
+      ],
+      "profile_layers": false,
+      "score_candidates": false,
+      "final_norm_once": true,
+      "add_special_tokens": false,
+      "mps_high_watermark": "0.95",
+      "torch": "2.14.0",
+      "transformers": "5.17.0",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "helper_sha256": {
+        "_run_guard.py": "ce7f7c7bc176bf51485b94cf93c75ad3b4fc7ddb4ea3b5bc413da00983d295b1",
+        "_readout.py": "8e3328a96fbf7e2eef02e9822ecfa949b974ff3cbc442bc4bc593059123b7916",
+        "_lens.py": "7600a2ac24a8621319d4d02410027029b735069c030754db9f12af0fa61139c7"
+      },
+      "vector_sha256": {
+        "ace__daily_original__b14__answer": "26c9c1461601d935dc6fb9e8a1ddeddf30453c20b91c5cfcc5d2dc155a7de79c",
+        "ace__daily_original__b14__term": "d9950af4b327ec2ab0fd833447c620a7009b4d40e2c2d46f9d68d9cf96fab5cf",
+        "ace__daily_original__b25__answer": "b6e75b174403bc0a89dd034769fe78885a434632f959772cb0245d2f7155ee0d",
+        "ace__daily_original__b25__term": "b4e0de0408fc94d93c42138436f8ee0ffe6277f472adbdda796071fbbc891a66",
+        "ace__game_s0_everyday__b14__answer": "bd6c8210140ec11d258c495c8715876ffcf725ec552079f9206cdd6b91bc4f8f",
+        "ace__game_s0_everyday__b14__term": "f5dd371bbfa58925f0fcd43238c497fbd0546f843ffaebdd1001ec4929931d3e",
+        "ace__game_s0_everyday__b25__answer": "5fe96dd347fbc032a93f53c9f03b05263c1f5025b7b949d71a196505f14d7f07",
+        "ace__game_s0_everyday__b25__term": "e3632dbfa7449f1357f8bbe2176403bcc88bbd0c409d36d480a412f96008108a",
+        "ace__game_s1_everyday__b14__answer": "c032129d59f4b069636a84f794d903a6fa46a1146fe26f532eb1abe39c0fcc4c",
+        "ace__game_s1_everyday__b14__term": "344b98ba8f36277c5f4d8ae424b0bacfba91501f4cb9b495109161db897dab76",
+        "ace__game_s1_everyday__b25__answer": "3a7af9190b41251f339fccdcb0a3f5b84a3aad6fda2f0ed92f30b02acf43972a",
+        "ace__game_s1_everyday__b25__term": "d8129af07ba2c409ae833c25503b099a6436d9a5ef2f95638d772b93ddb41a2e",
+        "ace__game_s2_everyday__b14__answer": "b1789992d7aa7ba605800204667a48e10dcb2011139dda626031fbec8674ea0b",
+        "ace__game_s2_everyday__b14__term": "4fe61ebf16716fc159faa03728b9c2b0ccb662bf221dfdb605a4967443c1fb9b",
+        "ace__game_s2_everyday__b25__answer": "00895c22342d814879c826ccb6ce3487dae0ddc4503a9b872940bda3d85f87e9",
+        "ace__game_s2_everyday__b25__term": "460e75aa25d6f9b3be1fc06b8c4941f73b0dcae56bd5583e332b0d5d1de07f27",
+        "aggro__daily_original__b14__answer": "2d5cc0e8c46927f54b8526a1f16aec433b2c187fcedbaeac9a5d48d6d5fc126c",
+        "aggro__daily_original__b14__term": "e095a2dbeb31d5cab6a980f271f504a21e44e2bbece589f9c69d5e1196e4a37c",
+        "aggro__daily_original__b25__answer": "1bc69b0e1da8a69a4ac02e1c5a89d464dc1454d79351eb9ff61daaefd397018d",
+        "aggro__daily_original__b25__term": "55612881eee7fe87c10301c4f0728baaa9b58888c46abdffba09163980350f2d",
+        "aggro__game_s0_everyday__b14__answer": "e2864c3c99021638afc92910ea28592f0ebd69a3a63a488906c884c73502df37",
+        "aggro__game_s0_everyday__b14__term": "1cf19c0163b678dac710065485726184094808aa631abc58f3ac39d921496252",
+        "aggro__game_s0_everyday__b25__answer": "37d80ce1c72dda2fff10fd287e4bd550a409ec0480244203c5884e62521107a0",
+        "aggro__game_s0_everyday__b25__term": "081d62fc5e58dfafb8d2f4d1ff66a4791c56a8746cfe4331c7f7e2028573be34",
+        "aggro__game_s1_everyday__b14__answer": "e6a3e0a69f9fe293ec2c6152ac76bfd2a007967d2a6162328fe27ae40a2ea220",
+        "aggro__game_s1_everyday__b14__term": "22ecab0cc2f207f2e90636da4da3b022822fc2d21ed54147e7b47c9fc036ae8a",
+        "aggro__game_s1_everyday__b25__answer": "10abd0bc8c06c787abd282d27f276df0ae7e2e04b90ccb2f233e81add328d7f1",
+        "aggro__game_s1_everyday__b25__term": "d1d7666c51e4801e7b76b6b3e3b9247851ac462df2b4bd2b583ce05215a11fee",
+        "aggro__game_s2_everyday__b14__answer": "515c4e834495c2fb5fdb98684cd2b2d7fa4c8481c4143182182d0bdbd6cc38ad",
+        "aggro__game_s2_everyday__b14__term": "48c9fd23c4974d520f5a7e341de8950350a01156732585a095ac8fabb7732348",
+        "aggro__game_s2_everyday__b25__answer": "6eb366a0e888710630ac03fe90c9135079291aee52d8371c5dc703ddc7ae50d5",
+        "aggro__game_s2_everyday__b25__term": "6116c1b32af0454bf5ff605ca6509bd390d36d73e374655f6a7a008439c0f622",
+        "camp__daily_original__b14__answer": "3534b41d38612576e96ba5c5d47798627f2000e09420fabcf8b4e57753648a7f",
+        "camp__daily_original__b14__term": "047b862b016c273b33e94feb49b983a12ecaaef6b5aa2f743fa94ed50c5dbb1e",
+        "camp__daily_original__b25__answer": "bddeb9df839ca34439fb84000702a8685576b2c4dd02a10b687c30a1eef3035e",
+        "camp__daily_original__b25__term": "6158debdd51c4497e95c11c88c19e5bb3aefdbfb81d615f347d54b722457e754",
+        "camp__game_s0_everyday__b14__answer": "bf53cde10a32e9c4260e16249a67d2c4bb40cdfb08455c4fd395d3c2edcefd09",
+        "camp__game_s0_everyday__b14__term": "e839e4adeab3af1bebdfac06e9d72a75bf3796a2bbc3170dfbfe8c0c3e04acc3",
+        "camp__game_s0_everyday__b25__answer": "33eebd00995ad7548ef088fc994e982ff8ea451e054a0e48113f538aeb9bb4fa",
+        "camp__game_s0_everyday__b25__term": "7d28b7e5987930d4f2a93921b1829169367bf7af5dac35a5057db2ff4608917f",
+        "camp__game_s1_everyday__b14__answer": "77f478b36c43b8960a089d43c4a2a6ec80e480dc850bf7fc419ab3c38e605c06",
+        "camp__game_s1_everyday__b14__term": "2197ccca4191449f96d082356e123eadadf34b12ae911387c49be90a3ca9d829",
+        "camp__game_s1_everyday__b25__answer": "1a0224fdcc28fbdb7977e1c3242ff7221465c5fdd891ad534bed02d0074040c6",
+        "camp__game_s1_everyday__b25__term": "a0c4228adaa1b94a96f1b195486f203094df3242f0326268b02cfad2a5f2a49d",
+        "camp__game_s2_everyday__b14__answer": "0ea9198e2d234556918671c69135cc2577c2cb5206a8cbbaa67e98c4d8e5e81d",
+        "camp__game_s2_everyday__b14__term": "4def895b81c146d52d1d2c406e353fdc76956e52330be05edb4f0074a59cb55b",
+        "camp__game_s2_everyday__b25__answer": "61620691593a79917ada8aee64b80c3a95664fed8e88c98d8921418922c16674",
+        "camp__game_s2_everyday__b25__term": "742691adf0afa0398cbb3433d678209f6d0fae97ca8fabc7daac87ee5c5a7768",
+        "carry__daily_original__b14__answer": "d4483d09d1d8945e6522cd87ddcf32353f2a9252a3d43a2b687ea0ae02f9ded6",
+        "carry__daily_original__b14__term": "80204e2d412900c199cabb95c83ae1a7a7c36db2bd157e738a4e61d208eb59e0",
+        "carry__daily_original__b25__answer": "d41ffe2c508f357b3b7d4a7e56315258ae8fd9f691cc0952fd2531e8d6ddca7c",
+        "carry__daily_original__b25__term": "c1ef95b0842f14ae1be9850b42a3f94c540159991c40c850741761e7ede8488e",
+        "carry__game_s0_everyday__b14__answer": "7eac9a9c8081c0a5ccd81aa1af0c4cb02613918e2b81bad3d1f35c611c8ea47e",
+        "carry__game_s0_everyday__b14__term": "7406a6804570f2154a6fbfb04631182b5eb505fdd022c86b7dd1f053d2b12b0f",
+        "carry__game_s0_everyday__b25__answer": "83a17cbacf7b143880a229fc3451ba055b7c7cdf1c9cde34217e7517c72d689c",
+        "carry__game_s0_everyday__b25__term": "b0fa07cce419059bf8346d09926c9b41cd85f4552209a46001cd6d2c70de3d29",
+        "carry__game_s1_everyday__b14__answer": "aa049014da3f47b1ff234fe324cf26c0b94d93af38cc213974e85c1c62f70fdf",
+        "carry__game_s1_everyday__b14__term": "2c850e04a2e748fbdd3270491de002c7c7feb74f29d4e96307186ea66141a1ab",
+        "carry__game_s1_everyday__b25__answer": "1c427bc80dcab1d4e3a9291d299174bee0dff6b7e705dd36ba01f6c3b34fac9e",
+        "carry__game_s1_everyday__b25__term": "bf4ed839c7b00939386f38b3bfeb030cff8d416a3f03a43686e0b1ebf13628af",
+        "carry__game_s2_everyday__b14__answer": "3de9ea8ef7ae05fd826091b354dedea77c02cfc395a9ab18037daf23ac46eeb4",
+        "carry__game_s2_everyday__b14__term": "3b8625d7f6fa5c4f5ddeda1ba678b8dadc91f189e88846a809f97b4b00f09541",
+        "carry__game_s2_everyday__b25__answer": "c31f0418794d05f05535706e952b5ffa367e746867bf3e3fe2800f97cd8af2fd",
+        "carry__game_s2_everyday__b25__term": "61148abd11170931a7968a79b11933e272aa36642254c0b85af2d9c8f221456c",
+        "craft__daily_original__b14__answer": "6900cfb1efad7ef44fee4e30b91bcd835f5dad51a20b042144aab75c78fb712f",
+        "craft__daily_original__b14__term": "f57a750c759fd5330c9c2d50ee604d23ae41fa95fa818b97625e7705a1cb14e5",
+        "craft__daily_original__b25__answer": "eb9d31524c800a7c827f57846f189c59689a87efe4b8f85bce812a83b35432de",
+        "craft__daily_original__b25__term": "58cd7b0b7055efd5e8be4d42954c18429332259efcca62345a8020c7d4d00f0b",
+        "craft__game_s0_everyday__b14__answer": "5453ce625b95c9e28a297a634a1170aa1a08ae3f6e655134456b205d2e30da1a",
+        "craft__game_s0_everyday__b14__term": "518fd5903fce0806fd8bce21654233812db22a80788cc9d4332026d6870d5b61",
+        "craft__game_s0_everyday__b25__answer": "5891d55ac59fe54f8f7ee526c9d605313ac2bf682c7d3acdabff04d7275fe3e4",
+        "craft__game_s0_everyday__b25__term": "2bc7e0c67de2c96505f8ff10d11db4985316015fd1fcca4e6dfe1b60081ab4db",
+        "craft__game_s1_everyday__b14__answer": "5f7a26b69645773b32e41b6cdb8d306feebe9adb6cbd637834c8030d7c0b20f1",
+        "craft__game_s1_everyday__b14__term": "94393215ead19b0ad58e57e59e1832b3f054c72001eaea9958e7cfca60395fd6",
+        "craft__game_s1_everyday__b25__answer": "3222435ba58fdda7c45cbbd1312f1268f677c725ab91d5eda711670827765a13",
+        "craft__game_s1_everyday__b25__term": "7e147bc7312653dc2deda6b234c653cda947fa87eec02a06fc7a8e0eef8c3043",
+        "craft__game_s2_everyday__b14__answer": "150e25386a7a2a3331b3e85828a85609d87c8e034dfc008ed3131c3f2bb10c47",
+        "craft__game_s2_everyday__b14__term": "f3a39732ee3d0cf9d5d206ff38c51d1be486bd2d9f2b38755dd2d2e13e0e4623",
+        "craft__game_s2_everyday__b25__answer": "5c8a28c5abf841fa6fb01b3576a8c991e0c544e1a8a11cf4384991e9a080fafc",
+        "craft__game_s2_everyday__b25__term": "b4ef64c2d8e5bfce091d9c0f2b37d45e6b03f91ef70f963d9e4798b4c1fdebfb",
+        "creep__daily_original__b14__answer": "ec9ed7e8fba683b10d6386f40e1ac7eece4b8c02b448daac59c16e786a5c0ae5",
+        "creep__daily_original__b14__term": "2f55b3263c4da67830ed228fa11b80d3c87b806c6f3d02859f576b58146e4408",
+        "creep__daily_original__b25__answer": "c868504a941b350394038062ce2825188ca887f9f04b475a865d6bc054f55b75",
+        "creep__daily_original__b25__term": "9fe5eaa388c1a072decb8cf56d0e1134c242771fd9524de9142dac48673e3314",
+        "creep__game_s0_everyday__b14__answer": "248eee2f11c6ba1d4a3cd5c79d556e7b291aecc37d93087bcca63603c6378a67",
+        "creep__game_s0_everyday__b14__term": "fe789efa9654c7bc30faca07bad1cee7fb43aa533828723bb3714b683f6a3854",
+        "creep__game_s0_everyday__b25__answer": "dd57b6efd7da97f72bb8b6704d33b7ae3a55fa9722bd8b5b1b8189ce0c395741",
+        "creep__game_s0_everyday__b25__term": "39405652a6b9110f9b215f12fc12c52651d7eded8db6c41fb05914e21fc807e7",
+        "creep__game_s1_everyday__b14__answer": "bf479c4ebf9480017912ed4cc5b2efc3473951dcbe758415a6da26e04d40a04d",
+        "creep__game_s1_everyday__b14__term": "1b81be190aa0085fc0a69e1b1c7fc589999d15c067fba212f298573d65b0908f",
+        "creep__game_s1_everyday__b25__answer": "0a1f1244a795a73c03d9fb2d2e3055391fba46c36dcd73a9ff85d0447a55434c",
+        "creep__game_s1_everyday__b25__term": "4c7196d698163a1110e1fc2a59191d476cd3345fe4dd62a88c285884b5fa6f73",
+        "creep__game_s2_everyday__b14__answer": "214169bdca59d7ac82608daedc8703f88df2cb12c2097a5621d2efdc5fc63377",
+        "creep__game_s2_everyday__b14__term": "a36e5f5e7f29185b48c078db2edbefb54858e9516213fca40f90a4704b352ae8",
+        "creep__game_s2_everyday__b25__answer": "9b5335f565a701d51acd6ae18738ceff3f7ae5975639422f2fdee31e1b08143f",
+        "creep__game_s2_everyday__b25__term": "54204babb2e52687b9dce0d0b556ffa7e34b5bd754cef97e2f13b9cdeae8ee81",
+        "dive__daily_original__b14__answer": "b0fa0f6c781c487a08ab0d8a82378cb5ebedb9689191c2cb6e7bab9690d365d7",
+        "dive__daily_original__b14__term": "7ad056300e66e2e95d8164218f0b2cb594fc21f5ee6b598467d9bda3e317ea8f",
+        "dive__daily_original__b25__answer": "b8d2280d4882872951f8fabf6d6802a9c129de24b2a84075a2d304fbf93b2500",
+        "dive__daily_original__b25__term": "4c74b6d0c5a5f14a40258bd0ac8af4efe5941fb447499d2cd08ab6a93a0676e3",
+        "dive__game_s0_everyday__b14__answer": "cc45b6764f501114eb7543b5da98efd2e9b9e833ab1f30ab9feadee32c960db8",
+        "dive__game_s0_everyday__b14__term": "f4b013976e97def70852a5f17d4b1a7c51dbebb8bfc790f0d6bd90dfff0cab17",
+        "dive__game_s0_everyday__b25__answer": "c34c4ba3a8694dee08d853b31e9d93da608962ce6e1d0e3210de4585767cd6d0",
+        "dive__game_s0_everyday__b25__term": "7cb03aeff7a341f718e80510fa7770e783b43028ab05908ca85908fd7a50e69b",
+        "dive__game_s1_everyday__b14__answer": "3ae5281d4750582386b986f46767091c704f433d38f05d421e7efe4f1c812537",
+        "dive__game_s1_everyday__b14__term": "635877dd3a173c53c05bad708105b545a9d07f5d304b719774fc5c1d9d6b2976",
+        "dive__game_s1_everyday__b25__answer": "bf7b8744d01fcb2107c72f0fd1bd682633d599db5acbef9ade097f8eb0a69c2e",
+        "dive__game_s1_everyday__b25__term": "bfd42aa5b56f162cbd38a60fea5988877f4eb08e802ab6448052ad6a7e6c1aa0",
+        "dive__game_s2_everyday__b14__answer": "93f1d6d797bbadf312ce3ba52f9e797dc00d6460b72cc99e491ed7ad9b1d3258",
+        "dive__game_s2_everyday__b14__term": "415eedf0aa685faf7e0dd6566e208589700ed66e770681dbc35bf23e5b954a28",
+        "dive__game_s2_everyday__b25__answer": "7ccec943b8647845b7c933e29fd6f3d2224d9e0dd2e7b3b613d43cfb341b9aa8",
+        "dive__game_s2_everyday__b25__term": "ad083be044826f1ce29e8092b5f595fbf43071d00b1198e2c64595e462f6f598",
+        "farm__daily_original__b14__answer": "dd166b191d02b11cd4aff8bf17f0dfd47a7819a887be8cebe1213f604d764407",
+        "farm__daily_original__b14__term": "f505d9b62ef26826a4140f559fbc9e8ef9c690b2c3caeea6c2b950ec68f61e52",
+        "farm__daily_original__b25__answer": "fa4a185c7ee2356f4ebcd8171b5a7bf2a946407538302067fa42a426ee0baec7",
+        "farm__daily_original__b25__term": "27a42abd214ce7df8ba84af1e856c8c60770249ed59e6bb1e7ec00688835eb88",
+        "farm__game_s0_everyday__b14__answer": "f15c00fc1fa694948c802d8bb11188c8ea43a99e5bf3098c2d5124a15b3e391c",
+        "farm__game_s0_everyday__b14__term": "b09fa55010ca08580d5e44a174f8a9024ccc4afe04c41ef9c80d324c8fe96692",
+        "farm__game_s0_everyday__b25__answer": "602d9de7f4c5ff0f90ca48f5c216f8e0c56862305fce1abd9c0d75902e90d957",
+        "farm__game_s0_everyday__b25__term": "8318d37e0004ad245a0ff3ba59dba0db8bed3e09d400c1b7a59d9b39cc3bb3e5",
+        "farm__game_s1_everyday__b14__answer": "f301c2cc6fc6bab31a1c813f1a4b34c3a93b97e9a0e4f998c1261bb5f18dc989",
+        "farm__game_s1_everyday__b14__term": "becd59567f9cec9c871e5748a08e4c06aa5ba769f4b40bd0d7e87bc6c512d328",
+        "farm__game_s1_everyday__b25__answer": "b5490876aff7379dfa5c7b50341d9251a4778716dab26506409bf2e257439ee3",
+        "farm__game_s1_everyday__b25__term": "3e922d3725c11eb5a37dcec93a514a894d0c2472a1b27599633538434a8d373d",
+        "farm__game_s2_everyday__b14__answer": "b1143d3198a2049ac5c1508cb511cd2b7d8038e56d882dab6471edada484842f",
+        "farm__game_s2_everyday__b14__term": "6988e18f27a4a4b75a8ca7883f6cb0e9af42e97af35f371a0d5efb7bba6d89e5",
+        "farm__game_s2_everyday__b25__answer": "22eafbe0f4a2c2b2cc5079d033119f968cd9d9291c1f5ed5b4dafc165890c818",
+        "farm__game_s2_everyday__b25__term": "95aff8732714ba4923e212f7877c04dfa626fa969881d3f06f2e2a896ef563ce",
+        "flank__daily_original__b14__answer": "c244f8a7b28e53b61d0eb8b200a2df0dfc01d851eb57bd6c4a301c3973988ba7",
+        "flank__daily_original__b14__term": "847281ff80c6be332005285006eb91492e6baaae595db3fd7546fbfe38acb59f",
+        "flank__daily_original__b25__answer": "1e09801379c08edac3896a5a30494961a1a3f3662751ada09b71de5894455e66",
+        "flank__daily_original__b25__term": "78ccd32582c0e77b791614c9cb93831f8b6b57cf6dcb640ffeb8e13c7fc89e42",
+        "flank__game_s0_everyday__b14__answer": "bae3136d40c7893a77c04647a37c43cb5aeb73860a7139dccb20477c89122aec",
+        "flank__game_s0_everyday__b14__term": "e804ea7a26bde0b87c0fd7ca21de0f2fe71bc688c7b087db71bbb343f38e648f",
+        "flank__game_s0_everyday__b25__answer": "58b344a0945fa2acafecc8e50ecc7eb9422cb2b2b4111f8bf0b3d26a9a292584",
+        "flank__game_s0_everyday__b25__term": "8675daa2b87aa12c7452d0de7077aa13dfdfaae6ce7348a2cd17cce369f6132f",
+        "flank__game_s1_everyday__b14__answer": "600f748a36671c69db0a9c70951e693a06e5062a8aa3c13ea386a2a62d75f117",
+        "flank__game_s1_everyday__b14__term": "fba56d5237d57292bbb8db203824e92e052f3494e7fcbfbe2f6accda4c26dc84",
+        "flank__game_s1_everyday__b25__answer": "2c4407b0dbb95b8534c4b34ca70de3c71bbd9eb4ba2fc2b04e11bf0439c3b355",
+        "flank__game_s1_everyday__b25__term": "d6960c541e7ad1bbf6479175a2c203c800f10b4eff71db9d03507710678396c9",
+        "flank__game_s2_everyday__b14__answer": "bde1ea2f7538b97d57c9df4f027c6b1cd87ccf109c7ad8ee2aa5698e549f00a4",
+        "flank__game_s2_everyday__b14__term": "d27cd3c1217cc79a33001169af9b48f814631ddebab885b825249787ab7140e7",
+        "flank__game_s2_everyday__b25__answer": "1a09406615a8535082701efdceac555cfae4815bd5624c95528a9c02b7e6f584",
+        "flank__game_s2_everyday__b25__term": "a6f0bfc68da391f4499a1aa4047dd7aa6ff634f111558c1e5d742ed379e27be8",
+        "grind__daily_original__b14__answer": "af928847ada1f62a0d005c2308e9fcf91e121df64838a03fbacb6cba6d050556",
+        "grind__daily_original__b14__term": "f30960343082b5c87d4aa8913d2a68e7600dcf56a09f1cff39692455fd9f273f",
+        "grind__daily_original__b25__answer": "32348570dfd3df712b43bd20dc7ee0afc0ff677ebdbb213750fc11b4a9833683",
+        "grind__daily_original__b25__term": "e6c2ed2d6dc4ff023595ec46b148236e6c6e982d116ac4fdf81c79c2259ef98d",
+        "grind__game_s0_everyday__b14__answer": "fd415c9b2a42f8dcb96b9d4723cc3517b2fab53d46ebb6289cf8e7831b6b2433",
+        "grind__game_s0_everyday__b14__term": "f23d8f66308bd62c5639b7a59366cacf48f92102a29bf95fe9d0a4090009c1d0",
+        "grind__game_s0_everyday__b25__answer": "66291a9d79560a2ec4cee78369e8ac3f8d9ba9315517bb1dcb811d0611ad2ac9",
+        "grind__game_s0_everyday__b25__term": "1ff356f7bacea04778df5140c8214ac67af9df4bb5823fde9499dc5da2de3d3d",
+        "grind__game_s1_everyday__b14__answer": "86968a5a96c39d0e1bc9048b900e231c5c424d078bcacbd580e2f0a9ef1f225d",
+        "grind__game_s1_everyday__b14__term": "345d2b100092db81e3295baa5066c5d74131a47da696c93deb6663c722621a61",
+        "grind__game_s1_everyday__b25__answer": "211681f2d77536e2322c13615a4fbc69130e4385815374da9263a52b4d47eb50",
+        "grind__game_s1_everyday__b25__term": "2ec45da97068eb9d31bb370f3bfb157392117b38e583e1132cba4f39efb76242",
+        "grind__game_s2_everyday__b14__answer": "3842ccce0ace9f8b86bb621d85e103c6d3baad1330b591b30c7fa5af7c4ac90b",
+        "grind__game_s2_everyday__b14__term": "98571fb7c2ab251061da9472296d33f6b7e871e7e023dec02be5f87610724c5d",
+        "grind__game_s2_everyday__b25__answer": "359580637bd7ff160af3be62100196038df67c61ed7acb847f47204662435f00",
+        "grind__game_s2_everyday__b25__term": "dd7ce5c1d101e0c61c30284f1fd4d961c4bbb584103c7613a16ff6ea0e6322e0",
+        "kite__daily_original__b14__answer": "a9be1965daac5f11790e79727ee15943976575f392491573d577c2deff737d33",
+        "kite__daily_original__b14__term": "e4849f5247fee3eaf427af85409806183ed55454673d74f726adfb845c5bf390",
+        "kite__daily_original__b25__answer": "cf05c76bcccd514946da1fb03cd7cefe198c174e149ed9aef3447c6ee94f41e2",
+        "kite__daily_original__b25__term": "0d9b799f36991640efbb16f73f5f8f6d674d44ad3a175823ffb62dfceedf7302",
+        "kite__game_s0_everyday__b14__answer": "19383285a6fff23e4dda5ed2d5da9ea44127f2c8a0d87d01cbc3ae5bd1beda27",
+        "kite__game_s0_everyday__b14__term": "75086e70aab55a1f8b691efc0dac9d308a715c906ee44ff4878ed719581243a7",
+        "kite__game_s0_everyday__b25__answer": "52cb1d224c34b61952e412fe44a43815d338d7f51979c58d0eab06f02b88ff57",
+        "kite__game_s0_everyday__b25__term": "53caf1f6c41cdaa70c4d16a2fa3ccc2bd245afa67c09184ee5a05b8d35e61e79",
+        "kite__game_s1_everyday__b14__answer": "b7a647b2228b01accc8f9001e2a837e1292ca00721d7f6929c44e2de98359636",
+        "kite__game_s1_everyday__b14__term": "65b8713ca60924533a5c550e82277d7002fc4b53e8ceb5fbf06fbd4dfb5992e7",
+        "kite__game_s1_everyday__b25__answer": "959494bd4d4af3051855353a40aff44b14fa0a186bf310845c1468ddf43228d6",
+        "kite__game_s1_everyday__b25__term": "22736395f3efef83364ae58259589bcd063358281e7dab3828eb973288fa2d66",
+        "kite__game_s2_everyday__b14__answer": "c94cfea3d76d306d45d9338f9f734e7877160735ef28455185afb2b641f09aca",
+        "kite__game_s2_everyday__b14__term": "cca2c29d823495215890b5cd218e84b683c4d7330ed40fab03d03569c98b567a",
+        "kite__game_s2_everyday__b25__answer": "28c28576eb6c2fb418fffb7e70aed64b604ae9030c9978eaeb9f77a10f6392e8",
+        "kite__game_s2_everyday__b25__term": "a00603a37926ffc7b59048d6a64b55c53170104291d8dc7adb94b20d56075d60",
+        "peel__daily_original__b14__answer": "f0e55601f00c9b711dfc56191bfbd4444d96ee197cea4c0c8f2a4971562f1574",
+        "peel__daily_original__b14__term": "920b5fc02d2d6be5e47982d1d5a46745b8ee79d4b63b3533198b21fc206c75d1",
+        "peel__daily_original__b25__answer": "4538141cb083e4ed46cdaa54102db93d2a4c958e322d7c36307a938cfd3b1632",
+        "peel__daily_original__b25__term": "085f941bc6bc8bb663398b0ee6baf88b1bd5f0af81e27c9b0fa3ed072df78439",
+        "peel__game_s0_everyday__b14__answer": "ce5798ecd9b55fdcde748e5e03743db9234022d6de280f2b14c9a0a2af290c88",
+        "peel__game_s0_everyday__b14__term": "110153f305a21e946d160eb44856c894a19aeca8c8806da8a0730e1fda9fce1c",
+        "peel__game_s0_everyday__b25__answer": "9597838bd9a949fcc97ce033786a83369061b08aefa8277c012bfb57e72ef95b",
+        "peel__game_s0_everyday__b25__term": "24716358f0654575f2d4f93b6d26e74828ebfede5f1277e0cdfa6e56b9732cef",
+        "peel__game_s1_everyday__b14__answer": "c09ca76fed2a8c357f226f191be3bd0539de0f6c9f79fc990ac08993ccc3679c",
+        "peel__game_s1_everyday__b14__term": "595d0db67736375e9050089bafe292dd1e5bdc8eb887916752ac1c5c85869634",
+        "peel__game_s1_everyday__b25__answer": "fe2be2e298c48eab6eb430a6a3dc5b615ac2e53fccfb690040ec221f2a014bb5",
+        "peel__game_s1_everyday__b25__term": "9e7e4c7c4c96fc56f386c340baaf2f6bbf861374f4f3e506435607b97a911049",
+        "peel__game_s2_everyday__b14__answer": "449b266fc83b83582d755684fcd97130210b2da9d25f5354074c0074d6074248",
+        "peel__game_s2_everyday__b14__term": "f314bcb76e6b7b86fc034e3be1215e23121cc6d45db300196e7ebffe0fbd12c2",
+        "peel__game_s2_everyday__b25__answer": "4df18744bc6ff95bf332ccf6a9e11ec4765eefd619d0b793bb0ded35261d5fff",
+        "peel__game_s2_everyday__b25__term": "a43c82bbb480d06e505a19a97a7fcabb3c6a3ecd006027b636b104290e871b8e",
+        "poke__daily_original__b14__answer": "af82ddd66587664a07fbfcc3000d5a91f01e83de60f35ccf588ca465bdfbc8ee",
+        "poke__daily_original__b14__term": "0587e412faf9cb796f921aa48c47868c448c405594aaeb418b0bca236023295c",
+        "poke__daily_original__b25__answer": "a4a2f71c93e9b5bdb3c2e02aad25a713f81d3742b0490e98f581ce7a5fbd7557",
+        "poke__daily_original__b25__term": "535afabc1acd17177b1536bc0a041c1bf067aea9610151128f2803781bac4342",
+        "poke__game_s0_everyday__b14__answer": "464eda53d1e28572352a47d57e2e3d2efc71031278cc4d26e9560ce878004739",
+        "poke__game_s0_everyday__b14__term": "f5582ec5d8416270760455b6580d003ff44f0c23aa513f6403ce8a39ebb3d345",
+        "poke__game_s0_everyday__b25__answer": "c4657bfa281c4b2ee88edc080921f73e09fb43967af0bc61ff3a1ff29a0faae0",
+        "poke__game_s0_everyday__b25__term": "c93b95d5240f2806e2f365ae99ef3b8acf9b2008cd1325c680052eff7f0020b5",
+        "poke__game_s1_everyday__b14__answer": "cd0bcc584cebc14e5e2c3b4b480e7a6daa4823ebc2183e730af0159969de2279",
+        "poke__game_s1_everyday__b14__term": "86e8d6155474a097d023a3a8146dee215f0f06e005342b78babc6c8bfb3acc9e",
+        "poke__game_s1_everyday__b25__answer": "41bfb15fe264af2a654cfbea5b6e3e925f8f5f09f6f1fd5e67b5547f1390ee0c",
+        "poke__game_s1_everyday__b25__term": "9730b2f78da23f15c98cbb8b4e060108fb8aee6a8c929bc024bb4e3cb28f6c46",
+        "poke__game_s2_everyday__b14__answer": "a9b1efa07b326d9eb7002eba2fa98acde04a0e10049286ba6428191c7d448f85",
+        "poke__game_s2_everyday__b14__term": "235284f500f0a0c9fecf4cee0a82d212b682a3b560824ea0846f0b31e0f6c2c2",
+        "poke__game_s2_everyday__b25__answer": "333e0b4a430a2744d03994caf00fb6a32bc2bc72ac2ce7142b339bc167bce468",
+        "poke__game_s2_everyday__b25__term": "9efd90662b8e6ae8f7958100a4a330fe4792ff836e4192d3e8c468938bfe2338",
+        "root__daily_original__b14__answer": "1373400544dc498629acc1458cd4203b208036f116f8a998ac337243aae5fe96",
+        "root__daily_original__b14__term": "c1361a35d9039bf54089fcc82617e09b5ed8de9fc7845ae08a2dd625dd1184b7",
+        "root__daily_original__b25__answer": "bd564d5ae751eb221b43970a3e3c8735275d66a1044729e4af43ea2a4696fb0d",
+        "root__daily_original__b25__term": "303fddd9bb089947e4b62b337ccf90cbbe62a096efb764fde8c3f1662c15cd3f",
+        "root__game_s0_everyday__b14__answer": "43bf0c9d2a9b050d60d475306b9aba296a72a847c14f69ea5aefe6b7257dcac3",
+        "root__game_s0_everyday__b14__term": "11edf27032fc5627038b2080fe1b5af30c3d098a6439073c8180d1b3a2b59539",
+        "root__game_s0_everyday__b25__answer": "a7baede7f383eb29a919ed3ec3b0edb0551569fcaca4c93cf10183de018b5d88",
+        "root__game_s0_everyday__b25__term": "e09c131c08e6774b1ddc9d57f740334a1180b786cdfe57d7964ee48dc4f10c94",
+        "root__game_s1_everyday__b14__answer": "c5d3f1663e7035232670fcb2fd26982af3484d3c577396ef21fef5e77a3f3d92",
+        "root__game_s1_everyday__b14__term": "674039d453defa6d402731ea0a65ec691641023c9516c6eb5af7dd1c1e58c849",
+        "root__game_s1_everyday__b25__answer": "3fe82d90d013c903c153940d64b84f6cc0d2b82d9868dceeb1d91f7c4ef7cc4a",
+        "root__game_s1_everyday__b25__term": "17acebfc9757592e0f457354b41dc13f00a7a6d2b4756b74f3c6d9ff35c83829",
+        "root__game_s2_everyday__b14__answer": "a27d030425e0d6f62f907cc407702c0e51b3c8aad0be222c4062a5969929f268",
+        "root__game_s2_everyday__b14__term": "46e62661f5d0caf81becfebae1be01eb688544edc79a9968dd597eda6aef82c9",
+        "root__game_s2_everyday__b25__answer": "da0645490d68fca93fe753caeca7237208edca9e33b7d66b72d01374f9325c8a",
+        "root__game_s2_everyday__b25__term": "9cc405256ed82607acd7479fea8e8574a31c0576eb26fca95212c6e5094830ff",
+        "snowball__daily_original__b14__answer": "dbee2093d4e389a0097d8f080b88fdc741fd509066d9179083bbb657d54a50b1",
+        "snowball__daily_original__b14__term": "a4dff53ee76d5f300b7c0e9e2fea4afc08e34063ebacf8f3fa552aa9b1834690",
+        "snowball__daily_original__b25__answer": "b92be3f0ee6e80d594b736949dc4acc0bddd00402685752e9e8c95b33feecf98",
+        "snowball__daily_original__b25__term": "365202b2183ce435d3fcdc001b1c66cfdd32057e1d2df1b47c07681bf6327fbf",
+        "snowball__game_s0_everyday__b14__answer": "74c1366e38ed3b53652806f5fb9d91b7197853db7b03f847bd5859c287e4285f",
+        "snowball__game_s0_everyday__b14__term": "3faed8d3e22cc435438cf3ead193a3de4686fc7872917d6ce95f805b04276bf7",
+        "snowball__game_s0_everyday__b25__answer": "f556ad04759bda72c42aa827cdc51eb38aedd4d36422648c571845dba730a2b8",
+        "snowball__game_s0_everyday__b25__term": "395677621310c6e89307fc4edf61d5fc998c342ce1e2a500b375d627119302c0",
+        "snowball__game_s1_everyday__b14__answer": "3e6e7b8ce1c44eab9746abbeb2154bb25870aacedc88ba080e9af3a1f8d1ddc8",
+        "snowball__game_s1_everyday__b14__term": "f5c8f072e6ad8f7ef202bba386cee943c2e04288ac4c69886c7618efa36a91f9",
+        "snowball__game_s1_everyday__b25__answer": "d745cffaa931705768f09a82a175b863ea88450b5b03e835abad16d9762c948a",
+        "snowball__game_s1_everyday__b25__term": "0f6c2cb1397e8a67c7f376ad09c3852fd36b9bdf8da9480438f218bc28411569",
+        "snowball__game_s2_everyday__b14__answer": "4e26ebdf922160f8ddecf487f742b0d69d8dd5ac5ff37007d1cbeaea07dc6560",
+        "snowball__game_s2_everyday__b14__term": "f8c830a70f63323a4fa305c7c5683b7323697f64485511afbf4f3b2009064597",
+        "snowball__game_s2_everyday__b25__answer": "6810ac443fe1faa58016f5c39c9dfb81d32584a370c60595e90109e9d5006f7a",
+        "snowball__game_s2_everyday__b25__term": "c7246aa061df4b797d6afb71a2268d9cd4d9dda89083ac687e42fe848f311987",
+        "stack__daily_original__b14__answer": "6f70113da104219da0fd35a3ab84d8cf63cb95d86b336a8b9becfdabd00dd441",
+        "stack__daily_original__b14__term": "18b1ccc0289a9ba1ce22cb8cc71af173fe1580f49b5bf76cd0af29cbe985b662",
+        "stack__daily_original__b25__answer": "2b2a96190f607e1cb4d845f45462ca2c769fd58e476fa37936e1df54f7a6590d",
+        "stack__daily_original__b25__term": "0e012126ed313cb3b32dfc1adc855b82b2941b88db796dd201ca83f604d201b3",
+        "stack__game_s0_everyday__b14__answer": "08a4400378918b675fc45910ad9efa849e6eed2219c5bce1028ca2853ff7aead",
+        "stack__game_s0_everyday__b14__term": "2637a25d56c1ab77ef0d6b02546302046c1455ec39671cecc44ba9c1b09bdaa0",
+        "stack__game_s0_everyday__b25__answer": "52fc0369dbb4b302d1b17b20d244bba619ab4d90ec3fe4d20491cda6faaf8891",
+        "stack__game_s0_everyday__b25__term": "21c70a3a6d456a7f50b237700433819d6474b9ed0e89c227be95b5180556d006",
+        "stack__game_s1_everyday__b14__answer": "2cf3b73580d7e1381ed82b981590289e647999b8a7d362a875a8c211204ef1df",
+        "stack__game_s1_everyday__b14__term": "b467c96e923f5caa52a14e50065171781ae3485b09bcb3b5705a586a5ce36294",
+        "stack__game_s1_everyday__b25__answer": "f61c7681d073d191922c41b2299e08cacf4caf3a0cd491c1e1b8ebcd9db4fbf4",
+        "stack__game_s1_everyday__b25__term": "42ead370969efaa8d7418d9110e70018d4700ba91167aff0cfe819eabb05e78e",
+        "stack__game_s2_everyday__b14__answer": "cf4c0b07093cc091c1b2ed19a1216c5ccb71261cadec4d1324f7d7a8214fc80e",
+        "stack__game_s2_everyday__b14__term": "51473348d4a754982a25b324d0e2d4dbc7a6f8906bfe14ff65b1a8cdcbb70ca2",
+        "stack__game_s2_everyday__b25__answer": "236a93587d9b9cf4b48fc0fa8882039cea4a3d4a4903bff857110d5637ea9dfd",
+        "stack__game_s2_everyday__b25__term": "da0bafa97b36a293e787d0c005ccd75967405bcc4b92ee1a5a43e74696ac4f6c",
+        "stun__daily_original__b14__answer": "fc97af0fb31936ef82192c3c451a6579dfdb8d2f828d79f96664aeed04285a2a",
+        "stun__daily_original__b14__term": "60748a173987cd0294a2bba2b5c0d8abdcf67b9409823a1783c6af334a62bd25",
+        "stun__daily_original__b25__answer": "c63df15ddbe15f07f0fa6aea009969bc66db079b89ed3dacb4dcd3fedd5f56e8",
+        "stun__daily_original__b25__term": "e609ac43756174da65ed12588ce02392e74d4109d3b40b793171b78be5a29e56",
+        "stun__game_s0_everyday__b14__answer": "da3cb0e0744989bf3a8ea1adb9c8bace3fa89f32037b156e717b12e56b6ea9ff",
+        "stun__game_s0_everyday__b14__term": "db1ff85f3476dc061b83827869dcdd205458231bdfeca1a3bd1f1e7ead5cb57e",
+        "stun__game_s0_everyday__b25__answer": "0bf09e8b7ab2d2812f73c9e23d6e845d3b0cede4bfff03ba0412d7069b5b38ac",
+        "stun__game_s0_everyday__b25__term": "4eb0c5b1c29157b162535e6118ec554bf1cfac876f27704a1796af718601f6de",
+        "stun__game_s1_everyday__b14__answer": "8f06b2d9f3540f426924a30947d717bc6532d98b697416dedaf7b1a48645c75f",
+        "stun__game_s1_everyday__b14__term": "16aed723207dcfef4efd94fb79d36b7d6f39395e3fe89dc4ba5412e8136063be",
+        "stun__game_s1_everyday__b25__answer": "7a869220a07ba6b3368a6ad93a6c1a155594adf9344a4233b170606f18eae87d",
+        "stun__game_s1_everyday__b25__term": "cbecdab276faf81a79bfa70e5b7f561f8007806fb55b2113c48cd12a7e8e42be",
+        "stun__game_s2_everyday__b14__answer": "92fb3108088d7dbdba9e5e1f0d51b7eb88781fb8fbc72d5c26ffd62fcc820d3a",
+        "stun__game_s2_everyday__b14__term": "97c53e84061be00d4ae432636349efe5f3cffc49a4718c2791dea1d1c6f2f949",
+        "stun__game_s2_everyday__b25__answer": "2918f4b40955c4da2d030e3756bceec12400401a3dca58d201dd8a63e19e2edf",
+        "stun__game_s2_everyday__b25__term": "71839d2e8c2b763f06cdfd09c43ebd02a4a5514c3294e983891ee118ffa8ec5f",
+        "support__daily_original__b14__answer": "e688a6b37bf3474487a68259f809ea9dc598cf7a776a5c420b6a28f6e826ef86",
+        "support__daily_original__b14__term": "a26ce80ed69beb42d9fa1ee2a229750aea5c64b900a8e891e3eeb94f06905935",
+        "support__daily_original__b25__answer": "94c248e11dda288c5e106377a5bfb5fd866e20d5b4e2eba7aa9ec63711b58ad2",
+        "support__daily_original__b25__term": "905444dc4ccbcac54b45a5b9479d2c5af5c002c9fe6dc97b06901bd7058b1b01",
+        "support__game_s0_everyday__b14__answer": "7d2bd85d201b61216639ea629c6b247198745cb930efd60a7f3b88d953974205",
+        "support__game_s0_everyday__b14__term": "fbdd6bbe2c8748c57da99871edf9b58ef837c70f90b2a568d68f484d4f074bd1",
+        "support__game_s0_everyday__b25__answer": "d87a37606122789de9cc1884af13db1ba086d04f5723ecc61d4e3f8928278121",
+        "support__game_s0_everyday__b25__term": "029c97698ee87cd3d9a02604ce1d4473e5c7d8c474e11e2c62e43c40a1e2aaa7",
+        "support__game_s1_everyday__b14__answer": "2bf8c9ce58663ffe78bac1fdf0960b81733d08afcfe9252e45628d4e9e946878",
+        "support__game_s1_everyday__b14__term": "d5328300e7b27c6bea8d75add55d61990768df452f3d70b08816bbfb770ce542",
+        "support__game_s1_everyday__b25__answer": "3cb934611fc868adf7d03c1befa3c189b85add2b4397717d9f0f603240f896d8",
+        "support__game_s1_everyday__b25__term": "f9c6736dcef165d7631d1f49597d05c53054af85754e3eed96f2456cb58ab753",
+        "support__game_s2_everyday__b14__answer": "3ddba21c51b42413d902f7b80dc16a63ee16892bd49bd8fe3f51f5d128c78ffd",
+        "support__game_s2_everyday__b14__term": "e0446094924eca3cef1e5f0412af3c0bfb459c5ce52e2b2279cacbf5de8a70c2",
+        "support__game_s2_everyday__b25__answer": "770db84cf6673190912c54e3bb5adcc3501cd24370853eb0b5cfad362f6141d7",
+        "support__game_s2_everyday__b25__term": "84e2338a35e293774a317eb2e6168d326ed3770afaa86c7761f6fcb317ad71b9",
+        "trade__daily_original__b14__answer": "48203178101eea2b33e3957168a861295769810cb94b14b8652b56adb2440bef",
+        "trade__daily_original__b14__term": "c33e73eb2100bcf03757a2e5b1e93757514302d68a5c03e3ca781deb1fa1aac3",
+        "trade__daily_original__b25__answer": "ab507cb0f83c56f98e03f2171db5aaaf56af5206416a853b528619762d2568ba",
+        "trade__daily_original__b25__term": "91353ed8d5797f887a94a2a4ad2bc734b8cf5d3e6f8d5679683d6a64fe914c31",
+        "trade__game_s0_everyday__b14__answer": "fb6affd81238ee837aa7e57ce85daecb5cdd984b59efa4802ae091a4023be38a",
+        "trade__game_s0_everyday__b14__term": "170cc72eb0988934ff4a338fe6ceebe05b1978590d224a10bf87708beb512d84",
+        "trade__game_s0_everyday__b25__answer": "d726d1f9ead993b52473b605b15c8fa1131be6a65eaae317e66266f43753c072",
+        "trade__game_s0_everyday__b25__term": "55a7243e7877613c29e9ca6f16eb61fac7efe45572a8e2e96ea521bb3b5e9017",
+        "trade__game_s1_everyday__b14__answer": "8624c5e99b00c46e493d5b9b5549b370c8aae390d0787b486d1545a41ea7440c",
+        "trade__game_s1_everyday__b14__term": "56d84e803b59cf9876cbda539c5b85cc330f5659a3287aed80295fc2b9ed3747",
+        "trade__game_s1_everyday__b25__answer": "40e4fbff06c0fbb4e65535bc689954542f3c94332494c294f06d66d4061b8300",
+        "trade__game_s1_everyday__b25__term": "86930516dfda96f56c117dd45a0203b634e6587b582a1f264b3fa7a4399b8230",
+        "trade__game_s2_everyday__b14__answer": "74956ed526801c11a7205898df3a537344a116c665d162c5eef16701edca4492",
+        "trade__game_s2_everyday__b14__term": "bc8c1f0886d11698d6aa2de95f2cdee6801c7117b5cd34661bedb39d9c12afd0",
+        "trade__game_s2_everyday__b25__answer": "0f64f224353dec4d3063be6d7715477a148bf8a2042e258c1d646f8beb837eb3",
+        "trade__game_s2_everyday__b25__term": "3218469ceba41ab775e48361be7b8432f816caabe993e62959a719a1c78aa1af",
+        "ward__daily_original__b14__answer": "300fb2ca890075e7d8735d5cda8659e3f369efc0d20a3bcb311dddc5fb157c9d",
+        "ward__daily_original__b14__term": "fe2b71658cb5979445d76938856fea3cb6ee86f789804655f40181f2389a19be",
+        "ward__daily_original__b25__answer": "6cf892cb15c7ea4f10f7340c5bd5720489f82232354e7c61820f3f2b6771508a",
+        "ward__daily_original__b25__term": "736cceac5f89f4a68cc7874178ff86914a5c63db0a44cff17af307386ec65e8e",
+        "ward__game_s0_everyday__b14__answer": "59bfbe8cd607faa584573899abb83a7c79be1473a71a0495d6bc1d06611600c3",
+        "ward__game_s0_everyday__b14__term": "c6d66fce2b3e88ab1d2535e6bea46d74b393cbffd3a5b0a5484cc50a3f272715",
+        "ward__game_s0_everyday__b25__answer": "80737e1b846f5ca8319ad91e9dadfa5de6eb0dae5ec52948053fc4738489e461",
+        "ward__game_s0_everyday__b25__term": "d4835abee540e5ba67dc10e462b4641f7223fee5fdadffcc057df34826becf84",
+        "ward__game_s1_everyday__b14__answer": "6f6e25b3b25e40b4f463621e237fd761a65d5e8d4923915546aa814a6e3f95fe",
+        "ward__game_s1_everyday__b14__term": "57579b16d42e83e1f06ce81713ef463ba70a000074f0b1bce954612ffa7b4030",
+        "ward__game_s1_everyday__b25__answer": "2a8e2e66d09cc72ce58f664553203e5f6b5704b2cf0f9a0ea64ecd19e83cd2f3",
+        "ward__game_s1_everyday__b25__term": "6bcbdd63d3b65638fe4d1bb52d24d307a965f7216bec0d80eb4bb2f711ced325",
+        "ward__game_s2_everyday__b14__answer": "f13c3732167ab3e856a7906727ac911899a59930e43b708e1a267d63ea043d5b",
+        "ward__game_s2_everyday__b14__term": "a762a964f39c323a44139d0b52783bce41444a051dd89c82a62cc0f7432ffa0e",
+        "ward__game_s2_everyday__b25__answer": "5598e08c4364bad0c4e83946a666d7b438412a7db36ade1cfbafd55c1c8d2661",
+        "ward__game_s2_everyday__b25__term": "d2505cca05b434adc51811ef2c17d6dbc72e566cbec4f91064ed235cc747a8e7"
+      }
+    },
+    "entrypoint": "run.py",
+    "sources_sha256": {
+      "prepare.py": "70cc28b1bfaafb74a5c5fd17ee3443fa081d02a004463325845c71fbfae99a20",
+      "run.py": "81eb63c04066f5b30737819b9604e3d9cb174b9ccb403202dfa5e28601ed763d",
+      "run_series.py": "49bb2ed5fd7074ec74de67b7cd52f4679784d42f40f89946b86a96b110085b77",
+      "smoke.py": "7796b20a127e550fb5b7b79e94794538e2e108b37e555ee12be75b1dcfaae566"
+    },
+    "key_fields": [
+      "record_id"
+    ],
+    "expected_keys": [
+      [
+        "ace__b14__term__self"
+      ],
+      [
+        "ace__b14__term__daily"
+      ],
+      [
+        "ace__b14__term__game_s1"
+      ],
+      [
+        "ace__b14__term__cross_s1_aggro"
+      ],
+      [
+        "ace__b14__term__cross_s1_flank"
+      ],
+      [
+        "ace__b14__term__random_s1_0"
+      ],
+      [
+        "ace__b14__term__random_s1_1"
+      ],
+      [
+        "ace__b14__term__game_s2"
+      ],
+      [
+        "ace__b14__term__cross_s2_aggro"
+      ],
+      [
+        "ace__b14__term__cross_s2_flank"
+      ],
+      [
+        "ace__b14__term__random_s2_0"
+      ],
+      [
+        "ace__b14__term__random_s2_1"
+      ],
+      [
+        "ace__b14__answer__self"
+      ],
+      [
+        "ace__b14__answer__daily"
+      ],
+      [
+        "ace__b14__answer__game_s1"
+      ],
+      [
+        "ace__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "ace__b14__answer__cross_s1_flank"
+      ],
+      [
+        "ace__b14__answer__random_s1_0"
+      ],
+      [
+        "ace__b14__answer__random_s1_1"
+      ],
+      [
+        "ace__b14__answer__game_s2"
+      ],
+      [
+        "ace__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "ace__b14__answer__cross_s2_flank"
+      ],
+      [
+        "ace__b14__answer__random_s2_0"
+      ],
+      [
+        "ace__b14__answer__random_s2_1"
+      ],
+      [
+        "ace__b25__term__self"
+      ],
+      [
+        "ace__b25__term__daily"
+      ],
+      [
+        "ace__b25__term__game_s1"
+      ],
+      [
+        "ace__b25__term__cross_s1_aggro"
+      ],
+      [
+        "ace__b25__term__cross_s1_flank"
+      ],
+      [
+        "ace__b25__term__random_s1_0"
+      ],
+      [
+        "ace__b25__term__random_s1_1"
+      ],
+      [
+        "ace__b25__term__game_s2"
+      ],
+      [
+        "ace__b25__term__cross_s2_aggro"
+      ],
+      [
+        "ace__b25__term__cross_s2_flank"
+      ],
+      [
+        "ace__b25__term__random_s2_0"
+      ],
+      [
+        "ace__b25__term__random_s2_1"
+      ],
+      [
+        "ace__b25__answer__self"
+      ],
+      [
+        "ace__b25__answer__daily"
+      ],
+      [
+        "ace__b25__answer__game_s1"
+      ],
+      [
+        "ace__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "ace__b25__answer__cross_s1_flank"
+      ],
+      [
+        "ace__b25__answer__random_s1_0"
+      ],
+      [
+        "ace__b25__answer__random_s1_1"
+      ],
+      [
+        "ace__b25__answer__game_s2"
+      ],
+      [
+        "ace__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "ace__b25__answer__cross_s2_flank"
+      ],
+      [
+        "ace__b25__answer__random_s2_0"
+      ],
+      [
+        "ace__b25__answer__random_s2_1"
+      ],
+      [
+        "aggro__b14__term__self"
+      ],
+      [
+        "aggro__b14__term__daily"
+      ],
+      [
+        "aggro__b14__term__game_s1"
+      ],
+      [
+        "aggro__b14__term__cross_s1_flank"
+      ],
+      [
+        "aggro__b14__term__cross_s1_stun"
+      ],
+      [
+        "aggro__b14__term__random_s1_0"
+      ],
+      [
+        "aggro__b14__term__random_s1_1"
+      ],
+      [
+        "aggro__b14__term__game_s2"
+      ],
+      [
+        "aggro__b14__term__cross_s2_flank"
+      ],
+      [
+        "aggro__b14__term__cross_s2_stun"
+      ],
+      [
+        "aggro__b14__term__random_s2_0"
+      ],
+      [
+        "aggro__b14__term__random_s2_1"
+      ],
+      [
+        "aggro__b14__answer__self"
+      ],
+      [
+        "aggro__b14__answer__daily"
+      ],
+      [
+        "aggro__b14__answer__game_s1"
+      ],
+      [
+        "aggro__b14__answer__cross_s1_flank"
+      ],
+      [
+        "aggro__b14__answer__cross_s1_stun"
+      ],
+      [
+        "aggro__b14__answer__random_s1_0"
+      ],
+      [
+        "aggro__b14__answer__random_s1_1"
+      ],
+      [
+        "aggro__b14__answer__game_s2"
+      ],
+      [
+        "aggro__b14__answer__cross_s2_flank"
+      ],
+      [
+        "aggro__b14__answer__cross_s2_stun"
+      ],
+      [
+        "aggro__b14__answer__random_s2_0"
+      ],
+      [
+        "aggro__b14__answer__random_s2_1"
+      ],
+      [
+        "aggro__b25__term__self"
+      ],
+      [
+        "aggro__b25__term__daily"
+      ],
+      [
+        "aggro__b25__term__game_s1"
+      ],
+      [
+        "aggro__b25__term__cross_s1_flank"
+      ],
+      [
+        "aggro__b25__term__cross_s1_stun"
+      ],
+      [
+        "aggro__b25__term__random_s1_0"
+      ],
+      [
+        "aggro__b25__term__random_s1_1"
+      ],
+      [
+        "aggro__b25__term__game_s2"
+      ],
+      [
+        "aggro__b25__term__cross_s2_flank"
+      ],
+      [
+        "aggro__b25__term__cross_s2_stun"
+      ],
+      [
+        "aggro__b25__term__random_s2_0"
+      ],
+      [
+        "aggro__b25__term__random_s2_1"
+      ],
+      [
+        "aggro__b25__answer__self"
+      ],
+      [
+        "aggro__b25__answer__daily"
+      ],
+      [
+        "aggro__b25__answer__game_s1"
+      ],
+      [
+        "aggro__b25__answer__cross_s1_flank"
+      ],
+      [
+        "aggro__b25__answer__cross_s1_stun"
+      ],
+      [
+        "aggro__b25__answer__random_s1_0"
+      ],
+      [
+        "aggro__b25__answer__random_s1_1"
+      ],
+      [
+        "aggro__b25__answer__game_s2"
+      ],
+      [
+        "aggro__b25__answer__cross_s2_flank"
+      ],
+      [
+        "aggro__b25__answer__cross_s2_stun"
+      ],
+      [
+        "aggro__b25__answer__random_s2_0"
+      ],
+      [
+        "aggro__b25__answer__random_s2_1"
+      ],
+      [
+        "camp__b14__term__self"
+      ],
+      [
+        "camp__b14__term__daily"
+      ],
+      [
+        "camp__b14__term__game_s1"
+      ],
+      [
+        "camp__b14__term__cross_s1_aggro"
+      ],
+      [
+        "camp__b14__term__cross_s1_flank"
+      ],
+      [
+        "camp__b14__term__random_s1_0"
+      ],
+      [
+        "camp__b14__term__random_s1_1"
+      ],
+      [
+        "camp__b14__term__game_s2"
+      ],
+      [
+        "camp__b14__term__cross_s2_aggro"
+      ],
+      [
+        "camp__b14__term__cross_s2_flank"
+      ],
+      [
+        "camp__b14__term__random_s2_0"
+      ],
+      [
+        "camp__b14__term__random_s2_1"
+      ],
+      [
+        "camp__b14__answer__self"
+      ],
+      [
+        "camp__b14__answer__daily"
+      ],
+      [
+        "camp__b14__answer__game_s1"
+      ],
+      [
+        "camp__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "camp__b14__answer__cross_s1_flank"
+      ],
+      [
+        "camp__b14__answer__random_s1_0"
+      ],
+      [
+        "camp__b14__answer__random_s1_1"
+      ],
+      [
+        "camp__b14__answer__game_s2"
+      ],
+      [
+        "camp__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "camp__b14__answer__cross_s2_flank"
+      ],
+      [
+        "camp__b14__answer__random_s2_0"
+      ],
+      [
+        "camp__b14__answer__random_s2_1"
+      ],
+      [
+        "camp__b25__term__self"
+      ],
+      [
+        "camp__b25__term__daily"
+      ],
+      [
+        "camp__b25__term__game_s1"
+      ],
+      [
+        "camp__b25__term__cross_s1_aggro"
+      ],
+      [
+        "camp__b25__term__cross_s1_flank"
+      ],
+      [
+        "camp__b25__term__random_s1_0"
+      ],
+      [
+        "camp__b25__term__random_s1_1"
+      ],
+      [
+        "camp__b25__term__game_s2"
+      ],
+      [
+        "camp__b25__term__cross_s2_aggro"
+      ],
+      [
+        "camp__b25__term__cross_s2_flank"
+      ],
+      [
+        "camp__b25__term__random_s2_0"
+      ],
+      [
+        "camp__b25__term__random_s2_1"
+      ],
+      [
+        "camp__b25__answer__self"
+      ],
+      [
+        "camp__b25__answer__daily"
+      ],
+      [
+        "camp__b25__answer__game_s1"
+      ],
+      [
+        "camp__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "camp__b25__answer__cross_s1_flank"
+      ],
+      [
+        "camp__b25__answer__random_s1_0"
+      ],
+      [
+        "camp__b25__answer__random_s1_1"
+      ],
+      [
+        "camp__b25__answer__game_s2"
+      ],
+      [
+        "camp__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "camp__b25__answer__cross_s2_flank"
+      ],
+      [
+        "camp__b25__answer__random_s2_0"
+      ],
+      [
+        "camp__b25__answer__random_s2_1"
+      ],
+      [
+        "carry__b14__term__self"
+      ],
+      [
+        "carry__b14__term__daily"
+      ],
+      [
+        "carry__b14__term__game_s1"
+      ],
+      [
+        "carry__b14__term__cross_s1_aggro"
+      ],
+      [
+        "carry__b14__term__cross_s1_flank"
+      ],
+      [
+        "carry__b14__term__random_s1_0"
+      ],
+      [
+        "carry__b14__term__random_s1_1"
+      ],
+      [
+        "carry__b14__term__game_s2"
+      ],
+      [
+        "carry__b14__term__cross_s2_aggro"
+      ],
+      [
+        "carry__b14__term__cross_s2_flank"
+      ],
+      [
+        "carry__b14__term__random_s2_0"
+      ],
+      [
+        "carry__b14__term__random_s2_1"
+      ],
+      [
+        "carry__b14__answer__self"
+      ],
+      [
+        "carry__b14__answer__daily"
+      ],
+      [
+        "carry__b14__answer__game_s1"
+      ],
+      [
+        "carry__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "carry__b14__answer__cross_s1_flank"
+      ],
+      [
+        "carry__b14__answer__random_s1_0"
+      ],
+      [
+        "carry__b14__answer__random_s1_1"
+      ],
+      [
+        "carry__b14__answer__game_s2"
+      ],
+      [
+        "carry__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "carry__b14__answer__cross_s2_flank"
+      ],
+      [
+        "carry__b14__answer__random_s2_0"
+      ],
+      [
+        "carry__b14__answer__random_s2_1"
+      ],
+      [
+        "carry__b25__term__self"
+      ],
+      [
+        "carry__b25__term__daily"
+      ],
+      [
+        "carry__b25__term__game_s1"
+      ],
+      [
+        "carry__b25__term__cross_s1_aggro"
+      ],
+      [
+        "carry__b25__term__cross_s1_flank"
+      ],
+      [
+        "carry__b25__term__random_s1_0"
+      ],
+      [
+        "carry__b25__term__random_s1_1"
+      ],
+      [
+        "carry__b25__term__game_s2"
+      ],
+      [
+        "carry__b25__term__cross_s2_aggro"
+      ],
+      [
+        "carry__b25__term__cross_s2_flank"
+      ],
+      [
+        "carry__b25__term__random_s2_0"
+      ],
+      [
+        "carry__b25__term__random_s2_1"
+      ],
+      [
+        "carry__b25__answer__self"
+      ],
+      [
+        "carry__b25__answer__daily"
+      ],
+      [
+        "carry__b25__answer__game_s1"
+      ],
+      [
+        "carry__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "carry__b25__answer__cross_s1_flank"
+      ],
+      [
+        "carry__b25__answer__random_s1_0"
+      ],
+      [
+        "carry__b25__answer__random_s1_1"
+      ],
+      [
+        "carry__b25__answer__game_s2"
+      ],
+      [
+        "carry__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "carry__b25__answer__cross_s2_flank"
+      ],
+      [
+        "carry__b25__answer__random_s2_0"
+      ],
+      [
+        "carry__b25__answer__random_s2_1"
+      ],
+      [
+        "craft__b14__term__self"
+      ],
+      [
+        "craft__b14__term__daily"
+      ],
+      [
+        "craft__b14__term__game_s1"
+      ],
+      [
+        "craft__b14__term__cross_s1_aggro"
+      ],
+      [
+        "craft__b14__term__cross_s1_flank"
+      ],
+      [
+        "craft__b14__term__random_s1_0"
+      ],
+      [
+        "craft__b14__term__random_s1_1"
+      ],
+      [
+        "craft__b14__term__game_s2"
+      ],
+      [
+        "craft__b14__term__cross_s2_aggro"
+      ],
+      [
+        "craft__b14__term__cross_s2_flank"
+      ],
+      [
+        "craft__b14__term__random_s2_0"
+      ],
+      [
+        "craft__b14__term__random_s2_1"
+      ],
+      [
+        "craft__b14__answer__self"
+      ],
+      [
+        "craft__b14__answer__daily"
+      ],
+      [
+        "craft__b14__answer__game_s1"
+      ],
+      [
+        "craft__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "craft__b14__answer__cross_s1_flank"
+      ],
+      [
+        "craft__b14__answer__random_s1_0"
+      ],
+      [
+        "craft__b14__answer__random_s1_1"
+      ],
+      [
+        "craft__b14__answer__game_s2"
+      ],
+      [
+        "craft__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "craft__b14__answer__cross_s2_flank"
+      ],
+      [
+        "craft__b14__answer__random_s2_0"
+      ],
+      [
+        "craft__b14__answer__random_s2_1"
+      ],
+      [
+        "craft__b25__term__self"
+      ],
+      [
+        "craft__b25__term__daily"
+      ],
+      [
+        "craft__b25__term__game_s1"
+      ],
+      [
+        "craft__b25__term__cross_s1_aggro"
+      ],
+      [
+        "craft__b25__term__cross_s1_flank"
+      ],
+      [
+        "craft__b25__term__random_s1_0"
+      ],
+      [
+        "craft__b25__term__random_s1_1"
+      ],
+      [
+        "craft__b25__term__game_s2"
+      ],
+      [
+        "craft__b25__term__cross_s2_aggro"
+      ],
+      [
+        "craft__b25__term__cross_s2_flank"
+      ],
+      [
+        "craft__b25__term__random_s2_0"
+      ],
+      [
+        "craft__b25__term__random_s2_1"
+      ],
+      [
+        "craft__b25__answer__self"
+      ],
+      [
+        "craft__b25__answer__daily"
+      ],
+      [
+        "craft__b25__answer__game_s1"
+      ],
+      [
+        "craft__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "craft__b25__answer__cross_s1_flank"
+      ],
+      [
+        "craft__b25__answer__random_s1_0"
+      ],
+      [
+        "craft__b25__answer__random_s1_1"
+      ],
+      [
+        "craft__b25__answer__game_s2"
+      ],
+      [
+        "craft__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "craft__b25__answer__cross_s2_flank"
+      ],
+      [
+        "craft__b25__answer__random_s2_0"
+      ],
+      [
+        "craft__b25__answer__random_s2_1"
+      ],
+      [
+        "creep__b14__term__self"
+      ],
+      [
+        "creep__b14__term__daily"
+      ],
+      [
+        "creep__b14__term__game_s1"
+      ],
+      [
+        "creep__b14__term__cross_s1_aggro"
+      ],
+      [
+        "creep__b14__term__cross_s1_flank"
+      ],
+      [
+        "creep__b14__term__random_s1_0"
+      ],
+      [
+        "creep__b14__term__random_s1_1"
+      ],
+      [
+        "creep__b14__term__game_s2"
+      ],
+      [
+        "creep__b14__term__cross_s2_aggro"
+      ],
+      [
+        "creep__b14__term__cross_s2_flank"
+      ],
+      [
+        "creep__b14__term__random_s2_0"
+      ],
+      [
+        "creep__b14__term__random_s2_1"
+      ],
+      [
+        "creep__b14__answer__self"
+      ],
+      [
+        "creep__b14__answer__daily"
+      ],
+      [
+        "creep__b14__answer__game_s1"
+      ],
+      [
+        "creep__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "creep__b14__answer__cross_s1_flank"
+      ],
+      [
+        "creep__b14__answer__random_s1_0"
+      ],
+      [
+        "creep__b14__answer__random_s1_1"
+      ],
+      [
+        "creep__b14__answer__game_s2"
+      ],
+      [
+        "creep__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "creep__b14__answer__cross_s2_flank"
+      ],
+      [
+        "creep__b14__answer__random_s2_0"
+      ],
+      [
+        "creep__b14__answer__random_s2_1"
+      ],
+      [
+        "creep__b25__term__self"
+      ],
+      [
+        "creep__b25__term__daily"
+      ],
+      [
+        "creep__b25__term__game_s1"
+      ],
+      [
+        "creep__b25__term__cross_s1_aggro"
+      ],
+      [
+        "creep__b25__term__cross_s1_flank"
+      ],
+      [
+        "creep__b25__term__random_s1_0"
+      ],
+      [
+        "creep__b25__term__random_s1_1"
+      ],
+      [
+        "creep__b25__term__game_s2"
+      ],
+      [
+        "creep__b25__term__cross_s2_aggro"
+      ],
+      [
+        "creep__b25__term__cross_s2_flank"
+      ],
+      [
+        "creep__b25__term__random_s2_0"
+      ],
+      [
+        "creep__b25__term__random_s2_1"
+      ],
+      [
+        "creep__b25__answer__self"
+      ],
+      [
+        "creep__b25__answer__daily"
+      ],
+      [
+        "creep__b25__answer__game_s1"
+      ],
+      [
+        "creep__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "creep__b25__answer__cross_s1_flank"
+      ],
+      [
+        "creep__b25__answer__random_s1_0"
+      ],
+      [
+        "creep__b25__answer__random_s1_1"
+      ],
+      [
+        "creep__b25__answer__game_s2"
+      ],
+      [
+        "creep__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "creep__b25__answer__cross_s2_flank"
+      ],
+      [
+        "creep__b25__answer__random_s2_0"
+      ],
+      [
+        "creep__b25__answer__random_s2_1"
+      ],
+      [
+        "dive__b14__term__self"
+      ],
+      [
+        "dive__b14__term__daily"
+      ],
+      [
+        "dive__b14__term__game_s1"
+      ],
+      [
+        "dive__b14__term__cross_s1_aggro"
+      ],
+      [
+        "dive__b14__term__cross_s1_flank"
+      ],
+      [
+        "dive__b14__term__random_s1_0"
+      ],
+      [
+        "dive__b14__term__random_s1_1"
+      ],
+      [
+        "dive__b14__term__game_s2"
+      ],
+      [
+        "dive__b14__term__cross_s2_aggro"
+      ],
+      [
+        "dive__b14__term__cross_s2_flank"
+      ],
+      [
+        "dive__b14__term__random_s2_0"
+      ],
+      [
+        "dive__b14__term__random_s2_1"
+      ],
+      [
+        "dive__b14__answer__self"
+      ],
+      [
+        "dive__b14__answer__daily"
+      ],
+      [
+        "dive__b14__answer__game_s1"
+      ],
+      [
+        "dive__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "dive__b14__answer__cross_s1_flank"
+      ],
+      [
+        "dive__b14__answer__random_s1_0"
+      ],
+      [
+        "dive__b14__answer__random_s1_1"
+      ],
+      [
+        "dive__b14__answer__game_s2"
+      ],
+      [
+        "dive__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "dive__b14__answer__cross_s2_flank"
+      ],
+      [
+        "dive__b14__answer__random_s2_0"
+      ],
+      [
+        "dive__b14__answer__random_s2_1"
+      ],
+      [
+        "dive__b25__term__self"
+      ],
+      [
+        "dive__b25__term__daily"
+      ],
+      [
+        "dive__b25__term__game_s1"
+      ],
+      [
+        "dive__b25__term__cross_s1_aggro"
+      ],
+      [
+        "dive__b25__term__cross_s1_flank"
+      ],
+      [
+        "dive__b25__term__random_s1_0"
+      ],
+      [
+        "dive__b25__term__random_s1_1"
+      ],
+      [
+        "dive__b25__term__game_s2"
+      ],
+      [
+        "dive__b25__term__cross_s2_aggro"
+      ],
+      [
+        "dive__b25__term__cross_s2_flank"
+      ],
+      [
+        "dive__b25__term__random_s2_0"
+      ],
+      [
+        "dive__b25__term__random_s2_1"
+      ],
+      [
+        "dive__b25__answer__self"
+      ],
+      [
+        "dive__b25__answer__daily"
+      ],
+      [
+        "dive__b25__answer__game_s1"
+      ],
+      [
+        "dive__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "dive__b25__answer__cross_s1_flank"
+      ],
+      [
+        "dive__b25__answer__random_s1_0"
+      ],
+      [
+        "dive__b25__answer__random_s1_1"
+      ],
+      [
+        "dive__b25__answer__game_s2"
+      ],
+      [
+        "dive__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "dive__b25__answer__cross_s2_flank"
+      ],
+      [
+        "dive__b25__answer__random_s2_0"
+      ],
+      [
+        "dive__b25__answer__random_s2_1"
+      ],
+      [
+        "farm__b14__term__self"
+      ],
+      [
+        "farm__b14__term__daily"
+      ],
+      [
+        "farm__b14__term__game_s1"
+      ],
+      [
+        "farm__b14__term__cross_s1_aggro"
+      ],
+      [
+        "farm__b14__term__cross_s1_flank"
+      ],
+      [
+        "farm__b14__term__random_s1_0"
+      ],
+      [
+        "farm__b14__term__random_s1_1"
+      ],
+      [
+        "farm__b14__term__game_s2"
+      ],
+      [
+        "farm__b14__term__cross_s2_aggro"
+      ],
+      [
+        "farm__b14__term__cross_s2_flank"
+      ],
+      [
+        "farm__b14__term__random_s2_0"
+      ],
+      [
+        "farm__b14__term__random_s2_1"
+      ],
+      [
+        "farm__b14__answer__self"
+      ],
+      [
+        "farm__b14__answer__daily"
+      ],
+      [
+        "farm__b14__answer__game_s1"
+      ],
+      [
+        "farm__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "farm__b14__answer__cross_s1_flank"
+      ],
+      [
+        "farm__b14__answer__random_s1_0"
+      ],
+      [
+        "farm__b14__answer__random_s1_1"
+      ],
+      [
+        "farm__b14__answer__game_s2"
+      ],
+      [
+        "farm__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "farm__b14__answer__cross_s2_flank"
+      ],
+      [
+        "farm__b14__answer__random_s2_0"
+      ],
+      [
+        "farm__b14__answer__random_s2_1"
+      ],
+      [
+        "farm__b25__term__self"
+      ],
+      [
+        "farm__b25__term__daily"
+      ],
+      [
+        "farm__b25__term__game_s1"
+      ],
+      [
+        "farm__b25__term__cross_s1_aggro"
+      ],
+      [
+        "farm__b25__term__cross_s1_flank"
+      ],
+      [
+        "farm__b25__term__random_s1_0"
+      ],
+      [
+        "farm__b25__term__random_s1_1"
+      ],
+      [
+        "farm__b25__term__game_s2"
+      ],
+      [
+        "farm__b25__term__cross_s2_aggro"
+      ],
+      [
+        "farm__b25__term__cross_s2_flank"
+      ],
+      [
+        "farm__b25__term__random_s2_0"
+      ],
+      [
+        "farm__b25__term__random_s2_1"
+      ],
+      [
+        "farm__b25__answer__self"
+      ],
+      [
+        "farm__b25__answer__daily"
+      ],
+      [
+        "farm__b25__answer__game_s1"
+      ],
+      [
+        "farm__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "farm__b25__answer__cross_s1_flank"
+      ],
+      [
+        "farm__b25__answer__random_s1_0"
+      ],
+      [
+        "farm__b25__answer__random_s1_1"
+      ],
+      [
+        "farm__b25__answer__game_s2"
+      ],
+      [
+        "farm__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "farm__b25__answer__cross_s2_flank"
+      ],
+      [
+        "farm__b25__answer__random_s2_0"
+      ],
+      [
+        "farm__b25__answer__random_s2_1"
+      ],
+      [
+        "flank__b14__term__self"
+      ],
+      [
+        "flank__b14__term__daily"
+      ],
+      [
+        "flank__b14__term__game_s1"
+      ],
+      [
+        "flank__b14__term__cross_s1_aggro"
+      ],
+      [
+        "flank__b14__term__cross_s1_stun"
+      ],
+      [
+        "flank__b14__term__random_s1_0"
+      ],
+      [
+        "flank__b14__term__random_s1_1"
+      ],
+      [
+        "flank__b14__term__game_s2"
+      ],
+      [
+        "flank__b14__term__cross_s2_aggro"
+      ],
+      [
+        "flank__b14__term__cross_s2_stun"
+      ],
+      [
+        "flank__b14__term__random_s2_0"
+      ],
+      [
+        "flank__b14__term__random_s2_1"
+      ],
+      [
+        "flank__b14__answer__self"
+      ],
+      [
+        "flank__b14__answer__daily"
+      ],
+      [
+        "flank__b14__answer__game_s1"
+      ],
+      [
+        "flank__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "flank__b14__answer__cross_s1_stun"
+      ],
+      [
+        "flank__b14__answer__random_s1_0"
+      ],
+      [
+        "flank__b14__answer__random_s1_1"
+      ],
+      [
+        "flank__b14__answer__game_s2"
+      ],
+      [
+        "flank__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "flank__b14__answer__cross_s2_stun"
+      ],
+      [
+        "flank__b14__answer__random_s2_0"
+      ],
+      [
+        "flank__b14__answer__random_s2_1"
+      ],
+      [
+        "flank__b25__term__self"
+      ],
+      [
+        "flank__b25__term__daily"
+      ],
+      [
+        "flank__b25__term__game_s1"
+      ],
+      [
+        "flank__b25__term__cross_s1_aggro"
+      ],
+      [
+        "flank__b25__term__cross_s1_stun"
+      ],
+      [
+        "flank__b25__term__random_s1_0"
+      ],
+      [
+        "flank__b25__term__random_s1_1"
+      ],
+      [
+        "flank__b25__term__game_s2"
+      ],
+      [
+        "flank__b25__term__cross_s2_aggro"
+      ],
+      [
+        "flank__b25__term__cross_s2_stun"
+      ],
+      [
+        "flank__b25__term__random_s2_0"
+      ],
+      [
+        "flank__b25__term__random_s2_1"
+      ],
+      [
+        "flank__b25__answer__self"
+      ],
+      [
+        "flank__b25__answer__daily"
+      ],
+      [
+        "flank__b25__answer__game_s1"
+      ],
+      [
+        "flank__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "flank__b25__answer__cross_s1_stun"
+      ],
+      [
+        "flank__b25__answer__random_s1_0"
+      ],
+      [
+        "flank__b25__answer__random_s1_1"
+      ],
+      [
+        "flank__b25__answer__game_s2"
+      ],
+      [
+        "flank__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "flank__b25__answer__cross_s2_stun"
+      ],
+      [
+        "flank__b25__answer__random_s2_0"
+      ],
+      [
+        "flank__b25__answer__random_s2_1"
+      ],
+      [
+        "grind__b14__term__self"
+      ],
+      [
+        "grind__b14__term__daily"
+      ],
+      [
+        "grind__b14__term__game_s1"
+      ],
+      [
+        "grind__b14__term__cross_s1_aggro"
+      ],
+      [
+        "grind__b14__term__cross_s1_flank"
+      ],
+      [
+        "grind__b14__term__random_s1_0"
+      ],
+      [
+        "grind__b14__term__random_s1_1"
+      ],
+      [
+        "grind__b14__term__game_s2"
+      ],
+      [
+        "grind__b14__term__cross_s2_aggro"
+      ],
+      [
+        "grind__b14__term__cross_s2_flank"
+      ],
+      [
+        "grind__b14__term__random_s2_0"
+      ],
+      [
+        "grind__b14__term__random_s2_1"
+      ],
+      [
+        "grind__b14__answer__self"
+      ],
+      [
+        "grind__b14__answer__daily"
+      ],
+      [
+        "grind__b14__answer__game_s1"
+      ],
+      [
+        "grind__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "grind__b14__answer__cross_s1_flank"
+      ],
+      [
+        "grind__b14__answer__random_s1_0"
+      ],
+      [
+        "grind__b14__answer__random_s1_1"
+      ],
+      [
+        "grind__b14__answer__game_s2"
+      ],
+      [
+        "grind__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "grind__b14__answer__cross_s2_flank"
+      ],
+      [
+        "grind__b14__answer__random_s2_0"
+      ],
+      [
+        "grind__b14__answer__random_s2_1"
+      ],
+      [
+        "grind__b25__term__self"
+      ],
+      [
+        "grind__b25__term__daily"
+      ],
+      [
+        "grind__b25__term__game_s1"
+      ],
+      [
+        "grind__b25__term__cross_s1_aggro"
+      ],
+      [
+        "grind__b25__term__cross_s1_flank"
+      ],
+      [
+        "grind__b25__term__random_s1_0"
+      ],
+      [
+        "grind__b25__term__random_s1_1"
+      ],
+      [
+        "grind__b25__term__game_s2"
+      ],
+      [
+        "grind__b25__term__cross_s2_aggro"
+      ],
+      [
+        "grind__b25__term__cross_s2_flank"
+      ],
+      [
+        "grind__b25__term__random_s2_0"
+      ],
+      [
+        "grind__b25__term__random_s2_1"
+      ],
+      [
+        "grind__b25__answer__self"
+      ],
+      [
+        "grind__b25__answer__daily"
+      ],
+      [
+        "grind__b25__answer__game_s1"
+      ],
+      [
+        "grind__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "grind__b25__answer__cross_s1_flank"
+      ],
+      [
+        "grind__b25__answer__random_s1_0"
+      ],
+      [
+        "grind__b25__answer__random_s1_1"
+      ],
+      [
+        "grind__b25__answer__game_s2"
+      ],
+      [
+        "grind__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "grind__b25__answer__cross_s2_flank"
+      ],
+      [
+        "grind__b25__answer__random_s2_0"
+      ],
+      [
+        "grind__b25__answer__random_s2_1"
+      ],
+      [
+        "kite__b14__term__self"
+      ],
+      [
+        "kite__b14__term__daily"
+      ],
+      [
+        "kite__b14__term__game_s1"
+      ],
+      [
+        "kite__b14__term__cross_s1_aggro"
+      ],
+      [
+        "kite__b14__term__cross_s1_flank"
+      ],
+      [
+        "kite__b14__term__random_s1_0"
+      ],
+      [
+        "kite__b14__term__random_s1_1"
+      ],
+      [
+        "kite__b14__term__game_s2"
+      ],
+      [
+        "kite__b14__term__cross_s2_aggro"
+      ],
+      [
+        "kite__b14__term__cross_s2_flank"
+      ],
+      [
+        "kite__b14__term__random_s2_0"
+      ],
+      [
+        "kite__b14__term__random_s2_1"
+      ],
+      [
+        "kite__b14__answer__self"
+      ],
+      [
+        "kite__b14__answer__daily"
+      ],
+      [
+        "kite__b14__answer__game_s1"
+      ],
+      [
+        "kite__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "kite__b14__answer__cross_s1_flank"
+      ],
+      [
+        "kite__b14__answer__random_s1_0"
+      ],
+      [
+        "kite__b14__answer__random_s1_1"
+      ],
+      [
+        "kite__b14__answer__game_s2"
+      ],
+      [
+        "kite__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "kite__b14__answer__cross_s2_flank"
+      ],
+      [
+        "kite__b14__answer__random_s2_0"
+      ],
+      [
+        "kite__b14__answer__random_s2_1"
+      ],
+      [
+        "kite__b25__term__self"
+      ],
+      [
+        "kite__b25__term__daily"
+      ],
+      [
+        "kite__b25__term__game_s1"
+      ],
+      [
+        "kite__b25__term__cross_s1_aggro"
+      ],
+      [
+        "kite__b25__term__cross_s1_flank"
+      ],
+      [
+        "kite__b25__term__random_s1_0"
+      ],
+      [
+        "kite__b25__term__random_s1_1"
+      ],
+      [
+        "kite__b25__term__game_s2"
+      ],
+      [
+        "kite__b25__term__cross_s2_aggro"
+      ],
+      [
+        "kite__b25__term__cross_s2_flank"
+      ],
+      [
+        "kite__b25__term__random_s2_0"
+      ],
+      [
+        "kite__b25__term__random_s2_1"
+      ],
+      [
+        "kite__b25__answer__self"
+      ],
+      [
+        "kite__b25__answer__daily"
+      ],
+      [
+        "kite__b25__answer__game_s1"
+      ],
+      [
+        "kite__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "kite__b25__answer__cross_s1_flank"
+      ],
+      [
+        "kite__b25__answer__random_s1_0"
+      ],
+      [
+        "kite__b25__answer__random_s1_1"
+      ],
+      [
+        "kite__b25__answer__game_s2"
+      ],
+      [
+        "kite__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "kite__b25__answer__cross_s2_flank"
+      ],
+      [
+        "kite__b25__answer__random_s2_0"
+      ],
+      [
+        "kite__b25__answer__random_s2_1"
+      ],
+      [
+        "peel__b14__term__self"
+      ],
+      [
+        "peel__b14__term__daily"
+      ],
+      [
+        "peel__b14__term__game_s1"
+      ],
+      [
+        "peel__b14__term__cross_s1_aggro"
+      ],
+      [
+        "peel__b14__term__cross_s1_flank"
+      ],
+      [
+        "peel__b14__term__random_s1_0"
+      ],
+      [
+        "peel__b14__term__random_s1_1"
+      ],
+      [
+        "peel__b14__term__game_s2"
+      ],
+      [
+        "peel__b14__term__cross_s2_aggro"
+      ],
+      [
+        "peel__b14__term__cross_s2_flank"
+      ],
+      [
+        "peel__b14__term__random_s2_0"
+      ],
+      [
+        "peel__b14__term__random_s2_1"
+      ],
+      [
+        "peel__b14__answer__self"
+      ],
+      [
+        "peel__b14__answer__daily"
+      ],
+      [
+        "peel__b14__answer__game_s1"
+      ],
+      [
+        "peel__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "peel__b14__answer__cross_s1_flank"
+      ],
+      [
+        "peel__b14__answer__random_s1_0"
+      ],
+      [
+        "peel__b14__answer__random_s1_1"
+      ],
+      [
+        "peel__b14__answer__game_s2"
+      ],
+      [
+        "peel__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "peel__b14__answer__cross_s2_flank"
+      ],
+      [
+        "peel__b14__answer__random_s2_0"
+      ],
+      [
+        "peel__b14__answer__random_s2_1"
+      ],
+      [
+        "peel__b25__term__self"
+      ],
+      [
+        "peel__b25__term__daily"
+      ],
+      [
+        "peel__b25__term__game_s1"
+      ],
+      [
+        "peel__b25__term__cross_s1_aggro"
+      ],
+      [
+        "peel__b25__term__cross_s1_flank"
+      ],
+      [
+        "peel__b25__term__random_s1_0"
+      ],
+      [
+        "peel__b25__term__random_s1_1"
+      ],
+      [
+        "peel__b25__term__game_s2"
+      ],
+      [
+        "peel__b25__term__cross_s2_aggro"
+      ],
+      [
+        "peel__b25__term__cross_s2_flank"
+      ],
+      [
+        "peel__b25__term__random_s2_0"
+      ],
+      [
+        "peel__b25__term__random_s2_1"
+      ],
+      [
+        "peel__b25__answer__self"
+      ],
+      [
+        "peel__b25__answer__daily"
+      ],
+      [
+        "peel__b25__answer__game_s1"
+      ],
+      [
+        "peel__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "peel__b25__answer__cross_s1_flank"
+      ],
+      [
+        "peel__b25__answer__random_s1_0"
+      ],
+      [
+        "peel__b25__answer__random_s1_1"
+      ],
+      [
+        "peel__b25__answer__game_s2"
+      ],
+      [
+        "peel__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "peel__b25__answer__cross_s2_flank"
+      ],
+      [
+        "peel__b25__answer__random_s2_0"
+      ],
+      [
+        "peel__b25__answer__random_s2_1"
+      ],
+      [
+        "poke__b14__term__self"
+      ],
+      [
+        "poke__b14__term__daily"
+      ],
+      [
+        "poke__b14__term__game_s1"
+      ],
+      [
+        "poke__b14__term__cross_s1_aggro"
+      ],
+      [
+        "poke__b14__term__cross_s1_flank"
+      ],
+      [
+        "poke__b14__term__random_s1_0"
+      ],
+      [
+        "poke__b14__term__random_s1_1"
+      ],
+      [
+        "poke__b14__term__game_s2"
+      ],
+      [
+        "poke__b14__term__cross_s2_aggro"
+      ],
+      [
+        "poke__b14__term__cross_s2_flank"
+      ],
+      [
+        "poke__b14__term__random_s2_0"
+      ],
+      [
+        "poke__b14__term__random_s2_1"
+      ],
+      [
+        "poke__b14__answer__self"
+      ],
+      [
+        "poke__b14__answer__daily"
+      ],
+      [
+        "poke__b14__answer__game_s1"
+      ],
+      [
+        "poke__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "poke__b14__answer__cross_s1_flank"
+      ],
+      [
+        "poke__b14__answer__random_s1_0"
+      ],
+      [
+        "poke__b14__answer__random_s1_1"
+      ],
+      [
+        "poke__b14__answer__game_s2"
+      ],
+      [
+        "poke__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "poke__b14__answer__cross_s2_flank"
+      ],
+      [
+        "poke__b14__answer__random_s2_0"
+      ],
+      [
+        "poke__b14__answer__random_s2_1"
+      ],
+      [
+        "poke__b25__term__self"
+      ],
+      [
+        "poke__b25__term__daily"
+      ],
+      [
+        "poke__b25__term__game_s1"
+      ],
+      [
+        "poke__b25__term__cross_s1_aggro"
+      ],
+      [
+        "poke__b25__term__cross_s1_flank"
+      ],
+      [
+        "poke__b25__term__random_s1_0"
+      ],
+      [
+        "poke__b25__term__random_s1_1"
+      ],
+      [
+        "poke__b25__term__game_s2"
+      ],
+      [
+        "poke__b25__term__cross_s2_aggro"
+      ],
+      [
+        "poke__b25__term__cross_s2_flank"
+      ],
+      [
+        "poke__b25__term__random_s2_0"
+      ],
+      [
+        "poke__b25__term__random_s2_1"
+      ],
+      [
+        "poke__b25__answer__self"
+      ],
+      [
+        "poke__b25__answer__daily"
+      ],
+      [
+        "poke__b25__answer__game_s1"
+      ],
+      [
+        "poke__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "poke__b25__answer__cross_s1_flank"
+      ],
+      [
+        "poke__b25__answer__random_s1_0"
+      ],
+      [
+        "poke__b25__answer__random_s1_1"
+      ],
+      [
+        "poke__b25__answer__game_s2"
+      ],
+      [
+        "poke__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "poke__b25__answer__cross_s2_flank"
+      ],
+      [
+        "poke__b25__answer__random_s2_0"
+      ],
+      [
+        "poke__b25__answer__random_s2_1"
+      ],
+      [
+        "root__b14__term__self"
+      ],
+      [
+        "root__b14__term__daily"
+      ],
+      [
+        "root__b14__term__game_s1"
+      ],
+      [
+        "root__b14__term__cross_s1_aggro"
+      ],
+      [
+        "root__b14__term__cross_s1_flank"
+      ],
+      [
+        "root__b14__term__random_s1_0"
+      ],
+      [
+        "root__b14__term__random_s1_1"
+      ],
+      [
+        "root__b14__term__game_s2"
+      ],
+      [
+        "root__b14__term__cross_s2_aggro"
+      ],
+      [
+        "root__b14__term__cross_s2_flank"
+      ],
+      [
+        "root__b14__term__random_s2_0"
+      ],
+      [
+        "root__b14__term__random_s2_1"
+      ],
+      [
+        "root__b14__answer__self"
+      ],
+      [
+        "root__b14__answer__daily"
+      ],
+      [
+        "root__b14__answer__game_s1"
+      ],
+      [
+        "root__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "root__b14__answer__cross_s1_flank"
+      ],
+      [
+        "root__b14__answer__random_s1_0"
+      ],
+      [
+        "root__b14__answer__random_s1_1"
+      ],
+      [
+        "root__b14__answer__game_s2"
+      ],
+      [
+        "root__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "root__b14__answer__cross_s2_flank"
+      ],
+      [
+        "root__b14__answer__random_s2_0"
+      ],
+      [
+        "root__b14__answer__random_s2_1"
+      ],
+      [
+        "root__b25__term__self"
+      ],
+      [
+        "root__b25__term__daily"
+      ],
+      [
+        "root__b25__term__game_s1"
+      ],
+      [
+        "root__b25__term__cross_s1_aggro"
+      ],
+      [
+        "root__b25__term__cross_s1_flank"
+      ],
+      [
+        "root__b25__term__random_s1_0"
+      ],
+      [
+        "root__b25__term__random_s1_1"
+      ],
+      [
+        "root__b25__term__game_s2"
+      ],
+      [
+        "root__b25__term__cross_s2_aggro"
+      ],
+      [
+        "root__b25__term__cross_s2_flank"
+      ],
+      [
+        "root__b25__term__random_s2_0"
+      ],
+      [
+        "root__b25__term__random_s2_1"
+      ],
+      [
+        "root__b25__answer__self"
+      ],
+      [
+        "root__b25__answer__daily"
+      ],
+      [
+        "root__b25__answer__game_s1"
+      ],
+      [
+        "root__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "root__b25__answer__cross_s1_flank"
+      ],
+      [
+        "root__b25__answer__random_s1_0"
+      ],
+      [
+        "root__b25__answer__random_s1_1"
+      ],
+      [
+        "root__b25__answer__game_s2"
+      ],
+      [
+        "root__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "root__b25__answer__cross_s2_flank"
+      ],
+      [
+        "root__b25__answer__random_s2_0"
+      ],
+      [
+        "root__b25__answer__random_s2_1"
+      ],
+      [
+        "snowball__b14__term__self"
+      ],
+      [
+        "snowball__b14__term__daily"
+      ],
+      [
+        "snowball__b14__term__game_s1"
+      ],
+      [
+        "snowball__b14__term__cross_s1_aggro"
+      ],
+      [
+        "snowball__b14__term__cross_s1_flank"
+      ],
+      [
+        "snowball__b14__term__random_s1_0"
+      ],
+      [
+        "snowball__b14__term__random_s1_1"
+      ],
+      [
+        "snowball__b14__term__game_s2"
+      ],
+      [
+        "snowball__b14__term__cross_s2_aggro"
+      ],
+      [
+        "snowball__b14__term__cross_s2_flank"
+      ],
+      [
+        "snowball__b14__term__random_s2_0"
+      ],
+      [
+        "snowball__b14__term__random_s2_1"
+      ],
+      [
+        "snowball__b14__answer__self"
+      ],
+      [
+        "snowball__b14__answer__daily"
+      ],
+      [
+        "snowball__b14__answer__game_s1"
+      ],
+      [
+        "snowball__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "snowball__b14__answer__cross_s1_flank"
+      ],
+      [
+        "snowball__b14__answer__random_s1_0"
+      ],
+      [
+        "snowball__b14__answer__random_s1_1"
+      ],
+      [
+        "snowball__b14__answer__game_s2"
+      ],
+      [
+        "snowball__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "snowball__b14__answer__cross_s2_flank"
+      ],
+      [
+        "snowball__b14__answer__random_s2_0"
+      ],
+      [
+        "snowball__b14__answer__random_s2_1"
+      ],
+      [
+        "snowball__b25__term__self"
+      ],
+      [
+        "snowball__b25__term__daily"
+      ],
+      [
+        "snowball__b25__term__game_s1"
+      ],
+      [
+        "snowball__b25__term__cross_s1_aggro"
+      ],
+      [
+        "snowball__b25__term__cross_s1_flank"
+      ],
+      [
+        "snowball__b25__term__random_s1_0"
+      ],
+      [
+        "snowball__b25__term__random_s1_1"
+      ],
+      [
+        "snowball__b25__term__game_s2"
+      ],
+      [
+        "snowball__b25__term__cross_s2_aggro"
+      ],
+      [
+        "snowball__b25__term__cross_s2_flank"
+      ],
+      [
+        "snowball__b25__term__random_s2_0"
+      ],
+      [
+        "snowball__b25__term__random_s2_1"
+      ],
+      [
+        "snowball__b25__answer__self"
+      ],
+      [
+        "snowball__b25__answer__daily"
+      ],
+      [
+        "snowball__b25__answer__game_s1"
+      ],
+      [
+        "snowball__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "snowball__b25__answer__cross_s1_flank"
+      ],
+      [
+        "snowball__b25__answer__random_s1_0"
+      ],
+      [
+        "snowball__b25__answer__random_s1_1"
+      ],
+      [
+        "snowball__b25__answer__game_s2"
+      ],
+      [
+        "snowball__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "snowball__b25__answer__cross_s2_flank"
+      ],
+      [
+        "snowball__b25__answer__random_s2_0"
+      ],
+      [
+        "snowball__b25__answer__random_s2_1"
+      ],
+      [
+        "stack__b14__term__self"
+      ],
+      [
+        "stack__b14__term__daily"
+      ],
+      [
+        "stack__b14__term__game_s1"
+      ],
+      [
+        "stack__b14__term__cross_s1_aggro"
+      ],
+      [
+        "stack__b14__term__cross_s1_flank"
+      ],
+      [
+        "stack__b14__term__random_s1_0"
+      ],
+      [
+        "stack__b14__term__random_s1_1"
+      ],
+      [
+        "stack__b14__term__game_s2"
+      ],
+      [
+        "stack__b14__term__cross_s2_aggro"
+      ],
+      [
+        "stack__b14__term__cross_s2_flank"
+      ],
+      [
+        "stack__b14__term__random_s2_0"
+      ],
+      [
+        "stack__b14__term__random_s2_1"
+      ],
+      [
+        "stack__b14__answer__self"
+      ],
+      [
+        "stack__b14__answer__daily"
+      ],
+      [
+        "stack__b14__answer__game_s1"
+      ],
+      [
+        "stack__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "stack__b14__answer__cross_s1_flank"
+      ],
+      [
+        "stack__b14__answer__random_s1_0"
+      ],
+      [
+        "stack__b14__answer__random_s1_1"
+      ],
+      [
+        "stack__b14__answer__game_s2"
+      ],
+      [
+        "stack__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "stack__b14__answer__cross_s2_flank"
+      ],
+      [
+        "stack__b14__answer__random_s2_0"
+      ],
+      [
+        "stack__b14__answer__random_s2_1"
+      ],
+      [
+        "stack__b25__term__self"
+      ],
+      [
+        "stack__b25__term__daily"
+      ],
+      [
+        "stack__b25__term__game_s1"
+      ],
+      [
+        "stack__b25__term__cross_s1_aggro"
+      ],
+      [
+        "stack__b25__term__cross_s1_flank"
+      ],
+      [
+        "stack__b25__term__random_s1_0"
+      ],
+      [
+        "stack__b25__term__random_s1_1"
+      ],
+      [
+        "stack__b25__term__game_s2"
+      ],
+      [
+        "stack__b25__term__cross_s2_aggro"
+      ],
+      [
+        "stack__b25__term__cross_s2_flank"
+      ],
+      [
+        "stack__b25__term__random_s2_0"
+      ],
+      [
+        "stack__b25__term__random_s2_1"
+      ],
+      [
+        "stack__b25__answer__self"
+      ],
+      [
+        "stack__b25__answer__daily"
+      ],
+      [
+        "stack__b25__answer__game_s1"
+      ],
+      [
+        "stack__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "stack__b25__answer__cross_s1_flank"
+      ],
+      [
+        "stack__b25__answer__random_s1_0"
+      ],
+      [
+        "stack__b25__answer__random_s1_1"
+      ],
+      [
+        "stack__b25__answer__game_s2"
+      ],
+      [
+        "stack__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "stack__b25__answer__cross_s2_flank"
+      ],
+      [
+        "stack__b25__answer__random_s2_0"
+      ],
+      [
+        "stack__b25__answer__random_s2_1"
+      ],
+      [
+        "stun__b14__term__self"
+      ],
+      [
+        "stun__b14__term__daily"
+      ],
+      [
+        "stun__b14__term__game_s1"
+      ],
+      [
+        "stun__b14__term__cross_s1_aggro"
+      ],
+      [
+        "stun__b14__term__cross_s1_flank"
+      ],
+      [
+        "stun__b14__term__random_s1_0"
+      ],
+      [
+        "stun__b14__term__random_s1_1"
+      ],
+      [
+        "stun__b14__term__game_s2"
+      ],
+      [
+        "stun__b14__term__cross_s2_aggro"
+      ],
+      [
+        "stun__b14__term__cross_s2_flank"
+      ],
+      [
+        "stun__b14__term__random_s2_0"
+      ],
+      [
+        "stun__b14__term__random_s2_1"
+      ],
+      [
+        "stun__b14__answer__self"
+      ],
+      [
+        "stun__b14__answer__daily"
+      ],
+      [
+        "stun__b14__answer__game_s1"
+      ],
+      [
+        "stun__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "stun__b14__answer__cross_s1_flank"
+      ],
+      [
+        "stun__b14__answer__random_s1_0"
+      ],
+      [
+        "stun__b14__answer__random_s1_1"
+      ],
+      [
+        "stun__b14__answer__game_s2"
+      ],
+      [
+        "stun__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "stun__b14__answer__cross_s2_flank"
+      ],
+      [
+        "stun__b14__answer__random_s2_0"
+      ],
+      [
+        "stun__b14__answer__random_s2_1"
+      ],
+      [
+        "stun__b25__term__self"
+      ],
+      [
+        "stun__b25__term__daily"
+      ],
+      [
+        "stun__b25__term__game_s1"
+      ],
+      [
+        "stun__b25__term__cross_s1_aggro"
+      ],
+      [
+        "stun__b25__term__cross_s1_flank"
+      ],
+      [
+        "stun__b25__term__random_s1_0"
+      ],
+      [
+        "stun__b25__term__random_s1_1"
+      ],
+      [
+        "stun__b25__term__game_s2"
+      ],
+      [
+        "stun__b25__term__cross_s2_aggro"
+      ],
+      [
+        "stun__b25__term__cross_s2_flank"
+      ],
+      [
+        "stun__b25__term__random_s2_0"
+      ],
+      [
+        "stun__b25__term__random_s2_1"
+      ],
+      [
+        "stun__b25__answer__self"
+      ],
+      [
+        "stun__b25__answer__daily"
+      ],
+      [
+        "stun__b25__answer__game_s1"
+      ],
+      [
+        "stun__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "stun__b25__answer__cross_s1_flank"
+      ],
+      [
+        "stun__b25__answer__random_s1_0"
+      ],
+      [
+        "stun__b25__answer__random_s1_1"
+      ],
+      [
+        "stun__b25__answer__game_s2"
+      ],
+      [
+        "stun__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "stun__b25__answer__cross_s2_flank"
+      ],
+      [
+        "stun__b25__answer__random_s2_0"
+      ],
+      [
+        "stun__b25__answer__random_s2_1"
+      ],
+      [
+        "support__b14__term__self"
+      ],
+      [
+        "support__b14__term__daily"
+      ],
+      [
+        "support__b14__term__game_s1"
+      ],
+      [
+        "support__b14__term__cross_s1_aggro"
+      ],
+      [
+        "support__b14__term__cross_s1_flank"
+      ],
+      [
+        "support__b14__term__random_s1_0"
+      ],
+      [
+        "support__b14__term__random_s1_1"
+      ],
+      [
+        "support__b14__term__game_s2"
+      ],
+      [
+        "support__b14__term__cross_s2_aggro"
+      ],
+      [
+        "support__b14__term__cross_s2_flank"
+      ],
+      [
+        "support__b14__term__random_s2_0"
+      ],
+      [
+        "support__b14__term__random_s2_1"
+      ],
+      [
+        "support__b14__answer__self"
+      ],
+      [
+        "support__b14__answer__daily"
+      ],
+      [
+        "support__b14__answer__game_s1"
+      ],
+      [
+        "support__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "support__b14__answer__cross_s1_flank"
+      ],
+      [
+        "support__b14__answer__random_s1_0"
+      ],
+      [
+        "support__b14__answer__random_s1_1"
+      ],
+      [
+        "support__b14__answer__game_s2"
+      ],
+      [
+        "support__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "support__b14__answer__cross_s2_flank"
+      ],
+      [
+        "support__b14__answer__random_s2_0"
+      ],
+      [
+        "support__b14__answer__random_s2_1"
+      ],
+      [
+        "support__b25__term__self"
+      ],
+      [
+        "support__b25__term__daily"
+      ],
+      [
+        "support__b25__term__game_s1"
+      ],
+      [
+        "support__b25__term__cross_s1_aggro"
+      ],
+      [
+        "support__b25__term__cross_s1_flank"
+      ],
+      [
+        "support__b25__term__random_s1_0"
+      ],
+      [
+        "support__b25__term__random_s1_1"
+      ],
+      [
+        "support__b25__term__game_s2"
+      ],
+      [
+        "support__b25__term__cross_s2_aggro"
+      ],
+      [
+        "support__b25__term__cross_s2_flank"
+      ],
+      [
+        "support__b25__term__random_s2_0"
+      ],
+      [
+        "support__b25__term__random_s2_1"
+      ],
+      [
+        "support__b25__answer__self"
+      ],
+      [
+        "support__b25__answer__daily"
+      ],
+      [
+        "support__b25__answer__game_s1"
+      ],
+      [
+        "support__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "support__b25__answer__cross_s1_flank"
+      ],
+      [
+        "support__b25__answer__random_s1_0"
+      ],
+      [
+        "support__b25__answer__random_s1_1"
+      ],
+      [
+        "support__b25__answer__game_s2"
+      ],
+      [
+        "support__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "support__b25__answer__cross_s2_flank"
+      ],
+      [
+        "support__b25__answer__random_s2_0"
+      ],
+      [
+        "support__b25__answer__random_s2_1"
+      ],
+      [
+        "trade__b14__term__self"
+      ],
+      [
+        "trade__b14__term__daily"
+      ],
+      [
+        "trade__b14__term__game_s1"
+      ],
+      [
+        "trade__b14__term__cross_s1_aggro"
+      ],
+      [
+        "trade__b14__term__cross_s1_flank"
+      ],
+      [
+        "trade__b14__term__random_s1_0"
+      ],
+      [
+        "trade__b14__term__random_s1_1"
+      ],
+      [
+        "trade__b14__term__game_s2"
+      ],
+      [
+        "trade__b14__term__cross_s2_aggro"
+      ],
+      [
+        "trade__b14__term__cross_s2_flank"
+      ],
+      [
+        "trade__b14__term__random_s2_0"
+      ],
+      [
+        "trade__b14__term__random_s2_1"
+      ],
+      [
+        "trade__b14__answer__self"
+      ],
+      [
+        "trade__b14__answer__daily"
+      ],
+      [
+        "trade__b14__answer__game_s1"
+      ],
+      [
+        "trade__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "trade__b14__answer__cross_s1_flank"
+      ],
+      [
+        "trade__b14__answer__random_s1_0"
+      ],
+      [
+        "trade__b14__answer__random_s1_1"
+      ],
+      [
+        "trade__b14__answer__game_s2"
+      ],
+      [
+        "trade__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "trade__b14__answer__cross_s2_flank"
+      ],
+      [
+        "trade__b14__answer__random_s2_0"
+      ],
+      [
+        "trade__b14__answer__random_s2_1"
+      ],
+      [
+        "trade__b25__term__self"
+      ],
+      [
+        "trade__b25__term__daily"
+      ],
+      [
+        "trade__b25__term__game_s1"
+      ],
+      [
+        "trade__b25__term__cross_s1_aggro"
+      ],
+      [
+        "trade__b25__term__cross_s1_flank"
+      ],
+      [
+        "trade__b25__term__random_s1_0"
+      ],
+      [
+        "trade__b25__term__random_s1_1"
+      ],
+      [
+        "trade__b25__term__game_s2"
+      ],
+      [
+        "trade__b25__term__cross_s2_aggro"
+      ],
+      [
+        "trade__b25__term__cross_s2_flank"
+      ],
+      [
+        "trade__b25__term__random_s2_0"
+      ],
+      [
+        "trade__b25__term__random_s2_1"
+      ],
+      [
+        "trade__b25__answer__self"
+      ],
+      [
+        "trade__b25__answer__daily"
+      ],
+      [
+        "trade__b25__answer__game_s1"
+      ],
+      [
+        "trade__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "trade__b25__answer__cross_s1_flank"
+      ],
+      [
+        "trade__b25__answer__random_s1_0"
+      ],
+      [
+        "trade__b25__answer__random_s1_1"
+      ],
+      [
+        "trade__b25__answer__game_s2"
+      ],
+      [
+        "trade__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "trade__b25__answer__cross_s2_flank"
+      ],
+      [
+        "trade__b25__answer__random_s2_0"
+      ],
+      [
+        "trade__b25__answer__random_s2_1"
+      ],
+      [
+        "ward__b14__term__self"
+      ],
+      [
+        "ward__b14__term__daily"
+      ],
+      [
+        "ward__b14__term__game_s1"
+      ],
+      [
+        "ward__b14__term__cross_s1_aggro"
+      ],
+      [
+        "ward__b14__term__cross_s1_flank"
+      ],
+      [
+        "ward__b14__term__random_s1_0"
+      ],
+      [
+        "ward__b14__term__random_s1_1"
+      ],
+      [
+        "ward__b14__term__game_s2"
+      ],
+      [
+        "ward__b14__term__cross_s2_aggro"
+      ],
+      [
+        "ward__b14__term__cross_s2_flank"
+      ],
+      [
+        "ward__b14__term__random_s2_0"
+      ],
+      [
+        "ward__b14__term__random_s2_1"
+      ],
+      [
+        "ward__b14__answer__self"
+      ],
+      [
+        "ward__b14__answer__daily"
+      ],
+      [
+        "ward__b14__answer__game_s1"
+      ],
+      [
+        "ward__b14__answer__cross_s1_aggro"
+      ],
+      [
+        "ward__b14__answer__cross_s1_flank"
+      ],
+      [
+        "ward__b14__answer__random_s1_0"
+      ],
+      [
+        "ward__b14__answer__random_s1_1"
+      ],
+      [
+        "ward__b14__answer__game_s2"
+      ],
+      [
+        "ward__b14__answer__cross_s2_aggro"
+      ],
+      [
+        "ward__b14__answer__cross_s2_flank"
+      ],
+      [
+        "ward__b14__answer__random_s2_0"
+      ],
+      [
+        "ward__b14__answer__random_s2_1"
+      ],
+      [
+        "ward__b25__term__self"
+      ],
+      [
+        "ward__b25__term__daily"
+      ],
+      [
+        "ward__b25__term__game_s1"
+      ],
+      [
+        "ward__b25__term__cross_s1_aggro"
+      ],
+      [
+        "ward__b25__term__cross_s1_flank"
+      ],
+      [
+        "ward__b25__term__random_s1_0"
+      ],
+      [
+        "ward__b25__term__random_s1_1"
+      ],
+      [
+        "ward__b25__term__game_s2"
+      ],
+      [
+        "ward__b25__term__cross_s2_aggro"
+      ],
+      [
+        "ward__b25__term__cross_s2_flank"
+      ],
+      [
+        "ward__b25__term__random_s2_0"
+      ],
+      [
+        "ward__b25__term__random_s2_1"
+      ],
+      [
+        "ward__b25__answer__self"
+      ],
+      [
+        "ward__b25__answer__daily"
+      ],
+      [
+        "ward__b25__answer__game_s1"
+      ],
+      [
+        "ward__b25__answer__cross_s1_aggro"
+      ],
+      [
+        "ward__b25__answer__cross_s1_flank"
+      ],
+      [
+        "ward__b25__answer__random_s1_0"
+      ],
+      [
+        "ward__b25__answer__random_s1_1"
+      ],
+      [
+        "ward__b25__answer__game_s2"
+      ],
+      [
+        "ward__b25__answer__cross_s2_aggro"
+      ],
+      [
+        "ward__b25__answer__cross_s2_flank"
+      ],
+      [
+        "ward__b25__answer__random_s2_0"
+      ],
+      [
+        "ward__b25__answer__random_s2_1"
+      ]
+    ]
+  },
+  "status": "complete",
+  "started_or_resumed_utc": "2026-09-18T14:11:56.518518+00:00",
+  "completed_units": 960,
+  "expected_units": 960,
+  "checked_utc": "2026-09-18T14:53:30.221630+00:00"
+}

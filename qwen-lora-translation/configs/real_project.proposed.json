@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "status": "REAL_DATA_FROZEN_SFT_COMPLETE_FINAL_EVALUATION_PENDING",
+  "updated_date": "2026-09-22",
+  "research_question": "Does learning historical English-to-Chinese translations from Elder Kings 2 improve translation of held-out new texts from the same project?",
+  "primary_scope": "same_project_grouped_holdout",
+  "cross_game_transfer": "optional_future_experiment_not_required_for_primary_claim",
+  "project": {
+    "platform": "ParaTranz",
+    "id": 5600,
+    "url": "https://paratranz.cn/projects/5600",
+    "name": "上古之王2",
+    "source": "en",
+    "target": "zh-Hans",
+    "user_reported_membership": true,
+    "membership_verified_in_authenticated_session": false
+  },
+  "intake": {
+    "preferred": "Original full project export ZIP with bilingual JSON and original folder structure; preserve the archive unchanged.",
+    "priority_order": [
+      "bilingual_translation_memory",
+      "project_termbase",
+      "style_guide_and_translation_announcements"
+    ],
+    "required_alignment_fields": [
+      "stable segment ID or localization key",
+      "English original",
+      "Chinese translation",
+      "original file path"
+    ],
+    "retain_if_present": [
+      "stage",
+      "context",
+      "revision or export timestamp",
+      "translator/reviewer attribution",
+      "comments that explain source meaning",
+      "license/permission statements"
+    ],
+    "model_input_context_policy": [
+      "source-side context only; screen comments and context for reference/answer leakage"
+    ],
+    "received_archive": "data/raw/2026_09_21_18_01_28_684a40.zip",
+    "archive_sha256": "fb6543b16bd349d13897e8f78911a446646d81dae9bba8e1b5f2c488a3ea694d",
+    "local_intake_directory": "data/raw/",
+    "glossary_status": "NOT_RECEIVED",
+    "style_assets_status": "PUBLIC_ANNOUNCEMENTS_INSPECTED_NOT_FROZEN",
+    "received_archive_type": "game-ready Chinese export; no full original/stage/context fields",
+    "english_source": {
+      "snapshot": "data/raw/ek2-0.20.0.0-english-2026-09-21.zip",
+      "sha256": "de4a5944a06d8203ecec3e0a1fe616d3f20bbad5c10ce25461224f43b74ffb51",
+      "mod_version": "0.20.0.0",
+      "source": "user-installed workshop mod 2887120253",
+      "downloaded": false,
+      "source_revision_equality_with_chinese_export": "UNVERIFIED"
+    },
+    "candidate_directory": "data/prepared/paratranz-5600-v0.1",
+    "missing_fields": [
+      "platform stage per segment",
+      "full source-side context",
+      "source revision at original translation time",
+      "structured bilingual termbase"
+    ]
+  },
+  "rights": {
+    "project_declared_license": "CC-BY-NC-4.0",
+    "member_download_permission": "reported_by_user; API setting permits members",
+    "original_game_and_mod_text_scope": "not_confirmed_from_project_metadata_alone",
+    "dataset_redistribution": "NOT_ASSESSED",
+    "adapter_redistribution": "NOT_ASSESSED",
+    "current_action": "Local preservation, alignment, rule curation, frozen group splits and SFT; no publication."
+  },
+  "candidate_modules": [
+    "event narrative",
+    "event choices",
+    "contextual decisions or quest descriptions"
+  ],
+  "initial_scale_targets_not_quotas": {
+    "train": 2000,
+    "valid": 200,
+    "test": 300,
+    "actual_counts": {
+      "test": 300,
+      "valid": 200,
+      "challenge": 100,
+      "train_sft": 1006,
+      "train_grpo": 1003
+    },
+    "challenge_test_additional": 100,
+    "allocation_note": "Conventional test and challenge test are disjoint sets reported separately; final counts follow reviewed groups."
+  },
+  "grouping": {
+    "unit": "connected event/story chains and near-duplicate source families",
+    "links": [
+      "same event title/body/options",
+      "continuing dialogue/event chain across files",
+      "exact duplicate source",
+      "near duplicate differing only in names/numbers"
+    ],
+    "do_not_link_only_because": [
+      "same project term",
+      "same character name",
+      "same world setting"
+    ],
+    "fallback": "whole source file if semantic/event boundaries cannot be established; inspect cross-file chains",
+    "split_ids_file": "data/splits/ek2-real-v0.1/manifest.json",
+    "seed": 42,
+    "stratify_by": [
+      "source-key/path text class; approximate 60/25/15 module mix"
+    ],
+    "freeze_before": "baseline test generation or any inspection of system test scores",
+    "implementation": "resolved event/decision owner and transitive event references; whole-file fallback only for unresolved owners; exact source + masked template + exact word-trigram Jaccard >= 0.75",
+    "additional_labels": [
+      "source length",
+      "dynamic-text complexity",
+      "speech/negation flags; not semantic tone labels"
+    ]
+  },
+  "quality": {
+    "stages_preferred_for_review": [
+      3,
+      5
+    ],
+    "stage_1": "eligible for training after quality screening; never label independently human-reviewed without evidence",
+    "exclude_initially": [
+      0,
+      2,
+      -1
+    ],
+    "stage_9": "review individually; locking is not proof of translation quality",
+    "deprioritize": [
+      "isolated names",
+      "identifier-only strings",
+      "development-only text",
+      "source-identical nonlinguistic content"
+    ],
+    "test_reference_policy": "review before evaluation, preserve original translations and correction log; disclose any missing independent human review",
+    "test_reference_review": "AUTOMATIC_SCREENING_COMPLETE; original reference unchanged; no independent semantic review",
+    "machine_assistance": "project announcements acknowledge machine assistance; row-level provenance remains unknown",
+    "challenge_selection": "predeclared source phenomena, not baseline failures",
+    "pretraining_exposure": "unknown for public historical game text; holdout applies to this fine-tuning only",
+    "candidate_pool_status": "12427 annotated; 11864 eligible under rules; 563 held; 2609 selected; 9255 eligible reserve",
+    "automated_label_scope": "Text role, source structure and risk flags only; no LQE grades, invented speaker/tone/background or guaranteed difficulty."
+  },
+  "project_assets": {
+    "term_repetition_between_splits": "intended; learning term use in new contexts is an outcome",
+    "glossary_use": [
+      "sense-aware evaluation after independent annotation",
+      "shared-project-assets inference condition for every system"
+    ],
+    "glossary_source": "existing authorized project termbase or train-derived data; do not manufacture from held-out targets",
+    "source_context_policy": "no held-out reference translation or answer-revealing comments in model inputs",
+    "ck3_validation": "Conservative corpus risk checks implemented for brackets, references, icons, markup, newlines and numbers; runtime formatting reward gate remains unverified."
+  },
+  "comparison_arms_config": "configs/comparison_arms.json",
+  "synthetic_data": "Historical data/synthetic/v0.1 is preserved but excluded from every current training, validation, test, challenge, control and project-asset condition.",
+  "out_of_project_control": "NOT_INCLUDED_IN_CURRENT_RUN; any future extension must use separately sourced real data, not synthetic controls.",
+  "research_snapshot": "resources/corpus_research_2026-09-21.json",
+  "execution": {
+    "cleaning": "RULE_ANNOTATION_AND_CONSERVATIVE_SCREENING_COMPLETE",
+    "split_export": "FROZEN_AUTOMATIC_AUDIT_PASS",
+    "training": "SFT_COMPLETE; GRPO_NOT_RUN",
+    "generation": "NOT_RUN",
+    "metrics": "NOT_RUN",
+    "alignment": "COMPLETED_AGAINST_LOCAL_SNAPSHOTS_WITH_QUARANTINE"
+  },
+  "candidate_module_mix_proposal": {
+    "narrative_dialogue": 0.6,
+    "mechanics_decisions": 0.25,
+    "lore_culture_religion_descriptions": 0.15,
+    "note": "Scope-driven proposal, not the natural mix of all project strings."
+  },
+  "alignment_report": "reports/alignment-2026-09-21/summary.json",
+  "selection": "ACTIVE_REAL_CORPUS_ONLY",
+  "active_experiment_config": "configs/experiment.json",
+  "curation_report": "reports/curation-2026-09-22/README_ZH.md",
+  "sft_run": "runs/2026-09-22_sft_01"
+}

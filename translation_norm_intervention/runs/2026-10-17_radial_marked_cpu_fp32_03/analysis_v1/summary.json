@@ -1,0 +1,374 @@
+{
+  "run_id": "2026-10-17_radial_marked_cpu_fp32_03",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "float32",
+  "device": "cpu",
+  "unique_cases": 60,
+  "unique_lemmas": 10,
+  "phase_counts": {
+    "baseline": 60,
+    "smoke": 54,
+    "technical": 12,
+    "exploration": 1512,
+    "validation": 144
+  },
+  "reused_identity_records": 252,
+  "baseline_auxiliary": {
+    "accepted_form": 50,
+    "unmatched": 10
+  },
+  "baseline_chinese_short_answers": 60,
+  "exploration_taskability": {
+    "status": "QUALIFIED",
+    "exploration_cases": 36,
+    "chinese_short_answers": 36,
+    "validation_generations": 0,
+    "interventions_at_qualification": 0,
+    "criterion": {
+      "minimum_exploration_passes": 30,
+      "maximum_characters": 8,
+      "definition": "Strip outer spaces/quotes/terminal punctuation; require1-8 CJK characters only. This is a form proxy, not a correctness gate; retain all36cases."
+    },
+    "observations": [
+      {
+        "sample_id": "bank_finance_01",
+        "text": "银行",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "bank_finance_02",
+        "text": "银行",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "bank_finance_03",
+        "text": "银行",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "bank_river_01",
+        "text": "堤岸",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "bank_river_02",
+        "text": "岸边",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "bank_river_03",
+        "text": "岸边",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "bat_sport_01",
+        "text": "棒。",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "bat_sport_02",
+        "text": "棒球棒",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "bat_sport_03",
+        "text": "木棒",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "bat_animal_01",
+        "text": "蝙蝠",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "bat_animal_02",
+        "text": "蝙蝠",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "bat_animal_03",
+        "text": "蝙蝠",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "crane_machine_01",
+        "text": "起重机",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "crane_machine_02",
+        "text": "起重机",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "crane_machine_03",
+        "text": "起重机",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "crane_bird_01",
+        "text": "鹤",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "crane_bird_02",
+        "text": "鹤",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "crane_bird_03",
+        "text": "鹤",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "seal_stamp_01",
+        "text": "印玺",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "seal_stamp_02",
+        "text": "印玺",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "seal_stamp_03",
+        "text": "印章",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "seal_animal_01",
+        "text": "海豹",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "seal_animal_02",
+        "text": "海豹",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "seal_animal_03",
+        "text": "海豹",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "match_fire_01",
+        "text": "火柴",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "match_fire_02",
+        "text": "火柴",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "match_fire_03",
+        "text": "火柴",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "match_sport_01",
+        "text": "比赛",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "match_sport_02",
+        "text": "比赛",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "match_sport_03",
+        "text": "比赛。",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "plant_living_01",
+        "text": "植物",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "plant_living_02",
+        "text": "植物",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "plant_living_03",
+        "text": "植物",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "plant_factory_01",
+        "text": "工厂",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "plant_factory_02",
+        "text": "工厂",
+        "chinese_short_answer": true
+      },
+      {
+        "sample_id": "plant_factory_03",
+        "text": "电站",
+        "chinese_short_answer": true
+      }
+    ],
+    "limit": "This is a short Chinese-output proxy, not a semantic correctness or word-segmentation certification. All cases remain in the design."
+  },
+  "selection": [
+    {
+      "layer": 7,
+      "alpha": 0.5,
+      "mean_absolute_delta_margin": 1.5520928739034805,
+      "cases": 36
+    },
+    {
+      "layer": 3,
+      "alpha": 2.0,
+      "mean_absolute_delta_margin": 2.4472221039546778,
+      "cases": 36
+    }
+  ],
+  "validation": [
+    {
+      "phase": "validation",
+      "position": "function_word",
+      "layer": 3,
+      "alpha": 2.0,
+      "cases": 24,
+      "lemmas": 4,
+      "mean_delta_sum_margin": -0.0554988138129908,
+      "mean_abs_delta_sum_margin": 0.16816995679349947,
+      "mean_delta_mean_margin": -0.042293282665388655,
+      "token_output_changed": 1,
+      "decoded_text_changed": 1,
+      "mean_first_token_kl": 0.0011401572762249948,
+      "baseline_accepted_form": 17,
+      "accepted_form": 17,
+      "competing_form": 0,
+      "both_forms": 0,
+      "unmatched": 7,
+      "standalone_form_match": 17,
+      "chinese_short_answer": 24,
+      "baseline_chinese_short_answer": 24,
+      "length_cap": 0
+    },
+    {
+      "phase": "validation",
+      "position": "function_word",
+      "layer": 7,
+      "alpha": 0.5,
+      "cases": 24,
+      "lemmas": 4,
+      "mean_delta_sum_margin": 0.0638845939957729,
+      "mean_abs_delta_sum_margin": 0.2135450503866342,
+      "mean_delta_mean_margin": 0.04922748348814263,
+      "token_output_changed": 0,
+      "decoded_text_changed": 0,
+      "mean_first_token_kl": 0.002016035422184348,
+      "baseline_accepted_form": 17,
+      "accepted_form": 17,
+      "competing_form": 0,
+      "both_forms": 0,
+      "unmatched": 7,
+      "standalone_form_match": 17,
+      "chinese_short_answer": 24,
+      "baseline_chinese_short_answer": 24,
+      "length_cap": 0
+    },
+    {
+      "phase": "validation",
+      "position": "readout",
+      "layer": 3,
+      "alpha": 2.0,
+      "cases": 24,
+      "lemmas": 4,
+      "mean_delta_sum_margin": -3.126371613331583,
+      "mean_abs_delta_sum_margin": 3.659170221475707,
+      "mean_delta_mean_margin": -2.3650476464123185,
+      "token_output_changed": 9,
+      "decoded_text_changed": 9,
+      "mean_first_token_kl": 0.3473147446586788,
+      "baseline_accepted_form": 17,
+      "accepted_form": 17,
+      "competing_form": 0,
+      "both_forms": 0,
+      "unmatched": 7,
+      "standalone_form_match": 17,
+      "chinese_short_answer": 23,
+      "baseline_chinese_short_answer": 24,
+      "length_cap": 0
+    },
+    {
+      "phase": "validation",
+      "position": "readout",
+      "layer": 7,
+      "alpha": 0.5,
+      "cases": 24,
+      "lemmas": 4,
+      "mean_delta_sum_margin": -1.665006902565402,
+      "mean_abs_delta_sum_margin": 2.6433355124770164,
+      "mean_delta_mean_margin": -0.8858307449935635,
+      "token_output_changed": 7,
+      "decoded_text_changed": 7,
+      "mean_first_token_kl": 0.22904051872747266,
+      "baseline_accepted_form": 17,
+      "accepted_form": 18,
+      "competing_form": 0,
+      "both_forms": 0,
+      "unmatched": 6,
+      "standalone_form_match": 17,
+      "chinese_short_answer": 24,
+      "baseline_chinese_short_answer": 24,
+      "length_cap": 0
+    },
+    {
+      "phase": "validation",
+      "position": "target",
+      "layer": 3,
+      "alpha": 2.0,
+      "cases": 24,
+      "lemmas": 4,
+      "mean_delta_sum_margin": -2.8937429915484656,
+      "mean_abs_delta_sum_margin": 2.9379122585671014,
+      "mean_delta_mean_margin": -2.4448822155620396,
+      "token_output_changed": 7,
+      "decoded_text_changed": 7,
+      "mean_first_token_kl": 0.500618274381751,
+      "baseline_accepted_form": 17,
+      "accepted_form": 15,
+      "competing_form": 2,
+      "both_forms": 0,
+      "unmatched": 7,
+      "standalone_form_match": 17,
+      "chinese_short_answer": 24,
+      "baseline_chinese_short_answer": 24,
+      "length_cap": 0
+    },
+    {
+      "phase": "validation",
+      "position": "target",
+      "layer": 7,
+      "alpha": 0.5,
+      "cases": 24,
+      "lemmas": 4,
+      "mean_delta_sum_margin": -0.05298729020151969,
+      "mean_abs_delta_sum_margin": 1.305397584113516,
+      "mean_delta_mean_margin": 0.08555538757340397,
+      "token_output_changed": 8,
+      "decoded_text_changed": 8,
+      "mean_first_token_kl": 0.14175027529231252,
+      "baseline_accepted_form": 17,
+      "accepted_form": 20,
+      "competing_form": 0,
+      "both_forms": 0,
+      "unmatched": 4,
+      "standalone_form_match": 20,
+      "chinese_short_answer": 23,
+      "baseline_chinese_short_answer": 24,
+      "length_cap": 0
+    }
+  ],
+  "unit": "24 validation sentences nested in 4 held-out lemmas; descriptive statistics, no independent-sentence significance claim",
+  "candidate_score_limit": "Total and mean log probabilities are both shown; candidate lengths may differ. Neither is calibrated word-sense probability.",
+  "semantic_label_limit": "Accepted-form substring matching is an auxiliary diagnostic, not independent human translation assessment.",
+  "results_sha256": "f4ee24a54e5585172286996d94d6294f882fbaf82cc3d2cda8ed644648cd1445"
+}

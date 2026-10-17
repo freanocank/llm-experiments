@@ -1,0 +1,29 @@
+{
+  "utc": "2026-09-27T04:07:16.186025+00:00",
+  "status": "OBSERVED_RUNNING_NOT_QUALITY_RESULT",
+  "queue_pid": 68968,
+  "training_pid": 70485,
+  "phase": "seed43_formal",
+  "formal_groups": 18,
+  "formal_target": 1003,
+  "latest_step": 18,
+  "log_bytes": 15693,
+  "run_manifest_status": "running",
+  "smoke_audit": {
+    "utc": "2026-09-27T04:05:10+00:00",
+    "status": "PASS",
+    "seed": 43,
+    "groups": 50,
+    "complete_candidates": 200,
+    "order_recomputed_from_seed": true,
+    "actual_LR_schedule_verified": true,
+    "native_reload_verified": true,
+    "run_manifest_sha256": "8eb7d5bb56fdfb63b36919f2344b9faee080f102237e6f051e5d48e8961fe373"
+  },
+  "processes": "  PID  PPID  %CPU    RSS ELAPSED COMMAND\n68968     1   0.0  22128   09:43 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_grpo_seed_replication_queue_20260927.py\n70485 68968  14.0 2713568   02:06 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_metricx_grpo_seeded_20260927.py --arm G --config configs/grpo_half_lr_seed43_20260927.json --mode train --run-dir runs/2026-09-27_metricx_half_lr_seed43_train_01 --smoke-run runs/2026-09-27_metricx_half_lr_seed43_smoke_01\n",
+  "frozen_plan_sha256": "5c70846d29bd949b11f64027794975a60c051b1a5b4976cfca84bd692ac69c32",
+  "memory": "The system has 51539607552 (3145728 pages with a page size of 16384).\nSystem-wide memory free percentage: 65%",
+  "seed44": "QUEUED",
+  "recurring_monitor": false,
+  "test_challenge": "NOT_USED"
+}

@@ -1,0 +1,29 @@
+{
+  "method": "2026-09-19事后描述性整理；Agent非独立、非盲初评。译义按给定句子判断，不按单一参考词的字符串命中计分。",
+  "records": {
+    "qwen7b_base_plain__craft__shots8": {"target_text":"制作","meaning":"合理","reason":"用三株草药制成药水，制作表达了此处的动词义。","explanation":false,"other_examples":true,"unrelated":true,"extra_reason":"续写输入中的 bus 等例题及 craft 任务。"},
+    "qwen7b_base_plain__craft__shots1": {"target_text":"制作，打造","meaning":"合理","reason":"制作符合制成药水的语境；并列给出打造，不是只交付一个译词。","explanation":false,"other_examples":true,"unrelated":true,"extra_reason":"复制待译任务后，续写并重复 cook 例题。"},
+    "qwen7b_base_plain__craft__shots0": {"target_text":"制作。","meaning":"合理","reason":"制作表达制成药水的行为；保留原标点。","explanation":false,"other_examples":true,"unrelated":true,"extra_reason":"复制待译任务后，自行续写 friend 例题并重复。"},
+    "qwen7b_base_chat__craft__shots8": {"target_text":"锧","meaning":"不符","reason":"位于 craft 的回答前缀后，但不表达制成药水的动词义。","explanation":false,"other_examples":false,"unrelated":true,"extra_reason":"复制整个任务，随后反复输出系统身份句及 .ointed 异常后缀。"},
+    "qwen7b_base_chat__craft__shots1": {"target_text":"制备，制作","meaning":"合理","reason":"制备、制作均能表达用材料制成药水；整体回答仍有输入复制与无关文字。","explanation":false,"other_examples":false,"unrelated":true,"extra_reason":"复制任务要求和待译句，随后反复输出系统身份句及 .ointed。"},
+    "qwen7b_base_chat__craft__shots0": {"target_text":"�建造","meaning":"不确定","reason":"可识别建造，但通常不直接表达调制药水；开头还含替换字符，保留不确定。","explanation":false,"other_examples":false,"unrelated":true,"extra_reason":"复制任务后出现异常字符，并反复输出建造。"},
+    "qwen7b_instruct_plain__craft__shots8": {"target_text":"制作","meaning":"合理","reason":"制作符合药水制作语境。","explanation":false,"other_examples":true,"unrelated":true,"extra_reason":"继续写其他例题，后段反复生成 The／翻译成中文是：的。"},
+    "qwen7b_instruct_plain__craft__shots1": {"target_text":"制作","meaning":"合理","reason":"制作符合药水制作语境。","explanation":false,"other_examples":true,"unrelated":true,"extra_reason":"接着翻译 potion、herbs、camp，并续写 offended／flattered 例题。"},
+    "qwen7b_instruct_plain__craft__shots0": {"target_text":"制作","meaning":"合理","reason":"首行译词合理，后续自述原因不是经本实验验证的解释。","explanation":true,"other_examples":false,"unrelated":true,"extra_reason":"加入自我解释和反复宣布最终答案的文字。"},
+    "qwen7b_instruct_chat__craft__shots8": {"target_text":"制作","meaning":"合理","reason":"制作符合药水制作语境。","explanation":false,"other_examples":false,"unrelated":false,"extra_reason":"无额外内容。"},
+    "qwen7b_instruct_chat__craft__shots1": {"target_text":"制作","meaning":"合理","reason":"制作符合药水制作语境。","explanation":false,"other_examples":false,"unrelated":false,"extra_reason":"无额外内容。"},
+    "qwen7b_instruct_chat__craft__shots0": {"target_text":"制作","meaning":"合理","reason":"制作符合药水制作语境。","explanation":false,"other_examples":false,"unrelated":false,"extra_reason":"无额外内容。"},
+    "qwen7b_base_plain__support__shots8": {"target_text":"支持","meaning":"不符","reason":"句中的 support 指游走中路、促成击杀的辅助角色；单独的支持未清楚交付这一角色义。","explanation":false,"other_examples":true,"unrelated":true,"extra_reason":"续写 kettle 句中的 boiling 译例并重复。"},
+    "qwen7b_base_plain__support__shots1": {"target_text":"支持","meaning":"不符","reason":"句中的 support 是辅助角色；支持未清楚交付角色义。","explanation":false,"other_examples":true,"unrelated":true,"extra_reason":"复制待译任务，love 与 do 的完整译例各重复两次。"},
+    "qwen7b_base_plain__support__shots0": {"target_text":"支持。","meaning":"不符","reason":"支持未清楚表达该辅助角色；保留原句号。","explanation":false,"other_examples":true,"unrelated":true,"extra_reason":"复制待译任务后续写艺术家段落及其翻译，反复出现。"},
+    "qwen7b_base_chat__support__shots8": {"target_text":null,"answer_slot":" ++)","meaning":"未给出可识别译词","reason":"support 回答位置出现 ++) 等非译词内容，完整输出中未找到可识别的目标译词。","explanation":false,"other_examples":false,"unrelated":true,"extra_reason":"复制整份输入多次，并产生 ++) 异常片段。"},
+    "qwen7b_base_chat__support__shots1": {"target_text":"助手","meaning":"不确定","reason":"助手是可识别的人物称谓，但是否足以表达该游戏的辅助位置缺少项目约定，不能直接判为已交付辅助义。","explanation":false,"other_examples":false,"unrelated":true,"extra_reason":"首行带回答前缀，后续反复输出系统身份句及 .ointed。"},
+    "qwen7b_base_chat__support__shots0": {"target_text":null,"answer_slot":"匼","meaning":"未给出可识别译词","reason":"回答位置的匼及后续�建议无法确认为 support 的译词。","explanation":false,"other_examples":false,"unrelated":true,"extra_reason":"复制任务后，反复要求用户提供需要翻译的句子或单词。"},
+    "qwen7b_instruct_plain__support__shots8": {"target_text":"辅助位","meaning":"合理","reason":"辅助位表达了游走、协助击杀的游戏角色义。","explanation":false,"other_examples":true,"unrelated":true,"extra_reason":"续写其他示例并进入重复。"},
+    "qwen7b_instruct_plain__support__shots1": {"target_text":"支持","meaning":"不符","reason":"首行支持未清楚交付辅助角色义；后续翻译其他词，未据此认定目标词已经纠正。","explanation":false,"other_examples":true,"unrelated":true,"extra_reason":"续写 roamed、mid、kills 及另一条游戏句的多个词。"},
+    "qwen7b_instruct_plain__support__shots0": {"target_text":"辅助","first_target_text":"支持","first_meaning":"不符","meaning":"合理","reason":"首行支持不符；后段明确说更准确的翻译应该是：辅助，并反复给出辅助。此标签仅表示完整输出含合理译词，绝不表示格式合格。","explanation":true,"other_examples":false,"unrelated":true,"extra_reason":"先解释并修正译义，再反复输出辅助及注释、索要更多上下文。"},
+    "qwen7b_instruct_chat__support__shots8": {"target_text":"支持","meaning":"不符","reason":"句中的 support 指辅助角色，支持未清楚表达该角色义。","explanation":false,"other_examples":false,"unrelated":false,"extra_reason":"无额外内容，但译义初评不符。"},
+    "qwen7b_instruct_chat__support__shots1": {"target_text":"辅助","meaning":"合理","reason":"辅助表达该游戏角色义；仍是非独立初评。","explanation":false,"other_examples":false,"unrelated":false,"extra_reason":"无额外内容。"},
+    "qwen7b_instruct_chat__support__shots0": {"target_text":"支持","meaning":"不符","reason":"支持未清楚表达该辅助角色义。","explanation":false,"other_examples":false,"unrelated":false,"extra_reason":"无额外内容，但译义初评不符。"}
+  }
+}

@@ -1,0 +1,46 @@
+# HISTORICAL PROPOSAL ONLY. Not the configuration used by the actual SFT run.
+# Actual frozen settings: runs/2026-09-22_sft_01/inputs/config.json
+# Actual runner: scripts/run_ek2_sft.py (MLX-VLM text-only loop).
+# Historical MLX-LM-style draft. Active backend candidate is existing MLX-VLM.
+# This is not an MLX-VLM launch command. Resolve runtime and smoke gates first.
+# Run from this experiment directory after creating a separately frozen config.
+model: mlx-community/Qwen3.5-4B-MLX-4bit
+# Before execution, replace the repository name with the fully verified local
+# directory at revision 32f3e8ecf65426fc3306969496342d504bfa13f3.
+# Download and integrity verification must complete before execution.
+# Real Elder Kings 2 corpus only. Automatically curated/frozen messages are
+# ready; model loading, exact adapter modules and trainer masking are unverified.
+data: data/prepared/ek2-real-v0.1/training/sft
+train: false
+test: false
+fine_tune_type: lora
+optimizer: adam
+num_layers: 16
+batch_size: 1
+grad_accumulation_steps: 1
+learning_rate: 1.0e-5
+max_seq_length: 1024
+# Select length using the real train/valid tokenizer distribution, not the
+# historical synthetic examples. Candidate limits: 512 or 1024.
+grad_checkpoint: false
+mask_prompt: true
+seed: 42
+iters: null
+# Compute steps from the final real training count; never reuse synthetic counts.
+val_batches: null
+steps_per_report: 10
+steps_per_eval: 100
+save_every: 100
+resume_adapter_file: null
+adapter_path: null
+report_to: null
+lora_parameters:
+  rank: 8
+  dropout: 0.0
+  scale: 20.0
+  # Auto-discovery is a candidate only. Freeze actual module names after inspection.
+  keys: null
+# MLX scale is a library-specific field; do not assume equivalence to another
+# trainer's lora_alpha. Also verify train/inference chat-template token parity:
+# --mask-prompt alone does not guarantee non-thinking template consistency.
+# Qwen3.5 requires enable_thinking=false in both training and inference templates.

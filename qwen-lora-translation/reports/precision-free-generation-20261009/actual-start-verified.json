@@ -1,0 +1,39 @@
+{
+  "status": "ACTUAL_QUEUE_AND_CHILD_OBSERVED",
+  "utc": "2026-10-09T12:06:00.405050+00:00",
+  "queue_state": {
+    "status": "RUNNING_FULL_GENERATION",
+    "utc": "2026-10-09T12:05:22.585329+00:00",
+    "pid": 4350,
+    "child_pid": 4597,
+    "condition": "fp32_tf32_0",
+    "completed_conditions": 1,
+    "optimizer_updates": 0,
+    "COMET_calls": 0,
+    "API_calls": 0
+  },
+  "actual_ps": "  PID  PPID ELAPSED  %CPU    RSS COMMAND\n 4350 54559   01:41   0.0  21360 /home/researcher/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 -u scripts/run_precision_free_queue_20261009.py\n 4597  4350   00:38  40.5 2612688 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /workspace/llm-translation-lab/qwen-lora-translation/scripts/run_precision_free_generation_20261009.py --condition fp32_tf32_0\n",
+  "live_manifest": {
+    "status": "RUNNING",
+    "pid": 4597,
+    "utc": "2026-10-09T12:05:59.266436+00:00",
+    "condition": {
+      "key": "fp32_tf32_0",
+      "promote_fp32": true,
+      "MLX_ENABLE_TF32": "0"
+    },
+    "done": 12,
+    "counts": {
+      "rows": 12,
+      "eos": 12,
+      "caps": 0,
+      "empty": 0,
+      "exceptions": 0
+    },
+    "peak_metal_GiB": 5.499619886279106
+  },
+  "prior_workbook_audit": "/workspace/llm-translation-lab/qwen-lora-translation/reports/generation-precision-path-20261009/workbook-postcommit-check.json",
+  "prior_workbook_sha256": "0622a6a840d9316f7db555a3e180c8cf250f551ee2432b8e5afaaf0e5fa27799",
+  "formal_updates": 0,
+  "quality_scores": 0
+}

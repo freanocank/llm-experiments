@@ -1,0 +1,20 @@
+== patching 控制与末层 ==
+  行=30 术语=['ace', 'anchor'] 层=[0, 20, 23] 模式=['term_donor_delta', 'term_rand_delta', 'term_self', 'term_src', 'term_zero']
+  self patch：max|shift|=0 max|margin−base|=0
+  位移匹配：最大相对极差=1.002e-07（6 个 term×layer）
+  末层 L=23 usable_layer 全为 False：True（n=10）
+
+== wordlevel --generate 判定 ==
+  行=8 literal_label 齐备=True 取值合法=True
+  gen_pick==literal_label：True；hits 字段与标签一致：gaming=True everyday=True
+  semantic_verdict 全为 not_reviewed：True
+  标签分布={'ambiguous_candidates': 0, 'empty': 0, 'exact_everyday_candidate': 2, 'exact_gaming_candidate': 0, 'needs_review': 5, 'no_chinese': 1}
+
+== HF vs big 同设置对比（0 差值 = 两条实现给同一读数）==
+  base      单元=8 margin_readout Δ=0.0 margin_term Δ=0.0 term_end Δ=0 lens_error=1.71661376953125e-05 decode_top1 不同=0
+  instruct  单元=8 margin_readout Δ=0.0 margin_term Δ=0.0 term_end Δ=0 lens_error=None decode_top1 不同=0
+
+== 覆盖（任务 1）==
+  数据集合集缺失键=0；14bi 缺失=1353
+
+写出 /workspace/term-sense-interp/results/repair_20260917/dsh001/evidence/verify_summary.json

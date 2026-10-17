@@ -1,0 +1,29 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:05,  2.70it/s]Loading weights:  61%|██████    | 207/338 [00:00<00:00, 571.98it/s]Loading weights:  97%|█████████▋| 327/338 [00:00<00:00, 573.16it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 491.65it/s]
+Loaded pretrained model Qwen/Qwen2.5-1.5B into HookedTransformer
+[qwen2.5-1.5b] patching 层=[0, 4, 8, 12, 16, 20, 24, 27] 术语数=48
+[qwen2.5-1.5b] 5/48  70s
+[qwen2.5-1.5b] 10/48  113s
+  跳过 flash：两义项中文首字相同，硬读数不可用
+[qwen2.5-1.5b] 15/48  150s
+[qwen2.5-1.5b] 20/48  197s
+[qwen2.5-1.5b] 25/48  246s
+[qwen2.5-1.5b] 30/48  294s
+  跳过 skip：两义项中文首字相同，硬读数不可用
+[qwen2.5-1.5b] 35/48  332s
+[qwen2.5-1.5b] 40/48  380s
+[qwen2.5-1.5b] 45/48  427s
+[qwen2.5-1.5b] 48/48  455s
+[qwen2.5-1.5b] 写出 results/patching/qwen2.5-1.5b.jsonl  行数=1840
+
+   层           term          last          both        random         donor
+   0          -2.06         -0.22         -1.94         -2.06         -2.06
+   4          -2.65         -0.22         -2.03         -2.65         -2.65
+   8          -2.37         -2.02         -2.48         -2.37         -2.37
+  12          -3.53         -1.70         -3.83         -3.53         -3.53
+  16          -3.86         -1.88         -4.02         -3.86         -3.86
+  20          -2.27         -2.04         -0.67         -2.27         -2.27
+  24          -1.72         -2.30          0.20         -1.72         -1.72
+  27           0.00         -0.14          1.00          0.00          0.00
+
+（表内为 shift_frac = 移植后相对基线的移动 / 源与基线的差距；1.0=完全翻转，0=没动）

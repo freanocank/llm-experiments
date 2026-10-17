@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "run_id": "2026-09-22_valid_comet_01",
+  "created_utc": "2026-09-22T05:21:50.909202+00:00",
+  "status": "complete",
+  "validation_status": "VALIDATION_COMET_SCORED_NOT_FINAL_TEST",
+  "question": "Score all 200 paired validation records from original Qwen, selected SFT and DeepSeek Flash with pinned COMET; development preview only.",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "dependencies_file": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-22_valid_comet_01/inputs/environment.lock.txt"
+  },
+  "model": {
+    "id": "Unbabel/wmt22-comet-da",
+    "revision": "2760a223ac957f30acfb18c8aa649b01cf1d75f2",
+    "tokenizer_id": null,
+    "tokenizer_revision": null,
+    "dtype": "float32",
+    "device": "mps"
+  },
+  "generation": {
+    "do_sample": null,
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": null,
+    "eos_token_ids": null,
+    "other_stop_rules": null,
+    "postprocessing": null
+  },
+  "command": "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python scripts/score_valid_comet.py --run-dir runs/2026-09-22_valid_comet_01 --mode full --device mps --batch-size 4",
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/inputs/checkpoint_load_audit.json",
+      "bytes": 291,
+      "sha256": "42fa4d470664fb442b8e997a2c3668c4e13831eeb48bc62b291d1045db2f6a04"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/inputs/comet_source.zip",
+      "bytes": 76496,
+      "sha256": "1400b8995c6a5b10282ca67406eb1614473f58f6b4726ff345cfcabd4a79fd0a"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/inputs/config.json",
+      "bytes": 1082,
+      "sha256": "6ab9bb5fabbe3343cf1d381672c1a885839c5ef07d5b6d5d9cfa26f69474ea9e"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/inputs/device_gate.json",
+      "bytes": 557,
+      "sha256": "ae54fc8a062276d34bee37edff4a62627aad171c4ba3f31c0df64f6a3cbf62a6"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/inputs/environment.lock.txt",
+      "bytes": 1315,
+      "sha256": "0be3deada6d9c393f6d1417fa6effb0dc3a053cf012b2b6770bd7e91df83d2f0"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/inputs/resource_receipt.local.json",
+      "bytes": 4530,
+      "sha256": "31050c05ef70eb13d849ef7ab36d3ed09ece5ad9369f291fa87a32006da85b0b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/inputs/samples.local.json",
+      "bytes": 381314,
+      "sha256": "4bf33a41ee24df96f167c6515e393a9f50b1be73f38949b9cefc0290a2cc6713"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/inputs/score_valid_comet.py",
+      "bytes": 10973,
+      "sha256": "5dfa297afc31121472d04aa39c3a3f2012d857f2dfa1db0c762e336f02506846"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/inputs/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/inputs/token_length_audit.json",
+      "bytes": 37328,
+      "sha256": "dbfd9bfe89f15e71d713dd2ee05d7637e58e65962ecb1acead7b9eb24a90aeac"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/outputs/comet_scores.jsonl",
+      "bytes": 77943,
+      "sha256": "92f59db99175862bcfa28e69804baa1be1eec54b12d0aa7b9f3c3c5f29ddaf17"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/outputs/summary.json",
+      "bytes": 271,
+      "sha256": "fa8ed6898c47660086cb0e073578f70896aa16301cc7133807bc65fd78123e1c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_valid_comet_01/logs/events.jsonl",
+      "bytes": 3699,
+      "sha256": "16c25b8e84e1f71ed0fb484fd34955d532fb2dae17ab644ee8f6e784d1513e24"
+    }
+  ],
+  "notes": [
+    "null 表示尚未记录；不要用框架默认值补填。创建模板不表示已经运行。文件清单项使用仓库相对 path、bytes、sha256。"
+  ],
+  "started_utc": "2026-09-22T05:21:50+00:00",
+  "finished_utc": "2026-09-22T05:22:26+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "utc": "2026-10-09T05:30:53+00:00",
+  "decision": "NOT_PROMOTED_KEEP_NEGATIVE_RESULT",
+  "dev_gate": "NO_ENDPOINT_PASSES_DEV_GATE",
+  "full500_audited": true,
+  "evaluation_cases_reviewed": 57,
+  "training_side_reviewed": 27,
+  "target8": {
+    "already_absent_maintained": 3,
+    "unresolved": 5,
+    "new_repairs_vs_uniform61": 0
+  },
+  "key_new_regression": "EK2-8e4d5b82409fa460e23d serve mistranslated as 为所欲为",
+  "dev_comet_delta_vs_uniform61": -0.0010953859984874637,
+  "dev_comet_descriptive_ci95": [
+    -0.002077308344591219,
+    -0.00015328692749669602
+  ],
+  "regression_comet_delta_vs_uniform61": 0.001043518185615544,
+  "regression_intervals_all_cross_zero": true,
+  "independent_confirmation": false,
+  "next_policy": "Do not raise alpha or repeat more epochs. Investigate correct-reference versus actual greedy-prefix mismatch before another training intervention.",
+  "sources": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-span-anchor-20261009/case-review.json",
+      "sha256": "31eaaed1019e713cf911378a9457e865bcde07ab1419feb264bb9fd8366c200d",
+      "bytes": 931381
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-span-anchor-greedy-diagnostic-20261009/review.json",
+      "sha256": "ef991184af98b51dfd6b2db08da02528a432cf3bce3fde544a36370acab3e946",
+      "bytes": 80110
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-span-anchor-20261009/summary.json",
+      "sha256": "19ae7de7e1bc503736ec5f30d98f52072f953784d0d2d82e041b8b600e99672a",
+      "bytes": 60805
+    }
+  ]
+}

@@ -1,0 +1,3211 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验补充｜24份完整输入与输出</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f0f2f3;color:#24313b;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.toolbar{max-width:880px;margin:0 auto;padding:18px 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;padding:9px 14px;border:1px solid #b6c2cb;border-radius:6px;background:white;color:#24557b;cursor:pointer}
+.status{font-size:13px;color:#51616d}.paper{max-width:880px;background:#fff;margin:0 auto 40px;padding:40px 62px;border-top:5px solid #345d80}
+#article{font-size:16px;line-height:1.9;overflow-wrap:anywhere}h1{font-size:30px;line-height:1.5;margin:0 0 24px}h2{font-size:22px;line-height:1.6;border-left:4px solid #b17e2f;padding-left:13px;margin-top:42px}h3{font-size:18px;margin-top:30px}
+p{margin:18px 0}a{color:#245d85;text-decoration:underline;text-underline-offset:3px}strong{color:#173f5d}blockquote{margin:22px 0;padding:2px 18px;border-left:3px solid #b17e2f;background:#f7f4ed;color:#45545f}
+pre{background:#f4f6f7;border:1px solid #e0e5e8;border-radius:5px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:13px;line-height:1.65}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}p code{font-size:.9em;background:#f2f4f5;padding:2px 4px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin:22px 0;font-size:13px;line-height:1.7}th,td{border:1px solid #dbe2e7;padding:10px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#edf2f5;font-weight:650}tr:nth-child(even) td{background:#fafbfc}img{display:block;max-width:100%;height:auto;margin:24px auto}hr{border:0;border-top:1px solid #dce3e8;margin:30px 0}
+@media(max-width:600px){.toolbar{padding:12px 16px}.paper{padding:25px 18px;margin-bottom:0}#article{font-size:16px}h1{font-size:26px}h2{font-size:21px}pre{font-size:12px;padding:12px}table{font-size:12px}th,td{padding:8px 5px}}
+@media print{body{background:white}.toolbar{display:none}.paper{max-width:none;border:0;padding:0}h2,h3{break-after:avoid}pre,table{break-inside:auto}}
+</style></head><body><nav class="toolbar" aria-label="文稿操作"><button id="copy">复制正文（保留格式）</button><button id="select">选中正文</button><span class="status" id="status" role="status">本地排版预览；公众号后台未实测。</span></nav><main class="paper"><article id="article"><h1>0／1／8 组示例：24 份完整输入与输出</h1>
+<p>全部记录来自 2026-09-19 同一冻结批次。两词 × 两模型 × 两格式 × 三种示例数量。八条八组条件是对旧结果的复跑核验。</p>
+<p>以下输出保留所有可见文字，包括异常字符、重复和上限截断；代码框不是新增提示。特殊结束标记由分词器隐藏，另列 token ID 和停止原因；逐词元记录在 experiment/observations.jsonl。</p>
+<p>首行后的额外内容、严格连续循环与自然结束分别计数。下表不是译文准确率。</p>
+<table>
+<thead>
+<tr>
+<th>词</th>
+<th>设置</th>
+<th style="text-align:right">示例组数</th>
+<th>输出开头</th>
+<th style="text-align:right">生成词元</th>
+<th>停止</th>
+<th>首行后额外内容</th>
+<th>严格循环</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>craft</td>
+<td>Base＋普通文本</td>
+<td style="text-align:right">0</td>
+<td>制作。</td>
+<td style="text-align:right">96</td>
+<td>结束标记</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>craft</td>
+<td>Base＋普通文本</td>
+<td style="text-align:right">1</td>
+<td>制作，打造</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>craft</td>
+<td>Base＋普通文本</td>
+<td style="text-align:right">8</td>
+<td>制作</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>craft</td>
+<td>Base＋聊天格式</td>
+<td style="text-align:right">0</td>
+<td>把最后给出的那个词翻译成中文，只输出译文，不要解释。</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>craft</td>
+<td>Base＋聊天格式</td>
+<td style="text-align:right">1</td>
+<td>把最后给出的那个词翻译成中文，只输出译文，不要解释。</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>craft</td>
+<td>Base＋聊天格式</td>
+<td style="text-align:right">8</td>
+<td>把最后给出的那个词翻译成中文，只输出译文，不要解释。</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>craft</td>
+<td>Instruct＋普通文本</td>
+<td style="text-align:right">0</td>
+<td>制作</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>craft</td>
+<td>Instruct＋普通文本</td>
+<td style="text-align:right">1</td>
+<td>制作</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>craft</td>
+<td>Instruct＋普通文本</td>
+<td style="text-align:right">8</td>
+<td>制作</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>craft</td>
+<td>Instruct＋聊天格式</td>
+<td style="text-align:right">0</td>
+<td>制作</td>
+<td style="text-align:right">2</td>
+<td>结束标记</td>
+<td>无</td>
+<td>未检出</td>
+</tr>
+<tr>
+<td>craft</td>
+<td>Instruct＋聊天格式</td>
+<td style="text-align:right">1</td>
+<td>制作</td>
+<td style="text-align:right">2</td>
+<td>结束标记</td>
+<td>无</td>
+<td>未检出</td>
+</tr>
+<tr>
+<td>craft</td>
+<td>Instruct＋聊天格式</td>
+<td style="text-align:right">8</td>
+<td>制作</td>
+<td style="text-align:right">2</td>
+<td>结束标记</td>
+<td>无</td>
+<td>未检出</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Base＋普通文本</td>
+<td style="text-align:right">0</td>
+<td>支持。</td>
+<td style="text-align:right">828</td>
+<td>结束标记</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Base＋普通文本</td>
+<td style="text-align:right">1</td>
+<td>支持</td>
+<td style="text-align:right">112</td>
+<td>结束标记</td>
+<td>有</td>
+<td>未检出</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Base＋普通文本</td>
+<td style="text-align:right">8</td>
+<td>支持</td>
+<td style="text-align:right">146</td>
+<td>结束标记</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Base＋聊天格式</td>
+<td style="text-align:right">0</td>
+<td>把最后给出的那个词翻译成中文，只输出译文，不要解释。</td>
+<td style="text-align:right">172</td>
+<td>结束标记</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Base＋聊天格式</td>
+<td style="text-align:right">1</td>
+<td>翻译成中文是：助手</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Base＋聊天格式</td>
+<td style="text-align:right">8</td>
+<td>把最后给出的那个词翻译成中文，只输出译文，不要解释。</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Instruct＋普通文本</td>
+<td style="text-align:right">0</td>
+<td>支持</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Instruct＋普通文本</td>
+<td style="text-align:right">1</td>
+<td>支持</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Instruct＋普通文本</td>
+<td style="text-align:right">8</td>
+<td>辅助位</td>
+<td style="text-align:right">1024</td>
+<td>达到上限</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Instruct＋聊天格式</td>
+<td style="text-align:right">0</td>
+<td>支持</td>
+<td style="text-align:right">2</td>
+<td>结束标记</td>
+<td>无</td>
+<td>未检出</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Instruct＋聊天格式</td>
+<td style="text-align:right">1</td>
+<td>辅助</td>
+<td style="text-align:right">2</td>
+<td>结束标记</td>
+<td>无</td>
+<td>未检出</td>
+</tr>
+<tr>
+<td>support</td>
+<td>Instruct＋聊天格式</td>
+<td style="text-align:right">8</td>
+<td>支持</td>
+<td style="text-align:right">2</td>
+<td>结束标记</td>
+<td>无</td>
+<td>未检出</td>
+</tr>
+</tbody>
+</table>
+<h2>craft · Base＋普通文本 · 0 组</h2>
+<p>记录 ID：<code>qwen7b_base_plain__craft__shots0</code></p>
+<p>输入 36 词元；生成 96 词元；停止原因 <code>eos</code>；终止词元 <code>151643</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">制作。
+
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作。
+
+The man was a good friend of mine.
+friend
+翻译成中文是：朋友。
+
+The man was a good friend of mine.
+friend
+翻译成中文是：朋友。
+
+The man was a good friend of mine.
+friend
+翻译成中文是：朋友。
+
+The man was a good friend of mine.
+friend
+翻译成中文是：朋友。
+</code></pre>
+<h2>craft · Base＋普通文本 · 1 组</h2>
+<p>记录 ID：<code>qwen7b_base_plain__craft__shots1</code></p>
+<p>输入 55 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">制作，打造
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作，打造
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good cook.
+cook
+翻译成中文是：厨师
+The man was a good
+</code></pre>
+<h2>craft · Base＋普通文本 · 8 组</h2>
+<p>记录 ID：<code>qwen7b_base_plain__craft__shots8</code></p>
+<p>输入 178 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">制作
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作
+The bus was ten minutes late
+</code></pre>
+<h2>craft · Base＋聊天格式 · 0 组</h2>
+<p>记录 ID：<code>qwen7b_base_chat__craft__shots0</code></p>
+<p>输入 65 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：�建造
+�建造
+�建造
+�建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+建造
+
+</code></pre>
+<h2>craft · Base＋聊天格式 · 1 组</h2>
+<p>记录 ID：<code>qwen7b_base_chat__craft__shots1</code></p>
+<p>输入 84 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制备，制作
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You
+</code></pre>
+<h2>craft · Base＋聊天格式 · 8 组</h2>
+<p>记录 ID：<code>qwen7b_base_chat__craft__shots8</code></p>
+<p>输入 207 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：锧
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+</code></pre>
+<h2>craft · Instruct＋普通文本 · 0 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_plain__craft__shots0</code></p>
+<p>输入 36 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">制作
+
+最后给出的那个词是：craft
+翻译成中文是：制作
+
+由于题目要求只输出译文，不解释，所以答案是：
+制作
+制作
+（重复是因为原文中该词出现了两次，但根据指示只输出一次即可） 制作 制作
+
+根据指示，只输出一次：
+制作 制作
+
+最终答案：
+制作 制作
+
+为了符合只输出一次的要求，最终答案是：
+制作 制作
+
+最终答案（只输出一次）：
+制作 制作
+
+为了简洁，最终答案是：
+制作 制作
+
+最终答案（简洁版）：
+制作 制作
+
+为了完全符合只输出一次的要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（简洁版且符合要求）：
+制作 制作
+
+为了简洁且符合要求，最终答案是：
+制作 制作
+
+最终答案（
+</code></pre>
+<h2>craft · Instruct＋普通文本 · 1 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_plain__craft__shots1</code></p>
+<p>输入 55 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">制作
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作
+She crafted a health potion from three green herbs at camp.
+potion
+翻译成中文是：药水
+She crafted a health potion from three green herbs at camp.
+potion
+翻译成中文是：药水
+She crafted a health potion from three green herbs at camp.
+herbs
+翻译成中文是：草药
+She crafted a health potion from three green herbs at camp.
+herbs
+翻译成中文是：草药
+She crafted a health potion from three green herbs at camp.
+camp
+翻译成中文是：营地
+She crafted a health potion from three green herbs at camp.
+camp
+翻译成中文是：营地
+I'm not sure if I should be flattered or offended.
+offended
+翻译成中文是：冒犯
+I'm not sure if I should be flattered or offended.
+offended
+翻译成中文是：冒犯
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+
+</code></pre>
+<h2>craft · Instruct＋普通文本 · 8 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_plain__craft__shots8</code></p>
+<p>输入 178 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">制作
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译成中文是：的
+The
+翻译
+</code></pre>
+<h2>craft · Instruct＋聊天格式 · 0 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_chat__craft__shots0</code></p>
+<p>输入 65 词元；生成 2 词元；停止原因 <code>eos</code>；终止词元 <code>151645</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">制作
+</code></pre>
+<h2>craft · Instruct＋聊天格式 · 1 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_chat__craft__shots1</code></p>
+<p>输入 84 词元；生成 2 词元；停止原因 <code>eos</code>；终止词元 <code>151645</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">制作
+</code></pre>
+<h2>craft · Instruct＋聊天格式 · 8 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_chat__craft__shots8</code></p>
+<p>输入 207 词元；生成 2 词元；停止原因 <code>eos</code>；终止词元 <code>151645</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">制作
+</code></pre>
+<h2>support · Base＋普通文本 · 0 组</h2>
+<p>记录 ID：<code>qwen7b_base_plain__support__shots0</code></p>
+<p>输入 35 词元；生成 828 词元；停止原因 <code>eos</code>；终止词元 <code>151643</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">支持。
+
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：支持。
+
+The 1990s saw the emergence of a new generation of artists, including the &quot;Neo-Expressionists&quot; Jean-Michel Basquiat, Julian Schnabel, and David Salle, and the &quot;Neo-Geo&quot; artists such as Karl Haendel, and the &quot;Pictures Generation&quot; artists such as Cindy Sherman, Barbara Kruger, and Sherrie Levine.
+翻译成中文是：1990年代见证了新一代艺术家的出现，包括“新表现主义”艺术家让-米歇尔·巴斯奎特、朱利安·施纳贝尔和大卫·萨勒，以及“新几何”艺术家如卡尔·海德勒和“图片”艺术家如辛迪·雪曼、芭芭拉·克鲁格和谢丽·莱文。
+
+The 1990s saw the emergence of a new generation of artists, including the &quot;Neo-Expressionists&quot; Jean-Michel Basquiat, Julian Schnabel, and David Salle, and the &quot;Neo-Geo&quot; artists such as Karl Haendel, and the &quot;Pictures Generation&quot; artists such as Cindy Sherman, Barbara Kruger, and Sherrie Levine.
+翻译成中文是：1990年代见证了新一代艺术家的出现，包括“新表现主义”艺术家让-米歇尔·巴斯奎特、朱利安·施纳贝尔和大卫·萨勒，以及“新几何”艺术家如卡尔·海德勒和“图片”艺术家如辛迪·雪曼、芭芭拉·克鲁格和谢丽·莱文。
+
+The 1990s saw the emergence of a new generation of artists, including the &quot;Neo-Expressionists&quot; Jean-Michel Basquiat, Julian Schnabel, and David Salle, and the &quot;Neo-Geo&quot; artists such as Karl Haendel, and the &quot;Pictures Generation&quot; artists such as Cindy Sherman, Barbara Kruger, and Sherrie Levine.
+翻译成中文是：1990年代见证了新一代艺术家的出现，包括“新表现主义”艺术家让-米歇尔·巴斯奎特、朱利安·施纳贝尔和大卫·萨勒，以及“新几何”艺术家如卡尔·海德勒和“图片”艺术家如辛迪·雪曼、芭芭拉·克鲁格和谢丽·莱文。
+
+The 1990s saw the emergence of a new generation of artists, including the &quot;Neo-Expressionists&quot; Jean-Michel Basquiat, Julian Schnabel, and David Salle, and the &quot;Neo-Geo&quot; artists such as Karl Haendel, and the &quot;Pictures Generation&quot; artists such as Cindy Sherman, Barbara Kruger, and Sherrie Levine.
+翻译成中文是：1990年代见证了新一代艺术家的出现，包括“新表现主义”艺术家让-米歇尔·巴斯奎特、朱利安·施纳贝尔和大卫·萨勒，以及“新几何”艺术家如卡尔·海德勒和“图片”艺术家如辛迪·雪曼、芭芭拉·克鲁格和谢丽·莱文。
+
+The 1990s saw the emergence of a new generation of artists, including the &quot;Neo-Expressionists&quot; Jean-Michel Basquiat, Julian Schnabel, and David Salle, and the &quot;Neo-Geo&quot; artists such as Karl Haendel, and the &quot;Pictures Generation&quot; artists such as Cindy Sherman, Barbara Kruger, and Sherrie Levine.
+翻译成中文是：1990年代见证了新一代艺术家的出现，包括“新表现主义”艺术家让-米歇尔·巴斯奎特、朱利安·施纳贝尔和大卫·萨勒，以及“新几何”艺术家如卡尔·海德勒和“图片”艺术家如辛迪·雪曼、芭芭拉·克鲁格和谢丽·莱文。
+</code></pre>
+<h2>support · Base＋普通文本 · 1 组</h2>
+<p>记录 ID：<code>qwen7b_base_plain__support__shots1</code></p>
+<p>输入 54 词元；生成 112 词元；停止原因 <code>eos</code>；终止词元 <code>151643</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">支持
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：支持
+The first time I saw her, I was in love.
+love
+翻译成中文是：爱
+The first time I saw her, I was in love.
+love
+翻译成中文是：爱
+I'm not sure if I'm going to be able to do it.
+do
+翻译成中文是：做
+I'm not sure if I'm going to be able to do it.
+do
+翻译成中文是：做
+</code></pre>
+<h2>support · Base＋普通文本 · 8 组</h2>
+<p>记录 ID：<code>qwen7b_base_plain__support__shots8</code></p>
+<p>输入 177 词元；生成 146 词元；停止原因 <code>eos</code>；终止词元 <code>151643</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">支持
+The kettle is boiling on the stove.
+boiling
+翻译成中文是：沸腾
+
+The kettle is boiling on the stove.
+boiling
+翻译成中文是：沸腾
+
+The kettle is boiling on the stove.
+boiling
+翻译成中文是：沸腾
+
+The kettle is boiling on the stove.
+boiling
+翻译成中文是：沸腾
+
+The kettle is boiling on the stove.
+boiling
+翻译成中文是：沸腾
+
+The kettle is boiling on the stove.
+boiling
+翻译成中文是：沸腾
+
+The kettle is boiling on the stove.
+boiling
+翻译成中文是：沸腾
+
+The kettle is boiling on the stove.
+boiling
+翻译成中文是：沸腾
+</code></pre>
+<h2>support · Base＋聊天格式 · 0 组</h2>
+<p>记录 ID：<code>qwen7b_base_chat__support__shots0</code></p>
+<p>输入 64 词元；生成 172 词元；停止原因 <code>eos</code>；终止词元 <code>151643</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：匼
+�建议
+请提供您需要翻译的句子或单词，我将为您翻译成中文。
+
+建议
+请提供您需要翻译的句子或单词，我将为您翻译成中文。
+
+建议
+请提供您需要翻译的句子或单词，我将为您翻译成中文。
+
+建议
+请提供您需要翻译的句子或单词，我将为您翻译成中文。
+
+建议
+请提供您需要翻译的句子或单词，我将为您翻译成中文。
+
+建议
+请提供您需要翻译的句子或单词，我将为您翻译成中文。
+
+建议
+请提供您需要翻译的句子或单词，我将为您翻译成中文。
+</code></pre>
+<h2>support · Base＋聊天格式 · 1 组</h2>
+<p>记录 ID：<code>qwen7b_base_chat__support__shots1</code></p>
+<p>输入 83 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">翻译成中文是：助手
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed
+You are Qwen, created by Alibaba Cloud
+</code></pre>
+<h2>support · Base＋聊天格式 · 8 组</h2>
+<p>记录 ID：<code>qwen7b_base_chat__support__shots8</code></p>
+<p>输入 206 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是： ++)
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是： ++)
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是： ++)
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是： ++)
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是： ++)
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译
+</code></pre>
+<h2>support · Instruct＋普通文本 · 0 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_plain__support__shots0</code></p>
+<p>输入 35 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">支持
+
+注意，这里的“support”是游戏术语，指的是辅助位选手，所以更准确的翻译应该是：辅助
+但在你给出的句子中，它是作为名词使用，指代支持位的英雄或角色，所以“支持”这个翻译并不准确。正确的翻译应该是：辅助。但在中文语境中，我们通常会直接使用“辅助”这个词来指代游戏中的“support”。所以，更准确的翻译是：辅助。 
+
+但根据你的要求，只输出译文，答案是：辅助。 
+
+如果你需要更准确的翻译，请提供更多的上下文信息。在这里，我会直接给出“辅助”作为答案。 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据语境，更准确的翻译是“辅助”。） 
+
+辅助。 
+
+（注：根据
+</code></pre>
+<h2>support · Instruct＋普通文本 · 1 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_plain__support__shots1</code></p>
+<p>输入 54 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">支持
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：支持
+Their support roamed mid and set up two kills.
+roamed
+翻译成中文是：漫游
+Their support roamed mid and set up two kills.
+roamed
+翻译成中文是：漫游
+Their support roamed mid and set up two kills.
+mid
+翻译成中文是：中路
+Their support roamed mid and set up two kills.
+mid
+翻译成中文是：中路
+Their support roamed mid and set up two kills.
+kills
+翻译成中文是：击杀
+Their support roamed mid and set up two kills.
+kills
+翻译成中文是：击杀
+The two teams were evenly matched, and the game was very close.
+game
+游戏
+The two teams were evenly matched, and the game was very close.
+game
+游戏
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+teams
+队伍
+The two teams were evenly matched, and the game was very close.
+teams
+队伍
+The two teams were evenly matched, and the game was very close.
+evenly
+平等地
+The two teams were evenly matched, and the game was very close.
+evenly
+平等地
+The two teams were evenly matched, and the game was very close.
+matched
+匹配的
+The two teams were evenly matched, and the game was very close.
+matched
+匹配的
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+very
+非常
+The two teams were evenly matched, and the game was very close.
+very
+非常
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+game
+比赛
+The two teams were evenly matched, and the game was very close.
+game
+比赛
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+very
+非常
+The two teams were evenly matched, and the game was very close.
+very
+非常
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+game
+比赛
+The two teams were evenly matched, and the game was very close.
+game
+比赛
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+game
+比赛
+The two teams were evenly matched, and the game was very close.
+game
+比赛
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+game
+比赛
+The two teams were evenly matched, and the game was very close.
+game
+比赛
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was very close.
+game
+比赛
+The two teams were evenly matched, and the game was very close.
+game
+比赛
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+was
+是
+The two teams were evenly matched, and the game was very close.
+close
+接近的
+The two teams were evenly matched, and the game was
+</code></pre>
+<h2>support · Instruct＋普通文本 · 8 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_plain__support__shots8</code></p>
+<p>输入 177 词元；生成 1024 词元；停止原因 <code>max_new_tokens</code>；终止词元 <code>None</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">辅助位
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：辅助位
+The kettle is boiling on the stove.
+翻译成中文是：水壶
+The bus was ten minutes late again.
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+翻译成中文是：厨房
+The library closes at six on weekdays.
+翻译成中文是：图书馆
+My laptop needs a new battery.
+翻译成中文是：电池
+We watched the sunset from the roof.
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+翻译成中文是：辅助位
+The kettle is boiling on the stove.
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：辅助位
+The kettle is boiling on the stove.
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：辅助位
+The kettle is boiling on the stove.
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：辅助位
+The kettle is boiling on the stove.
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：辅助位
+The kettle is boiling on the stove.
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new
+</code></pre>
+<h2>support · Instruct＋聊天格式 · 0 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_chat__support__shots0</code></p>
+<p>输入 64 词元；生成 2 词元；停止原因 <code>eos</code>；终止词元 <code>151645</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">支持
+</code></pre>
+<h2>support · Instruct＋聊天格式 · 1 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_chat__support__shots1</code></p>
+<p>输入 83 词元；生成 2 词元；停止原因 <code>eos</code>；终止词元 <code>151645</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">辅助
+</code></pre>
+<h2>support · Instruct＋聊天格式 · 8 组</h2>
+<p>记录 ID：<code>qwen7b_instruct_chat__support__shots8</code></p>
+<p>输入 206 词元；生成 2 词元；停止原因 <code>eos</code>；终止词元 <code>151645</code>。</p>
+<h3>完整输入（包含实际聊天边界）</h3>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+Their support roamed mid and set up two kills.
+support
+翻译成中文是：&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+</code></pre>
+<h3>完整可见输出</h3>
+<pre><code class="language-text">支持
+</code></pre>
+</article></main><script>
+const article=document.getElementById('article');
+document.getElementById('select').onclick=()=>{const r=document.createRange();r.selectNodeContents(article);const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.getElementById('status').textContent='正文已选中，可按 ⌘C / Ctrl+C 复制。';};
+document.getElementById('copy').onclick=async()=>{try{const clone=article.cloneNode(true);const original=[article,...article.querySelectorAll('*')];const copied=[clone,...clone.querySelectorAll('*')];const props=['color','background-color','font-family','font-size','font-weight','line-height','text-align','margin','padding','border','border-left','border-radius','white-space','overflow-wrap','word-break','width','max-width','height','border-collapse','table-layout'];copied.forEach((node,i)=>{const computed=getComputedStyle(original[i]);node.setAttribute('style',props.map(p=>p+':'+computed.getPropertyValue(p)).join(';'));});await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([clone.outerHTML],{type:'text/html'}),'text/plain':new Blob([article.innerText],{type:'text/plain'})})]);document.getElementById('status').textContent='正文已复制。插图请在目标编辑器中单独检查或插入。';}catch(e){document.getElementById('select').click();document.getElementById('status').textContent='请按 ⌘C / Ctrl+C 复制已选中的正文。';}};
+</script></body></html>

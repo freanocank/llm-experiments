@@ -1,0 +1,26 @@
+/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/torchmetrics/utilities/imports.py:23: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+Encoder model frozen.
+{"utc": "2026-09-22T05:19:44+00:00", "phase": "model_loaded", "seconds": 5.598474833997898}
+{"utc": "2026-09-22T05:19:45+00:00", "phase": "failed", "error": "ValueError", "message": "multiprocessing_context can only be used with multi-process loading (num_workers > 0), but got num_workers=0"}
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/score_valid_comet.py", line 153, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/score_valid_comet.py", line 149, in main
+    try:run(args,rec)
+        ^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/score_valid_comet.py", line 113, in run
+    official=model.predict([{k:s[k] for k in ('src','mt','ref')} for s in samples],batch_size=len(samples),gpus=0,num_workers=0,progress_bar=False).scores
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/comet/models/base.py", line 619, in predict
+    dataloader = DataLoader(
+                 ^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 307, in __init__
+    self.multiprocessing_context = multiprocessing_context
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 490, in __setattr__
+    super().__setattr__(attr, val)
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 469, in multiprocessing_context
+    raise ValueError(
+ValueError: multiprocessing_context can only be used with multi-process loading (num_workers > 0), but got num_workers=0

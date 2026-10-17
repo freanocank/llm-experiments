@@ -1,0 +1,28 @@
+{
+  "utc": "2026-10-03T13:00:40+00:00",
+  "reason": "Only2 reliable multi-root pairs; do not presume poor MetricX means wrong.",
+  "source_review_indices": [
+    18,
+    37,
+    38,
+    39,
+    44,
+    46,
+    48,
+    50,
+    53,
+    54,
+    55,
+    57,
+    58,
+    59
+  ],
+  "max_new_candidates_per_source": 2,
+  "max_total_candidates": 28,
+  "selection": "Same frozen three rollout pools. Distinct EOS alternatives excluding first selected text, descending cached MetricX raw then file/index. Same source-grounded criteria.",
+  "training": "NOT_STARTED",
+  "if_no_new_reliable_role_pair": "Record failure of the multi-root coverage goal. Do not reduce its threshold; run a separately named long/condition expansion with that narrower scope, or stop that branch.",
+  "target_rewrites": 0,
+  "new_generations": 0,
+  "challenge_read": false
+}

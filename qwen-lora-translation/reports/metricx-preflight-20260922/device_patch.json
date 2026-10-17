@@ -1,0 +1,8 @@
+{
+  "upstream_commit": "fc4978eb064670f7cc33e93ea4f52d38396b8ae6",
+  "change": "Create dummy decoder input on the same device as encoder input; original code creates it on CPU except CUDA",
+  "old": "decoder_input_ids = torch.LongTensor([0]).repeat(batch_size).reshape(-1, 1)",
+  "new": "decoder_input_ids = torch.zeros((batch_size, 1), dtype=torch.long, device=input_ids.device)",
+  "mathematical_change": false,
+  "CPU_parity": "NOT_RUN"
+}

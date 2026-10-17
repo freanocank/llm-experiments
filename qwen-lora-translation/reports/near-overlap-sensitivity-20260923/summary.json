@@ -1,0 +1,99 @@
+{
+  "utc": "2026-09-23T06:12:26+00:00",
+  "scope": "DESCRIPTIVE_VALIDATION_SENSITIVITY_NOT_MODEL_SELECTION",
+  "audit_flagged_ids": [
+    "EK2-2d0525ba8d54841cc031",
+    "EK2-4a04b7658357b8544b78",
+    "EK2-6894f27d2a29cc77e3d2",
+    "EK2-821862f5f9e8e2eda28c",
+    "EK2-9340d8669f3c248544af"
+  ],
+  "original_records": 200,
+  "retained_records": 195,
+  "full_original_scores": {
+    "expanded_depth32": {
+      "records": 200,
+      "COMET": 0.8422539111971855,
+      "BLEU": 44.66732754436033,
+      "chrF": 54.70882924903879
+    },
+    "expanded_depth32_rank16": {
+      "records": 200,
+      "COMET": 0.8422349804639816,
+      "BLEU": 45.93586973350746,
+      "chrF": 55.672449326401804
+    },
+    "expanded_depth32_lore_ui": {
+      "records": 200,
+      "COMET": 0.841340560913086,
+      "BLEU": 45.26294853640252,
+      "chrF": 55.01343542529455
+    },
+    "deepseek_original": {
+      "records": 200,
+      "COMET": 0.8465676185488701,
+      "BLEU": 46.34728957175113,
+      "chrF": 55.410353313145556
+    }
+  },
+  "exclude_audit_flagged_scores": {
+    "expanded_depth32": {
+      "records": 195,
+      "COMET": 0.8400659133226444,
+      "BLEU": 44.286285290838116,
+      "chrF": 54.1426200454206
+    },
+    "expanded_depth32_rank16": {
+      "records": 195,
+      "COMET": 0.8402007240515489,
+      "BLEU": 45.55877554629426,
+      "chrF": 55.116615663607234
+    },
+    "expanded_depth32_lore_ui": {
+      "records": 195,
+      "COMET": 0.8391395098123795,
+      "BLEU": 44.88828665408419,
+      "chrF": 54.4538282202504
+    },
+    "deepseek_original": {
+      "records": 195,
+      "COMET": 0.8446100228872054,
+      "BLEU": 46.027342591963304,
+      "chrF": 54.8899379639288
+    }
+  },
+  "delta_after_exclusion": {
+    "expanded_depth32": {
+      "COMET": -0.002187997874541159,
+      "BLEU": -0.3810422535222173,
+      "chrF": -0.5662092036181932
+    },
+    "expanded_depth32_rank16": {
+      "COMET": -0.002034256412432711,
+      "BLEU": -0.37709418721320276,
+      "chrF": -0.5558336627945692
+    },
+    "expanded_depth32_lore_ui": {
+      "COMET": -0.0022010511007064526,
+      "BLEU": -0.3746618823183283,
+      "chrF": -0.5596072050441521
+    },
+    "deepseek_original": {
+      "COMET": -0.001957595661664646,
+      "BLEU": -0.3199469797878294,
+      "chrF": -0.5204153492167549
+    }
+  },
+  "source_sha256": {
+    "reports/data-overlap-audit-20260923/results.json": "ee2e5589d81c7d129c4937256a3f17c70123c356ced1cece99cfbf93b0181b49",
+    "reports/sft-expanded-expanded_depth32-20260923/analysis-manifest.json": "22e2af4a17a4b3e3c8ab151f8414653199522189258ea6bccff094f8330adb4e",
+    "reports/sft-expanded-expanded_depth32_rank16-20260923/analysis-manifest.json": "a49f9c14387adfddc1e0a874bd285b56695637f85d52113a995e96cdd13e9854",
+    "reports/sft-expanded-expanded_depth32_lore_ui-20260923/analysis-manifest.json": "5eba747955437e150c0778ca13701f69cb18e2cce906e4df6088b627e195cdc4"
+  },
+  "limitations": [
+    "Five rows were flagged by an earlier heuristic audit, not confirmed leakage",
+    "This post hoc 195-row calculation does not replace frozen 200-row scores",
+    "Do not use this subset to choose the winning checkpoint or model",
+    "Repeated development-set inspection; final test/challenge untouched"
+  ]
+}

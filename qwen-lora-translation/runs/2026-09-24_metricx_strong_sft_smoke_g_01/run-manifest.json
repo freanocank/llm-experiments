@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "MLX affine 4-bit packed weights; training floating arithmetic FP32; validation restored to native BF16/FP32",
+    "device": "Apple Metal GPU"
+  },
+  "generation": {
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 1,
+    "seed": 42,
+    "repetition_penalty": 1,
+    "max_new_tokens": 512,
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "other_stop_rules": [],
+    "postprocessing": "outer whitespace strip for rewards only; raw text and all sampled tokens retained"
+  },
+  "run_id": "2026-09-24_metricx_strong_sft_smoke_g_01",
+  "status": "running",
+  "validation_status": "NOT_RUN",
+  "created_utc": "2026-09-24T01:09:55.222827+00:00",
+  "question": "At a fixed stronger v2 rank16 SFT starting point, does the already recorded full MetricX multi-reward GRPO improve full-200 COMET and BLEU?; smoke",
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies_file": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_smoke_g_01/inputs/environment.lock.txt"
+  },
+  "inputs": [],
+  "outputs": [],
+  "notes": [
+    "Distinct G arm; original B/C/D/F and all prior results immutable.",
+    "Repository has no HEAD at run start. Exact runner/config bytes and installed MLX-VLM source are snapshotted; no shared package or model file is modified."
+  ],
+  "baseline_run_id": "2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01",
+  "changes_from_baseline": [
+    "New objective GRPO with fixed all32 rank16 capacity and full MetricX multi-reward weights"
+  ],
+  "started_utc": "2026-09-24T05:17:30+00:00",
+  "command": "/home/researcher/venvs/mlx-vlm/bin/python scripts/run_metricx_grpo_v2_rank16_20260924.py --mode smoke --arm G --run-dir runs/2026-09-24_metricx_strong_sft_smoke_g_01 --config configs/grpo_strong_v2_rank16_20260924.json"
+}

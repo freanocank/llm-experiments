@@ -1,0 +1,874 @@
+dsh: reasoning:
+The task is large. Let me first write the minimal status file, then read the key inputs.
+
+Let me start with the status file and reading the key documents.
+
+Task summary:
+- Write minimal status file review/DSH-STATUS-005.json
+- Integrate learning materials
+- Deliverables:
+  1. 项目根新增 学习指南.md (unique main learning entry), ~2500-3500 Chinese chars
+  2. Max 10 item glossary, 3 arithmetic/judgment self-tests with answers; all teaching numbers marked "演示数字，非本次实测"
+  3. notes/16 保留为修复专题附录; notes00/04/10 top add historical navigation hints; 11/12 add "历史审查/问题记录，不代表当前结果" hints; README、HANDOFF update main learning link
+  4. review/学习材料整合映射.md
+  5. outputs/learning/ 学习指南.md、材料整合说明.md
+- Must fix/avoid items listed
+- Verification with lightweight script; report review/DSH-REPORT-005.md
+- Backup to results/repair_20260917/dsh005/before
+
+Let me read the key files. Let me do it efficiently — read the six main learning materials, HANDOFF, CODEX-ACCEPTANCE, DSH-REPORT-004, README, and the prompts/data for condition table consistency.
+
+Let me first write the status file (极简状态文件 first), then read.
+
+Actually the instruction says "请先写极简状态文件" — write the minimal status file first. Let me check the existing DSH-STATUS-004.json format.
+
+Let me do that quickly.
+dsh: reasoning:
+Let me write the minimal status file first, then read the main learning materials.
+
+Let me check results/repair_20260917 for existing structure.
+dsh: reasoning:
+Now let me back up the files I need to change, and read the main materials. Let me do the backup first (script).
+
+Files to change:
+- NEW: 学习指南.md (root)
+- NEW: review/学习材料整合映射.md
+- NEW: outputs/learning/学习指南.md, outputs/learning/材料整合说明.md
+- EDIT (add top hint): notes/00, notes/04, notes/10, notes/11, notes/12, README.md, HANDOFF.md
+- Possibly notes/16 (keep as appendix, may add a link to main guide)
+- review/DSH-STATUS-005.json, review/DSH-REPORT-005.md
+
+Backup to results/repair_20260917/dsh005/before.
+
+Let me create the backup and read the notes in parallel. Notes 10 is 47KB — large. Let me read them.
+
+Let me start the backup script and read notes00, 04.
+dsh: reasoning:
+Now let me read the main learning materials: notes/00, notes/04, notes/10, notes/11, notes/12. notes/10 is 47KB, notes/12 is 24KB. Let me read them but perhaps in a targeted way. Since I need to write the mapping document with "what each old doc kept, merged into which section, which outdated statements were corrected, locatable sources (file + section or line number)", I need to know structure of each.
+
+Let me read notes/00 and notes/04 fully (9.5KB, 15KB), and get headings of 10/11/12 plus key sections.
+
+Let me use grep for headings first to plan, and read 00/04 in parallel.
+dsh: reasoning:
+notes/00 is quite outdated (166 terms, 6 conditions, claims about p<0.001, "义项决定发生在后1/4层" 🟢强, patching 阴性). I need to add a historical banner at the top.
+
+Now let me read notes/04 and key parts of notes/10, 11, 12. Also the current authoritative stuff: HANDOFF.md, review/CODEX-ACCEPTANCE-20260917.md, DSH-REPORT-004.md, README.md.
+
+Let me read in parallel: notes/04 (full), README.md, CODEX-ACCEPTANCE.
+dsh: reasoning:
+Now let me read the README and HANDOFF relevant sections, plus DSH-REPORT-004 for accurate current state. And key parts of notes/10 (§1 真实概率表 issue, §6 problems), notes/11, notes/12 headings already available.
+
+Let me read README.md and HANDOFF.md.
+dsh: reasoning:
+I confirmed the notes/10 §1 "真实概率表" 86%+18%+2.9%+2.8%=109.7% problem. Good.
+
+Now let me read HANDOFF.md key parts (it's 17KB). And the DSH-REPORT-004 summary section. Also I need the current condition table (8 conditions) and prompts/data consistency for verification.
+
+Let me check scripts/prompts.py for the condition definitions (read-only, not modifying).
+
+Let me read HANDOFF.md and grep prompts.py.
+dsh: reasoning:
+The dataset confirms: 224 terms, cond0-6 each 224, cond7 = 149. Total 1717.
+
+Now let me check the freegen files for 216×7 + 141 = 1653 claim. Let me verify:
+- 216 non-excluded terms × 7 conditions = 1512, plus 141 cond7 = 1653. ✓
+- 224 × 7 + 149 = 1568 + 149 = 1717. ✓
+
+Good. Now I need to read notes/11, notes/12 relevant sections, and notes/10 more, to write the mapping. Also DSH-REPORT-004 for current state and the "three repair examples" (本轮修复的三例). Let me check notes/16 content again — it has 6 sections: 共同的字、平均数、同时改两件事、先检查尺子、预设答案、已完成/未完成. Task says "本轮修复的三例" — probably: ① 共同字假阳性 ② 平均数多除一次 ③ 同时改两件事/cond6-cond7差值. Those are the three examples in notes/16 §1-3. 
+
+Let me now read the remaining relevant portions: notes/11 sections and notes/12 sections, and DSH-REPORT-004 key facts. Let me read DSH-REPORT-004 partially and notes/11 fully (14KB) plus notes/12 selected.
+
+Actually, to save time, let me be strategic. I have headings for 11/12. I need enough content to write the mapping doc accurately. Let me read notes/11 fully and skim notes/12's key sections (P1-P5, and the 三分类判据 P36-38).
+
+Let me also check what's in results/analysis/cond7_final.md top and results/void/VOID.md for accurate statements.
+
+Given the size, maybe I should delegate some reading to a subagent? But the writing must be mine and precise. The task is focused; I'll read directly but limited.
+
+Let me read notes/11 and DSH-REPORT-004 in parallel.
+dsh: reasoning:
+Now I have a good picture. Let me also check notes/12's key content (P1-P5 sections) and the notes/10 §6/§12 for what's outdated. I have enough from headings and general knowledge. But the mapping doc needs "which outdated statements were corrected". Let me gather the outdated statements:
+
+From notes/00:
+- 166 terms, 6 conditions, 996 units, exp166.jsonl — outdated (now 224 terms, 8 conditions, 1717 units)
+- "p<0.001" claims, patching 阴性 conclusion "我不报知道但没调用" — direction ok but reasoning outdated (patching readout failure)
+- "义项决定发生在后1/4层" 🟢强 — needs rerun after last-layer normalization fix; historical curve partially affected
+- "96% 的术语默认走日常义" — already self-corrected as error
+- claims about "API 没有任何接口暴露中间层" → simplify: 本项目选本地权重以读取/修改内部表示
+
+From notes/04:
+- "四种条件" / "六个条件" — now 8 conditions
+- "48 个术语" → now 224
+- "logit lens: 看模型每一层想到什么" — needs 探针 framing
+- "第 21 层附近分道扬镳" / "后 1/4 层" — historical, needs rerun
+- "why must download locally: API..." — reframe
+- base vs instruct reasoning — "instruct 模型经过对齐训练，会改变哪些表示在什么时候被激活" — ok-ish but should say 训练/使用方式 differences, not local/API
+- "现在能得出知道但没调用的结论吗？不能" — consistent
+- patching "实测发现，在 block 0 移植单个位置的激活，对输出完全没影响" — historical, with the readout-position bug (读数与干预重合) that made the causal chapter invalid
+- "三个口径的取舍" margin_onset, margin_seq, margin_seq_norm — good, keep
+
+From notes/10:
+- §1 真实概率表 86+18+2.9+2.8 = 109.7% — the bug (softmax over a subset of tokens; each percentage computed independently against the full distribution but then presented as if summing to 100; actually the issue is multiple tokens: ' ', '农场', 'farm', 'The' each with own probability, but they don't sum to 100 because other tokens exist — wait, they should sum to less than 100, not 109.7. Actually, the values 86% + 18% + 2.9% + 2.8% = 109.7% is impossible. The likely explanation: the probabilities come from different rows/steps, or from different prompt variants. Anyway → not reliable, don't carry into new tutorial.
+- §6.1 1.5B term positioning bug (first occurrence) — historical
+- §6.2 cond1/2/3 prompts not ending with term — historical; fixed
+- §6.2 relation: notes/04 says prompts must end with term.
+- §10.3 patching A1 fatal — historical
+- §12 states §10/§11 已降级为历史快照
+
+From notes/11:
+- 448 条里 446 条读错了 (99.6%) — historical
+- 样本量 215/217 — historical
+- 43% 首 token 精确匹配率 — old; current literal-v2
+- 当前状态 table with 1344 units, exp229 — historical
+- "patching 换强对比" conclusion — historical (old control design, distances 3-43% vs controls 100-142%)
+
+From notes/12: P1-P40 pitfall ledger — historical process record, still useful as background.
+
+Now the new 学习指南.md structure per task:
+按先后顺序讲：研究问题及限制 → token与逐步生成 → 候选分数差margin → 8种条件 → 首token/完整候选/自由生成三种尺子 → 逐层读数与patching → 本轮修复的三例 → 博客如何避免过度结论
+
+Word count: 2500–3500 汉字 (excluding source appendix).
+
+Plus:
+- 术语表 ≤10 items
+- 3 self-test questions with answers (arithmetic/judgment)
+- All teaching numbers marked "演示数字，非本次实测"
+
+Also: 新指南有少量到该映射/原来源的链接
+
+Let me now plan sections:
+
+# 学习指南：从零读懂"游戏术语义项选择"实验
+
+0. 怎么用这份指南（含历史文档导航）
+1. 研究问题与边界（问题：翻错时是不知道还是没调用；本项目能回答什么；patching 阴性 → 不能回答"知道"）
+2. token 与逐步生成（模型是接话机器；token 不是固定字/词；每一步依据已有文本生成下一个 token；内部可复用计算，不必说"从头完整重算"）
+3. 候选分数差 margin（logit 是分数不是概率；margin = 游戏义候选分 − 日常义候选分；正只说明这两个候选在所测位置上的分数高低；不代表全词表最可能、不代表正确、不代表心里想法）
+4. 8 种条件（表：cond0–cond7；说明 cond6/cond7 不是纯复制操纵）
+5. 三种尺子：首 token / 完整候选 / 自由生成（各自测什么、不能混用；首 token 指标不能等同完整词概率；自由生成字面一致率 ≠ 准确率；needs_review ≠ 错误）
+6. 逐层读数与 patching（logit lens 是探针：用输出读数方法投影中间表示，不是直接读思想；最后层归一化已修，历史曲线需重跑；patching 改变输出最多是特定干预条件下的证据，不自动找到存知识位置；自替换应不变；随机/其他词对照要控制改动幅度；末层直接替换不足以定位中间处理机制）
+7. 本轮修复的三例（① 共享字/子串假阳性 ② 平均数多除一次 ③ 同时改两件事不能归因；含 4与6平均5 vs 2.5 纠正）
+8. 博客写作如何避免过度结论（清单一览：不能说/可以说）
+9. 术语表（≤10）
+10. 自测题 3 道 + 答案
+附录：来源与查证链接
+
+Let me carefully count Chinese characters. Target 2500-3500 excluding appendix. I'll write and then count.
+
+Important: "数字只在状态框出现一次" — the task says project fixed numbers (224, 1653, etc.) appear only once in the status box, "不扩张新结论". So in the guide, I should use 演示数字 for teaching, and only reference counts minimally. Hmm: "项目固定224术语，cond0–6各224，cond7共149；过滤8词后自由生成预期216×7+141=1653；1.5Bi已1653，14Bi300、缺1353未补跑。数字只在状态框出现一次，不扩张新结论。"
+
+I interpret: these project-specific numbers should appear only once (in the status file), and shouldn't spawn new conclusions. So in the 学习指南, I should avoid repeating the big fixed numbers; use demo numbers instead. But the guide does need to describe conditions. I can say "八个条件" without counts. Hmm, but a guide about the project should mention scale... The instruction says "数字只在状态框出现一次" — I'll keep project counts out of the guide (or mention only in the mapping doc where needed for the 1653 decomposition correction). Actually the mapping doc may need to describe the correction of the 224×7+85 decomposition... but the task says numbers appear once in the status box. Hmm, but the mapping doc needs to state outdated claims corrected. I can describe it qualitatively ("旧的自由生成总数分解写法两项都对不上…正确分解见 HANDOFF §一.3") without repeating numbers. That respects "数字只出现一次".
+
+Actually re-reading: "数字只在状态框出现一次，不扩张新结论" — the 状态框 is the status JSON. So: put them in DSH-STATUS-005.json, and don't repeat. OK. I'll keep the guide free of the fixed project numbers, using 演示数字 clearly labeled.
+
+Hmm, but the guide should be honest about "本轮没有完成全部历史重跑、14B补跑或人工独立盲审" — I can say that qualitatively: "本项目还有一部分历史结果没有重跑，有一个大模型的自由生成只跑了一部分，人工独立盲审尚未完成". Without numbers. Good.
+
+Wait — but 演示数字 for conditions: e.g., "8 种条件" is not a fixed project number (it's structural). I'll say "八种条件" — that's fine, it's not one of the counted quantities.
+
+Let me now design the demo numbers, all marked "演示数字，非本次实测":
+- token demonstration: "把 'unbelievable' 切成 'un' + 'believ' + 'able'（演示数字/演示切分，非本次实测）"
+- margin: 候选分数 3 与 5 → 差 2
+- conditions table with demo margins
+- three rulers
+- averaging: 4 与 6 平均 5；多除一次得 2.5
+- self-tests: (1) 候选分数 3 与 5，差为 2，能否说 80% 准确率？答：不能。 (2) 两组 4 与 6 平均 5，若再多除一次 2.5 错在哪？ (3) 两个条件同时改变了措辞和信息量，差值能否叫"复制贡献"？答：不能。
+
+Now, let me write the files. First, let me double check a few facts I want to state:
+- cond7 requires explanation without any candidate string → 149 < 224. Good.
+- 8 excluded terms → for freegen. The 8 EXCLUDE terms. Let me check what they are for accuracy.
+
+Let me check scripts/_readout.py or wherever EXCLUDE is defined.
+dsh: reasoning:
+Excellent. Now I have the 8 excluded terms: burst, push, flash, skip, tempo, drop, lock, life — both senses share the same Chinese first character.
+
+Now let me write the main guide. I need to be careful with the word count (2500-3500 Chinese characters excluding appendix).
+
+Let me plan the writing with careful attention to the required corrections.
+
+Let me draft 学习指南.md:
+
+---
+
+# 学习指南：从零读懂"游戏术语义项"实验
+
+> 这是本项目**唯一的主学习入口**。读完这一份即可，不需要再按顺序读 `notes/00`、`notes/04`、`notes/10`、`notes/16`。
+> 本文所有教学用数字都是**演示数字，非本次实测**；本项目的真实数字请查各节末尾的来源链接。
+> 旧文档保留原文，只在顶部加了历史导航提示；两者关系见 `review/学习材料整合映射.md`。
+
+## 0. 先看结论：这份指南怎么用
+
+...
+
+### 1. 研究问题与它的限制
+...
+
+Let me write it fully now, thinking about content and Chinese char count.
+
+Section 1 (研究问题及限制) ~350 chars
+Section 2 (token 与逐步生成) ~450
+Section 3 (margin) ~450
+Section 4 (8 条件) ~450
+Section 5 (三种尺子) ~450
+Section 6 (逐层读数与 patching) ~500
+Section 7 (三例修复) ~450
+Section 8 (博客避免过度结论) ~350
+Glossary ~200
+Self-tests ~250
+Total ~3900... a bit over. Target 2500-3500. Let me aim ~3000-3300. I'll trim.
+
+Let me write carefully. I'll write the file and then count Chinese characters with a script.
+
+Key content details to include:
+
+**1. 研究问题及限制**
+- 问题: 模型把游戏术语（如 snowball）翻错时，是"压根不知道游戏义"，还是"知道但没调用"？
+- 本项目做法：给模型看英文，读它给两个中文候选的分数差；换 8 种输入条件比较。
+- 限制/边界：
+  - 读数只是"两个候选谁分高"的行为指标，不是翻译准确率；
+  - patching 干预没有测出可检出的因果效应，所以"内部是不是早就知道"本项目回答不了；
+  - 历史结果有一部分还没重跑；人工独立盲审未完成；候选答案本身还需人工确认。
+  - 本地跑权重是为了能读中间表示、能做干预；这是本项目的选择，不等于 API 一定做不到，也不等于整个领域必须如此。
+
+**2. token 与逐步生成**
+- 模型是"接话机器"：给一段文字，给词表里每个条目打分，挑一个接在后面，再重复。
+- token 是模型读写的最小单位，不等于固定的"字"或"词"：同一个词可能被切成一个或多个 token（演示："unbelievable" → "un"+"believ"+"able"，演示切分）。
+- 每一步依据"已有的全部文本"生成下一个 token。不要说它每步都从头完整重算一遍——它内部可以复用上一步的部分计算结果。方向是"依据已有文本 → 下一个 token"。
+- 生成一句话就是把这个过程重复多次；所以"文字输出"是许多次单步选择连起来的结果。
+
+**3. 候选分数差 margin**
+- 模型每一步给词表每个条目一个分数（logit）。logit 是分数，不是概率；可以说"把分数换算成概率"需要额外步骤（softmax），且分数本身可正可负、绝对大小没有直接意义。
+- margin = 游戏义候选的分数 − 日常义候选的分数。
+- margin > 0：在这两个候选之间，被比较的那个位置/口径下游戏义分更高。它**只**说明这两者的分高低。不代表它是全词表最可能的下一个 token；不代表翻译正确；更不代表模型"心里想的是"游戏义。
+- 只比较候选，是因为候选是研究者预先定好的；候选集偏窄是已知限制。
+- 演示：某位置"滚"得 5 分、"雪"得 3 分，margin=+2（演示数字）。
+
+**4. 八种条件**
+Table:
+| 条件 | 给模型看什么 | 想回答什么 |
+| cond0 无语境 | 只有术语 | 默认倾向 |
+| cond1 日常句 | 日常语境句 | 日常语境下的读数 |
+| cond2 游戏句 | 游戏语境句 | 语境要求游戏义时 |
+| cond3 术语表(译法) | 游戏句 + 给出中文译法 | 外部提示的作用 |
+| cond4 日常框架 | 框架句 + 同一歧义句 | 单变量对照 |
+| cond5 游戏框架 | 框架句 + 同一歧义句 | 单变量对照 |
+| cond6 术语表(解释·含候选) | 游戏句 + 解释（可能含候选串） | 解释型提示 |
+| cond7 术语表(解释·干净) | 游戏句 + 不含完整候选串的解释 | 减少词面提示后的解释型提示 |
+- cond4 vs cond5 是最干净的单变量对比（只差一行框架）。
+- cond6 vs cond7 不是"纯复制操纵"：两者不只在"候选串在不在"上不同，措辞、句长、信息量同时变了；而且 cond7 的解释仍可能包含所测首 token，不保证排除了所有词面提示。因此差值只能叫"两个条件的差值"，不能叫"复制贡献/照抄份额"。
+- 输入格式必须让模型处在"要输出术语译文"的位置（prompt 以术语/答案引出语结尾），否则读到的不是翻译位置。这个坑修过。
+
+**5. 三种尺子**
+| 尺子 | 量什么 | 能说 | 不能说 |
+| 首 token | 两个候选的第一个 token 的分数差 | 判别力集中、无长度偏置 | 不等于完整词的分数或概率；首字相同的术语不可用 |
+| 完整候选 | 整个候选译文字符串的分数差（可除以 token 数） | 不丢后半句信息 | 长候选吃亏（除非归一化）；混入措辞差异 |
+| 自由生成 | 模型真的写出什么，再做字面比对 | 最接近"行为" | 字面一致率 ≠ 准确率；needs_review ≠ 错误 |
+- 不能拿不同尺子的绝对数字互相比较；只能在同一尺子内比。
+- 自由生成的保守字面匹配只记录"输出首行是否与预设候选完全一致"，其他另标待复核；"待复核"既不是对也不是错。
+
+**6. 逐层读数与 patching**
+- 逐层读数（logit lens）：把中间层的表示用"输出端的读数方法"（最后的归一化 + 投影到词表）投影一次，看每一步如果那时就让模型说话会偏向谁。它是一种**探针**：不是直接读出模型"每一层的想法"，而是我们用一个固定的读数方法去问中间表示。探针的结果受读数方法影响。
+- 本项目已修复最后层归一化的问题；历史曲线有一部分受此影响，需要新版本重跑，旧曲线只能当方向性参考。
+- patching（激活移植/干预）：把 A 句某个位置的内部表示写进 B 句，看输出变不变。它做的事是"在特定条件下改变输出"，最多是**特定干预条件下的证据**；它不会自动找到"知识存在哪里"。
+- 三个必要的对照/规矩：
+  - 自替换（把向量换成它自己）应该几乎不变，否则是测量程序有问题；
+  - 随机向量、其他术语的向量作对照时，必须控制改动幅度与真干预相当，否则"有变化"可能只是"灌了一个大向量"；
+  - 在最后一层直接替换不足以定位中间处理机制（干预点与读数量重合，读到的差不多就是刚写进去的向量）。
+
+**7. 本轮修复的三例**
+1. 共享字/子串造成的假阳性：旧自由生成规则对短输出，只要共享一个字就算命中（"水壶"与"药水"共享"水"），字符串包含也会把"不是药水"判成命中"药水"。这是两个不同的假阳性例子。另外"一个水壶"四个字并不满足当时的短输出（不超过两字）共享字规则。新规则改成"首行与预设候选完全一致"，其他另标待复核。
+2. 平均数多除一次：4 与 6 的平均是 (4+6)/2=5；如果程序已经算出每组平均，又整体除以 2，就会得到 2.5。这与"候选长度归一化"是两件事，不要混淆（长度归一化是另一把尺子的做法）。
+3. 同时改两件事不能把差异全归给一件：种花时同时换肥料和浇水量，花长得更好，不能断定全是肥料的功劳。cond6 与 cond7 的差值同理，只能报差值，不能命名成"照抄贡献"。
+（注：这三例讲的都是"测量程序和解释方式"，改好脚本不等于历史结果已经修好。）
+
+**8. 博客写作如何避免过度结论**
+- 可以说：在同一把尺子、同一批数据内，条件 A 的读数比条件 B 大/小；方向与排序如何；给提示后行为是否改变。
+- 不能说：不能把 margin 正说成"模型认为是游戏义"或"心里知道"；不能把候选字面一致率说成翻译准确率；不能把条件差值说成某因素的贡献；不能把 patching 有变化说成"找到了知识位置"；不能把逐层读数说成"直接读到了思想"。
+- 写作时把三类句子分开：观察到的现象（有数据）、可能的解释（推测）、仍未验证的猜想（明确标注）。本项目还没完成全部历史重跑、有一个大模型的自由生成只跑了一部分、人工独立盲审也未完成，所以任何"全局结论"都应写成"在当前已重算的部分里"。
+
+**术语表（10 项）**
+1. token：模型读写的最小单位，不等于固定的字或词。
+2. logit（分数）：模型对词表每个条目给的原始分数，不是概率。
+3. 候选：研究者预先写好的两个中文译法（日常义/游戏义）。
+4. margin（义项边际）：游戏义候选分数 − 日常义候选分数。
+5. 条件（cond）：给模型看的输入方式；本项目共 8 种。
+6. 首 token 口径：只比较两个候选第一个 token 的分数。
+7. 自由生成：让模型真的写下去，再看它写了什么。
+8. logit lens（逐层读数）：用输出端读数方法投影中间表示，属于探针。
+9. patching（激活移植）：把一个位置的内部表示写进另一句话，属于干预。
+10. 保守字面匹配 / 待复核：只把与预设候选完全一致记作一致，其余单列，既不等于对也不等于错。
+
+**自测题（3 道）**
+1. 两个候选的分数是 3 与 5，差为 2。能否说"模型有 80% 的把握选后者"？答：不能。分数差不是概率，也不能换算成准确率；它只说这两个候选在被测位置上谁分高。
+2. 两组数的平均分别是 4 与 6，合并平均是多少？如果有人算出 2.5，错在哪？答：(4+6)/2=5。2.5 是把已经算出的平均又除了一次。
+3. 某实验里两个条件同时改了措辞和信息量，差值 +2；能否把这个 +2 叫做"照抄的贡献"？答：不能。两个因素同时变化，差值只能报告为两条件之差，不能归因给单一因素。
+
+All with 演示数字 markers.
+
+**附录：来源与查证**
+- 整合映射：review/学习材料整合映射.md
+- 修复专题附录：notes/16-修复与学习指南.md
+- 历史文档：notes/00、04、10、11、12（顶部有历史提示）
+- 结论文件：notes/15, HANDOFF.md
+- 报告：review/DSH-REPORT-002/003/004/005
+
+Now, about the 汉字 count 2500–3500 for 正文 excluding appendix. Let me write the file then measure. I'll aim for ~3200.
+
+Note the requirement: "新指南内源文件引用使用项目绝对路径Markdown链接，用户副本点击可回项目。" So links in the guide should use absolute paths: `/workspace/term-sense-interp/notes/16-修复与学习指南.md`. And for the local link verification script, I need to verify these links resolve.
+
+Format: `[notes/16-修复与学习指南.md](/workspace/term-sense-interp/notes/16-修复与学习指南.md)`.
+
+Also the user copy in outputs/learning/学习指南.md should be identical (absolute links still work). The task says: "项目outputs/learning/准备可独立阅读的用户副本 学习指南.md、材料整合说明.md（后者<=一页...）。新指南内源文件引用使用项目绝对路径Markdown链接，用户副本点击可回项目。" So the copy can be identical. Good.
+
+Now let me write the guide. I'll be careful about the "数字只在状态框出现一次" rule — avoid 224/1653 etc. But "8 种条件"、"十项术语表"..."三个例子" are fine (they're structural, not the fixed project counts). Hmm, "八个条件" is structural. OK.
+
+Actually wait — should I mention 224 terms at all in the guide? The task says the fixed numbers appear once in status box. I'll avoid them; say "一批多义游戏术语" instead. But the guide is supposed to be the main learning entry for the project... The reader can find scale numbers in HANDOFF. Actually, I could mention "本项目现在有八个条件" and avoid the term count. That's acceptable and safest.
+
+Hmm, but is that too vague? The task explicitly said "数字只在状态框出现一次，不扩张新结论" which I read as: don't multiply the fixed numbers across documents. I'll follow it strictly and add a line in the guide: "本项目的规模数字（术语数、单元数、各文件行数）只在 `review/DSH-STATUS-005.json` 集中出现一次，避免多处不一致；需要时以那里与 HANDOFF 为准。"
+
+Hmm, that's a bit odd for a learning guide but it's honest and satisfies traceability. Actually, better: "规模数字以 HANDOFF.md 与 review/DSH-STATUS-005.json 为准，本文不重复。" Fine.
+
+Let me now write the main guide file.
+
+Let me be careful about "不要把比喻当事实" — for analogies (接话机器, 温度计, 种花), I must state limits. E.g. "接话机器"类比：它只描述了"文字生成是逐个 token 选择"这一步，不代表模型内部真的像人一样"接话"或"理解"。
+
+Let me write it now.
+
+Regarding char counting: I'll write, then measure with python (count CJK chars in the body before the appendix heading).
+
+Let me write the content.
+
+Draft:
+
+---
+# 学习指南：从零读懂这个"游戏术语义项"实验
+
+> **这是本项目唯一的主学习入口。** 读完这一份就够，不需要再按顺序读 `notes/00`、`notes/04`、`notes/10`、`notes/16`。
+> 旧文档正文全部保留，只在顶部加了历史导航提示；每份旧文档保留了什么、并到本文哪一节，见 [学习材料整合映射](/workspace/term-sense-interp/review/学习材料整合映射.md)。
+> **本文出现的所有教学数字都是「演示数字，非本次实测」**；项目的规模数字集中在 [DSH-STATUS-005.json](/workspace/term-sense-interp/review/DSH-STATUS-005.json) 与 [HANDOFF.md](/workspace/term-sense-interp/HANDOFF.md)，本文不重复。
+
+## 1. 研究问题，以及它一开始就带着的限制
+
+问题很短：**模型把一个多义游戏术语翻错时，是它压根不知道这个领域义项，还是它知道却没有调用出来？**
+
+比如 `snowball`，日常义是"雪球"，游戏义是"滚雪球式扩大优势"。我们给模型看英文，让它翻译成中文，然后观察它更偏向哪一个中文候选。
+
+这个项目测量的是"分数差"，不是"对错"；这是它最重要的限制。另外三条限制必须写在问题旁边：
+
+1. 我们做的干预实验（patching）**没有测出可检出的因果效应**，所以"内部到底知不知道"这个问题，本项目回答不了，只能回答"给提示后行为会不会变"。
+2. 历史结果有一部分还没重跑（含逐层曲线与旧自由生成标签），人工独立盲审也还没完成。
+3. 预先写好的两个候选本身还需要人工确认，候选集偏窄是已知问题。
+
+最后一条关于方法的边界：本项目把模型权重下载到本地跑，是因为要读中间表示、要在前向计算中途做干预；这是**本项目的选择**，不等于所有 API 一定访问不到内部，也不等于整个研究领域必须这样做。
+
+## 2. token 和"一步一步生成"
+
+模型做的事可以先用一个粗糙的比喻理解：**它是一台接话机器**——给它一段文字，它猜下一个单位是什么，接上去，再猜下一个。这个比喻只描述"逐个单位地选"这个外部行为，不代表它内部真的像人一样"接话"或"理解"。
+
+这里的"单位"叫 **token**。**token 不是固定的字，也不是固定的词**：同一个词在不同模型、不同位置可能被切成不同数量的 token。演示切分（演示，非本次实测）：`unbelievable` 可能被切成 `un` + `believ` + `able` 三块。
+
+逐步生成的过程是：
+
+1. 读入当前已有的全部文本；
+2. 给词表里每一个条目打一个分数；
+3. 按规则挑走一个（挑分数最高的，叫贪心；按概率抽签，叫采样）；
+4. 把它接到文本末尾，回到第 1 步。
+
+有一句话要特别小心：**不要说模型每一步都"从头完整重算"**。每一步确实是"依据已有的全部文本生成下一个 token"，但内部可以复用上一步已经算过的部分结果。可以确定的是"依据已有文本 → 下一个 token"这个方向，不能确定的是它内部具体复用了多少。
+
+## 3. 候选分数差 margin
+
+第 2 步里"给每个条目打分"，这个分数叫 **logit**。**logit 是分数，不是概率**：它可正可负，绝对大小没有直接意义；要变成概率，需要再做一步换算（把所有分数压到 0 到 1 之间、总和为 1）。
+
+本项目的主读数叫 **义项边际（margin）**：
+
+> margin = 游戏义候选的分数 − 日常义候选的分数
+
+演示：某个位置上，"滚"得 5 分，"雪"得 3 分，则 margin = 5 − 3 = +2（**演示数字，非本次实测**）。
+
+margin 的读法要严格：
+
+- margin > 0：**在被比较的这两个候选、这个读数口径下**，游戏义的分数更高；
+- margin < 0：日常义分数更高；
+- margin ≈ 0：两者差不多。
+
+它**不**说明：游戏义是整个词表里最可能的下一个 token；**不**说明翻译一定正确；更**不**说明模型"心里想的是"游戏义。它只回答了"这两个候选谁分高"这一个很窄的问题。
+
+## 4. 八种条件
+
+只测一个输入没有意义，因为分数会随输入变化。所以同一批术语配了八种输入（条件），比较读数怎么变：
+
+| 条件 | 给模型看什么 | 想回答什么 |
+|---|---|---|
+| cond0 无语境 | 只有术语本身 | 模型的默认倾向 |
+| cond1 日常句 | 日常语境句 | 日常语境下的读数 |
+| cond2 游戏句 | 游戏语境句 | 语境要求游戏义时的读数 |
+| cond3 术语表（译法） | 游戏句 + 直接给出中文译法 | 外部提示有多大作用 |
+| cond4 日常框架 | 一句框架说明 + 同一句歧义句 | 单变量对照的下半 |
+| cond5 游戏框架 | 另一句框架说明 + 同一句歧义句 | 单变量对照的上半 |
+| cond6 术语表（解释·含候选） | 游戏句 + 解释，解释里可能含候选串 | 解释型提示 |
+| cond7 术语表（解释·干净） | 游戏句 + 不含完整候选串的解释 | 减少词面提示后的解释型提示 |
+
+两点必须记住：
+
+- **cond4 与 cond5 是最干净的单变量对比**：两句话只差一行框架说明，术语和句子都一样。
+- **cond6 与 cond7 不是"纯复制操纵"**：两者不只在"候选串在不在"上不同，措辞、句长、信息量也同时变了；而且 cond7 的解释**仍可能包含所测的首个 token**，不能保证排除了所有词面提示。所以两者的差值只能叫"两个条件的差值"，**不能叫"照抄贡献"或"复制份额"**。
+
+另外，输入必须让模型处在"要输出术语译文"的位置：如果提示语以一整句英文结尾，模型的下一位是在续写那句话，不是在翻译术语——这时读到的数字不是我们要测的东西。这个坑本轮修过。
+
+## 5. 三把尺子：首 token、完整候选、自由生成
+
+同一批模型输出可以用三种不同的尺子去量，它们回答的问题不一样：
+
+| 尺子 | 量什么 | 优点 | 代价 |
+|---|---|---|---|
+| 首 token 口径 | 两个候选**第一个 token** 的分数差 | 判别力集中，不受候选长度影响 | 首字相同的术语不能用；**不能等同于完整词的概率** |
+| 完整候选口径 | 整个候选译文字符串的分数差（可除以 token 数） | 不丢后半段信息 | 长候选天然吃亏（除非归一化），并混入措辞差异 |
+| 自由生成口径 | 让模型真的写下去，再比对它写了什么 | 最接近"行为"本身 | 只能看字面，判断不了同义说法 |
+
+三条使用纪律：
+
+1. **不同尺子的绝对数字不能互相比较**（量级不同），只能在同一条尺子内比较大小和排序。
+2. 自由生成看的不是"准确率"。现行做法是**保守字面匹配**：只有当输出首行与预先写好的候选**完全一致**时才算一致，其他情况单独标注"待复核"。
+3. **"待复核"不等于错误，"字面一致率"也不等于准确率**：模型可能用了另一种正确译法，预设候选本身也可能不合理。
+
+## 6. 逐层读数与 patching
+
+**逐层读数（logit lens）**：模型内部一层一层地更新一个向量。我们可以把中间某一层的向量，用"输出端读数的方法"（最后的归一化 + 投影到词表）投影一次，看"如果那时就让模型说话，它会偏向谁"。
+
+这里有一个必须说清的界限：logit lens **不是"直接读出每一层的思想"**，它是**一种探针**——我们用一个固定的读数方法去问中间表示，得到的答案受这个读数方法影响。本项目修好了最后层归一化的一个错误；**受影响的那些历史逐层曲线需要重跑**，旧曲线只能当方向性参考，不能当"模型在第几层决定了义项"的证据。
+
+**patching（激活移植 / 干预）**：把 A 句话某个位置的内部向量，写进 B 句话的同一个位置，然后看 B 的输出变不变。它最多是**在特定干预条件下的证据**，说明"这个位置、这个幅度、这个指标下，输出会/不会变"；它**不会自动找到"知识存放在哪里"**。用的时候有三条硬规矩：
+
+- **自替换对照**：把一个位置的向量替换成它自己，输出应该几乎不变；如果变了，是测量程序有问题。
+- **随机向量 / 其他术语的向量对照**：必须把对照的改动幅度控制到和真干预**同一量级**。否则"输出变了"可能只是因为往网络里灌了一个特别大的向量，而不是因为这个术语的义项被搬过来了。
+- **末层直接替换不足以定位中间处理机制**：如果在最后一层替换，而读数位置又几乎就在同一处，那么读到的差不多就是刚写进去的那个向量本身，不能说明下游计算。
+
+## 7. 本轮修复的三个例子
+
+**例 1：有共同的字，不等于意思相同。** 旧的自由生成规则对很短的输出，可能只要共享一个字就判为命中："水壶"与"药水"共享"水"，但意思不同。同一套旧规则里，用"字符串包含"判分会让"不是药水"命中"药水"。这是**两个不同的假阳性来源**（共享字、子串包含）。另外，"一个水壶"是四个字，并不满足当时"短输出（不超过两个字）才走共享字规则"的条件。新规则改成"首行与预设候选完全一致"，其余单列待复核。
+
+**例 2：平均数不能多除一次。** 演示（非本次实测）：两组数的平均分别是 4 与 6，合并平均是 (4+6)/2 = 5。如果程序先算出了组的平均，又整体除以 2，就会错成 2.5。要注意：这跟"候选长度归一化"是两件不同的事——后者是另一把尺子（完整候选口径）的做法，不要混为一谈。
+
+**例 3：同时改两件事，不能把差异全归给其中一件。** 种花时同时换了肥料和浇水量，花长得更好，不能断定全是肥料的功劳。cond6 与 cond7 的差值同理：两个条件同时变了措辞、句长、信息量，差值只能报告为"两个条件的差值"，不能命名成"照抄贡献"。
+
+这三个例子讲的都是**测量程序和解释方式**。改好脚本不等于历史结果已经修好；受影响的旧字段要按新版本重算或重跑。
+
+## 8. 写博客时怎么避免过度结论
+
+把要说的话分成三类，分开写：
+
+- **观察到的现象**（有数据）：例如"在同一把尺子下，游戏句条件的读数高于日常句条件"。
+- **可能的解释**（推测）：例如"这可能说明语境帮助模型取出了游戏义"。
+- **仍未验证的猜想**：例如"模型内部可能早就知道"——本项目**没有**这方面的证据。
+
+几条具体的"不能写"：
+
+- 不能把 margin 为正写成"模型认为这是游戏义""模型心里知道"；
+- 不能把候选字面一致率写成"翻译准确率"，也不能把"待复核"写成"错误"；
+- 不能把两个条件之间的差值写成某一个因素的贡献（cond6/cond7 尤其如此）；
+- 不能把逐层读数写成"直接读到了每一层的想法"；
+- 不能把 patching 出现变化写成"找到了知识的位置"；
+- 不能宣称所有 API 都访问不到内部，也不能把"应该开源本地"写成整个领域的定论。
+
+还有一个"完成度"的诚实说明：本项目**没有**完成全部历史重跑，也**没有**完成人工独立盲审，候选答案还需要人工确认。所以结论要写成"在当前已重算的部分里……"，而不是"模型就是这样"。
+
+## 9. 术语表（十项）
+
+| 词 | 一句话解释 |
+|---|---|
+| token | 模型读写的最小单位，不等于固定的字或词 |
+| logit（分数） | 模型给词表每个条目的原始分数，不是概率 |
+| 候选 | 研究者预先写好的两个中文译法（日常义 / 游戏义） |
+| margin（义项边际） | 游戏义候选分数 − 日常义候选分数 |
+| 条件（cond） | 给模型看的输入方式，本项目共八种 |
+| 首 token 口径 | 只比较两个候选第一个 token 的分数 |
+| 自由生成 | 让模型真的写下去，再看它写了什么 |
+| logit lens（逐层读数） | 用输出端读数方法投影中间表示，属于探针 |
+| patching（激活移植） | 把一个位置的内部表示写进另一句话，属于干预 |
+| 保守字面匹配 / 待复核 | 只有完全一致才算一致，其余单列，既不等于对也不等于错 |
+
+## 10. 自测三题（答案在题目下面）
+
+**题 1（算术/判断）** 两个候选的分数是 3 与 5，差为 2（演示数字，非本次实测）。能不能说"模型有 80% 的把握选后者"？
+**答**：不能。分数差不是概率，也不能换算成准确率；它只说明这两个候选在被测位置上谁分高。
+
+**题 2（算术）** 两组数的平均分别是 4 与 6（演示数字，非本次实测），合并平均是多少？如果有人算出 2.5，错在哪里？
+**答**：合并平均是 (4+6)/2 = 5。2.5 是把已经算出的平均又多除了一次。
+
+**题 3（判断）** 某实验里两个条件同时改了措辞和信息量，读数差是 +2（演示数字，非本次实测）。能不能把这个 +2 叫"照抄的贡献"？
+**答**：不能。两个因素同时变化时，差值只能报告为"两个条件的差值"，不能归因给其中单一因素。
+
+---
+
+## 附录：来源与查证
+
+...
+
+---
+
+OK. Now let me estimate: this is roughly 3300-3600 Chinese chars maybe. I'll measure and trim.
+
+Let me write the file now.
+
+For the appendix, include links:
+- 整合映射: /workspace/term-sense-interp/review/学习材料整合映射.md
+- notes/16 (修复专题附录)
+- notes/00, 04, 10, 11, 12 (历史)
+- notes/15 结论
+- HANDOFF
+- review/CODEX-ACCEPTANCE-20260917.md
+- review/DSH-REPORT-005.md
+- results/analysis/cond7_final.md
+- results/void/VOID.md
+- outputs/learning/材料整合说明.md
+
+Let me write it.
+dsh: reasoning:
+Now let me count the Chinese characters in the body (excluding appendix) to verify 2500-3500.
+dsh: reasoning:
+3472 汉字 — within 2500–3500. Good (upper end). Let me double check whether the count includes section 9/10 tables — yes it does, which is intended ("正文约2500–3500汉字（不含来源附录）").
+
+Now let me create:
+1. review/学习材料整合映射.md
+2. outputs/learning/学习指南.md (copy)
+3. outputs/learning/材料整合说明.md (≤1 page)
+4. Add historical banners to notes/00, 04, 10, 11, 12
+5. Add note to notes/16 (it's already the appendix; task says "notes/16保留作为修复专题附录，主指南只简述、链接，不全文重复" — I should add a top pointer to the main guide)
+6. Update README.md and HANDOFF.md main learning links
+
+Then verification script + report.
+
+Let me write the mapping document first. It needs: 每个旧文档保留了什么、合并到哪节、哪些过时说法被更正、可定位来源（文件+章节或行号）.
+
+Let me check line numbers for the outdated claims:
+- notes/00: line 15-25 (166词/996单元/exp166), line 21 (166), line 236-241 (p<0.001 claims), line 227 (patching 阴性).
+- notes/04: line 56 (四种条件), line 258-265 (patching L0 干预不动), line 335-337 (48 术语), line 26 (API 只给你最终输出的文字).
+- notes/10: line 16-42 §1 真实概率表 (86%+18%+2.9%+2.8%), line 212-299 §6 data problems, line 486-509 §10.3 patching A1, line 623 §12 状态同步.
+- notes/11: line 10-27 问题1 (446/448), line 247 有效n=217, line 188-194 (43%), line 256-268 当前状态.
+- notes/12: P1-P5 (line 13-63), P10 (95), P11 (106), P39/P40 (343-362).
+- notes/16: keep as appendix.
+
+Let me get the exact line numbers for a few key outdated statements to cite. Let me grep.
+dsh: reasoning:
+I have all the line references. Now let me write the mapping document.
+
+Structure:
+- 顶部：说明目的、使用方式、权威层级
+- 一、总览表：旧文档 → 保留什么 → 新指南对应节 → 状态
+- 二、逐文档明细（每份：保留内容、合并到哪节、过时说法更正、可定位来源）
+- 三、其他被更正/降级的文档与产物（cond7_final, VOID, notes/09, notes/15, DSH-REPORT-001 等）
+- 四、旧文档正文保留方式（只加顶部提示，未删改）
+- 五、查证入口
+
+Let me write it.
+dsh: reasoning:
+Now let me add the historical banners to notes/00, 04, 10, 11, 12, and a pointer in notes/16. Then update README and HANDOFF.
+
+Banners must preserve original text (insert at top only). Let me craft each:
+
+For notes/00 (after the title line? The task says "只加顶部明确'历史版本，当前学习入口为...'提示"). I'll insert right after the H1 title so that the title remains first line, and the banner is immediately visible. Actually "顶部" — inserting after the H1 heading is top-of-document and keeps the doc structure. But the requirement says "保留旧文档正文" — inserting a block right after H1 doesn't modify any existing line. Either way works. I'll insert after the H1 (line 1) to keep the heading as the doc's title; the banner is still the first thing a reader sees after the title.
+
+Hmm, for maximum clarity, insert at the very top (before H1)? That would put the warning before the title. I think inserting immediately after the H1 line is cleaner and standard. But the verification "旧文档正文保留" will hash the body lines. Let's do after H1.
+
+Wait — a consideration: for notes/10 and notes/12 there are existing top blocks. Let me check the top lines to insert properly.
+
+notes/10 top:
+```
+# 原始输出探索与零基础原理
+
+最后更新：本次会话
+写给谁：...
+```
+Insert after line 1.
+
+notes/12 top:
+```
+# 弯路台账（Pitfalls Ledger）
+(blank)
+...
+```
+Let me check notes/12's first few lines.
+
+notes/11 top:
+```
+# 给你的解释（大白话版）
+
+一句话总结：...
+```
+
+notes/16 top:
+```
+# 修复说明与学习例子
+
+这轮修的是"测量工具和解释方式"。...
+```
+
+Let me read notes/12 first lines to be precise.
+dsh: reasoning:
+I need to read notes/10 first (I only read it via bash sed, which doesn't count). Let me read a portion of it with the read tool, then retry the edit.
+
+I read notes/11 fully with read tool earlier — good.
+
+Let me read notes/10's first 20 lines with the read tool.
+dsh: reasoning:
+Now notes/16: add a top line pointing to the new main guide (keep as repair appendix). And update README.md and HANDOFF.md main learning links.
+
+notes/16 currently starts:
+```
+# 修复说明与学习例子
+
+这轮修的是"测量工具和解释方式"。代码通过小规模验证，不等于所有旧结果已经修好，也不等于证明了模型内部如何理解词义。
+```
+
+I'll add after H1:
+```
+> 📘 本文件是**修复专题附录**，仍为有效材料；主学习入口见项目根目录的 [学习指南.md](...)。新指南 §7 简述本轮修复三例并链接到本文，不重复全文。
+```
+
+Then README.md: line 24 has the 状态入口 block with links to notes/10, notes/04. Update to point to 学习指南.md. Keep other navigation.
+
+Current README line 21-26:
+```
+## 0. 现在进行到哪一步了
+
+> 📖 **状态入口**：`review/00-索引.md`（审查往来索引 + 当前状态快照 + 该做什么）
+> 🧭 **过程与信任度**：`EXPERIMENT_LOG.md`　📚 **原理**：`notes/10`（大白话版）、`notes/04`（技术版）
+> 🎯 **核心结论与四尺度表**：`notes/13`（第九节 = 三分法；第八节 = 四尺度；第十节 = patching）
+> ⚠️ `HANDOFF.md` 与 `notes/07` 仍停留在 48 词时期，**不要据其写作**。
+```
+
+Change to add: 📘 **学习入口**：`学习指南.md`（唯一主入口；00/04/10 已标历史版本）. Keep the rest.
+
+Also README line 14 references notes/16 (fine).
+Also README 目录结构 mentions notes/01 etc. Fine.
+
+HANDOFF.md: line 8-10:
+```
+> 结论看 `notes/15-最终结论汇总.md`（顶部有更正提示）；
+> 方法与三个"为什么"看 **`notes/16-修复与学习指南.md`**；
+> 本轮改了什么、证据在哪看 **`review/DSH-REPORT-002.md`**。
+```
+Add a line pointing to 学习指南.md as the main learning entry. Also §四 文档地图 table row.
+
+Let me do these edits.
+dsh: reasoning:
+The notes/16 edit failed. Let me check the exact content — maybe there's a trailing space or the text differs. I read it earlier at line 1-3:
+
+```
+1: # 修复说明与学习例子
+2: 
+3: 这轮修的是“测量工具和解释方式”。代码通过小规模验证，不等于所有旧结果已经修好，也不等于证明了模型内部如何理解词义。
+```
+
+Hmm, quotes might be different characters (curly quotes “ ” vs " "). In the read output it showed `"测量工具和解释方式"` — the read tool renders them. Let me just match on a shorter unique string: "# 修复说明与学习例子\n" via edit with old_string = "# 修复说明与学习例子" and new_string = banner + title... Actually simpler: replace the H1 line only.
+
+Let me use grep to see raw bytes.
+dsh: reasoning:
+The quotes are curly: “测量工具和解释方式”. My old_string used straight quotes " ". That's why it failed. Let me redo with the exact text.
+
+Actually, my earlier read display showed `"测量工具和解释方式"` but they're curly quotes U+201C/U+201D. Let me use a shorter match that avoids quotes:
+
+old_string:
+```
+# 修复说明与学习例子
+
+这轮修的是
+```
+new_string:
+```
+# 修复说明与学习例子
+
+> 📘 ...banner...
+
+这轮修的是
+```
+
+That avoids the quotes entirely.
+dsh: reasoning:
+HANDOFF.md changed since I read it? Odd — maybe the file mtime changed, or my read was from the tool and a concurrent process modified it. Let me check. Actually, could be that the harness tracks the file and something modified it. Let me re-read the head of HANDOFF.md and check mtime.
+dsh: reasoning:
+The file is unchanged (same sha as the backup). The edit tool complained "file changed since it was read" perhaps due to the read-tracking being invalidated. Let me re-read HANDOFF.md with the read tool (I read it earlier via read tool... yes I did read it fully). Hmm, maybe the tracking requires a re-read after other edits in the session. Let me just re-read a small portion and retry.
+dsh: reasoning:
+Now update HANDOFF §四 文档地图 to include 学习指南.md. Let me do that too (the task says "README、HANDOFF将主要学习链接更新为根学习指南，其他导航保留").
+
+Current §四 table:
+```
+| 文档 | 看什么 |
+|---|---|
+| **`notes/15-最终结论汇总.md`** | 能说什么/不能说什么（**顶部有 DSH 001 更正提示**） |
+| **`notes/16-修复与学习指南.md`** | ⭐ 三个"为什么"、待人工审核清单、什么必须重跑（**DSH 002 已逐条修正事实**） |
+```
+
+Add a row at the top: `| **`学习指南.md`（项目根）** | ⭐ 唯一主学习入口：零基础一次读完；00/04/10 已标历史版本 |`
+
+Also §六 第一步 suggests `less notes/15`, `less notes/16`. Add `less 学习指南.md` first. Let me update both.
+
+Let me read those areas precisely.
+dsh: reasoning:
+Now README's "目录结构" might also list notes. And README §0 is updated. Let me also check if README references the guide elsewhere. The task says "README、HANDOFF将主要学习链接更新为根学习指南，其他导航保留." Done for README §0 and HANDOFF.
+
+Now create outputs/learning/ with:
+- 学习指南.md (copy of root guide)
+- 材料整合说明.md (≤1 page)
+
+For the copy: should it be byte-identical? Task says "准备可独立阅读的用户副本 学习指南.md". Since links are absolute project paths, a copy works. I'll copy byte-identical and record its hash.
+
+材料整合说明.md (≤1 page): highlights which doc to read going forward, role of old drafts.
+
+Then the verification script.
+
+Let me write 材料整合说明.md.
+dsh: reasoning:
+Now the verification script. It must be lightweight, check:
+1. New Markdown local links resolve (学习指南.md, review/学习材料整合映射.md, outputs/learning/材料整合说明.md, and the banners in notes/00,04,10,11,12,16, README, HANDOFF).
+2. 演示算术 (demo arithmetic): 
+   - 5-3=2
+   - (4+6)/2=5; 5/2=2.5 (the "多除一次" error)
+   - the 109.7% bug not present in new guide (86+18+2.9+2.8 > 100 — verify this historical table is flagged, i.e., not present in new guide)
+3. 条件表与 prompts/data 一致: parse the cond IDs in 学习指南.md §4 table and compare with data/processed/dataset.jsonl condition names and scripts/prompts.py.
+4. 旧文档正文保留: compare each modified old doc against the backup — the banner is an insertion at top; the remainder must be byte-identical.
+5. 代码/数据未改: hash scripts/ and data/ and compare with a snapshot... I don't have a pre-existing snapshot of all scripts/data hashes. But DSH-001 has hashes_round_start.txt (27 files). Let me check what that covers — it's "轮次起始原始文件哈希" (27 files, probably code+data). I can re-run scripts/29_dsh_verify_round.py (read-only) to confirm 27/27 unchanged. Also compute hashes of scripts/ and data/ now and record them (mtime-based evidence: no files modified after task start).
+
+Actually a clean approach for "代码/数据未改": record mtimes — no file under scripts/, tests/, data/ has mtime after the task start time (2026-09-17 15:46). Plus re-run the 27-file hash gate via scripts/29_dsh_verify_round.py. Let me check what that script does and whether it's read-only. It was run in DSH-004 with exit 0. It writes a json to a given path. I'll run it with an output path inside dsh005 evidence dir.
+
+Let me check the script quickly.
+dsh: reasoning:
+Good — scripts/29 verifies 27 code/data/result files. Running it is read-only except writing a json. Let me run it as part of verification (it's fast).
+
+Note: it writes a json to a path — I'll point it at results/repair_20260917/dsh005/evidence/round_verify.json.
+
+Now let me write the verification script results/repair_20260917/dsh005/verify_learning_materials.py. It should be a read-only checker (writes nothing except maybe stdout/JSON report).
+
+Checks:
+A. Local links: extract markdown links from 学习指南.md, review/学习材料整合映射.md, outputs/learning/材料整合说明.md, and the banner blocks in notes/00,04,10,11,12,16 — actually simpler: from all changed markdown files, extract links, resolve relative to the file's dir (absolute paths used). Fail if a link target doesn't exist. Exclude http(s) links.
+B. Demo arithmetic:
+   - verify "5 − 3 = +2" appears and evaluates → parse: check the string "margin = 5 − 3 = +2" is present and 5-3==2.
+   - verify (4+6)/2 = 5 and that the guide says 2.5 is the wrong double-division: check presence of both "5" and "2.5" claims. Better: implement checks on explicit expected strings and compute the arithmetic.
+   - verify the broken probability table from notes/10 is NOT in the guide: check that "86%" not in guide, and that notes/10 still has it (historical, preserved) and is flagged: banner mentions "超过 100%" and the script can verify 86+18+2.9+2.8=109.7 > 100 while asserting the new guide doesn't contain it. Also check the guide's demo numbers self-consistency.
+C. Condition table consistency: extract cond names mentioned in 学习指南.md §4 (cond0..cond7) and compare with dataset conditions and prompts.py definitions. Also verify cond4/cond5 use the same ambiguous sentence and cond4/5 differ only by frame (that's a data-level check I can do: for each term, compare the prompt of cond4 and cond5 — they should differ only in the frame). That's a nice consistency check with data. Let me check dataset record fields to see if prompt text is stored.
+
+Let me check a dataset record's keys.
+
+D. Old doc body preserved: for each of notes/00,04,10,11,12,16, README.md, HANDOFF.md — the backup file must be a subsequence/insertion: specifically, old content = banner inserted; test: after removing the inserted banner block from the new file, the rest must equal the backup byte-for-byte. I can implement: take new text, find inserted block lines (lines starting with "> 🕘" / "> 📘" plus continuation lines that are not in the backup)... Simpler robust approach: verify that the backup content appears as a contiguous substring of the new content (i.e., the original body is preserved intact) — for a top-insertion this holds. Even better: check that new_text == prefix + backup_text where prefix is the banner (i.e., everything before the original first line). Since I inserted after the H1 title, the "prefix" is H1 + banner, and then the remainder equals backup from line 2 onward.
+
+Let me implement precisely:
+- For notes: new = H1 line + "\n\n" + banner + rest, where backup = H1 + "\n\n" + rest. Test: backup.split("\n", ...)... A generic test: new_text.replace(banner_block, "") == backup_text for the exact banner string. That's the cleanest: define expected banner per file, assert new_text == backup_text.replace(H1+'\n', H1+'\n'+banner, 1) or simply new_text.replace(banner, '', 1) == backup_text.
+
+I'll store the banners in the script by reading the diff instead? Better: script computes: for each file, remove from new_text all lines that are part of the inserted banner (identified by marker "🕘" / "📘" and the contiguous block until a blank line following it), then compare to backup. Risky.
+
+Simplest robust: assert `backup_text` (full) is a substring... no, H1 is duplicate.
+
+Practical approach: assert that `new_text` contains `backup_text` with only a banner insertion at a known spot. Since banner is inserted between H1 and the original line 2, we have:
+  backup = L1 + "\n" + tail1  (tail1 = rest)
+  new = L1 + "\n" + banner + tail1
+So: new.startswith(L1 + "\n") and backup.startswith(L1 + "\n") and new[len(L1)+1:] .endswith(tail1) and the prefix of new after L1 must equal banner. Check: new_text[len(L1)+1 : len(new_text)-len(tail1)] == banner. That's exact. I'll compute L1 = first line of backup, tail1 = backup after first "\n".
+
+For README.md and HANDOFF.md, the edits were in-place replacements of existing lines, not insertions. Hmm! The task says "保留旧文档正文；只加顶部明确…提示" — that applies to old learning docs. For README/HANDOFF the task says "README、HANDOFF将主要学习链接更新为根学习指南，其他导航保留" — so in-place link updates are allowed. So for README/HANDOFF, the check should be: all backup lines that don't mention the changed link block are preserved. Simpler: for README: verify that the modified block is the only change, by checking that the backup's other lines are all present in new text (as lines). I'll do: set(backup_lines) - set(new_lines) should be exactly the replaced lines (which I can assert equal a known set). Let me instead do a diff-based check in the script using difflib: count changed lines and assert they are within the expected regions. Hmm, getting complex.
+
+Better: for README/HANDOFF, verify:
+- The number of lines removed is small (≤ 8) and every removed line is one of the known replaced lines.
+Actually simplest and still meaningful: use difflib.SequenceMatcher on line lists; collect removed lines; assert removed ⊆ expected_removed set (hardcoded in script) and count removed ≤ N. And assert added lines contain 学习指南.md.
+
+Let me now check the README/HANDOFF diffs to hardcode expected removed lines. I'll generate diffs and write them to results/repair_20260917/dsh005/diff/ as part of deliverable anyway.
+
+E. Code/data unchanged: check mtimes of everything under scripts/, tests/, data/, results/ (excluding results/repair_20260917/dsh005, review/, notes/, outputs/) — no file modified after task start. Plus run scripts/29 gate for the 27-file hashes. I'll include the mtime check in the script and run 29 separately, capturing exit codes.
+
+Let me now check dataset record structure for the cond4/cond5 frame check.
+dsh: reasoning:
+The dataset has `prompt`. So I can verify:
+- cond4 vs cond5 prompts differ only by the frame lines (a data-level check).
+- cond1/cond2/cond3/cond4/cond5/cond6/cond7 prompts; cond0 has only the term.
+- Verify that all prompts (except cond0 perhaps) end with term + "翻译成中文是：" — let me check how prompts end.
+
+Let me inspect the prompts and the frame difference.
+dsh: reasoning:
+Excellent. Key facts verified from data:
+- cond4 vs cond5 prompt differs on exactly 1 line (the frame line).
+- cond7 glossary line does NOT contain the candidate strings ("滚雪球式扩大优势" / "雪球") — while cond6 explicitly contains "滚雪球式扩大优势" and "雪球". This confirms: cond7 excludes complete candidate strings, but may contain the first token... Let me check: cond7 explanation: "指优势一方越打越强、像越滚越大的球一样把差距拉开的这个过程" — contains "滚" (the first token of the gaming candidate "滚雪球式扩大优势"). So indeed cond7 still may contain the tested first token "滚". That validates the statement in my guide: "cond7 的解释仍可能包含我们所测的那个首 token". 
+
+I can make this a real verification check: for the terms in cond7, check how many cond7 explanations contain the first character of the gaming candidate. That's a strong evidence-based check supporting the claim. Let me quantify (read-only).
+
+Also verify cond1/2/3/4/5/6/7 prompts all end with "翻译成中文是：" and term before it → yes.
+- cond0: ends with "\n\nsnowball\n翻译成中文是：" — also ends with term + answer lead. Good. Earlier docs said cond0 is "只有术语" which is not exactly right — cond0 in the current dataset includes the few-shot examples + the term. Hmm: cond0's prompt is the few-shot + term. So the description "只有术语本身" means no context sentence. My guide says "只有术语本身" in the condition table under "给模型看什么" — acceptable but could be misread as the prompt contains only the term. Let me refine to "只有术语（无上下文句）". Let me update the table cell to be accurate: "只有术语，不给上下文句". 
+
+Also the guide's §4 table maps cond3 "游戏句 + 直接给出中文译法" — correct (cond3 glossary contains the translation). cond6 "游戏句 + 解释，解释里可能含候选串" — correct.
+
+Let me now also verify: does cond3's glossary contain the gaming candidate? Let me check.
+
+Then write the verify script with these checks:
+1. links
+2. demo arithmetic
+3. condition table ↔ dataset/prompts consistency:
+   - 8 conditions exist, names match
+   - guide table lists exactly cond0..cond7 with those exact codes
+   - cond4/cond5 differ in exactly one line across all terms
+   - all prompts end with "翻译成中文是："
+   - cond6 glossary contains both candidates for sampled terms; cond7 doesn't contain full candidates but does contain the first token for a nonzero share (validating the guide's caution)
+4. old doc body preserved (notes 6 files: banner insertion exactly; README/HANDOFF: only known lines changed)
+5. code/data untouched: mtime check + 27-file hash gate (run scripts/29 separately)
+
+Let me first fix the cond0 cell in the guide, then check cond3/cond6/cond7 candidate containment stats.
+dsh: reasoning:
+Confirmed: cond7 has 0/149 with complete candidate strings, but 50/149 still contain the gaming first char — strong evidence for the guide's claim "cond7 的解释仍可能包含我们所测的那个首 token". 
+
+Interesting: the cond7 restriction is "explanation must not contain any candidate string" so full=0 by construction. And 50/149 contain the first char.
+
+Now, this is a project number (50/149). Per "数字只在状态框出现一次", should I avoid it in the guide? I don't state it in the guide (good). The verification script will compute it and report it in the report file — the report is a verification artifact, not the learning material. Hmm, the constraint says "数字只在状态框出现一次，不扩张新结论". I think the intent is the fixed project numbers listed (224, 1653, 300, 1353) shouldn't be proliferated. The report is required to contain "精确验证结果", so verification numbers there are expected and necessary. I'll keep the fixed counts out of the guide and out of the mapping doc (I avoided them there too), and let the report contain verification outputs.
+
+Wait — I did write in 材料整合说明.md: "含尚未补跑的大模型自由生成" (no number). Good. In the mapping doc, I avoided counts. Good. The status JSON has them once. Good.
+
+Now let me fix the cond0 cell in the guide and add a "验证" note? No, keep it simple.
+
+Let me update the cond0 row: "| cond0 无语境 | 只有术语，不给上下文句 | 模型的默认倾向 |". Current text: "只有术语本身". Let me edit.
+
+Also I should double-check the guide's claim "cond1 日常句 | 日常语境句" — the prompt includes few-shot + sentence + term. Fine.
+
+Now write the verification script.
+
+Note about running scripts/29_dsh_verify_round.py: it needs .venv python? It imports only stdlib + maybe scripts. Let me just run with .venv/bin/python. It writes a json file. Let me check its output arg usage. It requires --json. Fine.
+
+Let me write the verify script now.
+
+Design: `results/repair_20260917/dsh005/verify_learning_materials.py`
+- Pure stdlib, read-only (no writes except a JSON report if --json given).
+- Exit codes: 2 for link failures, 3 for arithmetic failures, 4 for condition-table failures, 5 for preservation failures, 6 for code/data-touched failures, 0 = all pass.
+- Prints details: each check with counts and first failures.
+
+Checks:
+
+A. 本地链接 (links):
+   files = [学习指南.md, review/学习材料整合映射.md, outputs/learning/材料整合说明.md, notes/00,04,10,11,12,16, README.md, HANDOFF.md]
+   Parse markdown links [text](target), skip http(s)://, mailto, and anchors (#...). Resolve relative to repo root (since our links are absolute paths starting with /Users/...; also handle relative). Assert Path exists.
+
+B. 演示算术:
+   - guide contains "margin = 5 − 3 = +2" → compute 5-3==2 and the stated result matches.
+   Implement generically: find all patterns of "a − b = +c" or "a - b = c" in the guide and evaluate. And for averages: the guide has "(4+6)/2 = 5" and "2.5". Evaluate and assert (4+6)/2==5 and that 2.5 == 5/2 (the described error).
+   - Also assert guide does NOT contain the broken probability table values (86%, 18%, 2.9%, 2.8%) and does not contain "109.7" — i.e., the historical bug isn't carried over.
+   - Also assert guide has no "演示数字" claim missing: every paragraph containing a number used in teaching is marked. Hard to check automatically; instead check that the guide contains the marker "演示数字，非本次实测" at least N times (count the demo mentions: the guide says the marker in header + 4-5 places). Let me count occurrences and require >= 5? Guide has: header 1, §2 token split 1, §3 margin 1, §7 例2 1, §10 三题 ×3 = 3 → total 7. I'll require >= 5 and that each demo-bearing section (2,3,7,10) contains marker. Better: check the sections that contain numeric literals are all marked: for each "## section" in the body, if it contains digit-demo patterns like "5 分" / "4 与 6" etc., require the marker in that section. Let me implement: sections containing any of ['演示', '非本次实测'] required if the section matches regex for demo numbers: r'\d+\s*[分与]' ... too fuzzy. Simpler explicit checks: for each of the 4 demo statements (defined by substring), assert the enclosing section contains '演示数字，非本次实测' or '演示，非本次实测'.
+
+   Let me implement: split guide body into sections by '## '. For each section, if it contains '演示数字' → require '非本次实测' present in the same paragraph (within 200 chars). And require count of '演示数字，非本次实测' >= 4.
+
+C. 条件表一致:
+   - guide lists cond0..cond7 exactly (regex for `cond[0-7]` codes in the §4 table rows) → set equals dataset's 8 conditions prefixes.
+   - dataset: each condition count >0; cond7 < others (consistency with "不含完整候选串" restriction).
+   - prompts all end with '翻译成中文是：' (1717/1717).
+   - cond4 vs cond5 prompts differ in exactly 1 line for all 224 terms.
+   - cond7 prompts contain 0 full candidate strings; cond6/cond3 contain candidates for all; cond7 contains gaming first char in some → verify claim.
+   - guide's condition descriptions consistent with data: check the guide text contains the 8 code strings.
+
+D. 旧文档正文保留:
+   - notes/00,04,10,11,12,16: new == backup with banner inserted after first line. Implement: L1 = first line of backup; tail = backup[len(L1)+1:]; assert new.startswith(L1+'\n') and new.endswith(tail); banner = new[len(L1)+1 : len(new)-len(tail)]; assert banner.strip() != '' and ('历史' in banner or '修复专题附录' in banner).
+   - README.md / HANDOFF.md: use difflib to compute removed lines; assert removed lines ⊆ expected sets hardcoded, and '学习指南.md' in new text.
+
+E. 代码/数据未改:
+   - mtime check: all files under scripts/, tests/, data/ have mtime <= TASK_START epoch (I'll pass the start timestamp as a constant ~2026-09-17 15:45:00 +08:00 = epoch). Let me compute epoch for 2026-09-17T15:45:00+08:00. I'll compute in script with datetime.
+   - Also exclude .DS_Store? Those are files but not code/data; include data/ processed files — they weren't touched. Let me check: data/.DS_Store mtime Sep 17 14:06 → fine.
+   - Also verify the 27-file hash gate by invoking scripts/29 main? I'll run it separately in bash and record the exit code. But the task says "用轻量脚本核对…代码/数据未改" — the mtime + the existing 27-hash gate (run separately) covers it. I could also have the verify script recompute hashes for the 27 files listed in hashes_round_start.txt — that's easy and self-contained! hashes_round_start.txt has "sha256  path" pairs. I'll recompute and compare. Great — that avoids needing to run scripts/29 (though I'll run it too as an independent check).
+
+Let me write the script now.
+
+Also, the script should print a summary and exit non-zero on failure; the report will quote actual output.
+
+Let me get the task start epoch: the status file was written at 15:46. The last modification before my edits: README/HANDOFF 15:40, notes/16 15:38, notes others ≤13:16. So using threshold 2026-09-17T15:44:00+08:00 should be safe. But careful: the backup copies I made are under results/repair_20260917/dsh005/ — exclude the dsh005 dir from the mtime check. Also new files I create are under results/repair_20260917/dsh005/, review/, notes/, outputs/, root — so restricting the "untouched" check to scripts/, tests/, data/, and results/ minus dsh005 is right. Hmm, results/ contains analysis/baseline etc. — none should be modified. Let me include results/ but skip results/repair_20260917/dsh005/ and skip .DS_Store.
+
+Let me write it.
+Now the verification script.

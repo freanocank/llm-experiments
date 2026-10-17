@@ -1,0 +1,37 @@
+{
+  "status": "FINAL_ROUND_NOT_PROMOTED_STOPPED_BY_USER",
+  "utc": "2026-10-09T16:29:39.605420+00:00",
+  "original_dev_decision": "PROVISIONAL_REVIEW_CANDIDATE",
+  "development_gate_unchanged": true,
+  "round": {
+    "updates": 7,
+    "examples": 14,
+    "supervised_tokens": 484,
+    "fixed_endpoint": 7
+  },
+  "splits": {
+    "dev200": {
+      "COMET": 0.8474008223414421,
+      "BLEU": 46.53075351049912,
+      "chrF": 55.84648415281445
+    },
+    "regression300": {
+      "COMET": null,
+      "BLEU": 46.715979883760745,
+      "chrF": 57.475988139978575
+    }
+  },
+  "reason": [
+    "Developer200 primary differences from G750 all have descriptive intervals crossing zero.",
+    "Regression300 BLEU nearly unchanged and chrF lower than G750; both intervals cross zero.",
+    "One severe G750 repeated capped output is exactly retained; no native whole-system regression COMET is available.",
+    "New clan/cult reversal and priest-to-self actor replacement retained in full-text review.",
+    "No new target repair in 8 repeatedly exposed training-side probes; one previously correct name preserved and seven target errors remain.",
+    "Neither dev200 nor regression300 is independent confirmation; challenge body was not opened."
+  ],
+  "new_training_after_this": 0,
+  "automatic_followup": false,
+  "paid_API_calls": 0,
+  "existing_checkpoint_selection_unchanged": true,
+  "workbook_status": "STAGING_NOT_YET_COMMITTED"
+}

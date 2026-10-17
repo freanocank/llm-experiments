@@ -1,0 +1,171 @@
+{
+  "utc": "2026-09-27T12:06:31+00:00",
+  "status": "BATCH_DIAGNOSIS_COMPLETE_NOT_SEMANTIC_GOLD",
+  "training_profiles": {
+    "SFT6928": {
+      "records": 6928,
+      "unique_ids": 6928,
+      "unique_normalized_sources": 6928,
+      "groups": 997,
+      "supervised_tokens": 193092,
+      "rows_with_brackets": 1922,
+      "rows_with_function_calls": 510,
+      "complex_rows": 633,
+      "modules": {
+        "event_narrative": 946,
+        "lore_description": 688,
+        "mechanics_tooltip": 722,
+        "ui_misc": 949,
+        "event_other": 688,
+        "event_choice": 1748,
+        "event_title": 123,
+        "decision_description": 199,
+        "decision_ui": 201,
+        "item_description": 567,
+        "flavor_text": 97
+      },
+      "reference_syntax_review_rows": 0,
+      "reference_repetition_review_rows": 0
+    },
+    "GRPO1003": {
+      "records": 1003,
+      "unique_ids": 1003,
+      "unique_normalized_sources": 1003,
+      "groups": 25,
+      "supervised_tokens": 36172,
+      "rows_with_brackets": 417,
+      "rows_with_function_calls": 92,
+      "complex_rows": 140,
+      "modules": {
+        "event_other": 226,
+        "event_narrative": 177,
+        "mechanics_tooltip": 123,
+        "event_choice": 150,
+        "event_title": 19,
+        "ui_misc": 169,
+        "lore_description": 99,
+        "decision_ui": 18,
+        "decision_description": 13,
+        "item_description": 9
+      },
+      "reference_syntax_review_rows": 0,
+      "reference_repetition_review_rows": 0
+    },
+    "valid200": {
+      "records": 200,
+      "unique_ids": 200,
+      "unique_normalized_sources": 200,
+      "groups": 21,
+      "supervised_tokens": 7236,
+      "rows_with_brackets": 61,
+      "rows_with_function_calls": 16,
+      "complex_rows": 19,
+      "modules": {
+        "event_other": 44,
+        "event_narrative": 22,
+        "mechanics_tooltip": 23,
+        "ui_misc": 21,
+        "lore_description": 32,
+        "event_choice": 51,
+        "decision_ui": 4,
+        "event_title": 3
+      },
+      "reference_syntax_review_rows": 0,
+      "reference_repetition_review_rows": 0
+    }
+  },
+  "GRPO_candidate_audit": {
+    "seed42": {
+      "candidates": 4012,
+      "syntax_review_candidates": 107,
+      "positive_advantage": 1847,
+      "syntax_review_and_positive_advantage": 43,
+      "large_dynamic_repetition": 0,
+      "large_dynamic_repetition_and_positive_advantage": 0,
+      "length_caps": 1
+    },
+    "seed43": {
+      "candidates": 4012,
+      "syntax_review_candidates": 116,
+      "positive_advantage": 1846,
+      "syntax_review_and_positive_advantage": 50,
+      "large_dynamic_repetition": 0,
+      "large_dynamic_repetition_and_positive_advantage": 0,
+      "length_caps": 0
+    },
+    "seed44": {
+      "candidates": 4012,
+      "syntax_review_candidates": 91,
+      "positive_advantage": 1814,
+      "syntax_review_and_positive_advantage": 36,
+      "large_dynamic_repetition": 0,
+      "large_dynamic_repetition_and_positive_advantage": 0,
+      "length_caps": 0
+    }
+  },
+  "test_source_profile": {
+    "records": 300,
+    "modules": {
+      "lore_description": 42,
+      "mechanics_tooltip": 41,
+      "event_choice": 63,
+      "ui_misc": 30,
+      "event_narrative": 80,
+      "event_other": 36,
+      "decision_description": 4,
+      "item_description": 1,
+      "decision_ui": 1,
+      "event_title": 2
+    },
+    "complex_rows": 44,
+    "use": "EXPOSED_REGRESSION_ONLY_NOT_NEW_INDEPENDENT_EVIDENCE"
+  },
+  "train_vs_exposed_test_overlap": {
+    "segment_id": 0,
+    "group_id": 0,
+    "normalized_source": 0
+  },
+  "blind60_rule_flagged_rows": 3,
+  "human_review": "NOT_RUN",
+  "reference_rewrites": 0,
+  "challenge_text_access": false,
+  "limitations": [
+    "Syntax checks do not establish semantic correctness or source revision equality.",
+    "Positive advantage alongside a format flag is a reward blind spot candidate, not proof of causal damage.",
+    "All three GRPO branches share a SFT parent; exposed test is diagnosis/regression only."
+  ],
+  "sources": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+      "sha256": "4957f1a525bd2afa6d230f1f63e3b583ba962dfdfc822185c818a095ca0cd3f3"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl",
+      "sha256": "071e0f7a6e181b884f14c5ab926eb031a03af809917f43886dfff81f17205015"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_low_lr_01/outputs/rollouts.local.jsonl",
+      "sha256": "e4a30aad6f457a4a9825c05ba373ca05a8826c679ef46943373423f57f3972f7"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_metricx_half_lr_seed43_train_01/outputs/rollouts.local.jsonl",
+      "sha256": "6ce1eff5432ec89c7272f0a9d3183cdf115429814ab8b51a8456a5d2eb16a878"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_metricx_half_lr_seed44_train_01/outputs/rollouts.local.jsonl",
+      "sha256": "b73600b555747c0bbbb4734f512e14eb8ba7c0ad423a362df0db8731f441ff87"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/independent-test300-20260927/comparison.local.json",
+      "sha256": "6fbe6a97cdadf69b35384bb961936b091ef71cef0b40ddcae9d420949b4fd723"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/independent-test300-20260927/blind-review-60.csv",
+      "sha256": "38b3774dc5420c75c200a254f130ad8e6ab4b754f30ed2e248d73b508a940cc2"
+    }
+  ]
+}

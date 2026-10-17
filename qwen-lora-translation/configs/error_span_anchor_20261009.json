@@ -1,0 +1,125 @@
+{
+  "created_utc": "2026-10-08T21:37:50.420579+00:00",
+  "status": "PREREGISTERED_CPU_PASS_GPU_NOT_RUN",
+  "hypothesis": "A small absolute chosen-span NLL component on the fixed new8 may improve persistent source-grounded relations when relative full-sequence DPO gains do not translate to greedy correctness. Prior diagnostic shows local probabilities already change, so no claim gradients miss those spans.",
+  "control": {
+    "protocol": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/deployment_round2_v2_20261008.json",
+      "sha256": "9e054f4d91d9c7facc37fd798be9cc67b9882e99063e778cceaa593c6eadebbc"
+    },
+    "run": "runs/2026-10-08_deployment_round2_dpo_v2_01",
+    "report": "reports/deployment-round2-v2-20261008",
+    "no_control_generation_rescore": true
+  },
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "learning_rate": 1e-06,
+  "DPO_beta": 0.1,
+  "focus_alpha": 0.1,
+  "focus_alpha_grid": false,
+  "loss": "L_DPO +0.1*mean(chosen-token NLL within fixed mask) for new8; original53 retain L_DPO. Each complete context preserved.",
+  "gradient": "Separate original DPO and focus-CE value_and_grad paths, sum raw component gradients per example; mean two raw example gradients then one clip1. No shared-graph equivalence assumption after prior fusion failure.",
+  "numerical_policy": {
+    "training_floating_dtype": "float32",
+    "training_MLX_ENABLE_TF32": "0",
+    "reference_path": "Exact same differentiable shared DPO value_and_grad graph, auxiliary chosen/rejected logps; no forward-only cache.",
+    "base_quantization": "packed4bit unchanged",
+    "evaluation": "separate serial native precision TF32=1",
+    "initial_loss_log2_absolute_tolerance": 1e-05,
+    "initial_gradient_identity_absolute_tolerance": 1e-05
+  },
+  "optimizer": "fresh Adam .9/.999 epsilon1e-8 bias correction",
+  "seed": 42,
+  "steps": 44,
+  "diagnostic_step": 22,
+  "selected_endpoint": 44,
+  "selection": "Fixed44; no point selected using dev/regression; complete dev200 then freeze gate then exposed300.",
+  "package": "data/prepared/ek2-deployment-errors-round2-v2-20261008",
+  "training_order": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-08_deployment_round2_dpo_v2_01/inputs/training_order.json",
+    "sha256": "5f542b9872752cc4408d397dbf71dcb0df9308844c0d22ab45dac0fdf3476278"
+  },
+  "source_pairs": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/preference-pairs.json",
+    "sha256": "93441206ef84afb2c2b2c40447061df72b557af184fa448e3cf03e59fc9e45ef"
+  },
+  "focus_masks": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-span-anchor-queue-20261009/focus-mask.json",
+    "sha256": "b324b41913390315478c6107f24c93ed5950e4cbb92fbf98be7d31efa9b48387"
+  },
+  "examples_seen": 88,
+  "chosen_tokens": 7961,
+  "rejected_tokens": 7788,
+  "focus_supervised_token_exposures": 60,
+  "unique_focus_tokens": 52,
+  "focus_example_exposures": 10,
+  "extra_full_chosen_forward_backward_input_tokens": 3377,
+  "compute_matched_to_control": false,
+  "source_target_negative_order_unchanged": true,
+  "context_truncation": false,
+  "new_run": "runs/2026-10-09_error_span_anchor_dpo_01",
+  "report": "reports/error-span-anchor-20261009",
+  "result_key": "span_anchor61_dpo",
+  "technical_gate": [
+    "CPU61 full dictionary and88 order exact;8 masks full token/char roundtrip from completed diagnostic; evaluation identity isolation audit inherited and hash checked.",
+    "Same-path fixed reference logp at G750: original61 DPO cached references preserved and actual parent margin/log2 probed.",
+    "alpha0 raw gradient and loss exact to original implementation on legacy pair, short new pair, long new pair and two-example group.",
+    "Masked CE versus independent gather/logsoftmax value/gradient identity; finite nonzero gradients. Gradient absolute and relative L2<=1e-5; loss<=1e-4.",
+    "Two-example sum of separate raw DPO and focus components equals independent component aggregation within1e-5 before clip. Preserve all failed tensors, no tolerance relaxation.",
+    "All496LoRA and Adam saved/reloaded, reset to G750/freshAdam and first update replay exactly. Full200 initial native loss reproduced before formal updates."
+  ],
+  "failure_policy": "Preserve entire failure, inputs, gradients and recovery weights; stop; repair separately versioned attempt. Do not modify frozen source or relax tests.",
+  "evaluation": "200 full COMET/BLEU/chrF and native greedy/max512; preregistered decision frozen before full exposed300. Reuse all61/53/44/G750 and DS10 caches. Full raw outputs, tokens, stop causes, hash/audit; no score truncation or skipped items.",
+  "followup_review": "Same53 eval cases plus new extremes/structural flags; same27 training-side greedy, compare frozen uniform61 and priority61, no old generation reruns.",
+  "stop_branch": "If no dev gate plus semantically convincing regressions-free improvements, retain negative result. Do not automatically raise alpha, repeat more epochs or claim old weighted-SFT/alpha1 repeated under new names.",
+  "limitations": [
+    "One preregistered alpha0.1 is exploratory, not optimal.",
+    "Focus labels are source-grounded assistant judgment, not human gold.",
+    "Distinct from old literal weight2 SFT or whole-output alpha1 retention, whose adverse outcomes remain.",
+    "Separate focus backward incurs extra compute despite same44 updates88 exposures.",
+    "Dev200/exposed300 not independent confirmation; challenge body sealed.",
+    "No new API/model/download/service/publication."
+  ],
+  "inputs": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-span-diagnostic-20261009/plan.json",
+      "sha256": "b550562f65f0c18e5182a28718ffcda7b0cc5daf17f3506fb233ba324ae6c9d6"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-span-diagnostic-20261009/independent-audit.json",
+      "sha256": "d0930ffe1a8dc1c1e2e7a01780b4679b3307da7e2260621b852c813da9dee4b2"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-round2-v2-20261008/independent-audit.json",
+      "sha256": "4b915b36874ac423137ff7fe3e89ac7760debee3e6cd1fe58820d835ed84f2fd"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-priority-20261009/independent-audit.json",
+      "sha256": "b14df8b7b68f70c5fd0d4b4625362d30be3d64182e38f02bc528ae06457e6c67"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-08_deployment_round2_dpo_v2_01/inputs/reference-logps.json",
+      "sha256": "cf2ddfba248530c0edcc6a05815f88e946cb477623daa57fb81a52ab57c35149"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750/adapters.safetensors",
+      "sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-span-anchor-queue-20261009/focus-mask.json",
+      "sha256": "b324b41913390315478c6107f24c93ed5950e4cbb92fbf98be7d31efa9b48387"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/preference-pairs.json",
+      "sha256": "93441206ef84afb2c2b2c40447061df72b557af184fa448e3cf03e59fc9e45ef"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-08_deployment_round2_dpo_v2_01/inputs/training_order.json",
+      "sha256": "5f542b9872752cc4408d397dbf71dcb0df9308844c0d22ab45dac0fdf3476278"
+    }
+  ]
+}

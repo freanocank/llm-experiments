@@ -1,0 +1,38 @@
+{
+  "utc": "2026-10-08T18:31:04.271542+00:00",
+  "status": "44_UPDATES_AND_COMMON30_EXACT_CONFIRMED_QUEUE_FINALIZATION_OR_EVAL_PENDING",
+  "training_updates": 44,
+  "examples_seen": 88,
+  "chosen_tokens": 8319,
+  "rejected_tokens": 8206,
+  "common30_loss_and_gradient_norm_exact": true,
+  "step22_all_LoRA_Adam_exact": true,
+  "end_validation_loss": 1.223199742455437,
+  "queue_snapshot": {
+    "utc": "2026-10-08T18:16:58+00:00",
+    "stage": "train",
+    "pid": 11432,
+    "thread_heartbeat": "automation-2",
+    "automatic_monitoring": false,
+    "started_utc": "2026-10-08T18:18:22+00:00",
+    "stage_started_utc": "2026-10-08T18:18:22+00:00",
+    "child_pid": 11450
+  },
+  "run_manifest_snapshot": {
+    "status": "running",
+    "arm": "dpo",
+    "started_utc": "2026-10-08T18:18:25+00:00",
+    "pid": 11450,
+    "training_updates": 0,
+    "human_review": "NOT_RUN",
+    "protocol_sha256": "83d9df7b80fbbc57f8e99db076e1a73c3ffcddb4d297258b6996fbd34ef59a2e"
+  },
+  "actual_ps": "  PID  PPID ELAPSED      TIME  %CPU    RSS STAT COMMAND\n11432 54559   12:46   0:03.46   0.0  10880 Ss   /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python scripts/run_deployment_priority_queue_20261009.py\n11450 11432   12:42   9:26.05   0.0 1021984 S    /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /workspace/llm-translation-lab/qwen-lora-translation/scripts/run_deployment_priority_dpo_20261009.py --arm dpo\n",
+  "new_quality_scores_exist": false,
+  "observed_source_hashes": {
+    "runs/2026-10-09_deployment_priority_dpo_01/logs/train_steps.jsonl": "84f6199e191f47c47776a9e03d50c41a9bd48314ef28d31f7995930f529dc304",
+    "runs/2026-10-09_deployment_priority_dpo_01/logs/common-prefix-parity.jsonl": "3d60fe11646ab7b6c47dbae77d78998263f94cbdc3bc5708dbc597c6f5d139dd",
+    "runs/2026-10-09_deployment_priority_dpo_01/outputs/common22-tensors.json": "d85f3491b0cf749ca2c59ffc3a2a258dd5710af501ebcf2765de2f2de00f296c",
+    "configs/deployment_priority_20261009.json": "83d9df7b80fbbc57f8e99db076e1a73c3ffcddb4d297258b6996fbd34ef59a2e"
+  }
+}

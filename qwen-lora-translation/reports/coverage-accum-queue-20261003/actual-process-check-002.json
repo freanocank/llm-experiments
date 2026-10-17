@@ -1,0 +1,47 @@
+{
+  "utc": "2026-10-03T16:13:55.771499+00:00",
+  "state": {
+    "utc": "2026-10-03T16:08:23+00:00",
+    "stage": "train_dpo",
+    "queue_pid": 45493,
+    "child_pid": 46275
+  },
+  "live_pids": [
+    45493,
+    46275
+  ],
+  "counts": {
+    "sft": 44,
+    "dpo": 20
+  },
+  "checks": {
+    "sft": {
+      "accumulation-probe-short.json": {
+        "status": "PASS",
+        "max_difference": 0.0
+      },
+      "accumulation-probe-long.json": {
+        "status": "PASS",
+        "max_difference": 0.0
+      },
+      "technical-probe-audit.json": {
+        "status": "PASS",
+        "max_difference": null
+      }
+    },
+    "dpo": {
+      "accumulation-probe-short.json": {
+        "status": "PASS",
+        "max_difference": 1.1920928955078125e-07
+      },
+      "accumulation-probe-long.json": {
+        "status": "PASS",
+        "max_difference": 2.384185791015625e-07
+      },
+      "technical-probe-audit.json": {
+        "status": "PASS",
+        "max_difference": null
+      }
+    }
+  }
+}

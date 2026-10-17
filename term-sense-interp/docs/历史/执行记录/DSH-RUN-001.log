@@ -1,0 +1,400 @@
+dsh: reasoning:
+I'm starting by reviewing the workspace and understanding the current state. Looking at the task document, I need to verify the existing task processes and check the actual key coverage across the free-generation files, then address the known issues with the generation logic in `16_wordlevel.py` — specifically the string-based matching for `gen_hits`/`gen_pick` that should be using the proper classification function, and align the term position extraction in `02_extract_big.py` with how `term_end` is actually read. I also need to clean up unsupported claims from the scripts and documentation, check for obvious failures, and remove any unnecessary large CPU weight copies from `04_patch_hf`.
+
+Next I'll run unit tests and syntax checks before doing sequential smoke tests with the small local model, creating a new tagged results directory under `results/repair_20260917/dsh001`, and then update the handoff documentation with archived history and add a learning guide explaining the key concepts. The task explicitly says to report progress briefly every minute or so, so I should keep the user updated rather than staying silent. Since a goal would let me continue across rounds if needed, I'll create one at the start of this work to ensure I can keep iterating and reporting until the task is complete. I'll create a goal for this deliverable so I can keep the user updated as I work through it, then dive into exploring the workspace.
+dsh: reasoning:
+I need to check the handoff documentation and review the scripts, then make a backup copy before making any modifications since there's no git history to fall back on.
+dsh: reasoning:
+I'm checking the repair directory structure and running processes to establish a baseline, then I need to back up the scripts and tests before making any modifications.
+dsh: reasoning:
+The `ps` command is blocked by the sandbox, so I'll try alternative approaches like `pgrep` or examining lock files instead. The repair directory at `results/repair_20260917` has flat files rather than a `dsh001` subdirectory, so I need to create that subdirectory. The run log appears to be capturing reasoning traces from a previous session, which seems to be part of the harness logging rather than something I need to act on.
+
+Let me check if there are lock files or run-state indicators in the `_run_guard.py` to see what processes might be running.
+dsh: reasoning:
+I see there's a background process for downloading model weights that I should leave alone since the task says not to terminate existing processes. Since there's no Git available, I need to create a backup of the current scripts and tests, then move on to verifying the key coverage of the free generation.
+
+I'll set up a work directory structure under `results/repair_20260917/dsh001/` with subdirectories for evidence, logs, and smoke tests, plus a `review/history/` folder to archive the old HANDOFF.md file. I'm going to compute SHA256 hashes of the original data and results files to compare against later, then write a verification script that reads the raw freegen JSONL files, extracts the actual key fields, compares them against the expected key set from the dataset, and identifies any missing keys. I need to examine the freegen script, the dataset, and the existing repairs structure to understand what I'm working with.
+
+Now I'm reading through the key scripts I'll need to modify: `_evaluation.py`, portions of `16_wordlevel.py`, `02_extract_big.py`, `04_patch_hf.py`, `19_cond7_analysis.py`, `21_freegen.py`, and `02_extract_instruct.py`. Let me start with the smaller ones and work through them systematically.
+dsh: reasoning:
+I need to check the file sizes and line counts for the freegen files, then verify what keys are expected in the dataset and compare the freegen tags across these files to understand their structure.
+dsh: reasoning:
+Both the 1.5B-instruct and 14B-instruct files are now complete at 1653 lines each, so the handoff claims about needing continuation runs are outdated. I'm checking whether the keys are actually covered throughout these files. I'm also reviewing the judge value vocabulary across the dataset to understand what keys content analysis needs.
+
+Now I'm planning the verification script for `scripts/23_dsh_audit_coverage.py` that will check task 1 — comparing freegen keys against expected dataset keys, identifying duplicates, missing entries, and extra keys, while also comparing hash values between the original and literal-v2 files, and validating judge labels against the allowed set. I'll write this in a way that's useful as a permanent audit script since that's the purpose of this range. First, I need to examine the dataset structure to understand how the keys should be constructed.
+dsh: reasoning:
+I'm seeing that the dataset has 1717 units total with freegen expected to be 1653 when excluding cond7, which checks out as 224×7 + 149 = 1717 and 224×7 + 85 = 1653. Now I need to examine the 21_freegen.py script, the instruct scripts, and look into 04_patch_hf.py. I'll create a backup of the scripts and tests first, then move on to the next steps.
+dsh: reasoning:
+I need to examine the wordlevel generation logic in 16_wordlevel.py, the term_pos handling in 02_extract_big.py, and the CPU weight copy mechanism in 04_patch_hf.py to identify what needs to be adjusted.
+dsh: reasoning:
+I'm seeing that the `--generate` flag uses a loose substring matching approach for `gen_hits_everyday` and `gen_hits_gaming`, but it should actually be calling `classify_literal` from the `_evaluation` module instead. I need to modify the flag to use the proper classification function, fix the summary output, and make sure it's clear this measures literal matching rather than translation accuracy, with unreviewed values marked appropriately.
+
+Now I'm moving on to check the other files to see how they handle this pattern.
+dsh: reasoning:
+I'm seeing a discrepancy in how `term_pos` is being set in the code—it's currently pointing to the start index, but it should align with `term_end` which uses the end index. I need to check the other extract scripts to understand the intended semantics across the codebase.
+dsh: reasoning:
+I need to clarify what `term_pos` represents in the span tuple — checking whether it's the position of the term's final token or the first token after the term. Looking at the code in `02_extract_hf.py`, it unpacks the span from `find_term_span` and then uses `term_pos` to index into the logits for computing the margin between game and everyday tokens.
+dsh: reasoning:
+I'm noticing a discrepancy between how two scripts handle the span tuple they receive—both are unpacking `(start, end)` but assigning the second element to different variable names. In `02_extract_big.py`, it's being called `term_pos`, while in `02_extract_hf.py` it's called `term_end`, even though they're pointing to the same position in the tuple. I need to figure out which naming convention is correct to understand what these values actually represent.
+
+Looking at how `term_pos` is actually used—it serves as the index for reading logits where margin_term is computed—the semantics are clear: this is the position where we read the probability of the next token, which is the term's end. So `term_end` is the right name, and I should update `02_extract_big.py` to use that convention consistently. Let me also check what `02_extract.py` and the other scripts are doing with these values to ensure I'm making the right choice.
+dsh: reasoning:
+I'm tracking how `term_pos` is used differently across the scripts—in `02_extract.py` it's set to the term's first token, while in `02_extract_big.py` it's used as the index for computing `margin_term` alongside the logits, whereas the HF variant uses it differently.
+
+The fix is to remove the conflicting `term_pos` key from `02_extract_big.py` entirely and keep just `term_start` and `term_end` for consistency with the HF output. Since `term_pos` isn't referenced anywhere in the analysis scripts, this deletion won't break downstream consumers. I should verify that no other code depends on these fields, then check `04_patch_hf.py` for the CPU weight copy step.
+dsh: reasoning:
+Looking at the `04_patch_hf.py` file, I'm seeing that `W_U` and the normalization parameters are defined but never actually used in the code. The comment about the old version computing from hidden states directly explains why these variables were left there, but they're consuming unnecessary CPU memory, especially for larger models like 14B where the weight copies are substantial. I should remove these unused variables along with the epsilon parameter to free up that memory.
+
+I'm also noticing that `holder` is initialized but never referenced in the `capture` function, and the variable `after_logits` is a CPU tensor while `vec` came from `control_vectors`. The 14B model restriction is documented as a hard constraint, but for smaller models like 0.5B or 1.5B, the CPU weight copies could be significant—potentially hundreds of megabytes per model component. Removing these unused copies should help with memory pressure during patching runs.
+
+Let me check `_patch_controls.py` to verify the control vector constraints and ensure the distance matching assertion is properly enforced.
+dsh: reasoning:
+I'm checking the control vectors to ensure the displacement lengths match — `term_src` uses the raw source directly, and since `at_distance` maintains the exact distance, all the derived vectors (random delta, donor delta, and source) should have the same displacement magnitude. Now I need to examine `19_cond7_analysis.py` and review the documentation for any unsupported claims before making edits.
+dsh: reasoning:
+The 19 file looks good after repairs, though I need to check it for any lingering phrases like "复制贡献" or "知道但没调用". Now I'm searching through the documentation for unsupported claims — specifically the misleading "准确率" terminology in the free generation section and the "复制比例" references in the later condition notes. I should scan through the documentation structure, particularly notes/15 and README.md, to understand the current organization.
+dsh: reasoning:
+I'm scanning the documentation for specific claims about copying behavior. I need to check the README, notes, and the cond7_final.md file to locate references to copying, and understand how the trial data is being presented and defended. There's also a question about the bomb/tank overlap that I should investigate.
+
+Let me search the dataset for those gaming candidate terms and look for the cond6-cond7 comparison metrics. I should also check whether there's a data audit file listing candidate overlaps, and see if the task is asking me to add that to notes/16 as a to-do item.
+dsh: reasoning:
+I'm noticing that the cond7_final.md file uses a calculation based on gain differences to derive what it calls the "照抄份额" or copying share, but the task indicates this "复制比例" metric isn't directly usable from the cond6-cond7 comparison. The problem is that the two conditions differ in multiple ways beyond just the presence of candidate strings.
+
+Now I need to verify the bomb and tank semantics in the dataset. Looking at the cand_gaming field for bomb (下包点) versus the everyday meaning (炸弹), and tank (肉盾位 versus 坦克), there's an overlap I need to inspect more carefully. The task mentions "候选 bomb=下包点 和 tank 候选重叠列入待人工审核" — suggesting these two gaming candidates might have semantic overlap that needs manual review rather than automatic gold changes. Let me check the raw terms file for overlap with the everyday candidate.
+dsh: reasoning:
+I'm noticing that the `bomb` candidate in the gaming context maps to "下包点" which is a site designation, while `plant` uses "下包" as the action of planting the bomb—these overlap semantically since both refer to bomb planting. I need to check what the `plant` entry's everyday candidate is to fully understand the overlap. Also, `tank`'s gaming candidate is "肉盾位" but in casual Chinese gaming language it's also commonly called "坦克".
+
+The raw file shows `gaming_zh` as "肉盾抗伤位" which differs from the dataset's "肉盾位". The real concern is that `bomb`'s gaming translation "下包点" (plant site) conflicts with `plant`'s "下包" (to plant), and `tank` might have overlap with the everyday meaning "坦克" since Chinese gamers use that term in both contexts. Let me pull up the `plant` dataset records to see how this plays out.
+dsh: reasoning:
+I'm finding several semantic conflicts in the bomb-related terms. The Chinese gaming terms for "plant" and "bomb" both relate to bomb defusal scenarios, with "下包" meaning the action of planting and "下包点" referring to the specific bomb site. There's also overlap between "tank" and "tanker" where one refers to the tank role itself and the other to a tank position or role.
+
+The critical issue is that the pair analysis is comparing margin_readout values based on the first token of each candidate. When two candidates start with the same character—like "下包" and "下包点" both beginning with "下"—their first tokens would be identical, which would invalidate the margin_readout calculation. Since these terms appear in different rows, the cross-term contamination happens when comparing conditions or models. I need to check whether the first_token_usable flag was properly validated before computing the margin_readout values for these specific term pairs. I need to verify whether bomb and plant actually have identical first tokens for their candidates, which would make the metrics unusable, and then add a note about this to the report's audit section rather than just the learning guide.
+dsh: reasoning:
+I found the issue—`tanker`'s gaming candidate starts with the same token ID as `tank`'s everyday candidate, which means `tanker`'s margin readout is corrupted by the tokenizer merging "坦克" into a single token. So `tank`'s first token for "坦克" is 108961, and `tanker`'s first token for "坦克位" is also 108961 — they collide. That means "坦克" is tokenized as a single unit, not split. So `bomb`'s gaming candidate "下包点" and its everyday candidate "炸弹" are fine, but `plant`'s gaming "下包" shares the same first token 16872 with `bomb`'s gaming. The real issue is this token overlap across terms — their margin readouts aren't independent when comparing them.
+
+I'm checking the candidate overlaps more systematically now. Beyond bomb/plant and tank/tanker, I'm finding several other pairs: aggro/threat both map to 仇恨值, anchor/hold both to 守点, banner/pool both to 卡池, cover/screen both to 掩护, creep/minion both to 小兵, grunt/trash both to 杂兵, harass/sink both to 消耗, and lag/ping both to 延迟. I need to verify if there are any cases where a gaming candidate exactly matches an everyday candidate across different terms.
+
+The task specifically highlights the bomb and tank overlaps as needing manual review, but I should run a comprehensive token-level audit to catch cross-term first-token collisions in the gaming candidates and document all of them properly. I'll write a reusable audit script that checks freegen key coverage and dataset labels, then run it to generate the initial report.
+dsh: reasoning:
+Looking at the free generation coverage, I've got six files with varying completion levels—most at 1653 lines, though one is at 300—and the key insight is that only one file has missing keys, making the handoff command immediately runnable to continue that work. The historical data appears to come from an older system.
+
+Now I'm seeing the cross-term token overlaps: 25 groups where candidates share first tokens, including the tank/tanker pair and others like bomb/plant that share longer prefixes without identical first tokens. The report should focus on the bomb and tank overlaps for manual review, and I'll include the full overlap audit as supporting evidence. The free generation accuracy question is moot since the literal labels are exact matches, with more than half falling into the needs_review category—which I should note in the report. Next I need to tackle the code fixes: updating the word-level classification, adjusting term positioning in the extraction, cleaning up the CPU weight and holder code, fixing documentation, and checking the other scripts.
+dsh: reasoning:
+I need to extend the test cases to verify the `--generate` classification fix and add a test that ensures `02_extract_big` outputs `term_end` without the term position field. Let me start by running the existing tests to establish a baseline, then I'll make the necessary fixes starting with the classification logic in `16_wordlevel.py`.
+
+For the `--generate` section, I'm replacing the substring logic with a proper literal classification that returns the label, evaluation version, normalized first line, and whether there are extra lines. This will let me determine which candidate matches—gaming, everyday, both, or neither—while also flagging cases that need semantic review. I also need to update the summary table to clarify that these are literal-match counts, not accuracy metrics, and add a section for cases requiring manual review.
+
+Writing the generate block... Now I'm replacing the summary section with a table that reports literal matches for exact, ambiguous, and needs-review cases separately.  I'm calculating the rates for each condition and printing them with appropriate labels, making sure the denominator includes all generated rows and accounting for cases where no label matched. I'm also noting that the earlier docstring about the greedy generation criterion should clarify it's a literal match, not translation accuracy, and updating the header line accordingly.
+
+For the `02_extract_big.py` file, I need to remove the `term_pos` key from the output since it's undefined and confusing—it was meant to hold the term's end position but the naming was inconsistent. The `term_start` and `term_end` fields are what downstream code actually uses.
+
+For `04_patch_hf.py`, I'm deleting the unused `W_U`, `nw`, and `eps` variables along with the empty `holder` dictionary that's no longer needed in the capture function. I should also run a static check across all scripts to catch any other unused weight copies that might be consuming memory unnecessarily.
+
+I need to verify the remaining files—`02_extract_instruct.py`, `02_extract_instruct_big.py`, and `19_cond7_analysis.py`—for any misleading phrases in their documentation, and then scan the broader codebase for those same problematic terms like "知道但没调用" and "复制贡献" to clean them up consistently.
+dsh: reasoning:
+All 16 tests are passing. Looking at the instruct scripts, I notice they already have the correct framing about not subtracting absolute numbers between base and instruct due to differing models and formats. However, there's a subtle issue — the docstring in 02_extract_instruct.py claims the prompt text and few-shot examples are unchanged across six conditions, but the actual code uses `instruct_chat_v2_frozen` with the `chat_prompt` field and `instruct_prompt_from_record`, which may have modified the prompt.
+
+Now I'm checking the implementation details in 02_extract_instruct.py to see how the prompt is actually constructed from the record and verifying that the docstring's description matches what's happening in the code.
+
+I need to grep for specific phrases like "同格式" across all the scripts to identify any unsupported claims about base and instruct scripts having identical formats. I've already found relevant occurrences in 00_download_modelscope.py and prompts.py that seem fine as-is, and I'm seeing that 02_extract_instruct.py's claim about prompt text, few-shot examples, and the six conditions being unchanged needs verification. I should also check how 16_wordlevel.py frames the "知道但没调用" reference — the task notes say this characterization isn't supported by evidence for that ratio.
+dsh: reasoning:
+The instruct prompt format differs from the base version, so the header documentation for 02_extract_instruct.py is outdated and needs updating to reflect the actual chat template used in the code.
+
+Writing the corrected header... I'm reviewing the summary table output in cond7_final.md and noting that the "照抄份额" label is misleading since the difference between condition 6 and condition 7 could reflect paraphrase strength rather than pure copying. The key caveat is that condition 7 only excludes the full candidate string but may still contain the first token being measured, so it's not a clean exclusion of lexical hints. Now I need to check the codebase for other unsupported claims — specifically looking for the phrases about "knowing but not invoking," "copying contributions," and format differences between base and instruct scripts.
+dsh: reasoning:
+I'm looking at specific claims in the script files that need verification or correction, particularly in `16_wordlevel.py` where I need to clarify what the ratio actually represents—it's about how the measurement convention affects the inference results, not a capability claim.
+
+The task also asks me to clean up unsupported phrasing like "knowing but not invoking," "copy contributions," and "base/instruct same format" from the scripts and documentation. I found one instance of "照抄" (paraphrasing/copying) in `19_cond7_analysis.py` at line 9, and I'm also checking `terms_clean.py` and `terms.py` for similar overstated claims about what the cond6 model can or cannot distinguish.
+
+I'm going through `19_cond7_analysis.py` more carefully to replace the misleading "照抄份额" (copying share) label with more accurate language about what the differences actually represent—that they're not directly attributable to a single factor since both conditions differ in multiple ways like wording and information content. I'm also verifying that the summary print statements already use the correct caveats about what these metrics do and don't measure.
+
+Now I'm ready to start implementing the fixes, beginning with `16_wordlevel.py` to remove the problematic claim and add a brief caveat to the header.
+
+Updating docstring... I need to update the judge logic for the `--generate` flag to use classify_literal, and then review the summary table and docstrings across the other scripts to ensure consistency with this change.
+dsh: reasoning:
+I need to add the import for `classify_literal` and `LABELS` to `16_wordlevel.py`, so I'm checking the current imports around lines 59-62 to see where they fit.
+dsh: reasoning:
+I need to verify that `02_extract_big.py` has the correct `term_pos` header documentation by checking the file against the HF output, and I should also validate that my edits didn't create any syntax errors. Additionally, I'm reconsidering the `margin_term` semantics in `02_extract_big.py` — the hook captures the layer output at position `span[1]`, and it looks like the logits at that position are being used by `margin_term`.
+
+Now I'm checking the `capture` function in `04_patch_hf.py` to confirm that `holder` was indeed removed, then I'll run a syntax check.
+dsh: reasoning:
+Those remaining `holder` references are from `capture_hidden` which legitimately uses them, so that's correct. Now I need to handle the documentation updates in the instruct scripts—the `02_extract_instruct.py` design docstring needs correcting.
+
+The issue is that it claims prompt text, few-shot examples, and six conditions are unchanged, but the actual code uses `prompts.build_prompt_instruct` through `instruct_prompt_from_record`, so that's not accurate. I'm going to fix that. I also need to update the `19_cond7_analysis.py` docstring and table 4 heading.
+dsh: reasoning:
+The big instruct header is already correct—it says the model and prompt format both changed, so absolute numbers can't be subtracted. That's accurate. But I need to verify it's actually using `instruct_prompt_from_record` and not the raw prompt. Let me check the code to make sure it's properly reconstructing the chat prompt instead of just reusing what came from the dataset.
+dsh: reasoning:
+Now I'm adding tests to verify the new word-level generation matching behavior, specifically that exact candidate matches are recognized, and that classifier logic correctly rejects substring matches. I need to find a way to test the classification function without loading an actual model, so I'm considering whether to extract the judgment logic into a separate testable function or test the classifier directly—though that would only validate the old behavior.
+
+The real validation will come from actually running the model rather than unit tests, so I'm focusing on making the test meaningful by asserting that the old substring-based rule was genuinely unsound. I'll add a test in `AnalysisTests` that documents the bug and verifies the fix, then also test the `summarize`/`--generate` label counting path if it's reasonably testable. I also need to check whether the new `gen_pick` field semantics break any existing analysis scripts that read `wordlevel_*.jsonl` files, particularly `17_wordlevel_summary.py`.
+dsh: reasoning:
+So `17_wordlevel_summary.py` recomputes its own `judge()` function from the raw `gen` text rather than relying on the stored `gen_pick` values, which means my changes to `gen_pick` won't break the existing analysis. But now there's a potential issue: if `17` calls `judge()` and checks the first line against candidates, it might now disagree with the stored `literal_label` from `_evaluation`, since that uses different normalization rules like NFKC and punctuation stripping.
+
+The real problem is that `17`'s judge is too permissive—it counts prefix matches and character overlap as hits, which violates the conservative literal-v2 doctrine and reintroduces the false-positive problem. I need to either update `17` to use `classify_literal` where available, or at minimum add a caveat that `17`'s "强/宽" counts are heuristic and not the new literal-v2 standard. Since new outputs now carry `literal_label`, I can add a column showing the conservative count whenever that field exists, keeping the old heuristic as a separate labeled section for historical comparison. I should also check whether `04_patch.py`, `06_patch_analysis.py`, and `22_freegen_summary.py` have similar issues with string-based judging.
+dsh: reasoning:
+I need to update the `17_wordlevel_summary.py` file to use literal-v2 labels when available, adding a conservative table while keeping the old heuristic approach separately. The simplest approach is to compute the conservative counts based on the `literal_label` field in the row — if it exists, I'll add the counts to table 2 alongside the existing output.
+
+I'm adding a new section that displays literal-v2 statistics by condition, showing the proportion of exact gaming and everyday candidates, ambiguous cases, and items needing review. This section only appears when literal-v2 data is present, ensuring backward compatibility with older outputs.
+
+I also need to clarify that the existing table 2 was a broader heuristic used in historical analysis, while this new column becomes the standard for newly scored outputs. Additionally, the patching summary reference looks fine as-is. Next I'll update the 17 section and then check the `_evaluation` import path to ensure the module resolution works correctly.
+
+Once those edits are done, I'll prepare smoke tests using frozen records from the original data—selecting 2-3 terms per condition to keep runs manageable while still covering the essential code paths. Continuing with the smoke test plan — for the term-wordlevel model I'll use the `--generate` flag with a small subset of terms (3-4 terms, 2-3 conditions), and for the HF patching I need to verify the layer count for Qwen2.5-0.5B (should be 24 layers) so I test layers 0, 20, and 23 as specified. Then I need to gather the evidence: final layer reconstruction error, actual logs and exit codes, differences between HF and big outputs under identical settings, and self-patch near-zero validation.
+
+For the HF vs big comparison, I'll run both extractors on the same 4 records with the same dtype (float32 for accuracy) to ensure the margins are directly comparable — the goal is to verify the measurements agree and that the term_end fix is working correctly. I'll run the extractors with float32 to keep memory usage low and maintain numerical consistency, then verify the last-layer hidden-state reconstruction error.
+
+For the self-patch near-zero check, I need to measure how much the model's output changes when I inject the original vector back at the same layer. I'll create a dedicated measurement in the smoke directory using the actual model to capture the base logits and the patched logits, then compute the displacement to confirm it stays within the 0.05 threshold. For the random control, I'll use the first element from the candidate list when `limit` is smaller than the full set, ensuring the donor term isn't the same as the target. With `--limit 2` on the alphabetically sorted terms, I get "ace" and "aggro" as my test pair, and the donor for "ace" will be "aggro" — perfect for validating that the term source, random delta, and donor delta vectors all maintain the same displacement length as the original shift.
+
+Now I need to verify whether "ace" or "aggro" are filtered out by the first-token usability checks, then test whether `--limit` truncates the terms list before or after the filtering. I'll run a dry test with `--limit 2` and a new tag to confirm there are no errors and check the batch files, but first I should make sure `--layers 0,20,23` is valid — with n_layers=24, the valid range is 0-23, so that checks out. For the smoke test, I'll run it on 2 terms with 8 term conditions plus cond7 to keep things minimal.
+
+For the extraction smoke tests, I'm considering whether to use `--limit 3` across the first three records or filter to specific terms like "ace" with a few conditions (cond1_default, cond2_gaming, cond7_glossary_clean). The easiest approach is `--limit 3` on the dataset's first three records, though that means the run_guard will store records_sha256 over those 3 records — that's fine.
+
+Now I'm thinking through the dtype situation: I'll use float32 for both the HF and big extractors to ensure comparability between them. The memory footprint for a 0.5B model in float32 is around 2GB, which is manageable. I need to verify that the HF extractor supports the float32 flag and check its defaults.
+
+Before running the smoke tests, I'm going to update item 17.
+dsh: reasoning:
+I'm adding a couple of tests to validate the word-level generate fix and the term_end logic, capturing the specific bug where substring containment caused false positives—like "药水" matching inside "不是药水"—which the exact match classification now prevents.
+
+For the vocabulary check, I need to assert at the source level that the old substring pattern is gone and the word-level script references the literal classifier, then verify that any code writing `term_pos` through the big extractor writes `term_end` instead—this guards against the misalignment we fixed.
+
+I should also add a runtime test for the `--generate` field shape using a Python assertion that checks if the actual run produced `gen_pick` with a valid literal label from the defined set, rather than trying to mock the heavy model dependencies.
+
+Writing test code...
+dsh: reasoning:
+I'm realizing I accidentally duplicated the test content instead of replacing the original block—I appended after the tail of `test_item_arithmetic_real_fixture` and then re-inserted the full method, which means the original method is still there and I've now created redundant code that needs to be cleaned up.
+dsh: reasoning:
+The test file is clean with no accidental duplication, and line 113 wraps up the fixture test while the new test class starts fresh at line 116. The `test_big_extractor_reports_term_end_not_term_pos` test is checking that "term_pos=" doesn't appear in 02_extract_big.py, which holds up since I removed that code. Now I'm running the tests to verify everything passes.
+dsh: reasoning:
+All tests are passing, so I'm moving on to the real model smoke tests. The challenge is that the scripts write outputs to fixed directories, but I need to keep everything organized in a subdirectory under `results/repair_20260917/dsh001`. Since modifying the output path logic would be complicated, I'll let the scripts write to their standard locations and then copy the results afterward.
+
+Actually, the more practical approach is to use new tags to avoid overwriting existing artifacts, then simulate the final layout by organizing files into subdirectories under `dsh001` and creating a manifest that points to both the original locations and the copies. This keeps the existing scripts untouched while maintaining clear evidence organization.
+
+Now I'm mapping out the smoke tests: extractor tests with the 0.5B model on a few records using float32 precision for comparability, then comparing outputs between HF and big extractors to verify they handle normalization and margin calculations consistently.
+
+For the word-level test, I'll run with generate mode and a small subset to check the literal labels. The patching test uses the required layer config, but I need to verify the layer count from the model config and confirm the first couple of term pairs are usable before running. I'll add an `--out-dir` argument to `16_wordlevel.py` so I can write smoke test results to `results/repair_20260917/dsh001/smoke/` instead of cluttering the analysis directory. Since this is a new feature for organizing artifacts, it's low-risk and keeps the workspace cleaner. I'll update the OUTDIR path construction to use this new argument and make sure the parent directory gets created automatically.
+
+Now I need to check whether these smoke test scripts also write `.run.json` and `.lock` files to the same output path, and then verify the module imports work correctly when called this way. Let me look at the header and main function of `02_extract_hf.py` to see how it handles the dtype parameter and whether it supports `--force` for resuming partial runs.
+
+Actually, I should just verify that all four extractors accept `--limit`, `--dtype float32`, and `--tag` parameters. They all do. The key thing is that `02_extract_hf.py` writes a `<tag>_meta.json` file alongside the output, so I'll capture that. Since the task specifies using a few frozen records from the original data, `--limit 4` will work — for `02_extract_hf.py`, the limit applies before the run guard, which is fine. Let me add `--out-dir` to `16_wordlevel.py` and run the smoke tests sequentially.
+
+I've confirmed there's no parallel model loading risk since the download process is just network and disk I/O, not loading models into memory. The plan is to write a small test script that runs the extractors on a few records and captures the final layer reconstruction error.
+
+For the reconstruction check, `check_lens_logits` already asserts that the lens reconstruction matches the final logits within tolerance, so if the test runs successfully, that's direct evidence the final-layer normalized representation is properly reconstructed from the block output. The function raises on mismatch, so a passing run means the error is within acceptable bounds. Let me examine what tolerance it uses.
+dsh: reasoning:
+The `check_lens_logits` function returns the max absolute error but the result isn't being captured or logged in `02_extract_big.py` — the call happens but the return value gets discarded, so there's no recorded evidence of the reconstruction error for the final layer.
+
+I need to modify the code to capture this error value and include it in each row of the output, then print a summary line showing the maximum error across all rows. I'll also update the assertion to fail if the error exceeds the tolerance for the given dtype, and add this same measurement to `02_extract_hf.py` since it likely already has a self-check. This directly satisfies the requirement for evidence of final-layer reconstruction error.
+dsh: reasoning:
+I'm noticing that `02_extract_hf.py` performs the self-check on the first record only and logs the maximum difference, while `02_extract_big.py` runs the check for every unit but doesn't capture the output—which is a missed opportunity for per-row quality assurance.
+
+I'll modify `02_extract_big.py` to store the lens error for each unit in the row data and track the maximum across all units, then print a summary line at the end. I'm restructuring the analyze function to return the error value, adding a `lens_error` field to each row, and maintaining a running maximum to report at completion.
+dsh: reasoning:
+The config layers check out—layer 23 is the last valid layer since there are 24 total. Running the extraction on 4 records with float32 precision should be quick on this model size. I need to verify that the Hugging Face extractor accepts the `--dtype float32` flag and check if it supports `--out-dir`.
+dsh: reasoning:
+I'm setting up the smoke test configurations for the extractors with float32 precision and comparing the outputs between the Hugging Face and big implementations, which should produce nearly identical results for the same prompts.
+
+For the big extractor, I need to use the `--layers-for-lens` flag to ensure the layer indices and curve calculations match what the HF version produces, so I'll check what layer range the HF extractor uses by default.
+dsh: reasoning:
+For `02_extract_hf.py`, the layer indices are 1 through n_layers inclusive, giving 24 layers. I can pass `--layers-for-lens` to the big extractor with the full range "1,2,...,24" to match, but that's a long argument. Since the default for the big extractor is `range(1, n_layers+1, 2) + [n_layers]`, I'll need to specify it explicitly to get all layers.
+
+The key requirement is making sure both HF and big paths are consistent across the fields I plan to compare — mainly `margin_readout` and `term_end`, plus `decode_top1` for behavior comparison. For `margin_by_layer`, I'll explicitly pass all 24 layers to the big script so both paths have the same lens curve data. On a small model this is fine since the hooks per layer add minimal overhead.
+
+Now I'm setting up the smoke test with the `dsh001_smoke_*` tag prefix and building a runner script to execute the tests in sequence with logging.
+
+I need to handle file paths carefully — the HF scripts write to `results/baseline/` with the tag, the HF patching writes to `results/patching/`, and the word-level writes to `results/analysis/`. I can add an `--out-dir` option to the word-level script for flexibility, pointing it to a smoke_test subdirectory instead.
+
+Now I'm planning the smoke test runs: four extractor tests (two with the 0.5B model, two with the 0.5B-Instruct), two word-level generation tests, and a single patching run with the 0.5B model using specific layers and a limited dataset. I'll run these sequentially with logging and capture any differences between the HF and big model outputs.
+
+Writing the runner script...
+
+I'm checking whether `--limit 4` gives me a good mix of conditions. The dataset is sorted by term first, then condition, so the first 4 rows would all be the same term with different conditions. The first term alphabetically is "ace", so I'd get cond0–cond3 for that term. To get better coverage across multiple terms, I could use a filtered dataset file instead, but that would change the records_sha256 hash and make the run identity differ from the main dataset.
+
+Better approach: use `--limit 8` to get two full terms ("ace" and "aggro"), each with all 8 conditions. That gives me cond0–cond7 coverage and directly tests the cond7 branch, which matches the task requirement to include the cond7 path. Two terms with 8 conditions each means 16 units for the extraction test, and 16 units for each wordlevel generate test. For patching, I'll set `--limit 2` for two terms. This is still much less than a full run, so it should be fine. Let me verify the first eight rows.
+dsh: reasoning:
+With a limit of 8 records, I'm working with a single term "ace" across all 8 conditions, including cond7—that's sufficient for a smoke test. I'm checking whether "ace" passes the term-guard filter (it does, since it's not in EXCLUDE) and verifying that the first_token usability check works correctly: "ace" has distinct first tokens for its everyday and gaming Chinese candidates.
+
+Now I'm setting up the model guard for the patching script. The script filters terms to only those with valid TGT and SRC conditions, so "ace" and "aggro" should both work. But there's a constraint: the first_token usability check at line 77-81 requires the Chinese candidates to have different first tokens, and "aggro" fails this because both its everyday and gaming candidates start with the same token (仇恨). That means only "ace" qualifies, leaving me with just one term when I need at least two to establish cross-term control. I need to pick a different second term—something like "anchor" or "banner" that passes the usability filter. Let me search through the dataset to find two terms that both have distinct first tokens for their control and target conditions. Now I'm verifying that "ace" appears before "aggro" in the record order so I can test whether patching works when the first term in the sorted terms list is donor-filtered, which would expose a potential edge case where the donor wraps around to itself.  I'll construct a test dataset that includes bomb and tank as terms to also cover those manual-review overlapping cases, then run the smoke test with limit=2 to confirm everything works correctly. I'll create the smoke dataset by extracting rows for terms "ace", "anchor", "bomb", and "tank" from the base dataset, then run the patching test with `--limit 2` to compare HF and big model outputs on the ace/anchor subset, plus the wordlevel and generate tests.
+dsh: reasoning:
+I'm starting with the HF vs big extraction comparison on the full dataset using the 0.5B model with float32 precision, keeping it to 8 records with all conditions including cond7 to test the splitting logic. Setting up the command with the large model.
+
+Now I need to verify the memory behavior — 0.5B in float32 uses about 2GB, which should be fine, and the water mark settings look good (0.85/0.7 for big, 0.6/0.4 for HF). I'll start with the HF extractor since it's faster, then run the big one, and finally write a comparison script to check the differences between them across all key metrics like margin_readout, term_end, prompt_len, and the per-layer margins.
+dsh: reasoning:
+The HF extractor is working well with a max error of 1.7e-05, and loaded all 290 weight shards successfully. Now I'm running the big extractor to handle the same dataset with a 24-layer strategy.
+dsh: reasoning:
+The reconstruction error is consistent across both runs at 1.72e-05 per unit, so now I'm writing a comparison script to analyze the outputs across all fields—checking margins, tokenization differences, and layer-by-layer metrics. This script will be reusable for generating evidence reports on any smoke test tags.
+dsh: reasoning:
+The comparison shows perfect alignment across margin_readout, margin_term, readout_pos, and term_start with zero absolute differences, and the layer curves match to within floating-point precision. The term_end field is missing from the HF extractor output entirely, which I need to address. I should initialize `lens_error = None` inside the `forward` function in `02_extract_hf.py` to record the self-check error in each row, which will give me a direct comparison of the final-layer reconstruction error between both scripts across all units. This is a minimal, useful change that mirrors what I did for `02_extract_big.py`. Let me apply that fix now.
+dsh: reasoning:
+I'm realizing that `term_pos` in the row dict is actually redundant — it's storing the term's end position but naming it as a generic position, which creates ambiguity about what it represents. The HF extractor's docstring at line 231 clarifies that it returns (first_token, last_token), so `term_pos` = last token, but this naming is confusing and could lead to the same inconsistency issue we're trying to prevent.
+
+Before making changes, I should check which analysis scripts actually depend on `term_pos` to understand the impact — it looks like only demo and layer scripts use it, so it should be safe to remove from the HF extractor and keep just `term_start` and `term_end`. The legacy baseline results from `02_extract.py` will still have it, but those are frozen artifacts anyway. Let me search the analysis scripts to confirm nothing critical breaks.
+dsh: reasoning:
+I need to clean up leftover artifacts from previous runs—deleting the old output files and their associated run and lock files—so I can re-run both extraction processes with the new schema. Then I'll re-run the HF extraction with float32 precision on the limited dataset and compare the results.
+dsh: reasoning:
+The validation checks are passing perfectly across all metrics—the outputs match exactly, the reconstruction error is consistent at 1.72e-05 for both approaches, and the term positions and readout positions are validating correctly. Now I need to run the instruct variants to complete the analysis.
+
+I'm setting up the smoke test for the instruct models using the same dataset and parameters, then I'll verify the layer-23 normalized reconstruction matches what the test expects. Let me execute the instruct runs and check the output schema.
+dsh: reasoning:
+The instruct outputs are properly formatted with the expected fields. Now I'm running the wordlevel smoke test with the `--generate` flag using the 0.5B model and 8 records, configuring the output directory to `results/repair_20260917/dsh001/smoke/wordlevel` and a tag for this run. I need to include `--limit 8` to limit the dataset to the first 8 records. The `word_logp_norm` calculation uses the continuation IDs from the prompt plus candidate to get the term tokens, which should be fine.
+
+I'm checking the file paths: the output goes to `results/repair_20260917/dsh001/smoke/wordlevel/wordlevel_dsh001_smoke_wordlevel.jsonl` with a corresponding `.run.json` and `.lock` file. Let me execute this.
+dsh: reasoning:
+The wordlevel smoke test is passing with the new literal-label table, so now I'm checking the produced rows to verify the `gen_pick` annotation matches a valid literal label and comparing it against the old rule's decisions to identify where they diverge.
+dsh: reasoning:
+The comparison shows that most differences between the old string-substring approach and the new classification method are just naming conventions—one uses "miss" while the other distinguishes between "no_chinese" and "needs_review"—but there's one genuine semantic correction: "射中" (meaning "hit the target") should actually be classified as "needs_review" rather than "miss" since it's a semantically relevant translation that warrants closer inspection.
+
+Now I'm running the patching experiment with the smaller 0.5B model across layers 0, 20, and 23 with a batch size of 8, but I'm noticing a potential performance concern—the patching script captures hidden states multiple times per layer for each term, which with 31 terms and 3 layers could add up to around 400 forward passes, though each one on a 96-token prompt should be fast enough that the total runtime stays reasonable. Continuing with the donor term setup — `terms[0]` is "ace" and its donor maps to "anchor", so the donor prompt is valid. I'm concerned about the self-patch check at line 237: when `term_self` mode runs, it should produce nearly identical output since the vector equals the original, but there's a subtlety — the `capture()` function applies the vector in the hook with a dtype cast, and while `original` is a clone of the activation with the same dtype, converting the float32 vector from `control_vectors` back to bfloat16 or float32 should still match exactly. The random generator gets reset per term and layer, which is fine. Now I'll run it.
+dsh: reasoning:
+The patching validation is working as expected—self-transplant shows zero shift, the layer 23 data is correctly filtered out, and the distance-based metrics are tracking properly. Now I'm running the control-vector distance verification using the multi-term approach.
+
+I need to test whether the actual run satisfies the physical constraints: that the distance shifts for the three transformed conditions (source, random, donor) are equivalent, and that self-transplant produces negligible shifts. Let me parse the JSONL output to quantify these relationships.
+dsh: reasoning:
+All the patching checks are passing—self-patch shifts are zero, displacement lengths match within tolerance, and the final layer is correctly marked as unusable. I'm noticing that layer 23 shows full recovery for both the source term and donor in the ace case, though I should keep in mind that the "recovery" metric is just descriptive.
+
+The data from these smoke tests needs to carry explicit caveats since they're from a different model and dataset than the historical results—they're only measuring the same instrument, not validating the legacy findings. I'm also noticing the term_zero entries show full shift at layer 23 because margin becomes exactly zero, which is the expected destructive control behavior. One more thing to check: the smoke test results are currently sitting in the main results/patching directory, so I should consider whether they should be moved to the isolated `results/repair_20260917/dsh001/` subdirectory instead.
+
+Looking at the task requirements, all outputs should use a fresh tag, and products go under `results/repair_20260917/dsh001` in a new subdirectory. So I'll create the proper subdirectory structure for the smoke test outputs and all evidence, then copy the artifacts from the generated directories into the manifest. After that, I need to verify the original data hasn't changed by computing checksums against the known values from the audit. I need to check when the last update to the 1.5B-instruct file happened relative to when the handoff was written, and also verify there are no running freegen processes that might be writing to these files. Looking at the modification timestamps and comparing against the audit results should give me a clear picture of whether the data is stable. I'll start by checking the actual file modification times to understand the current state, then compute the hash. There's also a process lock file from an earlier run that might still be active, so I need to verify whether those dependencies are still present or if the tool is stuck.
+
+Now I'm planning the documentation updates: rehashing the data, dataset, and results files to confirm the original hashes are unchanged, then extracting the content that needs to go into the HANDOFF documentation and the new notes file.
+
+I also need to investigate the bomb and plant lexical overlap issue — the gaming candidate for bomb (下包点) shares a morpheme with plant (下包), and there's an ambiguity in how the everyday and gaming readings relate. Let me examine the first-token distribution and candidate definitions across both terms to understand the semantic collision, then add this to the manual review queue without modifying the gold standard.
+dsh: reasoning:
+I need to update notes/15 with a correction header right after the title, and fix the problematic text in sections 1.2 and 4. The header needs to explicitly state that the old "准确率" from free generation and the "复制比例" from cond6-cond7 aren't directly usable as-is, while preserving the historical content marked as such. I'm starting by restructuring the note to lead with this correction upfront.
+
+Now I'm looking at the specific corrections needed: the "照抄" (copying) attribution in section 4 needs reframing as a between-condition difference that can't be attributed to a single factor, and I need to note that cond7 may still contain the measured first token. I should also add a caveat about the AI-assisted review process—clarifying that this wasn't independent human blind review but rather AI-assisted analysis.
+dsh: reasoning:
+I'm identifying specific corrections needed in the README—particularly the status table row that needs updating to reflect the current 1653-line count instead of the outdated "in progress" status, and I need to flag that these numbers are from the older four-category approach.
+
+The critical issue is that the "准确率" (accuracy) figures are actually conservative literal matches, not semantic accuracy—there's a substantial "待复核" (needs review) category that was likely counted as errors. I should add a short note directly under that table rather than trying to retrofit a full correction.
+
+The second major issue is the claiming structure around "知道但没调用" (knowing but not invoking)—the entire framework in sections 71-87 is unsupported by the actual evidence, and the task explicitly requires removing these unsupported claims. I need to add a correction block after the table that clearly states what can and cannot be claimed from the behavioral data. The glossary is helping, but I can't attribute that gain specifically to "not copying" since the two conditions differ in multiple ways. I should add a short correction line to the summary table pointing back to the detailed notes. I also need to check how the freegen results are framed in the Chinese summary to make sure the accuracy claims are consistent across documents.
+
+Now I'm drafting the "notes/16-修复与学习指南" file with the required examples: showing that "水壶" and "药水" are character-overlapping but semantically different, explaining why averaging 4 and 6 gives 5 rather than 2.5 (likely a token-count bug where only the last token's probability was being divided), and clarifying that when two factors change together, you can't attribute the effect to just one of them.
+
+I'm also flagging the candidate overlap between "bomb=下包点" and "tank's 肉盾位" for manual review without changing the gold standard.
+
+Now I need to update the handoff documentation with the current state—archiving the old version first, then noting that the free generation task is nearly complete (only 300 of 1653 items remain, with the continuation command ready), that we now have a summary script, and that the accuracy and copying metrics are no longer directly usable. Then I'll write the report file with the complete file list and evidence. I'm documenting the exact commands and their exit codes, tracking what's been completed versus what failed or was skipped, and noting the recommendations for the next iteration. I also need to save a unified diff of the changes by comparing the backup directory against the current state, then hash all the documents before and after editing to provide clear evidence that the original data remains unchanged.
+dsh: reasoning:
+I'm organizing the copied artifacts into the designated subdirectory and preparing a manifest, then moving the smoke test outputs with their run and lock files into the appropriate results folder. I need to handle the run manifest identity carefully when copying artifacts. The manifest's `identity.model_path` and source hashes point to the original script files, which changed after commits, so I'll document both the original path and a sha256 checksum of the copied file to maintain traceability. Now I'll create a small script that copies files and generates the manifest JSON automatically.
+dsh: reasoning:
+I'm going to write a Python script that consolidates all the consistency checks for the smoke test results—including the HF versus big comparison, instruct pair comparison, and the wordlevel and patching checks—then produce a single JSON summary file.
+
+Writing verification script... For the instruct comparison, the `margin_term` field will be null in both versions, so it won't reveal the actual dimensionality issues that might exist between the regular and big variants. I should patch the instruct extractors to compute `margin_term` properly so they catch the same kind of bugs. Let me update `02_extract_instruct.py` and `02_extract_instruct_big.py` to use the span for this calculation so both paths can be validated comparably, then re-run those instruct smoke tests with a fresh tag and delete the old ones.
+dsh: reasoning:
+I'm realizing there's an issue with how `find_term_span` is being called on the chat prompt directly—it tokenizes without the template but then searches the stripped string, which might not align properly with the actual tokenized input when the chat template wraps it.
+
+The real bug is that the term span indices are computed from tokenizing just `chat_prompt`, so they don't account for the template tokens added at the beginning (like `<|im_start|>user\n`). This means `span[1]` in row data is relative to the inner prompt, not the full tokenized sequence—it's a latent bug that doesn't affect current analysis since `margin_term` is None, but it'll cause problems if I compute `margin_term` from it now.
+
+The proper fix is to locate the term within the chat-templated sequence itself by decoding what the template adds before and after the content, then offsetting the span accordingly.
+dsh: reasoning:
+I see that `apply_chat_template` returns an Encoding object with an `input_ids` attribute, so I need to access it properly instead of treating the whole thing as a list. Let me adjust my approach.
+dsh: reasoning:
+The chat template adds a 24-token prefix and 5-token suffix, so I can locate the term's position in the full sequence by finding its offset in the inner IDs and adding 24. I'm now updating both the standard and big instruction extractors to properly compute the term span in the chat-tokenized sequence and calculate the margin from the last term token, which will make their outputs comparable to each other and to the base extractors.
+
+For the implementation, I'll add a helper function that finds the prefix length by tokenizing the inner sequence and searching for it in the full tokenized output, then apply this consistently across both scripts. I need to handle the case where the term span might be missing or candidate tokens are unavailable, and I should also record `margin_term`, `term_start`, `term_end`, and `prompt_len` aligned with the full chat-tokenized sequence.
+dsh: reasoning:
+I need to re-run the instruct smoke tests with those tags after removing them, then compare the results—but I've hit a snag because I already copied the artifacts to the dsh001 directory, so I'll need to refresh those copies once the runs complete.
+dsh: reasoning:
+The instruct outputs now have matching margin_term values with zero differences, and term_end is valid across both implementations. Next I'm updating the artifact copies in dsh001 and regenerating the checksums file to keep everything in sync.
+dsh: reasoning:
+The instruct record's term position at index 116 makes sense—the prompt length is 125, the prefix is 24 tokens, and the inner term appears at 92 (accounting for the offset), so 92 + 24 = 116 checks out. Now I'm putting together a comprehensive evidence summary script that consolidates all the validation checks—patching controls, word-level label mismatches, HF versus big model comparisons, and the final-layer reconstruct results.
+
+Writing the verification script...
+dsh: reasoning:
+I need to update the documentation: archive the old HANDOFF to review/history/, add correction notes at the top of README and notes/15, and add a warning to cond7_final.md. I need to be careful here—the original cond7_final.md file is a frozen historical artifact, so I'll add the correction banner directly to it rather than creating a separate file. The banner will note that the "照抄份额" calculation isn't a pure causal measure since the two conditions differ in multiple ways, and that the differences in wording, length, and information density can't be isolated to just the presence of candidate words. I'm verifying the arithmetic for the copy share calculation — for instruct 7B, the difference between the two conditions is 12.33, which checks out. Now I'll draft the correction banner in Chinese, keeping it concise and factual.
+dsh: reasoning:
+I notice the README starts with a clarification about the status of the Chinese phrase "知道但没调用出来" (knowing but not invoking), which appears in line 6 as the project's core question — it's acceptable to state the research question this way, but I should be careful not to present it as a finding without the broader context.
+dsh: reasoning:
+Looking at the notes file, I can see there are placeholder markers in the content structure — specific sections with ⚠️ warnings and claims tables that need to be replaced with actual content. I'm also noting the formatting from the original file where certain lines were highlighted, and my earlier edits appear to have already updated some of these markers.
+
+Now I need to draft the learning guide with concrete examples. I'll structure it around four key cases: the kettle-versus-potion example showing how substring matching is unsound, the averaging error where token-level metrics distort values through denominator mistakes, the attribution problem where multiple condition changes prevent causal attribution, and a list of pending manual review items with specific candidate overlaps to check.
+
+I should also include a section on what was fixed this round and what still needs verification, while being explicit that AI-assisted review is different from independent human blind review. I'll keep the tone practical and illustrative for a beginner audience using high-school-level math analogies.
+
+Let me verify a few numbers to ground the examples: the literal-v2 judges for the 1.5B free generation show 879 needs_review cases out of 1653, with 76 no_chinese. The token-level metrics for ace's gaming item show raw scores of -12.36 and -10.35 normalized by 3 tokens giving -4.12 and -3.45, which demonstrates how the same underlying log-probabilities can yield different signs depending on token count—that's the core of the averaging pitfall.
+
+For the bomb/plant example, I can show that their gaming candidates share the first token and are semantically related (both about bomb-planting), so treating them as independent samples creates a hidden correlation that breaks the statistical assumptions. The honest approach is to flag these for manual review rather than silently modifying the gold standard.
+dsh: reasoning:
+I'm looking at a great example with the ace data — the raw log probabilities show the game meaning (一人团灭) actually has a higher total log probability at -4.42 compared to the everyday meaning (王牌) at -5.43, which would suggest the game meaning is favored. But when I normalize by the number of tokens, the everyday meaning jumps to -5.43 while the game meaning improves to -1.47, completely flipping the interpretation.
+
+This is the "4 and 6 averaging to 5" problem: the raw sums favor one answer, but normalizing by token count flips the decision. The real issue is that token counts themselves are an artifact of the tokenization scheme, not a property of the model's actual preference. So now I need to write a comprehensive guide that covers the three core examples, lists the items pending manual review, explains what was fixed versus what still needs new runs, and clarifies that this is AI-assisted review rather than independent human evaluation. I'll include the exact commands to reproduce everything.
+dsh: reasoning:
+I'm noting the discrepancy between the task's instruction to add the term overlap to the review list without changing the gold standard, and my fuller list of 9 overlaps—which is documented in the audit file anyway. Let me double-check my numbers on section 1.1 where I cited 650, 249, 879, and 64, totaling 1842, but that should be 1653 for the 1.5B free generation.
+
+Now I'm archiving the old HANDOFF.md to the history folder and writing the new version. The key updates are the real current state: freegen coverage is 1653 for five files with 14bi at 300, there's now a summary script available, the "准确率" and "复制比例" metrics aren't directly usable, and I'm noting the code fixes from this round with new audit scripts included.
+dsh: reasoning:
+I need to verify that `08_stats.py` doesn't require a `--tags` argument since my earlier test used it like that, then calculate the unified diff by comparing the backup directory against the current scripts, generate a change list, and document all the exact commands with their exit codes from this session.
+
+For the command log, I'll compile the exact commands I actually ran with their exit codes — all successful — starting with the unittest command that ran 20 tests. I'm looking at the smoke test outputs from the various model runs—the HF and big extractors both completed successfully with their respective outputs, and the wordlevel processing finished with the literal-v2 label distribution showing the expected classifications. Continuing through the remaining test suite, then running the statistics script to reproduce the main experimental results. I should also generate a clean, normalized diff by excluding compiled Python files.
+dsh: reasoning:
+I'll create the diff for notes/15 by using a temporary copy of the file before my edits and comparing it against the current version. I'll copy the pre-edit version from git history, apply the diff, and verify that the corrected file contains all the necessary fixes and maintains consistency throughout.
+dsh: reasoning:
+I need to verify that the original data hasn't changed since the round started, then rerun the test suite to confirm all 20 tests still pass after the documentation edits. I should also double-check that the new scripts under scripts/ are compatible with the existing code—particularly the import fix for `17_wordlevel_summary.py` to ensure it correctly references scripts/_evaluation.py—and then run `17_wordlevel_summary.py` with both a new literal-v2 word-level smoke file and an old file to make sure the output is correct.
+
+I'm realizing that applying the new literal-v2 table to the smoke file would work fine since it only contains the dsh001 tag, but running with auto-discovery would pick up all old word-level files and print the wider table across the board, which is misleading. I'll run it with just the smoke tag, accepting that it will skip the others. This will actually be useful validation evidence and will exercise the 16 and 17 integration path. After that, I'll write the report.
+dsh: reasoning:
+The wordlevel file is in the dsh001 smoke subdirectory, not the default results/analysis location, so I need to point the script to the right directory. Since the task asks for outputs under results/repair_20260917/dsh001, I should adjust the script to look there instead.
+
+I'll add an `--in-dir` argument with a default of results/analysis and update the file resolution logic to check that directory. Then I'll re-run the smoke test against the correct path.
+dsh: reasoning:
+The summary is working well with both conservative and heuristic tables, and the display name fallback is functioning as expected. Now I'm running the full test suite again and re-hashing the original data to make sure nothing was inadvertently modified, then I'll compile the report with all the evidence.
+
+I also need to verify that no original result files were touched—the hashes of the analysis directory and the data hashes from the start of the round should match. After the final verification, I'll write up the report and update the goal status.
+dsh: reasoning:
+All 27 original hashes are verified and the mtimes remain unchanged. Now I'm compiling the final report file, making sure to document all completed items, file listings, exact commands and exit codes, evidence paths, any failures or skipped items, and recommendations for the next round. I'm also noting explicitly that the original historical results haven't been modified.
+
+I'm gathering the output counts from each smoke test run: 16 total runs across the different models and configurations, with their specific line counts and lens error measurements. Let me verify the exact record count from the instruct logs and check the manifest files for the artifact details before finalizing the report.
+dsh: reasoning:
+I'm checking the file sizes for the freegen_14bi and 15bi files, and verifying the log output showing both reached 1653 lines. The 14bi file started at 300 from the handoff, but the current analysis shows 1653, so I need to confirm when that growth happened. I need to be careful about the wording—the 15bi file appears to have reached full coverage (1653 records) at some point before the project's final state, but whether that was during the previous session or earlier isn't entirely clear from the handoff. The mtime of 14:49 suggests it was being written near the end, so it's plausible the continued run completed just before HANDOFF was updated at 14:50. Either way, the current state is what matters for the audit.
+
+Now I'm structuring the report: starting with a summary of scope and changes, then covering the coverage audit with key findings, followed by the status of each cleanup task, the test results and syntax checks, the smoke test details with commands and outputs, and finally the evidence that the original data hasn't been modified. 我检查到 `04_patch_hf` 中 `holder` 变量现在只在 `capture_hidden` 函数里使用，之前的删除是正确的。现在开始生成报告文件。
+dsh: reasoning:
+I'm verifying that script 21 doesn't have a `--big` flag — checking the argparse setup confirms it's listed there. There's also a discrepancy in my notes about the 0.5B model having three CPU weight copies at around 0.6GB each, but I should double-check the actual parameter counts to make sure that's accurate.
+
+For the 0.5B model: lm_head transposition creates about 0.6GB (151936 × 896 × 4 bytes), the norm copy is negligible, and the 14B model produces roughly 17GB for just the lm_head. I need to refine those numbers slightly and verify the report's claim about `04_patch_hf.py` also removing the unused `holder` variable from `capture()` — which I did, though `capture_hidden()` still requires it.
+
+I also need to double-check the column counts in table 4.4(g) about the 8 smoke test rows.
+dsh: reasoning:
+I'm noticing some issues to clean up: there's a stray backup file that was created to reconstruct the notes diff, so I should remove it since it's not actually the pre-edit state I thought it was.
+
+I also need to pull the actual memory sizes for those weight copies to make the report more precise, and verify that the diff file properly shows the new scripts as added rather than trying to compare against a backup that doesn't have them yet.
+dsh: reasoning:
+I see the issue now — the 14B model uses bfloat16 weights (2 bytes per parameter), not float32, so the lm_head copy is actually 1.45 GiB instead of the 2.9 GiB I calculated earlier. Let me work through the correct sizes: the lm_head tensor at 152064 × 5120 × 2 bytes equals about 1.45 GiB.
+
+Now I need to update the report with these precise measurements and note that the diff only shows 4 "Only in" lines and 8 "+++" lines, which means the new scripts aren't being included in the actual patch since they don't exist in the before-tree. I should create a separate supplemental diff file for those new files so they're explicitly included in the evidence, then update the report accordingly.
+dsh: reasoning:
+I'm verifying that the archived HANDOFF file is byte-identical to the original and confirming the line count hasn't changed. Now I'll update the todo list and finalize the goal.
+任务书 1–5 项已全部执行完毕，报告已落盘 `review/DSH-REPORT-001.md`。
+
+## 修改文件
+
+**代码（改代码 8 个 / 新增 4 个）**
+- `scripts/16_wordlevel.py`：`--generate` 改用 `_evaluation.classify_literal`（原来是 `gs in cand or cand in gs` 子串判定）；`gen_pick` 语义收紧；汇总表拆「保守字面匹配 / 旧宽口径」并写明"不是翻译准确率"；新增 `--out-dir`；删掉头部"知道但没调用"
+- `scripts/02_extract_big.py`：删掉自相矛盾的 `term_pos`（写首 token、语义是末 token），只留 `term_start/term_end`；末层重建误差**逐单元**记入 `lens_error`
+- `scripts/02_extract_hf.py`：同样只留 `term_start/term_end`、逐单元记 `lens_error`
+- `scripts/02_extract_instruct.py` / `_big.py`：补 **chat 模板前缀偏移**（本机 24 token），`margin_term` 由恒 `None` 改为真值
+- `scripts/04_patch_hf.py`：删 `W_U`（0.5B 0.507 GiB / 14B 1.45 GiB）、`nw`、`eps` 三份未使用副本
+- `scripts/17_wordlevel_summary.py`：新增 literal-v2 表 + `--in-dir`；`scripts/19_cond7_analysis.py`、instruct 脚本文档去无证据表述
+- 新增 `23`（只读审计）/`24`（烟测输入）/`25`（对拍）/`26`（证据汇总）；`tests/test_repair.py` +4 项防回归
+
+**文档**：`HANDOFF.md` 重写（旧版归档 `review/history/HANDOFF-20260917-1450.md`，哈希一致）；`README.md`、`notes/15`、`results/analysis/cond7_final.md` 顶部加更正（保留历史正文）；新增 `notes/16-修复与学习指南.md`（水壶≠药水 / 4与6平均 / 换两项条件不能归因）。
+
+## 验证证据（全部真实 0.5B，禁下载，顺序执行）
+- 单测 **20/20 OK**；`py_compile` 全通过；烟测 **6/6 exit 0**
+- **末层重建误差**：HF 与 big 均 `max|Δ|=1.71661e-05`（float32 容差 1e-3），逐单元 n=8
+- **HF vs big 同设置差异**：`margin_readout`/`margin_term`/`term_end`/`readout_pos` **全为 0.000e+00**，层曲线 192 个数最大差 1.43e-06，`decode_top1` 0/8 不同
+- **self patch 接近零**：`max|shift|=0`、`max|margin−base|=0`
+- **控制向量位移一致**：src/rand/donor 最大相对极差 **1.002e-07**
+- **层号核验**：0.5B `num_hidden_layers=24`，测 0/20/23；层 23 十行全 `usable_layer=False`，0/20 全 True
+- **原始数据未变**：27 个原始文件 SHA-256 复核 **27/27 OK**，mtime 未变
+- 产物与证据：`results/repair_20260917/dsh001/`（116 文件，含修改前副本、7 份 unified diff、逐条日志与退出码）
+
+## 真实当前覆盖
+- freegen：**5 个文件 1653/1653 全覆盖**（含 1.5B-instruct，旧交接"缺 353"已过时）；只有 **14B-instruct 300/1653，缺 1353**
+- literal-v2 重判后 1.5B 有 **879/1653 属 `needs_review`**——这是"旧准确率不能引用"的直接原因
+
+## 未解决
+- 14B-instruct 续跑（任务书禁止本轮启动 14B 长跑，命令已写入 HANDOFF）
+- 历史产物需**新 tag 重跑**才算修复：`wordlevel_*` 的 `gen_pick`、freegen 旧 judge、instruct 基线 `margin_term`
+- 候选重叠**未改 gold**：`bomb=下包点`/`plant=下包`、`tank=坦克`/`tanker=坦克位`（首 token 同为 108961）等 10 组待人工裁决
+- 30 条盲样本 `semantic_label` 全空，语义准确率仍不可报；本轮审阅一律标注为 **AI 辅助复核，非人工独立盲审**
+
+已停止，等待 Codex 审核与后续派发。

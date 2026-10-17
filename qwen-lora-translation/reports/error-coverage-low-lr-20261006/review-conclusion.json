@@ -1,0 +1,12 @@
+{
+  "status": "ASSISTANT_REVIEW_COMPLETE_NOT_GOLD",
+  "rows_full_read": 30,
+  "all_selected_cases_full_read": true,
+  "human_review": "NOT_RUN",
+  "quality_conclusion": "低学习率没有整体收益：开发COMET/BLEU点值更低，开发COMET差描述区间低于零；回归COMET更低、BLEU/chrF极小上升且三项区间均跨零，未过开发门槛。不能将多次探索解释为独立显著性或稳定胜出。",
+  "case_conclusion": "有局部语义保留：serve重新译效劳、Order取代关系、should和较小同胞细节恢复。但一条self_replication长文变为四次clone字段组成的正常EOS短重复，几乎漏掉全文，贡献回归COMET净降约129.38%；bandits句尾和神殿信息退化。原InsultNoun错替、faith字段/轮数3遗漏等仍在。近义词出力/尽职责及一文不值/毫无价值引起大分差，助手判断不统计整体准确率。",
+  "next_direction": "不晋级这次低率端点，保留原冻结对照，不继续盲降LR或加轮。下一优先是训练区部署式greedy真实错误覆盖：从原G750和既有DPO对照实际生成长文/多次动态调用/角色条件候选，核对原译/来源版本，优先重复和漏译。必须排除开发、暴露回归、challenge的ID/组/规范原文；当前评测反例只指导错误类别，不能搬入训练。先审阅达到事前数据门槛，再另登记单变量训练；本报告完成边界不称下一数据或训练已完成。",
+  "challenge_opened": false,
+  "regression_reselection": false,
+  "goal_achieved": false
+}

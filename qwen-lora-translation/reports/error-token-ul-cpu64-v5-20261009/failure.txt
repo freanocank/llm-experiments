@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_error_token_ul_cpu64_v5_20261009.py", line 40, in <module>
+    try:main()
+        ~~~~^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_error_token_ul_cpu64_v5_20261009.py", line 30, in main
+    value,a,b,numeric=objective.independent_local(pair)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/error_token_ul_objective_v5_20261009.py", line 37, in independent_local
+    weighted,expected=nn.value_and_grad(self.model,self.weighted_ce)(self.model,pair,coefficient)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: float64 is not supported on the GPU

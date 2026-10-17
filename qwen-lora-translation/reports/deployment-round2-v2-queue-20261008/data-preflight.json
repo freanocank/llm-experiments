@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-08T14:50:59+00:00",
+  "isolation": {
+    "dev200": {
+      "checks": {
+        "ids": [],
+        "groups": [],
+        "normalized_sources": []
+      },
+      "rows": 200,
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/canonical/valid.jsonl",
+        "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+        "bytes": 483903
+      }
+    },
+    "exposed_regression300": {
+      "checks": {
+        "ids": [],
+        "groups": [],
+        "normalized_sources": []
+      },
+      "rows": 300,
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+        "sha256": "e09d7f0933ea6daf04d776ad1bb278f0e043f752c7456197d1c5cf1b613b1213",
+        "bytes": 571480
+      }
+    },
+    "challenge_identity_only": {
+      "id_overlap": 0,
+      "group_overlap": 0,
+      "body_read": false,
+      "normalized_body_checked": false,
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/ids/challenge.jsonl",
+        "sha256": "39315fabb444cf7127b3edbf62426c6e45794ce06bc3e921f8cb756d19465834",
+        "bytes": 9300
+      }
+    }
+  },
+  "data_gate": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/preference-review.json",
+    "sha256": "724bcd5afd267a97c226e90ac362db26fc03ad218b7b083671d750eca2fae19f",
+    "bytes": 46525
+  },
+  "original53_full_dictionaries_exact": true,
+  "pairs": 61,
+  "legacy_pairs": 53,
+  "new_pairs": 8,
+  "training_groups": 32,
+  "steps": 44,
+  "examples_seen": 88,
+  "effective_batch_size": 2,
+  "chosen_tokens_total": 7961,
+  "rejected_tokens_total": 7788,
+  "chosen_tokens_per_unique_pass": 5505,
+  "rejected_tokens_per_unique_pass": 5384,
+  "max_complete_sequence": 638,
+  "exposure_origins": {
+    "legacy44": 65,
+    "deployment_greedy9": 13,
+    "deployment_round2_greedy8": 10
+  },
+  "exposure_cohorts": {
+    "original53": 78,
+    "round2_new8": 10
+  },
+  "frequency_counts": {
+    "2": 27,
+    "1": 34
+  },
+  "effective_exposure_passes": 1.4426229508196722
+}

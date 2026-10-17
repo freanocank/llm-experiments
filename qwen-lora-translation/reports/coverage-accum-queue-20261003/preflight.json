@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "CPU_ONLY_GPU_PROBES_NOT_RUN",
+  "utc": "2026-10-03T15:58:36.512763+00:00",
+  "unchanged_pairs": 44,
+  "examples_seen_each": 88,
+  "optimizer_updates_each": 44,
+  "effective_batch": 2,
+  "same_frozen_data_and_parent": true,
+  "heldout_checks": [
+    {
+      "split": "dev200",
+      "rows": 200,
+      "id_group_normalized_source_overlap": 0,
+      "source": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/valid.jsonl",
+        "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+        "bytes": 483903
+      }
+    },
+    {
+      "split": "exposed_regression300",
+      "rows": 300,
+      "id_group_normalized_source_overlap": 0,
+      "source": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/test.jsonl",
+        "sha256": "490b56bf9fba7e5725e045d30aae458913553bd6c4539e504193ca0c49c7f5c9",
+        "bytes": 732550
+      }
+    }
+  ],
+  "AST_pass": [
+    "accumulation_objective_20261003.py",
+    "coverage_accum_support_20261003.py",
+    "run_coverage_accum_20261003.py",
+    "coverage_accum_native_valid_20261003.py",
+    "decode_coverage_accum_20261003.py",
+    "analyze_coverage_accum_20261003.py",
+    "verify_coverage_accum_20261003.py",
+    "run_coverage_accum_queue_20261003.py"
+  ],
+  "training_or_GPU_probe": "NOT_RUN",
+  "new_API_calls": 0,
+  "challenge_opened": false,
+  "automatic_monitoring": false
+}

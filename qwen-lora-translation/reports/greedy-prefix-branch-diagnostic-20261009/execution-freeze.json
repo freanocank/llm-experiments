@@ -1,0 +1,95 @@
+{
+  "utc": "2026-10-09T06:22:12.947176+00:00",
+  "files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_greedy_prefix_diagnostic_20261009.py",
+      "sha256": "de69dab6689781c957e47579f982b43f0b3e2d2701210ebeee14cb6fa6bfb864"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/greedy-prefix-branch-diagnostic-20261009/plan.json",
+      "sha256": "ce9854efd9f11914952cc62787698b54719b5cd63eddc90773630c6109cd7ec1"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/greedy-prefix-branch-diagnostic-20261009/token-mapping.json",
+      "sha256": "d60f336e9f26bf8e5e5e79117058a2de3ede03c9fd4f4537486875f3635f8d60"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/greedy-prefix-branch-diagnostic-20261009/cpu-independent-audit.json",
+      "sha256": "5af135e4e71c8e46ff0f823d03eaa7e942b8d7cfe391881279dfe3bbcee638c5"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/generate_deployment_errors_20261008.py",
+      "sha256": "9801e0e73e9f09d90805b286f08f7625d24f2561b4e25717319333cefb6e10a9"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/.gitattributes",
+      "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/README.md",
+      "sha256": "49c0a725bdd22705d2d34b93cfe20463b673e3339ce4de8b81a340c05cfef5bc"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/SOURCE.json",
+      "sha256": "f2c74f3a85a5261635729272defab57b1b9aaa37c2e7a2684ce01ed049a8d22f"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/chat_template.jinja",
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/config.json",
+      "sha256": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors",
+      "sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors.index.json",
+      "sha256": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/preprocessor_config.json",
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/processor_config.json",
+      "sha256": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/tokenizer.json",
+      "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/tokenizer_config.json",
+      "sha256": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/video_preprocessor_config.json",
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/vocab.json",
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    }
+  ],
+  "model_order": [
+    "span61",
+    "G750",
+    "uniform61",
+    "priority61"
+  ],
+  "prompt_prefill": "One original full prompt call, no chunking.",
+  "forced_replay": "Then one captured token per call with original cache. Native argmax evaluated before any probability calculations.",
+  "full_branch_logits": "Save float32 conversion of every native next-token vocabulary vector for independent CPU recomputation.",
+  "distinct_sequences": 56,
+  "logical_scores": 64,
+  "expected_branch_token_logits": 416,
+  "rank": "1 + count(logit > candidate_logit); competition ranks preserve ties.",
+  "cache_reuse": "Fresh per branch, no shared mutable cache; identical control branch reuses identical result with explicit alias.",
+  "optimizer_updates": 0,
+  "sampled_tokens": 0,
+  "API_calls": 0,
+  "COMET_calls": 0
+}

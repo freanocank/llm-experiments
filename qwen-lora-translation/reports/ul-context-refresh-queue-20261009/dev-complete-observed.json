@@ -1,0 +1,42 @@
+{
+  "utc": "2026-10-09T10:48:02.357397+00:00",
+  "status": "DEV_COMPLETE_300_PENDING",
+  "dev_metrics": {
+    "COMET": 0.8465011997520924,
+    "BLEU": 45.862553846189776,
+    "chrF": 55.440875907655304
+  },
+  "decision": {
+    "status": "FROZEN_BEFORE_NEW_REGRESSION_OUTPUTS",
+    "utc": "2026-10-09T10:43:51+00:00",
+    "protocol": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/ul_context_refresh_execution_20261009.json",
+      "sha256": "cd390161f9443e60f93eef328fd2abd78efcdba43385a4b3e2056d5e8c50545f",
+      "bytes": 13554
+    },
+    "eligibility": {
+      "ul_context_refresh61_dpo": {
+        "gates": {
+          "full_COMET": true,
+          "no_caps": true,
+          "no_empty": true,
+          "no_large_dynamic_repetition": true,
+          "COMET_point_not_below_parent": false,
+          "BLEU_point_not_below_parent": false,
+          "raw_syntax_review_count_not_above_parent": true
+        },
+        "eligible": false
+      }
+    },
+    "provisional_candidate": null,
+    "eligible_order": [],
+    "decision": "NO_ENDPOINT_PASSES_DEV_GATE",
+    "interpretation": "point-value exploration, not statistical noninferiority or human quality certification",
+    "regression_policy": "evaluate fixed new endpoint, do not reselect using regression scores"
+  },
+  "training_audit": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/ul-context-refresh-queue-20261009/training-audit.json",
+    "sha256": "dc1ae4264a34446d6b84dd0f9dbce65507b7b5858f7a226b140a1a8019f097c4"
+  },
+  "new_API_calls": 0
+}

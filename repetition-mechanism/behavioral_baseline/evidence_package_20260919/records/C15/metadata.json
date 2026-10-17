@@ -1,0 +1,119 @@
+{
+  "group": "C",
+  "batch": "replication",
+  "variant": "qwen7b_instruct_chat",
+  "source": {
+    "package_file": "sources/replication/qwen7b_instruct_chat/selected_behavior.jsonl",
+    "package_line": 3,
+    "source_path": "/workspace/llm-translation-lab/term-sense-interp/results/replication_20260918/runs/qwen7b_instruct_chat/observations.jsonl",
+    "source_file_sha256": "2d5856a79091e2c3b558a2e55eab2d3857186dc89d8d7f1907be5c061d40d5fe",
+    "extraction": "行为字段摘录；不是原文件",
+    "source_line": 121,
+    "record_id": "support__game_s0_everyday",
+    "variant": null,
+    "original_line_sha256": "f944e0edaa8f1ff0727611d30f152301b3130eec6533ae2c6a78c613aed77cd7",
+    "original_line_hash_includes_ending": true,
+    "omitted_fields": [
+      "cand_everyday",
+      "cand_gaming",
+      "candidate_sequence_scores",
+      "candidate_token_ids",
+      "first",
+      "hook_calls",
+      "layer_readouts",
+      "lens_final_selfcheck_max_abs_error",
+      "pilot_seen",
+      "semantic_verdict",
+      "vector_sha256"
+    ]
+  },
+  "id": "C15",
+  "term": "support",
+  "family": "instruct",
+  "style": "chat",
+  "task_origin": "当时保存的 task_prompt",
+  "shots": 8,
+  "examples": [
+    "kettle",
+    "plants",
+    "bus",
+    "umbrella",
+    "kitchen",
+    "library",
+    "battery",
+    "sunset"
+  ],
+  "balanced": false,
+  "baseline_original": "B08",
+  "baseline_current": "A22",
+  "edit": "原8组完整示例；无提示修改",
+  "config": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_path": "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct",
+    "model_revision": "未记录；本地目录及配置/分词器哈希已存",
+    "tokenizer_class": "Qwen2Tokenizer（配置字段）；AutoTokenizer加载，后端独立版本未记录",
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "dtype": "bfloat16",
+    "quantization": "未使用量化加载参数（据生成代码）；额外量化配置未记录",
+    "device": "mps",
+    "do_sample": false,
+    "decoding": "手动原始logits argmax，KV cache",
+    "temperature": "不适用（手动贪心）；运行参数未记录",
+    "top_p": "不适用；运行参数未记录",
+    "top_k": "不适用；运行参数未记录",
+    "repetition_penalty": "未应用（代码未使用惩罚处理器）",
+    "no_repeat_ngram": "未应用",
+    "other_logits_processors": "未应用",
+    "max_new_tokens": 32,
+    "eos_token_ids": [
+      151643,
+      151645
+    ],
+    "other_stopping": "无换行截停、字符串停止或去重；按EOS或词元上限停止",
+    "add_special_tokens": false,
+    "padding": "单条序列无填充；生成数组不含输入",
+    "text_postprocess": "gen=decode(generated_token_ids, skip_special_tokens=True)；gen_first_line另行lstrip/strip。完整gen未截首行、未去重。",
+    "settings_evidence": "sources/replication/qwen7b_instruct_chat/observations.run.json；模型配置哈希对应的 generation_config.json；对应 Decoder 读取 eos_token_id"
+  },
+  "removed_special_tokens": [
+    {
+      "position_0based": 1,
+      "token_id": 151645,
+      "text": "<|im_end|>"
+    }
+  ],
+  "token_count": 2,
+  "terminal": 151645,
+  "content_token_count": 1,
+  "first_line_number": 1,
+  "first_line": "支持",
+  "extra_lines": false,
+  "annotation": {
+    "target_text": "支持",
+    "meaning": "不符",
+    "reason": "支持未清楚交付游走、促成击杀的辅助角色义。只评价当前已保存窗口。",
+    "explanation": false,
+    "other_examples": false,
+    "unrelated": false,
+    "extra_reason": "无额外内容。"
+  },
+  "copies": {
+    "detected": false,
+    "full_task_substring_copies": 0,
+    "matched_source_lines": []
+  },
+  "fragments": [],
+  "loop": {
+    "detected": false,
+    "earliest_start_token_0based": null,
+    "longest": null
+  },
+  "short_baseline": "C15",
+  "comparability": "同提示历史32词元运行；与1024上限不直接比较停止/总长度",
+  "output_state": "有输出",
+  "raw_record_id": "support__game_s0_everyday",
+  "text_evidence_status": "gen为当时保存的skip_special_tokens文本；生成token IDs是保存原始序列；含特殊词元文本仅为本次离线重建",
+  "messages_status": "重建；运行传入的是prompt字符串，未另存messages数组"
+}

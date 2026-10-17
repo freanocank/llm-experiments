@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_ek2_grpo.py", line 324, in main
+    train(args,rec,client)
+    ~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_ek2_grpo.py", line 193, in train
+    rewards = client.request(op='reward',source=row['source'],reference=row['reference'],
+        candidates=[c['raw_text'] for c in candidates],diversity_weight=branch['diversity_weight'])
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/grpo_client.py", line 33, in request
+    return self.receive()
+           ~~~~~~~~~~~~^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/grpo_client.py", line 27, in receive
+    raise RuntimeError('Reward worker: '+result['message'])
+RuntimeError: Reward worker: COMET input would be truncated; stop instead of silently scoring a prefix

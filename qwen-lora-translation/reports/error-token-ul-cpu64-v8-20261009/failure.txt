@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_error_token_ul_cpu64_v8_20261009.py", line 40, in <module>
+    try:main()
+        ~~~~^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_error_token_ul_cpu64_v8_20261009.py", line 30, in main
+    value,a,b,numeric=objective.independent_local(pair)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/error_token_ul_objective_v8_20261009.py", line 75, in independent_local
+    value,actual,numeric=self.primary_pullback(pair)
+                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/error_token_ul_objective_v8_20261009.py", line 69, in primary_pullback
+    assert np.array_equal(np.asarray(replay),raw_np),'UL pullback point differs from full forward; no update allowed'
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: UL pullback point differs from full forward; no update allowed

@@ -1,0 +1,71 @@
+{
+  "utc": "2026-10-09T10:24:06+00:00",
+  "status": "PREPARED_NOT_EXECUTED",
+  "fixed_previous_eval_cases": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-token-ul-v9-20261009/selected-cases.json",
+    "sha256": "f8958bbaf974fd8f7b93a0e3585067625a6e53682a4cc32f7e6b660b38675f17",
+    "bytes": 1019468
+  },
+  "policy": "All61 earlier cases plus top2 gain/drop per split versus originalUL and allnew structural flags; full-text review required.",
+  "same27_diagnostic_plan": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/ul-context-refresh-greedy-diagnostic-20261009/plan.json",
+    "sha256": "ddcc93568728390839c5fb3d81e063095c971158ddd7aa9d9202d93ebbbdfd90",
+    "bytes": 6370
+  },
+  "programs": [
+    {
+      "source": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_error_token_ul_greedy_v9_20261009.py",
+        "sha256": "2de690477a82ef6c091c71bf0278ce834b69a6d72981a6b12a5d20abe7924055",
+        "bytes": 4952
+      },
+      "new": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_ul_context_refresh_greedy_20261009.py",
+        "sha256": "879d3853d3b6ccde5fb52d65f9d45e7426808bb141118d921242a0d325c9efd3",
+        "bytes": 4960
+      }
+    },
+    {
+      "source": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/audit_error_token_ul_greedy_v9_20261009.py",
+        "sha256": "e1e3f5f0da91b31a7af3437295bdde070ef777a3d371f6f91181fe32c83323db",
+        "bytes": 3185
+      },
+      "new": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/audit_ul_context_refresh_greedy_20261009.py",
+        "sha256": "6a4893e067c084ea580896b6cd4a9142e30955c913302174935cee3825d4c0f3",
+        "bytes": 3293
+      }
+    },
+    {
+      "source": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/prepare_error_token_ul_cases_v9_20261009.py",
+        "sha256": "677ce43c18c180906d857fac11ca4faa4fa89894cf5e99e0801feacdda1fea04",
+        "bytes": 3157
+      },
+      "new": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/prepare_ul_context_refresh_cases_20261009.py",
+        "sha256": "b2eabe271a2fb21e298bce220c3dfeca71586e075c94e280272f8cc9c9b89af2",
+        "bytes": 3201
+      }
+    },
+    {
+      "source": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/plot_error_token_ul_v9_20261009.py",
+        "sha256": "d4fee3ef5503bd458ca1a0649011a1834b674a64e257362cb1f1463768e6d7e3",
+        "bytes": 6746
+      },
+      "new": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/plot_ul_context_refresh_20261009.py",
+        "sha256": "b3bf6fdb496e820679568080da9edd922f86ec22af77453be7af2dbad79bb900",
+        "bytes": 6782
+      }
+    }
+  ],
+  "new_GPU_runs": 0,
+  "new_translations": 0,
+  "new_scoring_calls": 0,
+  "sequence": "Wait for finite science queue exit and full500 independent PASS; then cases, serial27 greedy, independent tokenizer audit, actual full reviews, plots, actual visual check, archive.",
+  "workbook_builder": "NOT_IMPLEMENTED_FOR_THIS_TRIAL",
+  "scope": "No active/frozen science program changed. No additional training or endpoint selection."
+}

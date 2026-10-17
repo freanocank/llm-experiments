@@ -1,0 +1,59 @@
+{
+  "scope": "TRAINING_SIDE_MECHANISM_NOT_INDEPENDENT_CONFIRMATION",
+  "base": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "prompts": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/generation-prompts.jsonl",
+  "rows": 27,
+  "selected_new8": [
+    "EK2-595784b9dbe8d4782911",
+    "EK2-7098e971ce9cf6114767",
+    "EK2-5428d2afd1ece137c39f",
+    "EK2-964d0ce2e934a622d2fc",
+    "EK2-c78d955f9360afd91369",
+    "EK2-03729e49d96060c364d8",
+    "EK2-25559f333d531b5ce20d",
+    "EK2-e321fbb887614e9c288c"
+  ],
+  "generation": {
+    "native": true,
+    "MLX_ENABLE_TF32": "1",
+    "greedy": true,
+    "max_new_tokens": 512,
+    "eos_ids": [
+      248044,
+      248046
+    ],
+    "cross_sample_cache_reuse": false,
+    "reference_input": false
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "preserve_thinking": false
+  },
+  "utc": "2026-10-09T16:06:34.047797+00:00",
+  "adapter": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-09_final_relation_sft_01/step-0007",
+  "arm": "relation14_sft",
+  "final_round": true,
+  "automatic_followup": false,
+  "review_rule": "Read all27 original/reference/new/G750 and44DPO cache. These are old training-side probes excluded from new14, not independent accuracy. No new optimizer, quality metrics or endpoint selection.",
+  "inputs": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/generation-prompts.jsonl",
+      "sha256": "22d1cf2e1c6df922cf559675e0793c9aaf7f35543a68c3fda15f075e7201d407"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/generated-candidates.jsonl",
+      "sha256": "e8d8ef44d7613e8cb28afda547765ebb60b25f73ead0f625aef6b4423fd1631a"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/final_relation_sft_20261009.json",
+      "sha256": "122640ee05c063662fd7e6980663e92b293506579157bc58e23a164d5dce924c"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_final_relation_greedy_20261009.py",
+      "sha256": "b25cbb4a30e54e7abac607558e59ec027d828cbae95f5dcd8a384f693eb6a2ba"
+    }
+  ],
+  "optimizer_updates": 0,
+  "COMET_calls": 0,
+  "API_calls": 0
+}

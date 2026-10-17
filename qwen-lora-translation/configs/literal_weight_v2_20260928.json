@@ -1,0 +1,170 @@
+{
+  "created_utc": "2026-09-28T09:10:34+00:00",
+  "status": "PREREGISTERED_BEFORE_NEW_UPDATES_AND_OUTPUTS",
+  "hypothesis": "On identical real-data replay, twofold loss weight on original exact-match non-pronoun literals improves preservation without COMET/BLEU regression relative to uniform loss.",
+  "scope": "EXPLORATORY_LITERAL_LOSS_ABLATION_ON_EXPOSED_DEVELOPMENT_AND_REGRESSION",
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "initializer_selection": "Original first half-LR GRPO branch, fixed seed42 step750; not the best test seed. Same exact initializer for both arms.",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "steps": 256,
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "dropout": 0,
+  "learning_rate": 2.5e-06,
+  "optimizer": "fresh Adam in BOTH SFT arms; beta=.9,.999 eps=1e-8 bias_correction=True",
+  "gradient_clip": 1.0,
+  "batch_size": 1,
+  "seed": 42,
+  "max_training_sequence": 1024,
+  "truncation": false,
+  "loss": "Uniform: original CE.mean(). Weighted: sum(w*CE)/sum(w) per row; w=2 on target tokens intersecting matched non-pronoun literal spans, else1, including EOS. Token boundary overlaps disclosed.",
+  "checkpoints": [
+    128,
+    256
+  ],
+  "selection": "Fixed256 endpoint in both arms.128 remains teacher-loss diagnostics only. Provisional development choice locked before any new regression generation; all endpoints evaluated.",
+  "technical_probe": "One reversible update, save/reload/replay equality; discard probe and reset original adapter/fresh Adam before step1.",
+  "validation": "all200 original dev at step0/128/256; same prompt and references",
+  "inference": "greedy native precision MLX_ENABLE_TF32=1 max512 no penalties unchanged source-only messages",
+  "evaluation": {
+    "dev_rows": 200,
+    "exposed_regression_rows": 300,
+    "new_API_calls": 0,
+    "primary_repair_checks": [
+      "caps",
+      "empty",
+      "large dynamic repetition",
+      "raw syntax review counts with qualitative inspection"
+    ],
+    "quality": [
+      "full COMET",
+      "full corpus BLEU zh",
+      "chrF"
+    ],
+    "reference_systems": [
+      "same-data fresh uniform endpoint",
+      "same-parent frozen GRPO42",
+      "original SFT",
+      "cached DeepSeek10",
+      "old replay endpoints (context only)"
+    ],
+    "COMET_overflow": "retain complete outputs; withhold entire affected system COMET; no truncation, subset mean, replacement score or fabricated penalty",
+    "decision": "Primary contrast weighted minus identical-data uniform. Numerical support needs no COMET/BLEU point decline and fewer literal-review candidates or stopping failures, followed by qualitative inspection. Both endpoints reported; regression cannot select endpoints. Dev-only provisional gates separately recorded.",
+    "uncertainty": "paired leakage-group bootstrap2000 seed42, descriptive; dev reuse and post-test strategy explicitly disclosed",
+    "new_output_count": 1000
+  },
+  "training_data": "Same256 original authorized SFT6928 records for both arms, unchanged messages/targets/order; four recorded model-reviewed exclusions. No synthetic data.",
+  "selection_policy": "Training-pool-only coverage selection in selection.json. Same new package requires a fresh uniform control; old replay scores are contextual controls, not an isolated weighting contrast.",
+  "confounding_limits": [
+    "Data coverage differs from old replay256; only new uniform-vs-weighted isolates objective.",
+    "One parent and one order seed; no stability claim.",
+    "Literal token preservation cannot establish correct actor, negation or fluency.",
+    "Original references are not semantic gold; four exclusions reflect model judgment.",
+    "Boundary BPE tokens can include adjacent non-literal characters; all masks saved."
+  ],
+  "challenge": "NOT_OPENED",
+  "no_automatic_monitoring": true,
+  "max_metal_memory_GiB": 16,
+  "generation_run": "runs/2026-09-28_literal_weight_generation_01",
+  "regression_prompts": "runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+  "max_cache_GiB": 1,
+  "new_API_calls": 0,
+  "new_downloads": 0,
+  "prior_exposure": "Earlier dev200 and old test300 scores/errors were seen. Test300 is now regression only. Strategy is exploratory. challenge100 stays sealed.",
+  "gradient_equivalence_probe": "Before updates compare all-one weighted loss and all adapter gradients against legacy CE; verify nontrivial finite factor2 gradient effect; reset/save/reload first update.",
+  "metric_roles": "Unchanged ordinary validation loss; full COMET/BLEU/chrF plus stopping/repetition and inspectable literal review flags. Flags are not semantic accuracy. GRPO reward is not modified.",
+  "dev_selection": {
+    "gates": [
+      "full COMET",
+      "zero caps",
+      "zero empty",
+      "zero large dynamic repetition",
+      "COMET point >= G_parent",
+      "BLEU point >= G_parent",
+      "raw syntax review count <= G_parent"
+    ],
+    "order": "Higher development COMET then BLEU then key; no pass means none. Freeze before exposed regression outputs.",
+    "regression_reselection": false
+  },
+  "weighting_success": "Weighted vs same-data uniform: no decline in COMET/BLEU points and fewer literal-review candidates or stopping failures, with qualitative inspection. Descriptive intervals also required. No generalization or stable-superiority claim.",
+  "arms": {
+    "uniform": {
+      "package": "data/prepared/ek2-literal-weight-v2-20260928",
+      "run": "runs/2026-09-28_literal_weight_uniform_01",
+      "weight_factor": 1.0,
+      "initial_loss_reference_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "rows": 256,
+      "supervised_tokens": 8732,
+      "complete_sequence_tokens": 43255,
+      "upweighted_tokens": 2615,
+      "literal_span_counts": {
+        "bracket": 262,
+        "number": 38,
+        "icon": 26,
+        "reference": 42
+      },
+      "rare_rows": 56,
+      "other_literal_rows": 128,
+      "ordinary_rows": 72
+    },
+    "weighted": {
+      "package": "data/prepared/ek2-literal-weight-v2-20260928",
+      "run": "runs/2026-09-28_literal_weight_weighted_01",
+      "weight_factor": 2.0,
+      "initial_loss_reference_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "rows": 256,
+      "supervised_tokens": 8732,
+      "complete_sequence_tokens": 43255,
+      "upweighted_tokens": 2615,
+      "literal_span_counts": {
+        "bracket": 262,
+        "number": 38,
+        "icon": 26,
+        "reference": 42
+      },
+      "rare_rows": 56,
+      "other_literal_rows": 128,
+      "ordinary_rows": 72
+    }
+  },
+  "frozen_data": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-literal-weight-v2-20260928/canonical/train_sft.jsonl",
+      "sha256": "d1b21c1243868aa6adc75cb86b577b83fcdc624df1867c54bd669cc71abb6e2c",
+      "bytes": 641756
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-literal-weight-v2-20260928/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "bytes": 483903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-literal-weight-v2-20260928/loss-masks.json",
+      "sha256": "b436d5b70066e2b7e46627bd2d2aee5f3b00658e381bf13d67d26ea414da76a8",
+      "bytes": 1020202
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-literal-weight-v2-20260928/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "bytes": 1222
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-literal-weight-v2-20260928/selection.json",
+      "sha256": "5f9f4255579dc6aeeea19a86033018cd1b5b05c891a69d5f6c6784843254ecd4",
+      "bytes": 13026
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-literal-weight-v2-20260928/training/sft/train.jsonl",
+      "sha256": "c2962473aeeaca243e7dbc57b3e5c1e2506b9220751a9851348b6dc24f93b38c",
+      "bytes": 208817
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-literal-weight-v2-20260928/training/sft/valid.jsonl",
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad",
+      "bytes": 173375
+    }
+  ]
+}

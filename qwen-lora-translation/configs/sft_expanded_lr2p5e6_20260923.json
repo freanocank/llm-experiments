@@ -1,0 +1,61 @@
+{
+  "version": "2026-09-23-expanded-real-sft-lr2p5e6-v1",
+  "status": "FROZEN_BEFORE_TRAINING_NOT_STARTED",
+  "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "dataset": "data/prepared/ek2-expanded-sft-v1",
+  "dataset_manifest_sha256": "0ace2b85c10eb4cb7b2227a2328d13553571f0f48bd9d5be379e46464b5af99d",
+  "train_count": 6463,
+  "supervised_tokens": 179858,
+  "reference": {
+    "run": "runs/2026-09-22_sft_lr5e6_01",
+    "adapter": "adapters/2026-09-22_sft_lr5e6_01/step-1006",
+    "adapter_sha256": "a1856da567a29a4fccb839e87c885ff3741e4086031fb8e9103ff6ebfb294c62"
+  },
+  "arms": {
+    "expanded_lr2p5e6": {
+      "rank": 8,
+      "learning_rate": 2.5e-06,
+      "initialization": "fresh_base"
+    }
+  },
+  "validation_steps": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000,
+    6463
+  ],
+  "checkpoint_selection": "minimum reference-token-weighted validation loss over predeclared checkpoints; earliest tie",
+  "selection_excludes_untrained_initializer": true,
+  "epochs": 1,
+  "batch_size": 1,
+  "seed": 42,
+  "last_blocks": 16,
+  "lora_direct_scale": 20,
+  "dropout": 0,
+  "optimizer": "fresh Adam in both arms",
+  "lr_schedule": "constant",
+  "gradient_clip_norm": 1.0,
+  "max_sequence_tokens": 1024,
+  "truncation": false,
+  "same_prompt_and_validation": true,
+  "new_data_are_original_project_translations": true,
+  "limitations": [
+    "data size and gradient budget both differ from original 1006-example SFT",
+    "continued arm repeats original samples and starts from a development-selected adapter",
+    "QE selection is not certified semantic annotation",
+    "single seed; held-out test remains untouched",
+    "Prepared before the existing expanded_continue run completed; do not start if the existing candidate already meets the stated comparison target",
+    "Do not change data order, update count or checkpoint selection to compensate for lower learning rate",
+    "This is a development-set comparison; independent test and challenge stay unused until candidate selection"
+  ],
+  "parent_protocol": "configs/sft_expanded_20260923.json",
+  "parent_protocol_sha256": "e891296aff902be71c89991dc62f1416d9b549db61202805b67b517184a05229",
+  "experiment_question": "On the same expanded real corpus, does halving the learning rate improve full 200-row validation COMET and BLEU while preserving the original fresh-base initialization?",
+  "single_changed_training_variable": "learning_rate: 5e-6 -> 2.5e-6",
+  "control_run": "runs/2026-09-23_sft_expanded_fresh_01",
+  "candidate_run": "runs/2026-09-23_sft_expanded_lr2p5e6_01"
+}

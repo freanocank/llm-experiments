@@ -1,0 +1,25 @@
+{
+  "utc": "2026-09-28T07:47:39.139547+00:00",
+  "actual_ps": "  PID  PPID ELAPSED  %CPU    RSS COMMAND\n27417 53569   05:57   0.0  11072 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_replay_lr_queue_20260928.py\n27444 27417   05:55  52.2 3369024 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /workspace/llm-translation-lab/qwen-lora-translation/scripts/run_replay_lr_20260928.py --arm random_matched\n",
+  "queue_state": {
+    "utc": "2026-09-28T07:41:44+00:00",
+    "stage": "train_random_matched",
+    "queue_pid": 27417,
+    "child_pid": 27444
+  },
+  "arms": {
+    "random_matched": {
+      "updates": 256,
+      "manifest_status": "running",
+      "technical-probe-audit.json": "PASS",
+      "half-lr-first-update-control.json": "PASS"
+    },
+    "targeted": {
+      "updates": 0,
+      "manifest_status": "not_started"
+    }
+  },
+  "quality_scores": "NOT_YET_COMPUTED",
+  "memory_free_percent_observed": 45,
+  "recurring_monitoring": false
+}

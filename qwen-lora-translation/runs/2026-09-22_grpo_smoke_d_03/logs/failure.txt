@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_ek2_grpo.py", line 340, in main
+    train(args,rec,client)
+    ~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_ek2_grpo.py", line 218, in train
+    lp = np.array(token_logp(model,x,row['prefix'],.6))
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/grpo_policy.py", line 15, in token_logp
+    logits = model.language_model(tokens[:,:-1]).logits[:,prefix-1:,:].astype(mx.float32)/temperature
+             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/language.py", line 1794, in __call__
+    out = self.model(
+        inputs,
+    ...<4 lines>...
+        hidden_sink=hidden_sink,
+    )
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/language.py", line 1357, in __call__
+    h = layer(
+        h,
+    ...<3 lines>...
+        position_embeddings=position_embeddings,
+    )
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/language.py", line 1182, in __call__
+    r = self.linear_attn(
+        self.input_layernorm(x),
+        mask,
+        cache,
+    )
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/language.py", line 1135, in __call__
+    out, _ = gated_delta_update(
+             ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        cache=cache,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/gated_delta.py", line 447, in gated_delta_update
+    return gated_delta_chunked(q, k, v, g, beta, state, mask)
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/gated_delta.py", line 375, in gated_delta_chunked
+    mx.async_eval(Y, S)
+    ~~~~~~~~~~~~~^^^^^^
+KeyboardInterrupt

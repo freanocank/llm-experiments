@@ -1,0 +1,69 @@
+{
+  "schema": "support-mechanism-20261016-v1",
+  "frozen_utc": "2026-10-16T04:45:16.566431+00:00",
+  "authorization": "用户2026-10-16：那应该继续研究才对啊。",
+  "question": "在同一个 support 游戏句中，示例组合如何改变输出？哪些末尾计算的替换会改变译词？",
+  "model": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+  "scope": "单模型、单主术语、人工构造材料；探索性案例，不估计普遍准确率。",
+  "factors": [
+    "heal",
+    "cooldown",
+    "mana",
+    "armor"
+  ],
+  "factor_unit": "每个因素同时改变该槽位的英文句、待译词、中文译文及token长度，属于示例整组效应。",
+  "observation_units": 24,
+  "patch_units": 28,
+  "generation_units": 52,
+  "separate_technical_prefills": 1,
+  "max_new_tokens": 8,
+  "dtype": "bfloat16",
+  "device": "mps",
+  "algorithm": "manual greedy raw logits; cached decoding; no logits processors; no sampling",
+  "intervention": "一次prefill，仅最后token；block按1起算；attn为输出投影后的更新量，mlp为MLP更新量，resid为整block输出。",
+  "primary_outcomes": [
+    "first generated token",
+    "first complete line if available",
+    "raw logit(辅助)-raw logit(支持)"
+  ],
+  "auxiliary_outcomes": [
+    "all 16 combination finite differences and exact four-factor Shapley",
+    "actual-final-RMS-scaled component projections, descriptive only"
+  ],
+  "checks": {
+    "expected_unique_keys": 52,
+    "self_patch_exact_token_ids_and_margin": true,
+    "hooks_prefill_only_exact_calls": 1,
+    "random_distance_ratio": [
+      0.95,
+      1.05
+    ],
+    "direct_manual_firststep_max_candidate_error": 0.125,
+    "direct_projection_margin_error_max": 0.25,
+    "residual_sum_relative_l2_max": 0.1
+  },
+  "limitations": [
+    "终止行为只观察8 token窗口。",
+    "只测三个后段block与一个残差站点，未穷尽路径。",
+    "单个随机方向只作局部对照，非完整随机基线分布。",
+    "空白长度匹配同时改变格式，属于部分排查。",
+    "逆向替换的作用不等于数学上的必要性。",
+    "直接logit投影是当前轨迹的线性分解，单独不证明因果或语义含义。",
+    "模块替换保留目标上游状态；供体与目标混合可能偏离自然状态。",
+    "历史环境可能不同，历史核对与当前自对照分开报告。"
+  ],
+  "source_sha256": {
+    "results/replication_20260918/runs/qwen7b_base_plain/observations.jsonl": "3ed002fb3cd261e6ae6587845a7c7884a8898003f5474029504ebbcbac88f12c"
+  },
+  "data_sha256": {
+    "patches.jsonl": "eab4de9af8070eef9f734d29a8730925e22e2d38a658a6f9eaa98d2c511afa48",
+    "observations.jsonl": "cb28a7d3cadb00701492046d83f1bb175dcec0d27456c0a2516e31c67b32b75b"
+  },
+  "code_sha256": {
+    "analyze.py": "f344a7f541c2ddb22cccc567f62f549312fe9bdcabb601f4c9aff43d64f3a25e",
+    "freeze.py": "45e877f7fc019299922d17024c10285362a6842104493bd56b19d9669f866a3b",
+    "run.py": "c0ba59a2e26520f9dcd2d6e9c6adbcdadf4ba33ed86bbe1e7329901478f6f179",
+    "validate.py": "e8330ca1df5cb85bacaf9beae3fd6aaa299b4b4fe62259e5daec8b0e3b896de4"
+  },
+  "weight_identity": "运行清单记录本地路径、大小和mtime；未验证远端来源真实性。"
+}

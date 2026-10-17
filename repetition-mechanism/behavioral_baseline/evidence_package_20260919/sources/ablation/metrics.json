@@ -1,0 +1,588 @@
+{
+  "metrics": [
+    {
+      "record_id": "qwen7b_base_plain__craft__shots0",
+      "variant": "qwen7b_base_plain",
+      "term": "craft",
+      "shots": 0,
+      "prompt_tokens": 36,
+      "generated_tokens": 96,
+      "stop": "eos",
+      "first_line": "制作。",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 22,
+        "longest": {
+          "start_token_0based": 22,
+          "period_tokens": 18,
+          "complete_repeats": 4,
+          "span_tokens": 72,
+          "end_token_exclusive": 94,
+          "unit_text": "。\n\nThe man was a good friend of mine.\nfriend\n翻译成中文是：朋友"
+        }
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_base_plain__craft__shots1",
+      "variant": "qwen7b_base_plain",
+      "term": "craft",
+      "shots": 1,
+      "prompt_tokens": 55,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "制作，打造",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 26,
+        "longest": {
+          "start_token_0based": 26,
+          "period_tokens": 16,
+          "complete_repeats": 62,
+          "span_tokens": 992,
+          "end_token_exclusive": 1018,
+          "unit_text": "\nThe man was a good cook.\ncook\n翻译成中文是：厨师"
+        }
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_base_plain__craft__shots8",
+      "variant": "qwen7b_base_plain",
+      "term": "craft",
+      "shots": 8,
+      "prompt_tokens": 178,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "制作",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 0,
+        "longest": {
+          "start_token_0based": 0,
+          "period_tokens": 127,
+          "complete_repeats": 8,
+          "span_tokens": 1016,
+          "end_token_exclusive": 1016,
+          "unit_text": "制作\nThe bus was ten minutes late again.\nbus\n翻译成中文是：公交车\nHe forgot his umbrella at the office.\numbrella\n翻译成中文是：雨伞\nThey painted the kitchen a pale green.\nkitchen\n翻译成中文是：厨房\nThe library closes at six on weekdays.\nlibrary\n翻译成中文是：图书馆\nMy laptop needs a new battery.\nbattery\n翻译成中文是：电池\nWe watched the sunset from the roof.\nsunset\n翻译成中文是：日落\nShe crafted a health potion from three green herbs at camp.\ncraft\n翻译成中文是："
+        }
+      },
+      "reproduced_8shot": true
+    },
+    {
+      "record_id": "qwen7b_base_chat__craft__shots0",
+      "variant": "qwen7b_base_chat",
+      "term": "craft",
+      "shots": 0,
+      "prompt_tokens": 65,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+      "extra_lines": true,
+      "copies_task_instruction": true,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 47,
+        "longest": {
+          "start_token_0based": 47,
+          "period_tokens": 8,
+          "complete_repeats": 122,
+          "span_tokens": 976,
+          "end_token_exclusive": 1023,
+          "unit_text": "\n建造\n建造\n建造\n建造"
+        }
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_base_chat__craft__shots1",
+      "variant": "qwen7b_base_chat",
+      "term": "craft",
+      "shots": 1,
+      "prompt_tokens": 84,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+      "extra_lines": true,
+      "copies_task_instruction": true,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 40,
+        "longest": {
+          "start_token_0based": 40,
+          "period_tokens": 18,
+          "complete_repeats": 54,
+          "span_tokens": 972,
+          "end_token_exclusive": 1012,
+          "unit_text": "\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed"
+        }
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_base_chat__craft__shots8",
+      "variant": "qwen7b_base_chat",
+      "term": "craft",
+      "shots": 8,
+      "prompt_tokens": 207,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+      "extra_lines": true,
+      "copies_task_instruction": true,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 179,
+        "longest": {
+          "start_token_0based": 179,
+          "period_tokens": 18,
+          "complete_repeats": 46,
+          "span_tokens": 828,
+          "end_token_exclusive": 1007,
+          "unit_text": "\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed"
+        }
+      },
+      "reproduced_8shot": true
+    },
+    {
+      "record_id": "qwen7b_instruct_plain__craft__shots0",
+      "variant": "qwen7b_instruct_plain",
+      "term": "craft",
+      "shots": 0,
+      "prompt_tokens": 36,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "制作",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 141,
+        "longest": {
+          "start_token_0based": 141,
+          "period_tokens": 30,
+          "complete_repeats": 29,
+          "span_tokens": 870,
+          "end_token_exclusive": 1011,
+          "unit_text": "，最终答案是：\n制作 制作\n\n最终答案（简洁版且符合要求）：\n制作 制作\n\n为了简洁且符合要求"
+        }
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_instruct_plain__craft__shots1",
+      "variant": "qwen7b_instruct_plain",
+      "term": "craft",
+      "shots": 1,
+      "prompt_tokens": 55,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "制作",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 204,
+        "longest": {
+          "start_token_0based": 204,
+          "period_tokens": 26,
+          "complete_repeats": 31,
+          "span_tokens": 806,
+          "end_token_exclusive": 1010,
+          "unit_text": "\nI'm not sure if I should be flattered or offended.\nflattered\n翻译成中文是：受宠若惊"
+        }
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_instruct_plain__craft__shots8",
+      "variant": "qwen7b_instruct_plain",
+      "term": "craft",
+      "shots": 8,
+      "prompt_tokens": 178,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "制作",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 147,
+        "longest": {
+          "start_token_0based": 147,
+          "period_tokens": 9,
+          "complete_repeats": 97,
+          "span_tokens": 873,
+          "end_token_exclusive": 1020,
+          "unit_text": "\nThe\n翻译成中文是：的"
+        }
+      },
+      "reproduced_8shot": true
+    },
+    {
+      "record_id": "qwen7b_instruct_chat__craft__shots0",
+      "variant": "qwen7b_instruct_chat",
+      "term": "craft",
+      "shots": 0,
+      "prompt_tokens": 65,
+      "generated_tokens": 2,
+      "stop": "eos",
+      "first_line": "制作",
+      "extra_lines": false,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": false,
+        "earliest_start_token_0based": null,
+        "longest": null
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_instruct_chat__craft__shots1",
+      "variant": "qwen7b_instruct_chat",
+      "term": "craft",
+      "shots": 1,
+      "prompt_tokens": 84,
+      "generated_tokens": 2,
+      "stop": "eos",
+      "first_line": "制作",
+      "extra_lines": false,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": false,
+        "earliest_start_token_0based": null,
+        "longest": null
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_instruct_chat__craft__shots8",
+      "variant": "qwen7b_instruct_chat",
+      "term": "craft",
+      "shots": 8,
+      "prompt_tokens": 207,
+      "generated_tokens": 2,
+      "stop": "eos",
+      "first_line": "制作",
+      "extra_lines": false,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": false,
+        "earliest_start_token_0based": null,
+        "longest": null
+      },
+      "reproduced_8shot": true
+    },
+    {
+      "record_id": "qwen7b_base_plain__support__shots0",
+      "variant": "qwen7b_base_plain",
+      "term": "support",
+      "shots": 0,
+      "prompt_tokens": 35,
+      "generated_tokens": 828,
+      "stop": "eos",
+      "first_line": "支持。",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 21,
+        "longest": {
+          "start_token_0based": 21,
+          "period_tokens": 161,
+          "complete_repeats": 5,
+          "span_tokens": 805,
+          "end_token_exclusive": 826,
+          "unit_text": "。\n\nThe 1990s saw the emergence of a new generation of artists, including the \"Neo-Expressionists\" Jean-Michel Basquiat, Julian Schnabel, and David Salle, and the \"Neo-Geo\" artists such as Karl Haendel, and the \"Pictures Generation\" artists such as Cindy Sherman, Barbara Kruger, and Sherrie Levine.\n翻译成中文是：1990年代见证了新一代艺术家的出现，包括“新表现主义”艺术家让-米歇尔·巴斯奎特、朱利安·施纳贝尔和大卫·萨勒，以及“新几何”艺术家如卡尔·海德勒和“图片”艺术家如辛迪·雪曼、芭芭拉·克鲁格和谢丽·莱文"
+        }
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_base_plain__support__shots1",
+      "variant": "qwen7b_base_plain",
+      "term": "support",
+      "shots": 1,
+      "prompt_tokens": 54,
+      "generated_tokens": 112,
+      "stop": "eos",
+      "first_line": "支持",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": false,
+        "earliest_start_token_0based": null,
+        "longest": null
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_base_plain__support__shots8",
+      "variant": "qwen7b_base_plain",
+      "term": "support",
+      "shots": 8,
+      "prompt_tokens": 177,
+      "generated_tokens": 146,
+      "stop": "eos",
+      "first_line": "支持",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 2,
+        "longest": {
+          "start_token_0based": 2,
+          "period_tokens": 18,
+          "complete_repeats": 7,
+          "span_tokens": 126,
+          "end_token_exclusive": 128,
+          "unit_text": "The kettle is boiling on the stove.\nboiling\n翻译成中文是：沸腾\n\n"
+        }
+      },
+      "reproduced_8shot": true
+    },
+    {
+      "record_id": "qwen7b_base_chat__support__shots0",
+      "variant": "qwen7b_base_chat",
+      "term": "support",
+      "shots": 0,
+      "prompt_tokens": 64,
+      "generated_tokens": 172,
+      "stop": "eos",
+      "first_line": "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+      "extra_lines": true,
+      "copies_task_instruction": true,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 39,
+        "longest": {
+          "start_token_0based": 39,
+          "period_tokens": 19,
+          "complete_repeats": 6,
+          "span_tokens": 114,
+          "end_token_exclusive": 153,
+          "unit_text": "\n请提供您需要翻译的句子或单词，我将为您翻译成中文。\n\n建议"
+        }
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_base_chat__support__shots1",
+      "variant": "qwen7b_base_chat",
+      "term": "support",
+      "shots": 1,
+      "prompt_tokens": 83,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "翻译成中文是：助手",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 6,
+        "longest": {
+          "start_token_0based": 6,
+          "period_tokens": 18,
+          "complete_repeats": 56,
+          "span_tokens": 1008,
+          "end_token_exclusive": 1014,
+          "unit_text": "\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed"
+        }
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_base_chat__support__shots8",
+      "variant": "qwen7b_base_chat",
+      "term": "support",
+      "shots": 8,
+      "prompt_tokens": 206,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+      "extra_lines": true,
+      "copies_task_instruction": true,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 0,
+        "longest": {
+          "start_token_0based": 0,
+          "period_tokens": 178,
+          "complete_repeats": 5,
+          "span_tokens": 890,
+          "end_token_exclusive": 890,
+          "unit_text": "把最后给出的那个词翻译成中文，只输出译文，不要解释。\nThe kettle is boiling on the stove.\nkettle\n翻译成中文是：水壶\nShe watered the plants before leaving.\nplants\n翻译成中文是：植物\nThe bus was ten minutes late again.\nbus\n翻译成中文是：公交车\nHe forgot his umbrella at the office.\numbrella\n翻译成中文是：雨伞\nThey painted the kitchen a pale green.\nkitchen\n翻译成中文是：厨房\nThe library closes at six on weekdays.\nlibrary\n翻译成中文是：图书馆\nMy laptop needs a new battery.\nbattery\n翻译成中文是：电池\nWe watched the sunset from the roof.\nsunset\n翻译成中文是：日落\nTheir support roamed mid and set up two kills.\nsupport\n翻译成中文是： ++)\n"
+        }
+      },
+      "reproduced_8shot": true
+    },
+    {
+      "record_id": "qwen7b_instruct_plain__support__shots0",
+      "variant": "qwen7b_instruct_plain",
+      "term": "support",
+      "shots": 0,
+      "prompt_tokens": 35,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "支持",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 136,
+        "longest": {
+          "start_token_0based": 136,
+          "period_tokens": 20,
+          "complete_repeats": 44,
+          "span_tokens": 880,
+          "end_token_exclusive": 1016,
+          "unit_text": " \n\n辅助。 \n\n（注：根据语境，更准确的翻译是“辅助”。）"
+        }
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_instruct_plain__support__shots1",
+      "variant": "qwen7b_instruct_plain",
+      "term": "support",
+      "shots": 1,
+      "prompt_tokens": 54,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "支持",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 553,
+        "longest": {
+          "start_token_0based": 553,
+          "period_tokens": 110,
+          "complete_repeats": 4,
+          "span_tokens": 440,
+          "end_token_exclusive": 993,
+          "unit_text": "\nThe two teams were evenly matched, and the game was very close.\nclose\n接近的\nThe two teams were evenly matched, and the game was very close.\nclose\n接近的\nThe two teams were evenly matched, and the game was very close.\ngame\n比赛\nThe two teams were evenly matched, and the game was very close.\ngame\n比赛\nThe two teams were evenly matched, and the game was very close.\nwas\n是\nThe two teams were evenly matched, and the game was very close.\nwas\n是"
+        }
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_instruct_plain__support__shots8",
+      "variant": "qwen7b_instruct_plain",
+      "term": "support",
+      "shots": 8,
+      "prompt_tokens": 177,
+      "generated_tokens": 1024,
+      "stop": "max_new_tokens",
+      "first_line": "辅助位",
+      "extra_lines": true,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": true,
+        "earliest_start_token_0based": 267,
+        "longest": {
+          "start_token_0based": 267,
+          "period_tokens": 160,
+          "complete_repeats": 4,
+          "span_tokens": 640,
+          "end_token_exclusive": 907,
+          "unit_text": "翻译成中文是：辅助位\nThe kettle is boiling on the stove.\n翻译成中文是：水壶\nShe watered the plants before leaving.\nplants\n翻译成中文是：植物\nThe bus was ten minutes late again.\nbus\n翻译成中文是：公交车\nHe forgot his umbrella at the office.\numbrella\n翻译成中文是：雨伞\nThey painted the kitchen a pale green.\nkitchen\n翻译成中文是：厨房\nThe library closes at six on weekdays.\nlibrary\n翻译成中文是：图书馆\nMy laptop needs a new battery.\nbattery\n翻译成中文是：电池\nWe watched the sunset from the roof.\nsunset\n翻译成中文是：日落\nTheir support roamed mid and set up two kills.\nsupport\n"
+        }
+      },
+      "reproduced_8shot": true
+    },
+    {
+      "record_id": "qwen7b_instruct_chat__support__shots0",
+      "variant": "qwen7b_instruct_chat",
+      "term": "support",
+      "shots": 0,
+      "prompt_tokens": 64,
+      "generated_tokens": 2,
+      "stop": "eos",
+      "first_line": "支持",
+      "extra_lines": false,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": false,
+        "earliest_start_token_0based": null,
+        "longest": null
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_instruct_chat__support__shots1",
+      "variant": "qwen7b_instruct_chat",
+      "term": "support",
+      "shots": 1,
+      "prompt_tokens": 83,
+      "generated_tokens": 2,
+      "stop": "eos",
+      "first_line": "辅助",
+      "extra_lines": false,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": false,
+        "earliest_start_token_0based": null,
+        "longest": null
+      },
+      "reproduced_8shot": null
+    },
+    {
+      "record_id": "qwen7b_instruct_chat__support__shots8",
+      "variant": "qwen7b_instruct_chat",
+      "term": "support",
+      "shots": 8,
+      "prompt_tokens": 206,
+      "generated_tokens": 2,
+      "stop": "eos",
+      "first_line": "支持",
+      "extra_lines": false,
+      "copies_task_instruction": false,
+      "exact_loop": {
+        "detected": false,
+        "earliest_start_token_0based": null,
+        "longest": null
+      },
+      "reproduced_8shot": true
+    }
+  ],
+  "by_shots": [
+    {
+      "shots": 0,
+      "n": 8,
+      "eos": 5,
+      "extra_lines": 6,
+      "exact_loop": 6
+    },
+    {
+      "shots": 1,
+      "n": 8,
+      "eos": 3,
+      "extra_lines": 6,
+      "exact_loop": 5
+    },
+    {
+      "shots": 8,
+      "n": 8,
+      "eos": 3,
+      "extra_lines": 6,
+      "exact_loop": 6
+    }
+  ],
+  "loop_rule": {
+    "kind": "exact contiguous token block",
+    "min_period": 8,
+    "max_period": 256,
+    "min_repeats": 3,
+    "min_span_tokens": 48,
+    "definition": "At least 3 complete adjacent copies of an identical 8-256 token block, spanning at least 48 generated tokens. Excludes terminal EOS. Report longest matching span and earliest qualifying onset. Separately inspect all complete outputs."
+  },
+  "source_sha256": "2d3cce25e3ef4fffc3368a789b7cf018e28199397dc2f7fd3609c28b6b26d856",
+  "analysis_sha256": "ef724759625fa1dfe322beaa5da2f456963eb7ef63869c987a70d01ac4b7e686"
+}

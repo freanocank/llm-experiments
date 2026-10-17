@@ -1,0 +1,85 @@
+{
+  "utc": "2026-10-12T06:18:06.071223+00:00",
+  "original_protocol": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/challenge100_20261012.json",
+    "bytes": 20472,
+    "sha256": "6bf9410fcde11384e390fbb59fe43fd204c469c4ef367bec7938d1702ba51c88"
+  },
+  "original_failure_preserved": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-12_challenge100_01/inputs/isolation-audit.json",
+    "bytes": 14035,
+    "sha256": "b6cad8a9101be94aa33c691a9ff0768a1c82388e54dc87c19f5f72274da15bca"
+  },
+  "reason": "The first audit treated every prepared draft as actual training. Only one abandoned draft overlaps (3 IDs); immutable selected-run configs and complete exposure orders point to expanded v2 SFT and real-v0.1 GRPO, not that draft.",
+  "actual_training_ancestry": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+      "bytes": 17064563,
+      "sha256": "4957f1a525bd2afa6d230f1f63e3b583ba962dfdfc822185c818a095ca0cd3f3"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl",
+      "bytes": 2443554,
+      "sha256": "071e0f7a6e181b884f14c5ab926eb031a03af809917f43886dfff81f17205015"
+    }
+  ],
+  "ancestry_evidence": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_metricx_half_lr_seed44_train_01/inputs/config.json",
+      "bytes": 10008,
+      "sha256": "2497a1d05d8f136d6d25a903e2aec4979f5b9eaf0925221a4964b08e5fa86b8b"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_metricx_half_lr_seed44_train_01/inputs/training_order.json",
+      "bytes": 32114,
+      "sha256": "f765006cde490b41a13805d21322426d30663831439a61c14f342f4958549e4b"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/inputs/config.json",
+      "bytes": 2681,
+      "sha256": "53f69ccd0d2718f81a34af4f0419a4c99aa818652754fada2aa573ec4a1651de"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/inputs/training_order.json",
+      "bytes": 221714,
+      "sha256": "9a19b4dfd4b9ba2b4e5e352e0ea39e8dfd017ebeab5166e69782821178d3adf7"
+    }
+  ],
+  "retained_global_draft_overlap": [
+    {
+      "file": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-curation-20260922-draft01/canonical/train_sft.jsonl",
+        "bytes": 2176815,
+        "sha256": "81214098287d0fae6370344ee020423cf24e788f8eba55915474e390b243f5fe"
+      },
+      "count": 1013,
+      "intersections": {
+        "id": [
+          "EK2-695126e1e9d512f4d9ce",
+          "EK2-6f28a77635df691b85a8",
+          "EK2-f3959d11fa7987b1a8fa"
+        ],
+        "group": [],
+        "normalized": [
+          "$effect_list_bullet$ events will lead to occasions to gain [opinion|e]\\n$effect_list_bullet$ certain options will allow for [stress|e] loss\\n$effect_list_bullet$ #n this feast will not be a [holiday|e] feast!#!\\n\\n#weak does a feast #emp need#! a reason?#!",
+          "while i was enjoying the feast, [prankster.getnamenotooltip] approached me with a big smile.\\n\\n\"here, [root.getcharacter.getfirstnamenotooltip], i have someone very special to introduce you. it's a very important and noble guest that's really interested to meet you.\"\\n\\nthat piqued my curiosity. who could it be? i was asked to close my eyes because it was a surprise and the guest was very shy. when i was asked to open them again, there was a pig wearing a crown and a cape. i looked straight into [prankster.getfirstnamenotooltip] and [prankster.getshehe] started laughing uncontrollably.",
+          "you will pay for this, [prankster.getshortuinamenotooltip], i swear it."
+        ],
+        "NFKC_normalized": [
+          "$effect_list_bullet$ events will lead to occasions to gain [opinion|e]\\n$effect_list_bullet$ certain options will allow for [stress|e] loss\\n$effect_list_bullet$ #n this feast will not be a [holiday|e] feast!#!\\n\\n#weak does a feast #emp need#! a reason?#!",
+          "while i was enjoying the feast, [prankster.getnamenotooltip] approached me with a big smile.\\n\\n\"here, [root.getcharacter.getfirstnamenotooltip], i have someone very special to introduce you. it's a very important and noble guest that's really interested to meet you.\"\\n\\nthat piqued my curiosity. who could it be? i was asked to close my eyes because it was a surprise and the guest was very shy. when i was asked to open them again, there was a pig wearing a crown and a cape. i looked straight into [prankster.getfirstnamenotooltip] and [prankster.getshehe] started laughing uncontrollably.",
+          "you will pay for this, [prankster.getshortuinamenotooltip], i swear it."
+        ]
+      }
+    }
+  ],
+  "all_other_prepared_canonical_training_files_zero_overlap": true,
+  "change": "Classify unused draft overlap separately from actual training exposure; no challenge entry, model, prompt, score, decoding setting or system selection changes.",
+  "challenge_population_unchanged": 100,
+  "challenge_generation_already_done": 0,
+  "new_preparation_code": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/prepare_challenge100_v2_20261012.py",
+    "bytes": 7039,
+    "sha256": "f8a7201897775145dcb4ce88101109cf67bd9230fc6fb8d8e90af7847d862c3e"
+  }
+}

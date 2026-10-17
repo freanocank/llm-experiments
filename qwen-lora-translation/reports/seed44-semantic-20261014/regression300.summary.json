@@ -1,0 +1,261 @@
+{
+  "utc": "2026-10-13T18:22:40+00:00",
+  "scope": "POST_CHALLENGE_EXPLORATORY_SEED44_INITIALIZER_COMPARISON",
+  "records": 300,
+  "groups": 23,
+  "metrics": {
+    "COMET": {
+      "SFT_S": 0.8337258024017016,
+      "deployment61_dpo": 0.8352375520269076,
+      "DS_01": 0.8473894561330477,
+      "DS_02": 0.8439056578278542,
+      "DS_03": 0.8464935464660327,
+      "DS_04": 0.8465028554201126,
+      "DS_05": 0.8461734002828598,
+      "DS_06": 0.8456588593125344,
+      "DS_07": 0.8457952822248141,
+      "DS_08": 0.8459048941731453,
+      "DS_09": 0.8457455339034399,
+      "DS_10": 0.845544170041879,
+      "Seed44_parent": 0.8334621305267016,
+      "seed44_semantic61_dpo": 0.8307038575410843,
+      "G_parent": null
+    },
+    "BLEU": {
+      "SFT_S": 46.6864015099282,
+      "G_parent": 46.707558979564475,
+      "deployment61_dpo": 46.99690451078246,
+      "DS_01": 49.206582766930765,
+      "DS_02": 48.79932511508976,
+      "DS_03": 49.157716218225836,
+      "DS_04": 48.56749034030413,
+      "DS_05": 48.76633580826453,
+      "DS_06": 48.7468537417417,
+      "DS_07": 48.72884063128114,
+      "DS_08": 49.136788419756805,
+      "DS_09": 48.67489154176549,
+      "DS_10": 48.76277706635624,
+      "Seed44_parent": 47.021898342983874,
+      "seed44_semantic61_dpo": 46.323811040552194
+    },
+    "chrF": {
+      "SFT_S": 57.72989437583066,
+      "G_parent": 57.530950919459414,
+      "deployment61_dpo": 57.936831549557155,
+      "DS_01": 59.59374593471678,
+      "DS_02": 59.10293042188092,
+      "DS_03": 59.49152355042836,
+      "DS_04": 59.06728544313431,
+      "DS_05": 59.00974175526964,
+      "DS_06": 59.04148195767146,
+      "DS_07": 59.215307946275345,
+      "DS_08": 59.51154265263335,
+      "DS_09": 59.27877123096994,
+      "DS_10": 59.34312961663951,
+      "Seed44_parent": 58.00070214113693,
+      "seed44_semantic61_dpo": 57.4674458045761
+    }
+  },
+  "contrasts": {
+    "COMET": {
+      "Seed44_parent": {
+        "delta": -0.0027582729856172605,
+        "ci95": [
+          -0.004784417352611231,
+          -0.0006714059052378372
+        ]
+      },
+      "deployment61_dpo": {
+        "delta": -0.004533694485823303,
+        "ci95": [
+          -0.00907007162097553,
+          -0.00018478141141100348
+        ]
+      },
+      "SFT_S": {
+        "delta": -0.0030219448606172428,
+        "ci95": [
+          -0.00771689667225463,
+          0.0016481872366362928
+        ]
+      },
+      "G_parent": {
+        "delta": null,
+        "ci95": null
+      },
+      "DeepSeek10": {
+        "mean": 0.8459113655785719,
+        "delta": -0.015207508037487605,
+        "ci95": [
+          -0.02590168053206836,
+          -0.0055810984715117945
+        ]
+      }
+    },
+    "BLEU": {
+      "Seed44_parent": {
+        "delta": -0.6980873024316807,
+        "ci95": [
+          -1.071343382001618,
+          -0.2523624010895979
+        ]
+      },
+      "deployment61_dpo": {
+        "delta": -0.6730934702302633,
+        "ci95": [
+          -1.2915068825073255,
+          0.2893767916596046
+        ]
+      },
+      "SFT_S": {
+        "delta": -0.36259046937600914,
+        "ci95": [
+          -1.0877901231170548,
+          0.34208197082646297
+        ]
+      },
+      "G_parent": {
+        "delta": -0.3837479390122809,
+        "ci95": [
+          -1.8804985116180473,
+          2.9566292975122406
+        ]
+      },
+      "DeepSeek10": {
+        "mean": 48.85476016497164,
+        "delta": -2.5309491244194433,
+        "ci95": [
+          -4.923058096294655,
+          0.21465744139877352
+        ]
+      }
+    },
+    "chrF": {
+      "Seed44_parent": {
+        "delta": -0.5332563365608252,
+        "ci95": [
+          -0.9105145488277537,
+          -0.19988277551501615
+        ]
+      },
+      "deployment61_dpo": {
+        "delta": -0.4693857449810537,
+        "ci95": [
+          -1.2611757357539044,
+          0.11643868138953031
+        ]
+      },
+      "SFT_S": {
+        "delta": -0.2624485712545592,
+        "ci95": [
+          -0.8155755907161781,
+          0.188612767884334
+        ]
+      },
+      "G_parent": {
+        "delta": -0.06350511488331279,
+        "ci95": [
+          -1.565379034057528,
+          1.985164169888366
+        ]
+      },
+      "DeepSeek10": {
+        "mean": 59.26554605096196,
+        "delta": -1.7981002463858573,
+        "ci95": [
+          -4.090368455296729,
+          0.2467047884663942
+        ]
+      }
+    }
+  },
+  "diagnostics": {
+    "SFT_S": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 9
+    },
+    "G_parent": {
+      "empty": 0,
+      "large_dynamic_repetition": 1,
+      "syntax_review_candidates": 4
+    },
+    "deployment61_dpo": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 7
+    },
+    "DS_01": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 13
+    },
+    "DS_02": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 16
+    },
+    "DS_03": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 15
+    },
+    "DS_04": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 16
+    },
+    "DS_05": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 16
+    },
+    "DS_06": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 17
+    },
+    "DS_07": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 16
+    },
+    "DS_08": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 13
+    },
+    "DS_09": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 14
+    },
+    "DS_10": {
+      "empty": 0,
+      "large_dynamic_repetition": 0,
+      "syntax_review_candidates": 15
+    },
+    "Seed44_parent": {
+      "empty": 0,
+      "large_dynamic_repetition": 1,
+      "syntax_review_candidates": 7
+    },
+    "seed44_semantic61_dpo": {
+      "empty": 0,
+      "large_dynamic_repetition": 1,
+      "syntax_review_candidates": 8,
+      "caps": 0
+    }
+  },
+  "metric_signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "new_COMET_scores": 300,
+  "new_outputs": 300,
+  "independent_confirmation": false,
+  "human_semantic_review": "PENDING",
+  "no_API_calls": true,
+  "challenge_body_read_in_this_attempt": false,
+  "challenge_previously_exposed": true
+}

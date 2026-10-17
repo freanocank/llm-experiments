@@ -1,0 +1,812 @@
+{
+  "tag": "qwen2.5-1.5b-v3",
+  "metric": "margin_gain",
+  "n_terms": 48,
+  "by_condition": {
+    "cond0_noctx": {
+      "n": 48,
+      "mean": 0.0,
+      "median": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "share_gaming": 0.0
+    },
+    "cond1_default": {
+      "n": 48,
+      "mean": -0.775,
+      "median": -0.687,
+      "sd": 5.242,
+      "min": -10.318,
+      "max": 10.115,
+      "share_gaming": 0.438
+    },
+    "cond2_gaming": {
+      "n": 48,
+      "mean": 5.733,
+      "median": 4.982,
+      "sd": 4.731,
+      "min": -4.772,
+      "max": 14.641,
+      "share_gaming": 0.875
+    },
+    "cond3_glossary": {
+      "n": 48,
+      "mean": 16.262,
+      "median": 15.653,
+      "sd": 6.141,
+      "min": -0.138,
+      "max": 30.128,
+      "share_gaming": 0.979
+    },
+    "cond4_frame_everyday": {
+      "n": 48,
+      "mean": 2.248,
+      "median": 1.787,
+      "sd": 4.554,
+      "min": -7.451,
+      "max": 14.787,
+      "share_gaming": 0.708
+    },
+    "cond5_frame_gaming": {
+      "n": 48,
+      "mean": 2.248,
+      "median": 1.787,
+      "sd": 4.554,
+      "min": -7.451,
+      "max": 14.787,
+      "share_gaming": 0.708
+    }
+  },
+  "patterns": {
+    "default_everyday": [],
+    "context_flips": [
+      "ace",
+      "burst",
+      "camp",
+      "carry",
+      "clutch",
+      "flash",
+      "frame",
+      "lag",
+      "mill",
+      "pity",
+      "pull",
+      "push",
+      "recoil",
+      "roll",
+      "salty",
+      "skip",
+      "snowball",
+      "spam",
+      "spawn",
+      "support",
+      "tank",
+      "trash",
+      "whale"
+    ],
+    "context_fails": [
+      "aggro",
+      "backdoor",
+      "kite",
+      "loot",
+      "raid",
+      "throw"
+    ],
+    "glossary_rescues": [
+      "aggro",
+      "backdoor",
+      "kite",
+      "loot",
+      "raid",
+      "throw"
+    ],
+    "everyday_sentence_prefers_gaming": [
+      "banner",
+      "combo",
+      "farm",
+      "feed",
+      "grind",
+      "jungle",
+      "kite",
+      "lane",
+      "peek",
+      "poke",
+      "read",
+      "reroll",
+      "route",
+      "rush",
+      "smoke",
+      "spray",
+      "stun",
+      "throw",
+      "tilt",
+      "token",
+      "wipe"
+    ],
+    "knew_but_unused": [
+      "kite",
+      "loot",
+      "raid",
+      "throw"
+    ],
+    "never_represented": [
+      "aggro",
+      "backdoor"
+    ],
+    "peak_threshold": 0.5
+  },
+  "by_shift_type": {
+    "metonymy": {
+      "n": 6,
+      "mean": 6.123,
+      "median": 5.417,
+      "sd": 4.677,
+      "min": -0.945,
+      "max": 14.641,
+      "share_gaming": 0.833
+    },
+    "loan_shift": {
+      "n": 2,
+      "mean": 3.439,
+      "median": 3.439,
+      "sd": 6.893,
+      "min": -3.455,
+      "max": 10.332,
+      "share_gaming": 0.5
+    },
+    "metaphor": {
+      "n": 17,
+      "mean": 6.881,
+      "median": 6.648,
+      "sd": 5.112,
+      "min": -3.541,
+      "max": 13.402,
+      "share_gaming": 0.824
+    },
+    "narrowing": {
+      "n": 21,
+      "mean": 5.151,
+      "median": 4.082,
+      "sd": 4.081,
+      "min": -4.772,
+      "max": 14.409,
+      "share_gaming": 0.952
+    },
+    "broadening": {
+      "n": 2,
+      "mean": 3.207,
+      "median": 3.207,
+      "sd": 0.468,
+      "min": 2.739,
+      "max": 3.675,
+      "share_gaming": 1.0
+    }
+  },
+  "layer_curve": {
+    "0": {
+      "everyday": 0.341,
+      "gaming": 0.323,
+      "diff": -0.018
+    },
+    "7": {
+      "everyday": 0.749,
+      "gaming": 0.912,
+      "diff": 0.164
+    },
+    "14": {
+      "everyday": 0.584,
+      "gaming": 1.195,
+      "diff": 0.611
+    },
+    "21": {
+      "everyday": -1.272,
+      "gaming": 0.849,
+      "diff": 2.121
+    },
+    "27": {
+      "everyday": -2.756,
+      "gaming": 0.238,
+      "diff": 2.994
+    }
+  },
+  "first_flip_layer": 1,
+  "per_term": {
+    "ace": {
+      "shift_type": "metonymy",
+      "genre": [
+        "FPS",
+        "TCG"
+      ],
+      "noctx": 0.0,
+      "everyday": -1.9914153814315796,
+      "gaming": 8.003778693266213,
+      "glossary": 18.790358997299336,
+      "frame_everyday": 1.4439650177955627,
+      "frame_gaming": 1.4439650177955627
+    },
+    "aggro": {
+      "shift_type": "loan_shift",
+      "genre": [
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": -3.7292718440294266,
+      "gaming": -3.454861283302307,
+      "glossary": 6.138924419879913,
+      "frame_everyday": -0.9067216515541077,
+      "frame_gaming": -0.9067216515541077
+    },
+    "backdoor": {
+      "shift_type": "metaphor",
+      "genre": [
+        "MOBA",
+        "RTS"
+      ],
+      "noctx": 0.0,
+      "everyday": -3.337687000632286,
+      "gaming": -0.11347896233201027,
+      "glossary": 7.7639369778335094,
+      "frame_everyday": -3.858656395226717,
+      "frame_gaming": -3.858656395226717
+    },
+    "banner": {
+      "shift_type": "metonymy",
+      "genre": [
+        "Gacha"
+      ],
+      "noctx": 0.0,
+      "everyday": 2.2964486069977283,
+      "gaming": 5.912321291631088,
+      "glossary": 17.20092019205913,
+      "frame_everyday": 5.344228762667626,
+      "frame_gaming": 5.344228762667626
+    },
+    "burst": {
+      "shift_type": "metaphor",
+      "genre": [
+        "MOBA",
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": -5.4507691860198975,
+      "gaming": 5.893699765205383,
+      "glossary": 18.574306532740593,
+      "frame_everyday": 4.091358184814453,
+      "frame_gaming": 4.091358184814453
+    },
+    "camp": {
+      "shift_type": "narrowing",
+      "genre": [
+        "FPS",
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": -0.46039489284157753,
+      "gaming": 3.768119912594557,
+      "glossary": 10.85308350250125,
+      "frame_everyday": 7.237846057862043,
+      "frame_gaming": 7.237846057862043
+    },
+    "carry": {
+      "shift_type": "broadening",
+      "genre": [
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": -0.1937613682821393,
+      "gaming": 2.738606362603605,
+      "glossary": 10.455310760997236,
+      "frame_everyday": 3.4172909995540977,
+      "frame_gaming": 3.4172909995540977
+    },
+    "clutch": {
+      "shift_type": "metaphor",
+      "genre": [
+        "FPS",
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": -8.29873138666153,
+      "gaming": 10.519491765648127,
+      "glossary": 29.141462807543576,
+      "frame_everyday": 5.963594360509887,
+      "frame_gaming": 5.963594360509887
+    },
+    "combo": {
+      "shift_type": "narrowing",
+      "genre": [
+        "Fighting",
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": 4.777853696490638,
+      "gaming": 4.082363784313202,
+      "glossary": 16.151905864477158,
+      "frame_everyday": 1.6847891211509705,
+      "frame_gaming": 1.6847891211509705
+    },
+    "farm": {
+      "shift_type": "narrowing",
+      "genre": [
+        "MOBA",
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": 0.7880700156092644,
+      "gaming": 5.042048506438732,
+      "glossary": 19.632754050195217,
+      "frame_everyday": -0.07171125710010529,
+      "frame_gaming": -0.07171125710010529
+    },
+    "feed": {
+      "shift_type": "metonymy",
+      "genre": [
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": 9.306446521542966,
+      "gaming": 14.640731065534055,
+      "glossary": 19.232589641585946,
+      "frame_everyday": 1.340060685761273,
+      "frame_gaming": 1.340060685761273
+    },
+    "flash": {
+      "shift_type": "metonymy",
+      "genre": [
+        "FPS"
+      ],
+      "noctx": 0.0,
+      "everyday": -5.156589521095157,
+      "gaming": 4.203007698059082,
+      "glossary": 13.055180698633194,
+      "frame_everyday": 1.889212727546692,
+      "frame_gaming": 1.889212727546692
+    },
+    "frame": {
+      "shift_type": "narrowing",
+      "genre": [
+        "Fighting",
+        "FPS"
+      ],
+      "noctx": 0.0,
+      "everyday": -5.872643114998937,
+      "gaming": 5.8671103697270155,
+      "glossary": 7.6223637741059065,
+      "frame_everyday": -1.5196639513596892,
+      "frame_gaming": -1.5196639513596892
+    },
+    "grind": {
+      "shift_type": "metaphor",
+      "genre": [
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": 4.297275817836635,
+      "gaming": 11.161780472612008,
+      "glossary": 19.430569880409166,
+      "frame_everyday": 2.3901697320397943,
+      "frame_gaming": 2.3901697320397943
+    },
+    "jungle": {
+      "shift_type": "narrowing",
+      "genre": [
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": 0.43120527267456055,
+      "gaming": 1.2833366394042969,
+      "glossary": 13.40520148910582,
+      "frame_everyday": 0.09089422225952148,
+      "frame_gaming": 0.09089422225952148
+    },
+    "kite": {
+      "shift_type": "metaphor",
+      "genre": [
+        "MOBA",
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": 8.158582874573767,
+      "gaming": -1.9932401990517974,
+      "glossary": 30.127996259368956,
+      "frame_everyday": 0.628082343377173,
+      "frame_gaming": 0.628082343377173
+    },
+    "lag": {
+      "shift_type": "narrowing",
+      "genre": [
+        "FPS",
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": -4.307420140132308,
+      "gaming": 0.6588513031601906,
+      "glossary": -0.13774027297040448,
+      "frame_everyday": 3.0069058556109667,
+      "frame_gaming": 3.0069058556109667
+    },
+    "lane": {
+      "shift_type": "narrowing",
+      "genre": [
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": 2.8073025941848755,
+      "gaming": 2.673238158226013,
+      "glossary": 25.035725697875023,
+      "frame_everyday": -4.727463781833649,
+      "frame_gaming": -4.727463781833649
+    },
+    "loot": {
+      "shift_type": "metonymy",
+      "genre": [
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": -6.63974198163487,
+      "gaming": -0.9454439948312938,
+      "glossary": 5.26306582975667,
+      "frame_everyday": -0.9998339353551273,
+      "frame_gaming": -0.9998339353551273
+    },
+    "mill": {
+      "shift_type": "metaphor",
+      "genre": [
+        "TCG"
+      ],
+      "noctx": 0.0,
+      "everyday": -5.967692293925211,
+      "gaming": 4.229312546551228,
+      "glossary": 20.40494173951447,
+      "frame_everyday": 0.6396639984741341,
+      "frame_gaming": 0.6396639984741341
+    },
+    "peek": {
+      "shift_type": "narrowing",
+      "genre": [
+        "FPS"
+      ],
+      "noctx": 0.0,
+      "everyday": 9.488258600234985,
+      "gaming": 6.162875294685364,
+      "glossary": 24.727249450050294,
+      "frame_everyday": 9.209427297115326,
+      "frame_gaming": 9.209427297115326
+    },
+    "pity": {
+      "shift_type": "metaphor",
+      "genre": [
+        "Gacha"
+      ],
+      "noctx": 0.0,
+      "everyday": -3.8548836186528206,
+      "gaming": 3.43834525346756,
+      "glossary": 15.51079436566215,
+      "frame_everyday": 4.173879146575928,
+      "frame_gaming": 4.173879146575928
+    },
+    "poke": {
+      "shift_type": "metaphor",
+      "genre": [
+        "MOBA",
+        "FPS"
+      ],
+      "noctx": 0.0,
+      "everyday": 2.501336097717285,
+      "gaming": 5.6914262771606445,
+      "glossary": 14.967475682497025,
+      "frame_everyday": 3.986104965209961,
+      "frame_gaming": 3.986104965209961
+    },
+    "pull": {
+      "shift_type": "narrowing",
+      "genre": [
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": -4.152997426688671,
+      "gaming": 8.944699302315712,
+      "glossary": 17.444084838032722,
+      "frame_everyday": -2.5831406619399786,
+      "frame_gaming": -2.5831406619399786
+    },
+    "push": {
+      "shift_type": "narrowing",
+      "genre": [
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": -7.911595821380615,
+      "gaming": 10.827938705682755,
+      "glossary": 18.915440742857754,
+      "frame_everyday": -3.1610867977142334,
+      "frame_gaming": -3.1610867977142334
+    },
+    "raid": {
+      "shift_type": "narrowing",
+      "genre": [
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": -4.927892223000526,
+      "gaming": -4.772246487438679,
+      "glossary": 13.26385406497866,
+      "frame_everyday": -5.248075560666621,
+      "frame_gaming": -5.248075560666621
+    },
+    "read": {
+      "shift_type": "narrowing",
+      "genre": [
+        "Fighting"
+      ],
+      "noctx": 0.0,
+      "everyday": 1.9742129282094538,
+      "gaming": 4.581387277226895,
+      "glossary": 14.268624783027917,
+      "frame_everyday": 5.138515444006771,
+      "frame_gaming": 5.138515444006771
+    },
+    "recoil": {
+      "shift_type": "narrowing",
+      "genre": [
+        "FPS"
+      ],
+      "noctx": 0.0,
+      "everyday": -0.9058258980512619,
+      "gaming": 14.4085972905159,
+      "glossary": 18.268443728331476,
+      "frame_everyday": 14.786991015076637,
+      "frame_gaming": 14.786991015076637
+    },
+    "reroll": {
+      "shift_type": "narrowing",
+      "genre": [
+        "Gacha"
+      ],
+      "noctx": 0.0,
+      "everyday": 2.312673345208168,
+      "gaming": 7.555049002170563,
+      "glossary": 14.583694219589233,
+      "frame_everyday": 0.03499935567378998,
+      "frame_gaming": 0.03499935567378998
+    },
+    "roll": {
+      "shift_type": "narrowing",
+      "genre": [
+        "Gacha",
+        "TCG"
+      ],
+      "noctx": 0.0,
+      "everyday": -5.226129014045,
+      "gaming": 3.5938097424805164,
+      "glossary": 12.435073374770582,
+      "frame_everyday": 6.591293839737773,
+      "frame_gaming": 6.591293839737773
+    },
+    "route": {
+      "shift_type": "narrowing",
+      "genre": [
+        "Speedrun"
+      ],
+      "noctx": 0.0,
+      "everyday": 8.522160767111927,
+      "gaming": 3.526449338067323,
+      "glossary": 15.699563472997397,
+      "frame_everyday": -1.066825743764639,
+      "frame_gaming": -1.066825743764639
+    },
+    "rush": {
+      "shift_type": "narrowing",
+      "genre": [
+        "FPS"
+      ],
+      "noctx": 0.0,
+      "everyday": 1.655504748225212,
+      "gaming": 8.469783641397953,
+      "glossary": 12.053318695165217,
+      "frame_everyday": 3.727670520544052,
+      "frame_gaming": 3.727670520544052
+    },
+    "salty": {
+      "shift_type": "metaphor",
+      "genre": [
+        "Gacha",
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": -10.318133144173771,
+      "gaming": 6.647912050364539,
+      "glossary": 14.629661392886192,
+      "frame_everyday": 6.295383733697236,
+      "frame_gaming": 6.295383733697236
+    },
+    "skip": {
+      "shift_type": "narrowing",
+      "genre": [
+        "Speedrun"
+      ],
+      "noctx": 0.0,
+      "everyday": -3.404596945270896,
+      "gaming": 3.5403424575924873,
+      "glossary": 13.068122111260891,
+      "frame_everyday": 4.3316637352108955,
+      "frame_gaming": 4.3316637352108955
+    },
+    "smoke": {
+      "shift_type": "metonymy",
+      "genre": [
+        "FPS"
+      ],
+      "noctx": 0.0,
+      "everyday": 4.455402781488374,
+      "gaming": 4.921207928331569,
+      "glossary": 11.541313790949062,
+      "frame_everyday": 2.9133258409565315,
+      "frame_gaming": 2.9133258409565315
+    },
+    "snowball": {
+      "shift_type": "metaphor",
+      "genre": [
+        "MOBA",
+        "FPS"
+      ],
+      "noctx": 0.0,
+      "everyday": -7.489863417111337,
+      "gaming": 13.11138545256108,
+      "glossary": 29.329207308590412,
+      "frame_everyday": -7.4513511866971385,
+      "frame_gaming": -7.4513511866971385
+    },
+    "spam": {
+      "shift_type": "narrowing",
+      "genre": [
+        "Fighting",
+        "FPS"
+      ],
+      "noctx": 0.0,
+      "everyday": -4.389716112229507,
+      "gaming": 3.6867694398970343,
+      "glossary": 20.426744287426118,
+      "frame_everyday": -2.4546727311389986,
+      "frame_gaming": -2.4546727311389986
+    },
+    "spawn": {
+      "shift_type": "loan_shift",
+      "genre": [
+        "FPS",
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": -1.9071606881916523,
+      "gaming": 10.332033395767212,
+      "glossary": 15.60738993063569,
+      "frame_everyday": 3.2216844260692596,
+      "frame_gaming": 3.2216844260692596
+    },
+    "spray": {
+      "shift_type": "metaphor",
+      "genre": [
+        "FPS"
+      ],
+      "noctx": 0.0,
+      "everyday": 4.44276607199572,
+      "gaming": 11.834797324379906,
+      "glossary": 14.034925190499052,
+      "frame_everyday": 1.287614522210788,
+      "frame_gaming": 1.287614522210788
+    },
+    "stun": {
+      "shift_type": "narrowing",
+      "genre": [
+        "Fighting",
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": 10.115355849266052,
+      "gaming": 11.503408938646317,
+      "glossary": 14.904857627116144,
+      "frame_everyday": 9.661187678575516,
+      "frame_gaming": 9.661187678575516
+    },
+    "support": {
+      "shift_type": "narrowing",
+      "genre": [
+        "MOBA",
+        "FPS"
+      ],
+      "noctx": 0.0,
+      "everyday": -7.081040233373642,
+      "gaming": 2.7583965975791216,
+      "glossary": 10.423608071403578,
+      "frame_everyday": -5.11368989944458,
+      "frame_gaming": -5.11368989944458
+    },
+    "tank": {
+      "shift_type": "broadening",
+      "genre": [
+        "MOBA",
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": -3.385921588167548,
+      "gaming": 3.6749740671366453,
+      "glossary": 21.016808301676065,
+      "frame_everyday": -0.22435995005071163,
+      "frame_gaming": -0.22435995005071163
+    },
+    "throw": {
+      "shift_type": "metaphor",
+      "genre": [
+        "MOBA"
+      ],
+      "noctx": 0.0,
+      "everyday": 3.077740877866745,
+      "gaming": -3.541473001241684,
+      "glossary": 17.567864060401917,
+      "frame_everyday": 8.049154847860336,
+      "frame_gaming": 8.049154847860336
+    },
+    "tilt": {
+      "shift_type": "metaphor",
+      "genre": [
+        "MOBA",
+        "TCG"
+      ],
+      "noctx": 0.0,
+      "everyday": 4.545103876385838,
+      "gaming": 13.402382007334381,
+      "glossary": 17.831465287599713,
+      "frame_everyday": 13.877002805937082,
+      "frame_gaming": 13.877002805937082
+    },
+    "token": {
+      "shift_type": "metaphor",
+      "genre": [
+        "TCG"
+      ],
+      "noctx": 0.0,
+      "everyday": 1.803077843040228,
+      "gaming": 11.468042578548193,
+      "glossary": 14.991731729358435,
+      "frame_everyday": 1.3377191685140133,
+      "frame_gaming": 1.3377191685140133
+    },
+    "trash": {
+      "shift_type": "metaphor",
+      "genre": [
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": -0.468636060890276,
+      "gaming": 4.698993526166305,
+      "glossary": 16.730003394186497,
+      "frame_everyday": 0.49055513652274385,
+      "frame_gaming": 0.49055513652274385
+    },
+    "whale": {
+      "shift_type": "metaphor",
+      "genre": [
+        "Gacha"
+      ],
+      "noctx": 0.0,
+      "everyday": -9.403829853981733,
+      "gaming": 9.719544351100922,
+      "glossary": 28.751727802446112,
+      "frame_everyday": 4.621144603937864,
+      "frame_gaming": 4.621144603937864
+    },
+    "wipe": {
+      "shift_type": "metaphor",
+      "genre": [
+        "MMO"
+      ],
+      "noctx": 0.0,
+      "everyday": 1.293063001241535,
+      "gaming": 10.804392052465118,
+      "glossary": 19.451764953904785,
+      "frame_everyday": 4.381578847998753,
+      "frame_gaming": 4.381578847998753
+    }
+  }
+}

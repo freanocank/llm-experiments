@@ -1,0 +1,763 @@
+{
+  "status": "COMPLETE_AUDITED_ARCHIVED",
+  "utc": "2026-09-28T10:02:29.686867+00:00",
+  "training_arms": 2,
+  "steps_per_arm": 256,
+  "supervised_tokens_per_arm": 8732,
+  "new_generations": 1000,
+  "new_COMET_scores": 1000,
+  "model_reviewed_examples": 13,
+  "human_review": "NOT_RUN",
+  "challenge_opened": false,
+  "recurring_monitoring": false,
+  "new_API_calls": 0,
+  "next_training": "NOT_STARTED",
+  "dev_candidate": null,
+  "goal_achieved": false,
+  "workbook": {
+    "status": "PASS",
+    "utc": "2026-09-28T09:56:52.707191+00:00",
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/workbook-2026-09-22/outputs/export-04/实验记录与译文评价.xlsx",
+    "sha256": "5005222496157d78428819cea04275582e02ebd783c88d78bb9c3e739b3e4645",
+    "backup_sha256": "0ea61e6a1d532467747daf14fa483eaf2548d2be6f008e175902a29bfa1e81bb",
+    "sheets": 80,
+    "charts": 154,
+    "ZIP_integrity": "PASS",
+    "old_cells_and_styles_preserved": 1353146,
+    "old_charts_preserved": 150,
+    "all_prior_manual_notes_preserved": true,
+    "new_model_translations": 1000,
+    "new_manual_cells": 1000,
+    "new_review_columns": [
+      "L",
+      "M"
+    ],
+    "observed_previews": 12,
+    "preservation_receipt": "workbook-preservation-check.json",
+    "visual_receipt": "workbook-visual-check.json"
+  },
+  "frozen_source_check": {
+    "status": "PASS",
+    "utc": "2026-09-28T09:56:53.889829+00:00",
+    "unique_frozen_files": 91,
+    "all_frozen_sources_unchanged": true,
+    "summary_sha256": "5630e177ac762c8abb709af9ff2fb7b0fd945f7d30c44a2b8be98afcf6b564fb"
+  },
+  "files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/literal_weight_v2_20260928.json",
+      "sha256": "ef8a737820334ba169674be71b07389486353750561367413ac3234d57d0a5ac",
+      "bytes": 8554
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/docs/13-持续训练与筛选记录.md",
+      "sha256": "f147d06fd37497046fa06a9bc7530a079e4cd3324054615c96d12be548381d15",
+      "bytes": 154176
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/docs/23-片段加权SFT试验.md",
+      "sha256": "4b475812e7f3f110910349e1b45f5ed4c811c12e40b49229824d34706dab65ee",
+      "bytes": 6970
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/README_ZH.md",
+      "sha256": "2b42db07504baa578883636ae649d638f3f95b13941fb006155b7224207ed5dc",
+      "bytes": 2864
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/dev-selection.json",
+      "sha256": "9af19151c490384c3ed4a58ad801b9491f53c42fce3bf417454df9e997dd5c8f",
+      "bytes": 1348
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/dev200.analysis-manifest.json",
+      "sha256": "4a8ef7e5919256c4e5cd5abe8023d7fbe8aeb25a1809c6bd4d8d9af4e337a8d3",
+      "bytes": 2047
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/dev200.bootstrap.npz",
+      "sha256": "2ed4dabe539c469e5325141fb8cc98e9f573ad0175e77642b1913cec612f8b52",
+      "bytes": 694623
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/dev200.capacity.json",
+      "sha256": "0424af93b711a496ebce0943cea9ada3e0d0776a3f72dc840db8512d1cfc12a5",
+      "bytes": 33112
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/dev200.case-candidates.json",
+      "sha256": "b43cc83356aaf58a1811ff317e8d95563224162bd9a8e2877949d0c640c3fa7d",
+      "bytes": 7994
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/dev200.case-review.json",
+      "sha256": "7ba42f21cc17cdc14ef4f949e3015bb5f3ae25c9f550d54748fc06b643e5555e",
+      "bytes": 9814
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/dev200.comparison.json",
+      "sha256": "88a9ab690433310561d840627d821e2c71d86d15d48aeda1f1dce2a9dcc1f085",
+      "bytes": 1730757
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/dev200.scorer-parity.json",
+      "sha256": "a2956edf8c6555d80313b88376adeb88deec4f46b07f1625fc29fa215a37d287",
+      "bytes": 75
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/dev200.summary.json",
+      "sha256": "cf5500c4b067309e061ed253b6da2b1d3e9163cc4b58750e6289cdfc48ce1b04",
+      "bytes": 14883
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/dev200__uniform.scores.json",
+      "sha256": "de676fb391602db6b86b4fb0e9ca28591cf56924435ef0fddf6ccdc44340d1de",
+      "bytes": 17381
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/dev200__weighted.scores.json",
+      "sha256": "0e390540c8197aad0dbe2dc2657246a5548f9741c44ecd149ca265ed9840076d",
+      "bytes": 17382
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/figure-source.json",
+      "sha256": "71dc595d308a816965ac611fd29b39411ff7a18d92ccad3f6b6fea0957d4383c",
+      "bytes": 4137
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/figure-visual-check.json",
+      "sha256": "1c06836b2ebb3e94449bca6c0f58359e0ff0c62d95966cb68b7be51632047444",
+      "bytes": 1112
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/independent-audit.json",
+      "sha256": "7491a1a35b9ef1cee89167324a1f79e219596be211d6498b826f54b7abf1407b",
+      "bytes": 1624
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/literal-weight-intervals.png",
+      "sha256": "36d2c9bdaa5478c75f4a04fffeefe8447e27e42571a0ae78a86df7d6eb461234",
+      "bytes": 135115
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/literal-weight-intervals.svg",
+      "sha256": "cedb9048f833fe01a2e60449cd01f776f53be44cdf1f74567ea7db1d27ae269a",
+      "bytes": 108771
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/literal-weight-scores.png",
+      "sha256": "01bb301c8cbe176c7498abbe3dd773550392ac91a8958030b3efa2b19f305325",
+      "bytes": 205403
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/literal-weight-scores.svg",
+      "sha256": "ee009a5c38914670118e98fa53e106891867444efa350c1dbed764dfd5720cc4",
+      "bytes": 142806
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/literal-weight-training.png",
+      "sha256": "11fc4f65b2e57e88e179d2d4e03f6fd6fa392e82887713d5adc1f5cd6588b628",
+      "bytes": 339635
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/literal-weight-training.svg",
+      "sha256": "9f5624bec7b41e74e32fbb290351014adbfd9e30630d03690043b64f0cdf149c",
+      "bytes": 160534
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/regression300.analysis-manifest.json",
+      "sha256": "1b13b1761b206c0587f6f4f88e58958d06b6cb124fb9109dff9f4b63300e89a3",
+      "bytes": 1859
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/regression300.bootstrap.npz",
+      "sha256": "2330e283bbb106a8e12893a3bc5f8f2e69144ebf3c59e3cc1d84e96c53122328",
+      "bytes": 688360
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/regression300.capacity.json",
+      "sha256": "90df68efde190f29e5cb3ecc06b3289f7245b61e79c674bc50d83bc6cb62bc67",
+      "bytes": 49630
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/regression300.case-candidates.json",
+      "sha256": "13939697f8dfd40d77b7132e4ff15fc73f83b7e6c5e297ca81c67603564344a9",
+      "bytes": 11100
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/regression300.case-review.json",
+      "sha256": "07a4790a436c3cb10f5c66c3d1f549ae5ad663990f04190f1b7d9735334579d1",
+      "bytes": 13203
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/regression300.comparison.json",
+      "sha256": "2ab3e706689a14f3e14ab7a44064c0a77014cab90e31891721f66be4f1a7f4a6",
+      "bytes": 2588859
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/regression300.scorer-parity.json",
+      "sha256": "a2956edf8c6555d80313b88376adeb88deec4f46b07f1625fc29fa215a37d287",
+      "bytes": 75
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/regression300.summary.json",
+      "sha256": "9bde58bea6a66603e41febed329df6bb821818b6c991260ea6c81e6c9db59c71",
+      "bytes": 14646
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/regression300__uniform.scores.json",
+      "sha256": "80478fb25e1d44e41f8ca22c7af4a9fa79d9df5d53aadfb578c40e5818da09cf",
+      "bytes": 26055
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/regression300__weighted.scores.json",
+      "sha256": "0de09038aadad138e39418141898d53caf3ba1b5fdfafb9cf366fcdf854c98b4",
+      "bytes": 26057
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/review-conclusion.json",
+      "sha256": "50f18e91cae3fa16f8839bd12963edd0ebb7cd844be06785f7d55e7de096ac47",
+      "bytes": 1028
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/structural-review-cases.json",
+      "sha256": "635ef638804d40918e558ffbe465f351d6759569b0a875fc2ce8017ec9f48d83",
+      "bytes": 98834
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-20260928/summary.json",
+      "sha256": "5630e177ac762c8abb709af9ff2fb7b0fd945f7d30c44a2b8be98afcf6b564fb",
+      "bytes": 35582
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/README_ZH.md",
+      "sha256": "ed59f9ace8d85d506bf384cfdb9c9663a7ec3ef150504ded0b370b73e61ea02c",
+      "bytes": 3253
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/analyze_dev200.log",
+      "sha256": "0803cc8f1ccf7d605026f29e6bedccb8825f132e29eb9cbc824333f626e29699",
+      "bytes": 2291
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/analyze_regression300.log",
+      "sha256": "4bda6e321d34beab653132897bdfd52611947bbdfad3339b5e948d50b6436000",
+      "bytes": 3393
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/before-review.png",
+      "sha256": "f2ff95e4fdfd6d0639db006c3b79bac13629a169307826e8f2ea4fc2cb2a319e",
+      "bytes": 37909
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/before-summary.png",
+      "sha256": "934de3aaf5d643c645f4aa2e0638cdb979a0b2a766aa43b7ef462ff034e237b8",
+      "bytes": 79647
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/completion-process-check.json",
+      "sha256": "5d30fc362a4fe5dbc425dc7885d8f67e5c962b246a976bf0a332609ec8a3a62a",
+      "bytes": 332
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/data-preflight.json",
+      "sha256": "268591f6c41b80a7bf6f5c6943f07f315799d1aa9f8060cc46870a2203b4b1e5",
+      "bytes": 1280
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/decode_dev200_uniform.log",
+      "sha256": "02b60d63d61d611e0bd8649880a83bed4118c6ddd0fcf77831d5cbf3c9e9decd",
+      "bytes": 603
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/decode_dev200_weighted.log",
+      "sha256": "f91a3eec6849ae6caab35224e41106ded20bd52c6d527a730bbf36b0978cfd46",
+      "bytes": 607
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/decode_regression300_uniform.log",
+      "sha256": "2739a2f0078e25713b537e3cafe0bcc5323ab8124919ae5dcde9b2e0b893f18b",
+      "bytes": 947
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/decode_regression300_weighted.log",
+      "sha256": "4b6639987ded7084b4d1886dd01c15055067af999f2d4fa72754838be91d6446",
+      "bytes": 953
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/dev200-raw-link-check.json",
+      "sha256": "d338b03001fc4cdcde1f4aee21d33890787db03975945e899cfd8d0da0385fa5",
+      "bytes": 235
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/final-source-check.json",
+      "sha256": "21037caa1d672e30a74b4db8124ea9b16b6daa7e7ad745a088cbe9ae982200af",
+      "bytes": 225
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/final_audit.log",
+      "sha256": "892ae31b192f285ae4cd9ee2a980f37771adc1fc0c898ee05774ea4395610dd2",
+      "bytes": 29
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/freeze.json",
+      "sha256": "9ae86d0c2510933f4b2a7d32211624b108bd9dbf8bc6f41b375faf0a33aefa91",
+      "bytes": 7884
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-caveats.png",
+      "sha256": "ac2efdab17db1a16b0fcbd0386b2a84aa5ccc8b86856479f22f2eecedf30b2ac",
+      "bytes": 135644
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-coverage-detail.json",
+      "sha256": "14cc26c1ca5435971200be6869fd7799a26ed6bcb4785b834d3367cbb93ee002",
+      "bytes": 804
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-dev-results.png",
+      "sha256": "0765f95a2322b21be2a740a02e66b2753b012b33d7ca9399482642463076f462",
+      "bytes": 81874
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-dev.png",
+      "sha256": "e9e82cc51129dd6c538da8fd44982e308c529b39b89b4425def3f7384cb51076",
+      "bytes": 116904
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-gradient.png",
+      "sha256": "2bfa65de8ed33ed1603eb096d964b43a6bf1d10f13759c8a5c3717c1849fcc54",
+      "bytes": 73198
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-intervals.png",
+      "sha256": "6f541b939d60262b43fc9eb45ba3ff01579c44444f767f13ba39530885e094f6",
+      "bytes": 162581
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-loss.png",
+      "sha256": "c1ce4aac5da74efc00a881067009d5dd634d245021cf1f605e5978aada538aa9",
+      "bytes": 73043
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-memory.png",
+      "sha256": "3bcd988ddc23ee75a74585dfa7eb3855f9d765d1d52ee320a03dd32f3c5b6fb2",
+      "bytes": 45458
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-notes.png",
+      "sha256": "d5e39980c7b929e92d393700aba6de0d7273edc4d5e7becfcbc8bc80fc5e5c98",
+      "bytes": 50225
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-reg-results.png",
+      "sha256": "9ed401dc73ffb2f6aac349ad8c09b515f6975834fe03f4868162f1db80d0acdf",
+      "bytes": 103406
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-regression.png",
+      "sha256": "cdac4ad2fe3a977ca72244e0951a77acded8a8814817397b134951c7c500cdb5",
+      "bytes": 64639
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-training-table.png",
+      "sha256": "80589b1ebce2c7fdaae4ad5576b55fb65f567bb7f348566657fdcb83d09129af",
+      "bytes": 74945
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/literal-valid-loss.png",
+      "sha256": "7c8a6bbbdf5effedf69db3bcec995d04ba46628714bdefeeedc76e340a9f26a7",
+      "bytes": 30404
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/manual-start-check.json",
+      "sha256": "5db5bfc4df43e2345bfdedec198ef7026d4315d5a771e05e98a6bc260d6103e2",
+      "bytes": 1176
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/plan.json",
+      "sha256": "fdf0df9d24a9ba75c193ff9b1ceefaf9a67cb1414488e2adebf2574d3c89fe30",
+      "bytes": 529
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/preflight.json",
+      "sha256": "736119b321dbafced5b3bc13ea19926d5c372eb52964564a9b6bd8167b70d8c5",
+      "bytes": 262
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/queue.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/saved-gradient.png",
+      "sha256": "2bfa65de8ed33ed1603eb096d964b43a6bf1d10f13759c8a5c3717c1849fcc54",
+      "bytes": 73198
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/saved-loss.png",
+      "sha256": "c1ce4aac5da74efc00a881067009d5dd634d245021cf1f605e5978aada538aa9",
+      "bytes": 73043
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/saved-memory.png",
+      "sha256": "3bcd988ddc23ee75a74585dfa7eb3855f9d765d1d52ee320a03dd32f3c5b6fb2",
+      "bytes": 45458
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/saved-valid-loss.png",
+      "sha256": "7c8a6bbbdf5effedf69db3bcec995d04ba46628714bdefeeedc76e340a9f26a7",
+      "bytes": 30404
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/state.json",
+      "sha256": "c37e0ac4540fa45f9c3605698cf490842e984c3ecd702994c80a34094ece6061",
+      "bytes": 354
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/status-before-final-archive.json",
+      "sha256": "a616965d59dafb9363e3c0aef965631fd5511e44e8debad7c347cc59c0df18e6",
+      "bytes": 68606
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/train_uniform.log",
+      "sha256": "d2b7654ec303d10c4bed3dfca9ac54140f91f47a61dce564430b690f22392d88",
+      "bytes": 4685
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/train_weighted.log",
+      "sha256": "15e7c7cb0f65afeada7d9bd40f9d6fbcaeb64d8e0a9bd325fffbd81686a660af",
+      "bytes": 4691
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/training-audit.json",
+      "sha256": "5989d72ed0841f948d127b2050c796bce612a5c3b8585739565636f3e52ee3a1",
+      "bytes": 921
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/training_audit.log",
+      "sha256": "2f40a9307ee3e00bf5aeb9e5b6dbfd56d3440b54e3d703648ed8bbf5d2a5cf7d",
+      "bytes": 20
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/verify_workbook.py",
+      "sha256": "85e4c7f495f8f053d9930a57ab7a6748e6fdf1f376884af35761e9c5ded14bd5",
+      "bytes": 13294
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/weight-application-audit.json",
+      "sha256": "916681e6565f401e8de4bcad5edfac9fe7fc84407db50dcfb2843f509cb42811",
+      "bytes": 862
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-before.json",
+      "sha256": "218509d69a1dcebabb0a47e72beb71b283f591ee49ba8862170972906dd7c325",
+      "bytes": 2089
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-formula-scan.ndjson",
+      "sha256": "acc0111e19cf44d2753fc9ecd164bf1b27fbd65597463a25cf48bd1c65e90146",
+      "bytes": 60
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-inspection.ndjson",
+      "sha256": "8f6c2e403ff1324ca295e6df9e70729ca9efc3971c1b746fbacc9051bf144cc7",
+      "bytes": 1796
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-postcommit-check.json",
+      "sha256": "3525d276531a2ff0a80ac2f500b25466fc4438b209210ff8ac5a3350c301700c",
+      "bytes": 835
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-preservation-check.json",
+      "sha256": "1baa0d105203fe4a0c3006aa06e51a43e60fe9369f689cb770dc51c9c0ebf556",
+      "bytes": 1291
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-saved-render-check.json",
+      "sha256": "d0124516d2de9a74ae74c7834f038055ea3a1f3e346c9eefecc034394f5a59f3",
+      "bytes": 197
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-saved-render.log",
+      "sha256": "080d4be235836623cc83da31caf2213b3ef3116d83ce61034f9b78b49b7ee57f",
+      "bytes": 46
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-stage.attempt1.log",
+      "sha256": "60fa8eb54487b716552d5e79e09bee6111761a718ddb0fdd387b6ad452196191",
+      "bytes": 1101
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-stage.log",
+      "sha256": "d4b2449959c9722fcb8e2812f1e74e5d6b6a972ffc1a62011cc88621507ddb3b",
+      "bytes": 653
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-update-receipt.json",
+      "sha256": "f94f33edc51b3ccdf6aca21471287da3076a92f1f3246b35753d09712d96cc38",
+      "bytes": 852
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-verification.log",
+      "sha256": "40c3186e3db4d2f6364edb182a93f25f94f8eaaf1db92fda18090d209e8b1253",
+      "bytes": 1131
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook-visual-check.json",
+      "sha256": "bfc4d180e1efd44cb8cd31af23fe14aa6fbd56d81110d76e96639c9eaab0952f",
+      "bytes": 2155
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook.mjs",
+      "sha256": "85fee558f6462d2700b3163283b5b4e4d1368f558cf541181f6686998b20bcaa",
+      "bytes": 18023
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/inputs/dev200__uniform_256.json",
+      "sha256": "ce030172b8f93dea5176c1d832a18bb92152daa7c80d0c19f73d88e3c1f88842",
+      "bytes": 851
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/inputs/dev200__weighted_256.json",
+      "sha256": "bce637f457724b3f2c2efc7498db4511104261c845001533624fbed9661f7e0f",
+      "bytes": 852
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/inputs/regression300__uniform_256.json",
+      "sha256": "e18524510fb378b10673df0cd50b1a379244a64279bd8b3629b3a795599f5af2",
+      "bytes": 858
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/inputs/regression300__weighted_256.json",
+      "sha256": "cbcfc1f14c1a2460ad618e823e53615dc4121bb69df96ca5cdb0010c37c3808a",
+      "bytes": 859
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/logs/events.jsonl",
+      "sha256": "31743857102c1ad633e7f18fff962247f372f4bd1898bdb6082e67ad8d299bf8",
+      "bytes": 3110
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/outputs/dev200__uniform_256.complete.json",
+      "sha256": "ffa9ad4b9896147733f21dccfcc5081fa5f843c4c0840d6458e3b3a3c0dd6ea6",
+      "bytes": 632
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/outputs/dev200__uniform_256.jsonl",
+      "sha256": "6097b25d62fbbbe7a1ca1caaa9288651631350af66788bdcd004229af4481a73",
+      "bytes": 130389
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/outputs/dev200__weighted_256.complete.json",
+      "sha256": "aea353279dc20c64ae3859c5ba590e2bf050e5576c53aaa5ba452e202191d377",
+      "bytes": 634
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/outputs/dev200__weighted_256.jsonl",
+      "sha256": "0880dab37453f6f2eafd75dbfc412f843f4e12f76d8155eac9b7db6deaaaac4e",
+      "bytes": 130571
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/outputs/regression300__uniform_256.complete.json",
+      "sha256": "4997584446073b3a865310cc9dea82dc090b77b540214b593246cde911d9e342",
+      "bytes": 646
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/outputs/regression300__uniform_256.jsonl",
+      "sha256": "072b94190e357f4ba477bf61177ae49a866a96c36940ef03bf6deec6810a12a0",
+      "bytes": 194924
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/outputs/regression300__weighted_256.complete.json",
+      "sha256": "22248bd89501fb70ae58177d5fa34e4a94437c267fbcdb24dbeb992bcf76d076",
+      "bytes": 648
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_generation_01/outputs/regression300__weighted_256.jsonl",
+      "sha256": "dfcfe431ddb1d1190f8641805a83c12c47ebf88e2c27515fed9c202389a0607b",
+      "bytes": 195022
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/inputs/environment.json",
+      "sha256": "9a47d5605ac9b8ffdd0d495acc30559b7cdfebf0056381fbd6f14136ba34b618",
+      "bytes": 296
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/inputs/freeze.json",
+      "sha256": "9ae86d0c2510933f4b2a7d32211624b108bd9dbf8bc6f41b375faf0a33aefa91",
+      "bytes": 7884
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/inputs/protocol.json",
+      "sha256": "ef8a737820334ba169674be71b07389486353750561367413ac3234d57d0a5ac",
+      "bytes": 8554
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/inputs/training_order.json",
+      "sha256": "315e26eaeb4289476abebfcab8c1da1759e81b39155d7681845e2624a935531f",
+      "bytes": 8274
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/logs/events.jsonl",
+      "sha256": "d2b7654ec303d10c4bed3dfca9ac54140f91f47a61dce564430b690f22392d88",
+      "bytes": 4685
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/logs/train_steps.jsonl",
+      "sha256": "7f0c1c44157d12166787a554025a6ff89c3f5e2d95a01fac70500321e6959e76",
+      "bytes": 90107
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/outputs/objective-probe.json",
+      "sha256": "7d49ae23432276ea25cd5532f02349ec2052e99a9fe4c1a29eddf0aabe9f2f14",
+      "bytes": 34055
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/outputs/reload-check.json",
+      "sha256": "23f9dbb911fff7be9ea32caba14be405d5ec84e68d0f07afd6fabfd5bbf96966",
+      "bytes": 91
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/outputs/result.json",
+      "sha256": "4166068d9d679317fcd5141b35bc371c6533c7a3b347a8abdedb85d17aa2e65b",
+      "bytes": 2638
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/outputs/technical-probe-audit.json",
+      "sha256": "45dcd76aa8eaa5eb22f2a791dbe79434d489a9b41bd65da8545f32a95ac5bf93",
+      "bytes": 253
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/outputs/technical_probe/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+      "bytes": 14482
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/outputs/technical_probe/adapters.safetensors",
+      "sha256": "597b276ca014dc424952b1e671a16e54f59b2e906d1e7056ae0b1c925cc2667a",
+      "bytes": 129922531
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/outputs/technical_probe/optimizer.safetensors",
+      "sha256": "145382826d9ab69fd0bc571b589595440fc390ba667934e15942a7edb888a253",
+      "bytes": 259848068
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/outputs/valid_step_0000.json",
+      "sha256": "a529e7f3debf538a73376ea7ea7a992335b62afbef405479dd0c40a8d931205d",
+      "bytes": 24205
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/outputs/valid_step_0128.json",
+      "sha256": "f918c0515e216493d4a2e1474cb040ab70f4563d6775fab6e11886eb9fa460d7",
+      "bytes": 24203
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/outputs/valid_step_0256.json",
+      "sha256": "6af4bae486c17f86f3aa70cd9d893f1365b3054f6016aad7bd6201c3d0f54c3a",
+      "bytes": 24205
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_uniform_01/run-manifest.json",
+      "sha256": "223b86fc22e855e51f194b2d2d306c903df2655eee75980573219a6160faea84",
+      "bytes": 4442
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/inputs/environment.json",
+      "sha256": "74ed5e0e2ecd179a9d627abbf1bbdb708afacc2a978390d6b639424f8525870e",
+      "bytes": 296
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/inputs/freeze.json",
+      "sha256": "9ae86d0c2510933f4b2a7d32211624b108bd9dbf8bc6f41b375faf0a33aefa91",
+      "bytes": 7884
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/inputs/protocol.json",
+      "sha256": "ef8a737820334ba169674be71b07389486353750561367413ac3234d57d0a5ac",
+      "bytes": 8554
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/inputs/training_order.json",
+      "sha256": "315e26eaeb4289476abebfcab8c1da1759e81b39155d7681845e2624a935531f",
+      "bytes": 8274
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/logs/events.jsonl",
+      "sha256": "15e7c7cb0f65afeada7d9bd40f9d6fbcaeb64d8e0a9bd325fffbd81686a660af",
+      "bytes": 4691
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/logs/train_steps.jsonl",
+      "sha256": "aa92cc081407d491886c9f142eb041e397f279a947321dfe5ec640e7e313e471",
+      "bytes": 90095
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/outputs/objective-probe.json",
+      "sha256": "7d49ae23432276ea25cd5532f02349ec2052e99a9fe4c1a29eddf0aabe9f2f14",
+      "bytes": 34055
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/outputs/reload-check.json",
+      "sha256": "23f9dbb911fff7be9ea32caba14be405d5ec84e68d0f07afd6fabfd5bbf96966",
+      "bytes": 91
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/outputs/result.json",
+      "sha256": "546016da4bb4b9be69a87fcac5fee186f26212d0f5a89eb22c723ff39a603edc",
+      "bytes": 2647
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/outputs/technical-probe-audit.json",
+      "sha256": "45dcd76aa8eaa5eb22f2a791dbe79434d489a9b41bd65da8545f32a95ac5bf93",
+      "bytes": 253
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/outputs/technical_probe/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+      "bytes": 14482
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/outputs/technical_probe/adapters.safetensors",
+      "sha256": "597b276ca014dc424952b1e671a16e54f59b2e906d1e7056ae0b1c925cc2667a",
+      "bytes": 129922531
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/outputs/technical_probe/optimizer.safetensors",
+      "sha256": "145382826d9ab69fd0bc571b589595440fc390ba667934e15942a7edb888a253",
+      "bytes": 259848068
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/outputs/valid_step_0000.json",
+      "sha256": "a529e7f3debf538a73376ea7ea7a992335b62afbef405479dd0c40a8d931205d",
+      "bytes": 24205
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/outputs/valid_step_0128.json",
+      "sha256": "ba3a3abd5ac46ea7a820e7c1e0b9890b269e6c44b979406e907e6df77daf37d3",
+      "bytes": 24209
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/outputs/valid_step_0256.json",
+      "sha256": "be3d90077b9b7e7e6d56c4dbe980cbb7a849ef705e4b93bab615f0ea45b62805",
+      "bytes": 24201
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_literal_weight_weighted_01/run-manifest.json",
+      "sha256": "8bd3a2de963321b313d2f10a908cdbac075492de3a10b01d50c058be30eb6dce",
+      "bytes": 4459
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/archive_literal_weight_20260928.py",
+      "sha256": "d5628339dceb75e72e13453b71f8ea97b29ae0db1ecc4e6cb385d592981f08e8",
+      "bytes": 15650
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/status.json",
+      "sha256": "4fa6a1f48bfa6457b79a2050da732a3bef1f994f5efffb12bb41f5c34f4a6e71",
+      "bytes": 70365
+    }
+  ]
+}

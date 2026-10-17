@@ -1,0 +1,85 @@
+{
+  "utc": "2026-09-22T21:54:12+00:00",
+  "scope": "EXPLORATORY_SAME_200_VALIDATION_NOT_FINAL_TEST",
+  "records": 200,
+  "groups": 21,
+  "aggregate_metrics": {
+    "COMET": {
+      "fresh": 0.8364238776266575,
+      "low_rate": 0.8350630897283554,
+      "deepseek": 0.8465676185488701
+    },
+    "BLEU": {
+      "fresh": 43.67480681301615,
+      "low_rate": 43.56617358242722,
+      "deepseek": 46.34728957175113
+    },
+    "chrF": {
+      "fresh": 53.8746412753278,
+      "low_rate": 53.815518715914344,
+      "deepseek": 55.410353313145556
+    }
+  },
+  "contrasts": {
+    "low_rate_minus_fresh": {
+      "COMET": {
+        "delta": -0.0013607878983020738,
+        "paired_group_bootstrap_95_percent": [
+          -0.004806370474815686,
+          0.0015762180428046078
+        ]
+      },
+      "BLEU": {
+        "delta": -0.1086332305889286,
+        "paired_group_bootstrap_95_percent": [
+          -0.8285512081101528,
+          0.6524488915101124
+        ]
+      },
+      "chrF": {
+        "delta": -0.05912255941345279,
+        "paired_group_bootstrap_95_percent": [
+          -0.6326302509007464,
+          0.5047509719857965
+        ]
+      }
+    },
+    "low_rate_minus_deepseek": {
+      "COMET": {
+        "delta": -0.01150452882051467,
+        "paired_group_bootstrap_95_percent": [
+          -0.01719676533846865,
+          -0.005229092077656299
+        ]
+      },
+      "BLEU": {
+        "delta": -2.781115989323915,
+        "paired_group_bootstrap_95_percent": [
+          -3.9066269843669637,
+          -0.867715488481337
+        ]
+      },
+      "chrF": {
+        "delta": -1.5948345972312126,
+        "paired_group_bootstrap_95_percent": [
+          -3.056064658676124,
+          -0.20864361591805125
+        ]
+      }
+    }
+  },
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 42,
+    "unit": "leakage_group",
+    "multiplicity_adjustment": false
+  },
+  "sources": {
+    "reports/sft-expanded-expanded_fresh-20260923/comparison.local.json": "fe5f2d1df159064ffbc90d932e33cc11f8b4a9b79ee9d4978c7eba8e5c248b22",
+    "reports/sft-expanded-expanded_lr2p5e6-20260923/comparison.local.json": "717e0e6adcc946c11e7e0d5f17a6bf65af10280622dd6844d6b4b11cdb7327ca"
+  }
+}

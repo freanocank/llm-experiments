@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "completed-replication",
+      "title": "三次复验结果",
+      "queries": [
+        {
+          "id": "verified-final-scores",
+          "source": {
+            "label": "GRPO三种子与DeepSeek缓存",
+            "files": [
+              "three-seed-manual-audit-20260927.json",
+              "grpo-half-lr-seed44-20260927/summary.json",
+              "seed43-manual-final-audit-20260927.json",
+              "seed44-manual-final-audit-20260927.json"
+            ],
+            "metricDefinitions": [
+              {
+                "name": "开发验证质量",
+                "definition": "COMET、BLEU、chrF在同一200条开发验证上计算，越高越好。"
+              }
+            ],
+            "filters": [
+              "种子42与43按最低MetricX选择750组，种子44选择500组",
+              "所有种子从同一个SFT权重开始GRPO",
+              "DeepSeek使用原同条件十轮缓存"
+            ],
+            "caveats": [
+              "只有1/3个种子同时超过DeepSeek十轮COMET和BLEU均值。",
+              "三种子平均BLEU仅领先0.013185，不能证明稳定胜出。",
+              "相对原DeepSeek单轮的配对区间跨零；该区间不是对十轮均值的检验。",
+              "200条开发集反复用于探索；最终test和challenge未运行。"
+            ],
+            "executedAt": "2026-09-27T09:48:20.406520+00:00",
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "独立结果复核",
+                "detail": "两次新增训练各1003组、4012个完整候选，正式选点完整200条评分及文件哈希核查通过。三种子均值和样本标准差另行复算一致。"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "system": "GRPO种子42",
+              "COMET": 0.8469294147193431,
+              "BLEU": 46.51685350971875,
+              "chrF": 55.75513715175124
+            },
+            {
+              "system": "GRPO种子43",
+              "COMET": 0.8495203113555908,
+              "BLEU": 46.30495919885352,
+              "chrF": 55.494443989195595
+            },
+            {
+              "system": "GRPO种子44",
+              "COMET": 0.8486549784243107,
+              "BLEU": 46.80483516548063,
+              "chrF": 56.063557369826874
+            },
+            {
+              "system": "GRPO三种子均值",
+              "COMET": 0.8483682348330815,
+              "BLEU": 46.542215958017636,
+              "chrF": 55.771046170257904
+            },
+            {
+              "system": "DeepSeek十轮均值",
+              "COMET": 0.8462743439972401,
+              "BLEU": 46.52903088768951,
+              "chrF": 55.26335812341712
+            }
+          ],
+          "columns": [
+            "system",
+            "COMET",
+            "BLEU",
+            "chrF"
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "同一开发验证集的系统汇总；不代表独立测试",
+            "totalRows": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "current-state-and-archive",
+      "title": "执行状态与留档",
+      "queries": [
+        {
+          "id": "verified-saved-files",
+          "source": {
+            "label": "实际进程和Excel提交核查",
+            "files": [
+              "final-process-observation.json",
+              "workbook-preservation-check.json",
+              "workbook-postcommit-check.json",
+              "final-curve-source-check.json"
+            ],
+            "filters": [
+              "仅本项目本轮训练与留档"
+            ],
+            "executedAt": "2026-09-27T09:48:20.406520+00:00",
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "落盘核验",
+                "detail": "两轮已结束。旧1278120个单元格与样式、3000个人工评价格及127张图保留，新400条译文、2006条训练记录和8张图通过核对。备份原子提交后文件与已核验暂存SHA一致。"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "active_training": 0,
+              "completed_new_runs": 2,
+              "added_translations": 400,
+              "preserved_manual_cells": 3000,
+              "total_sheets": 60,
+              "total_charts": 135
+            }
+          ],
+          "columns": [
+            "active_training",
+            "completed_new_runs",
+            "added_translations",
+            "preserved_manual_cells",
+            "total_sheets",
+            "total_charts"
+          ]
+        }
+      ]
+    }
+  ]
+}

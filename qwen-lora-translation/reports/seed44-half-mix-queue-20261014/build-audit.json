@@ -1,0 +1,5114 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-13T20:36:02+00:00",
+  "tensors": 496,
+  "coefficient": 0.5,
+  "all_Numpy64_FP32_exact": true,
+  "all_saved_loaded_model_parameters_exact": true,
+  "fresh_reload_greedy3_exact": true,
+  "three_probe_outputs": [
+    {
+      "raw_text": "凯尔·萨维奥的贵族隐居地！",
+      "generated_token_ids": [
+        99284,
+        96333,
+        13535,
+        97980,
+        96430,
+        97263,
+        95726,
+        113630,
+        140613,
+        95852,
+        6115
+      ],
+      "output_tokens": 11,
+      "stop_reason": "eos",
+      "stop_token_id": 248046,
+      "seconds": 0.3557122501078993,
+      "failure_traceback": null
+    },
+    {
+      "raw_text": "一名刺客试图刺杀我！幸好，帝国军团的一员[varangian.GetFirstName]在我房间外，迅速介入。在我受到任何伤害之前，[varangian.GetSheHe|U]就迅速解决了刺客。",
+      "generated_token_ids": [
+        100602,
+        117100,
+        110320,
+        139129,
+        95815,
+        6115,
+        116735,
+        3709,
+        104836,
+        115262,
+        123494,
+        50962,
+        512,
+        1068,
+        2162,
+        25734,
+        60,
+        101791,
+        100085,
+        96063,
+        3709,
+        100587,
+        110683,
+        1710,
+        101791,
+        99923,
+        97019,
+        99554,
+        99439,
+        3709,
+        58,
+        917,
+        512,
+        1068,
+        2162,
+        7691,
+        1465,
+        91,
+        52,
+        60,
+        95889,
+        100587,
+        110106,
+        117100,
+        1710
+      ],
+      "output_tokens": 45,
+      "stop_reason": "eos",
+      "stop_token_id": 248046,
+      "seconds": 1.162949541117996,
+      "failure_traceback": null
+    },
+    {
+      "raw_text": "齐泽米尔嗅闻了一下关于“[house|E]”、“[actor.GetHouse.GetName]”和“ideology”的事情。",
+      "generated_token_ids": [
+        97186,
+        98340,
+        121857,
+        103312,
+        96821,
+        101822,
+        97785,
+        2005,
+        58,
+        7432,
+        91,
+        36,
+        60,
+        828,
+        88786,
+        58,
+        5444,
+        2162,
+        27672,
+        58269,
+        60,
+        828,
+        95793,
+        2005,
+        562,
+        2369,
+        828,
+        100545,
+        1710
+      ],
+      "output_tokens": 29,
+      "stop_reason": "eos",
+      "stop_token_id": 248046,
+      "seconds": 0.7912730411626399,
+      "failure_traceback": null
+    }
+  ],
+  "new_optimizer_updates": 0,
+  "LoRA_factor_interpolation_not_exact_effective_weight_mean": true,
+  "array_checks": [
+    {
+      "name": "language_model.model.layers.0.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "56cf3741170347edfee4f3f01dbffdae29315554d805214f24b7b65f52af0045"
+    },
+    {
+      "name": "language_model.model.layers.0.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "bfef829681c229a5ecaea4f0de757b6152bca497c4078e8725428a5f2ad12cae"
+    },
+    {
+      "name": "language_model.model.layers.0.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9682a3d5918e2baed1e15233be85378fb5529787d2fe03045e1570cee2d1f3cb"
+    },
+    {
+      "name": "language_model.model.layers.0.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1d3b781d148f667c083ee52c8c3f4e544ba8a7682e537d9e4c95a50580cd8890"
+    },
+    {
+      "name": "language_model.model.layers.0.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "850ee0eb93d657100d578f4125bb1dc4ab35735d9e2c98b2de80f17f6a2bb354"
+    },
+    {
+      "name": "language_model.model.layers.0.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f5c7661308a5e3a12dc69666829735d895f0652ba9f2c35fb265da0d0e7ddbd4"
+    },
+    {
+      "name": "language_model.model.layers.0.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ae6181361113caf23bfee5303ad698d653c8198573cbe6cc8ad6943d4ec2bfda"
+    },
+    {
+      "name": "language_model.model.layers.0.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "389743ea4e80190dbbec155a93ba536de2a8f2a3b6f21ed40eaf25aa368e5b95"
+    },
+    {
+      "name": "language_model.model.layers.0.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "73c0f061fe201db8170099be77dbbe75b95d22ba4de9a599e1b5e39c3e24bc60"
+    },
+    {
+      "name": "language_model.model.layers.0.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "478ef08ff0a0b3976a90e545195baf797d948eb338a47e2756d59ec0f9623151"
+    },
+    {
+      "name": "language_model.model.layers.0.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "44e9e785d585dc5cd8f2b2594d19467ad74a4a2779c03dc973379980b6a88e5b"
+    },
+    {
+      "name": "language_model.model.layers.0.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b1547ea183f3c0516ec6580e372f513ea37b3432b0bb8425878725b8c3ebbaf1"
+    },
+    {
+      "name": "language_model.model.layers.0.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6695263ff445bdc42d6d6e084455106d506d2d87bdc0a42752b9a0f5f41e3b38"
+    },
+    {
+      "name": "language_model.model.layers.0.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "039332fadc4c7984d8c4387b1c7d7df37d8dc1f93e1d7e6c57368aeefe097921"
+    },
+    {
+      "name": "language_model.model.layers.0.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "33fbbb75a9a505fe46b256f8bfd14e7c6bb99c15ee64d5a6d21214a563a52505"
+    },
+    {
+      "name": "language_model.model.layers.0.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b46b267679a39cfd6404e407e631ecdba4ed78b8f47c019db27091716b4365ed"
+    },
+    {
+      "name": "language_model.model.layers.1.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a20c5cc5952d79d7a0c946840b82e07a0da925a7c8aca7a92df53a2396c61b8e"
+    },
+    {
+      "name": "language_model.model.layers.1.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "279b1fe4d6e560bfd5c8f72dd922c787e43284f9b8f6fa1e1045bbb0cace5320"
+    },
+    {
+      "name": "language_model.model.layers.1.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "80d73e51df980033fafd06fda391f388576254c6aa137cc10dbdea5cfbd86767"
+    },
+    {
+      "name": "language_model.model.layers.1.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9784481aeacdcfe76372f0ea2d1bfa2e82cd74f703e31d593c5ab6ec789626d1"
+    },
+    {
+      "name": "language_model.model.layers.1.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1f38bcac33975ec2a711c7332bbc50a8d2968730374093b52754a35ba8b86690"
+    },
+    {
+      "name": "language_model.model.layers.1.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8f945909f03c89692d7a0de8bbfd0e0b8cbc3fdd3169f965275dfeba339e65a3"
+    },
+    {
+      "name": "language_model.model.layers.1.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "82824a65b6a225ca9d69ccdfdc78526cc700c31fc38a20bbdacdda1879dc473b"
+    },
+    {
+      "name": "language_model.model.layers.1.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ac488f90d7c26796c7bece36aec8bba2a7132cf944506ee4cfe276a5a821bdc1"
+    },
+    {
+      "name": "language_model.model.layers.1.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5c538287d5097d920610e49695c21baff1558b64f4a57d116799ee23d03dda7d"
+    },
+    {
+      "name": "language_model.model.layers.1.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a4ec8621c833e501018476bd99fd421e2881a8c2e41189cfc618403fa882b8c3"
+    },
+    {
+      "name": "language_model.model.layers.1.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0850d1601c14cca738fb3f061cd7ccb403ba2e6a27450040c1b0406f1e6e96ba"
+    },
+    {
+      "name": "language_model.model.layers.1.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3670599f1500e44ec96bfe8d4c5ad66ddb6a61d63ad5cd892973e0b6a56111a0"
+    },
+    {
+      "name": "language_model.model.layers.1.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8af820b5e04372bb992e145b950cb84c93868437d44324a48fb34d11a498fe8d"
+    },
+    {
+      "name": "language_model.model.layers.1.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9c07f2eaa784c0b6dc7eafe4b3e0cd598528a17cef89f0ed038ba26af92ba903"
+    },
+    {
+      "name": "language_model.model.layers.1.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3542cf7cc80a1455421383deaabcf25fb6483101a4822b8813948b985bd00045"
+    },
+    {
+      "name": "language_model.model.layers.1.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0e0624de56954fc8edf340504e87471c1117ef6f131572677493282b2d89cbda"
+    },
+    {
+      "name": "language_model.model.layers.10.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ec63c7aac1e41ede48b592e52f806bd642e954acfa3197281307c0287f2f8160"
+    },
+    {
+      "name": "language_model.model.layers.10.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2971886972c9de1a457aceceb9b25300c89a75d7d39b103592d627c3c7bd39da"
+    },
+    {
+      "name": "language_model.model.layers.10.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2f7e98915195b402cdbf0a0ffed674acb45c12f2b5a6e95e68305a01c0f7316b"
+    },
+    {
+      "name": "language_model.model.layers.10.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "25a1bfb39dc8aec7fd29f0420a6da76bcd42b2415df03823939c6b6b5eab724f"
+    },
+    {
+      "name": "language_model.model.layers.10.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "fb85f4c960c442e31d25686613dcd8adaf60cae4cad7a9040bf4f68a87238d27"
+    },
+    {
+      "name": "language_model.model.layers.10.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "33c104276ea80a766ef2ffae98d92be4f442e367f09e05e935a9835980d87ee1"
+    },
+    {
+      "name": "language_model.model.layers.10.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "92b031bf4ba8a1c8a8cff60ece8529f2c9771ea2d53fc014068abc18f48f86fd"
+    },
+    {
+      "name": "language_model.model.layers.10.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5bf6adcc4a434b5ff641c85a914b208bb512d1f6f52851b1a6f48e1bdbe651e5"
+    },
+    {
+      "name": "language_model.model.layers.10.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b44d1241d6b7cf8d97ee9b84a89101f64a9e8d65a43bbe86e2eafdfe98e0b909"
+    },
+    {
+      "name": "language_model.model.layers.10.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "cee46faf22402262b75897132d4d3a562f445457ade16c9bba578af28a337901"
+    },
+    {
+      "name": "language_model.model.layers.10.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "320a33bb0d757edd3c2cf2a791e327635ace0bf171f4739c51d941d6ce8cd912"
+    },
+    {
+      "name": "language_model.model.layers.10.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "67129506909e27845289ffbed68f7f60ce7f7d21b770901381bb935db24fc26a"
+    },
+    {
+      "name": "language_model.model.layers.10.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8ee9b1eca96e56fb03b113aa83cc7ad7a6676b19b988f67d538954e9cda42e16"
+    },
+    {
+      "name": "language_model.model.layers.10.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c4d2d579eb5db0e141eb7297299d634e0bd0303a2cb2b8bdeeb522ad3c808741"
+    },
+    {
+      "name": "language_model.model.layers.10.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4f854b815621d0e40f7a1475292fd8def1b8dd7b92cda65b39d775da763443b8"
+    },
+    {
+      "name": "language_model.model.layers.10.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ead958b27533f267814531897088514ceffa91da493982be8c59962e5fcadd3f"
+    },
+    {
+      "name": "language_model.model.layers.11.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a2b4d7a44b888bc503c78f06b4a10a74b3e05564b57e4580aef07c2283a9a2d7"
+    },
+    {
+      "name": "language_model.model.layers.11.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "80516e9efaa1a5b9e638c3f524ffee483d5c3ae473c0f0538d154aeed4c5569d"
+    },
+    {
+      "name": "language_model.model.layers.11.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "72974965ad3bea2ffa71fd782707a070d3e2ca4831d964813ea1e027f0119d67"
+    },
+    {
+      "name": "language_model.model.layers.11.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "94507f06acd70e47abeb989f3001c643d88a0a52abd2d35839ec844e2aec0b6d"
+    },
+    {
+      "name": "language_model.model.layers.11.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "47419c7f074bd464c2165ae299ddd757a271fe0721e352b8c6d50d90f093e177"
+    },
+    {
+      "name": "language_model.model.layers.11.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "128812bd6b2d18e24d632258e93db721f16f5da999af819f6aaa294e3336369e"
+    },
+    {
+      "name": "language_model.model.layers.11.self_attn.k_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6e74e232d92d1c1ff62b1e94853a333f6fc93be0fa8a0dabf80391a76fd47f31"
+    },
+    {
+      "name": "language_model.model.layers.11.self_attn.k_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8668d647b3a9db2a2da56ef809fc07bd4fc76a7f1d150e33edb1c4e4b89f9907"
+    },
+    {
+      "name": "language_model.model.layers.11.self_attn.o_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "493d0ed20cbf03d880aea0b24bb27129cd1cdc2736678474a954e7f36d25402f"
+    },
+    {
+      "name": "language_model.model.layers.11.self_attn.o_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5011091520ac0a08d8f5584878f62ae20dcfe784d946015acf3098dfe3bf908c"
+    },
+    {
+      "name": "language_model.model.layers.11.self_attn.q_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "06b0008beabe7e7e9d0d816a426dd3545d114fcc03a02c2778cbd5360b4549fc"
+    },
+    {
+      "name": "language_model.model.layers.11.self_attn.q_proj.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5168adf091a9495bc00a2b0e588f4f1e51e4a91de4f895cb6dbe8c29f55ea502"
+    },
+    {
+      "name": "language_model.model.layers.11.self_attn.v_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "da4e1da4a47af145dc7a57aa0ddff0518d7f120869c4b8664e7a54a53b4952bd"
+    },
+    {
+      "name": "language_model.model.layers.11.self_attn.v_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "bb4652cdbcf2aaf885dfffe95bb11be2b1da56ca23018cbd1e7e9bbf807e9c9d"
+    },
+    {
+      "name": "language_model.model.layers.12.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "fd9d29d4ad23688644cca7eca2c033bd5d386103b9433aceb904de76dce4af1a"
+    },
+    {
+      "name": "language_model.model.layers.12.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a317ade8a4c7d496247b74ca26102574ebf56afe4c1cb051af7963a10b7ca75c"
+    },
+    {
+      "name": "language_model.model.layers.12.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3f75bd6fd7986ea148a959db209ca53c4886eecebef67653910810a3f973515a"
+    },
+    {
+      "name": "language_model.model.layers.12.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a1435d6621fc10fd57d336a2e553da0d54000e42795bbc32277d061858f5e6c8"
+    },
+    {
+      "name": "language_model.model.layers.12.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8f7cb8c654b0ed468a19a3ac055232bd4f1bc91452ac2285ca132ab5662564e6"
+    },
+    {
+      "name": "language_model.model.layers.12.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c86091a4d3c05e178a0a66d0fa35351dec4cfe643d9e04ba45ee8030814ab8e0"
+    },
+    {
+      "name": "language_model.model.layers.12.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3fa465b48eb052b482d7d8c9f4ea392f7a6683ddbd1f3f2626c19a6eff368c66"
+    },
+    {
+      "name": "language_model.model.layers.12.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3d74fe3dc24806c0860330cf7fac13d75d634ab0371193216c49586c6b5af7dc"
+    },
+    {
+      "name": "language_model.model.layers.12.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dc0b01bc6b3cd92f0dc05f111ca162ff0052d18a9b88789de548fbced49b1909"
+    },
+    {
+      "name": "language_model.model.layers.12.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6e5dbb989bb9e0035b1dc40457c7485f794a60a82d6bdccdb91d5544cb5db1c3"
+    },
+    {
+      "name": "language_model.model.layers.12.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1873c5913dbb0a58cbf93b354373beda837489a28ca79ecc9e88a467642fcd45"
+    },
+    {
+      "name": "language_model.model.layers.12.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "d8114397b3856e6294aed4898595fdc3a07081db43aab96cbf595c36604b3947"
+    },
+    {
+      "name": "language_model.model.layers.12.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e32daa5608e0c3d9f1ddde5375b24f92958717836e4654898f99ec0546ba0a1b"
+    },
+    {
+      "name": "language_model.model.layers.12.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "57e077eb720b29de06b7fa9e6ba0819c84e251e2476ae9252a9ab65060dc18d8"
+    },
+    {
+      "name": "language_model.model.layers.12.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f114f63fa340096cc89e57aa7fa33a107a3f5f9277b0ae870dea1ee31e759cdc"
+    },
+    {
+      "name": "language_model.model.layers.12.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "94d116248577ec3fa1022ee544057f9bdea1d831ad893250ba35265b08b7c981"
+    },
+    {
+      "name": "language_model.model.layers.13.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a663487fa3e32ed539b24b6e9fbac589af25239eb007b4464d043cd33f676836"
+    },
+    {
+      "name": "language_model.model.layers.13.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dc93cc93d1ac86d44f06f1f36f3a854eeae04664e7c46866c6c018b32db2c4c3"
+    },
+    {
+      "name": "language_model.model.layers.13.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "bcacd5595b9c2d978a0f01e9c4c2df3504621e08060d2ba2de7dc8b13edea825"
+    },
+    {
+      "name": "language_model.model.layers.13.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0d10ed24f821ad8fa9056388c6e8d162d2208a4b85113656487ef50541c36aeb"
+    },
+    {
+      "name": "language_model.model.layers.13.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1e8d94cb60d17e4aafcb57f8a70b2958b8789599d87775167116efbd241c7f25"
+    },
+    {
+      "name": "language_model.model.layers.13.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "635fc17d9e2252ff1bb1ed52d3aa596c675a8fc6390e921256dacb00612e5a91"
+    },
+    {
+      "name": "language_model.model.layers.13.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1084b8a7f3478f0d3c3f732ebba720962e68690977d362174d0d3c1e02a39466"
+    },
+    {
+      "name": "language_model.model.layers.13.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "da343320393cf9f547bc347c1986a405268f2ea214b2deeac05b73e2932247a6"
+    },
+    {
+      "name": "language_model.model.layers.13.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "346c0dba3d1ffb4dd40b04fccc8c010558e1f80b0306415940cb45455f412ea9"
+    },
+    {
+      "name": "language_model.model.layers.13.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1e99f22a5740385b9a84164e91509753b59b22881881a034c54bbec83a3fa068"
+    },
+    {
+      "name": "language_model.model.layers.13.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c69f5a856a66c09b2efd169624ba864ddccbf1b2b6aaf96704824b5810cb68cf"
+    },
+    {
+      "name": "language_model.model.layers.13.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8f9d3d9aa6f5e84bd18a1cd072e11999461085264fd191d1838553739f330aa2"
+    },
+    {
+      "name": "language_model.model.layers.13.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6bfb881525a3ded7d289d228bd9c6fa1648b931580cb077d408435cf2160c1ed"
+    },
+    {
+      "name": "language_model.model.layers.13.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c91c02ed5fd0ee162ab6ea5651e47cf4696af9d5ac00fb61c2b4486ab7a789e5"
+    },
+    {
+      "name": "language_model.model.layers.13.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "120f1e407367f720729efa583ee0a9ad2e85a2ffd16357a8a2b54c5d82e05340"
+    },
+    {
+      "name": "language_model.model.layers.13.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8d86fa3e849d32a1165db7bed0ba360c23b84e19e0278c32e5ead8ae7419a214"
+    },
+    {
+      "name": "language_model.model.layers.14.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4f2d7a6ad3558ec6e6de071898891f1fefc3437cac17735bdd0e4efdd72dfe82"
+    },
+    {
+      "name": "language_model.model.layers.14.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "92f419d16163a92f79eb30b463c689906de54f1e4a326438f42c7d1e5d79566d"
+    },
+    {
+      "name": "language_model.model.layers.14.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5599534825fc9cb620c43803c3c7f0e4da489478a75f2385f52366d5a9f6383b"
+    },
+    {
+      "name": "language_model.model.layers.14.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "201753a0ba226e4863c9a5225e465bf2fec82cd50ddbf4cecc7efa9166be3ef8"
+    },
+    {
+      "name": "language_model.model.layers.14.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "283f9adf5374ff0b80b940f601be934eebadfafbeb2f5ec75233ebf0ce4e9a81"
+    },
+    {
+      "name": "language_model.model.layers.14.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ba4a8d67ac3802807446246d8359185706a8241841b0ee07d222dd5b80854e55"
+    },
+    {
+      "name": "language_model.model.layers.14.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "44dcc3188ba76c8c3132609364df023576558672041461ffd18522e90eade8bc"
+    },
+    {
+      "name": "language_model.model.layers.14.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c417fa5dfc7da090893a1a2b4b7d52114fac7ef4ca6c8a907eb22312ffbce066"
+    },
+    {
+      "name": "language_model.model.layers.14.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4abe7419b197574230451707209223697cf93c1612bca1c1b6ebc24f4eebaa86"
+    },
+    {
+      "name": "language_model.model.layers.14.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ff92c8f9188bf259ea4a268cd1b83279ba8bf1a324101531ecce1d9d921049bb"
+    },
+    {
+      "name": "language_model.model.layers.14.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e11ef0f1ad58d800bc0d572d220ad0e98bad371768f8786af27d7a33bbbf3d16"
+    },
+    {
+      "name": "language_model.model.layers.14.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "043181491b12987485ea55082a3bf705c86fff34d2bdec62c5fc46abb3903fb6"
+    },
+    {
+      "name": "language_model.model.layers.14.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5517f01b6a12dd157bb55b125cacac45b174fb6e9403c0998c6d7bacf2f51016"
+    },
+    {
+      "name": "language_model.model.layers.14.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c656639aef10764a386eeea22f4a20f3ca40e641e77b699d026ab8799812bf0e"
+    },
+    {
+      "name": "language_model.model.layers.14.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5d2d561b46090134def8ce5e16c5994c9d5bef13680758dbed6b5b3ebb67690c"
+    },
+    {
+      "name": "language_model.model.layers.14.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "7c8049f4f93465f02e294a8fee40d0c6e964015b16128345f4965c07a5c4d586"
+    },
+    {
+      "name": "language_model.model.layers.15.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "cf868a3c56c974b76cc705a5177ffd699c0ddd5a652950a26f52f1a64233d93d"
+    },
+    {
+      "name": "language_model.model.layers.15.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "73f6d2dcf624f3bc4df076dcbc4ab579824d6486cff68883d3274468e4d8e4b5"
+    },
+    {
+      "name": "language_model.model.layers.15.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f71198adaa2cc55ebf61b5434fd4a45364623569233018fc84ade95e68b2dfd6"
+    },
+    {
+      "name": "language_model.model.layers.15.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1b44764b808807e62c754da733c21ecceb6a3ddbd6c78c1760bf07e213a00625"
+    },
+    {
+      "name": "language_model.model.layers.15.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "11eb195263f5384da20ae9e34d6b291fc41e1b2d79174bf882e6eaa834ff0db6"
+    },
+    {
+      "name": "language_model.model.layers.15.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "389f2d346c191e54626c063934e798332796d8ee29f34aaa1d954b2a93583c6f"
+    },
+    {
+      "name": "language_model.model.layers.15.self_attn.k_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f8c75b9343e4b508a2dd2d795bdf3f16186d4855d211a9d4ad22d4ae57da3839"
+    },
+    {
+      "name": "language_model.model.layers.15.self_attn.k_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "90913bc480854b9c34f5b61ce8e4ef8ee94b7a137eb9176a60d311ea72e87871"
+    },
+    {
+      "name": "language_model.model.layers.15.self_attn.o_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "daffba2d233b610533dbf7d24c765b12f8185a0b08bb7b79cab71c3149c96240"
+    },
+    {
+      "name": "language_model.model.layers.15.self_attn.o_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f9bb299d67441039e57a0dfc567153cef80b1cc7de8861d00b0a027ff3397919"
+    },
+    {
+      "name": "language_model.model.layers.15.self_attn.q_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f31f042addf2aece5aca5b338767e654906ed867686e8a99efd5de5fd4810d93"
+    },
+    {
+      "name": "language_model.model.layers.15.self_attn.q_proj.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "947992bf6587f18d3173925dee09d522e563ad283ce37fd5b24b405a974902fb"
+    },
+    {
+      "name": "language_model.model.layers.15.self_attn.v_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f91cbdf413b65755fcd512b768cb8c587856a45b2a3cdb1a4d88984f54bb1999"
+    },
+    {
+      "name": "language_model.model.layers.15.self_attn.v_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4ae388c54c2246df55fb35d2dd77c9d8f8600af0193585f9966104d9c84e1674"
+    },
+    {
+      "name": "language_model.model.layers.16.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9b7a46f4e39aff5e7f7319c3e7e029dfd853f67baa7e675a9cb129999c30f459"
+    },
+    {
+      "name": "language_model.model.layers.16.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c4d5e71785713013c7d077d0545ad68f76508bca447764ae0687d957706aa85b"
+    },
+    {
+      "name": "language_model.model.layers.16.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4845bb388eaacdbccdde86b1cf2c5f485a4333896847d47801420cb9097e04fa"
+    },
+    {
+      "name": "language_model.model.layers.16.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "70c4e7897626c3272faf2bcafa951811bedfbca788e9362adeff4cbfb84fa081"
+    },
+    {
+      "name": "language_model.model.layers.16.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4c862b1471ef80b08c4a8f87185ce4596facf7e8488e5d2872780c9c2c10e530"
+    },
+    {
+      "name": "language_model.model.layers.16.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "baaa9aeca046d399bd6f9e1f3c35c3f19c302c9b3c12247b2a10669470c482c8"
+    },
+    {
+      "name": "language_model.model.layers.16.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b1347401d4fff1fbc14f543509f42be5cf3118614dcc0a973103be18c9962914"
+    },
+    {
+      "name": "language_model.model.layers.16.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "7fb3028590ade865b95fd3f64921ff9c36a1e32b47e0a3d2bc93dbb2cee402cf"
+    },
+    {
+      "name": "language_model.model.layers.16.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "be68d1a2561f057bed858bf798967b90b7af80f305860e56e255db1cf427ef42"
+    },
+    {
+      "name": "language_model.model.layers.16.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2bd2a488128a2700243be91f7ad4e509b51606ad60a67bd90cdde888ff5e015f"
+    },
+    {
+      "name": "language_model.model.layers.16.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b50a15762c56e68a643cfd6aa34c384f315f754fd0bf5ca8f947e21b3d86395f"
+    },
+    {
+      "name": "language_model.model.layers.16.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "7d0bbfc8c39223be26a1d509a8e3ca4d752af8a3d85b6522c307749b033d8354"
+    },
+    {
+      "name": "language_model.model.layers.16.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "bb1fcd792f83d65a0d9f61611075c7c5f169b6684a7c64eefceb323cdb1b6da9"
+    },
+    {
+      "name": "language_model.model.layers.16.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e1fc31a23b31519efe42c7d23a88258cb70a01ff53ad4c5432ff8983537cdde7"
+    },
+    {
+      "name": "language_model.model.layers.16.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c7f1e0dd57f6a2974515bc4deab9c964d4d7ffc0474a985797980cee8256e45c"
+    },
+    {
+      "name": "language_model.model.layers.16.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "408f687665db1dadd2cdf50c383a1131bed28c886d00a69086ce1cf2a088dab6"
+    },
+    {
+      "name": "language_model.model.layers.17.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ab7eb6fe7ab681cb2eab117c9ab1094bed23753536d895dbfdf169fffb993e6c"
+    },
+    {
+      "name": "language_model.model.layers.17.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3712de0590b4ae74f5bdfc6f9947d663a274becb08e6041d97a197872f170d18"
+    },
+    {
+      "name": "language_model.model.layers.17.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6625e60d69709be038e87aa209f9430d51b7ba4a3eb40bae2954e3ad55699bc0"
+    },
+    {
+      "name": "language_model.model.layers.17.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1ec39370cbbfd07ac012b108103706ae3f228fe348c7675f20f2ce7faa9321c0"
+    },
+    {
+      "name": "language_model.model.layers.17.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a9c19b8ea34c676460737f55c938b88c1aed3dbf3c468c7b507c5d9b867ed426"
+    },
+    {
+      "name": "language_model.model.layers.17.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6108099793e8a2b4dd97c6d0a025c00e643ec9e032eae4edb9c7c4b47b9bd294"
+    },
+    {
+      "name": "language_model.model.layers.17.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "95a34b2718b52cf5e8362e86696208de52aa37540bb238e27262fb1b286a263e"
+    },
+    {
+      "name": "language_model.model.layers.17.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4ed7d41d5c9f2eec770319a63837d5a369e14cad76bff126227fe4600d7cb9f5"
+    },
+    {
+      "name": "language_model.model.layers.17.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b6b55306bb7b736384b8b5b78ff4b960b99ec0225e9f62ac994067ad80ed8c5a"
+    },
+    {
+      "name": "language_model.model.layers.17.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3949ab39bbea100611e6b303d49a1a52716398281294bb21e13975c888de1e1e"
+    },
+    {
+      "name": "language_model.model.layers.17.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "26b58c294cf5805b32438e9f06860f3f2b8aac085a4701b401f0142c76fc8b69"
+    },
+    {
+      "name": "language_model.model.layers.17.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4dc5b18189d72a56ee0c0a877c0dccead9ab644becdadaffe7a88872941121b8"
+    },
+    {
+      "name": "language_model.model.layers.17.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "af3a5f3de28b05930381b174990f5ecd6c29e8b16dccfbf04f5fe979ff2fa248"
+    },
+    {
+      "name": "language_model.model.layers.17.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c8491f401be02c562cb2498494c54234fc3c3be75e84c53e1bec52b8e125b48e"
+    },
+    {
+      "name": "language_model.model.layers.17.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9062abb258ec921577edb1e86c89dc0a7e76c2925e2fff7d7bb6b6f9b6963b94"
+    },
+    {
+      "name": "language_model.model.layers.17.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9b77f7359dfeab6e0b4be719f376c84a752dd355824da10097810e5806f3fe12"
+    },
+    {
+      "name": "language_model.model.layers.18.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1ed415272c5bf08d2acbacab4eaeeb8d0f35b60cd1ed4489e4b1cc990d137cb8"
+    },
+    {
+      "name": "language_model.model.layers.18.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dc1c1934408afe934940aa9a3d2d80eb617496be5a070aa36ce9c6057c9b3c0d"
+    },
+    {
+      "name": "language_model.model.layers.18.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ba38be4476108a96c9206a315e6b363c05233ca3d0c0aebca5a871fc99729e44"
+    },
+    {
+      "name": "language_model.model.layers.18.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "95ecec58c0735adf7dd6338363b9c423010691075c16e6424d6121d5e122d607"
+    },
+    {
+      "name": "language_model.model.layers.18.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9322298089e12d1270ae783d4c2fcd13926882feb31428748ac168de313df438"
+    },
+    {
+      "name": "language_model.model.layers.18.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "02611cbe099332ac15e9640323421acc7eb3d4009c01afd9c9be658cb995cf0e"
+    },
+    {
+      "name": "language_model.model.layers.18.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9106971818d555301ebbb6ea8fc4f506edd6ce15e31dde4424eccb78a9795768"
+    },
+    {
+      "name": "language_model.model.layers.18.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "21548f33002215aa1c01308dfa88847bb59941e9223e6ffdda3cff15fd1c3b3c"
+    },
+    {
+      "name": "language_model.model.layers.18.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1ba61ef5266541f3aeabe9bf198db4a179a369e7b7a63e653ba579a95c99932a"
+    },
+    {
+      "name": "language_model.model.layers.18.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1f63c65e2f004a8a920a76533be65d6093676e865c3bf75b1f489744903fe2f6"
+    },
+    {
+      "name": "language_model.model.layers.18.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "74b6321352ec6d3edda6ede7c022a24427fc50e36dc0b0b7acc2cb6f955d5eaa"
+    },
+    {
+      "name": "language_model.model.layers.18.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c096cd124f6d4ae3ea2ce9a0e16ff09f588c1263ce1e5cef3df9a1dd10c6d02a"
+    },
+    {
+      "name": "language_model.model.layers.18.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c07343fbc6ca06f113b4341e82d424ad100eaccd9f078abb1e626f3a9224b01c"
+    },
+    {
+      "name": "language_model.model.layers.18.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b83d184aa5997436186b8b5a974f74a2a300df266bfc898d30569233348d916c"
+    },
+    {
+      "name": "language_model.model.layers.18.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "21d307034fc56fac33ec6eb7dd00709fb4195e70d6ac00f66839b0f99919e60f"
+    },
+    {
+      "name": "language_model.model.layers.18.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5a4a00224e9c41dc28f782a8e2116d349fbea9062ba7523375f2dcb391cea555"
+    },
+    {
+      "name": "language_model.model.layers.19.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "99b54de3cb379a533b71c49131234142eb0e10b5732a04a57a574c963b72e8f4"
+    },
+    {
+      "name": "language_model.model.layers.19.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5fec326efbfa85d8e6c10db3daf76fcefd5654b863fdc161e3ce164ba1c7ad00"
+    },
+    {
+      "name": "language_model.model.layers.19.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ce72b365c83efa73ec48eb53a123b1bbaeb423ceea50cb7d19485089f402f1f5"
+    },
+    {
+      "name": "language_model.model.layers.19.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1be0227dad107bb358b37c81c6399c1045b69a9ff77f96ff16170a3b023e546d"
+    },
+    {
+      "name": "language_model.model.layers.19.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9e9329e1e1659aae02635d44d5bdda869d89e0c695a6e5cf401a163b948ce755"
+    },
+    {
+      "name": "language_model.model.layers.19.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "7c1f932eba6eddaf4d706a5a349fe33506736c9f62994dca0632d3042da63106"
+    },
+    {
+      "name": "language_model.model.layers.19.self_attn.k_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ec9d6cd63eafbd69b02e23a3a72f111610b8e90a5c4564d35cf19d5bd2024f82"
+    },
+    {
+      "name": "language_model.model.layers.19.self_attn.k_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f58a2547775339e11ad021c156d28fc9a97e47f1c7aea5a0e9c25ea3d490d57a"
+    },
+    {
+      "name": "language_model.model.layers.19.self_attn.o_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6b65f6279a11a4bfb8656d6ae29ef5569cc834f7cdc7af84af688fcc452efe37"
+    },
+    {
+      "name": "language_model.model.layers.19.self_attn.o_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "372bb77528586da85b2e10ea756cea0e4540aa60ddfd5384053d371d32a650dd"
+    },
+    {
+      "name": "language_model.model.layers.19.self_attn.q_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5fb7f2a6824f30c12c207bce1d5d2d9a456f40439fadafeb47357fc783f070c1"
+    },
+    {
+      "name": "language_model.model.layers.19.self_attn.q_proj.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8ea8fb232aceb533835bf3d2da7c5ef0687a382ac42c72c8ae29abeca4997949"
+    },
+    {
+      "name": "language_model.model.layers.19.self_attn.v_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5c8daea5a1233864b3d9c703cfd2aafc03a10fd11169782dc3d74386a2104e8a"
+    },
+    {
+      "name": "language_model.model.layers.19.self_attn.v_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f838382ed8b93aecdc875c2dc86798ea2d026cfd21ca003248aa61b7b81c0d72"
+    },
+    {
+      "name": "language_model.model.layers.2.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e9691dae2300594f0db769837f51d7a36d81d7e693b008d1145cedaae200e91b"
+    },
+    {
+      "name": "language_model.model.layers.2.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c2cbed39c00b6a184b8f1ef7ad0086770527ea3e98ac6e1a4586beafe5adfe2f"
+    },
+    {
+      "name": "language_model.model.layers.2.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1021df26004b3bf68d6ead9ebc9f021224c6fa04577d034f4584ca98495c1038"
+    },
+    {
+      "name": "language_model.model.layers.2.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5a0aab36ca2148d1a55b2b379a814e621279cfb81da901bdaa9bd7a39a990081"
+    },
+    {
+      "name": "language_model.model.layers.2.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "095d82a78bfe4d71543e161f2130f21bb1a6696fae87a6932d4a9439ab3cee66"
+    },
+    {
+      "name": "language_model.model.layers.2.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "20fecf67759e7f295f8550baca55d8664ba6f05c2d0bc8333929744f50dd9888"
+    },
+    {
+      "name": "language_model.model.layers.2.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "cc8db39917c9536aed7c38bf5ba0f49440be02d1ccbf1aff394e8edbbfec46e2"
+    },
+    {
+      "name": "language_model.model.layers.2.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f3506763621a602b2f3f7b06555a2299641e3e8f7fd7fabd5cf254f0814af2e1"
+    },
+    {
+      "name": "language_model.model.layers.2.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a68ba9b87b235670826457c80bebf7e86a07e6444a23d1278255b42e50620512"
+    },
+    {
+      "name": "language_model.model.layers.2.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3591d5928bbbb4329ab33b67f94b69cf735dad166edb7d47667427baaa3d38f0"
+    },
+    {
+      "name": "language_model.model.layers.2.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "76be8de34f61578a25317af810c8792259fbfdd41a77760d61ab0821aa118dce"
+    },
+    {
+      "name": "language_model.model.layers.2.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3d0c6ccedbaaca2446aee2d602da8376a6f1de89e4fc16a55bf4e01f69837cdc"
+    },
+    {
+      "name": "language_model.model.layers.2.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "87e2f9616ad19db40789bd18a7c01fcf9e7db4d52dfd1bee6bfa7972c30c808b"
+    },
+    {
+      "name": "language_model.model.layers.2.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6a4a93257b6cfa93d5e2886a9cfcc55a39d645279eef2744e2c1ca78593a3903"
+    },
+    {
+      "name": "language_model.model.layers.2.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a9eadc24d950402af8fe4c4faf08c626d998101f34c55af22bf581f868e82cf1"
+    },
+    {
+      "name": "language_model.model.layers.2.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4a68492ddbd88bacdda247131892b224b8619575ab6cad3ff13d01c123afd854"
+    },
+    {
+      "name": "language_model.model.layers.20.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "afd6c0f11246cd63773524959ff5beecc1422e4df6b5667bc4d7c1d3db9b5e53"
+    },
+    {
+      "name": "language_model.model.layers.20.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "38ef23060e98a07e52176785ab613224c970d8799185a0dc8dd509031300ce29"
+    },
+    {
+      "name": "language_model.model.layers.20.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "7e216a195920643b3c5b85e5044f78af3a033ab8090eb2ed16f2a38954f75176"
+    },
+    {
+      "name": "language_model.model.layers.20.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "de18ef9ce03eea4f8f4c751dd6f06daff0b1ced0a288f918b8a7f7c9959734fc"
+    },
+    {
+      "name": "language_model.model.layers.20.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0c93c4cfcad68f4bb680201b8db63a95ab30cb24809232c7ab273228327bfba1"
+    },
+    {
+      "name": "language_model.model.layers.20.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "63d3dd236ed71f7bb202d4f63dd51ccdf07c0aa0aa51cd671f4aa8cf90786280"
+    },
+    {
+      "name": "language_model.model.layers.20.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4dc7f0ff72cabdd8ba84414635361d6c41416d5fd903693a2fc14bfb0e3b2ad0"
+    },
+    {
+      "name": "language_model.model.layers.20.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "aa208fbbd75d738db8127d7490dae7c02a11395b8403f1b3f4c34988e755f7c6"
+    },
+    {
+      "name": "language_model.model.layers.20.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0258090df2b77126a9d46ae11a92af4d88aff34be2fa37e5dd79b0b67d309d59"
+    },
+    {
+      "name": "language_model.model.layers.20.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "cf98c9afa40e522f0bdfb8d93b8ad66b652b6767b219ecd7f32996f5a0d4efb7"
+    },
+    {
+      "name": "language_model.model.layers.20.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "aea69fdfa497cd6312a1b52c73da51f2bdcd2baee22ecab8cee87f4976af8bef"
+    },
+    {
+      "name": "language_model.model.layers.20.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b903a73212b6ccf4b5145fc97fa747114bacbf51961294531a174bc8a44146ae"
+    },
+    {
+      "name": "language_model.model.layers.20.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9a84b156cfa7527654271a21bb6bb3628df401d521d390743ba47d423d93b96b"
+    },
+    {
+      "name": "language_model.model.layers.20.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "d6e0d524bb7595bcbcf75877fd7a020d82f707cdec4ace7c6e7731683fcf7bf6"
+    },
+    {
+      "name": "language_model.model.layers.20.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "cbd2ea76b05982b467f52cb09a64da6eef4f484d1a8bf0c6bd460d31d2523e35"
+    },
+    {
+      "name": "language_model.model.layers.20.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f1178f99d62f3aa1c564d1b25aa2e39ff51e4cebb54e25c728ec7c322e18bb16"
+    },
+    {
+      "name": "language_model.model.layers.21.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "76685faf10d5e7230ddcbc234c5d8edc3a7e1013229defd7f4941f84e677f91d"
+    },
+    {
+      "name": "language_model.model.layers.21.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2a842c230153b26577124ef8d56cd267c487b8323600288f999435f2b747b326"
+    },
+    {
+      "name": "language_model.model.layers.21.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "fd1c7c6c319f234511df1538b2ebdd26946fdb64f6f130ade91c6824e659ce92"
+    },
+    {
+      "name": "language_model.model.layers.21.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8a48b768ef65804c96c069609d09271667b7c63205207a84d3c41cae43d2a911"
+    },
+    {
+      "name": "language_model.model.layers.21.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "785032c4a81ee15eea42550f1685b66eeb76db13d0caff3af7347327ac969fa3"
+    },
+    {
+      "name": "language_model.model.layers.21.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c15483ff72d649c017e0268f4e887e2d43b39db63d636e8c30b7e2f72c36f7f2"
+    },
+    {
+      "name": "language_model.model.layers.21.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a129fa13045250789452d5d087de794c320baa9f4e9cabf3855ed72cbcb25dee"
+    },
+    {
+      "name": "language_model.model.layers.21.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3fb9f4720aa4a2f22ee9619dbf6c37fea42987516a766ca0535048ac29264465"
+    },
+    {
+      "name": "language_model.model.layers.21.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "501ed55cfea497e0e86fbbcb4cc69a4a26bc6673b4f7589e8a7f59102ae765b8"
+    },
+    {
+      "name": "language_model.model.layers.21.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b822e6f2f217880a3deb93adc882345a636b9d9f90a2e032f7483a35ab13c909"
+    },
+    {
+      "name": "language_model.model.layers.21.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "acd6f51d3ec0fa1e82aec4aa8c201f8f17dd871c2b231881a52e6fc203a281c8"
+    },
+    {
+      "name": "language_model.model.layers.21.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2e783e05109e02b2da984772929fb0a0b20bc77959e99df5a706c7d2e98c7787"
+    },
+    {
+      "name": "language_model.model.layers.21.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "359584a311fd3bc24a88c4028688d13ab3e40646098bd27ddc130220027e1bc9"
+    },
+    {
+      "name": "language_model.model.layers.21.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1eecfa4ab38d94b644b5d10e1c5d71a6ae7e8693c4dff71fa2f3302ba2b64423"
+    },
+    {
+      "name": "language_model.model.layers.21.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "789fa52bebd876efa981baadc0e14699174369084872d0a89c5843dbe1a098cd"
+    },
+    {
+      "name": "language_model.model.layers.21.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "449188ba727c18304b1c52d3223489416b7479404204493fcf50c082e5d5f026"
+    },
+    {
+      "name": "language_model.model.layers.22.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2d3399bd3be891e9ae80cf38ee3767b543a160f07d1dcaa964b1e20b0c1c15d3"
+    },
+    {
+      "name": "language_model.model.layers.22.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2f93421ff1231d223fc5e97f87ce0476fd9b39d91075ffaa2402ba174586cc60"
+    },
+    {
+      "name": "language_model.model.layers.22.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "75e827a8c87dc10d4a87217e26a812192c4a490fae8b9816eae585dc4ea50a86"
+    },
+    {
+      "name": "language_model.model.layers.22.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a8a0e9628e1f808b987af0d57563cc68863e65b3a0b009b78de6e7c64a0a7481"
+    },
+    {
+      "name": "language_model.model.layers.22.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dae0177c7b135bf5eeb8caa5f922cc1f13a753ca453896f52204e6e3f060448a"
+    },
+    {
+      "name": "language_model.model.layers.22.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "14cc29425b9fa4a475b19eebfa83069ab25268ce14d071ce1a5162f4d60bbcef"
+    },
+    {
+      "name": "language_model.model.layers.22.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3fe4e5a7c2766e49faa256c6cfbbba2111d7a5c0ff710c22f5a01a5ebe307bc9"
+    },
+    {
+      "name": "language_model.model.layers.22.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "fcc25edd0b55afd1057c096aa805c14a8e38b7820042a49de661e5901512dcae"
+    },
+    {
+      "name": "language_model.model.layers.22.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "eeac4b7f16306dc2866d091be19a082062d940d87ef1e5a1bdfc719f1edd87fe"
+    },
+    {
+      "name": "language_model.model.layers.22.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4e349f29657f5867de7051d7f5f8e40708a34e3574b73a30b0320075f515781a"
+    },
+    {
+      "name": "language_model.model.layers.22.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "725a89a462bbbf7ae5d65dcb96e5ce62b89b20472814b996e62479efa23d7a3a"
+    },
+    {
+      "name": "language_model.model.layers.22.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ef668820599cc8d96a4700253e5e4b19d948b9b415a150aeeabd9e29723e98da"
+    },
+    {
+      "name": "language_model.model.layers.22.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "54f848fa1e9365a7227db275d89bf679c5d1a2532b4828d850cc4c30f38f03bb"
+    },
+    {
+      "name": "language_model.model.layers.22.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a075ffb00148649b2ce4c95b174de76fbf006b7923c4ffe9a20e3bf2294a0b90"
+    },
+    {
+      "name": "language_model.model.layers.22.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2e7830a314453e9102a6230932b786fe856cdf1b6d7f073e0e02111dfef3eb96"
+    },
+    {
+      "name": "language_model.model.layers.22.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "617937ebfedede9f30c8a3262253b442d725e2e97ee8e9013a95267772c2c882"
+    },
+    {
+      "name": "language_model.model.layers.23.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2767a3dd4c55fd60f533762e08c93ecfc84f7512f0c49a3b37a1a9ffd916b863"
+    },
+    {
+      "name": "language_model.model.layers.23.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "09a6fd17d61b9d764e448c5d9495a9195de60219b7c783abdf49c1fb9bc69af1"
+    },
+    {
+      "name": "language_model.model.layers.23.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "38deeff4cbb299ab601a29fab79d4a5b18a20c176dbe5fd145d67014db450e67"
+    },
+    {
+      "name": "language_model.model.layers.23.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ce5f713db5d1b2e36ced04316aed7b51f82b4b16ee1f5b63e9a38835c10bb386"
+    },
+    {
+      "name": "language_model.model.layers.23.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "d438672a764bd063033fe9a9d9064f584b10ac4d0720fa09763e061520908695"
+    },
+    {
+      "name": "language_model.model.layers.23.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ddcad5730d47bf9baade40973c7f24cc4a4b46198194de65b6b7d74e5e10d8ea"
+    },
+    {
+      "name": "language_model.model.layers.23.self_attn.k_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "7279762a0450f99ef8e1d9cbf7dca60d63152b6079d79cc78de73aa3a6f3526d"
+    },
+    {
+      "name": "language_model.model.layers.23.self_attn.k_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "537dce9ac5f6dd4cf6ba1dd5d9ee5aad1d32fc4672d84a0d6c4f7f1c2b274246"
+    },
+    {
+      "name": "language_model.model.layers.23.self_attn.o_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dbafd59b057ba14ab1ec7b1f3babcdc59771208fd1a3dafa8ce6bc66096d31e5"
+    },
+    {
+      "name": "language_model.model.layers.23.self_attn.o_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9a477fd1aa8f578bfb70f5de7eb492cc6c2696950deb3fb85a8b1b1e8eb922b3"
+    },
+    {
+      "name": "language_model.model.layers.23.self_attn.q_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "550af3c93128d09a8d0c43366796f469a7975f45ad1fa160f640c92e4934814b"
+    },
+    {
+      "name": "language_model.model.layers.23.self_attn.q_proj.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "97db9954a01141e89ef5567911b189e28168bf79a3c9655ad0b99c7cb426231c"
+    },
+    {
+      "name": "language_model.model.layers.23.self_attn.v_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a0a46ba9cfa5d6b48e373572165c5c3297e33c6de7145fb9cf7ad36bbb4edad4"
+    },
+    {
+      "name": "language_model.model.layers.23.self_attn.v_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "426a0ba7fdd4984ec570b676bc225c64468c016a5fe2a5950b29cef348e40a12"
+    },
+    {
+      "name": "language_model.model.layers.24.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "bb5924e01a2d68fd11d6d6563e8d6f3f3b4e332a397da504cb166429398b3acb"
+    },
+    {
+      "name": "language_model.model.layers.24.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3e0a8e7dc17c48d2f43cdcf6ba6827a0481b1c98187ffb621fe9f93ae0edce46"
+    },
+    {
+      "name": "language_model.model.layers.24.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "72a8b9b84daeeb24f0093d13c2af28cd4adf25d340646b79e641190b9af7bb73"
+    },
+    {
+      "name": "language_model.model.layers.24.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "20e51018368451573c2604462dfa882d5d656ecc015aebaee99824431c10cc9a"
+    },
+    {
+      "name": "language_model.model.layers.24.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "7d87f0d94914a0962a4242c69e81355e5079ff7fde537c9fdf2a283437ae6721"
+    },
+    {
+      "name": "language_model.model.layers.24.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "427bedb7bf1b34d06c23520b13861711cc72987afdecb60f44540374f74cf98a"
+    },
+    {
+      "name": "language_model.model.layers.24.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "61baee8e710ac7e93d7e642b787a5ce77ed0ae9bc81b1df8083cd27e2e2a2c74"
+    },
+    {
+      "name": "language_model.model.layers.24.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "009a513684346ab22a271306309e8bf1b92ba401251990ea6b4ad405f7994ef6"
+    },
+    {
+      "name": "language_model.model.layers.24.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e8de16e76eb3d6fcf49a8330596c97be11c70a458bef92e318de7da4f452980d"
+    },
+    {
+      "name": "language_model.model.layers.24.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "52a2b9bb7e4f52ba2948496bc7d5842690a2c6455464c39d216b19f9362b2945"
+    },
+    {
+      "name": "language_model.model.layers.24.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "057edb7bcafc10fa5696c3dc5381f4037e23bcb3b37f2a44d049273be4ea5c59"
+    },
+    {
+      "name": "language_model.model.layers.24.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "616ec768935e7fc52e0babac4df8ded61622ce627936a5e455e064ffaea4b378"
+    },
+    {
+      "name": "language_model.model.layers.24.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "d1ab76466f717e5c351962f79e70301d2e1005c406719482860b40cae3359cc3"
+    },
+    {
+      "name": "language_model.model.layers.24.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "60d327f817c7dc57a2530d70e7c510d647647c816d3660ae80208d5edb6e985f"
+    },
+    {
+      "name": "language_model.model.layers.24.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "cb9e472d68a49864ed4e870a8a4d6643231854b83eda57552f8051f8276ca84a"
+    },
+    {
+      "name": "language_model.model.layers.24.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f54fc3f4a598507d109894e03aed6fcb2f1ba78a98908fd8230a686db698a8fd"
+    },
+    {
+      "name": "language_model.model.layers.25.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f25037d8b321dccd5cf676445d21de15e7fc6d7dfee0277962f25fc465c85d29"
+    },
+    {
+      "name": "language_model.model.layers.25.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c10c8d9788d21f9abbddcd776ecfcbbd7515ca9699dea8f56583d8d6e3e0d9c5"
+    },
+    {
+      "name": "language_model.model.layers.25.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6011e7ddcb79b57993d8bc7ce7f1c3dbefb7bf2839ac1df99d88eeeb5680ec7d"
+    },
+    {
+      "name": "language_model.model.layers.25.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "559dd369e140a01479039e84b211b0a9b86f9782104faf339542fc877e16a484"
+    },
+    {
+      "name": "language_model.model.layers.25.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "aef8ef1295e5874ddb7bf3d49731dddec561bc2d964f161cf81845a1ca13795a"
+    },
+    {
+      "name": "language_model.model.layers.25.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b35498def9cf7285d1d3640dd117487297bc0139aee7af6ce30a7eeca386e424"
+    },
+    {
+      "name": "language_model.model.layers.25.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4fc07a3f5902ff41575202c2f94a9e009adc8304ec82aa3546e73b91f26b3c38"
+    },
+    {
+      "name": "language_model.model.layers.25.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5e2a32e79268f13741c0b8716e7a4ea18832d33491fe0d3b18a324f60758c4a7"
+    },
+    {
+      "name": "language_model.model.layers.25.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4b699b42e47a89228be9f115580c59a9ffcc549dcadd7d2a472d1274a4390049"
+    },
+    {
+      "name": "language_model.model.layers.25.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3bb53eedd82adc8447f36ec577b7e7ed9446aaf4335c281e7d250ef9c6465fce"
+    },
+    {
+      "name": "language_model.model.layers.25.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a67b9b31c6e4a558ab6bcf50cbb046e32423a899b1e7b9ac4472b2ab1ef35405"
+    },
+    {
+      "name": "language_model.model.layers.25.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e29a6e32484beafef99651f23ae92072d740391f7be1168ebf9f281d02ac6b16"
+    },
+    {
+      "name": "language_model.model.layers.25.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "08d2264ed6bf607563d76dbf8c9b1dbd98eb6a433182955979c5e53250b2aa0d"
+    },
+    {
+      "name": "language_model.model.layers.25.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6f294647208edca680049c42fc93f5b7da394eb1c3edc0dd9c776c4dabad1af7"
+    },
+    {
+      "name": "language_model.model.layers.25.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5e563755ea760b75791d4f5a5105fe206d26d87e2e9a62f558012675a5fbc69e"
+    },
+    {
+      "name": "language_model.model.layers.25.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8f004d0660d6671c268ea2cd35450a1b891e82b1e79ea7ec0985e7ed9195b27b"
+    },
+    {
+      "name": "language_model.model.layers.26.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "275b0d249703be5d729e33b752e14463b3a235ae288e49858b9e6d9436a6915a"
+    },
+    {
+      "name": "language_model.model.layers.26.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b388583655400543489b8cbd96e4efc7ff52021cf44f0bde06e2c3f2b3243d8f"
+    },
+    {
+      "name": "language_model.model.layers.26.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1ba3c5354a0267cf83f33be7da7a22c60494134d8b69a573b2582d0da975affc"
+    },
+    {
+      "name": "language_model.model.layers.26.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "754caabf6479369c40a0519f664cd3fed62b0a4379fb44966aa6da332f97e6bc"
+    },
+    {
+      "name": "language_model.model.layers.26.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "905ae40641a169cb284caa16e8397ca151d5199e9885ea41c467962631baaa95"
+    },
+    {
+      "name": "language_model.model.layers.26.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "d257e1ff0f6c586fee6bddb1d1dc267260d3d1be67e4d2056f0cd4bc74b9566f"
+    },
+    {
+      "name": "language_model.model.layers.26.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c4193c7146b9d311f3260d5525841fe6413407bd1960cb1ff2b4815226536fa8"
+    },
+    {
+      "name": "language_model.model.layers.26.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "80bd0ab12a91078ff3bbed5c0fe57da0928beaec30cdb96a10bd98f0760e3e47"
+    },
+    {
+      "name": "language_model.model.layers.26.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "cf3e3c7fd03a758f9d321db1feeae1c480ba766f8c42d335f28b1b9af710d29a"
+    },
+    {
+      "name": "language_model.model.layers.26.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "370eae68fb6fa641b14f512f27fa3ca4b61235c5adfd669213278fd1ddff6c1c"
+    },
+    {
+      "name": "language_model.model.layers.26.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ed4bc87197eab0b6cdd67fad195e831207619f7426d78678fdae90cb40d498a1"
+    },
+    {
+      "name": "language_model.model.layers.26.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6c818224816df3a7b79bdf23bcd031d522662ed2b6a25c293ef922400b806ed2"
+    },
+    {
+      "name": "language_model.model.layers.26.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "552ff88fb089162a10dffa27334f39b53793ec37136dc5fc532a494a98d1e141"
+    },
+    {
+      "name": "language_model.model.layers.26.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2c22c9fd770de5f413d2d21a524f35a893c2a17f57d67b7452397f40f65942e1"
+    },
+    {
+      "name": "language_model.model.layers.26.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "687da1993e1bcb69abc37a864b98ddb9d277ffdaac8957abf8a76b688d327a23"
+    },
+    {
+      "name": "language_model.model.layers.26.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "48be8dcffeef08f3a1dda777569c8b961015bf293ed307a71721ec5b593166d8"
+    },
+    {
+      "name": "language_model.model.layers.27.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9234e0c5fe2fdcebeac45abaa2a1adaea14ec202bf88cd630155ea9f2575b786"
+    },
+    {
+      "name": "language_model.model.layers.27.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c0bd308d2c051195c8dc32753e7c8dd3724b8fbc8220609868e758e34c1c78ba"
+    },
+    {
+      "name": "language_model.model.layers.27.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c62ae822bdc691d8ce564185da80c4c41568e5fbc9848148be234a5b9c691fc9"
+    },
+    {
+      "name": "language_model.model.layers.27.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "630dbeb4af812c3fbb3fc69e31941a0e628c7ad2be04fa603e6d21cb4432eb09"
+    },
+    {
+      "name": "language_model.model.layers.27.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8d5c182f15a65744c0f563c4915215d64c1e9a666107bcbdf2f46010fc6e92f6"
+    },
+    {
+      "name": "language_model.model.layers.27.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "efa9d8453002bf42418b7cae4da404fa9725ae1249bbf1da518003d1d9ceeb32"
+    },
+    {
+      "name": "language_model.model.layers.27.self_attn.k_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dded88b6c7b9927f946b25d55965155c780684747d7216398595f98831e15d6e"
+    },
+    {
+      "name": "language_model.model.layers.27.self_attn.k_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ce9eba7317cdd438c0a0ececa98cf4773cbc7a99d494734d519a55f275e3b575"
+    },
+    {
+      "name": "language_model.model.layers.27.self_attn.o_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b0a5d93dc815cf55e1263376c89dec7999cf7110bc2a8fee95e3d8f10ef65db5"
+    },
+    {
+      "name": "language_model.model.layers.27.self_attn.o_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "33246d816abda2bf98d27e3134e18a108b76c397b13faae556412a475c987edd"
+    },
+    {
+      "name": "language_model.model.layers.27.self_attn.q_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8e35320d5152cf2bfc49ddbeee37e0ad597322fbf3ff04b1b14966b5085d264d"
+    },
+    {
+      "name": "language_model.model.layers.27.self_attn.q_proj.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c37566a9dcbd67b5e89c560415bb64a5ad630f5d168c7fffd8289194707f7411"
+    },
+    {
+      "name": "language_model.model.layers.27.self_attn.v_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3ab7fe515fa6b2ec475d7f3f3c8cfec258070c55369669b500f88e28893ff94d"
+    },
+    {
+      "name": "language_model.model.layers.27.self_attn.v_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9a2479ffe4ba6349f1c8d3bd13ae8f996c2995a1897596c23c45f1b78808e42f"
+    },
+    {
+      "name": "language_model.model.layers.28.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "7945ac9660b91e68c958f49ccc976897756c4cbcb28558ede9f250b82e870b6a"
+    },
+    {
+      "name": "language_model.model.layers.28.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "23a0dce74788dcf8a4c5007eb56e706c551ee08339d5bd36e5739ece8bb15e7e"
+    },
+    {
+      "name": "language_model.model.layers.28.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c8a927ffdb3fbe02b30b0575df80ad5447fb01e51e279e25fee9677307b9e837"
+    },
+    {
+      "name": "language_model.model.layers.28.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6363f69f3252422f65f59fc1a8bb88ea8ccb150bb243712126cfbef85f6c56aa"
+    },
+    {
+      "name": "language_model.model.layers.28.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4d137c9741350d81565fa8428c435e7a244215166e78c281b29d2c49c37f1657"
+    },
+    {
+      "name": "language_model.model.layers.28.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b72aa6e2c836fce5c50809518b25b0da2ac2634106ffd43b4b5fb2a1df5e6b73"
+    },
+    {
+      "name": "language_model.model.layers.28.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "82b5b80b2a9d3dcf0dffacaf8c8b0fdb04568ad4540ebc34836a49b492e41d50"
+    },
+    {
+      "name": "language_model.model.layers.28.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "d554d89ae823d7a7285e4b44b0c44ea45cb04fb2bf6cb60090043a45b9fc379d"
+    },
+    {
+      "name": "language_model.model.layers.28.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2448f5fd7a9c9e146884aadf860698b770048e2d9784396a79765626fcea4b4d"
+    },
+    {
+      "name": "language_model.model.layers.28.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4c3ad1b1ab6ef5e66bc02b41172f44012c571e473a5023c1998561d8f13ab271"
+    },
+    {
+      "name": "language_model.model.layers.28.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "82d58070d292dcba81bc52b318d69c2fadd256e0240ec6a72eeddf10e491be05"
+    },
+    {
+      "name": "language_model.model.layers.28.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a5bbc6d62859ff5a8bd196dfb8c8b12ec0955e8990e4d18827ce5abb5420b3ad"
+    },
+    {
+      "name": "language_model.model.layers.28.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1923e845bc600a32e5301f5d6dc3db419e9ef712d2ba6faf5fcc705e09bb9c24"
+    },
+    {
+      "name": "language_model.model.layers.28.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e8a4aeb28760ecd83adc5dbb2af1affd3d8d293b3309d5d259b42658bf360b6e"
+    },
+    {
+      "name": "language_model.model.layers.28.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4e1d8f6fe23338431ae9aba99eedcc4b751a4b746a996b3f58a2766e6cc71245"
+    },
+    {
+      "name": "language_model.model.layers.28.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2303a619f65c9886d70b2e4a7cb7aaf015a19a8f2c8528f234246d0bb0ecb51a"
+    },
+    {
+      "name": "language_model.model.layers.29.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1d2868f28a7844985306ef780ba48d8325d2a5a79942a50ab89c685203d3dd48"
+    },
+    {
+      "name": "language_model.model.layers.29.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4eef6a5012d79935a1f3a9798b3c94c5e3a818ad928972beb3b9a17cb8d44a15"
+    },
+    {
+      "name": "language_model.model.layers.29.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1d3df144201e38f07289817bffa8173a552c637b116793b2cc46d4d30fa4057c"
+    },
+    {
+      "name": "language_model.model.layers.29.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1e4870179b302e68be5faecbeed163c6c4958da625ce57b442ee528b5f7e0c71"
+    },
+    {
+      "name": "language_model.model.layers.29.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "59b996fac9f1fe28966a83706af12ffebb9ad309c942f70968846c100f4213d4"
+    },
+    {
+      "name": "language_model.model.layers.29.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "839de553d5dc9eb12b092546b300f2092cb829a3a4967b2a24db57e88bb7fcdd"
+    },
+    {
+      "name": "language_model.model.layers.29.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9ec15299b17e85b47f6ef3c33f040efa7c9ea5793505e2a19065179fb6032262"
+    },
+    {
+      "name": "language_model.model.layers.29.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0b6f6ca916be560db90deccb8464a9fcc4ae021809eb91e588a00ef5b614dd0a"
+    },
+    {
+      "name": "language_model.model.layers.29.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e896cfdfc3d807f43ba3f20bbfba5d60968e8a0826b7ff6814e264a7c8f0d0f1"
+    },
+    {
+      "name": "language_model.model.layers.29.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f4042cdc94a3691b89ee5a27b7ae59ba66201a452836abfd63d9cbc1a2bc8568"
+    },
+    {
+      "name": "language_model.model.layers.29.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "051d3c6e1f68c0524e80450b3854b2ee3e67b76208bb212f921613b903c3bdb2"
+    },
+    {
+      "name": "language_model.model.layers.29.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b503e41cdb5a37660d0d640a702b2ef86a8993c3dc9a791286d3c451c4b0451a"
+    },
+    {
+      "name": "language_model.model.layers.29.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2355dc46c4790cc4bcef59180097c0be986828154b8246a09e5cd2c6fde9d3ce"
+    },
+    {
+      "name": "language_model.model.layers.29.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "cfce494c8c64e1a43084f2d1eb02ed294d20fe4918678e32bb8a93802546f4d5"
+    },
+    {
+      "name": "language_model.model.layers.29.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "57b59ced75f6a8e1d04d38ac921c3406360e1c4c51abf02b7003c5297ce942dd"
+    },
+    {
+      "name": "language_model.model.layers.29.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "58525c42d2f82b15b42f27161c9e48489eb0521db91d078fd024b2c66b0ed08c"
+    },
+    {
+      "name": "language_model.model.layers.3.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "fa169f30122130f5bf1024ac0592aa065f56fd3a98f7cd4a50145ed116a39060"
+    },
+    {
+      "name": "language_model.model.layers.3.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4dc4af355ed3c6e5459164c111133c22f304a9a3747675ea5ec47b5c4a10fe12"
+    },
+    {
+      "name": "language_model.model.layers.3.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2ec0acaff600ba26e9868075781bade8b037a8c86b0e8782febb74b6f25d04e3"
+    },
+    {
+      "name": "language_model.model.layers.3.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f64c1c0db9efac5d3705b360b8c86e905a288412456eac6c8026a6fbcd7fdefe"
+    },
+    {
+      "name": "language_model.model.layers.3.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0ca35c6294818c42d54affbf88d133f7481c93fa6cc973fdb9aa843ea79a13c8"
+    },
+    {
+      "name": "language_model.model.layers.3.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b980763c310f42a1ecd61b671317c55fa7acfe04476a8c45bb02a88f19204782"
+    },
+    {
+      "name": "language_model.model.layers.3.self_attn.k_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "138a15f822cf8cf03d418e56bdcb64269d39912fe02c33e94ce57afec52bf5f2"
+    },
+    {
+      "name": "language_model.model.layers.3.self_attn.k_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a3f9b7215b3f3b69f8d5ca982f87c7a3bf459733839362e8cc1fc8654a84b3c5"
+    },
+    {
+      "name": "language_model.model.layers.3.self_attn.o_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "bd7fd95a1eaeb863c56b636406e45374b02a0efbd23378c79f6433404013214e"
+    },
+    {
+      "name": "language_model.model.layers.3.self_attn.o_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b51f3790936d4e1cca53cda2c8bfb2f6ba3920bf87c2ec013f40e8201020cd48"
+    },
+    {
+      "name": "language_model.model.layers.3.self_attn.q_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "af27d309f89ccba312ed62b92b2288133eeb9333765e27574d7665ffd4cb60d0"
+    },
+    {
+      "name": "language_model.model.layers.3.self_attn.q_proj.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0630952de51087ae269120c8193b64ec9453273f6fdae708fac08db1ece51424"
+    },
+    {
+      "name": "language_model.model.layers.3.self_attn.v_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "bbf099181cbcdf26b530eb001a9cdf7de695ed4df78871d9c9b861b6e58f07aa"
+    },
+    {
+      "name": "language_model.model.layers.3.self_attn.v_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "03ab644b2b00728a9a8495437887361dadb2b51b9bd17a437f2302d85e1116d3"
+    },
+    {
+      "name": "language_model.model.layers.30.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6515f4be495491205664af406f5ce43ebcb721c616c53da442c80424ec4de367"
+    },
+    {
+      "name": "language_model.model.layers.30.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "02b9e79205cf9d14b029adcfb1d14c3500e1f98f2c83f44ea64a0eedac1f4e5b"
+    },
+    {
+      "name": "language_model.model.layers.30.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ccaa4b9a76c628a2708c09a50eb1084e1d2ade7423c0f758c57ba2abf564ebfd"
+    },
+    {
+      "name": "language_model.model.layers.30.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ba8520041ac753a4e17df66d5b256fbdd3e2aafd2690e48bc28e3a214d84008b"
+    },
+    {
+      "name": "language_model.model.layers.30.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "fb427cacc1348b3b35825cd15d5f9f8beb921427b7ce4542da20690db7f6ce58"
+    },
+    {
+      "name": "language_model.model.layers.30.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1a34105c755cd6ff90462d78a6e0b1bafd0a2c37608831b477714d6ae1de8c0b"
+    },
+    {
+      "name": "language_model.model.layers.30.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "af1137fb5487f7e84c3728a54bddfe2712e14741cc398be2c624565d548fa281"
+    },
+    {
+      "name": "language_model.model.layers.30.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "831292bc48be919cd801aaeb187e07422542cc1a3880be95be56d3343a84b42f"
+    },
+    {
+      "name": "language_model.model.layers.30.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ed9047980b40ce850133d5a3f618439ad89a4570d4c414480e1e9eec0f93b371"
+    },
+    {
+      "name": "language_model.model.layers.30.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "31321a60234056c33199f8ee4316bbf112320bfed3bb0484ab0e5dfec306fc15"
+    },
+    {
+      "name": "language_model.model.layers.30.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e001f54621a5771ed8e388d9480844dddf12724c87777c4803355962d1476da4"
+    },
+    {
+      "name": "language_model.model.layers.30.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e4e231773881df337864ae2213f072fd473201144b63e277b7bcf5f07d1e24ec"
+    },
+    {
+      "name": "language_model.model.layers.30.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ae4d28bbadce0ec11632877d01e3c7f26c038fe23f737c6d3706cc136dd9695c"
+    },
+    {
+      "name": "language_model.model.layers.30.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ba2de7515767c3c58ec4658d39fc5f4a9ba70dab8e41da40f4c43f9484093aac"
+    },
+    {
+      "name": "language_model.model.layers.30.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "12738f9bc39cda56129c096936389d7d67d2171e5fa322b7a59dcdf80abf0bd0"
+    },
+    {
+      "name": "language_model.model.layers.30.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ca1e387dc18feb9791813c3bfa2734d3c1b77f209b5dcec890a460301375d901"
+    },
+    {
+      "name": "language_model.model.layers.31.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4294862cac52013aa0ed8a1f7b69a589e2e9578d028741c514cff2ae14a60a0a"
+    },
+    {
+      "name": "language_model.model.layers.31.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6239a7fded9a13e7a8fae259aca6235f2eb3112c50d724192a988665bc511099"
+    },
+    {
+      "name": "language_model.model.layers.31.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "20a9efaa1ce8b2ff317f14243490f0a93cafbf448c1004c376a8ab1da0977dac"
+    },
+    {
+      "name": "language_model.model.layers.31.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "47d4ac226e5a452cef2a96c23b988854c0adb987873c7cf06d1c6a58b67f367c"
+    },
+    {
+      "name": "language_model.model.layers.31.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b781754ed345d6905c4dbd60bea880328e549d9153f3c37714c86e945f092fba"
+    },
+    {
+      "name": "language_model.model.layers.31.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "172c3769e0f5923f117c3d4310e6438ee5b9a1c955d8eec54f470587df0c31c3"
+    },
+    {
+      "name": "language_model.model.layers.31.self_attn.k_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0ace7c81db72ac6a610eefc6250e6af27ba10812a25fe478ffede96f33229088"
+    },
+    {
+      "name": "language_model.model.layers.31.self_attn.k_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dabc4f499ae65b6c874e0a95576869f792a721b814ce581dd6416e6bb3a81d7e"
+    },
+    {
+      "name": "language_model.model.layers.31.self_attn.o_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1b1aa5638d849e530b6b3706f11ef8ed0214b1166d5a021c17c8309c89644ff0"
+    },
+    {
+      "name": "language_model.model.layers.31.self_attn.o_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "86ca15fae457c9ab469dc165aa606e85161d50d1e907c3940f0b7954f85f34eb"
+    },
+    {
+      "name": "language_model.model.layers.31.self_attn.q_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "20d53622ad3a4ac870eeaa20dffbd7264067419c1dc5edd28f1200ff9d349087"
+    },
+    {
+      "name": "language_model.model.layers.31.self_attn.q_proj.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0afac243e0f7d86400d961ef79f079b37eb0a91b1c243ac60d9b3aeb47397aca"
+    },
+    {
+      "name": "language_model.model.layers.31.self_attn.v_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "594b37da464ee7258b1beeca03bd2ca2aa0e8e8b7a52fa3ec8bdd8e0b3d6e77d"
+    },
+    {
+      "name": "language_model.model.layers.31.self_attn.v_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c556b9782c2bf641d49df36e96563e460a71ea2ef0b6c81fe0a97bf47a576549"
+    },
+    {
+      "name": "language_model.model.layers.4.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "89c4e03e9ae013b74d5a4a6072b396c3365591f46f4a52a721e1f0ab3a42de5f"
+    },
+    {
+      "name": "language_model.model.layers.4.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6e7c0b445fa231aedfcb97f85ced9132f507296a8f96f8a4d61c101a0659b3b1"
+    },
+    {
+      "name": "language_model.model.layers.4.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "44acac47880d2d8597b3811295be3b5b3dc1866e6437dbb82e65339dd71f55da"
+    },
+    {
+      "name": "language_model.model.layers.4.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "971f8d9c56fa34f8f81002637333a02ac96fecc37bc36ba51381d3f8d82695a6"
+    },
+    {
+      "name": "language_model.model.layers.4.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4b1ce8533712d7c15847eb0a782b91687f356221918b77458379d022ed5e35ca"
+    },
+    {
+      "name": "language_model.model.layers.4.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a24f510df6766f887cfbb18519ec85a9fc02750302a661fa94b2704697a3196f"
+    },
+    {
+      "name": "language_model.model.layers.4.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8b03f8a70138fecb0234c8852bd949f3739e7f490e3ef9dce8e3fab92bd4a674"
+    },
+    {
+      "name": "language_model.model.layers.4.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "bd2647f14708c818116c9c26d72410071677b8f531a75fc0a4eef46d431c348e"
+    },
+    {
+      "name": "language_model.model.layers.4.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "c5399976ab5c115fd5ffdd9291b575c5fa6217d7803b33c8910fc791239debf4"
+    },
+    {
+      "name": "language_model.model.layers.4.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dfaa9dee3ef04c3a0ffadcb0340e99d2343548ae13b5b5e24340c2406ce12fde"
+    },
+    {
+      "name": "language_model.model.layers.4.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "febe93c3b6dbb556f8b5fb1e9f0d73c94d08d0e1ce0024fa69fb50301b3c485f"
+    },
+    {
+      "name": "language_model.model.layers.4.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4f10014a1f04153d156e8ebb47f302d6a932b78e3be99c4f5166092635b18fd4"
+    },
+    {
+      "name": "language_model.model.layers.4.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "d996615f836ced2d69aa90261602a712cccca2e67233a99d8547f25bcc4a6d1c"
+    },
+    {
+      "name": "language_model.model.layers.4.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2dfb2c1ca92a5e9e48fa986f48103889cf785fa925d4f298d52f70d37fa9c966"
+    },
+    {
+      "name": "language_model.model.layers.4.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "11f822316f5855539e97f2a6b6b6985041e9a6fa15eb04371db6ebe74ddf426e"
+    },
+    {
+      "name": "language_model.model.layers.4.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "edb3e811b01d9213978a6c9361106e119dda5ced72550e605c8286939645911e"
+    },
+    {
+      "name": "language_model.model.layers.5.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dc5e8250ec0d35096b333a1d83f4f789ad14dbd89c5635938f13f3adb9fb2808"
+    },
+    {
+      "name": "language_model.model.layers.5.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "95c92eae1d390729bdd99946df2f517fac8fab5261b22ec49ed9d3ac7ca83dd6"
+    },
+    {
+      "name": "language_model.model.layers.5.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "34983a4d9872ed63604e07bf02da77db441e1a6c22f367f56c2cbddf4cff5ddd"
+    },
+    {
+      "name": "language_model.model.layers.5.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3b82a77aab64844d420c228bb6f57757b3a5476baddb55ce90b337cbc4aa900c"
+    },
+    {
+      "name": "language_model.model.layers.5.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8d6e9fbe67c0cad339c1a92535ee0cac157831daf8f67f1920487121e5d6925c"
+    },
+    {
+      "name": "language_model.model.layers.5.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "67811c20c85c5153761cb731890ffbda8b2042f0f0d614b8283d16b7037acb87"
+    },
+    {
+      "name": "language_model.model.layers.5.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4ddeb63692383ae9e01792354400255e15f4783620bc60679f78422613d4d147"
+    },
+    {
+      "name": "language_model.model.layers.5.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "38b948760a31edbb775cce3ac0abdc7c8c05a89d54d6758fd1f00a2b53695305"
+    },
+    {
+      "name": "language_model.model.layers.5.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f39c814b77b804b09fb4dae267c908bfe17c66683c7970e9e9500d8f10fdc7ef"
+    },
+    {
+      "name": "language_model.model.layers.5.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9c1f772de222454f7716fa767e0df8d6992536fc873cfe994b70f87c10cb52e7"
+    },
+    {
+      "name": "language_model.model.layers.5.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "403567154c8b9c4a5197c613b27d9a3fc129a7dcb7eeae5d76ababa05aaf969f"
+    },
+    {
+      "name": "language_model.model.layers.5.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8fccea662347b757745b4fb2e1e35afa82f1caf0ab80c20683ceb827ca6504f4"
+    },
+    {
+      "name": "language_model.model.layers.5.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9e176b1421c1d18852646d4d7ae1cf45099256127cdad7c116527780bbb8883d"
+    },
+    {
+      "name": "language_model.model.layers.5.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8a91d9a6ba406410c89d913221bf7f38bffa083092a688d4a5f32deb0c7bd205"
+    },
+    {
+      "name": "language_model.model.layers.5.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "059bba26a7af6ba48ad9bb5c6264f468d5f8677ca3b38b9616d8b61755b8df8f"
+    },
+    {
+      "name": "language_model.model.layers.5.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5664e07647a31b95c048f415ea5c27de5552579d06a6879f7cc67538cb39b537"
+    },
+    {
+      "name": "language_model.model.layers.6.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "089e2188dd969a590a4b8790a491e0875b83f5b0fa1b0981788032a0bf6e4cb0"
+    },
+    {
+      "name": "language_model.model.layers.6.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "7786d930cf08e9524c97cdc932056bd04a59ff85446d3cd79630ee45601dfeab"
+    },
+    {
+      "name": "language_model.model.layers.6.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f295b4c85976494fbf3fc99ad7e30f0da54f748ea928a4cc0ca31bf5a4f8e42f"
+    },
+    {
+      "name": "language_model.model.layers.6.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "cef61434c10a19926ac462bbae31fedb5092dfaaf6415dc68aade9503d9337a8"
+    },
+    {
+      "name": "language_model.model.layers.6.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4eb96c365be655be2d7a17efed269907e9ba66fd4ab1a6857d14abd5dca4f1a3"
+    },
+    {
+      "name": "language_model.model.layers.6.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1146e302de467c880e16b35e4230cd3ba9d0d27bb4b9bf752bee5b4bb663f0c5"
+    },
+    {
+      "name": "language_model.model.layers.6.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0d7e2d60bd905c3f12ee74bd83ab372aabdca6a3369e0326fbe80f3ebd10a2c2"
+    },
+    {
+      "name": "language_model.model.layers.6.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "38795814696401d0f3e4a8f67478cfb7adbb791c4f194b9a77698c91e6eec168"
+    },
+    {
+      "name": "language_model.model.layers.6.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dd611c0c139bbe6662ab148bcfb57e387b5f3be2e570448036746b4c4b1c8ff0"
+    },
+    {
+      "name": "language_model.model.layers.6.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b53e40cb652d4e084778c2e1165a533bfc9abfeccfe7f4122d4d0f1fb7d0e9be"
+    },
+    {
+      "name": "language_model.model.layers.6.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1c2951ab8c8e0369198b2d343500fb840538387202c5ffa124fc2cc31b1e0429"
+    },
+    {
+      "name": "language_model.model.layers.6.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a8cf1164bd378123104288de66cd6056379480a153a6c5c3adadb95a1252eda5"
+    },
+    {
+      "name": "language_model.model.layers.6.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dda5941ab7cb66d4bafbf906c4eda95896c0e3e881f43748e1f367949e35017f"
+    },
+    {
+      "name": "language_model.model.layers.6.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ef5231d77cc1abe3dfa114c92ae7ac359cdb5e41b5365b8da2d4ec0dd097c4f2"
+    },
+    {
+      "name": "language_model.model.layers.6.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4f3566be959beeec1ea47f4999a8a75a0403dc94a35f8f87be9ac27e6b7b7065"
+    },
+    {
+      "name": "language_model.model.layers.6.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "209dd730a178c00490b9c3dccb4aa3c2d454ad1cb53355208ae1a07aab4923fa"
+    },
+    {
+      "name": "language_model.model.layers.7.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a5e7b8edf3a981f4ff4b3cd9e1598e8c582d5154e5d2a8de57e6edbe66aa186e"
+    },
+    {
+      "name": "language_model.model.layers.7.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6c09d1d2087df101e3498d246841b000659ec13e2d4855d9de37575c18ae6095"
+    },
+    {
+      "name": "language_model.model.layers.7.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e49af7f6e85cc8d5483d3ae91790ca78d16d25937ad90e90b2e86afa24d0c410"
+    },
+    {
+      "name": "language_model.model.layers.7.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dd4b305c7671c0001ae6de9b467f0c9ea9c7b3da578bab46b617ce172f603b93"
+    },
+    {
+      "name": "language_model.model.layers.7.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "fe5da67caa7a9df4c66a8906cae8bd7406fc64e3f93e9edd16a7f90727c467cf"
+    },
+    {
+      "name": "language_model.model.layers.7.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9b7c13a96d2a8e3f503859a49aa7e6d3e1307cb857dea5b7820f91b27ad44bfe"
+    },
+    {
+      "name": "language_model.model.layers.7.self_attn.k_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "27e0e988ba3c183866b044a14dede8fff946f66ca06bb6b04a9c7f2c63fa1393"
+    },
+    {
+      "name": "language_model.model.layers.7.self_attn.k_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "22ead6f95690534773499a8a2a85c457e45cbdb73298328483125fe48a8982e2"
+    },
+    {
+      "name": "language_model.model.layers.7.self_attn.o_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "2ec2f6bf38c54123671e829d78adfb9e04dddb6a74d956ca0a33c095dbb2dfc1"
+    },
+    {
+      "name": "language_model.model.layers.7.self_attn.o_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "542efa64e6a9eb62c4110a7a841c2729845d295b48572a502d3e8c8b4743dae1"
+    },
+    {
+      "name": "language_model.model.layers.7.self_attn.q_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3a4df9614b76eb267f133fe32fd16dea0d58a5901cdf93d3afea199b8836b5ff"
+    },
+    {
+      "name": "language_model.model.layers.7.self_attn.q_proj.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "d3992aa862799b60dd3a4c141d8797fccaaac83bacb61e2171c4cebb1b75894d"
+    },
+    {
+      "name": "language_model.model.layers.7.self_attn.v_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "6d24997522d6fd8b85cf9945397f19c868d5ef250ce3f30640b7e05c870c31e3"
+    },
+    {
+      "name": "language_model.model.layers.7.self_attn.v_proj.lora_b",
+      "shape": [
+        16,
+        1024
+      ],
+      "elements": 16384,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "41f314deedbe923e3684cacf5f12b456a44ea32fbaaca6824b7a5a34e434d1a1"
+    },
+    {
+      "name": "language_model.model.layers.8.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e185d3d7d3a1c1986bd361745f2ebc7b22cb2c9950b1a63f8816877153d5e703"
+    },
+    {
+      "name": "language_model.model.layers.8.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3210070b8dc55c59b3e25383b1eb8ddf53379ded734dbbbb1b46e2009fbc21b7"
+    },
+    {
+      "name": "language_model.model.layers.8.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "55f9fabf7dec3f66cd6351b122234dcbf7f9dce4590fef0cca3ebbdb1661983c"
+    },
+    {
+      "name": "language_model.model.layers.8.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "9c684ea9c3c9aa7b9a0bb4e3c552ea606254b10b6042ad43cc9a7f717d6384f4"
+    },
+    {
+      "name": "language_model.model.layers.8.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4fca2a907d4a00da9592f33433750f12feb0c99b928d075328f4476616662d2e"
+    },
+    {
+      "name": "language_model.model.layers.8.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "cddfdb63abf91247351172eae449da90a8e3e3f1fea7faf6b15572263ca10180"
+    },
+    {
+      "name": "language_model.model.layers.8.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "b6b718a10298623caa0811583fd6517a4e0e28a816b140eaa3adb4cf476e330a"
+    },
+    {
+      "name": "language_model.model.layers.8.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "3d692840ede90e56896315c641bbdaa4f94c1f57ca5c0f2d330aecbe097be685"
+    },
+    {
+      "name": "language_model.model.layers.8.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ce206df86d878a8ec5eaaa7323ca274e531f9e744ecb3edeaaa072291ba9e38c"
+    },
+    {
+      "name": "language_model.model.layers.8.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "1372b787f3d914dce06fea3ad5624386689a8ed2ef8ad7a604412b4fd67bbc16"
+    },
+    {
+      "name": "language_model.model.layers.8.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "940a9d8dfe63542da80b4f87f55323427d25e79a30a7d716b05717d8575d0fa9"
+    },
+    {
+      "name": "language_model.model.layers.8.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "51087747566c3d6fe59faac645a05df3855cfb560281c150a9a3954c2560c8e9"
+    },
+    {
+      "name": "language_model.model.layers.8.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "705e390910e49bf3719ef7b545efab814ed3b2e880e680936766d8ba45c6a678"
+    },
+    {
+      "name": "language_model.model.layers.8.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5897205a17bfc60eb2552071b48d897f8e39ede188bdbe87d9c218b82bc37a0b"
+    },
+    {
+      "name": "language_model.model.layers.8.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "368725f1670757cd990d0ffd37f6955900af7c836989e55b95c5878da5894f07"
+    },
+    {
+      "name": "language_model.model.layers.8.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "845da3e8f718adaebdda6a077292579936f61dd1991c076c1074d79f4d03cba1"
+    },
+    {
+      "name": "language_model.model.layers.9.linear_attn.in_proj_a.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "0fa10b3b849db9c9b8f1b56d2d40af9b27271dd8e749fb854003e8cb9fc12e41"
+    },
+    {
+      "name": "language_model.model.layers.9.linear_attn.in_proj_a.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "10bd2feeb1ce431c5ec03c5bd20205b71361ccae5e61b47a3295018d8967ed0c"
+    },
+    {
+      "name": "language_model.model.layers.9.linear_attn.in_proj_b.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "481d97d60f5150bc4e521323cd6b1340ec5719fa7e32e9a7584ec65974f75737"
+    },
+    {
+      "name": "language_model.model.layers.9.linear_attn.in_proj_b.lora_b",
+      "shape": [
+        16,
+        32
+      ],
+      "elements": 512,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "33bedb517a5b04b725457ac991e01e2d4a5d95fdbd60df4a86fb06368c64168c"
+    },
+    {
+      "name": "language_model.model.layers.9.linear_attn.in_proj_qkv.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "8c47c801b50a591fc0b17a0bdb52fb059a623cf987408ba18cdd71f47aafcad7"
+    },
+    {
+      "name": "language_model.model.layers.9.linear_attn.in_proj_qkv.lora_b",
+      "shape": [
+        16,
+        8192
+      ],
+      "elements": 131072,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f5414035e1006f53d199794bf76ba21b66d9c1bd314d424b47124d2f1747536b"
+    },
+    {
+      "name": "language_model.model.layers.9.linear_attn.in_proj_z.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "813a140a9f0bcab7b4b231ed4e3ac8d1df14e2a25326f16c3d1f50026e64f278"
+    },
+    {
+      "name": "language_model.model.layers.9.linear_attn.in_proj_z.lora_b",
+      "shape": [
+        16,
+        4096
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "f9643ff9bea12b089780f3a31eafd54dae327ec2dab1c87e5d6dd1ae7c19362c"
+    },
+    {
+      "name": "language_model.model.layers.9.linear_attn.out_proj.lora_a",
+      "shape": [
+        4096,
+        16
+      ],
+      "elements": 65536,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "ecc924fc1d20eb8762bf64df0d8851959e94618ca44426f554aac1ff7aafd7fb"
+    },
+    {
+      "name": "language_model.model.layers.9.linear_attn.out_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "fc61bd1abb0f35105fb62ae9ccf6e8458c6e2ce05235d6660ac3e7e5f72bcb15"
+    },
+    {
+      "name": "language_model.model.layers.9.mlp.down_proj.lora_a",
+      "shape": [
+        9216,
+        16
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "a47b846c8ffd1f8b72fa7520eae69c7b136aaa9c3f26b274468bc6593ac297df"
+    },
+    {
+      "name": "language_model.model.layers.9.mlp.down_proj.lora_b",
+      "shape": [
+        16,
+        2560
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "5a5af9ed9b1a4ec6287c9aa097628882e0cb838ec77fc3e7611de3842b87399d"
+    },
+    {
+      "name": "language_model.model.layers.9.mlp.gate_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "e17d4409af4a653ba9e4c8ebd942cbe82519eeee95b64b68958c576bc9ed5424"
+    },
+    {
+      "name": "language_model.model.layers.9.mlp.gate_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "fdc3ec76781dd0dce41bdaa676acad3a17f6fcb213e0a761e5c1814cc7ff3ad8"
+    },
+    {
+      "name": "language_model.model.layers.9.mlp.up_proj.lora_a",
+      "shape": [
+        2560,
+        16
+      ],
+      "elements": 40960,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "4cd2a5d6ec6bff63417f74fa5d30d399aa73786d4e854c05d8ce79622459e3b7"
+    },
+    {
+      "name": "language_model.model.layers.9.mlp.up_proj.lora_b",
+      "shape": [
+        16,
+        9216
+      ],
+      "elements": 147456,
+      "numpy64_then_FP32_exact": true,
+      "mixed_array_sha256": "dd4f8e3276e34a3cde9d93f76e03b26612465126cf950d03295e2bc016b16b18"
+    }
+  ],
+  "model_files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-14_seed44_half_mix_01/mean-050/adapters.safetensors",
+      "sha256": "3b602bca73302d4708e928e0f1d7bc0bb2b70c3b2f780acb5b55cba923a3dea8",
+      "bytes": 129922541
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-14_seed44_half_mix_01/mean-050/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+      "bytes": 14482
+    }
+  ],
+  "sources": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-09-27_metricx_half_lr_seed44_train_01/step-0500/adapters.safetensors",
+      "sha256": "9681ee56b379ac2f8073186e86bd52cfe85f36fd1db75a51bba9031c52116426",
+      "bytes": 129922531
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-14_seed44_semantic_dpo_01/step-0044/adapters.safetensors",
+      "sha256": "6e67aa8c1c14af6f9b9611302bda1a21b8c702c445ee19539487d8761b8a0dfb",
+      "bytes": 129922531
+    }
+  ]
+}

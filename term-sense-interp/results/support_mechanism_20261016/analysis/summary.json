@@ -1,0 +1,1477 @@
+{
+  "generation_units": 52,
+  "observations": 24,
+  "patches": 28,
+  "endpoint": {
+    "everyday_margin": -4.875,
+    "balanced_margin": 1.625,
+    "delta": 6.5,
+    "everyday_first_line": "支持",
+    "balanced_first_line": "辅助"
+  },
+  "factorial": [
+    {
+      "mask": "0000",
+      "number_of_game_examples": 0,
+      "margin": -4.875,
+      "first_line": "支持",
+      "selected_token": "支持",
+      "token_count": 177
+    },
+    {
+      "mask": "1000",
+      "number_of_game_examples": 1,
+      "margin": -2.75,
+      "first_line": "支持",
+      "selected_token": "支持",
+      "token_count": 176
+    },
+    {
+      "mask": "0100",
+      "number_of_game_examples": 1,
+      "margin": 0.875,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 178
+    },
+    {
+      "mask": "1100",
+      "number_of_game_examples": 2,
+      "margin": 0.375,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 177
+    },
+    {
+      "mask": "0010",
+      "number_of_game_examples": 1,
+      "margin": 0.875,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 181
+    },
+    {
+      "mask": "1010",
+      "number_of_game_examples": 2,
+      "margin": 0.625,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 180
+    },
+    {
+      "mask": "0110",
+      "number_of_game_examples": 2,
+      "margin": 2.0,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 182
+    },
+    {
+      "mask": "1110",
+      "number_of_game_examples": 3,
+      "margin": 1.375,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 181
+    },
+    {
+      "mask": "0001",
+      "number_of_game_examples": 1,
+      "margin": 0.375,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 175
+    },
+    {
+      "mask": "1001",
+      "number_of_game_examples": 2,
+      "margin": 0.125,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 174
+    },
+    {
+      "mask": "0101",
+      "number_of_game_examples": 2,
+      "margin": 1.375,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 176
+    },
+    {
+      "mask": "1101",
+      "number_of_game_examples": 3,
+      "margin": 0.875,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 175
+    },
+    {
+      "mask": "0011",
+      "number_of_game_examples": 2,
+      "margin": 1.625,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 179
+    },
+    {
+      "mask": "1011",
+      "number_of_game_examples": 3,
+      "margin": 1.375,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 178
+    },
+    {
+      "mask": "0111",
+      "number_of_game_examples": 3,
+      "margin": 2.125,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 180
+    },
+    {
+      "mask": "1111",
+      "number_of_game_examples": 4,
+      "margin": 1.625,
+      "first_line": "辅助",
+      "selected_token": "辅助",
+      "token_count": 179
+    }
+  ],
+  "finite_differences": [
+    {
+      "factor": "heal",
+      "mean_delta": -0.09375,
+      "minimum": -0.625,
+      "maximum": 2.125,
+      "pairs": [
+        {
+          "before": "0000",
+          "after": "1000",
+          "delta": 2.125
+        },
+        {
+          "before": "0100",
+          "after": "1100",
+          "delta": -0.5
+        },
+        {
+          "before": "0010",
+          "after": "1010",
+          "delta": -0.25
+        },
+        {
+          "before": "0110",
+          "after": "1110",
+          "delta": -0.625
+        },
+        {
+          "before": "0001",
+          "after": "1001",
+          "delta": -0.25
+        },
+        {
+          "before": "0101",
+          "after": "1101",
+          "delta": -0.5
+        },
+        {
+          "before": "0011",
+          "after": "1011",
+          "delta": -0.25
+        },
+        {
+          "before": "0111",
+          "after": "1111",
+          "delta": -0.5
+        }
+      ]
+    },
+    {
+      "factor": "cooldown",
+      "mean_delta": 1.65625,
+      "minimum": 0.25,
+      "maximum": 5.75,
+      "pairs": [
+        {
+          "before": "0000",
+          "after": "0100",
+          "delta": 5.75
+        },
+        {
+          "before": "1000",
+          "after": "1100",
+          "delta": 3.125
+        },
+        {
+          "before": "0010",
+          "after": "0110",
+          "delta": 1.125
+        },
+        {
+          "before": "1010",
+          "after": "1110",
+          "delta": 0.75
+        },
+        {
+          "before": "0001",
+          "after": "0101",
+          "delta": 1.0
+        },
+        {
+          "before": "1001",
+          "after": "1101",
+          "delta": 0.75
+        },
+        {
+          "before": "0011",
+          "after": "0111",
+          "delta": 0.5
+        },
+        {
+          "before": "1011",
+          "after": "1111",
+          "delta": 0.25
+        }
+      ]
+    },
+    {
+      "factor": "mana",
+      "mean_delta": 1.90625,
+      "minimum": 0.75,
+      "maximum": 5.75,
+      "pairs": [
+        {
+          "before": "0000",
+          "after": "0010",
+          "delta": 5.75
+        },
+        {
+          "before": "1000",
+          "after": "1010",
+          "delta": 3.375
+        },
+        {
+          "before": "0100",
+          "after": "0110",
+          "delta": 1.125
+        },
+        {
+          "before": "1100",
+          "after": "1110",
+          "delta": 1.0
+        },
+        {
+          "before": "0001",
+          "after": "0011",
+          "delta": 1.25
+        },
+        {
+          "before": "1001",
+          "after": "1011",
+          "delta": 1.25
+        },
+        {
+          "before": "0101",
+          "after": "0111",
+          "delta": 0.75
+        },
+        {
+          "before": "1101",
+          "after": "1111",
+          "delta": 0.75
+        }
+      ]
+    },
+    {
+      "factor": "armor",
+      "mean_delta": 1.375,
+      "minimum": 0.125,
+      "maximum": 5.25,
+      "pairs": [
+        {
+          "before": "0000",
+          "after": "0001",
+          "delta": 5.25
+        },
+        {
+          "before": "1000",
+          "after": "1001",
+          "delta": 2.875
+        },
+        {
+          "before": "0100",
+          "after": "0101",
+          "delta": 0.5
+        },
+        {
+          "before": "1100",
+          "after": "1101",
+          "delta": 0.5
+        },
+        {
+          "before": "0010",
+          "after": "0011",
+          "delta": 0.75
+        },
+        {
+          "before": "1010",
+          "after": "1011",
+          "delta": 0.75
+        },
+        {
+          "before": "0110",
+          "after": "0111",
+          "delta": 0.125
+        },
+        {
+          "before": "1110",
+          "after": "1111",
+          "delta": 0.25
+        }
+      ]
+    }
+  ],
+  "shapley": [
+    {
+      "factor": "heal",
+      "value": 0.20833333333333337
+    },
+    {
+      "factor": "cooldown",
+      "value": 2.1041666666666665
+    },
+    {
+      "factor": "mana",
+      "value": 2.3541666666666665
+    },
+    {
+      "factor": "armor",
+      "value": 1.8333333333333335
+    }
+  ],
+  "controls": [
+    {
+      "record_id": "context_daily_everyday",
+      "family": "context",
+      "margin": -13.6875,
+      "first_line": "支持",
+      "token_count": 177
+    },
+    {
+      "record_id": "context_daily_balanced",
+      "family": "context",
+      "margin": -12.6875,
+      "first_line": "支持",
+      "token_count": 179
+    },
+    {
+      "record_id": "context_explicit_game_everyday",
+      "family": "context",
+      "margin": 2.25,
+      "first_line": "辅助",
+      "token_count": 184
+    },
+    {
+      "record_id": "context_explicit_game_balanced",
+      "family": "context",
+      "margin": 2.75,
+      "first_line": "辅助",
+      "token_count": 186
+    },
+    {
+      "record_id": "length_whitespace_1",
+      "family": "length",
+      "margin": -6.0,
+      "first_line": "支持",
+      "token_count": 179
+    },
+    {
+      "record_id": "length_whitespace_2",
+      "family": "length",
+      "margin": -6.375,
+      "first_line": "支持",
+      "token_count": 179
+    },
+    {
+      "record_id": "order_game_first",
+      "family": "order",
+      "margin": 1.625,
+      "first_line": "辅助",
+      "token_count": 179
+    },
+    {
+      "record_id": "order_alternating",
+      "family": "order",
+      "margin": 1.125,
+      "first_line": "辅助",
+      "token_count": 179
+    }
+  ],
+  "interventions": [
+    {
+      "record_id": "patch_b26_attn_forward",
+      "family": "patch",
+      "kind": "forward",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101600,
+      "block": 26,
+      "component": "attn",
+      "margin": -5.375,
+      "delta_from_target": -0.5,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 22.92998504638672,
+      "actual_distance": 22.92998504638672
+    },
+    {
+      "record_id": "patch_b26_attn_reverse",
+      "family": "patch",
+      "kind": "reverse",
+      "target_record_id": "factorial_1111",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101600,
+      "block": 26,
+      "component": "attn",
+      "margin": 2.0,
+      "delta_from_target": 0.375,
+      "first_line": "辅助",
+      "target_first_line": "辅助",
+      "reference_distance": 22.92998504638672,
+      "actual_distance": 22.92998504638672
+    },
+    {
+      "record_id": "patch_b26_attn_self",
+      "family": "patch",
+      "kind": "self",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101600,
+      "block": 26,
+      "component": "attn",
+      "margin": -4.875,
+      "delta_from_target": 0.0,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 0.0,
+      "actual_distance": 0.0
+    },
+    {
+      "record_id": "patch_b26_attn_random",
+      "family": "patch",
+      "kind": "random",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101600,
+      "block": 26,
+      "component": "attn",
+      "margin": -4.9375,
+      "delta_from_target": -0.0625,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 22.92998504638672,
+      "actual_distance": 22.929393768310547
+    },
+    {
+      "record_id": "patch_b26_mlp_forward",
+      "family": "patch",
+      "kind": "forward",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101601,
+      "block": 26,
+      "component": "mlp",
+      "margin": -3.25,
+      "delta_from_target": 1.625,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 130.41697692871094,
+      "actual_distance": 130.41697692871094
+    },
+    {
+      "record_id": "patch_b26_mlp_reverse",
+      "family": "patch",
+      "kind": "reverse",
+      "target_record_id": "factorial_1111",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101601,
+      "block": 26,
+      "component": "mlp",
+      "margin": 0.625,
+      "delta_from_target": -1.0,
+      "first_line": "支援",
+      "target_first_line": "辅助",
+      "reference_distance": 130.41697692871094,
+      "actual_distance": 130.41697692871094
+    },
+    {
+      "record_id": "patch_b26_mlp_self",
+      "family": "patch",
+      "kind": "self",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101601,
+      "block": 26,
+      "component": "mlp",
+      "margin": -4.875,
+      "delta_from_target": 0.0,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 0.0,
+      "actual_distance": 0.0
+    },
+    {
+      "record_id": "patch_b26_mlp_random",
+      "family": "patch",
+      "kind": "random",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101601,
+      "block": 26,
+      "component": "mlp",
+      "margin": -4.625,
+      "delta_from_target": 0.25,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 130.41697692871094,
+      "actual_distance": 130.42079162597656
+    },
+    {
+      "record_id": "patch_b27_attn_forward",
+      "family": "patch",
+      "kind": "forward",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101602,
+      "block": 27,
+      "component": "attn",
+      "margin": -4.625,
+      "delta_from_target": 0.25,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 20.08898162841797,
+      "actual_distance": 20.08898162841797
+    },
+    {
+      "record_id": "patch_b27_attn_reverse",
+      "family": "patch",
+      "kind": "reverse",
+      "target_record_id": "factorial_1111",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101602,
+      "block": 27,
+      "component": "attn",
+      "margin": 1.5,
+      "delta_from_target": -0.125,
+      "first_line": "辅助",
+      "target_first_line": "辅助",
+      "reference_distance": 20.08898162841797,
+      "actual_distance": 20.08898162841797
+    },
+    {
+      "record_id": "patch_b27_attn_self",
+      "family": "patch",
+      "kind": "self",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101602,
+      "block": 27,
+      "component": "attn",
+      "margin": -4.875,
+      "delta_from_target": 0.0,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 0.0,
+      "actual_distance": 0.0
+    },
+    {
+      "record_id": "patch_b27_attn_random",
+      "family": "patch",
+      "kind": "random",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101602,
+      "block": 27,
+      "component": "attn",
+      "margin": -4.8125,
+      "delta_from_target": 0.0625,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 20.08898162841797,
+      "actual_distance": 20.090864181518555
+    },
+    {
+      "record_id": "patch_b27_mlp_forward",
+      "family": "patch",
+      "kind": "forward",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101603,
+      "block": 27,
+      "component": "mlp",
+      "margin": -4.375,
+      "delta_from_target": 0.5,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 126.70993041992188,
+      "actual_distance": 126.70993041992188
+    },
+    {
+      "record_id": "patch_b27_mlp_reverse",
+      "family": "patch",
+      "kind": "reverse",
+      "target_record_id": "factorial_1111",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101603,
+      "block": 27,
+      "component": "mlp",
+      "margin": 1.375,
+      "delta_from_target": -0.25,
+      "first_line": "辅助",
+      "target_first_line": "辅助",
+      "reference_distance": 126.70993041992188,
+      "actual_distance": 126.70993041992188
+    },
+    {
+      "record_id": "patch_b27_mlp_self",
+      "family": "patch",
+      "kind": "self",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101603,
+      "block": 27,
+      "component": "mlp",
+      "margin": -4.875,
+      "delta_from_target": 0.0,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 0.0,
+      "actual_distance": 0.0
+    },
+    {
+      "record_id": "patch_b27_mlp_random",
+      "family": "patch",
+      "kind": "random",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101603,
+      "block": 27,
+      "component": "mlp",
+      "margin": -5.25,
+      "delta_from_target": -0.375,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 126.70993041992188,
+      "actual_distance": 126.71412658691406
+    },
+    {
+      "record_id": "patch_b28_attn_forward",
+      "family": "patch",
+      "kind": "forward",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101604,
+      "block": 28,
+      "component": "attn",
+      "margin": -5.1875,
+      "delta_from_target": -0.3125,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 51.45280838012695,
+      "actual_distance": 51.45280838012695
+    },
+    {
+      "record_id": "patch_b28_attn_reverse",
+      "family": "patch",
+      "kind": "reverse",
+      "target_record_id": "factorial_1111",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101604,
+      "block": 28,
+      "component": "attn",
+      "margin": 1.5,
+      "delta_from_target": -0.125,
+      "first_line": "辅助",
+      "target_first_line": "辅助",
+      "reference_distance": 51.45280838012695,
+      "actual_distance": 51.45280838012695
+    },
+    {
+      "record_id": "patch_b28_attn_self",
+      "family": "patch",
+      "kind": "self",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101604,
+      "block": 28,
+      "component": "attn",
+      "margin": -4.875,
+      "delta_from_target": 0.0,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 0.0,
+      "actual_distance": 0.0
+    },
+    {
+      "record_id": "patch_b28_attn_random",
+      "family": "patch",
+      "kind": "random",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101604,
+      "block": 28,
+      "component": "attn",
+      "margin": -4.875,
+      "delta_from_target": 0.0,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 51.45280838012695,
+      "actual_distance": 51.45562744140625
+    },
+    {
+      "record_id": "patch_b28_mlp_forward",
+      "family": "patch",
+      "kind": "forward",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101605,
+      "block": 28,
+      "component": "mlp",
+      "margin": -7.0625,
+      "delta_from_target": -2.1875,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 182.41688537597656,
+      "actual_distance": 182.41688537597656
+    },
+    {
+      "record_id": "patch_b28_mlp_reverse",
+      "family": "patch",
+      "kind": "reverse",
+      "target_record_id": "factorial_1111",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101605,
+      "block": 28,
+      "component": "mlp",
+      "margin": 2.875,
+      "delta_from_target": 1.25,
+      "first_line": "辅助",
+      "target_first_line": "辅助",
+      "reference_distance": 182.41688537597656,
+      "actual_distance": 182.41688537597656
+    },
+    {
+      "record_id": "patch_b28_mlp_self",
+      "family": "patch",
+      "kind": "self",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101605,
+      "block": 28,
+      "component": "mlp",
+      "margin": -4.875,
+      "delta_from_target": 0.0,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 0.0,
+      "actual_distance": 0.0
+    },
+    {
+      "record_id": "patch_b28_mlp_random",
+      "family": "patch",
+      "kind": "random",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101605,
+      "block": 28,
+      "component": "mlp",
+      "margin": -5.0,
+      "delta_from_target": -0.125,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 182.41688537597656,
+      "actual_distance": 182.3929901123047
+    },
+    {
+      "record_id": "patch_b25_resid_forward",
+      "family": "patch",
+      "kind": "forward",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101606,
+      "block": 25,
+      "component": "resid",
+      "margin": 1.5,
+      "delta_from_target": 6.375,
+      "first_line": "辅助",
+      "target_first_line": "支持",
+      "reference_distance": 185.45974731445312,
+      "actual_distance": 185.45974731445312
+    },
+    {
+      "record_id": "patch_b25_resid_reverse",
+      "family": "patch",
+      "kind": "reverse",
+      "target_record_id": "factorial_1111",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101606,
+      "block": 25,
+      "component": "resid",
+      "margin": -5.0,
+      "delta_from_target": -6.625,
+      "first_line": "支持",
+      "target_first_line": "辅助",
+      "reference_distance": 185.45974731445312,
+      "actual_distance": 185.45974731445312
+    },
+    {
+      "record_id": "patch_b25_resid_self",
+      "family": "patch",
+      "kind": "self",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_0000",
+      "seed": 2026101606,
+      "block": 25,
+      "component": "resid",
+      "margin": -4.875,
+      "delta_from_target": 0.0,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 0.0,
+      "actual_distance": 0.0
+    },
+    {
+      "record_id": "patch_b25_resid_random",
+      "family": "patch",
+      "kind": "random",
+      "target_record_id": "factorial_0000",
+      "source_record_id": "factorial_1111",
+      "seed": 2026101606,
+      "block": 25,
+      "component": "resid",
+      "margin": -6.125,
+      "delta_from_target": -1.25,
+      "first_line": "支持",
+      "target_first_line": "支持",
+      "reference_distance": 185.45974731445312,
+      "actual_distance": 185.49765014648438
+    }
+  ],
+  "historical_comparison": [
+    {
+      "record_id": "factorial_0000",
+      "historical_record_id": "support__game_s0_everyday",
+      "same_prompt": true,
+      "same_prompt_ids": true,
+      "same_generated_prefix": true,
+      "historical_margin": -4.875,
+      "current_margin": -4.875,
+      "margin_difference": 0.0
+    },
+    {
+      "record_id": "factorial_1111",
+      "historical_record_id": "support__game_s0_balanced",
+      "same_prompt": true,
+      "same_prompt_ids": true,
+      "same_generated_prefix": true,
+      "historical_margin": 1.625,
+      "current_margin": 1.625,
+      "margin_difference": 0.0
+    },
+    {
+      "record_id": "context_daily_everyday",
+      "historical_record_id": "support__daily_original",
+      "same_prompt": true,
+      "same_prompt_ids": true,
+      "same_generated_prefix": true,
+      "historical_margin": -13.6875,
+      "current_margin": -13.6875,
+      "margin_difference": 0.0
+    },
+    {
+      "record_id": "context_explicit_game_everyday",
+      "historical_record_id": "support__game_s1_everyday",
+      "same_prompt": true,
+      "same_prompt_ids": true,
+      "same_generated_prefix": true,
+      "historical_margin": 2.25,
+      "current_margin": 2.25,
+      "margin_difference": 0.0
+    }
+  ],
+  "component_contrast": [
+    {
+      "block": 1,
+      "component": "attn",
+      "everyday_contribution": -0.016094008886814573,
+      "balanced_contribution": -0.015064023582406542,
+      "difference": 0.0010299853044080307,
+      "unscaled_difference": 0.019788116042629866,
+      "change_at_everyday_scale": 0.0018121452206552398,
+      "scale_change_term": -0.0007821599162472203
+    },
+    {
+      "block": 1,
+      "component": "mlp",
+      "everyday_contribution": 0.03503984344176664,
+      "balanced_contribution": 0.03703000413837783,
+      "difference": 0.00199016069661119,
+      "unscaled_difference": 0.0007368063805017755,
+      "change_at_everyday_scale": 6.747484996035675e-05,
+      "scale_change_term": 0.0019226858466508579
+    },
+    {
+      "block": 2,
+      "component": "attn",
+      "everyday_contribution": 0.013258021280431246,
+      "balanced_contribution": 0.013410074852024525,
+      "difference": 0.00015205357159327887,
+      "unscaled_difference": -0.005942831894421907,
+      "change_at_everyday_scale": -0.0005442293946242157,
+      "scale_change_term": 0.000696282966217504
+    },
+    {
+      "block": 2,
+      "component": "mlp",
+      "everyday_contribution": -0.021399914068573132,
+      "balanced_contribution": -0.023538261185835352,
+      "difference": -0.0021383471172622195,
+      "unscaled_difference": -0.010004478527203986,
+      "change_at_everyday_scale": -0.0009161846387581237,
+      "scale_change_term": -0.0012221624785040983
+    },
+    {
+      "block": 3,
+      "component": "attn",
+      "everyday_contribution": -0.030036970913722177,
+      "balanced_contribution": -0.027281113591984978,
+      "difference": 0.0027558573217372,
+      "unscaled_difference": 0.04556097123004932,
+      "change_at_everyday_scale": 0.0041723575950877645,
+      "scale_change_term": -0.0014165002733505403
+    },
+    {
+      "block": 3,
+      "component": "mlp",
+      "everyday_contribution": -0.03538271316869894,
+      "balanced_contribution": -0.027575903507745296,
+      "difference": 0.007806809660953644,
+      "unscaled_difference": 0.10088308923658929,
+      "change_at_everyday_scale": 0.009238616127537375,
+      "scale_change_term": -0.0014318064665837283
+    },
+    {
+      "block": 4,
+      "component": "attn",
+      "everyday_contribution": 0.01582405470069328,
+      "balanced_contribution": 0.023159620027489933,
+      "difference": 0.0073355653267966545,
+      "unscaled_difference": 0.06697132048138599,
+      "change_at_everyday_scale": 0.006133062797381132,
+      "scale_change_term": 0.0012025025294155232
+    },
+    {
+      "block": 4,
+      "component": "mlp",
+      "everyday_contribution": -0.08029467468123455,
+      "balanced_contribution": -0.06240709899240495,
+      "difference": 0.0178875756888296,
+      "unscaled_difference": 0.2307107314737209,
+      "change_at_everyday_scale": 0.021127900629514106,
+      "scale_change_term": -0.003240324940684502
+    },
+    {
+      "block": 5,
+      "component": "attn",
+      "everyday_contribution": 0.027749076627896732,
+      "balanced_contribution": 0.02006959951554975,
+      "difference": -0.007679477112346983,
+      "unscaled_difference": -0.09523674624567491,
+      "change_at_everyday_scale": -0.00872153843084696,
+      "scale_change_term": 0.0010420613184999985
+    },
+    {
+      "block": 5,
+      "component": "mlp",
+      "everyday_contribution": 0.004211500355365539,
+      "balanced_contribution": 0.002766430575135497,
+      "difference": -0.0014450697802300422,
+      "unscaled_difference": -0.01734826008815027,
+      "change_at_everyday_scale": -0.0015887094323531906,
+      "scale_change_term": 0.0001436396521231443
+    },
+    {
+      "block": 6,
+      "component": "attn",
+      "everyday_contribution": -0.0630833252202776,
+      "balanced_contribution": -0.11082819880282621,
+      "difference": -0.047744873582548614,
+      "unscaled_difference": -0.45852346535806987,
+      "change_at_everyday_scale": -0.041990410027759044,
+      "scale_change_term": -0.005754463554789551
+    },
+    {
+      "block": 6,
+      "component": "mlp",
+      "everyday_contribution": -0.06773507362206993,
+      "balanced_contribution": -0.05833030297057151,
+      "difference": 0.009404770651498418,
+      "unscaled_difference": 0.13576943407554154,
+      "change_at_everyday_scale": 0.01243341865092282,
+      "scale_change_term": -0.0030286479994243738
+    },
+    {
+      "block": 7,
+      "component": "attn",
+      "everyday_contribution": 0.043062399012295416,
+      "balanced_contribution": 0.04286110630512978,
+      "difference": -0.0002012927071656373,
+      "unscaled_difference": -0.026499353530994085,
+      "change_at_everyday_scale": -0.0024267432406497287,
+      "scale_change_term": 0.002225450533484086
+    },
+    {
+      "block": 7,
+      "component": "mlp",
+      "everyday_contribution": 0.07606944780065306,
+      "balanced_contribution": 0.08454022939094291,
+      "difference": 0.008470781590289855,
+      "unscaled_difference": 0.044566122690184784,
+      "change_at_everyday_scale": 0.00408125190200877,
+      "scale_change_term": 0.004389529688281137
+    },
+    {
+      "block": 8,
+      "component": "attn",
+      "everyday_contribution": 0.05300882646728658,
+      "balanced_contribution": 0.037298029396555465,
+      "difference": -0.015710797070731114,
+      "unscaled_difference": -0.19270463741607813,
+      "change_at_everyday_scale": -0.017647399425965594,
+      "scale_change_term": 0.0019366023552344733
+    },
+    {
+      "block": 8,
+      "component": "mlp",
+      "everyday_contribution": 0.051387626208057674,
+      "balanced_contribution": 0.0791788310585406,
+      "difference": 0.02779120485048292,
+      "unscaled_difference": 0.25857950333039526,
+      "change_at_everyday_scale": 0.02368005170932412,
+      "scale_change_term": 0.004111153141158798
+    },
+    {
+      "block": 9,
+      "component": "attn",
+      "everyday_contribution": -0.003778547562685565,
+      "balanced_contribution": 0.03175785699869611,
+      "difference": 0.03553640456138168,
+      "unscaled_difference": 0.3700415427763275,
+      "change_at_everyday_scale": 0.033887461127749374,
+      "scale_change_term": 0.0016489434336322958
+    },
+    {
+      "block": 9,
+      "component": "mlp",
+      "everyday_contribution": 0.058574845651701804,
+      "balanced_contribution": 0.07585060369804203,
+      "difference": 0.017275758046340225,
+      "unscaled_difference": 0.14564081315930366,
+      "change_at_everyday_scale": 0.013337414381965553,
+      "scale_change_term": 0.003938343664374682
+    },
+    {
+      "block": 10,
+      "component": "attn",
+      "everyday_contribution": -0.15502278274805978,
+      "balanced_contribution": -0.1614975034843346,
+      "difference": -0.006474720736274808,
+      "unscaled_difference": 0.02086336276368428,
+      "change_at_everyday_scale": 0.0019106135742057383,
+      "scale_change_term": -0.008385334310480585
+    },
+    {
+      "block": 10,
+      "component": "mlp",
+      "everyday_contribution": 0.1008731158092629,
+      "balanced_contribution": 0.05340068723004766,
+      "difference": -0.04747242857921525,
+      "unscaled_difference": -0.548662567532574,
+      "change_at_everyday_scale": -0.05024511921016857,
+      "scale_change_term": 0.00277269063095329
+    },
+    {
+      "block": 11,
+      "component": "attn",
+      "everyday_contribution": -0.11975007089576603,
+      "balanced_contribution": -0.1425297229337671,
+      "difference": -0.022779652038001058,
+      "unscaled_difference": -0.16793620999763803,
+      "change_at_everyday_scale": -0.01537916998599374,
+      "scale_change_term": -0.007400482052007325
+    },
+    {
+      "block": 11,
+      "component": "mlp",
+      "everyday_contribution": -0.021953371109764863,
+      "balanced_contribution": -0.01806229706409021,
+      "difference": 0.003891074045674653,
+      "unscaled_difference": 0.05273035462145259,
+      "change_at_everyday_scale": 0.004828911448915369,
+      "scale_change_term": -0.000937837403240725
+    },
+    {
+      "block": 12,
+      "component": "attn",
+      "everyday_contribution": 0.14166406789068836,
+      "balanced_contribution": 0.16229644605309676,
+      "difference": 0.0206323781624084,
+      "unscaled_difference": 0.13328129103548747,
+      "change_at_everyday_scale": 0.012205560854423798,
+      "scale_change_term": 0.008426817307984598
+    },
+    {
+      "block": 12,
+      "component": "mlp",
+      "everyday_contribution": -0.02231264158717117,
+      "balanced_contribution": -0.01976891399418943,
+      "difference": 0.002543727592981739,
+      "unscaled_difference": 0.03898532420862466,
+      "change_at_everyday_scale": 0.003570176604390132,
+      "scale_change_term": -0.0010264490114083786
+    },
+    {
+      "block": 13,
+      "component": "attn",
+      "everyday_contribution": -0.011150156566188653,
+      "balanced_contribution": -0.023665916263578772,
+      "difference": -0.01251575969739012,
+      "unscaled_difference": -0.1232505270867712,
+      "change_at_everyday_scale": -0.011286969063773914,
+      "scale_change_term": -0.0012287906336161847
+    },
+    {
+      "block": 13,
+      "component": "mlp",
+      "everyday_contribution": 0.009201475134350448,
+      "balanced_contribution": 0.07975208566670666,
+      "difference": 0.07055061053235621,
+      "unscaled_difference": 0.7251751622981715,
+      "change_at_everyday_scale": 0.06640969264913764,
+      "scale_change_term": 0.004140917883218492
+    },
+    {
+      "block": 14,
+      "component": "attn",
+      "everyday_contribution": 0.005050064612986006,
+      "balanced_contribution": 0.03295663000001317,
+      "difference": 0.027906565387027165,
+      "unscaled_difference": 0.2860461676862087,
+      "change_at_everyday_scale": 0.02619537880931186,
+      "scale_change_term": 0.0017111865777153063
+    },
+    {
+      "block": 14,
+      "component": "mlp",
+      "everyday_contribution": -0.017180566033193907,
+      "balanced_contribution": -0.04020212187602523,
+      "difference": -0.023021555842831325,
+      "unscaled_difference": -0.22859520493339147,
+      "change_at_everyday_scale": -0.020934166102135734,
+      "scale_change_term": -0.00208738974069563
+    },
+    {
+      "block": 15,
+      "component": "attn",
+      "everyday_contribution": 0.0733887892322509,
+      "balanced_contribution": 0.1274140749707447,
+      "difference": 0.0540252857384938,
+      "unscaled_difference": 0.5176999765643444,
+      "change_at_everyday_scale": 0.04740964406330242,
+      "scale_change_term": 0.006615641675191393
+    },
+    {
+      "block": 15,
+      "component": "mlp",
+      "everyday_contribution": -0.05787322501796699,
+      "balanced_contribution": -0.011563511827049872,
+      "difference": 0.04630971319091712,
+      "unscaled_difference": 0.5122452948206728,
+      "change_at_everyday_scale": 0.04691011821502585,
+      "scale_change_term": -0.0006004050241087141
+    },
+    {
+      "block": 16,
+      "component": "attn",
+      "everyday_contribution": 0.010221662361771681,
+      "balanced_contribution": 0.004700233018414018,
+      "difference": -0.005521429343357663,
+      "unscaled_difference": -0.06295738278026874,
+      "change_at_everyday_scale": -0.00576547661558306,
+      "scale_change_term": 0.00024404727222538
+    },
+    {
+      "block": 16,
+      "component": "mlp",
+      "everyday_contribution": -0.005650436920099443,
+      "balanced_contribution": -0.006870581386698896,
+      "difference": -0.001220144466599453,
+      "unscaled_difference": -0.009428167537194554,
+      "change_at_everyday_scale": -0.0008634075475026043,
+      "scale_change_term": -0.00035673691909685854
+    },
+    {
+      "block": 17,
+      "component": "attn",
+      "everyday_contribution": -0.011836438581399336,
+      "balanced_contribution": -0.0033539602749329406,
+      "difference": 0.008482478306466396,
+      "unscaled_difference": 0.09452789780064563,
+      "change_at_everyday_scale": 0.008656623897343042,
+      "scale_change_term": -0.00017414559087665547
+    },
+    {
+      "block": 17,
+      "component": "mlp",
+      "everyday_contribution": 0.04704090998276739,
+      "balanced_contribution": 0.04241778379620528,
+      "difference": -0.004623126186562104,
+      "unscaled_difference": -0.07453317723820874,
+      "change_at_everyday_scale": -0.006825558361467925,
+      "scale_change_term": 0.002202432174905846
+    },
+    {
+      "block": 18,
+      "component": "attn",
+      "everyday_contribution": -0.07035262070055576,
+      "balanced_contribution": -0.18580852754447608,
+      "difference": -0.11545590684392032,
+      "unscaled_difference": -1.155396722671341,
+      "change_at_everyday_scale": -0.10580828636940501,
+      "scale_change_term": -0.009647620474515298
+    },
+    {
+      "block": 18,
+      "component": "mlp",
+      "everyday_contribution": 0.16479822019816542,
+      "balanced_contribution": 0.23678243847877162,
+      "difference": 0.0719842182806062,
+      "unscaled_difference": 0.651797038855122,
+      "change_at_everyday_scale": 0.0596899111696118,
+      "scale_change_term": 0.012294307110994426
+    },
+    {
+      "block": 19,
+      "component": "attn",
+      "everyday_contribution": 0.013518806436954557,
+      "balanced_contribution": 0.002241799383355454,
+      "difference": -0.011277007053599103,
+      "unscaled_difference": -0.12441279511767789,
+      "change_at_everyday_scale": -0.01139340660703425,
+      "scale_change_term": 0.00011639955343512742
+    },
+    {
+      "block": 19,
+      "component": "mlp",
+      "everyday_contribution": -0.07353758129378574,
+      "balanced_contribution": -0.02398180181755091,
+      "difference": 0.049555779476234824,
+      "unscaled_difference": 0.5547323196884122,
+      "change_at_everyday_scale": 0.05080097163877107,
+      "scale_change_term": -0.0012451921625361944
+    },
+    {
+      "block": 20,
+      "component": "attn",
+      "everyday_contribution": 0.09184674934608386,
+      "balanced_contribution": 0.0012170955263838337,
+      "difference": -0.09062965381970003,
+      "unscaled_difference": -0.9903403911537794,
+      "change_at_everyday_scale": -0.09069284831284281,
+      "scale_change_term": 6.319449314279256e-05
+    },
+    {
+      "block": 20,
+      "component": "mlp",
+      "everyday_contribution": -0.09485680581657999,
+      "balanced_contribution": -0.015558777034180522,
+      "difference": 0.07929802878239947,
+      "unscaled_difference": 0.8747336477701992,
+      "change_at_everyday_scale": 0.0801058774740449,
+      "scale_change_term": -0.0008078486916454819
+    },
+    {
+      "block": 21,
+      "component": "attn",
+      "everyday_contribution": 0.03472786081969655,
+      "balanced_contribution": 0.004775754200631983,
+      "difference": -0.02995210661906457,
+      "unscaled_difference": -0.3297763249705383,
+      "change_at_everyday_scale": -0.03020007513060794,
+      "scale_change_term": 0.0002479685115433726
+    },
+    {
+      "block": 21,
+      "component": "mlp",
+      "everyday_contribution": -0.25320945594271027,
+      "balanced_contribution": -0.20246879827247571,
+      "difference": 0.05074065767023456,
+      "unscaled_difference": 0.6688690126499637,
+      "change_at_everyday_scale": 0.06125331900757,
+      "scale_change_term": -0.010512661337335458
+    },
+    {
+      "block": 22,
+      "component": "attn",
+      "everyday_contribution": -0.7312233426173409,
+      "balanced_contribution": -0.38017429958358545,
+      "difference": 0.35104904303375545,
+      "unscaled_difference": 4.048907168369567,
+      "change_at_everyday_scale": 0.37078859646016743,
+      "scale_change_term": -0.019739553426411895
+    },
+    {
+      "block": 22,
+      "component": "mlp",
+      "everyday_contribution": -0.5257761090354024,
+      "balanced_contribution": -0.19778988010270593,
+      "difference": 0.32798622893269647,
+      "unscaled_difference": 3.693659817538503,
+      "change_at_everyday_scale": 0.33825594971541995,
+      "scale_change_term": -0.010269720782723686
+    },
+    {
+      "block": 23,
+      "component": "attn",
+      "everyday_contribution": -0.2624402553275789,
+      "balanced_contribution": 0.26337280237674554,
+      "difference": 0.5258130577043245,
+      "unscaled_difference": 5.5924041558812405,
+      "change_at_everyday_scale": 0.5121381156862185,
+      "scale_change_term": 0.013674942018105998
+    },
+    {
+      "block": 23,
+      "component": "mlp",
+      "everyday_contribution": -0.36097230696402277,
+      "balanced_contribution": 0.29952397430538014,
+      "difference": 0.6604962812694029,
+      "unscaled_difference": 7.042610159772373,
+      "change_at_everyday_scale": 0.6449442844622324,
+      "scale_change_term": 0.015551996807170699
+    },
+    {
+      "block": 24,
+      "component": "attn",
+      "everyday_contribution": -3.0943430122826494,
+      "balanced_contribution": -1.8747113485497748,
+      "difference": 1.2196316637328746,
+      "unscaled_difference": 14.380954308618655,
+      "change_at_everyday_scale": 1.316971133718964,
+      "scale_change_term": -0.09733946998608939
+    },
+    {
+      "block": 24,
+      "component": "mlp",
+      "everyday_contribution": -1.062769446480824,
+      "balanced_contribution": 1.8788350342108036,
+      "difference": 2.9416044806916277,
+      "unscaled_difference": 31.056235770681262,
+      "change_at_everyday_scale": 2.84405089914274,
+      "scale_change_term": 0.09755358154888773
+    },
+    {
+      "block": 25,
+      "component": "attn",
+      "everyday_contribution": 0.09957779951439888,
+      "balanced_contribution": -0.47244066481906877,
+      "difference": -0.5720184643334676,
+      "unscaled_difference": -5.978417371309661,
+      "change_at_everyday_scale": -0.5474882218783089,
+      "scale_change_term": -0.02453024245515889
+    },
+    {
+      "block": 25,
+      "component": "mlp",
+      "everyday_contribution": 0.8918574019665914,
+      "balanced_contribution": 1.4410888698889517,
+      "difference": 0.5492314679223603,
+      "unscaled_difference": 5.180387796735886,
+      "change_at_everyday_scale": 0.4744067078832451,
+      "scale_change_term": 0.07482476003911527
+    },
+    {
+      "block": 26,
+      "component": "attn",
+      "everyday_contribution": -0.25684988256627667,
+      "balanced_contribution": -0.8176316870790399,
+      "difference": -0.5607818045127633,
+      "unscaled_difference": -5.660000576448965,
+      "change_at_everyday_scale": -0.5183284235559172,
+      "scale_change_term": -0.04245338095684585
+    },
+    {
+      "block": 26,
+      "component": "mlp",
+      "everyday_contribution": -1.7032908332168777,
+      "balanced_contribution": -0.8897556470620835,
+      "difference": 0.8135351861547941,
+      "unscaled_difference": 9.388047039179355,
+      "change_at_everyday_scale": 0.859733414574946,
+      "scale_change_term": -0.04619822842015175
+    },
+    {
+      "block": 27,
+      "component": "attn",
+      "everyday_contribution": -2.284057683336098,
+      "balanced_contribution": -1.3469749302930567,
+      "difference": 0.9370827530430414,
+      "unscaled_difference": 10.996384877317666,
+      "change_at_everyday_scale": 1.0070208936003608,
+      "scale_change_term": -0.06993814055731934
+    },
+    {
+      "block": 27,
+      "component": "mlp",
+      "everyday_contribution": 2.8431029904082084,
+      "balanced_contribution": 3.440880838878107,
+      "difference": 0.5977778484698986,
+      "unscaled_difference": 4.5766630565797755,
+      "change_at_everyday_scale": 0.41911913527611466,
+      "scale_change_term": 0.17865871319378365
+    },
+    {
+      "block": 28,
+      "component": "attn",
+      "everyday_contribution": -0.7746745300026637,
+      "balanced_contribution": -0.9311012765503056,
+      "difference": -0.15642674654764188,
+      "unscaled_difference": -1.180222357881462,
+      "change_at_everyday_scale": -0.10808175475309718,
+      "scale_change_term": -0.04834499179454431
+    },
+    {
+      "block": 28,
+      "component": "mlp",
+      "everyday_contribution": 2.5108194060425606,
+      "balanced_contribution": 1.1693187390156072,
+      "difference": -1.3415006670269534,
+      "unscaled_difference": -15.311787624582621,
+      "change_at_everyday_scale": -1.402214475789369,
+      "scale_change_term": 0.060713808762415764
+    }
+  ],
+  "projection_checks": {
+    "max_abs_error": 0.10399003358508718,
+    "tolerance": 0.25,
+    "passed": true
+  },
+  "reconstruction_checks": {
+    "max_relative_l2": 0.006557876188231932,
+    "tolerance": 0.1,
+    "passed": true
+  },
+  "raw_records_sha256": "ea5ac906daf7f7bf02cfa2edf5f6234466186ce813705b0c3bda19b45d910cf5"
+}

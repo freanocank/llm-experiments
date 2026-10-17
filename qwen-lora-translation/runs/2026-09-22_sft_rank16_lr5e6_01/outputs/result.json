@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "arm": "rank16_lr5e6",
+  "rank": 16,
+  "learning_rate": 5e-06,
+  "steps": 1006,
+  "supervised_tokens_seen": 39688,
+  "changed_adapter_tensors": 248,
+  "trainable_parameters": 16232448,
+  "training_token_weighted_loss": 1.3023688923238539,
+  "baseline_valid_loss": 1.6181399018404363,
+  "endpoint_valid_loss": 1.3449939390806087,
+  "selected_step": 1006,
+  "selection": "Primary translation comparison uses step 1006 in every arm, regardless of intermediate losses",
+  "selected_adapter": "adapters/2026-09-22_sft_rank16_lr5e6_01/step-1006",
+  "checkpoints": [
+    {
+      "step": 250,
+      "loss": 1.3853296253020886,
+      "path": "adapters/2026-09-22_sft_rank16_lr5e6_01/step-0250",
+      "sha256": "6536b29bed62a21456c86e8f2660e5e53231dc96ea5167c3784e7e1bb7d48543",
+      "optimizer_sha256": "c25b704769ebf2a7a1034e0faa615239f6f261c26aa824735652d38ff3afb3c0"
+    },
+    {
+      "step": 500,
+      "loss": 1.3768794903456505,
+      "path": "adapters/2026-09-22_sft_rank16_lr5e6_01/step-0500",
+      "sha256": "7ab17d30721617ffdc68b0a2c757f6ce3c2450c1a66423e922f44551c781b51a",
+      "optimizer_sha256": "e9faf21b501f5dae6ca0dd008c3cf1cd3a29b628a966ed610438f51979cadf9c"
+    },
+    {
+      "step": 750,
+      "loss": 1.356705124064201,
+      "path": "adapters/2026-09-22_sft_rank16_lr5e6_01/step-0750",
+      "sha256": "1411f1a716abe7d184df84bc18cfef863a02dae6322545f0a57c55e75967a073",
+      "optimizer_sha256": "44818c1907877ffb44c22712541f259862023605edc3c99de190fb0fe2866c8d"
+    },
+    {
+      "step": 1000,
+      "loss": 1.3476862694374134,
+      "path": "adapters/2026-09-22_sft_rank16_lr5e6_01/step-1000",
+      "sha256": "df28d22bf70cccecbbc7495aba04a03ea03b7b1e1473c9497314ae0916c6521f",
+      "optimizer_sha256": "2d71c88a7ff5e3d510d13a7f6938ce9e7933266a4cb69f2b53f008334cf4f11c"
+    },
+    {
+      "step": 1006,
+      "loss": 1.3449939390806087,
+      "path": "adapters/2026-09-22_sft_rank16_lr5e6_01/step-1006",
+      "sha256": "4428f25ddeec016b7d012f26ab09c1914c89403165a70dbff40b47e13d5e0d8f",
+      "optimizer_sha256": "861bd5bd9c8ba05dbaf64df834c3124e31d70873ea85f53627126909a1c85e12"
+    }
+  ],
+  "training_update_seconds": 580.5002511342755,
+  "training_validation_wall_seconds": 721.2002817500033,
+  "peak_training_metal_gb": 10.474434854,
+  "process_max_rss_bytes": 3737518080,
+  "reload_loss_difference": 0.0,
+  "reload_greedy_equal": true,
+  "base_weight_unchanged": true,
+  "original_base_probe_tokens": [
+    96181,
+    96347,
+    3709,
+    58,
+    23141,
+    10136,
+    2162,
+    45658,
+    402,
+    1034,
+    452,
+    467,
+    8547,
+    27045,
+    60,
+    3709,
+    96220,
+    97872,
+    96606,
+    117671,
+    135400,
+    6115
+  ],
+  "translations": 200,
+  "caps": 0,
+  "empty": 0,
+  "format_risk_records": 10,
+  "COMET_BLEU": "PENDING_SEPARATE_SCORING",
+  "test_generation": "NOT_RUN",
+  "timing_scope": "May overlap another MLX job on the same GPU; not a serial speed benchmark"
+}

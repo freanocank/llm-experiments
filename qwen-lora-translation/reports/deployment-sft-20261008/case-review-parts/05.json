@@ -1,0 +1,66 @@
+[
+  {
+    "index": 33,
+    "segment_id": "EK2-ce8d2e9e7d999e4b7d7c",
+    "observation_type": "source_supported_catastrophic_repetition",
+    "observation_zh": "53SFT输出仅四次clone调用串联，几乎全部原文漏译且正常EOS，COMET从同53DPO的0.806119降到0.309716。DPO保留主体长文但仍首处调用错误。历史G750是长度截止长循环；本轮短重复不能以修复长度截止掩盖信息损失，不能删此条平均分。",
+    "full_source_reference_and_four_outputs_actually_read": true,
+    "human_gold": false
+  },
+  {
+    "index": 34,
+    "segment_id": "EK2-607b1fd6e1b5c6f8e3a1",
+    "observation_type": "unchanged_prior_fix",
+    "observation_zh": "SFT/DPO/G750全文相同，仍保留滚出我的视线，未产生本轮新增独立修复。",
+    "full_source_reference_and_four_outputs_actually_read": true,
+    "human_gold": false
+  },
+  {
+    "index": 35,
+    "segment_id": "EK2-823a7bba514ad7b0accd",
+    "observation_type": "metric_paraphrase",
+    "observation_zh": "SFT将首领/残部/外交往来改为领袖/残余势力/外交斡旋，约升0.126COMET，核心关系均已存在。斡旋比交往更具体需情景支持，不当确证重大语义提升。",
+    "full_source_reference_and_four_outputs_actually_read": true,
+    "human_gold": false
+  },
+  {
+    "index": 36,
+    "segment_id": "EK2-ded869b9d3f20766d8fc",
+    "observation_type": "source_supported_modal_recovery",
+    "observation_zh": "SFT恢复G750的不应该处理这些吗，保留shouldn't的应当处理反问语气；DPO不处理这些省去应该。此处可以记录具体情态恢复，分数升约0.109非整体证据。",
+    "full_source_reference_and_four_outputs_actually_read": true,
+    "human_gold": false
+  },
+  {
+    "index": 37,
+    "segment_id": "EK2-63870344b91e97c05205",
+    "observation_type": "numeric_condition_fluency",
+    "observation_zh": "SFT删掉的/位于、丘陵改山丘，句法较生硬；30%和各字段都在，没有发生数字遗漏。三小模型没有30%的表达容易读成没有这部分而非低于阈值，DeepSeek未达到更清楚，不能按0.090分差直接当条件反转。",
+    "full_source_reference_and_four_outputs_actually_read": true,
+    "human_gold": false
+  },
+  {
+    "index": 38,
+    "segment_id": "EK2-3ceff07581c8992d0204",
+    "observation_type": "icon_omission_persists",
+    "observation_zh": "SFT/DPO/G750相同，两个技能图标调用均被删；对手姓名及联合挑战含义保留，DeepSeek保留图标。本轮未修复游戏功能字段。",
+    "full_source_reference_and_four_outputs_actually_read": true,
+    "human_gold": false
+  },
+  {
+    "index": 39,
+    "segment_id": "EK2-8ae92c2456ef75e4ab0d",
+    "observation_type": "claim_omission_and_baseline_leak",
+    "observation_zh": "SFT/DPO末句只争夺，claim宣称宾语未明示；possessive调用作为独立角色称谓不完整。G750保留宣称但其他词不优，项目结盟也与宣誓效忠有差异。DeepSeek本条混入Module/源语言上下文标题，必须保留其实际输出，不当完美参考或事后清洗。",
+    "full_source_reference_and_four_outputs_actually_read": true,
+    "human_gold": false
+  },
+  {
+    "index": 40,
+    "segment_id": "EK2-6d9d542a45d49890e5e4",
+    "observation_type": "icon_omission_persists",
+    "observation_zh": "SFT/DPO/G750同样删除奥术/谋略两个技能图标，DeepSeek保留；语义技能名称与角色仍明。本轮没有新的结构错误修复。",
+    "full_source_reference_and_four_outputs_actually_read": true,
+    "human_gold": false
+  }
+]

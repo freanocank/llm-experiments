@@ -1,0 +1,28 @@
+{
+  "scope": "Training fit and update-only timing, not semantic quality or total wall time; single serial run per arm.",
+  "rows": [
+    {
+      "arm": "sft",
+      "updates": 54,
+      "chosen_tokens": 3056,
+      "rejected_tokens_optimized": 0,
+      "update_and_step_diagnostic_seconds": 121.84548396000173,
+      "peak_metal_GB": 15.07387848,
+      "positive_training_margins": 27,
+      "both_likelihoods_lower": 0,
+      "mean_training_margin": 1.1673377125351518
+    },
+    {
+      "arm": "dpo",
+      "updates": 54,
+      "chosen_tokens": 3056,
+      "rejected_tokens_optimized": 3032,
+      "update_and_step_diagnostic_seconds": 231.01888141792733,
+      "peak_metal_GB": 22.484705288,
+      "positive_training_margins": 27,
+      "both_likelihoods_lower": 0,
+      "mean_training_margin": 1.6345276691295483
+    }
+  ],
+  "note": "MLX set_memory_limit is an allocation/reclamation threshold, not a hard peak cap; observed DPO peak exceeds configured16GiB. Current system memory remains sufficient."
+}

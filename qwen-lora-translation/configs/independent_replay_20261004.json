@@ -1,0 +1,286 @@
+{
+  "created_utc": "2026-10-04T08:18:44+00:00",
+  "status": "REGISTERED_BEFORE_GPU_PROBE",
+  "hypothesis": "Compared with pure effective-batch2 DPO, adding disjoint training-pool reference replay may retain ordinary content and functional literals while learning preference corrections. It may also interfere; no gain assumed.",
+  "scope": "DISJOINT_ORIGINAL_REFERENCE_REPLAY_PLUS_FIXED44_DPO",
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "initializer_selection": "Frozen original seed42 G750, never reselected using exposed regression.",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "dropout": 0,
+  "learning_rate": 1e-06,
+  "optimizer": "Fresh Adam in both arms; betas.9/.999,epsilon1e-8,bias correction",
+  "gradient_clip": 1.0,
+  "batch_size": 2,
+  "seed": 42,
+  "steps": 44,
+  "passes": 2,
+  "checkpoints": [
+    22,
+    44
+  ],
+  "DPO_beta": 0.1,
+  "DPO_label_smoothing": 0,
+  "SFT_auxiliary_loss": "INDEPENDENT_REPLAY_CE_WEIGHT1_MIXED_ONLY",
+  "loss": {
+    "control": "mean(DPO(pair1),DPO(pair2)); exact reproduction of prior batch2 DPO",
+    "mixed": "mean(DPO(pair1),DPO(pair2)) + 1.0 * completion_token_mean_CE(one independent replay example)"
+  },
+  "reference_cache": "All44 logps returned as auxiliary outputs from the exact differentiable DPO graph at immutable parent, with zero reference constants only during cache construction. Discard all cache gradients, never update optimizer. Freeze constants before probes/updates.",
+  "technical_probe": "Parent standard-DPO identities (first,longest) both arms; mixed independent joint three-loss gradient on shortest components and longest replay CE mean vs sum/token gradient; finite all496. Long joint three-loss graph NOT RUN. One clip after accumulation; exact save/reload/reset/update; full native200 validation. Control all44 losses/grad norms and step22/44 all adapter/Adam tensors must exactly equal prior batch2 before cached500 reuse.",
+  "selection": "Fixed44 updates.22 diagnostic only. Dev-only frozen gate before generating new exposed regression. No regression reselection.",
+  "training_data": "Frozen44 real preference pairs +44 disjoint unmodified original project references, source-reviewed by assistant within prior authorized6928 SFT pool. Model-assisted review is not human gold.",
+  "max_training_sequence": 1024,
+  "truncation": false,
+  "max_metal_memory_GiB": 16,
+  "inference": "Same frozen source/module/key prompt, native greedy TF32=1,max512; no glossary/extra context.",
+  "regression_prompts": "runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+  "generation_run": "runs/2026-10-04_independent_replay_generation_01",
+  "evaluation": {
+    "dev_rows": 200,
+    "exposed_regression_rows": 300,
+    "quality": [
+      "full COMET",
+      "corpus BLEU zh",
+      "chrF"
+    ],
+    "primary_contrast": "mixed minus exactly reproduced batch2_dpo; secondary batch2_sft and same G_parent.2000 paired group-bootstrap and cached DeepSeek10 uncertainty.",
+    "COMET_overflow": "Retain full text; withhold affected entire-system COMET. Never truncate or average a subset.",
+    "dev_gate": "Full COMET;zero caps/empty/large dynamic repetitions;COMET and BLEU points >= G_parent;syntax-review candidates <= parent. Candidate flags are not human error accuracy.",
+    "regression_reselection": false,
+    "DeepSeek": "Reuse ten frozen rounds with uncertainty; no API calls.",
+    "regression_policy": "Only mixed generates500 new translations; previous pure DPO500 raw outputs/scores reused after exact tensor/loss control reproduction."
+  },
+  "numerical_policy": {
+    "training_floating_dtype": "float32",
+    "training_MLX_ENABLE_TF32": "0",
+    "reference_path": "Exact same differentiable shared DPO value_and_grad graph, auxiliary chosen/rejected logps; no forward-only cache.",
+    "base_quantization": "packed4bit unchanged",
+    "evaluation": "separate serial native precision TF32=1",
+    "initial_loss_log2_absolute_tolerance": 1e-05,
+    "initial_gradient_identity_absolute_tolerance": 1e-05
+  },
+  "limitations": [
+    "Assistant labels and project targets are fallible, not human gold.",
+    "Data are few and risk-enriched; one parent/order seed cannot establish stable superiority.",
+    "Old27 comparisons change data size, token budget and update count; gains cannot be attributed to coverage alone.",
+    "SFT/DPO share chosen examples/order/updates, but DPO also optimizes negative tokens and consumes more compute.",
+    "Dev200 repeatedly explored; original test300 is exposed regression. Challenge100 remains unopened.",
+    "Variable cues are retrieval signals, not proven actor labels or runtime UI tests.",
+    "Replay examples were already in parent SFT, disjoint only from preference44 and evaluation.",
+    "Mixed arm adds44 examples/1661 supervised tokens and compute; contrast measures adding replay, not a compute-matched mechanism isolation.",
+    "44 replay rows are a small retention pilot; original export/source revision match remains unverified; selected targets not edited."
+  ],
+  "references": [
+    {
+      "title": "Direct Preference Optimization",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "role": "Reuse previously verified standard DPO formulation; local MLX adaptation."
+    },
+    {
+      "title": "MLX value_and_grad auxiliary outputs",
+      "url": "https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.value_and_grad.html",
+      "role": "Matched reference and optimized forward path; local exact-gradient diagnostic retained."
+    },
+    {
+      "title": "This experiment combines standard DPO with disjoint reference CE replay",
+      "role": "Local modified objective, not claimed a reproduction of an external combined-method paper."
+    }
+  ],
+  "arms": {
+    "control": {
+      "run": "runs/2026-10-04_independent_replay_control_01",
+      "package": "data/prepared/ek2-coverage-preference-v2-20261003",
+      "initial_loss_reference_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "pairs": 44,
+      "legacy_pairs": 27,
+      "new_pairs": 17,
+      "passes": 2,
+      "steps": 44,
+      "chosen_tokens_per_pass": 3444,
+      "rejected_tokens_per_pass": 3339,
+      "chosen_tokens_total": 6888,
+      "rejected_tokens_total": 6678,
+      "max_complete_sequence": 638,
+      "categories": {
+        "terminology": 1,
+        "proper_name": 1,
+        "semantic_omission": 4,
+        "choice_merge": 1,
+        "semantic_roles": 7,
+        "predicate_meaning": 2,
+        "terminology_omission": 1,
+        "terminology_and_coherence": 1,
+        "mechanics_noun": 1,
+        "counterfactual_mood": 1,
+        "idiom_meaning": 1,
+        "semantic_relation": 3,
+        "quantified_scope": 1,
+        "anaphora_object": 1,
+        "untranslated_content": 1,
+        "material_meaning": 1,
+        "proper_name_hallucination": 3,
+        "condition_causality": 1,
+        "conditional_branch": 1,
+        "authority_meaning": 1,
+        "quantified_condition": 1,
+        "semantic_scope": 2,
+        "roles_and_literal_integrity": 1,
+        "mechanics_omission": 1,
+        "negation_exception": 1,
+        "meaning_reversal": 1,
+        "roles_omission": 1,
+        "semantic_literal_omission": 1,
+        "untranslated_and_meaning_reversal": 1
+      },
+      "coverage": {
+        "long80": 9,
+        "new_multi_root": 4,
+        "new_cues": {
+          "long_80words": 9,
+          "condition_or_negation_cue": 8,
+          "multiple_dynamic_entities": 4
+        }
+      },
+      "examples_seen": 88,
+      "effective_batch_size": 2,
+      "replay_weight": 0.0,
+      "replay_tokens_total": 0
+    },
+    "mixed": {
+      "run": "runs/2026-10-04_independent_replay_mixed_01",
+      "package": "data/prepared/ek2-coverage-preference-v2-20261003",
+      "initial_loss_reference_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "pairs": 44,
+      "legacy_pairs": 27,
+      "new_pairs": 17,
+      "passes": 2,
+      "steps": 44,
+      "chosen_tokens_per_pass": 3444,
+      "rejected_tokens_per_pass": 3339,
+      "chosen_tokens_total": 6888,
+      "rejected_tokens_total": 6678,
+      "max_complete_sequence": 638,
+      "categories": {
+        "terminology": 1,
+        "proper_name": 1,
+        "semantic_omission": 4,
+        "choice_merge": 1,
+        "semantic_roles": 7,
+        "predicate_meaning": 2,
+        "terminology_omission": 1,
+        "terminology_and_coherence": 1,
+        "mechanics_noun": 1,
+        "counterfactual_mood": 1,
+        "idiom_meaning": 1,
+        "semantic_relation": 3,
+        "quantified_scope": 1,
+        "anaphora_object": 1,
+        "untranslated_content": 1,
+        "material_meaning": 1,
+        "proper_name_hallucination": 3,
+        "condition_causality": 1,
+        "conditional_branch": 1,
+        "authority_meaning": 1,
+        "quantified_condition": 1,
+        "semantic_scope": 2,
+        "roles_and_literal_integrity": 1,
+        "mechanics_omission": 1,
+        "negation_exception": 1,
+        "meaning_reversal": 1,
+        "roles_omission": 1,
+        "semantic_literal_omission": 1,
+        "untranslated_and_meaning_reversal": 1
+      },
+      "coverage": {
+        "long80": 9,
+        "new_multi_root": 4,
+        "new_cues": {
+          "long_80words": 9,
+          "condition_or_negation_cue": 8,
+          "multiple_dynamic_entities": 4
+        }
+      },
+      "examples_seen": 88,
+      "effective_batch_size": 2,
+      "replay_weight": 1.0,
+      "replay_tokens_total": 1661
+    }
+  },
+  "frozen_data": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/canonical/train_sft.jsonl",
+      "sha256": "1601af97f783727b7d3d57fa906e26ecf97d08ad5f46f05fd9d42c21d1666c3e",
+      "bytes": 124763
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "bytes": 483903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/preference-pairs.json",
+      "sha256": "60683ecb111af32ffa8101d9423e3d3fd8593741bc9d0101e07c53235b550a25",
+      "bytes": 378368
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "bytes": 1222
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/selection.json",
+      "sha256": "dd281ea92f9385eeca3da61e4c1b8d5ba2f05e527cbf6aa3562a3c799cb2dc19",
+      "bytes": 4409
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/training/sft/train.jsonl",
+      "sha256": "edebabb48daffd1af290c2e88449946bdbebacaf7e7a73edcd2c308da2d6b07c",
+      "bytes": 53669
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/training/sft/valid.jsonl",
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad",
+      "bytes": 173375
+    }
+  ],
+  "micro_batch_size": 1,
+  "gradient_accumulation": 2,
+  "reference_cache_source": "runs/2026-10-03_coverage_dpo_02/inputs/reference-logps.json",
+  "reference_cache_sha256": "fff4d525c0a307025747256a037a62485f322eac220551599c6c294ad94a926f",
+  "gradient_accumulation_probe": {
+    "groups": "first two pairs; first pair plus longest complete sequence",
+    "max_absolute_difference": 1e-05,
+    "max_relative_L2": 1e-05,
+    "max_loss_difference": 0.0001,
+    "formal_updates_before_pass": 0,
+    "failure_policy": "retain full inputs and all raw/direct tensors; stop; do not relax tolerance"
+  },
+  "generated_arms": [
+    "mixed"
+  ],
+  "replay_package": "data/prepared/ek2-independent-replay-20261004",
+  "pure_control_previous_run": "runs/2026-10-03_coverage_accum_dpo_01",
+  "preference_sha256": "60683ecb111af32ffa8101d9423e3d3fd8593741bc9d0101e07c53235b550a25",
+  "replay": {
+    "rows": 44,
+    "passes": 1,
+    "supervised_tokens": 1661,
+    "quotas": {
+      "icon": 12,
+      "other_structure": 10,
+      "ordinary_long": 6,
+      "ordinary": 16
+    },
+    "groups": 37,
+    "shuffle_seed": 42,
+    "original_targets": true,
+    "disjoint_from_preference44": true,
+    "weight": 1.0,
+    "weight_rationale": "Fixed unit coefficient for a pilot; log separate raw component norms/cosine and losses. No sweep, post-regression weight changes or claimed equal compute."
+  }
+}

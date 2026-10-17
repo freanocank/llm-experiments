@@ -1,0 +1,48 @@
+{
+  "utc": "2026-09-24T04:26:39.606363+00:00",
+  "source": "manual_user_continue_no_scheduled_checks",
+  "processes": "  PID  PPID  ELAPSED  %CPU    RSS COMMAND\n65220 85807 03:23:35   0.0  11616 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_sft_v2_next_stage_queue_20260924.py\n84762 65220 01:23:50 102.4 3271776 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_expanded_sft_depth32_v2.py --protocol configs/sft_v2_rank32_20260924.json --arm expanded_depth32_lore_ui_rank32 --run-dir runs/2026-09-24_sft_v2_rank32_01\n67585 85807 03:12:51   0.0  14304 /workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python -u scripts/run_strong_sft_grpo_queue_20260924.py\n",
+  "memory": "The system has 51539607552 (3145728 pages with a page size of 16384).\nSystem-wide memory free percentage: 47%\n",
+  "sft_queue": {
+    "utc": "2026-09-24T03:02:49+00:00",
+    "stage": "PROCESS_RUNNING",
+    "queue_pid": 65220,
+    "name": "rank32_fresh",
+    "pid": 84762,
+    "command": [
+      "/home/researcher/venvs/mlx-vlm/bin/python",
+      "-u",
+      "scripts/run_expanded_sft_depth32_v2.py",
+      "--protocol",
+      "configs/sft_v2_rank32_20260924.json",
+      "--arm",
+      "expanded_depth32_lore_ui_rank32",
+      "--run-dir",
+      "runs/2026-09-24_sft_v2_rank32_01"
+    ]
+  },
+  "grpo_queue": {
+    "utc": "2026-09-24T01:13:48+00:00",
+    "stage": "WAITING_FOR_SFT_QUEUE",
+    "queue_pid": 67585,
+    "upstream_pid": 65220
+  },
+  "rank32_logged_steps": 4204,
+  "rank32_last_record": {
+    "step": 4204,
+    "segment_id": "EK2-4dbb1f21e9b74b8326c2",
+    "loss": 1.98093843460083,
+    "gradient_norm_before_clip": 35.337196350097656,
+    "seconds": 2.0707810419844463,
+    "complete_tokens": 349,
+    "supervised_tokens": 122,
+    "peak_metal_gb": 19.858756852,
+    "active_metal_gb": 4.078537002
+  },
+  "rank32_log_bytes_at_observation": 1157242,
+  "rank32_log_prefix_sha256": "8bab7e3e8a7b547549dafa49541cdb01eb1ceebf027ed9aa315a42c96b5a189e",
+  "rank32_manifest_path": "runs/2026-09-24_sft_v2_rank32_01/run-manifest.json",
+  "rank32_manifest_sha256": "0110b14567d8c45189c9475c5de46915f17484ba3c0fe5524ac5c867a0bc26c1",
+  "continuation_workbook_check": "reports/sft-v2-next-stage-queue-20260924/epochs-workbook-postcommit-check.json",
+  "automatic_followup": "CANCELLED_BY_USER_NO_AUTOMATION_FILE"
+}

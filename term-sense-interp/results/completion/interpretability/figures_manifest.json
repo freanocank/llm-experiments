@@ -1,0 +1,54 @@
+[
+  {
+    "figure": "01_layer_readouts",
+    "source_tables": [
+      {
+        "path": "lens_conditions.csv",
+        "sha256": "7f0c4278a890b8817f810d9126d78681b20df09aebb8646dd3788f2594e083e6"
+      },
+      {
+        "path": "lens_contrasts.csv",
+        "sha256": "f87004728c8f81d958cb638ee49d3edfcf4f326c86ab163033029927c10595c8"
+      }
+    ],
+    "caption": "各自读数及同词条件差，全部已采样层；阴影为按词重抽样95%逐点区间。",
+    "series_unit": "paired term within model",
+    "bootstrap": "5000; 95% pointwise percentile; not population/generalization interval"
+  },
+  {
+    "figure": "02_patch_all_controls",
+    "source_tables": [
+      {
+        "path": "patch_modes.csv",
+        "sha256": "c2ce8443dbc8de0f8da605212d945347cefc5a54c8c235277d7423d0c15b8ee4"
+      }
+    ],
+    "caption": "五类对照完整呈现；置零非距离匹配，不能按大小解释语义强弱。",
+    "series_unit": "paired term within model",
+    "bootstrap": "5000; 95% pointwise percentile; not population/generalization interval"
+  },
+  {
+    "figure": "03_patch_paired_contrasts",
+    "source_tables": [
+      {
+        "path": "patch_contrasts.csv",
+        "sha256": "aff4cfe7fe696b45c28ee3febd2794d95471ff1df5d9705054c67ae9f46de295"
+      }
+    ],
+    "caption": "同词移植相对两类距离匹配对照的逐层配对差。",
+    "series_unit": "paired term within model",
+    "bootstrap": "5000; 95% pointwise percentile; not population/generalization interval"
+  },
+  {
+    "figure": "04_ace_case",
+    "source_tables": [
+      {
+        "path": "ace_case.csv",
+        "sha256": "a5003ba06e29430d619c1672c55bb24f829d1ad295b2ab7bf4acaa2d599427c0"
+      }
+    ],
+    "caption": "预先使用过的ace教学个案，三条件曲线，不作为总体效应估计。",
+    "series_unit": "paired term within model",
+    "bootstrap": "5000; 95% pointwise percentile; not population/generalization interval"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "question": "Is the observed cached/full-recompute mismatch precision-sensitive?",
+  "sample": "bank_finance_01",
+  "dtypes": [
+    "float32"
+  ],
+  "device": "mps",
+  "cpu_vocab": false,
+  "conditions": [
+    [
+      null,
+      1.0
+    ],
+    [
+      15,
+      0.5
+    ],
+    [
+      15,
+      2.0
+    ]
+  ],
+  "prefix": "Canonical correct candidate token IDs, fixed before observing the diagnostic",
+  "gate_max_logit_error": 0.25,
+  "training": false,
+  "purpose": "Engineering diagnostic; not a translation-quality comparison"
+}

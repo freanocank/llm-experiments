@@ -1,0 +1,135 @@
+{
+  "complete": false,
+  "passed": false,
+  "errors": [],
+  "observations": 80,
+  "patches": 664,
+  "vectors": 320,
+  "patch_kinds": {
+    "self": 56,
+    "same_daily": 56,
+    "same_game": 111,
+    "cross_game": 221,
+    "random": 220
+  },
+  "matched_distance_ratios": {
+    "n": 441,
+    "mean": 1.000031304916253,
+    "minimum": 0.9985829800462015,
+    "median": 1.000007512508023,
+    "maximum": 1.0022862964111154
+  },
+  "max_lens_error": 0.0625,
+  "topk_argmax_exact_ties": [
+    "camp__b14__answer__game_s2",
+    "dive__b25__answer__random_s1_0",
+    "grind__b14__answer__random_s2_1",
+    "poke__b14__term__cross_s1_aggro"
+  ],
+  "old_patches_repeated_exactly": [
+    {
+      "record_id": "craft__b25__answer__cross_s1_aggro",
+      "old_record_id": "craft__patch_cross_game_s1_0",
+      "exact": true
+    },
+    {
+      "record_id": "craft__b25__answer__cross_s1_flank",
+      "old_record_id": "craft__patch_cross_game_s1_1",
+      "exact": true
+    },
+    {
+      "record_id": "craft__b25__answer__cross_s2_aggro",
+      "old_record_id": "craft__patch_cross_game_s2_0",
+      "exact": true
+    },
+    {
+      "record_id": "craft__b25__answer__cross_s2_flank",
+      "old_record_id": "craft__patch_cross_game_s2_1",
+      "exact": true
+    },
+    {
+      "record_id": "kite__b25__answer__cross_s1_aggro",
+      "old_record_id": "kite__patch_cross_game_s1_0",
+      "exact": true
+    },
+    {
+      "record_id": "kite__b25__answer__cross_s1_flank",
+      "old_record_id": "kite__patch_cross_game_s1_1",
+      "exact": true
+    },
+    {
+      "record_id": "kite__b25__answer__cross_s2_aggro",
+      "old_record_id": "kite__patch_cross_game_s2_0",
+      "exact": true
+    },
+    {
+      "record_id": "kite__b25__answer__cross_s2_flank",
+      "old_record_id": "kite__patch_cross_game_s2_1",
+      "exact": true
+    }
+  ],
+  "model_weight_identity": "resolved path, size and mtime; not full weight byte hash",
+  "technical_checks": {
+    "status": "passed",
+    "checks": [
+      {
+        "kind": "baseline_and_capture",
+        "original_output": "支持",
+        "D": -4.875,
+        "prior_tokens_and_D_exact": true,
+        "captured_vectors": 4,
+        "profiled_blocks": 28
+      },
+      {
+        "kind": "self",
+        "block": 14,
+        "position": "term",
+        "tokens_exact": true,
+        "D_exact": true,
+        "changed_positions": []
+      },
+      {
+        "kind": "self",
+        "block": 14,
+        "position": "answer",
+        "tokens_exact": true,
+        "D_exact": true,
+        "changed_positions": []
+      },
+      {
+        "kind": "self",
+        "block": 25,
+        "position": "term",
+        "tokens_exact": true,
+        "D_exact": true,
+        "changed_positions": []
+      },
+      {
+        "kind": "self",
+        "block": 25,
+        "position": "answer",
+        "tokens_exact": true,
+        "D_exact": true,
+        "changed_positions": []
+      },
+      {
+        "kind": "final_block_term_negative_control",
+        "block": 28,
+        "position": "term",
+        "nonzero_distance": 300.4582214355469,
+        "tokens_exact": true,
+        "D_exact": true,
+        "changed_positions": [
+          [
+            0,
+            170
+          ]
+        ]
+      }
+    ],
+    "reference_margin_error": 0.0,
+    "elapsed_seconds": 20.0,
+    "finished_utc": "2026-09-18T14:07:40.876121+00:00"
+  },
+  "independent_human_review": false
+}

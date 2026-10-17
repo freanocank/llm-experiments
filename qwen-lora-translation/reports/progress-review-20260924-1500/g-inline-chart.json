@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "g-interim-bleu-sep24",
+  "queryId": "g-interim-bleu",
+  "title": "G组前两个节点：BLEU尚未超过SFT起点",
+  "chart": {
+    "type": "line",
+    "x": "step",
+    "y": "BLEU",
+    "series": "series",
+    "xLabel": "G训练组数",
+    "yLabel": "BLEU（越高越好）",
+    "showXAxisLabel": true,
+    "showYAxisLabel": true,
+    "showLegend": true,
+    "startAtZero": false
+  },
+  "rows": [
+    {
+      "step": 0,
+      "BLEU": 45.528583732540355,
+      "series": "强SFT起点 → G"
+    },
+    {
+      "step": 250,
+      "BLEU": 45.287948293491134,
+      "series": "强SFT起点 → G"
+    },
+    {
+      "step": 500,
+      "BLEU": 45.06188638254441,
+      "series": "强SFT起点 → G"
+    },
+    {
+      "step": 0,
+      "BLEU": 45.528583732540355,
+      "series": "固定强SFT基线"
+    },
+    {
+      "step": 0,
+      "BLEU": 46.52903088768951,
+      "series": "DeepSeek 十轮均值"
+    },
+    {
+      "step": 250,
+      "BLEU": 45.528583732540355,
+      "series": "固定强SFT基线"
+    },
+    {
+      "step": 250,
+      "BLEU": 46.52903088768951,
+      "series": "DeepSeek 十轮均值"
+    },
+    {
+      "step": 500,
+      "BLEU": 45.528583732540355,
+      "series": "固定强SFT基线"
+    },
+    {
+      "step": 500,
+      "BLEU": 46.52903088768951,
+      "series": "DeepSeek 十轮均值"
+    }
+  ],
+  "columns": [
+    "step",
+    "BLEU",
+    "series"
+  ],
+  "source": {
+    "label": "G组中期验证与冻结对照",
+    "files": [
+      {
+        "label": "progress-review-20260924-1500/verified-snapshot.json"
+      },
+      {
+        "label": "sft-v2-rank16-resumed-20260924/summary.json"
+      },
+      {
+        "label": "deepseek-repeat-scores-20260923/summary.json"
+      }
+    ],
+    "filters": [
+      "同一200条开发验证",
+      "第0组为强SFT起点；第250/500组为G的完整验证"
+    ],
+    "caveats": [
+      "G尚未完成，最终COMET尚未产生。预定按MetricX选点，图中的BLEU不改选点规则。",
+      "DeepSeek十轮使用同一开发集，均值不是十个独立测试集的结果。"
+    ],
+    "metricDefinitions": [
+      {
+        "id": "bleu",
+        "label": "BLEU",
+        "definition": "BLEU按全部200条译文与项目参考译文计算，中文分词，越高越好。"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-24T06:58:29.925214+00:00",
+  "height": 260,
+  "theme": "codex-classic"
+}

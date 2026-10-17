@@ -1,0 +1,2509 @@
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_big.py scripts/02_extract_big.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_big.py	2026-09-17 14:52:41
++++ scripts/02_extract_big.py	2026-09-17 15:10:07
+@@ -164,9 +164,13 @@
+         # 一次性搬运（而不是每层搬一次）
+         grabbed_cpu = {L: t.to("cpu", torch.float32) for L, t in grabbed.items()}
+         grabbed.clear()
+-        check_lens_logits(lens(grabbed_cpu[n_layers][-1], already_normed=False),
+-                          logits[readout], args.dtype)
+-        return {"grabbed": grabbed_cpu, "logits": logits, "n": n, "readout": readout}
++        # 末层重建自校验：hook 抓的是 block 输出（final norm 之前），
++        # 用 lens 重建后必须能还原模型真实 logits；误差**逐单元记录**，
++        # 不是只验第一条。误差超限会在这里抛错终止，不会写出坏产物。
++        lens_err = check_lens_logits(lens(grabbed_cpu[n_layers][-1], already_normed=False),
++                                     logits[readout], args.dtype)
++        return {"grabbed": grabbed_cpu, "logits": logits, "n": n, "readout": readout,
++                "lens_error": lens_err}
+ 
+     for i, rec in enumerate(records, 1):
+         if (rec["term"], rec["condition"]) in done:
+@@ -213,7 +217,7 @@
+             decode_top1_is_everyday=bool(cand_ok and top_id == e_id),
+             decode_top1_is_gaming=bool(cand_ok and top_id == g_id),
+             term_start=(span[0] if span else None), term_end=(span[1] if span else None),
+-            term_pos=(span[0] if span else None), readout_pos=readout,
++            lens_error=res["lens_error"], readout_pos=readout,
+             prompt_len=n, lens_probe=[],
+         ))
+ 
+@@ -231,6 +235,10 @@
+ 
+     atomic_write_jsonl(out_path, rows)
+     print(f"[{args.tag}] 写出 {out_path.relative_to(ROOT)}（{len(rows)} 条）", flush=True)
++    _errs = [r["lens_error"] for r in rows if isinstance(r.get("lens_error"), float)]
++    if _errs:
++        print(f"[{args.tag}] 末层重建自校验（逐单元）：max|Δ|={max(_errs):.6g} "
++              f"n={len(_errs)} tol={args.dtype}", flush=True)
+     finish_run(manifest, rows)
+     print(f"[{args.tag}] 完成，用时 {time.time()-t0:.0f}s", flush=True)
+     return 0
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_hf.py scripts/02_extract_hf.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_hf.py	2026-09-17 14:55:02
++++ scripts/02_extract_hf.py	2026-09-17 15:25:51
+@@ -188,17 +188,22 @@
+         ids, out = forward(prompt)
+         n_tok = ids.shape[1]
+         logits = out.logits[0].float()
++        # 末层重建自校验**逐单元**记录（不是只验第一条）：hidden_states[-1] 即
++        # final norm 之后的表示，lens(already_normed=True) 必须还原真实 logits。
++        row_lens_error = check_lens_logits(
++            lens(out.hidden_states[-1][0, -1], already_normed=True),
++            logits[n_tok - 1], args.dtype)
+ 
+-        # ---- 义项边际（末位：prompt 末尾下一个 token）----
+-        first_lp = {}
++        # ---- 候选整串 logP（逐 token，供 `everyday_logprobs/gaming_logprobs` 留存）----
++        # 这里**不再**写 `prompt + " " + cand`（那是历史 bug：候选前多一个空格，
++        # token 序列被切错）。现在用 `continuation_ids` 做分词边界校验，
++        # 只把**候选本身**的 token 追加到 prompt 后面。
+         n_tok_everyday = n_tok_gaming = 0
+         lp_everyday, lp_gaming = [], []
+         for role, cand in (("everyday", rec["cand_everyday"]), ("gaming", rec["cand_gaming"])):
+-            c_ids = tok(cand, add_special_tokens=False)["input_ids"]
+             full = prompt + cand
+             cids = continuation_ids(tok, prompt, full)
+             if not cids:
+-                first_lp[role] = None
+                 continue
+             f_ids = tok(full, return_tensors="pt", add_special_tokens=False)["input_ids"].to(args.device)
+             with torch.no_grad():
+@@ -210,15 +215,20 @@
+                 if pos >= f_logits.shape[0]:
+                     break
+                 lps.append(torch.log_softmax(f_logits[pos], dim=-1)[tid].item())
+-            first_lp[role] = lps[0] if lps else None
+             if role == "everyday":
+                 n_tok_everyday, lp_everyday = len(lps), lps
+             else:
+                 n_tok_gaming, lp_gaming = len(lps), lps
+ 
+-        margin_soft = (first_lp["gaming"] - first_lp["everyday"]
+-                       if first_lp["everyday"] is not None and first_lp["gaming"] is not None
+-                       else None)
++        # ⚠️ **本脚本不再算 `margin_first_soft` / `margin_seq_norm`**。
++        # 历史 `exp224*.jsonl` 里这两个字段是用 `prompt + " " + cand` 算的，
++        # 候选前面凭空多一个空格、token 序列被切错，那两个历史值不可引用。
++        # "整串/整词 logP" 这套口径统一由 `16_wordlevel.py`（`margin_word*`）负责——
++        # 它才有候选分词边界检查与字节回退体检。四个提取器
++        # （base/instruct × 普通/big）因此字段完全一致，可以逐字段对拍
++        # （`25_dsh_compare_extract.py --strict`）。
++        margin_first_soft = None
++        margin_seq_norm = None
+ 
+         # ---- 候选首 token（后面多处要用，先算一次）----
+         e_id, e_bad = first_token_id(tok, rec["cand_everyday"])
+@@ -227,8 +237,12 @@
+         cand_ok = bool(e0 and g0 and e0[0] != g0[0])
+ 
+         # ---- 术语定位 ----
++        # span = (首 token, 末 token)。术语位读数用**末 token**（见 _terms_util 说明）；
++        # 产物只保留语义明确的 term_start / term_end 两个字段——
++        # 旧版还额外写过一个 `term_pos`，01/02 两个脚本对它的定义不一致
++        # （一处是首 token、一处是末 token），是这轮修掉的隐患。
+         span = find_term_span_hf(tok, prompt, rec["term"])
+-        term_start, term_pos = (span if span else (None, None))
++        term_start, term_end = (span if span else (None, None))
+ 
+         # ---- 主指标：末位读数（答案位）----
+         # 提示词结构 = 上下文 + 术语 + 答案引出语，末位就是"译文首字"的位置。
+@@ -238,8 +252,8 @@
+ 
+         # ---- 术语位读数（探针，保留供对比）----
+         margin_term = None
+-        if term_pos is not None and cand_ok:
+-            margin_term = (logits[term_pos, g0[0]] - logits[term_pos, e0[0]]).item()
++        if term_end is not None and cand_ok:
++            margin_term = (logits[term_end, g0[0]] - logits[term_end, e0[0]]).item()
+ 
+         # ---- 真实解码指标（读末位）----
+         top_id = int(torch.argmax(logits[readout_pos]))
+@@ -248,7 +262,7 @@
+         decode_top1_is_gaming = bool(cand_ok and top_id == g0[0])
+ 
+         # ---- 逐层 logit lens ----
+-        hs = out.hidden_states  # 长度 n_layers+1
++        hs = out.hidden_states  # 长度 n_layers+1；hs[l] = 第 l 层 block 的输出
+         margin_by_layer = []
+         for l in range(1, len(hs)):
+             if cand_ok:
+@@ -257,26 +271,28 @@
+                 margin_by_layer.append((ll[g0[0]] - ll[e0[0]]).item())
+             else:
+                 margin_by_layer.append(float("nan"))
++        # 层号必须跟着曲线一起写出来，否则拿不到"这条曲线对应哪些层"
++        # （`02_extract_big.py` 是抽样层，两侧对拍时要按层号取交集）。
++        lens_layers = list(range(1, len(hs)))
+ 
+         rows.append(dict(
+             term=rec["term"], condition=rec["condition"], shift_type=rec["shift_type"],
+             genre=rec["genre"], zh_first_char_distinct=rec["zh_first_char_distinct"],
+             cand_everyday=rec["cand_everyday"], cand_gaming=rec["cand_gaming"],
+-            margin_first_soft=margin_soft,
++            margin_first_soft=margin_first_soft,
+             margin_term=margin_term,
+             margin_readout=margin_readout,
+             readout_pos=readout_pos,
+-            margin_seq_norm=(sum(lp_gaming)/n_tok_gaming - sum(lp_everyday)/n_tok_everyday
+-                             if n_tok_everyday and n_tok_gaming else None),
+-            margin_by_layer=margin_by_layer,
++            margin_seq_norm=margin_seq_norm,
++            margin_by_layer=margin_by_layer, lens_layers=lens_layers,
+             prefix_ok_both=bool(n_tok_everyday and n_tok_gaming),
+             n_tok_everyday=n_tok_everyday, n_tok_gaming=n_tok_gaming,
+             everyday_logprobs=lp_everyday, gaming_logprobs=lp_gaming,
+             decode_top1=decode_top1,
+             decode_top1_is_everyday=decode_top1_is_everyday,
+             decode_top1_is_gaming=decode_top1_is_gaming,
+-            term_pos=term_pos, term_start=term_start, prompt_len=n_tok,
+-            lens_probe=[],
++            term_start=term_start, term_end=term_end, prompt_len=n_tok,
++            lens_error=row_lens_error, lens_probe=[],
+         ))
+ 
+         if i % 20 == 0 or i == len(records):
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_instruct.py scripts/02_extract_instruct.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_instruct.py	2026-09-17 14:55:02
++++ scripts/02_extract_instruct.py	2026-09-17 15:23:38
+@@ -2,15 +2,19 @@
+ # -*- coding: utf-8 -*-
+ """Instruct 模型提取 —— 实验 1（交接文档《交接-新增实验》）。
+ 
+-## 设计：**唯一变量是模型**
++## 实际做法：**模型与提示词格式同时变了，只比模式**
+ 
+-prompt 文本、few-shot、六个条件**一字不改**，只是把整段 prompt 包进 chat template：
++条件内容仍然来自**冻结数据集**（`prompts.instruct_prompt_from_record` 只从
++`rec["prompt"]` 里取术语表行，取不到就报错，不拿当前 `terms.py` 猜补），
++但**提示词本身不是 base 那段补全式 prompt**，而是 chat 专用格式
++（`prompts.build_prompt_instruct` 重建）。原因见该函数的说明：
++base 的补全式 prompt 直接喂 chat 模型只有约 70% 中文率。
+ 
+-    msgs = [{"role": "user", "content": <现有的整段 prompt>}]
++    msgs = [{"role": "user", "content": <chat 版 prompt>}]
+     ids  = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True)
+ 
+-**不要**为 instruct 重新设计 prompt、不要加 system message、不要精简 few-shot——
+-保持一致才有可比性（交接文档明确要求）。
++所以：**不要把这里的产物说成"和 base 同格式"**——两者在「模型」和
++「提示词格式」上**同时**不同，绝对数字**不能相减**，只能比方向与排序。
+ 
+ ## 读数位要重新标定（交接文档的坑 1）
+ 
+@@ -23,10 +27,21 @@
+ 
+ 判据（交接文档要求给出标定依据）：抽样打印末尾 token 序列并核对。
+ 
++## 术语位偏移（DSH003 修复：不再静默假设偏移 0）
++
++`find_term_span` 返回的是 **prompt 文本自己的 token 坐标**；喂给模型的 chat 序列
++前面还有一段模板前缀，术语 span 必须整体平移。平移量由 `_chat_span` 验证：
++完整 prompt 的 token 序列必须在 chat 序列里 **有且仅有一处** 匹配，再平移并校验范围。
++无匹配 / 重复匹配 / 越界一律 fail closed——默认把 `term_start/term_end/margin_term`
++标成缺失并把原因写进 `term_span_reason`（`--strict-term-span` 时直接报错中止），
++**绝不退回偏移 0**。旧实现 `chat_prefix_len()` 找不到匹配就 `return 0`，
++会把术语位读错且不报错（P33 同类：读数落点错位，静默）。
++
+ ## 与 base 的可比性
+ 
+ **绝对数字不能与 base 相减**（模型和格式同时变了）。只比"模式"：
+-效应方向、五类排序、命中率高低。
++效应方向、五类排序、命中率高低。产物里 `prompt_style=instruct_chat_v2_frozen`
++就是用来标记这一点的。
+ 
+ 用法：
+     .venv/bin/python scripts/02_extract_instruct.py --model models/Qwen2.5-1.5B-Instruct --tag exp224-15b-instruct
+@@ -52,14 +67,19 @@
+ import torch  # noqa: E402
+ from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
+ 
++from _chat_span import (  # noqa: E402
++    resolve_chat_span,
++    resolve_chat_span_or_missing,
++)
++from _lens import check_lens_logits, make_lens_hf  # noqa: E402
+ from _readout import (  # noqa: E402
+     atomic_write_jsonl,
+     first_token_id,
+     load_done_keys,
+     resolve_model_path,
+ )
+-from _terms_util import find_term_span  # noqa: E402
+-from _run_guard import prepare_run, finish_run
++from _run_guard import finish_run, prepare_run  # noqa: E402
++from _terms_util import find_term_span, surface_forms  # noqa: E402
+ from prompts import instruct_prompt_from_record  # noqa: E402
+ 
+ 
+@@ -81,6 +101,9 @@
+     ap.add_argument("--dtype", default="bfloat16", choices=["float32", "bfloat16", "float16"])
+     ap.add_argument("--limit", type=int, default=0)
+     ap.add_argument("--force", action="store_true")
++    ap.add_argument("--strict-term-span", action="store_true",
++                    help="术语位无法唯一验证时立刻报错中止；默认是把该行的 "
++                         "term_start/term_end/margin_term 标缺失并记录原因（都不猜偏移 0）")
+     args = ap.parse_args()
+ 
+     dtype = {"float32": torch.float32, "bfloat16": torch.bfloat16, "float16": torch.float16}[args.dtype]
+@@ -107,6 +130,7 @@
+         mp, dtype=dtype, low_cpu_mem_usage=True, local_files_only=True
+     ).to(args.device)
+     model.eval()
++    lens = make_lens_hf(model)
+     print(f"[{args.tag}] 加载完成 {time.time()-t0:.0f}s", flush=True)
+ 
+     probe_prompt = records[0]["chat_prompt"]
+@@ -118,6 +142,12 @@
+     print(f"[{args.tag}] 读数位标定：base prompt {base_len} token → chat 后 {len(probe_ids)} token；"
+           f"末尾 {tail}", flush=True)
+     print(f"[{args.tag}] → 答案位 = 末位（assistant 起始之后）", flush=True)
++    probe_span0 = find_term_span(TokWrapper(tok), probe_prompt, records[0]["term"])
++    probe_cs = resolve_chat_span_or_missing(tok, probe_prompt, probe_ids, probe_span0,
++                                            expect_forms=surface_forms(records[0]["term"]))
++    print(f"[{args.tag}] 术语位偏移（完整序列唯一匹配校验）：status={probe_cs.status} "
++          f"offset={probe_cs.offset} span={probe_cs.span}"
++          + (f"；{probe_cs.reason}" if not probe_cs.ok else ""), flush=True)
+ 
+     tot_bad = 0
+     for r in records:
+@@ -137,6 +167,9 @@
+             print(f"[{args.tag}] 已有 {len(rows)} 条，跳过（可续跑）", flush=True)
+ 
+     w = TokWrapper(tok)
++    resolver = resolve_chat_span if args.strict_term_span else resolve_chat_span_or_missing
++    status_counts: dict[str, int] = {}
++    missing_examples: list[str] = []
+     for i, rec in enumerate(records, 1):
+         if (rec["term"], rec["condition"]) in done:
+             continue
+@@ -145,18 +178,34 @@
+         ids = enc.input_ids if hasattr(enc, "input_ids") else enc
+         ids_t = torch.tensor([ids], device=args.device)
+ 
+-        # 术语位置：在**原始 prompt** 里定位（chat 模板只是前后包裹，偏移固定）
+-        span = find_term_span(w, rec["chat_prompt"], rec["term"])
++        # 术语位置：先在模板前文本上定位，再补 chat 前缀偏移，使 term_start/term_end
++        # 落在**真实输入序列**的下标上。偏移由 _chat_span 验证（完整 inner token 序列
++        # 在 chat 序列里有且仅有一处）；验证不过就标缺失+原因，绝不退回偏移 0。
++        span0 = find_term_span(w, rec["chat_prompt"], rec["term"])
++        cs = resolver(tok, rec["chat_prompt"], ids, span0,
++                      expect_forms=surface_forms(rec["term"]))
++        span = cs.span
++        status_counts[cs.status] = status_counts.get(cs.status, 0) + 1
++        if not cs.ok and len(missing_examples) < 3:
++            missing_examples.append(f"{rec['term']}/{rec['condition']}={cs.status}")
+         readout = len(ids) - 1                      # 答案位
+ 
+         with torch.no_grad():
+-            out = model(ids_t)
++            out = model(ids_t, output_hidden_states=True)
+         logits = out.logits[0].float().to("cpu")
++        # 末层重建自校验（与 base/instruct-big 提取器同一套）：hidden_states[-1] 是
++        # final norm **之后**的表示，lens(already_normed=True) 必须还原真实 logits。
++        # 逐单元记录而非只验第一条；误差超限会抛错终止，不会写出坏产物。
++        lens_error = check_lens_logits(lens(out.hidden_states[-1][0, readout], already_normed=True),
++                                       logits[readout], args.dtype)
+ 
+         e_id, e_bad = first_token_id(tok, rec["cand_everyday"])
+         g_id, g_bad = first_token_id(tok, rec["cand_gaming"])
+         cand_ok = e_id is not None and g_id is not None and e_id != g_id
+         margin_readout = ((logits[readout, g_id] - logits[readout, e_id]).item() if cand_ok else None)
++        # 术语位读数（探针）：与 base 提取器同定义 —— 取术语**末** token 位置的 logits
++        margin_term = ((logits[span[1], g_id] - logits[span[1], e_id]).item()
++                       if (span is not None and cand_ok) else None)
+ 
+         top_id = int(torch.argmax(logits[readout]))
+         rows.append(dict(
+@@ -164,12 +213,15 @@
+             genre=rec["genre"], zh_first_char_distinct=rec["zh_first_char_distinct"],
+             cand_everyday=rec["cand_everyday"], cand_gaming=rec["cand_gaming"],
+             cand_first_token_bytebad=bool(e_bad or g_bad),
+-            margin_readout=margin_readout, margin_term=None,
++            margin_readout=margin_readout, margin_term=margin_term,
+             margin_by_layer=[], lens_layers=[],
+             decode_top1=tok.decode([top_id]),
+             decode_top1_is_everyday=bool(cand_ok and top_id == e_id),
+             decode_top1_is_gaming=bool(cand_ok and top_id == g_id),
+             term_start=(span[0] if span else None), term_end=(span[1] if span else None),
++            term_span_status=cs.status, term_span_reason=cs.reason,
++            term_span_offset=cs.offset,
++            lens_error=lens_error,
+             readout_pos=readout, prompt_len=len(ids),
+             prompt_style="instruct_chat_v2_frozen",   # 记录提示词格式（第二个变量）
+             chat_template=True, lens_probe=[],
+@@ -180,6 +232,14 @@
+             atomic_write_jsonl(out_path, rows)
+ 
+     atomic_write_jsonl(out_path, rows)
++    processed = sum(status_counts.values())
++    bad = {k: v for k, v in sorted(status_counts.items()) if k != "ok"}
++    if bad:
++        print(f"[{args.tag}] ⚠️ 本轮 {processed} 条里术语位未通过唯一验证 {sum(bad.values())} 条：{bad}；"
++              f"这些行的 term_start/term_end/margin_term 为 None，原因见 term_span_reason"
++              f"（示例 {missing_examples}）", flush=True)
++    else:
++        print(f"[{args.tag}] ✅ 本轮 {processed} 条术语位全部通过 chat 序列唯一匹配验证", flush=True)
+     print(f"[{args.tag}] 写出 {out_path.relative_to(ROOT)}（{len(rows)} 条）", flush=True)
+     finish_run(manifest, rows)
+     return 0
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_instruct_big.py scripts/02_extract_instruct_big.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_instruct_big.py	2026-09-17 14:55:02
++++ scripts/02_extract_instruct_big.py	2026-09-17 15:24:00
+@@ -10,6 +10,14 @@
+ 
+ 与 base 的可比性：**只比模式，绝对数字不可相减**（模型与提示词格式都变了）。
+ 
++## 术语位偏移（DSH003 修复：不再静默假设偏移 0）
++
++`find_term_span` 返回的是 prompt 文本自己的 token 坐标，chat 序列前面还有模板前缀，
++必须整体平移。平移量由 `_chat_span` 验证：完整 prompt 的 token 序列必须在 chat 序列里
++**有且仅有一处** 匹配，再平移并校验范围。无匹配 / 重复匹配 / 越界一律 fail closed——
++默认把 `term_start/term_end/margin_term` 标成缺失并把原因写进 `term_span_reason`
++（`--strict-term-span` 时直接报错中止），**绝不退回偏移 0**。
++
+ 用法：
+     .venv/bin/python scripts/02_extract_instruct_big.py \
+         --model models/Qwen2.5-14B-Instruct --tag exp224-14b-instruct
+@@ -35,16 +43,21 @@
+ import torch  # noqa: E402
+ from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
+ 
++from _chat_span import (  # noqa: E402
++    resolve_chat_span,
++    resolve_chat_span_or_missing,
++)
++from _lens import check_lens_logits, make_lens_hf  # noqa: E402
+ from _readout import (  # noqa: E402
+     atomic_write_jsonl,
+     first_token_id,
+     load_done_keys,
+     resolve_model_path,
+ )
+-from _terms_util import find_term_span  # noqa: E402
+-from _run_guard import prepare_run, finish_run
+-from prompts import instruct_prompt_from_record  # noqa: E402
++from _run_guard import finish_run, prepare_run  # noqa: E402
++from _terms_util import find_term_span, surface_forms  # noqa: E402
+ from prompts import FRAME_EVERYDAY, FRAME_GAMING  # noqa: E402
++from prompts import instruct_prompt_from_record  # noqa: E402
+ 
+ 
+ class _W:
+@@ -64,6 +77,9 @@
+     ap.add_argument("--device", default="mps")
+     ap.add_argument("--dtype", default="bfloat16", choices=["float32", "bfloat16", "float16"])
+     ap.add_argument("--limit", type=int, default=0)
++    ap.add_argument("--strict-term-span", action="store_true",
++                    help="术语位无法唯一验证时立刻报错中止；默认是把该行的 "
++                         "term_start/term_end/margin_term 标缺失并记录原因（都不猜偏移 0）")
+     args = ap.parse_args()
+ 
+     dtype = {"float32": torch.float32, "bfloat16": torch.bfloat16, "float16": torch.float16}[args.dtype]
+@@ -87,6 +103,7 @@
+         mp, dtype=dtype, low_cpu_mem_usage=True, local_files_only=True
+     ).to(args.device)
+     model.eval()
++    lens = make_lens_hf(model)
+     print(f"[{args.tag}] 加载完成 {time.time()-t0:.0f}s | n_layers={model.config.num_hidden_layers}", flush=True)
+ 
+     # 读数的层（logit lens 用）
+@@ -98,6 +115,9 @@
+         print(f"[{args.tag}] 已有 {len(rows)} 条，跳过", flush=True)
+ 
+     w = _W(tok)
++    resolver = resolve_chat_span if args.strict_term_span else resolve_chat_span_or_missing
++    status_counts: dict[str, int] = {}
++    missing_examples: list[str] = []
+     for i, rec in enumerate(records, 1):
+         if (rec["term"], rec["condition"]) in done:
+             continue
+@@ -108,15 +128,45 @@
+         ids_t = torch.tensor([ids], device=args.device)
+         readout = len(ids) - 1
+ 
+-        span = find_term_span(w, prompt, rec["term"])
++        # 术语位：文本 span 必须整体平移到 chat 序列，偏移要**唯一可验证**
++        # （_chat_span）；验证不过就标缺失+原因，绝不退回偏移 0。
++        span0 = find_term_span(w, prompt, rec["term"])
++        cs = resolver(tok, prompt, ids, span0, expect_forms=surface_forms(rec["term"]))
++        span = cs.span
++        status_counts[cs.status] = status_counts.get(cs.status, 0) + 1
++        if not cs.ok and len(missing_examples) < 3:
++            missing_examples.append(f"{rec['term']}/{rec['condition']}={cs.status}")
+         with torch.no_grad():
+-            out = model(ids_t)
++            # ⚠️ 这里**不能**用 output_hidden_states=True：14B 会把每一层的完整
++            # (seq, d_model) 都留在显存里，直接撞 MPS 墙（本脚本存在的全部理由）。
++            # 改成只在 final norm 上挂一个 hook，且只取末位那一个向量。
++            grabbed_norm: list[torch.Tensor] = []
++
++            def _norm_hook(module, inputs, output):
++                h = output[0] if isinstance(output, tuple) else output
++                grabbed_norm.append(h[0, readout].detach())
++                return None
++
++            _h = model.model.norm.register_forward_hook(_norm_hook)
++            try:
++                out = model(ids_t)
++            finally:
++                _h.remove()
+         logits = out.logits[0].float().to("cpu")
++        # 末层重建自校验（逐单元）：model.model.norm 的输出就是喂给 lm_head 的表示，
++        # lens(already_normed=True) 必须还原真实 logits；超限抛错终止，不写坏产物。
++        if not grabbed_norm:
++            raise RuntimeError("final norm hook 没抓到表示，末层自校验无法进行。")
++        lens_error = check_lens_logits(lens(grabbed_norm[0], already_normed=True),
++                                       logits[readout], args.dtype)
++        grabbed_norm.clear()
+ 
+         e_id, e_bad = first_token_id(tok, rec["cand_everyday"])
+         g_id, g_bad = first_token_id(tok, rec["cand_gaming"])
+         cand_ok = e_id is not None and g_id is not None and e_id != g_id
+         margin = ((logits[readout, g_id] - logits[readout, e_id]).item() if cand_ok else None)
++        margin_term = ((logits[span[1], g_id] - logits[span[1], e_id]).item()
++                       if (span is not None and cand_ok) else None)
+         top_id = int(torch.argmax(logits[readout]))
+ 
+         rows.append(dict(
+@@ -124,11 +174,13 @@
+             genre=rec["genre"], zh_first_char_distinct=rec["zh_first_char_distinct"],
+             cand_everyday=rec["cand_everyday"], cand_gaming=rec["cand_gaming"],
+             cand_first_token_bytebad=bool(e_bad or g_bad),
+-            margin_readout=margin, margin_term=None, margin_by_layer=[], lens_layers=[],
++            margin_readout=margin, margin_term=margin_term, margin_by_layer=[], lens_layers=[],
+             decode_top1=tok.decode([top_id]),
+             decode_top1_is_everyday=bool(cand_ok and top_id == e_id),
+             decode_top1_is_gaming=bool(cand_ok and top_id == g_id),
+             term_start=(span[0] if span else None), term_end=(span[1] if span else None),
++            term_span_status=cs.status, term_span_reason=cs.reason,
++            term_span_offset=cs.offset, lens_error=lens_error,
+             readout_pos=readout, prompt_len=len(ids),
+             instruct=True, prompt_style="instruct_chat_v2_frozen", lens_probe=[],
+         ))
+@@ -147,6 +199,14 @@
+             atomic_write_jsonl(out_path, rows)
+ 
+     atomic_write_jsonl(out_path, rows)
++    processed = sum(status_counts.values())
++    bad = {k: v for k, v in sorted(status_counts.items()) if k != "ok"}
++    if bad:
++        print(f"[{args.tag}] ⚠️ 本轮 {processed} 条里术语位未通过唯一验证 {sum(bad.values())} 条：{bad}；"
++              f"这些行的 term_start/term_end/margin_term 为 None，原因见 term_span_reason"
++              f"（示例 {missing_examples}）", flush=True)
++    else:
++        print(f"[{args.tag}] ✅ 本轮 {processed} 条术语位全部通过 chat 序列唯一匹配验证", flush=True)
+     print(f"[{args.tag}] 写出 {out_path.relative_to(ROOT)}（{len(rows)} 条）", flush=True)
+     finish_run(manifest, rows)
+     return 0
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/04_patch_hf.py scripts/04_patch_hf.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/04_patch_hf.py	2026-09-17 14:59:54
++++ scripts/04_patch_hf.py	2026-09-17 15:09:09
+@@ -102,11 +102,10 @@
+         __file__, key_fields=("term","layer","mode"))
+     model = AutoModelForCausalLM.from_pretrained(model_path, dtype=dtype,
+         low_cpu_mem_usage=True, local_files_only=True).to(args.device).eval()
++    # 这里曾额外复制 lm_head / norm 权重到 CPU（各约 0.1–1GB），是旧版
++    # "从刚写入的 hidden 直接算 margin" 留下的；现在 margin 一律读 forward 返回的
++    # logits（见 margin_from_logits 的说明），这两份副本已无人使用，删除以免白占内存。
+ 
+-    W_U = model.lm_head.weight.detach().to("cpu", torch.float32).T
+-    nw = model.model.norm.weight.detach().to("cpu", torch.float32)
+-    eps = getattr(model.config, "rms_norm_eps", 1e-6)
+-
+     def margin_from_logits(logits_row: torch.Tensor, e_id: int, g_id: int) -> float:
+         """从**模型真实输出**的 logits 行读义项边际。
+ 
+@@ -116,9 +115,8 @@
+         return (logits_row[g_id] - logits_row[e_id]).item()
+ 
+     def capture(prompt: str, layer: int | None = None, vec=None, pos: int | None = None):
+-        """跑一次前向；layer 不为空时在该层替换 pos 位置的激活。返回该层 hidden 列表。"""
++        """跑一次前向；layer 不为空时在该层替换 pos 位置的激活。返回真实 logits 行。"""
+         enc = tok(prompt, return_tensors="pt", add_special_tokens=False)["input_ids"].to(args.device)
+-        holder = {}
+ 
+         def hook(module, inputs, output):
+             hs = output[0] if isinstance(output, tuple) else output
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/16_wordlevel.py scripts/16_wordlevel.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/16_wordlevel.py	2026-09-17 14:59:54
++++ scripts/16_wordlevel.py	2026-09-17 15:10:09
+@@ -26,11 +26,18 @@
+ 2. **整词口径**：把候选串的**完整 token 序列**概率连乘（长度归一化），
+    比较 `logP(日常义) / logP(游戏义)`，谁高算谁赢。
+ 3. **贪婪生成口径（可选 `--generate`）**：真解码最多 8 个 token，
+-   看生成串是否命中候选（最接近"人读到的译文"）。
++   用 `_evaluation.classify_literal` 做**保守字面判定**（只用首行、归一化外层标点，
++   近义/改写一律进 `needs_review`）。它最接近"人读到的译文"，但仍是字面匹配，
++   不是翻译准确率；`needs_review` 需要人工语义复核。
+ 
+-这样就能回答：**"知道但没调用"的比例在整词口径下会不会变**——
+-如果会，说明之前那个 56–80% 里有一部分是**测量伪影**。
++这样就能回答的问题是：**读数口径换了以后，同一个"偏游戏义"方向的计数会不会变**——
++如果会变，说明按首 token 口径报出的比例里有一部分是**读数伪影**。
+ 
++> ⚠️ 口径与用词：本脚本只产"候选串字面命中 / 边际符号"这类**读数**，
++> **不产出"模型是否知道"的能力结论**。"知道但没调用"是超出这些证据的表述，
++> 本项目（patching 阴性）也没有建立该因果链；`--generate` 的命中率同理，
++> 是**字面匹配**，不是翻译准确率。见 `notes/16-修复与学习指南.md`。
++
+ 用法：
+     .venv/bin/python scripts/16_wordlevel.py --model models/Qwen2.5-1.5B --tag exp224 --limit 20
+     .venv/bin/python scripts/16_wordlevel.py --model models/Qwen2.5-1.5B --tag exp224 --generate
+@@ -57,6 +64,7 @@
+ sys.path.insert(0, str(ROOT / "scripts"))
+ 
+ from _readout import atomic_write_jsonl, load_done_keys, continuation_ids, first_token_id
++from _evaluation import EVALUATION_VERSION, LABELS, classify_literal  # noqa: E402
+ from _run_guard import prepare_run, finish_run  # noqa: E402
+ from _terms_util import find_term_span  # noqa: E402
+ 
+@@ -179,6 +187,8 @@
+     ap.add_argument("--trust-remote-code", action="store_true",
+                     help="InternLM 等自带建模代码的模型必须加（P34）")
+     ap.add_argument("--flush-every", type=int, default=25)
++    ap.add_argument("--out-dir", default=str(OUTDIR),
++                    help="产物目录（默认 results/analysis；烟测可指向独立子目录）")
+     args = ap.parse_args()
+ 
+     mp = resolve_model_path(args.model)
+@@ -193,10 +203,12 @@
+     if args.limit:
+         records = records[: args.limit]
+ 
+-    out_path = OUTDIR / f"wordlevel_{args.tag}.jsonl"
++    out_path = Path(args.out_dir) / f"wordlevel_{args.tag}.jsonl"
++    out_path.parent.mkdir(parents=True, exist_ok=True)
+     manifest = prepare_run(out_path, records, mp,
+         {"dtype": args.dtype, "device": args.device, "generate": args.generate,
+-         "gen_tokens": args.gen_tokens, "continuation": "prefix-stable-no-inserted-space-v2"}, __file__)
++         "gen_tokens": args.gen_tokens, "continuation": "prefix-stable-no-inserted-space-v2",
++         "evaluation": EVALUATION_VERSION}, __file__)
+     model = AutoModelForCausalLM.from_pretrained(
+         mp, dtype=dtype, low_cpu_mem_usage=True, local_files_only=True,
+         trust_remote_code=trc,
+@@ -282,6 +294,9 @@
+             res["word_raw_pick"] = "gaming" if ug > ue else "everyday"
+ 
+         # ④ 贪婪生成（最接近"人读到的译文"）
++        # 判定必须与自由生成同源：用 _evaluation.classify_literal 的保守字面匹配，
++        # 不用子串包含。子串包含会把「不是药水」「水壶」这类输出判成命中
++        # （见 tests/test_repair.py 的已知假阳性用例）。
+         if args.generate:
+             t2 = torch.tensor([ids], device=args.device)
+             with torch.no_grad():
+@@ -289,12 +304,12 @@
+                                      pad_token_id=tok.eos_token_id)
+             txt = tok.decode(gen[0][len(ids):], skip_special_tokens=True)
+             res["gen"] = txt
+-            gs = txt.strip()
+-            res["gen_hits_everyday"] = bool(gs) and (gs in rec["cand_everyday"] or rec["cand_everyday"] in gs)
+-            res["gen_hits_gaming"] = bool(gs) and (gs in rec["cand_gaming"] or rec["cand_gaming"] in gs)
+-            res["gen_pick"] = ("both" if res["gen_hits_everyday"] and res["gen_hits_gaming"]
+-                               else "gaming" if res["gen_hits_gaming"]
+-                               else "everyday" if res["gen_hits_everyday"] else "miss")
++            ev = classify_literal(txt, rec["cand_everyday"], rec["cand_gaming"])
++            res.update(ev)
++            # 与旧字段同名，语义收紧：现在只有"首行归一化后与候选完全相等"才算命中
++            res["gen_hits_everyday"] = ev["literal_label"] == "exact_everyday_candidate"
++            res["gen_hits_gaming"] = ev["literal_label"] == "exact_gaming_candidate"
++            res["gen_pick"] = ev["literal_label"]  # 不再用 everyday/gaming/miss 的旧四分类名
+ 
+         # logit lens 整词口径：各层用 lens 读出候选整串
+         lens = rec.get("lens_probe")
+@@ -339,16 +354,21 @@
+         print(f"{c:<26}{n:>5}{f1:>13.1%}{f2:>13.1%}{f3:>17.1%}")
+ 
+     if args.generate:
+-        print(f"\n贪婪生成口径（命中率）")
+-        print(f"{'条件':<26}{'n':>5}{'日常义':>9}{'游戏义':>9}{'未命中':>9}")
++        # 只用 evaluate 出来的字面标签计数。分母是该条件下的**全部**生成行，
++        # `needs_review` 单列，不与"未命中"混为一谈。
++        print(f"\n贪婪生成口径（保守字面匹配，不是翻译准确率）")
++        print(f"{'条件':<26}{'n':>5}{'日常候选':>9}{'游戏候选':>9}{'两候选相同':>11}{'待复核':>8}{'无中文':>8}")
+         for c in conds:
+             v = [r for r in by_cond[c] if "gen" in r]
+             if not v:
+                 continue
+             n = len(v)
+-            e = sum(1 for r in v if r.get("gen_pick") == "everyday")
+-            g = sum(1 for r in v if r.get("gen_pick") == "gaming")
+-            print(f"{c:<26}{n:>5}{e/n:>9.1%}{g/n:>9.1%}{1-(e+g)/n:>9.1%}")
++            cnt = {label: sum(1 for r in v if r.get("literal_label") == label) for label in LABELS}
++            print(f"{c:<26}{n:>5}{cnt['exact_everyday_candidate']/n:>9.1%}"
++                  f"{cnt['exact_gaming_candidate']/n:>9.1%}{cnt['ambiguous_candidates']/n:>11.1%}"
++                  f"{cnt['needs_review']/n:>8.1%}{cnt['no_chinese']/n:>8.1%}")
++        print("  「待复核」= 首行既不等于任一候选、也没有被判定为纯非中文；"
++              "近义译法、错误答案、半截回答都可能落在这一列，必须人工语义复核后才能下结论。")
+ 
+     # 多 token 术语的分组对比——伪影最重的那批
+     multi = [r for r in rows if r["term"] not in EXCLUDE
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/17_wordlevel_summary.py scripts/17_wordlevel_summary.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/17_wordlevel_summary.py	2026-09-17 07:56:04
++++ scripts/17_wordlevel_summary.py	2026-09-17 15:15:02
+@@ -111,16 +111,18 @@
+     ap = argparse.ArgumentParser()
+     ap.add_argument("tags", nargs="*", default=[])
+     ap.add_argument("--csv", default="")
++    ap.add_argument("--in-dir", default=str(ANA),
++                    help="去哪找 wordlevel_<tag>.jsonl（默认 results/analysis；烟测产物在别处时用这个）")
+     args = ap.parse_args()
+ 
++    src_dir = Path(args.in_dir)
+     tags = args.tags or sorted(p.stem.replace("wordlevel_", "")
+-                               for p in ANA.glob("wordlevel_*.jsonl")
+-                               if not p.stem.endswith("_smoke"))
++                               for p in src_dir.glob("wordlevel_*.jsonl"))
+     cands = load_cands()
+     out_rows = []
+ 
+     for tag in tags:
+-        p = ANA / f"wordlevel_{tag}.jsonl"
++        p = src_dir / f"wordlevel_{tag}.jsonl"
+         if not p.exists():
+             print(f"[跳过] {p.name} 不存在")
+             continue
+@@ -162,7 +164,29 @@
+         # ---------- 表 2：生成口径的四类判读 ----------
+         gen_rows = [r for r in rows if "gen" in r]
+         if gen_rows:
+-            print(f"\n【表 2】贪婪生成口径（只取第一行 + 前缀 + 字符重叠）n={len(gen_rows)}")
++            # 2a) 新产物（16_wordlevel.py --generate 修好后）自带 literal-v2 字段，
++            #     这是**保守字面判定**：只有首行归一化后与候选完全相等才算命中。
++            lit_rows = [r for r in gen_rows if "literal_label" in r]
++            if lit_rows:
++                print(f"\n【表 2a】literal-v2 保守字面匹配（新口径，不是翻译准确率）n={len(lit_rows)}")
++                print(f"{'条件':<22}{'n':>5}{'游戏候选':>10}{'日常候选':>10}{'两候选相同':>12}"
++                      f"{'待复核':>9}{'无中文':>8}")
++                for c in CONDS:
++                    v = [r for r in lit_rows if r["condition"] == c]
++                    if not v:
++                        continue
++                    k = len(v)
++
++                    def _cnt(label, vv=v):
++                        return sum(1 for r in vv if r.get("literal_label") == label)
++                    print(f"{LBL[c]:<22}{k:>5}{_cnt('exact_gaming_candidate')/k:>10.1%}"
++                          f"{_cnt('exact_everyday_candidate')/k:>10.1%}"
++                          f"{_cnt('ambiguous_candidates')/k:>12.1%}"
++                          f"{_cnt('needs_review')/k:>9.1%}{_cnt('no_chinese')/k:>8.1%}")
++                print("  「待复核」里的近义译法与错误答案都还没被语义判定，不能当命中率用。")
++            # 2b) 旧临时启发式（前缀 / 包含 / 字符重叠）。它**偏宽**，
++            #     是历史 kb 里那些数字的来源；新旧产物对比时不要混用。
++            print(f"\n【表 2b】旧临时启发式（偏宽，仅供历史产物对照）n={len(gen_rows)}")
+             print(f"{'条件':<22}{'n':>5}{'日常义':>9}{'游戏义':>9}{'近义(游戏)':>11}"
+                   f"{'近义(日常)':>11}{'模糊':>7}{'未命中':>8}")
+             from collections import Counter
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/19_cond7_analysis.py scripts/19_cond7_analysis.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/19_cond7_analysis.py	2026-09-17 14:52:41
++++ scripts/19_cond7_analysis.py	2026-09-17 15:09:18
+@@ -6,8 +6,12 @@
+ 
+ `cond6_glossary_explain` 的解释里**两个候选串都逐字出现**
+ （`游戏术语，一人团灭的意思，与日常的「王牌」不同`），
+-所以它无法区分"模型读懂了描述后自己推出该用哪个词"与"照抄输入"。
++所以它无法区分"模型读懂了描述后自己推出该用哪个词"与"字面提示/照抄式利用输入"。
+ `cond7_glossary_clean` 用**不含任何候选串**的描述替代（有建库硬门槛保证）。
++
++> ⚠️ 两个条件**不止差"候选串在不在"**：措辞、信息量、句长同时变了。
++> 所以 `cond6 − cond7` **不能归因给单一因素**，更不是"照抄比例"。
++> 这是条件间对比，不是把效应拆成可加成分。
+ 
+ 于是可以算三件事：
+ 
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/23_dsh_audit.py scripts/23_dsh_audit.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/23_dsh_audit.py	1970-01-01 08:00:00
++++ scripts/23_dsh_audit.py	2026-09-17 15:08:32
+@@ -0,0 +1,252 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""只读现状审计（DSH 任务 001 / 第 1 项）。
++
++**本脚本不做任何修复、不写任何结果产物**，只回答三个问题：
++
++1. 每个自由生成文件的 (term, condition) **真实键覆盖**是多少？缺哪些键？
++   （旧 HANDOFF 说 1.5B-instruct 只有 1300 条、14B-instruct 只有 300 条，
++    需要用**文件本身的键集合**核对，而不是行数，也不采信旧交接的数字。）
++2. literal-v2 产物与原始自由生成产物的 `gen` 字段是否**逐条一致**
++   （即重判分没有连带改动原始生成文本）？两者的 SHA-256 是否稳定？
++3. 数据集的候选集里有没有**跨术语重叠**（同一个中文候选挂在两个术语上、
++   以及两术语的候选首 token 相同）——这些单元的读数彼此不独立，
++   必须列入待人工审核，**本脚本不修改任何 gold**。
++
++用法：
++    .venv/bin/python scripts/23_dsh_audit.py                 # 全量审计
++    .venv/bin/python scripts/23_dsh_audit.py --json out.json # 另存 JSON
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import sys
++from collections import defaultdict
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT / "scripts"))
++
++from _evaluation import LABELS, EVALUATION_VERSION  # noqa: E402
++from _readout import first_token_id, resolve_model_path  # noqa: E402
++
++DATASET = ROOT / "data" / "processed" / "dataset.jsonl"
++ANALYSIS = ROOT / "results" / "analysis"
++REPAIR = ROOT / "results" / "repair_20260917"
++EXCLUDE = {"burst", "push", "flash", "skip", "tempo", "drop", "lock", "life"}
++DEFAULT_TAGS = ["freegen-05b", "freegen-05bi", "freegen-15b", "freegen-15bi",
++                "freegen-14b", "freegen-14bi"]
++# 这些产物的原始 design 不是 literal-v2；只作为历史行数参考，不与新口径混用。
++LEGACY_JUDGES = {"zh_cand", "en_cand", "other", "nonzh", "ambiguous", "empty", "unknown"}
++
++
++def sha256(path: Path) -> str:
++    h = hashlib.sha256()
++    with path.open("rb") as f:
++        for chunk in iter(lambda: f.read(1 << 20), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def read_jsonl(path: Path) -> list[dict]:
++    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
++
++
++def audit_freegen(tag: str, model_for_tokenizer: str | None = None) -> dict:
++    raw = ANALYSIS / f"freegen_{tag}.jsonl"
++    lit = REPAIR / f"freegen_{tag}.literal-v2.jsonl"
++    out: dict = {"tag": tag, "raw": str(raw.relative_to(ROOT)), "literal_v2": str(lit.relative_to(ROOT))}
++    if not raw.exists():
++        out["error"] = "原始自由生成产物不存在"
++        return out
++    rows = read_jsonl(raw)
++    keys = [(r["term"], r["condition"]) for r in rows]
++    out["exists"] = True
++    out["lines"] = len(rows)
++    out["unique_keys"] = len(set(keys))
++    out["duplicate_lines"] = len(keys) - len(set(keys))
++    conds = defaultdict(int)
++    for r in rows:
++        conds[r["condition"]] += 1
++    out["by_condition"] = dict(sorted(conds.items()))
++    out["sha256"] = sha256(raw)
++    judges = defaultdict(int)
++    for r in rows:
++        judges[r.get("judge")] += 1
++    out["judge_counts_raw"] = dict(sorted(judges.items(), key=lambda kv: str(kv[0])))
++    out["raw_judge_is_legacy_design"] = any(j in LEGACY_JUDGES for j in judges)
++
++    if lit.exists():
++        lrows = read_jsonl(lit)
++        lkeys = [(r["term"], r["condition"]) for r in lrows]
++        out["literal_v2_lines"] = len(lrows)
++        out["literal_v2_sha256"] = sha256(lit)
++        out["literal_v2_key_set_equals_raw"] = set(lkeys) == set(keys)
++        by_key = {(r["term"], r["condition"]): r for r in rows}
++        mismatch = [k for k in lkeys if k in by_key and lrows[lkeys.index(k)].get("gen") != by_key[k].get("gen")]
++        out["gen_text_mismatch_vs_raw"] = len(mismatch)
++        out["literal_v2_versions"] = sorted({r.get("evaluation_version") for r in lrows})
++        lj = defaultdict(int)
++        for r in lrows:
++            lj[r.get("literal_label")] += 1
++        out["literal_label_counts"] = dict(sorted(lj.items()))
++    else:
++        out["literal_v2_missing"] = True
++    return out
++
++
++def dataset_expected(tags: list[str]) -> dict:
++    ds = read_jsonl(DATASET)
++    all_keys = {(r["term"], r["condition"]) for r in ds}
++    no_excl = {k for k in all_keys if k[0] not in EXCLUDE}
++    conds = defaultdict(set)
++    for t, c in no_excl:
++        conds[t].add(c)
++    out = {
++        "dataset_units": len(ds),
++        "dataset_unique_keys": len(all_keys),
++        "dataset_sha256": sha256(DATASET),
++        "units_excluding_EXCLUDE_terms": len(no_excl),
++        "conditions": {c: len({k for k in all_keys if k[1] == c}) for c in sorted({k[1] for k in all_keys})},
++    }
++    cov = {}
++    per_tag_missing = {}
++    union = set()
++    for tag in tags:
++        p = ANALYSIS / f"freegen_{tag}.jsonl"
++        if not p.exists():
++            per_tag_missing[tag] = {"missing_file": True, "missing_keys": sorted(no_excl)}
++            continue
++        rows = read_jsonl(p)
++        have = {(r["term"], r["condition"]) for r in rows}
++        union |= have
++        missing = sorted(no_excl - have)
++        extra = sorted(have - all_keys)
++        cov[tag] = {
++            "lines": len(rows), "unique_keys": len(have),
++            "missing": len(missing), "extra_keys_not_in_dataset": len(extra),
++            "missing_keys": [{"term": t, "condition": c} for t, c in missing],
++            "extra_keys": [{"term": t, "condition": c} for t, c in extra],
++        }
++    out["coverage"] = cov
++    out["missing_file_tags"] = per_tag_missing
++    out["union_covered"] = len(union & no_excl)
++    out["union_missing"] = len(no_excl - union)
++    out["union_missing_keys"] = [{"term": t, "condition": c} for t, c in sorted(no_excl - union)]
++    return out
++
++
++def candidate_overlap(model_path: str | None) -> dict:
++    """数据集层面的候选重叠体检（不动 gold，只列清单）。"""
++    ds = read_jsonl(DATASET)
++    seen: dict[tuple[str, str, str], int] = defaultdict(int)
++    for r in ds:
++        seen[(r["term"], r["cand_everyday"], r["cand_gaming"])] += 1
++    by_gaming = defaultdict(list)
++    by_everyday = defaultdict(list)
++    for (t, e, g) in seen:
++        by_gaming[g].append((t, e))
++        by_everyday[e].append((t, g))
++    same_gaming = {g: sorted(v) for g, v in by_gaming.items() if len(v) > 1}
++    everyday_collides_other_gaming = {
++        e: sorted(v) for e, v in by_everyday.items()
++        if len(v) > 1 or any(g == e for _, g in v)
++    }
++    res = {
++        "shared_gaming_candidate": same_gaming,
++        "shared_everyday_candidate": everyday_collides_other_gaming,
++    }
++    if model_path and Path(model_path).exists():
++        from transformers import AutoTokenizer
++        tok = AutoTokenizer.from_pretrained(resolve_model_path(model_path), local_files_only=True)
++        first = {}
++        for (t, e, g) in sorted(seen):
++            ei, _ = first_token_id(tok, e)
++            gi, _ = first_token_id(tok, g)
++            first[t] = {"cand_everyday": e, "cand_gaming": g,
++                        "first_everyday": ei, "first_gaming": gi}
++        # 跨术语：A 的日常首 token == B 的游戏首 token → 两边读数不独立
++        gfirst = defaultdict(list)
++        efirst = defaultdict(list)
++        for t, v in first.items():
++            gfirst[v["first_gaming"]].append(t)
++            efirst[v["first_everyday"]].append(t)
++        cross = []
++        for tokid, terms_g in sorted(gfirst.items(), key=lambda kv: str(kv[0])):
++            terms_e = efirst.get(tokid, [])
++            if terms_e and terms_g:
++                cross.append({"first_token_id": tokid,
++                              "as_gaming_candidate_of": sorted(terms_g),
++                              "as_everyday_candidate_of": sorted(terms_e),
++                              "decoded": tok.decode([tokid]) if tokid is not None else None})
++        res["cross_term_same_first_token"] = cross
++        res["tokenizer"] = str(resolve_model_path(model_path))
++        res["per_term_first_token"] = first
++    return res
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--tags", nargs="*", default=DEFAULT_TAGS)
++    ap.add_argument("--tokenizer-model", default=str(ROOT / "models" / "Qwen2.5-0.5B"),
++                    help="用于首 token 体检的本地分词器（默认 0.5B，禁下载）")
++    ap.add_argument("--json", default="")
++    args = ap.parse_args()
++
++    report = {
++        "audit_version": "dsh001-audit-v1",
++        "evaluation_version": EVALUATION_VERSION,
++        "labels": LABELS,
++        "freegen": [audit_freegen(t) for t in args.tags],
++        "dataset": dataset_expected(args.tags),
++        "candidates": candidate_overlap(args.tokenizer_model),
++    }
++
++    print("=" * 78)
++    print("1) 自由生成键覆盖（以文件内 (term, condition) 键集合为准，不看行数）")
++    print("=" * 78)
++    for f in report["freegen"]:
++        if f.get("error"):
++            print(f"  {f['tag']:<14} ❌ {f['error']}")
++            continue
++        print(f"  {f['tag']:<14} 行={f['lines']:<5} 唯一键={f['unique_keys']:<5} "
++              f"重复行={f['duplicate_lines']} literal-v2={'有' if f.get('literal_v2_lines') else '无'}"
++              f" 原始judge为旧设计={f['raw_judge_is_legacy_design']}")
++        if f.get("literal_v2_lines"):
++            print(f"       literal-v2 行={f['literal_v2_lines']} 键集与原始一致={f['literal_v2_key_set_equals_raw']} "
++                  f"gen 文本不一致={f['gen_text_mismatch_vs_raw']} 版本={f['literal_v2_versions']}")
++            print(f"       标签分布={f['literal_label_counts']}")
++    print(f"\n  数据集：单元={report['dataset']['dataset_units']} "
++          f"唯一键={report['dataset']['dataset_unique_keys']} "
++          f"非排除术语单元={report['dataset']['units_excluding_EXCLUDE_terms']}")
++    print(f"  数据集合集缺失键={report['dataset']['union_missing']}")
++
++    for tag, c in report["dataset"]["coverage"].items():
++        mark = "✅" if c["missing"] == 0 else "🟡"
++        print(f"  {mark} {tag:<14} 缺失键={c['missing']:<5} 多余键={c['extra_keys_not_in_dataset']}")
++        if c["missing"] and c["missing"] <= 12:
++            print(f"       缺：{[(m['term'], m['condition']) for m in c['missing_keys']]}")
++
++    print("\n" + "=" * 78)
++    print("2) 候选重叠（不动 gold，仅列待人工审核）")
++    print("=" * 78)
++    for g, lst in report["candidates"]["shared_gaming_candidate"].items():
++        print(f"  同一游戏候选 {g!r} 挂在：{lst}")
++    for e, lst in report["candidates"]["shared_everyday_candidate"].items():
++        print(f"  同一日常候选 {e!r} 挂在：{lst}")
++    cross = report["candidates"].get("cross_term_same_first_token", [])
++    print(f"  跨术语首 token 相同：{len(cross)} 组")
++    for c in cross:
++        print(f"    首token={c['decoded']!r}（{c['first_token_id']}）："
++              f"作为游戏候选={c['as_gaming_candidate_of']} 作为日常候选={c['as_everyday_candidate_of']}")
++
++    if args.json:
++        Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
++        print(f"\n写出 {args.json}")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/24_dsh_make_smoke_dataset.py scripts/24_dsh_make_smoke_dataset.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/24_dsh_make_smoke_dataset.py	1970-01-01 08:00:00
++++ scripts/24_dsh_make_smoke_dataset.py	2026-09-17 15:10:28
+@@ -0,0 +1,39 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""从冻结数据集里抽一小批记录做烟测输入（只读原数据，不改写）。
++
++用法：
++    .venv/bin/python scripts/24_dsh_make_smoke_dataset.py \
++        --terms ace anchor bomb tank --out results/repair_20260917/dsh001/smoke/dataset_smoke.jsonl
++"""
++from __future__ import annotations
++
++import argparse
++import json
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++SRC = ROOT / "data" / "processed" / "dataset.jsonl"
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--terms", nargs="+", required=True)
++    ap.add_argument("--out", required=True)
++    args = ap.parse_args()
++
++    rows = [json.loads(l) for l in SRC.read_text(encoding="utf-8").splitlines() if l.strip()]
++    want = set(args.terms)
++    picked = [r for r in rows if r["term"] in want]
++    missing = want - {r["term"] for r in picked}
++    if missing:
++        raise ValueError(f"数据集中找不到这些术语：{sorted(missing)}")
++    out = Path(args.out)
++    out.parent.mkdir(parents=True, exist_ok=True)
++    out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in picked), encoding="utf-8")
++    print(f"写出 {out}（{len(picked)} 条，术语={sorted({r['term'] for r in picked})}）")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/25_dsh_compare_extract.py scripts/25_dsh_compare_extract.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/25_dsh_compare_extract.py	1970-01-01 08:00:00
++++ scripts/25_dsh_compare_extract.py	2026-09-17 15:25:38
+@@ -0,0 +1,223 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""比较两个提取产物是否在**同设置**下给出同一读数（DSH 001 证据脚本）。
++
++用于回答两件事：
++1. `02_extract_hf.py` 与 `02_extract_big.py` 的结果差异有多大
++   （两者实现不同：前者 output_hidden_states，后者逐层 hook + 只取两个位置）；
++2. 产物字段是否自我一致（`term_end` 是否落在 prompt 内、
++   `readout_pos` 是否等于 `prompt_len - 1`、末层 lens 误差是否有限）。
++
++⚠️ **DSH 002 修正**：上一版无论差多大都返回 0，报告里还写死了
++`"key_set_equal": True`，等于"只打印 PASS"。现在：
++
++- `key_set_equal` 由**实际比较**得出；
++- `--strict` 打开硬门禁：数值字段最大绝对差超过 `--atol`、键集不同、
++  自我一致性检查不过（`term_end` 越界 / `readout_pos` 不是末位 /
++  `lens_error` 缺失或不有限 / 仍写 `term_pos` 字段）→ **退出码 1**；
++- 键集不同在所有模式下都直接 `raise`（这是"两个产物不可比"，不是"差异大"）。
++
++用法：
++    .venv/bin/python scripts/25_dsh_compare_extract.py \\
++        --a results/baseline/dsh001_smoke_hf.jsonl \\
++        --b results/baseline/dsh001_smoke_big.jsonl \\
++        --json results/repair_20260917/dsh001/evidence/hf_vs_big.json
++    # 加 --strict 时，任何一项不过 → 非零退出
++"""
++from __future__ import annotations
++
++import argparse
++import json
++import math
++from pathlib import Path
++
++NUM_FIELDS = ("margin_readout", "margin_term", "margin_first_soft", "margin_seq_norm",
++              "readout_pos", "term_start", "term_end", "prompt_len")
++BOOL_FIELDS = ("decode_top1_is_everyday", "decode_top1_is_gaming", "prefix_ok_both")
++# 允许"某个产物本来就不写这个字段"（例如 instruct 产物没有 margin_first_soft）。
++# 但**两边都写了**的字段必须逐条比得上。
++OPTIONAL_NUM_FIELDS = {"margin_first_soft", "margin_seq_norm"}
++# 这些字段是"位置/长度"，必须是整数且逐条完全相等，不该有浮点容差。
++EXACT_NUM_FIELDS = {"readout_pos", "term_start", "term_end", "prompt_len"}
++
++
++def read(path: Path) -> dict[tuple[str, str], dict]:
++    rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
++    keyed = {}
++    for r in rows:
++        key = (r["term"], r["condition"])
++        if key in keyed:
++            raise ValueError(f"{path.name} 有重复键 {key}")
++        keyed[key] = r
++    return keyed
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--a", required=True, help="基准产物（如 02_extract_hf）")
++    ap.add_argument("--b", required=True, help="对照产物（如 02_extract_big）")
++    ap.add_argument("--json", default="")
++    ap.add_argument("--label-a", default="")
++    ap.add_argument("--label-b", default="")
++    ap.add_argument("--strict", action="store_true",
++                    help="把差异变成门禁：超容差/自洽性不过 → 退出码 1")
++    ap.add_argument("--atol", type=float, default=1e-3, help="数值字段允许的最大绝对差")
++    ap.add_argument("--layer-atol", type=float, default=1e-3, help="margin_by_layer 允许的最大绝对差")
++    args = ap.parse_args()
++
++    pa, pb = Path(args.a), Path(args.b)
++    a, b = read(pa), read(pb)
++    la = args.label_a or pa.stem
++    lb = args.label_b or pb.stem
++    if set(a) != set(b):
++        raise ValueError(f"键集不同：仅 A 有 {sorted(set(a)-set(b))[:5]}，仅 B 有 {sorted(set(b)-set(a))[:5]}")
++
++    problems: list[str] = []
++    report = {"a": str(pa), "b": str(pb), "label_a": la, "label_b": lb,
++              "n_units": len(a), "key_set_equal": set(a) == set(b), "atol": args.atol,
++              "layer_atol": args.layer_atol, "strict": args.strict,
++              "num_fields": {}, "bool_fields": {}, "decode_top1_diff": [],
++              "margin_by_layer_max_abs_diff": None, "self_consistency": {},
++              "problems": problems}
++
++    print(f"== 同设置产物对比 ==\n  A = {la}（{pa.name}）\n  B = {lb}（{pb.name}）\n"
++          f"  单元={len(a)}  键集一致={'是' if report['key_set_equal'] else '否'}")
++    print(f"\n{'字段':<22}{'A 非空':>8}{'B 非空':>8}{'最大绝对差':>14}{'完全一致':>10}")
++    for f in NUM_FIELDS:
++        va = [r.get(f) for r in a.values()]
++        vb = [r.get(f) for r in b.values()]
++        both = [(x, y) for x, y in zip(va, vb) if isinstance(x, (int, float)) and isinstance(y, (int, float))]
++        diffs = [abs(x - y) for x, y in both]
++        mx = max(diffs) if diffs else None
++        exact = sum(1 for x, y in both if x == y)
++        a_nonnull, b_nonnull = sum(v is not None for v in va), sum(v is not None for v in vb)
++        report["num_fields"][f] = {"a_nonnull": a_nonnull, "b_nonnull": b_nonnull,
++                                   "n_compared": len(both), "max_abs_diff": mx, "exact_equal": exact}
++        print(f"{f:<22}{a_nonnull:>8}{b_nonnull:>8}"
++              f"{(f'{mx:.3e}' if mx is not None else '—'):>14}{exact:>7}/{len(both)}")
++        # 门禁 1：两边都写了这个字段，就必须逐条比得上
++        if a_nonnull and b_nonnull:
++            if len(both) != len(a):
++                problems.append(f"{f}: 可比条数 {len(both)} != 单元数 {len(a)}")
++            elif mx is not None and mx > (1e-12 if f in EXACT_NUM_FIELDS else args.atol):
++                problems.append(f"{f}: 最大绝对差 {mx:.3e} 超过容差")
++        elif a_nonnull or b_nonnull:
++            # 只有一侧有值：不是"通过"，而是"这一侧根本没写这个字段"。如实记为缺口。
++            only = la if a_nonnull else lb
++            problems.append(f"{f}: 只有 {only} 写了（A={a_nonnull} B={b_nonnull}），"
++                            f"另一侧整列为空，无法对拍")
++        else:
++            report["num_fields"][f]["both_absent"] = True
++
++    for f in BOOL_FIELDS:
++        agree = sum(1 for k in a if bool(a[k].get(f)) == bool(b[k].get(f)))
++        report["bool_fields"][f] = {"agree": agree, "n": len(a)}
++        print(f"{f:<22}{'':>16}{'':>14}{agree:>7}/{len(a)}")
++        if agree != len(a):
++            problems.append(f"{f}: 只有 {agree}/{len(a)} 一致")
++
++    top1_bad = [k for k in a if a[k].get("decode_top1") != b[k].get("decode_top1")]
++    report["decode_top1_diff"] = [{"term": t, "condition": c,
++                                   "a": a[(t, c)].get("decode_top1"), "b": b[(t, c)].get("decode_top1")}
++                                  for t, c in top1_bad]
++    print(f"\n  decode_top1 不同：{len(top1_bad)}/{len(a)}  {report['decode_top1_diff'][:5]}")
++    if top1_bad:
++        problems.append(f"decode_top1: {len(top1_bad)} 条不同")
++
++    layer_diffs = []
++    layer_len_mismatch = 0
++    layers_extra_a: set = set()
++    layers_extra_b: set = set()
++    for k in a:
++        ma, mb = a[k].get("margin_by_layer") or [], b[k].get("margin_by_layer") or []
++        la_, lb_ = a[k].get("lens_layers") or [], b[k].get("lens_layers") or []
++        if len(ma) != len(mb) or len(la_) != len(lb_):
++            # 两个提取器的**层采样策略**本来就不同（`02_extract_hf` 每层都算，
++            # `02_extract_big` 默认每 2 层 + 末层，为省内存）。这不是错误，
++            # 但必须只比较**共同层**，不能拿长度不同当"通过"。
++            layer_len_mismatch += 1
++            common_layers = sorted(set(la_) & set(lb_))
++            layers_extra_a |= set(la_) - set(lb_)
++            layers_extra_b |= set(lb_) - set(la_)
++            idx_a = {L: i for i, L in enumerate(la_)}
++            idx_b = {L: i for i, L in enumerate(lb_)}
++            pairs = [(ma[idx_a[L]], mb[idx_b[L]]) for L in common_layers
++                     if idx_a[L] < len(ma) and idx_b[L] < len(mb)]
++        else:
++            pairs = list(zip(ma, mb))
++        for x, y in pairs:
++            if isinstance(x, (int, float)) and isinstance(y, (int, float)) and math.isfinite(x) and math.isfinite(y):
++                layer_diffs.append(abs(x - y))
++    report["margin_by_layer_max_abs_diff"] = max(layer_diffs) if layer_diffs else None
++    report["margin_by_layer_n_compared"] = len(layer_diffs)
++    report["margin_by_layer_len_mismatch_units"] = layer_len_mismatch
++    report["margin_by_layer_only_in_a"] = sorted(layers_extra_a)
++    report["margin_by_layer_only_in_b"] = sorted(layers_extra_b)
++    print(f"  margin_by_layer 最大绝对差：{report['margin_by_layer_max_abs_diff']}"
++          f"（比较 {len(layer_diffs)} 个数）")
++    if layer_len_mismatch:
++        print(f"    注意：{layer_len_mismatch} 个单元的两侧层数不同（层采样策略不同），"
++              f"已只比较共同层；仅 A 有 {report['margin_by_layer_only_in_a']}，"
++              f"仅 B 有 {report['margin_by_layer_only_in_b']}")
++        if not layer_diffs:
++            problems.append("margin_by_layer: 两侧没有任何共同层，无法对拍")
++    if report["margin_by_layer_max_abs_diff"] is not None \
++            and report["margin_by_layer_max_abs_diff"] > args.layer_atol:
++        problems.append(f"margin_by_layer: 最大绝对差 {report['margin_by_layer_max_abs_diff']:.3e} 超过容差")
++
++    print("\n== 产物自我一致性 ==")
++    for key, rows in ((la, a), (lb, b)):
++        bad_term = [t for t, r in rows.items()
++                    if r.get("term_end") is not None and not (0 <= r["term_end"] < r.get("prompt_len", 0))]
++        bad_readout = [t for t, r in rows.items()
++                       if r.get("readout_pos") is not None and r.get("prompt_len") is not None
++                       and r["readout_pos"] != r["prompt_len"] - 1]
++        errs = [r.get("lens_error") for r in rows.values() if isinstance(r.get("lens_error"), (int, float))]
++        nonfinite = [t for t, r in rows.items()
++                     if isinstance(r.get("lens_error"), (int, float)) and not math.isfinite(r["lens_error"])]
++        has_term_pos = any("term_pos" in r for r in rows.values())
++        report["self_consistency"][key] = {
++            "term_end_out_of_range": len(bad_term),
++            "readout_pos_not_last": len(bad_readout),
++            "lens_error_max": max(errs) if errs else None,
++            "lens_error_n": len(errs),
++            "lens_error_nonfinite": len(nonfinite),
++            "has_term_pos_field": has_term_pos,
++        }
++        sc = report["self_consistency"][key]
++        print(f"  {key}: term_end 越界={sc['term_end_out_of_range']} "
++              f"readout_pos≠末位={sc['readout_pos_not_last']} "
++              f"lens_error max={sc['lens_error_max']} (n={sc['lens_error_n']}) "
++              f"含 term_pos 字段={'是' if sc['has_term_pos_field'] else '否'}")
++        if sc["term_end_out_of_range"]:
++            problems.append(f"{key}: term_end 越界 {sc['term_end_out_of_range']} 条")
++        if sc["readout_pos_not_last"]:
++            problems.append(f"{key}: readout_pos 不是末位 {sc['readout_pos_not_last']} 条")
++        if not sc["lens_error_n"]:
++            problems.append(f"{key}: 没有逐单元 lens_error（末层重建未自校验）")
++        if sc["lens_error_nonfinite"]:
++            problems.append(f"{key}: lens_error 非有限 {sc['lens_error_nonfinite']} 条")
++        if sc["has_term_pos_field"]:
++            problems.append(f"{key}: 仍在写已废弃的 term_pos 字段")
++
++    report["problems_count"] = len(problems)
++    if args.json:
++        Path(args.json).parent.mkdir(parents=True, exist_ok=True)
++        Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
++        print(f"\n写出 {args.json}")
++
++    if problems:
++        print(f"\n== 发现 {len(problems)} 个问题 ==")
++        for p in problems:
++            print(f"  ❌ {p}")
++        if args.strict:
++            print("STRICT 模式：退出码 1")
++            return 1
++        print("（未加 --strict，仅报告；加 --strict 会让这一轮以非零码失败）")
++    else:
++        print("\n✅ 所有比较与自洽性检查通过")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/26_dsh_smoke_verify.py scripts/26_dsh_smoke_verify.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/26_dsh_smoke_verify.py	1970-01-01 08:00:00
++++ scripts/26_dsh_smoke_verify.py	2026-09-17 15:26:09
+@@ -0,0 +1,210 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""把 DSH 001/002 的烟测证据压成一份可核对的小结（只读产物，不跑模型）。
++
++输出：`results/repair_20260917/dsh002/evidence/verify_summary.json` + 终端表。
++
++⚠️ **DSH 002 修正**：上一版不管检查结果如何都返回 0（"只打印 PASS"）。
++现在每一项都落到一个**布尔断言**上；`--strict`（默认开启）时，
++任何一项不成立 → **退出码 1**。要"只看看"可以显式加 `--no-strict`。
++
++用法：
++    .venv/bin/python scripts/26_dsh_smoke_verify.py            # 严格模式，失败非零退出
++    .venv/bin/python scripts/26_dsh_smoke_verify.py --no-strict  # 只报告，不因断言失败退出
++"""
++from __future__ import annotations
++
++import argparse
++import json
++import math
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT / "scripts"))
++
++from _evaluation import LABELS  # noqa: E402
++
++D001 = ROOT / "results" / "repair_20260917" / "dsh001"
++D002 = ROOT / "results" / "repair_20260917" / "dsh002"
++ART = D001 / "artifacts"
++EVID = D002 / "evidence"
++D001_EVID = D001 / "evidence"
++
++CONTROLS = ("term_src", "term_rand_delta", "term_donor_delta")
++DISPERSION_TOL = 1e-3          # 控制向量位移长度的允许相对极差
++LENS_TOL = {"float32": 1e-3, "bfloat16": 0.3}   # 与 _lens.check_lens_logits 同一口径
++
++
++def read_rows(p: Path) -> list[dict]:
++    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
++
++
++def patching_check() -> dict:
++    rows = read_rows(ART / "dsh001_smoke_patch.jsonl")
++    self_rows = [r for r in rows if r["mode"] == "term_self"]
++    by = {}
++    for r in rows:
++        by.setdefault((r["term"], r["layer"]), {})[r["mode"]] = r
++    spreads = []
++    for (t, L), m in sorted(by.items()):
++        if all(k in m for k in CONTROLS):
++            d = [m[k]["interv_dist"] for k in CONTROLS]
++            spreads.append({"term": t, "layer": L, "distances": d,
++                            "abs_spread": max(d) - min(d),
++                            "rel_spread": (max(d) - min(d)) / max(1e-12, max(d))})
++    layers = sorted({r["layer"] for r in rows})
++    last = [r for r in rows if r["layer"] == layers[-1]]
++    other = [r for r in rows if r["layer"] != layers[-1]]
++    worst = max(s["rel_spread"] for s in spreads) if spreads else float("inf")
++    checks = {
++        "rows_positive": len(rows) > 0,
++        "has_self_mode": len(self_rows) > 0,
++        "self_patch_shift_near_zero": max(abs(r["shift"]) for r in self_rows) < 1e-6,
++        "self_patch_margin_near_zero": max(abs(r["margin"] - r["base_margin"]) for r in self_rows) < 1e-6,
++        "displacement_matched_within_tol": bool(spreads) and worst <= DISPERSION_TOL,
++        "last_layer_usable_false_all": all(r["usable_layer"] is False for r in last),
++        "other_layers_usable_true_all": all(r["usable_layer"] is True for r in other),
++    }
++    return {
++        "rows": len(rows),
++        "terms": sorted({r["term"] for r in rows}),
++        "layers": layers,
++        "modes": sorted({r["mode"] for r in rows}),
++        "self_patch_max_abs_shift": max(abs(r["shift"]) for r in self_rows),
++        "self_patch_max_abs_margin_delta": max(abs(r["margin"] - r["base_margin"]) for r in self_rows),
++        "displacement_matched": spreads,
++        "displacement_worst_rel_spread": worst,
++        "displacement_tolerance": DISPERSION_TOL,
++        "last_layer_usable_false": all(r["usable_layer"] is False for r in last),
++        "last_layer_n": len(last),
++        "last_layer": layers[-1],
++        "other_layer_usable_true": sum(1 for r in other if r["usable_layer"] is True),
++        "other_layer_n": len(other),
++        "checks": checks,
++    }
++
++
++def wordlevel_check() -> dict:
++    p = ART / "wordlevel" / "wordlevel_dsh001_smoke_wordlevel.jsonl"
++    rows = read_rows(p)
++    label_set = set(LABELS)
++    checks = {
++        "rows_positive": len(rows) > 0,
++        "literal_label_field_present": all("literal_label" in r for r in rows),
++        "labels_within_vocabulary": all(r["literal_label"] in label_set for r in rows),
++        "gen_pick_equals_literal_label": all(r["gen_pick"] == r["literal_label"] for r in rows),
++        "gen_hits_gaming_consistent": all(
++            r["gen_hits_gaming"] == (r["literal_label"] == "exact_gaming_candidate") for r in rows),
++        "gen_hits_everyday_consistent": all(
++            r["gen_hits_everyday"] == (r["literal_label"] == "exact_everyday_candidate") for r in rows),
++        "semantic_verdict_all_not_reviewed": all(
++            r.get("semantic_verdict") == "not_reviewed" for r in rows),
++    }
++    return {"rows": len(rows),
++            "labels": {lab: sum(1 for r in rows if r["literal_label"] == lab) for lab in sorted(label_set)},
++            "checks": checks}
++
++
++def compare_check(name: str, path: Path) -> dict:
++    """把 25 号脚本的产物当**断言来源**：报告里的 problems_count 必须为 0。"""
++    c = json.loads(path.read_text(encoding="utf-8"))
++    checks = {
++        "report_exists": True,
++        "key_set_equal": c.get("key_set_equal") is True,
++        "no_problems": c.get("problems_count", 1) == 0,
++        "margin_readout_zero_diff": (c["num_fields"]["margin_readout"]["max_abs_diff"] in (0, 0.0)),
++        "term_end_zero_diff": (c["num_fields"]["term_end"]["max_abs_diff"] in (0, 0.0)),
++        "lens_error_present_both": all(
++            s["lens_error_n"] > 0 for s in c["self_consistency"].values()),
++        "no_legacy_term_pos": all(
++            s["has_term_pos_field"] is False for s in c["self_consistency"].values()),
++        "no_readout_pos_drift": all(
++            s["readout_pos_not_last"] == 0 for s in c["self_consistency"].values()),
++    }
++    return {"label": name, "path": str(path.relative_to(ROOT)),
++            "n_units": c["n_units"], "problems": c.get("problems", []),
++            "worst_lens_error": max((s["lens_error_max"] or 0) for s in c["self_consistency"].values()),
++            "checks": checks}
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--json", default=str(EVID / "verify_summary.json"))
++    ap.add_argument("--no-strict", action="store_true", help="只报告，不因断言失败退出非零")
++    args = ap.parse_args()
++    strict = not args.no_strict
++
++    report = {
++        "task": "DSH-002 item 8: smoke evidence with real assertions (not print-only PASS)",
++        "patching": patching_check(),
++        "wordlevel_generate": wordlevel_check(),
++        "extract_compare": {
++            # DSH 002 重跑：`02_extract_hf` 现在也写 lens_layers 与逐单元 lens_error，
++            # 所以这一对是**同设置、同字段**的严格对拍（DSH 001 的 base 对拍缺 lens_layers，
++            # 曲线无法按层号对齐，已由本对取代；旧报告留在 dsh001/evidence/ 作历史）。
++            "base_dsh002": compare_check("dsh002b_smoke_hf_vs_big",
++                                         EVID / "base_hf_vs_big_strict.json"),
++            # DSH 002 重跑的新产物（instruct 提取器现在逐单元写 lens_error）
++            "instruct_dsh002": compare_check("dsh002_smoke_15bi_vs_big",
++                                             EVID / "instruct_hf_vs_big_strict.json"),
++        },
++        "audit": json.loads((D001_EVID / "audit_coverage.json").read_text(encoding="utf-8"))["dataset"],
++    }
++
++    failed: list[str] = []
++    for section in ("patching", "wordlevel_generate"):
++        for k, ok in report[section]["checks"].items():
++            if not ok:
++                failed.append(f"{section}.{k}")
++    for name, c in report["extract_compare"].items():
++        for k, ok in c["checks"].items():
++            if not ok:
++                failed.append(f"extract_compare[{name}].{k}")
++    report["failed_checks"] = failed
++    report["strict"] = strict
++    Path(args.json).parent.mkdir(parents=True, exist_ok=True)
++    Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
++
++    pt = report["patching"]
++    print("== patching 控制与末层 ==")
++    print(f"  行={pt['rows']} 术语={pt['terms']} 层={pt['layers']} 模式={pt['modes']}")
++    print(f"  self patch：max|shift|={pt['self_patch_max_abs_shift']:.6g} "
++          f"max|margin−base|={pt['self_patch_max_abs_margin_delta']:.6g}")
++    print(f"  位移匹配：最大相对极差={pt['displacement_worst_rel_spread']:.3e}"
++          f"（容差 {pt['displacement_tolerance']:.0e}，{len(pt['displacement_matched'])} 个 term×layer）")
++    print(f"  末层 L={pt['last_layer']} usable_layer 全为 False：{pt['last_layer_usable_false']}"
++          f"（n={pt['last_layer_n']}）；其余层 usable=True：{pt['other_layer_usable_true']}/{pt['other_layer_n']}")
++
++    wl = report["wordlevel_generate"]
++    print("\n== wordlevel --generate 判定 ==")
++    print(f"  行={wl['rows']} literal_label 齐备={wl['checks']['literal_label_field_present']} "
++          f"取值合法={wl['checks']['labels_within_vocabulary']}")
++    print(f"  gen_pick==literal_label：{wl['checks']['gen_pick_equals_literal_label']}；"
++          f"hits 字段与标签一致：gaming={wl['checks']['gen_hits_gaming_consistent']} "
++          f"everyday={wl['checks']['gen_hits_everyday_consistent']}")
++    print(f"  semantic_verdict 全为 not_reviewed：{wl['checks']['semantic_verdict_all_not_reviewed']}")
++    print(f"  标签分布={wl['labels']}")
++
++    print("\n== HF vs big 同设置对比（0 差值 = 两条实现给同一读数）==")
++    for name, c in report["extract_compare"].items():
++        print(f"  {name:<18} 单元={c['n_units']} 键集一致={c['checks']['key_set_equal']} "
++              f"问题数={len(c['problems'])} worst lens_error={c['worst_lens_error']:.3e}")
++    print("\n== 覆盖（任务 1）==")
++    ds = report["audit"]
++    print(f"  数据集合集缺失键={ds['union_missing']}；14bi 缺失={ds['coverage']['freegen-14bi']['missing']}")
++    print(f"\n写出 {args.json}")
++
++    if failed:
++        print(f"\n❌ 断言失败 {len(failed)} 项：{failed}")
++        if strict:
++            print("STRICT：退出码 1")
++            return 1
++        print("（--no-strict：仅报告）")
++    else:
++        print("\n✅ 全部断言通过（None of these are semantic conclusions）")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/27_dsh_make_missing_dataset.py scripts/27_dsh_make_missing_dataset.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/27_dsh_make_missing_dataset.py	1970-01-01 08:00:00
++++ scripts/27_dsh_make_missing_dataset.py	2026-09-17 15:18:38
+@@ -0,0 +1,214 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""DSH 002 / 第 1 项：为"只缺的那部分单元"冻结一份新输入（**只准备，不跑模型**）。
++
++## 为什么需要这个脚本
++
++旧交接（`HANDOFF.md` 14:50 版）写着"`freegen-14bi` 会自动断点续跑，还差 1353 条"。
++这句话**不成立**，有两个独立原因：
++
++1. `results/analysis/freegen_freegen-14bi.jsonl` 是**历史产物，没有 `.run.json` 指纹**；
++   `_run_guard.prepare_run` 的规则是"输出已存在但没有指纹 → 直接拒绝"，不会静默追加
++   （见 `scripts/_run_guard.py:70-71`）。
++2. 即使有指纹，**同一 tag 续跑也会把新结果混进老文件**，而老文件里的 300 行来自
++   未验证的历史运行（换了脚本/参数/版本都不留痕）。本轮纪律是"新旧分开"。
++
++正确做法：**新 tag + 只含缺失单元的新数据集**。本脚本把这件事做成可复核的一步：
++
++- 读冻结数据集 `data/processed/dataset.jsonl`（**只读，不改写**）；
++- 读历史 `freegen-14bi` 产物，取出它**已有**的 `(term, condition)` 键；
++- 差集 = 缺失单元，写成新的冻结输入文件（记录逐字节来自原数据集）；
++- 同时写出证据 JSON：源数据/旧结果 SHA-256、排除项、唯一键集合、
++  互斥（missing ∩ present = ∅）、并集（missing ∪ present = 应有全集的检查）。
++
++## 不做什么
++
++- **不跑 14B**、不加载任何模型、不合并、不写回 `results/analysis/freegen_*.jsonl`；
++- 不生成假结果、不复制老行来"补数"；产物只有输入文件 + 证据。
++
++## 用法
++
++    .venv/bin/python scripts/27_dsh_make_missing_dataset.py \\
++        --tag freegen-14bi-missing1353-v1 \\
++        --out-dir results/repair_20260917/dsh002/frozen \\
++        --json results/repair_20260917/dsh002/evidence/missing_dataset_report.json
++
++产物：
++    <out-dir>/dataset_freegen-14bi-missing1353-v1.jsonl   新输入（缺失单元）
++    <out-dir>/dataset_freegen-14bi-missing1353-v1.meta.json 输入自身指纹
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import sys
++from collections import Counter
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT / "scripts"))
++
++DATASET = ROOT / "data" / "processed" / "dataset.jsonl"
++EXCLUDE = {"burst", "push", "flash", "skip", "tempo", "drop", "lock", "life"}
++KEY_FIELDS = ("term", "condition")
++# 记录级指纹里必须钉住的字段：输入文本、两个候选、以及分析要用的分层字段。
++# 少钉一个，改数据集就可能悄悄改变运行含义。
++IDENTITY_FIELDS = ("term", "condition", "prompt", "cand_everyday", "cand_gaming",
++                   "shift_type", "genre", "zh_first_char_distinct")
++
++
++def sha256_file(path: Path) -> str:
++    h = hashlib.sha256()
++    with path.open("rb") as f:
++        for chunk in iter(lambda: f.read(1 << 20), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def read_jsonl(path: Path) -> list[dict]:
++    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
++
++
++def key_of(rec: dict) -> tuple:
++    return tuple(rec[f] for f in KEY_FIELDS)
++
++
++def keyset_digest(keys) -> str:
++    """键集合的稳定指纹：排序后逐键 join，给"缺的到底是哪一批"留一个可核对的值。"""
++    payload = "\n".join(f"{t}\t{c}" for t, c in sorted(keys))
++    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--tag", required=True, help="新 tag（会出现在数据集文件名里，必须与运行 tag 一致）")
++    ap.add_argument("--old-result", default=str(ROOT / "results/analysis/freegen_freegen-14bi.jsonl"),
++                    help="历史产物（只读，用来取已有键）")
++    ap.add_argument("--dataset", default=str(DATASET))
++    ap.add_argument("--out-dir", required=True)
++    ap.add_argument("--json", required=True)
++    args = ap.parse_args()
++
++    dataset_path, old_path = Path(args.dataset), Path(args.old_result)
++    out_dir, json_path = Path(args.out_dir), Path(args.json)
++    out_dir.mkdir(parents=True, exist_ok=True)
++    json_path.parent.mkdir(parents=True, exist_ok=True)
++
++    records = read_jsonl(dataset_path)
++    all_keys = [key_of(r) for r in records]
++    if len(all_keys) != len(set(all_keys)):
++        raise ValueError("数据集含重复 (term, condition) 键，拒绝冻结输入。")
++    expected = {k for k in all_keys if k[0] not in EXCLUDE}
++
++    old_rows = read_jsonl(old_path)
++    old_keys_raw = [key_of(r) for r in old_rows]
++    if len(old_keys_raw) != len(set(old_keys_raw)):
++        raise ValueError(f"历史产物含重复键：{old_path}")
++    old_keys = set(old_keys_raw)
++    unknown = old_keys - set(all_keys)
++    if unknown:
++        raise ValueError(f"历史产物含数据集里不存在的键：{sorted(unknown)[:5]}")
++
++    missing = sorted(expected - old_keys)
++    if not missing:
++        raise ValueError("没有缺失单元：该产物已覆盖全部应有键，不需要新数据集。")
++
++    by_key = {key_of(r): r for r in records}
++    frozen = [by_key[k] for k in missing]
++    # 互斥 / 并集 / 唯一性检查——这三条是"这份输入正好等于缺口"的全部内容。
++    checks = {
++        "frozen_unique_keys": len(set(key_of(r) for r in frozen)) == len(frozen),
++        "mutually_exclusive_with_old": not (set(key_of(r) for r in frozen) & old_keys),
++        "union_equals_expected": (set(key_of(r) for r in frozen) | old_keys) == expected,
++        "old_is_subset_of_expected": old_keys <= expected,
++        "frozen_is_subset_of_expected": set(key_of(r) for r in frozen) <= expected,
++        "no_excluded_terms_in_frozen": all(r["term"] not in EXCLUDE for r in frozen),
++    }
++    failed = [k for k, ok in checks.items() if not ok]
++    if failed:
++        raise ValueError(f"一致性检查未通过：{failed}")
++
++    # 记录级指纹：只钉 IDENTITY_FIELDS，顺序按缺失键排序，保证可复现。
++    identity_payload = [{f: r[f] for f in IDENTITY_FIELDS} for r in frozen]
++    records_digest = hashlib.sha256(
++        json.dumps(identity_payload, ensure_ascii=False, sort_keys=True,
++                   separators=(",", ":")).encode("utf-8")).hexdigest()
++
++    stem = f"dataset_{args.tag}"
++    out_file = out_dir / f"{stem}.jsonl"
++    text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in frozen)
++    out_file.write_text(text, encoding="utf-8")
++    meta = {
++        "tag": args.tag,
++        "purpose": "historical freegen_14bi is missing these units; run as a NEW tag, do not merge into the old file",
++        "records": len(frozen),
++        "key_fields": list(KEY_FIELDS),
++        "identity_fields": list(IDENTITY_FIELDS),
++        "records_sha256": records_digest,
++        "missing_keys_sha256": keyset_digest(missing),
++        "source_dataset": str(dataset_path.relative_to(ROOT)),
++        "source_dataset_sha256": sha256_file(dataset_path),
++        "source_dataset_rows": len(records),
++        "old_result": str(old_path.relative_to(ROOT)),
++        "old_result_sha256": sha256_file(old_path),
++        "old_result_rows": len(old_rows),
++        "excluded_terms": sorted(EXCLUDE),
++        "expected_units": len(expected),
++        "frozen_file": str(out_file.relative_to(ROOT)),
++        "frozen_file_sha256": sha256_file(out_file),
++        "produced_utc": __import__("datetime").datetime.now(
++            __import__("datetime").timezone.utc).isoformat(),
++        "model_not_run": True,
++    }
++    meta_file = out_dir / f"{stem}.meta.json"
++    meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
++
++    report = {
++        "task": "DSH-002 item 1: freeze the missing-unit input for the 14B-instruct freegen rerun",
++        "tag": args.tag,
++        "checks": checks,
++        "counts": {
++            "dataset_rows": len(records),
++            "dataset_unique_keys": len(set(all_keys)),
++            "expected_units_excluding_excluded_terms": len(expected),
++            "old_result_rows": len(old_rows),
++            "old_result_unique_keys": len(old_keys),
++            "missing_units": len(missing),
++            "frozen_rows": len(frozen),
++        },
++        "missing_by_condition": dict(sorted(Counter(c for _, c in missing).items())),
++        "old_by_condition": dict(sorted(Counter(c for _, c in old_keys).items())),
++        "expected_by_condition": dict(sorted(Counter(c for _, c in expected).items())),
++        "hashes": {
++            "dataset_sha256": meta["source_dataset_sha256"],
++            "old_result_sha256": meta["old_result_sha256"],
++            "frozen_file_sha256": meta["frozen_file_sha256"],
++            "records_sha256": records_digest,
++            "missing_keys_sha256": meta["missing_keys_sha256"],
++        },
++        "paths": {"frozen": meta["frozen_file"], "meta": str(meta_file.relative_to(ROOT)),
++                  "report": str(json_path.relative_to(ROOT))},
++        "excluded_terms": sorted(EXCLUDE),
++        "old_result_identity": "legacy_not_verified",
++        "new_result_identity": "to_be_created_by_run_guard",
++    }
++    json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
++
++    print(f"应有单元（非排除术语）= {len(expected)}")
++    print(f"历史产物键       = {len(old_keys)}（identity=legacy_not_verified）")
++    print(f"缺失单元         = {len(missing)}")
++    print("检查：")
++    for k, ok in checks.items():
++        print(f"  {'✅' if ok else '❌'} {k}")
++    print(f"缺失键集合指纹   = {meta['missing_keys_sha256']}")
++    print(f"记录指纹         = {records_digest}")
++    print(f"冻结输入         = {meta['frozen_file']}（sha256 {meta['frozen_file_sha256'][:16]}…）")
++    print(f"证据             = {json_path}")
++    print("\n下一步（本轮**不执行**）：用这个数据集 + 新 tag 跑 21_freegen.py；")
++    print("新结果不会、也不允许写回 results/analysis/freegen_freegen-14bi.jsonl。")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/28_dsh_verify_claims.py scripts/28_dsh_verify_claims.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/28_dsh_verify_claims.py	1970-01-01 08:00:00
++++ scripts/28_dsh_verify_claims.py	2026-09-17 15:21:14
+@@ -0,0 +1,435 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""DSH 002：把 `notes/16` 里每一个"具体数字"都在**真实数据/真实代码**上重算一遍。
++
++写这个脚本的原因：上一版 `notes/16` 手抄了数字，抄错了两处
++（1.5B 的 `needs_review` 写成 879，那是 instruct 的数；"水壶/药水"的触发规则张冠李戴）。
++所以这一轮改成"**文档里的数字必须由脚本打印出来**"：脚本跑一遍，输出就是文档的唯一来源。
++
++本脚本**只读**：不动 `data/`、不动 `results/analysis/` 下任何产物、不跑模型、不改 gold。
++
++覆盖的断言：
++    A. 旧"共享单字规则"（21_freegen 备份）与旧"双向子串规则"（16_wordlevel 备份）各自真的
++       触发样例——两者是**不同脚本里的不同规则**，不能互相举证。
++    B. 15b 自由生成的 literal-v2 真实分布（含分母、比例）。
++    C. item 方差：合并平均 vs 旧的"多除一次"，以及真实效应量/波动比。
++    D. cond6 与 cond7 的 prompt 到底差什么（候选串、首 token、长度），哪些说法没有证据。
++
++用法：
++    .venv/bin/python scripts/28_dsh_verify_claims.py \\
++        --json results/repair_20260917/dsh002/evidence/claim_recheck.json
++"""
++from __future__ import annotations
++
++import argparse
++import json
++import statistics as st
++import sys
++from collections import Counter
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT / "scripts"))
++
++from _evaluation import classify_literal, EVALUATION_VERSION  # noqa: E402
++
++DATASET = ROOT / "data" / "processed" / "dataset.jsonl"
++FREE15B = ROOT / "results/analysis/freegen_freegen-15b.jsonl"
++ITEMVAR = ROOT / "results/analysis/itemvar_itemvar-15b.jsonl"
++EXCLUDE = {"burst", "push", "flash", "skip", "tempo", "drop", "lock", "life"}
++# 备份里的旧实现（只读，用来证明"旧规则真的会这样判"）。
++BACKUP = Path("/home/researcher/Documents/Codex/2026-09-17/new-chat/work/repair-backup/scripts")
++
++
++def read_jsonl(p: Path) -> list[dict]:
++    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
++
++
++# ---------------------------------------------------------------- 旧规则（照抄备份实现）
++
++def _zh(s: str) -> str:
++    return "".join(c for c in (s or "") if "\u4e00" <= c <= "\u9fff")
++
++
++def old_belongs_to(out_zh: str, cand_zh: str) -> bool:
++    """21_freegen.py（备份）里的 belongs_to：共享二字词 or 短输出共享实字。"""
++    if not out_zh or not cand_zh:
++        return False
++    if out_zh == cand_zh:
++        return True
++    if cand_zh.startswith(out_zh) or out_zh.startswith(cand_zh):
++        return True
++    big = lambda s: {s[i:i + 2] for i in range(len(s) - 1)}   # noqa: E731
++    if big(out_zh) & big(cand_zh):
++        return True
++    if len(out_zh) <= 2 and set(out_zh) & set(cand_zh):
++        return True
++    return False
++
++
++def old_freegen_judge(gen: str, ce: str, cg: str) -> str:
++    """21_freegen.py（备份）的四分类。"""
++    line = (gen or "").strip().split("\n")[0].strip().strip(
++        "。，,.!！?？：:；;、\"'「」『』（）() ")
++    if not line:
++        return "nonzh"
++    o, a, b = _zh(line), _zh(ce), _zh(cg)
++    if not o:
++        return "nonzh"
++    e, g = old_belongs_to(o, a), old_belongs_to(o, b)
++    if e and g:
++        return "gaming" if o == b else "everyday"
++    if e:
++        return "everyday"
++    if g:
++        return "gaming"
++    return "third"
++
++
++def old_wordlevel_hits(gen: str, ce: str, cg: str) -> dict:
++    """16_wordlevel.py（备份）的 --generate 判定：双向子串包含。"""
++    gs = (gen or "").strip()
++    return {"gen_hits_everyday": bool(gs) and (gs in ce or ce in gs),
++            "gen_hits_gaming": bool(gs) and (gs in cg or cg in gs)}
++
++
++# ---------------------------------------------------------------- A. 两条旧规则的真实触发样例
++
++def rule_evidence() -> dict:
++    rows15b = read_jsonl(FREE15B)
++    by_key = {(r["term"], r["condition"]): r for r in rows15b}
++
++    # A1 共享单字规则：真实命中，且**只**靠这条规则（前缀/共享二字词都不成立）
++    shared = []
++    for r in rows15b:
++        line = (r.get("gen") or "").strip().split("\n")[0].strip().strip(
++            "。，,.!!?？：:；;、\"'「」『』（）() ")
++        o = _zh(line)
++        if not o or len(o) > 2:
++            continue
++        hits = {}
++        for role, cand in (("everyday", r["cand_everyday"]), ("gaming", r["cand_gaming"])):
++            b = _zh(cand)
++            big = lambda s: {s[i:i + 2] for i in range(len(s) - 1)}   # noqa: E731
++            prefix = bool(b) and (b.startswith(o) or o.startswith(b))
++            bigram = bool(big(o) & big(b))
++            char = bool(b) and bool(set(o) & set(b))
++            hits[role] = {"prefix": prefix, "shared_bigram": bigram, "shared_char": char,
++                          "belongs_to": old_belongs_to(o, b)}
++        if any(v["belongs_to"] and not v["prefix"] and not v["shared_bigram"] for v in hits.values()):
++            shared.append({"term": r["term"], "condition": r["condition"], "first_line": line,
++                           "cand_everyday": r["cand_everyday"], "cand_gaming": r["cand_gaming"],
++                           "old_judge": old_freegen_judge(
++                               r["gen"], r["cand_everyday"], r["cand_gaming"]),
++                           "new_label": classify_literal(
++                               r["gen"], r["cand_everyday"], r["cand_gaming"])["literal_label"],
++                           "via": hits})
++
++    # A2 双向子串规则**只在 16_wordlevel.py 的 gen 字段上生效**——它的输入是"模型生成文本"，
++    # 单词表候选那一侧没有共享单字规则，所以两条规则必须各自在自己的产物上举证。
++    substr = []
++    for p in sorted((ROOT / "results/analysis").glob("wordlevel_*.jsonl")):
++        if "BOSBUG" in p.name:
++            continue
++        for r in read_jsonl(p):
++            gs = (r.get("gen") or "").strip()
++            if not gs:
++                continue
++            # 1.5B 的 wordlevel 产物只写了 first_e/first_g，没有候选字符串段；
++            # 这种情况**如实跳过并记录**，不要用别的文件的数据替它编一条"真实样例"。
++            if "cand_everyday" not in r or "cand_gaming" not in r:
++                substr.append({"source": p.name, "term": r.get("term"), "skipped": True,
++                               "reason": "产物缺少 cand_everyday/cand_gaming 字段，无法复核"})
++                continue
++            hits = old_wordlevel_hits(gs, r["cand_everyday"], r["cand_gaming"])
++            if not any(hits.values()):
++                continue
++            o = _zh(gs)
++            pure = True
++            for role, cand in (("everyday", r["cand_everyday"]), ("gaming", r["cand_gaming"])):
++                b = _zh(cand)
++                if not b:
++                    continue
++                big = lambda s: {s[i:i + 2] for i in range(len(s) - 1)}   # noqa: E731
++                if b.startswith(o) or o.startswith(b) or (big(o) & big(b)) \
++                        or (len(o) <= 2 and set(o) & set(b)):
++                    pure = False
++            substr.append({"source": p.name, "term": r["term"], "condition": r["condition"],
++                           "gen": gs,
++                           "cand_everyday": r["cand_everyday"], "cand_gaming": r["cand_gaming"],
++                           "old_wordlevel": hits,
++                           "old_judge_in_file": r.get("gen_pick"),
++                           "new_label": classify_literal(
++                               gs, r["cand_everyday"], r["cand_gaming"])["literal_label"],
++                           "contains_candidate": any(r[c] and r[c] in gs
++                                                     for c in ("cand_everyday", "cand_gaming")),
++                           "substring_only": pure})
++    # 最能说明问题的是"输出把候选整个包进去"的那一类，按 (术语, gen) 去重
++    seen_w, uniq_w = set(), []
++    for e in substr:
++        if e.get("skipped") or not e.get("contains_candidate"):
++            continue
++        sig = (e["term"], e["gen"])
++        if sig in seen_w:
++            continue
++        seen_w.add(sig)
++        uniq_w.append(e)
++        if len(uniq_w) >= 8:
++            break
++
++    # A3 教科书式玩具样例（说明"包含"关系不可逆 → 必须用相等）
++    toy = []
++    for gen, ce, cg in (("药水", "水壶", "药水"), ("不是药水", "水壶", "药水"),
++                        ("一个水壶", "水壶", "药水"), ("我不知道", "水壶", "药水")):
++        toy.append({"gen": gen, "cand_everyday": ce, "cand_gaming": cg,
++                    "old_freegen_judge": old_freegen_judge(gen, ce, cg),
++                    "old_wordlevel_hits": old_wordlevel_hits(gen, ce, cg),
++                    "new_label": classify_literal(gen, ce, cg)["literal_label"]})
++
++    # A4 两条规则到底影响了多少行（旧口径的"命中"里有多少来自共享单字）
++    counts = Counter()
++    for r in rows15b:
++        line = (r.get("gen") or "").strip().split("\n")[0].strip().strip(
++            "。，,.!!?？：:；;、\"'「」『』（）() ")
++        o = _zh(line)
++        if not o or len(o) > 2:
++            continue
++        def only_shared(b):
++            big = lambda s: {s[i:i + 2] for i in range(len(s) - 1)}   # noqa: E731
++            return (bool(b) and set(o) & set(b) and o != b
++                    and not b.startswith(o) and not o.startswith(b)
++                    and not (big(o) & big(b)))
++        if only_shared(_zh(r["cand_everyday"])) or only_shared(_zh(r["cand_gaming"])):
++            counts[old_freegen_judge(r["gen"], r["cand_everyday"], r["cand_gaming"])] += 1
++
++    # 去重：同一个 (术语, 首行) 会在很多条件下重复，样例表里只留一条
++    seen, unique = set(), []
++    for e in shared:
++        sig = (e["term"], e["first_line"])
++        if sig in seen:
++            continue
++        seen.add(sig)
++        unique.append(e)
++        if len(unique) >= 8:
++            break
++
++    return {"shared_char_rule": {
++        "source": "21_freegen.py（备份）/ belongs_to：共享二字词，或短输出共享一个实字",
++        "n_rows_only_via_shared_char": sum(counts.values()),
++        "old_judge_breakdown": dict(sorted(counts.items())),
++        "examples": unique,
++        "toy_cases": toy,
++    }, "bidirectional_substring_rule": {
++        "source": "16_wordlevel.py（备份）/ --generate：`gs in cand or cand in gs`",
++        "examples": uniq_w,
++        "n_examples_total": sum(1 for e in substr if not e.get("skipped")),
++        "n_contains_whole_candidate": sum(1 for e in substr if e.get("contains_candidate")),
++        "n_examples_substring_only": sum(1 for e in substr if e.get("substring_only")),
++        "skipped_files": sorted({e["source"] for e in substr if e.get("skipped")}),
++        "note": "这条规则在 wordlevel 的 gen 字段上触发；它**不会**让『一个水壶』命中『药水』"
++                "（两者互不包含），因为 wordlevel 走的是生成文本、不是共享单字。",
++    }, "combined_impact_15b": {
++        "rows": len(rows15b),
++        "old_judge": dict(sorted(Counter(
++            old_freegen_judge(r["gen"], r["cand_everyday"], r["cand_gaming"])
++            for r in rows15b).items())),
++    }}
++
++
++# ---------------------------------------------------------------- B. 15b literal-v2 真实分布
++
++def literal_distribution() -> dict:
++    rows = read_jsonl(FREE15B)
++    labels = Counter(classify_literal(r["gen"], r["cand_everyday"], r["cand_gaming"])["literal_label"]
++                     for r in rows)
++    n = len(rows)
++    exact = labels["exact_everyday_candidate"] + labels["exact_gaming_candidate"]
++
++    def pct(x):
++        return round(100.0 * x / n, 1)
++
++    return {"file": str(FREE15B.relative_to(ROOT)), "evaluation_version": EVALUATION_VERSION,
++            "n": n, "labels": dict(sorted(labels.items())),
++            "arithmetic_check": {"sum_of_labels": sum(labels.values()), "equals_n": sum(labels.values()) == n},
++            "percent": {k: pct(v) for k, v in sorted(labels.items())},
++            "exact_either_candidate": {"n": exact, "pct": pct(exact)},
++            "needs_review": {"n": labels["needs_review"], "pct": pct(labels["needs_review"])},
++            "not_accuracy": "这些是字面一致/待复核标签，不是翻译准确率；semantic_verdict 恒为 not_reviewed"}
++
++
++# ---------------------------------------------------------------- C. item 方差：真实 bug
++
++def item_variance() -> dict:
++    rows = read_jsonl(ITEMVAR)
++    per: dict[str, dict[str, float]] = {}
++    for r in rows:
++        if r["margin_readout"] is None:
++            continue
++        per.setdefault(r["term"], {})[f"{r['src']}|{r['condition']}"] = r["margin_readout"]
++    d1 = {t: v["sent1|cond2_gaming"] - v["sent1|cond1_default"] for t, v in per.items()
++          if "sent1|cond2_gaming" in v and "sent1|cond1_default" in v}
++    d2 = {t: v["sent2|cond2_gaming"] - v["sent2|cond1_default"] for t, v in per.items()
++          if "sent2|cond2_gaming" in v and "sent2|cond1_default" in v}
++    common = sorted(set(d1) & set(d2))
++    a = [d1[t] for t in common]
++    b = [d2[t] for t in common]
++    merged = st.mean(a + b)                 # 现在的代码（正确：对全部观测取一次平均）
++    double_divided = st.mean(a + b) / 2     # 旧代码（多除一次）
++    naive = (st.mean(a) + st.mean(b)) / 2   # 两个均值再平均（两组等 n 时与 merged 相同）
++    diff = [y - x for x, y in zip(a, b)]
++    item_sd = st.pstdev(diff) / (2 ** 0.5)
++    return {"file": str(ITEMVAR.relative_to(ROOT)), "n_terms": len(common),
++            "toy": {"a": [4], "b": [6], "merged_mean": st.mean([4, 6]),
++                    "old_double_divided": st.mean([4, 6]) / 2},
++            "mean_d1": st.mean(a), "mean_d2": st.mean(b),
++            "merged_effect_correct": merged, "old_effect_double_divided": double_divided,
++            "two_means_averaged": naive,
++            "ratio_correct": item_sd / abs(merged),
++            "ratio_with_old_effect": item_sd / abs(double_divided),
++            "item_sd": item_sd, "sd_of_paired_diff": st.pstdev(diff),
++            "same_direction": sum(1 for t in common if (d1[t] > 0) == (d2[t] > 0)),
++            "note": "旧代码的 `st.mean(a+b)/2` 把两个条件的观测合并后又除了一次 2；"
++                    "比值从 0.67 变成 1.34，跨过 0.5 这条判定线，会把结论说反。"}
++
++
++# ---------------------------------------------------------------- D. cond6 vs cond7 差异
++
++def cond6_vs_cond7() -> dict:
++    ds = read_jsonl(DATASET)
++    by = {(r["term"], r["condition"]): r for r in ds}
++    terms = sorted({r["term"] for r in ds})
++    pairs = []
++    for t in terms:
++        r6, r7 = by.get((t, "cond6_glossary_explain")), by.get((t, "cond7_glossary_clean"))
++        if not r6 or not r7:
++            continue
++        pairs.append((r6, r7))
++    both = sum(1 for r6, r7 in pairs
++               if r6["cand_everyday"] in r6["prompt"] and r6["cand_gaming"] in r6["prompt"])
++    neither7 = sum(1 for r6, r7 in pairs
++                   if r6["cand_everyday"] not in r7["prompt"] and r6["cand_gaming"] not in r7["prompt"])
++    # 首 token 层面（需要分词器；本地已缓存，禁下载）
++    first = {"available": False}
++    try:
++        from transformers import AutoTokenizer
++        tok = AutoTokenizer.from_pretrained(str(ROOT / "models/Qwen2.5-1.5B"), local_files_only=True)
++        e0_in7 = g0_in7 = both6 = 0
++        for r6, r7 in pairs:
++            e0 = tok(r6["cand_everyday"], add_special_tokens=False)["input_ids"][0]
++            g0 = tok(r6["cand_gaming"], add_special_tokens=False)["input_ids"][0]
++            p7 = tok(r7["prompt"], add_special_tokens=False)["input_ids"]
++            p6 = tok(r6["prompt"], add_special_tokens=False)["input_ids"]
++            e0_in7 += e0 in p7
++            g0_in7 += g0 in p7
++            both6 += (e0 in p6) and (g0 in p6)
++        first = {"available": True, "tokenizer": "models/Qwen2.5-1.5B", "n": len(pairs),
++                 "cond7_contains_everyday_first_token": e0_in7,
++                 "cond7_contains_gaming_first_token": g0_in7,
++                 "cond7_contains_any_first_token": e0_in7 + g0_in7,
++                 "cond6_contains_both_first_tokens": both6}
++    except Exception as exc:   # 没缓存就如实记录，不假装算过
++        first = {"available": False, "error": f"{type(exc).__name__}: {exc}"}
++    chars = [len(r6["prompt"]) - len(r7["prompt"]) for r6, r7 in pairs]
++    same_sentence = sum(1 for r6, r7 in pairs if r6["sentence"] == r7["sentence"])
++    return {"n_pairs": len(pairs),
++            "cond6_contains_both_candidates": both,
++            "cond7_contains_neither_candidate": neither7,
++            "cond6_over_cond7_absent": len(pairs) - both == 0,
++            "prompt_char_delta_mean": st.mean(chars), "prompt_char_delta_sd": st.pstdev(chars),
++            "cond6_longer_n": sum(1 for d in chars if d > 0),
++            "cond6_shorter_n": sum(1 for d in chars if d < 0),
++            "same_sentence_n": same_sentence,
++            "first_token": first,
++            "verdicts": {
++                "both_candidates_in_cond6": "有证据（本脚本实测）",
++                "cond7_excludes_whole_candidates": "有证据（本脚本实测）",
++                "cond6_longer_than_cond7": "无证据：字符数均值差 %.1f 字符，%d/%d 的单元 cond6 反而更短"
++                                           % (st.mean(chars), sum(1 for d in chars if d < 0), len(chars)),
++                "cond7_excludes_word_level_hints": "不成立：cond7 仍可能含所测候选的首 token",
++            }}
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--json", default="")
++    args = ap.parse_args()
++    if not BACKUP.exists():
++        print(f"⚠️ 备份目录不存在，旧规则样例仍会输出，但无法对照备份源码：{BACKUP}")
++
++    report = {
++        "task": "DSH-002 item 2/3/4/6: every number cited in notes/16 is recomputed here",
++        "read_only": True,
++        "backup_scripts_present": BACKUP.exists(),
++        "A_old_rules": rule_evidence(),
++        "B_literal_distribution_15b": literal_distribution(),
++        "C_item_variance": item_variance(),
++        "D_cond6_vs_cond7": cond6_vs_cond7(),
++    }
++
++    print("=" * 78)
++    print("A. 两条旧规则的真实触发样例（它们在不同脚本里，不能互相举证）")
++    print("=" * 78)
++    a = report["A_old_rules"]
++    print(f"  A1 共享单字规则（21_freegen 备份）：15b 上仅有 {a['shared_char_rule']['n_rows_only_via_shared_char']} 行"
++          f" 是**只**靠它命中的，旧判 {a['shared_char_rule']['old_judge_breakdown']}")
++    for e in a["shared_char_rule"]["examples"][:4]:
++        print(f"     {e['term']:<10} 输出={e['first_line']!r} 日常={e['cand_everyday']!r} "
++              f"游戏={e['cand_gaming']!r} 旧判={e['old_judge']} 新判={e['new_label']}")
++    print("     玩具样例：")
++    for t in a["shared_char_rule"]["toy_cases"]:
++        print(f"       {t['gen']!r:<10} 候选({t['cand_everyday']}/{t['cand_gaming']}) → "
++              f"共享字规则={t['old_freegen_judge']} 子串规则={t['old_wordlevel_hits']} 新={t['new_label']}")
++    sub = a["bidirectional_substring_rule"]
++    print(f"  A2 双向子串规则（16_wordlevel 备份）：真实触发 {sub['n_examples_total']} 条，"
++          f"其中纯子串（前缀/共享字都解释不了）{sub['n_examples_substring_only']} 条")
++    for e in sub["examples"][:4]:
++        print(f"     {e['source']:<28} {e['term']:<10} gen={e['gen']!r} "
++              f"日常={e['cand_everyday']!r} 游戏={e['cand_gaming']!r} "
++              f"旧wordlevel={e['old_wordlevel']} 新={e['new_label']}")
++
++    print("\n" + "=" * 78)
++    print("B. 15b 自由生成 literal-v2 真实分布（分母必须写出来）")
++    print("=" * 78)
++    b = report["B_literal_distribution_15b"]
++    print(f"  n={b['n']}  {b['labels']}")
++    print(f"  标签求和={b['arithmetic_check']['sum_of_labels']} =n? {b['arithmetic_check']['equals_n']}")
++    print(f"  与任一候选字面一致={b['exact_either_candidate']['n']}（{b['exact_either_candidate']['pct']}%）"
++          f"  needs_review={b['needs_review']['n']}（{b['needs_review']['pct']}%）")
++
++    print("\n" + "=" * 78)
++    print("C. item 方差：真正的 bug 是'多除一次'")
++    print("=" * 78)
++    c = report["C_item_variance"]
++    print(f"  玩具：a=[4], b=[6] → 合并平均 {c['toy']['merged_mean']}；旧代码 {c['toy']['old_double_divided']}")
++    print(f"  n={c['n_terms']}  mean(d1)={c['mean_d1']:.4f}  mean(d2)={c['mean_d2']:.4f}")
++    print(f"  正确效应量={c['merged_effect_correct']:.4f}  旧代码={c['old_effect_double_divided']:.4f}")
++    print(f"  item_sd={c['item_sd']:.4f}  正确比值={c['ratio_correct']:.4f}  旧比值={c['ratio_with_old_effect']:.4f}")
++    print(f"  两句同向={c['same_direction']}/{c['n_terms']}")
++
++    print("\n" + "=" * 78)
++    print("D. cond6 vs cond7：到底差什么（哪些说法没有证据）")
++    print("=" * 78)
++    d = report["D_cond6_vs_cond7"]
++    print(f"  配对单元={d['n_pairs']}  cond6 同时含两个候选={d['cond6_contains_both_candidates']}"
++          f"  cond7 一个完整候选都不含={d['cond7_contains_neither_candidate']}")
++    print(f"  字符数差（cond6−cond7）均值={d['prompt_char_delta_mean']:+.1f} sd={d['prompt_char_delta_sd']:.1f}"
++          f"  cond6 更长 {d['cond6_longer_n']} / 更短 {d['cond6_shorter_n']}（同一句={d['same_sentence_n']}）")
++    ft = d["first_token"]
++    if ft.get("available"):
++        print(f"  cond7 含日常候选首 token：{ft['cond7_contains_everyday_first_token']}/{ft['n']}"
++              f"；含游戏候选首 token：{ft['cond7_contains_gaming_first_token']}/{ft['n']}"
++              f"；含任一：{ft['cond7_contains_any_first_token']}/{ft['n']}")
++    else:
++        print(f"  首 token 体检不可用：{ft.get('error')}")
++    for k, v in d["verdicts"].items():
++        print(f"    - {k}: {v}")
++
++    if args.json:
++        Path(args.json).parent.mkdir(parents=True, exist_ok=True)
++        Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
++        print(f"\n写出 {args.json}")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/29_dsh_verify_round.py scripts/29_dsh_verify_round.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/29_dsh_verify_round.py	1970-01-01 08:00:00
++++ scripts/29_dsh_verify_round.py	2026-09-17 15:22:36
+@@ -0,0 +1,197 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""DSH 002 第 8 项：**能失败的检查**（不是只打印 PASS）。
++
++任务书要求：所有新增脚本与比较脚本，"比较失败必须退出非零"，
++并为本轮的必要缺失输入留下检查证据。本脚本把这一条做成可执行的门禁：
++
++1. 原始/历史 27 个文件 SHA-256 与 DSH 001 存证的 `hashes_round_start.txt` **逐条比对**，
++   任何一个不同 → 退出码 2；
++2. 冻结输入（1353 个缺失单元）**逐条重算**：行数、唯一键、与旧结果互斥、
++   并集=应有全集、SHA-256 与 `.meta.json` 相符 → 任一不符退出码 3；
++3. 本轮文档里引用的关键数字与 `claim_recheck.json` **逐条比对**
++   （15b 的 needs_review=690、效应量 3.7818、比值 0.6707、cond6 两候选 149/149 等）
++   → 任一不符退出码 4；
++4. `results/analysis/freegen_freegen-14bi.jsonl` **仍然没有** `.run.json`
++   （即"必须换新 tag"这个前提没有被谁偷偷改掉）→ 不符退出码 5。
++
++只有 1–4 全部通过才返回 0，并打印 `ALL CHECKS PASSED`。
++
++用法：
++    .venv/bin/python scripts/29_dsh_verify_round.py \\
++        --json results/repair_20260917/dsh002/evidence/round_verify.json
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT / "scripts"))
++
++D001 = ROOT / "results/repair_20260917/dsh001"
++D002 = ROOT / "results/repair_20260917/dsh002"
++BASELINE_HASHES = D001 / "evidence/hashes_round_start.txt"
++FROZEN = D002 / "frozen/dataset_freegen-14bi-missing1353-v1.jsonl"
++FROZEN_META = D002 / "frozen/dataset_freegen-14bi-missing1353-v1.meta.json"
++MISSING_REPORT = D002 / "evidence/missing_dataset_report.json"
++CLAIM_RECHECK = D002 / "evidence/claim_recheck.json"
++DATASET = ROOT / "data/processed/dataset.jsonl"
++OLD_14BI = ROOT / "results/analysis/freegen_freegen-14bi.jsonl"
++EXCLUDE = {"burst", "push", "flash", "skip", "tempo", "drop", "lock", "life"}
++
++
++class Failure(RuntimeError):
++    def __init__(self, code: int, message: str):
++        super().__init__(message)
++        self.code = code
++
++
++def sha256_file(path: Path) -> str:
++    h = hashlib.sha256()
++    with path.open("rb") as f:
++        for chunk in iter(lambda: f.read(1 << 20), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def read_jsonl(path: Path) -> list[dict]:
++    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
++
++
++def check_original_hashes() -> dict:
++    if not BASELINE_HASHES.exists():
++        raise Failure(2, f"缺少 DSH 001 的原始哈希存证：{BASELINE_HASHES}")
++    expected, bad, missing = {}, [], []
++    for line in BASELINE_HASHES.read_text(encoding="utf-8").splitlines():
++        if not line.strip():
++            continue
++        digest, rel = line.split(None, 1)
++        expected[rel.strip()] = digest
++    for rel, digest in expected.items():
++        p = ROOT / rel
++        if not p.exists():
++            missing.append(rel)
++            continue
++        if sha256_file(p) != digest:
++            bad.append(rel)
++    if bad or missing:
++        raise Failure(2, f"原始/历史文件被改动：changed={bad} missing={missing}")
++    return {"n_files": len(expected), "status": "unchanged"}
++
++
++def check_frozen_input() -> dict:
++    for p in (FROZEN, FROZEN_META, MISSING_REPORT):
++        if not p.exists():
++            raise Failure(3, f"缺少冻结输入或其证据：{p}")
++    meta = json.loads(FROZEN_META.read_text(encoding="utf-8"))
++    report = json.loads(MISSING_REPORT.read_text(encoding="utf-8"))
++    frozen = read_jsonl(FROZEN)
++    keys = [(r["term"], r["condition"]) for r in frozen]
++    dataset = read_jsonl(DATASET)
++    ds_keys = [(r["term"], r["condition"]) for r in dataset]
++    expected = {k for k in ds_keys if k[0] not in EXCLUDE}
++    old = read_jsonl(OLD_14BI)
++    old_keys = {(r["term"], r["condition"]) for r in old}
++
++    checks = {
++        "rows_1353": len(frozen) == 1353,
++        "unique_keys": len(set(keys)) == len(keys),
++        "mutually_exclusive_with_old": not (set(keys) & old_keys),
++        "union_equals_expected": (set(keys) | old_keys) == expected,
++        "expected_1653": len(expected) == 1653,
++        "old_300": len(old_keys) == 300,
++        "frozen_sha256_matches_meta": sha256_file(FROZEN) == meta["frozen_file_sha256"],
++        "dataset_sha256_matches_report": report["hashes"]["dataset_sha256"] == sha256_file(DATASET),
++        "old_result_sha256_matches_report": report["hashes"]["old_result_sha256"] == sha256_file(OLD_14BI),
++        "no_excluded_terms": all(t not in EXCLUDE for t, _ in keys),
++        "all_reported_checks_true": all(report["checks"].values()),
++    }
++    failed = [k for k, ok in checks.items() if not ok]
++    if failed:
++        raise Failure(3, f"冻结输入检查失败：{failed}")
++    return {"checks": checks, "rows": len(frozen), "status": "ok"}
++
++
++def check_documented_numbers() -> dict:
++    if not CLAIM_RECHECK.exists():
++        raise Failure(4, f"缺少数字复核证据：{CLAIM_RECHECK}")
++    r = json.loads(CLAIM_RECHECK.read_text(encoding="utf-8"))
++    b, c, d = r["B_literal_distribution_15b"], r["C_item_variance"], r["D_cond6_vs_cond7"]
++    # 这些常量就是 notes/16 正文里写出来的数；改了文档不改这里，门禁就会失败。
++    checks = {
++        "15b_n_1653": b["n"] == 1653,
++        "15b_labels_sum_to_n": b["arithmetic_check"]["equals_n"],
++        "15b_needs_review_690": b["labels"]["needs_review"] == 690,
++        "15b_exact_everyday_650": b["labels"]["exact_everyday_candidate"] == 650,
++        "15b_exact_gaming_249": b["labels"]["exact_gaming_candidate"] == 249,
++        "15b_no_chinese_64": b["labels"]["no_chinese"] == 64,
++        "15b_needs_review_pct_41_7": abs(b["needs_review"]["pct"] - 41.7) < 0.05,
++        "15b_exact_any_899": b["exact_either_candidate"]["n"] == 899,
++        "item_n_79": c["n_terms"] == 79,
++        "item_effect_3_7818": abs(c["merged_effect_correct"] - 3.7818) < 5e-4,
++        "item_old_effect_1_8909": abs(c["old_effect_double_divided"] - 1.8909) < 5e-4,
++        "item_ratio_0_6707": abs(c["ratio_correct"] - 0.6707) < 5e-4,
++        "item_old_ratio_1_3414": abs(c["ratio_with_old_effect"] - 1.3414) < 5e-4,
++        "item_toy_5_not_2_5": c["toy"]["merged_mean"] == 5 and c["toy"]["old_double_divided"] == 2.5,
++        "cond_pairs_149": d["n_pairs"] == 149,
++        "cond6_both_candidates_149": d["cond6_contains_both_candidates"] == 149,
++        "cond7_neither_candidate_149": d["cond7_contains_neither_candidate"] == 149,
++        "cond6_not_longer": d["cond6_shorter_n"] > d["cond6_longer_n"],
++        "cond7_first_token_any_29": d["first_token"].get("available") is True
++                                    and d["first_token"]["cond7_contains_any_first_token"] == 29,
++    }
++    failed = [k for k, ok in checks.items() if not ok]
++    if failed:
++        raise Failure(4, f"文档引用的数字与重算结果不符：{failed}")
++    return {"checks": checks, "status": "ok"}
++
++
++def check_old_tag_still_unresumable() -> dict:
++    manifest = OLD_14BI.with_suffix(".run.json")
++    if manifest.exists():
++        raise Failure(5, f"旧产物突然有了运行指纹，本轮的'必须换新 tag'前提不成立：{manifest}")
++    if not OLD_14BI.exists():
++        raise Failure(5, f"旧产物不存在，无法核验前提：{OLD_14BI}")
++    return {"old_result_rows": len(read_jsonl(OLD_14BI)), "has_manifest": False, "status": "ok"}
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--json", default="")
++    args = ap.parse_args()
++    report = {"task": "DSH-002 item 8: failures must exit non-zero"}
++    exit_code = 0
++    for name, fn, code in (("original_hashes", check_original_hashes, 2),
++                           ("frozen_input", check_frozen_input, 3),
++                           ("documented_numbers", check_documented_numbers, 4),
++                           ("old_tag_unresumable", check_old_tag_still_unresumable, 5)):
++        try:
++            report[name] = fn()
++            print(f"  ✅ {name}: {report[name]['status']}")
++        except Failure as exc:
++            report[name] = {"status": "FAILED", "error": str(exc), "exit_code": exc.code}
++            print(f"  ❌ {name}: {exc}")
++            exit_code = exc.code
++        except Exception as exc:   # 未预料的异常也是失败，绝不吞掉
++            report[name] = {"status": "ERROR", "error": f"{type(exc).__name__}: {exc}", "exit_code": 9}
++            print(f"  ❌ {name}: {type(exc).__name__}: {exc}")
++            exit_code = 9
++
++    report["exit_code"] = exit_code
++    if args.json:
++        Path(args.json).parent.mkdir(parents=True, exist_ok=True)
++        Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
++        print(f"\n写出 {args.json}")
++    if exit_code == 0:
++        print("\nALL CHECKS PASSED")
++    else:
++        print(f"\nCHECKS FAILED (exit {exit_code})")
++    return exit_code
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff -ruN --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/_chat_span.py scripts/_chat_span.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/_chat_span.py	1970-01-01 08:00:00
++++ scripts/_chat_span.py	2026-09-17 15:22:39
+@@ -0,0 +1,195 @@
++# -*- coding: utf-8 -*-
++"""chat 模板偏移的唯一定位 —— **全项目唯一实现**（`02_extract_instruct*.py` 共用）。
++
++## 为什么需要它
++
++`_terms_util.find_term_span` 只在 **prompt 文本自己的 token 坐标** 上定位术语
++（它吃文本、自己分词）。真正喂给模型的是 chat 模板渲染后的序列：
++
++    <|im_start|>system\\n…<|im_end|>\\n<|im_start|>user\\n<prompt><|im_end|>\\n<|im_start|>assistant\\n
++
++内容前面多了一段前缀（Qwen2.5-0.5B-Instruct 实测 24 个 token）。所以文本坐标
++必须整体平移，`margin_term` 才读在术语上。
++
++历史 bug：`02_extract_instruct*.py` 里的 `chat_prefix_len()` 找不到 inner token
++子序列时 **`return 0`**，等于假设"没有前缀"。偏移少 24，术语位读数落在别的
++token 上，而且 **不报错、不标记**（P33 同类：读数落点错位，静默）。验收因此不通过。
++
++## 现在的判据（fail closed，不猜偏移）
++
++1. 把完整 prompt 文本重新分词成 `inner_ids`（`add_special_tokens=False`，
++   与模板内部一致）；
++2. 要求完整 `inner_ids` 在 chat ids 里 **有且仅有一处连续匹配**
++   （0 处 = 找不到，>1 处 = 不唯一，两者都不可验证）；
++3. 通过后把文本 span 平移 offset，并要求 `0 <= start <= end < len(chat_ids)`；
++4. （可选）二次校验：平移后的 token 片段解码后仍以术语表层形式开头，
++   防止 `span0` 来自另一段文本或另一次分词。
++
++任何一步不满足都 **不得假设偏移 0**：
++- `resolve_chat_span()` 抛 `ChatSpanError`（strict，直接中止）；
++- `resolve_chat_span_or_missing()` 把错误转成 `status != "ok"` 的结果，
++  调用方据此把 `term_start/term_end/margin_term` 标成缺失并记录 `reason`。
++
++纯 Python：不 import torch / transformers，只要求 tokenizer 支持
++`tok(text, add_special_tokens=False)["input_ids"]`，以及（用二次校验时）
++`tok.decode(ids)`。
++"""
++
++from __future__ import annotations
++
++from dataclasses import dataclass
++from typing import Iterable, Sequence
++
++# 定位结果的状态码。只有 STATUS_OK 允许写出 term_start/term_end/margin_term。
++STATUS_OK = "ok"
++STATUS_TERM_NOT_FOUND = "term_not_found"        # find_term_span 在文本里没找到术语
++STATUS_EMPTY_INNER = "empty_inner"              # 文本分词为空，无从验证
++STATUS_NO_MATCH = "no_match"                    # inner token 序列在 chat 序列里一次都没有
++STATUS_MULTIPLE_MATCHES = "multiple_matches"    # 出现多次，不能确定该用哪一处
++STATUS_SPAN_OUT_OF_RANGE = "span_out_of_range"  # 平移后越界
++STATUS_EXPECT_MISMATCH = "expect_mismatch"      # 平移后解码与术语表层形式不符
++
++STATUSES = (STATUS_OK, STATUS_TERM_NOT_FOUND, STATUS_EMPTY_INNER, STATUS_NO_MATCH,
++            STATUS_MULTIPLE_MATCHES, STATUS_SPAN_OUT_OF_RANGE, STATUS_EXPECT_MISMATCH)
++
++
++class ChatSpanError(RuntimeError):
++    """chat 序列里无法唯一验证 inner token 序列（或平移后越界/与术语不符）。
++
++    `status` 给调用方分类；`match_count` / `matches` 是失败时的诊断信息。
++    """
++
++    def __init__(self, message: str, *, status: str,
++                 match_count: int = 0, matches: Sequence[int] = ()) -> None:
++        super().__init__(message)
++        self.status = status
++        self.match_count = match_count
++        self.matches = tuple(matches)
++
++
++@dataclass(frozen=True)
++class ChatSpan:
++    """术语位定位结果。
++
++    `ok` 为真时 `span` 是 chat 序列下标 `(start, end)`、`offset` 是 chat 前缀长度；
++    否则 `span=None`、`offset=None`，调用方 **必须** 把术语位读数标成缺失，
++    并把 `status` / `reason` 写进产物（不得退回偏移 0）。
++    """
++
++    span: tuple[int, int] | None
++    status: str
++    reason: str = ""
++    offset: int | None = None
++    match_count: int = 0
++    matches: tuple[int, ...] = ()
++
++    @property
++    def ok(self) -> bool:
++        return self.status == STATUS_OK and self.span is not None
++
++
++def _occurrences(haystack: Sequence[int], needle: Sequence[int]) -> tuple[int, ...]:
++    """needle 在 haystack 里所有连续匹配的起始位置。"""
++    h = [int(x) for x in haystack]
++    n = [int(x) for x in needle]
++    m, total = len(n), len(h)
++    if m == 0 or m > total:
++        return ()
++    return tuple(i for i in range(total - m + 1) if h[i:i + m] == n)
++
++
++def find_unique_offset(inner_ids: Sequence[int], chat_ids: Sequence[int]) -> int:
++    """返回 `inner_ids` 在 `chat_ids` 中 **唯一** 出现的位置。
++
++    0 处或多处都抛 `ChatSpanError`：这是 fail-closed 的核心——
++    宁可报错，也不假设偏移 0 / 也不取"第一次出现"碰运气。
++    """
++    offset, _matches = _unique_offset_or_raise(inner_ids, chat_ids)
++    return offset
++
++
++def _unique_offset_or_raise(inner_ids: Sequence[int],
++                            chat_ids: Sequence[int]) -> tuple[int, tuple[int, ...]]:
++    inner = [int(x) for x in inner_ids]
++    chat = [int(x) for x in chat_ids]
++    if not inner:
++        raise ChatSpanError("inner token 序列为空，无法验证偏移；拒绝假设偏移 0。",
++                            status=STATUS_EMPTY_INNER)
++    matches = _occurrences(chat, inner)
++    if not matches:
++        raise ChatSpanError(
++            f"inner token 序列（{len(inner)} 个 token）在 chat 序列"
++            f"（{len(chat)} 个 token）里一次都没有出现，无法定位；拒绝假设偏移 0。",
++            status=STATUS_NO_MATCH, match_count=0, matches=())
++    if len(matches) > 1:
++        head = list(matches[:5])
++        more = "" if len(matches) <= 5 else f" 等 {len(matches)} 处"
++        raise ChatSpanError(
++            f"inner token 序列（{len(inner)} 个 token）在 chat 序列里出现 {len(matches)} 次"
++            f"（位置 {head}{more}），不能唯一确定偏移；拒绝取第一次匹配。",
++            status=STATUS_MULTIPLE_MATCHES, match_count=len(matches), matches=matches)
++    return matches[0], matches
++
++
++def shift_span(span: tuple[int, int] | None, offset: int,
++               chat_len: int) -> tuple[int, int]:
++    """把文本坐标 span 平移 offset，并校验落在 `[0, chat_len)` 内。"""
++    if span is None:
++        raise ChatSpanError("文本 span 缺失，无法平移。", status=STATUS_TERM_NOT_FOUND)
++    start, end = int(span[0]) + int(offset), int(span[1]) + int(offset)
++    if not (0 <= start <= end < chat_len):
++        raise ChatSpanError(
++            f"平移后 span=({start},{end})（offset={offset}，chat 长度={chat_len}）越界，"
++            f"拒绝写出越界读数。", status=STATUS_SPAN_OUT_OF_RANGE)
++    return (start, end)
++
++
++def _encode(tok, text: str) -> list[int]:
++    return [int(x) for x in tok(text, add_special_tokens=False)["input_ids"]]
++
++
++def resolve_chat_span(tok, inner_text: str, chat_ids: Sequence[int],
++                      span0: tuple[int, int] | None, *,
++                      expect_forms: Iterable[str] | None = None) -> ChatSpan:
++    """strict 版：任何不可验证的情况都抛 `ChatSpanError`。
++
++    `span0` 是 `_terms_util.find_term_span` 在 prompt 文本上的 `(首, 末)` token 位置；
++    为 `None` 时返回 `STATUS_TERM_NOT_FOUND`（文本里本来就没找到，不是本模块的偏移问题）。
++    """
++    if span0 is None:
++        return ChatSpan(span=None, status=STATUS_TERM_NOT_FOUND,
++                        reason="find_term_span 在 prompt 文本里没有定位到术语。")
++
++    chat = [int(x) for x in chat_ids]
++    inner_ids = _encode(tok, inner_text)
++    offset, matches = _unique_offset_or_raise(inner_ids, chat)
++    span = shift_span(span0, offset, len(chat))
++
++    if expect_forms is not None:
++        forms = tuple(str(f).strip().lower() for f in expect_forms if str(f).strip())
++        if forms:
++            decoded = tok.decode(chat[span[0]:span[1] + 1]).strip().lower()
++            if not any(decoded.startswith(form) for form in forms):
++                raise ChatSpanError(
++                    f"平移后 span={span} 解码为 {decoded!r}，不以术语表层形式 "
++                    f"{list(forms[:3])} 开头；span0 可能来自另一段文本或另一次分词。",
++                    status=STATUS_EXPECT_MISMATCH,
++                    match_count=len(matches), matches=matches)
++
++    return ChatSpan(span=span, status=STATUS_OK, offset=offset,
++                    match_count=len(matches), matches=matches)
++
++
++def resolve_chat_span_or_missing(tok, inner_text: str, chat_ids: Sequence[int],
++                                 span0: tuple[int, int] | None, *,
++                                 expect_forms: Iterable[str] | None = None) -> ChatSpan:
++    """非 strict 版：把 `ChatSpanError` 转成 `status != "ok"` 的结果。
++
++    调用方必须把 `status` / `reason` 写进产物，并把术语位读数标成缺失；
++    这不是"静默跳过"，原因会随行保存。
++    """
++    try:
++        return resolve_chat_span(tok, inner_text, chat_ids, span0, expect_forms=expect_forms)
++    except ChatSpanError as exc:
++        return ChatSpan(span=None, status=exc.status, reason=str(exc),
++                        offset=None, match_count=exc.match_count, matches=exc.matches)

@@ -1,0 +1,440 @@
+{
+  "status": "MATRIX_RECORDED_6_SYSTEMS_2_INPUT_CONDITIONS; SFT_COMPLETE; FINAL_EVALUATION_NOT_RUN",
+  "local_checkpoint_config": "configs/experiment.json",
+  "dataset_candidate": "data/prepared/paratranz-5600-v0.1/prose_candidates.jsonl",
+  "local_models": [
+    {
+      "id": "base",
+      "label": "A",
+      "display_name": "Qwen original",
+      "adapter": null,
+      "project_training": "none",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "lora",
+      "label": "B",
+      "display_name": "Qwen + project SFT",
+      "adapter": "adapters/2026-09-22_sft_01/step-1006",
+      "project_training": "sft",
+      "initialization_arm": "base",
+      "execution": "FINAL_TEST_NOT_RUN",
+      "training_execution": "COMPLETE",
+      "training_run": "runs/2026-09-22_sft_01"
+    },
+    {
+      "id": "grpo_no_diversity",
+      "label": "C",
+      "display_name": "Qwen + SFT + GRPO, diversity=0",
+      "adapter": "VALIDATION_SELECTED_POST_SFT_D0_CHECKPOINT",
+      "project_training": "sft_then_grpo",
+      "initialization_arm": "lora",
+      "diversity_weight": 0.0,
+      "execution": "NOT_RUN",
+      "training_execution": "STOPPED_SCORING_CAPACITY_UNRESOLVED"
+    },
+    {
+      "id": "grpo_diversity",
+      "label": "D",
+      "display_name": "Qwen + SFT + GRPO, paper diversity weight=0.2",
+      "adapter": "VALIDATION_SELECTED_POST_SFT_D02_CHECKPOINT",
+      "project_training": "sft_then_grpo",
+      "initialization_arm": "lora",
+      "diversity_weight": 0.2,
+      "execution": "NOT_RUN",
+      "training_execution": "STOPPED_SCORING_CAPACITY_UNRESOLVED"
+    },
+    {
+      "id": "grpo_direct",
+      "label": "F",
+      "display_name": "Qwen + direct project GRPO",
+      "adapter": "VALIDATION_SELECTED_DIRECT_D0_CHECKPOINT",
+      "project_training": "grpo_without_project_sft",
+      "initialization_arm": "base",
+      "diversity_weight": 0.0,
+      "execution": "NOT_RUN",
+      "training_execution": "STOPPED_SCORING_CAPACITY_UNRESOLVED"
+    }
+  ],
+  "frontier_models": [
+    {
+      "id": "frontier_1",
+      "provider": "DeepSeek",
+      "display_name": "DeepSeek V4.1 Flash",
+      "exact_model_id": "deepseek-flash",
+      "model_id_kind": "MOVING_API_ALIAS_NOT_IMMUTABLE_SNAPSHOT",
+      "snapshot_id": null,
+      "official_mapping_checked_date": "2026-09-21",
+      "model_id_source": "https://api-docs.deepseek.com/updates/",
+      "budget": null,
+      "currency": null,
+      "execution": "NOT_RUN",
+      "reproducibility": "Record request date, requested alias, actual decoding/thinking settings, raw response and returned model/version/fingerprint if supplied. Do not claim this alias pins a permanent V4.1 snapshot.",
+      "label": "E"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "direct_translation",
+      "inputs": "Identical source, source-side context, basic task instruction and output requirements; no project glossary, style guide or demonstrations. Also the input condition for every project training stage.",
+      "arms": [
+        "base",
+        "lora",
+        "grpo_no_diversity",
+        "grpo_diversity",
+        "frontier_1",
+        "grpo_direct"
+      ],
+      "primary_causal_contrast": [
+        "base",
+        "lora"
+      ],
+      "external_quality_contrast": [
+        "lora",
+        "frontier_1"
+      ],
+      "interpretation": "Project-trained models have extra project exposure. External comparison is deployment quality under this condition, not an equal-knowledge model-capability ranking.",
+      "column": 0,
+      "cells": {
+        "A0": "base",
+        "B0": "lora",
+        "C0": "grpo_no_diversity",
+        "D0": "grpo_diversity",
+        "E0": "frontier_1",
+        "F0": "grpo_direct"
+      },
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "shared_project_assets",
+      "inputs": "Condition 0 plus the same frozen project brief, glossary and style rules for every system. Optional examples come only from train and are frozen before evaluation.",
+      "arms": [
+        "base",
+        "lora",
+        "grpo_no_diversity",
+        "grpo_diversity",
+        "frontier_1",
+        "grpo_direct"
+      ],
+      "execution_priority": "SECOND_CONDITION_ASSETS_READY; FINAL_GENERATION_AFTER_ALL_SELECTIONS_FROZEN",
+      "asset_paths": [
+        "resources/shared-project-assets-20260922/prompt_suffix.txt"
+      ],
+      "interpretation": "Compare deliverable quality when all models are explicitly supplied with project conventions; LoRA still has additional training exposure.",
+      "asset_status": "FROZEN_EXPERIMENTAL_TRAIN_DERIVED; NOT_OFFICIAL_GLOSSARY",
+      "column": 1,
+      "cells": {
+        "A1": "base",
+        "B1": "lora",
+        "C1": "grpo_no_diversity",
+        "D1": "grpo_diversity",
+        "E1": "frontier_1",
+        "F1": "grpo_direct"
+      },
+      "execution": "NOT_RUN",
+      "asset_manifest": "resources/shared-project-assets-20260922/manifest.json",
+      "prompt_template": "prompts/translation_shared_v1.json",
+      "retrain_per_condition": false
+    }
+  ],
+  "evaluation": {
+    "same_frozen_test_ids": true,
+    "same_frozen_reference_texts": true,
+    "metric_config": "configs/evaluation.json",
+    "same_metric_settings_for_all_arms": true,
+    "required_final_metrics": [
+      "COMET",
+      "BLEU"
+    ],
+    "same_frozen_control_ids": null,
+    "separate_reports": [
+      "routine_test",
+      "challenge_test_if_predeclared"
+    ],
+    "raw_responses_retained": true,
+    "anonymous_labels_randomized_per_segment": true,
+    "primary_metric": "COMET is the primary automatic metric; credible translation-quality claims also require blinded human evidence and project correctness checks for every system.",
+    "provider_native_templates": "Allowed and recorded; identical token IDs across different tokenizers are neither possible nor required.",
+    "decoding": "All local arms share the same evaluation generation settings within a condition. Freeze actual supported API settings and record differences; temperature=0 and seed do not guarantee identical API responses.",
+    "repeats": "Decide on validation/pilot budget before opening test scores; no best-of-N selection.",
+    "comparison_selection": "Primary contrast: project_sft. Report all declared secondary/external contrasts with explicit multiplicity limitations; no post-test winner selection for comparison with DeepSeek.",
+    "out_of_project_control": "NOT_INCLUDED_IN_CURRENT_RUN",
+    "optimized_metric_caveat": "COMET and BLEU remain required and comparable on held-out test data, but are optimized reward signals for GRPO; their increase alone is not independent evidence of translation-quality improvement."
+  },
+  "operational_metrics": [
+    "wall_seconds",
+    "retry_count",
+    "failure_rate",
+    "input_tokens",
+    "output_tokens",
+    "reasoning_tokens_if_reported",
+    "cached_tokens_if_reported",
+    "actual_billed_cost_if_available",
+    "price_source_and_effective_date",
+    "local_training_time",
+    "local_training_peak_memory",
+    "local_inference_peak_memory"
+  ],
+  "cost_note": "API expense and local hardware/time are different costs. Freeze current DeepSeek pricing and run budget before execution; no price or paid-call result is assumed here.",
+  "execution_in_this_task": "SFT_VALIDATION_COMPLETE; GRPO_STOPPED_FULL_TEXT_COMET_UNRESOLVED; FINAL_TEST_NOT_RUN",
+  "dataset_status": "REAL_CORPUS_SPLITS_FROZEN_AUTOMATIC_AUDIT_PASS; SFT_COMPLETE; GRPO_AND_SHARED_ASSETS_PENDING",
+  "dataset_config": "configs/experiment.json",
+  "synthetic_data_allowed": false,
+  "schema_version": 2,
+  "matrix_version": "2026-09-21-v2-paper-weights",
+  "design_document": "docs/07-实验矩阵与GRPO方案.md",
+  "grpo_config": "configs/grpo.proposed.json",
+  "contrasts": [
+    {
+      "id": "project_sft",
+      "left_cell": "A0",
+      "right_cell": "B0",
+      "delta": "B0_minus_A0",
+      "purpose": "Effect of project SFT on held-out same-project translations.",
+      "classification": "primary"
+    },
+    {
+      "id": "additional_grpo",
+      "left_cell": "B0",
+      "right_cell": "C0",
+      "delta": "C0_minus_B0",
+      "purpose": "Effect of adding GRPO; not a comparison against equal-budget continued SFT.",
+      "classification": "secondary"
+    },
+    {
+      "id": "direct_grpo",
+      "left_cell": "A0",
+      "right_cell": "F0",
+      "delta": "F0_minus_A0",
+      "purpose": "Effect of GRPO without project SFT.",
+      "classification": "secondary"
+    },
+    {
+      "id": "sft_initialization",
+      "left_cell": "F0",
+      "right_cell": "C0",
+      "delta": "C0_minus_F0",
+      "purpose": "Effect of prior project SFT at the same GRPO budget; total training cost and exposure differ.",
+      "classification": "secondary"
+    },
+    {
+      "id": "diversity_reward",
+      "left_cell": "C0",
+      "right_cell": "D0",
+      "delta": "D0_minus_C0",
+      "purpose": "Effect of nonzero diversity reward with all other reward coefficients and training settings held fixed.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_A",
+      "left_cell": "A0",
+      "right_cell": "A1",
+      "delta": "A1_minus_A0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_B",
+      "left_cell": "B0",
+      "right_cell": "B1",
+      "delta": "B1_minus_B0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_C",
+      "left_cell": "C0",
+      "right_cell": "C1",
+      "delta": "C1_minus_C0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_D",
+      "left_cell": "D0",
+      "right_cell": "D1",
+      "delta": "D1_minus_D0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_E",
+      "left_cell": "E0",
+      "right_cell": "E1",
+      "delta": "E1_minus_E0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_F",
+      "left_cell": "F0",
+      "right_cell": "F1",
+      "delta": "F1_minus_F0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "frontier_B0",
+      "left_cell": "B0",
+      "right_cell": "E0",
+      "delta": "E0_minus_B0",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_C0",
+      "left_cell": "C0",
+      "right_cell": "E0",
+      "delta": "E0_minus_C0",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_D0",
+      "left_cell": "D0",
+      "right_cell": "E0",
+      "delta": "E0_minus_D0",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_F0",
+      "left_cell": "F0",
+      "right_cell": "E0",
+      "delta": "E0_minus_F0",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_B1",
+      "left_cell": "B1",
+      "right_cell": "E1",
+      "delta": "E1_minus_B1",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_C1",
+      "left_cell": "C1",
+      "right_cell": "E1",
+      "delta": "E1_minus_C1",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_D1",
+      "left_cell": "D1",
+      "right_cell": "E1",
+      "delta": "E1_minus_D1",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_F1",
+      "left_cell": "F1",
+      "right_cell": "E1",
+      "delta": "E1_minus_F1",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    }
+  ],
+  "research_rounds": [
+    {
+      "round": 1,
+      "contrasts": [
+        "project_sft"
+      ]
+    },
+    {
+      "round": 2,
+      "contrasts": [
+        "additional_grpo",
+        "direct_grpo",
+        "sft_initialization"
+      ]
+    },
+    {
+      "round": 3,
+      "contrasts": [
+        "diversity_reward"
+      ]
+    },
+    {
+      "round": 4,
+      "contrasts": [
+        "shared_assets_A",
+        "shared_assets_B",
+        "shared_assets_C",
+        "shared_assets_D",
+        "shared_assets_E",
+        "shared_assets_F",
+        "frontier_B0",
+        "frontier_C0",
+        "frontier_D0",
+        "frontier_F0",
+        "frontier_B1",
+        "frontier_C1",
+        "frontier_D1",
+        "frontier_F1"
+      ]
+    }
+  ],
+  "execution_plan": {
+    "system_count": 6,
+    "input_condition_count": 2,
+    "evaluation_cell_count": 12,
+    "formal_sft_jobs": 1,
+    "formal_grpo_jobs": 3,
+    "formal_training_jobs_excluding_smoke": 4,
+    "selected_grpo_systems": 3,
+    "note": "Paper weights fixed: one SFT job, two independent post-SFT GRPO jobs, one direct GRPO job. Reuse checkpoints for both input conditions; no reward weight search or sequential test-guided tuning.",
+    "freeze_all_selection_before_final_test": true,
+    "same_saved_cell_outputs_reused_across_contrasts": true,
+    "direct_grpo_reward_matched_to": "grpo_no_diversity"
+  },
+  "dataset_manifest": "data/splits/ek2-real-v0.1/manifest.json",
+  "validation_preview": {
+    "status": "COMPLETE",
+    "systems": [
+      "A",
+      "B",
+      "E"
+    ],
+    "condition": 0,
+    "n": 200,
+    "groups": 21,
+    "report": "reports/validation-2026-09-22-v2/summary.json",
+    "final_test": "NOT_RUN"
+  },
+  "pure_sft_epoch_extension": {
+    "config": "configs/sft_epochs_20260922.json",
+    "document": "docs/09-纯SFT轮数对照.md",
+    "condition": "direct_translation",
+    "epochs": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "existing_epoch1_cell": "B0",
+    "additional_cells": [
+      "B2_0",
+      "B3_0",
+      "B4_0"
+    ],
+    "all_shared_settings_fixed": true,
+    "grpo_initialization_remains": "B0 at original step1006",
+    "final_test_execution": "NOT_RUN",
+    "run": "runs/2026-09-22_sft_epochs_01",
+    "validation_status": "COMPLETE",
+    "selected_epoch_by_valid_loss": 1,
+    "report": "reports/sft-epochs-2026-09-22/summary.json"
+  },
+  "grpo_execution_protocol": "configs/grpo_20260922_v3.json",
+  "grpo_execution_status": "STOPPED_USER_REJECTED_OVERFLOW_PENALTY_AND_SKIPPING",
+  "final_evaluation_drafts": [
+    "configs/final_evaluation_20260922.json",
+    "configs/final_evaluation_20260922_v2.json"
+  ],
+  "final_evaluation_status": "DRAFTS_NOT_RUN_NEED_REVISION_TO_GUARANTEE_FULL_TEXT_SCORES"
+}

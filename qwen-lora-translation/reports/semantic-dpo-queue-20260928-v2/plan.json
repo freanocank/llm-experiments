@@ -1,0 +1,24 @@
+{
+  "protocol": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/semantic_dpo_v2_20260928.json",
+    "sha256": "de463cff924e3601920832a20a9d35476c396f2ac226f0e2c4ffd5fc6f1f0d4e",
+    "bytes": 9720
+  },
+  "order": [
+    "sft",
+    "dpo"
+  ],
+  "GPU_serial": true,
+  "finite_queue_only": true,
+  "automatic_monitoring": false,
+  "phases": [
+    "train both54",
+    "independent training audit",
+    "dev200 both and full scores",
+    "freeze dev gates",
+    "regression300 both and full scores",
+    "independent audit",
+    "curves and editable Excel"
+  ],
+  "technical_correction": "No formal updates in attempt01. Same reference/policy differentiable FP32 path, native evaluation in separate process."
+}

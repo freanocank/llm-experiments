@@ -1,0 +1,118 @@
+--- scripts/run_sft_v2_rank16_epochs_20260924.py
++++ scripts/run_sft_v2_low_lr_20260924.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Continue the frozen v2 rank16 Adam trajectory to 1.25 and 1.5 epochs."""
++"""Matched lower-LR continuation; preserve parent Adam moments and step."""
+ import argparse
+ import gc
+ import json
+@@ -45,18 +45,40 @@
+             raise ValueError('Frozen artifact changed: ' + str(path))
+ 
+ 
++def restore_adam(optimizer, folder, config, step):
++    saved = dict(mx.load(str(folder / 'optimizer.safetensors')))
++    optimizer.state = tree_unflatten(list(saved.items()))
++    mx.eval(optimizer.state)
++    if int(optimizer.step.item()) != step or abs(float(optimizer.learning_rate.item()) - config['parent_learning_rate']) > 1e-11:
++        raise ValueError('Parent Adam counter or learning rate mismatch')
++    if optimizer._schedulers:
++        raise ValueError('Only constant learning rate is permitted')
++    optimizer.learning_rate = config['learning_rate']
++    mx.eval(optimizer.state)
++    actual = dict(tree_flatten(optimizer.state))
++    unchanged = set(actual) == set(saved) and all(
++        bool(mx.array_equal(value, actual[key]).item())
++        for key, value in saved.items() if key != 'learning_rate')
++    if not unchanged or abs(float(optimizer.learning_rate.item()) - config['learning_rate']) > 1e-11:
++        raise ValueError('Learning-rate change modified Adam moments or step')
++    return {'status': 'PASS', 'step': int(optimizer.step.item()),
++            'parent_learning_rate': float(saved['learning_rate'].item()),
++            'effective_learning_rate': float(optimizer.learning_rate.item()),
++            'unchanged_state_tensors_except_learning_rate': len(saved) - 1,
++            'moments_and_counter_exact': True, 'optimizer_reset': False}
++
++
+ def restore(model, optimizer, folder, config, step):
+     weights = mx.load(str(folder / 'adapters.safetensors'))
+     actual = dict(tree_flatten(model.trainable_parameters()))
+     if set(weights) != set(actual) or any(weights[k].shape != v.shape for k, v in actual.items()):
+         raise ValueError('Checkpoint adapter layout mismatch')
+     model.load_weights(list(weights.items()), strict=False)
+-    optimizer.state = tree_unflatten(list(mx.load(str(folder / 'optimizer.safetensors')).items()))
++    audit = restore_adam(optimizer, folder, config, step)
+     mx.eval(model.trainable_parameters(), optimizer.state)
+-    if int(optimizer.step.item()) != step or abs(float(optimizer.learning_rate.item()) - config['learning_rate']) > 1e-11:
+-        raise ValueError('Adam counter or learning rate mismatch')
+     if not all(bool(mx.array_equal(v, dict(tree_flatten(model.trainable_parameters()))[k]).item()) for k, v in weights.items()):
+         raise ValueError('Restored adapter tensor differs')
++    return audit
+ 
+ 
+ def update(model, optimizer, vg, row):
+@@ -91,6 +113,7 @@
+ 
+ def run(args, rec):
+     config = json.loads(args.protocol.read_text())
++    matched_first = read_jsonl(ROOT / config['matched_control_run'] / 'logs/train_steps.jsonl')[0]
+     parent = ROOT / config['parent_run']
+     parent_manifest = json.loads((parent / 'run-manifest.json').read_text())
+     if sha(parent / 'run-manifest.json') != config['parent_manifest_sha256'] or parent_manifest['status'] != 'complete':
+@@ -145,7 +168,8 @@
+         raise ValueError('Adapter module layout differs from parent')
+     optimizer = optim.Adam(learning_rate=config['learning_rate'], betas=[.9, .999], eps=1e-8, bias_correction=True)
+     initial_adapter = ROOT / config['initial_adapter']
+-    restore(model, optimizer, initial_adapter, config, 6928)
++    restore_audit = restore(model, optimizer, initial_adapter, config, 6928)
++    write_json(rec.root / 'outputs/learning_rate_restore_check.json', restore_audit)
+     value, detail = evaluate(model, valid)
+     prior = json.loads((parent / 'outputs/valid_step_6928.json').read_text())
+     if abs(value - prior['loss']) > 1e-7:
+@@ -163,6 +187,8 @@
+     vg = nn.value_and_grad(model, loss_fn)
+     # One reversible update checks that reloading preserves both the model and Adam.
+     smoke_loss, smoke_grad, _ = update(model, optimizer, vg, train[order[0]])
++    if abs(smoke_loss - matched_first['loss']) > 1e-7 or abs(smoke_grad - matched_first['gradient_norm_before_clip']) > 1e-5:
++        raise ValueError('First pre-update loss/gradient differs from matched high-LR control')
+     expected_weights = dict(tree_flatten(model.trainable_parameters()))
+     expected_state = dict(tree_flatten(optimizer.state))
+     restore(model, optimizer, initial_adapter, config, 6928)
+@@ -183,7 +209,11 @@
+         for within, index in enumerate(order, 1):
+             step = 6928 + within
+             row = train[index]
++            if abs(float(optimizer.learning_rate.item()) - config['learning_rate']) > 1e-11:
++                raise ValueError('Learning rate drift before update')
+             scalar, gradient, elapsed = update(model, optimizer, vg, row)
++            if abs(float(optimizer.learning_rate.item()) - config['learning_rate']) > 1e-11:
++                raise ValueError('Learning rate drift after update')
+             last_completed = step
+             if within == 1:
+                 actual_weights = dict(tree_flatten(model.trainable_parameters()))
+@@ -193,6 +223,8 @@
+                 check = {'status': 'PASS' if weights_equal and state_equal and scalar == smoke_loss and gradient == smoke_grad else 'FAIL',
+                          'step': step, 'adapter_tensors_exact': weights_equal, 'adam_tensors_exact': state_equal,
+                          'loss_difference': scalar - smoke_loss, 'gradient_difference': gradient - smoke_grad,
++                         'matched_high_lr_loss_difference': scalar - matched_first['loss'],
++                         'matched_high_lr_gradient_difference': gradient - matched_first['gradient_norm_before_clip'],
+                          'discarded_probe_updates': 1, 'effective_new_updates': 1}
+                 write_json(rec.root / 'outputs/first_update_replay_check.json', check)
+                 if check['status'] != 'PASS':
+@@ -204,6 +236,7 @@
+             update_seconds += elapsed
+             record = {'step': step, 'epoch': step / 6928, 'step_in_epoch': within,
+                       'segment_id': row['segment_id'], 'loss': scalar,
++                      'learning_rate': float(optimizer.learning_rate.item()),
+                       'gradient_norm_before_clip': gradient, 'seconds': elapsed,
+                       'complete_tokens': len(row['tokens']), 'supervised_tokens': row['target_tokens'],
+                       'peak_metal_gb': mx.get_peak_memory() / 1e9, 'active_metal_gb': mx.get_active_memory() / 1e9}
+@@ -273,6 +306,8 @@
+               'new_steps': len(order), 'total_steps': 10392, 'new_supervised_tokens': tokens_seen,
+               'total_supervised_tokens': 193092 + tokens_seen, 'train_records': 6928,
+               'rank': 16, 'last_blocks': 32, 'learning_rate': config['learning_rate'],
++              'parent_learning_rate': config['parent_learning_rate'], 'optimizer_moments_preserved': True,
++              'matched_control_run': config['matched_control_run'],
+               'checkpoints': checkpoints, 'selected_step': selected['step'], 'selected_adapter': selected['path'],
+               'selection': config['checkpoint_selection'], 'trainable_parameters': info['trainable_parameters'],
+               'continuation_token_weighted_loss': weighted_loss / tokens_seen,

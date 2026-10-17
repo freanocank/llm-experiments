@@ -1,0 +1,195 @@
+{
+  "created_utc": "2026-10-08T18:16:58+00:00",
+  "status": "PREREGISTERED_SAMPLING_POLICY_GPU_NOT_RUN",
+  "hypothesis": "New61 uniform-prefix exposure gave new8 only10 of88 exposures; all8 preference margins improved but5 specific errors persisted. Test fixed4 exposures per new item, while retaining every original53 at leastonce, at same44 updates. Insufficient exposure is a hypothesis, not established cause.",
+  "scope": "POST_TEST_EXPLORATORY_SAME61_NEW8_REPEAT_ALLOCATION",
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "initializer_selection": "Frozen original seed42 G750, never reselected using exposed regression.",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "dropout": 0,
+  "learning_rate": 1e-06,
+  "optimizer": "Fresh Adam; betas.9/.999,epsilon1e-8,bias correction; only DPO arm",
+  "gradient_clip": 1.0,
+  "batch_size": 2,
+  "seed": 42,
+  "steps": 44,
+  "passes": 2,
+  "checkpoints": [
+    22,
+    44
+  ],
+  "DPO_beta": 0.1,
+  "DPO_label_smoothing": 0,
+  "SFT_auxiliary_loss": 0,
+  "loss": {
+    "sft": "arithmetic mean of two per-example completion-token mean NLL values",
+    "dpo": "arithmetic mean of two standard DPO losses, summed completion logp inside each"
+  },
+  "reference_cache": "Reuse original53 verified same differentiable graph references; compute8 new references with same value_and_grad auxiliary outputs at frozen G750 and discard gradients.",
+  "technical_probe": "Initial full200 native validation and parent-output parity; first pair/new short/new long/global longest single-gradient identities; first pair group and short/long mean raw-gradient identities; finite gradients; save/reload/reset/first-update exact replay.",
+  "selection": "Fixed44 endpoint;22 is diagnostic, no checkpoint choice using dev or exposed regression.",
+  "training_data": "Exactly same61 dictionaries, source/target/negative/tokens. Only repeat allocation and resulting late-tail ordering changed; new8 are all repeated equally, not filtered using endpoint successes.",
+  "max_training_sequence": 1024,
+  "truncation": false,
+  "max_metal_memory_GiB": 16,
+  "inference": "Same frozen source/module/key prompt, native greedy TF32=1,max512; no glossary/extra context.",
+  "regression_prompts": "runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+  "generation_run": "runs/2026-10-09_deployment_priority_generation_01",
+  "evaluation": {
+    "dev_rows": 200,
+    "exposed_regression_rows": 300,
+    "quality": [
+      "full COMET",
+      "corpus BLEU zh",
+      "chrF"
+    ],
+    "primary_contrast": "priority61_dpo minus frozen deployment61_dpo. Secondary original53/refreshed53/same53SFT/44/58/G750/DS10 cached. Different repeated tokens and late recency; not isolated per-token effect or equal compute.",
+    "COMET_overflow": "Keep whole raw text and all candidates. Stop new scoring/queue on any new over-capacity candidate; repair scoring ability in a separately versioned attempt before making a full COMET claim. Do not truncate, omit or invent scores.",
+    "dev_gate": "Full COMET;zero caps/empty/large dynamic repetitions;COMET and BLEU points >= G_parent;syntax-review candidates <= parent. Candidate flags are not human error accuracy.",
+    "regression_reselection": false,
+    "DeepSeek": "Reuse ten frozen rounds with uncertainty; no API calls."
+  },
+  "numerical_policy": {
+    "training_floating_dtype": "float32",
+    "training_MLX_ENABLE_TF32": "0",
+    "reference_path": "Exact same differentiable shared DPO value_and_grad graph, auxiliary chosen/rejected logps; no forward-only cache.",
+    "base_quantization": "packed4bit unchanged",
+    "evaluation": "separate serial native precision TF32=1",
+    "initial_loss_log2_absolute_tolerance": 1e-05,
+    "initial_gradient_identity_absolute_tolerance": 1e-05
+  },
+  "limitations": [
+    "Same61 real source/target/negative full dictionaries. Original53 retained exactly; no refreshed negatives, invented text or extra source data.",
+    "Sampling policy changes repetition frequency and late ordering jointly. New8 exposures10->32, original53 78->56. All61 seen once;44 updates88 exposures unchanged; token compute is not matched.",
+    "All8 repeated equally, including3 whose selected errors are absent; this is not cherry-picking five current failures.",
+    "Full-sequence likelihood movement does not localize error-token improvements; no claim insufficient exposure is proven.",
+    "Fixed44 endpoint,22 diagnostic only; current61 parent not used as initializer. FreshG750/Adam, exact common30-update prefix required.",
+    "Dev200 and exposed300 repeatedly explored; not independent confirmation. Challenge body remains sealed. No new API or model downloads.",
+    "Stop on score capacity failure with complete text preserved; no truncation, subset omissions, or invented scores."
+  ],
+  "references": [
+    {
+      "title": "Direct Preference Optimization",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "role": "Reuse previously verified standard DPO formulation; local MLX adaptation."
+    },
+    {
+      "title": "MLX value_and_grad auxiliary outputs",
+      "url": "https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.value_and_grad.html",
+      "role": "Matched reference and optimized forward path; local exact-gradient diagnostic retained."
+    }
+  ],
+  "arms": {
+    "dpo": {
+      "run": "runs/2026-10-09_deployment_priority_dpo_01",
+      "package": "data/prepared/ek2-deployment-priority-20261009",
+      "initial_loss_reference_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "pairs": 61,
+      "legacy_pairs": 53,
+      "new_pairs": 8,
+      "training_groups": 32,
+      "steps": 44,
+      "examples_seen": 88,
+      "effective_batch_size": 2,
+      "chosen_tokens_total": 8319,
+      "rejected_tokens_total": 8206,
+      "chosen_tokens_per_unique_pass": 5505,
+      "rejected_tokens_per_unique_pass": 5384,
+      "max_complete_sequence": 638,
+      "exposure_origins": {
+        "legacy44": 47,
+        "deployment_greedy9": 9,
+        "deployment_round2_greedy8": 32
+      },
+      "exposure_cohorts": {
+        "original53": 56,
+        "round2_new8": 32
+      },
+      "frequency_counts": {
+        "2": 3,
+        "1": 50,
+        "4": 8
+      },
+      "effective_exposure_passes": 1.4426229508196722
+    }
+  },
+  "frozen_data": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-priority-20261009/canonical/train_sft.jsonl",
+      "sha256": "7cf73c1cc6b32ad99328bfc08cbcc4578a9ea9666c6e69089b5f8f49751d5b45",
+      "bytes": 180851
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-priority-20261009/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "bytes": 483903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-priority-20261009/preference-pairs.json",
+      "sha256": "93441206ef84afb2c2b2c40447061df72b557af184fa448e3cf03e59fc9e45ef",
+      "bytes": 673139
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-priority-20261009/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "bytes": 1222
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-priority-20261009/selection.json",
+      "sha256": "997730d0ddbf11b63e607bd63dd2b6b0ef3ff1a0729fa3fff6ef5a144bfac17a",
+      "bytes": 6661
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-priority-20261009/training/sft/train.jsonl",
+      "sha256": "87d7734abbd96ebf2d4cca2629c481382ef2e36dc4ba9da8ba2012686f2ef199",
+      "bytes": 81991
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-priority-20261009/training/sft/valid.jsonl",
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad",
+      "bytes": 173375
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-priority-20261009/training-order.json",
+      "sha256": "4d351af1289a28c4c7d0c412c1e960f835fa189e150d97aa3ce95ab4f4e4aadc",
+      "bytes": 9555
+    }
+  ],
+  "micro_batch_size": 1,
+  "gradient_accumulation": 2,
+  "reference_cache_source": "runs/2026-10-08_deployment_error_dpo_01/inputs/reference-logps.json",
+  "reference_cache_sha256": "cfa8c7ff1d86f91156b761389b52e7a83e655a9dc714aa58c5da8389427aca60",
+  "gradient_accumulation_probe": {
+    "groups": "first two pairs; first pair plus longest complete sequence",
+    "max_absolute_difference": 1e-05,
+    "max_relative_L2": 1e-05,
+    "max_loss_difference": 0.0001,
+    "formal_updates_before_pass": 0,
+    "failure_policy": "retain full inputs and all raw/direct tensors; stop; do not relax tolerance"
+  },
+  "exposure_budget": 88,
+  "paired_control": {
+    "report": "reports/deployment-round2-v2-20261008",
+    "arm": "deployment61_dpo",
+    "run": "runs/2026-10-08_deployment_round2_dpo_v2_01",
+    "evidence": "Frozen same61 uniform-prefix comparator; no API, old generation or scoring reruns."
+  },
+  "generated_arms": [
+    "dpo"
+  ],
+  "result_key": "priority61_dpo",
+  "expected_single_probe_count": 4,
+  "expected_accumulation_probe_count": 3,
+  "schedule_control": {
+    "prefix_exposures_identical": 61,
+    "first_updates_exact_required": 30,
+    "checkpoint22_all_LoRA_Adam_exact_required": true,
+    "new8_exposures": 32,
+    "original53_exposures": 56
+  }
+}

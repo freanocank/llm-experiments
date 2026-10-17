@@ -1,0 +1,60 @@
+{
+  "utc": "2026-10-09T11:25:44.149784+00:00",
+  "files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_generation_precision_queue_20261009.py",
+      "sha256": "aa5228b2dab6d05664fde014dbfe28b4a98133a5e7636b4ce217d03d22e04527"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_generation_precision_path_20261009.py",
+      "sha256": "1ef54907f25eb14ca46525b2a3c6b3d03d74a90049ee9a5592fdcfd6c52b0acb"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/audit_generation_precision_path_20261009.py",
+      "sha256": "2fafe57a86b18011c9695d637a2c0eded01dde665e0d7b0cea10f1277e75ad1a"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/audit_generation_precision_inputs_20261009.py",
+      "sha256": "e4e9015a70d6cee794be68aaa45291e765b6edca14035a7fdc22a675155aaa7d"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/generation-precision-path-20261009/plan.json",
+      "sha256": "1fdc819175ed726acf7a0043097f91ed105735a52677b1b49b4e0d54166c1aa7"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/generation-precision-path-20261009/inputs.json",
+      "sha256": "ddc8b356b88d8ad9f032f399c7acbf05fb6efc7ec04acac0869271d928c5d788"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/generation-precision-path-20261009/cpu-independent-audit.json",
+      "sha256": "95597921715bf628245bf1df09c8ad01bbe4230649ddb1c619d010b7c0c62834"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/ul-context-refresh-queue-20261009/workbook-postcommit-check.json",
+      "sha256": "cadcb9b01a79de973e726680341d8724164252100c496f763de0cec94010aa33"
+    }
+  ],
+  "conditions": [
+    {
+      "key": "native_tf32_1",
+      "promote_fp32": false,
+      "MLX_ENABLE_TF32": "1"
+    },
+    {
+      "key": "native_tf32_0",
+      "promote_fp32": false,
+      "MLX_ENABLE_TF32": "0"
+    },
+    {
+      "key": "fp32_tf32_0",
+      "promote_fp32": true,
+      "MLX_ENABLE_TF32": "0"
+    },
+    {
+      "key": "fp32_tf32_1",
+      "promote_fp32": true,
+      "MLX_ENABLE_TF32": "1"
+    }
+  ],
+  "scope": "Forced historical complete token trajectories; no free generated translations, no optimizer."
+}

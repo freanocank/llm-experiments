@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "mode": "smoke",
+  "arm": "G",
+  "groups": 50,
+  "rollouts": 200,
+  "optimizer_updates": 48,
+  "zero_variance_groups": 2,
+  "changed_adapter_tensors": 496,
+  "selected_step": 50,
+  "selected_adapter": "adapters/2026-09-27_metricx_half_lr_seed43_smoke_01/step-0050",
+  "selected_valid_MetricX": null,
+  "checkpoints": [
+    {
+      "step": 50,
+      "path": "adapters/2026-09-27_metricx_half_lr_seed43_smoke_01/step-0050",
+      "sha256": "bda89ce25892619ab450d900e31f450515c784744d4258a2d9fb477b3ef92428"
+    }
+  ],
+  "reload_loss_difference": 0.0,
+  "reload_greedy_tokens_equal": true,
+  "base_hash_unchanged": true,
+  "smoke_max_logp_difference": 0.0001010894775390625,
+  "smoke_max_mean_logp_difference": 1.7983572823660715e-05,
+  "training_floating_dtype": "float32",
+  "validation_floating_dtype": "native checkpoint BF16/FP32",
+  "training_mlx_enable_tf32": "0",
+  "evaluation_mlx_enable_tf32": "1",
+  "native_subprocess_reload": {
+    "loss": 0.010486606508493423,
+    "reload_loss_difference": 0.0,
+    "reload_greedy_tokens_equal": true,
+    "generation": {
+      "segment_id": "EK2-3a1fdb2ec64d47950862",
+      "token_ids": [
+        111095,
+        99667,
+        58,
+        48179,
+        4376,
+        91,
+        36,
+        1404,
+        6084,
+        793,
+        91,
+        36,
+        60,
+        103857
+      ],
+      "text": "[local translation]",
+      "eos": true,
+      "hit_cap": false
+    }
+  },
+  "native_precision_round_trip_exact": true,
+  "peak_metal_gb": 24.11479363,
+  "process_max_rss_bytes": 3675439104,
+  "training_validation_reload_seconds": 437.7652441250393,
+  "test_generated": false,
+  "swap_at_end": "vm.swapusage: total = 41984.00M  used = 40909.50M  free = 1074.50M  (encrypted)"
+}

@@ -1,0 +1,187 @@
+{
+  "created_utc": "2026-10-08T12:44:11+00:00",
+  "status": "PREREGISTERED_GPU_NOT_RUN",
+  "hypothesis": "Same53 original chosen pairs and fixed44 updates; replace only two obsolete negative strings with actual full greedy outputs that still contain source-supported errors. Test once whether refreshing the error path helps; no presumed hardness or benefit.",
+  "scope": "POST_TEST_EXPLORATORY_TWO_REAL_GREEDY_NEGATIVE_REFRESH",
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "initializer_selection": "Frozen original seed42 G750, never reselected using exposed regression.",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "dropout": 0,
+  "learning_rate": 1e-06,
+  "optimizer": "Fresh Adam in both arms; betas.9/.999,epsilon1e-8,bias correction",
+  "gradient_clip": 1.0,
+  "batch_size": 2,
+  "seed": 42,
+  "steps": 44,
+  "passes": 2,
+  "checkpoints": [
+    22,
+    44
+  ],
+  "DPO_beta": 0.1,
+  "DPO_label_smoothing": 0,
+  "SFT_auxiliary_loss": 0,
+  "loss": {
+    "sft": "arithmetic mean of two per-example completion-token mean NLL values",
+    "dpo": "arithmetic mean of two standard DPO losses, summed completion logp inside each"
+  },
+  "reference_cache": "Original44 same-graph reference constants exact; recompute9 additions including2 changed negatives at originalG750 with the differentiable DPO auxiliary graph, zero updates.",
+  "technical_probe": "Original short/long and new9 probes, plus both actually refreshed pairs and their raw mean-gradient group; finite gradients, save/reload/reset/first-step replay; full200 native validation. Fresh Adam.",
+  "selection": "Fixed44 endpoint;22 is diagnostic, no checkpoint choice using dev or exposed regression.",
+  "training_data": "Same53 sources, original targets and order;51 full pair dictionaries exact,2 real rejected texts refreshed. Original44 preserved. No invented negative or target rewrite.",
+  "max_training_sequence": 1024,
+  "truncation": false,
+  "max_metal_memory_GiB": 16,
+  "inference": "Same frozen source/module/key prompt, native greedy TF32=1,max512; no glossary/extra context.",
+  "regression_prompts": "runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+  "generation_run": "runs/2026-10-08_negative_refresh_generation_v2_01",
+  "evaluation": {
+    "dev_rows": 200,
+    "exposed_regression_rows": 300,
+    "quality": [
+      "full COMET",
+      "corpus BLEU zh",
+      "chrF"
+    ],
+    "primary_contrast": "refreshed53_dpo minus deployment53_dpo; also deployment53_sft/legacy44/58/G750/DeepSeek10. Same original chosen inputs and hyperparameters; unequal rejected-token compute. No independent or stable-win claim.",
+    "COMET_overflow": "Keep whole raw text and all candidates. Stop new scoring/queue on any new over-capacity candidate; repair scoring ability in a separately versioned attempt before making a full COMET claim. Do not truncate, omit or invent scores.",
+    "dev_gate": "Full COMET;zero caps/empty/large dynamic repetitions;COMET and BLEU points >= G_parent;syntax-review candidates <= parent. Candidate flags are not human error accuracy.",
+    "regression_reselection": false,
+    "DeepSeek": "Reuse ten frozen rounds with uncertainty; no API calls."
+  },
+  "numerical_policy": {
+    "training_floating_dtype": "float32",
+    "training_MLX_ENABLE_TF32": "0",
+    "reference_path": "Exact same differentiable shared DPO value_and_grad graph, auxiliary chosen/rejected logps; no forward-only cache.",
+    "base_quantization": "packed4bit unchanged",
+    "evaluation": "separate serial native precision TF32=1",
+    "initial_loss_log2_absolute_tolerance": 1e-05,
+    "initial_gradient_identity_absolute_tolerance": 1e-05
+  },
+  "limitations": [
+    "Only two changed negatives, both previously seen training sources; not a broad new-data study or independent accuracy sample.",
+    "Original targets and assistant semantic review are fallible, not human gold.",
+    "Training negative generator is frozen53 DPO endpoint, but new training starts originalG750; no continuation of an unpromoted endpoint.",
+    "Same53 chosen sources,target tokens,order,updates and exposures; negative lengths and reference logps change, not equalcompute.",
+    "The third persistent error is identical to its old negative and stays unchanged, not claimed as newly refreshed.",
+    "Dev200 and exposed regression300 repeatedly explored; challenge body stays unopened.",
+    "Teacher-forced preference margin is diagnostic, not evidence of greedy repair.",
+    "All failed,empty,capped,repeated or scoring-overflow candidates must be preserved in full; no deletion,rewriting,truncation,omitted scores or arbitrary penalties."
+  ],
+  "references": [
+    {
+      "title": "Direct Preference Optimization",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "role": "Reuse previously verified standard DPO formulation; local MLX adaptation."
+    },
+    {
+      "title": "MLX value_and_grad auxiliary outputs",
+      "url": "https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.value_and_grad.html",
+      "role": "Matched reference and optimized forward path; local exact-gradient diagnostic retained."
+    }
+  ],
+  "arms": {
+    "dpo": {
+      "run": "runs/2026-10-08_negative_refresh_dpo_v2_01",
+      "package": "data/prepared/ek2-negative-refresh-v2-20261008",
+      "initial_loss_reference_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "pairs": 53,
+      "legacy_pairs": 44,
+      "new_pairs": 9,
+      "training_groups": 24,
+      "steps": 44,
+      "examples_seen": 88,
+      "effective_batch_size": 2,
+      "chosen_tokens_total": 7731,
+      "rejected_tokens_total": 7532,
+      "chosen_tokens_per_unique_pass": 4631,
+      "rejected_tokens_per_unique_pass": 4503,
+      "max_complete_sequence": 638,
+      "exposure_origins": {
+        "legacy44": 73,
+        "deployment_greedy9": 15
+      },
+      "frequency_counts": {
+        "2": 35,
+        "1": 18
+      },
+      "effective_exposure_passes": 1.6603773584905661
+    }
+  },
+  "frozen_data": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-negative-refresh-v2-20261008/canonical/train_sft.jsonl",
+      "sha256": "8bae9230e724f4c197ece85b5a3df47b713a3cbf39480afd0cc833aaae56472e",
+      "bytes": 154851
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-negative-refresh-v2-20261008/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "bytes": 483903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-negative-refresh-v2-20261008/preference-pairs.json",
+      "sha256": "4d4e7a39187b4abaaf341df6cfd94774833a0fa5df0cf69ffdd30428a6869b51",
+      "bytes": 583207
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-negative-refresh-v2-20261008/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "bytes": 1222
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-negative-refresh-v2-20261008/selection.json",
+      "sha256": "b50bd76d74b177a8682890c182af5308f7042e4d087fa9fb89f9d7facc2ad92a",
+      "bytes": 8019
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-negative-refresh-v2-20261008/training/sft/train.jsonl",
+      "sha256": "6068e04fb3de059db46218c1e4e9adc0b8d2baf8c93aecfe433f2fc61a24b5a4",
+      "bytes": 68973
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-negative-refresh-v2-20261008/training/sft/valid.jsonl",
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad",
+      "bytes": 173375
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-negative-refresh-v2-20261008/training-order.json",
+      "sha256": "f8e0cc4b6ddd5a0b7cca52d7457ab6cbab13157c881d38b55bf50bc600a3f06e",
+      "bytes": 8944
+    }
+  ],
+  "micro_batch_size": 1,
+  "gradient_accumulation": 2,
+  "reference_cache_source": "runs/2026-10-03_coverage_dpo_02/inputs/reference-logps.json",
+  "reference_cache_sha256": "fff4d525c0a307025747256a037a62485f322eac220551599c6c294ad94a926f",
+  "gradient_accumulation_probe": {
+    "groups": "first two pairs; first pair plus longest complete sequence",
+    "max_absolute_difference": 1e-05,
+    "max_relative_L2": 1e-05,
+    "max_loss_difference": 0.0001,
+    "formal_updates_before_pass": 0,
+    "failure_policy": "retain full inputs and all raw/direct tensors; stop; do not relax tolerance"
+  },
+  "exposure_budget": 88,
+  "paired_control": {
+    "report": "reports/deployment-sft-20261008",
+    "arm": "deployment53_dpo",
+    "run": "runs/2026-10-08_deployment_error_dpo_01",
+    "evidence": "Frozen same53 original DPO full500; same parent,chosen targets/order/LR/objective/44 updates88 exposures. Rejected texts,tokens and reference probabilities differ. Reuse all prior endpoints andDeepSeek10 without regeneration."
+  },
+  "generated_arms": [
+    "dpo"
+  ],
+  "result_key": "refreshed53_dpo",
+  "expected_single_probe_count": 6,
+  "expected_accumulation_probe_count": 4,
+  "negative_refresh_ids": [
+    "EK2-38c3492826ab0907e330",
+    "EK2-f89ad9c6a92ef29f77ed"
+  ]
+}

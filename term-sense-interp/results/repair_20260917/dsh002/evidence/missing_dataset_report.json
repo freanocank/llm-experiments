@@ -1,0 +1,75 @@
+{
+  "task": "DSH-002 item 1: freeze the missing-unit input for the 14B-instruct freegen rerun",
+  "tag": "freegen-14bi-missing1353-v1",
+  "checks": {
+    "frozen_unique_keys": true,
+    "mutually_exclusive_with_old": true,
+    "union_equals_expected": true,
+    "old_is_subset_of_expected": true,
+    "frozen_is_subset_of_expected": true,
+    "no_excluded_terms_in_frozen": true
+  },
+  "counts": {
+    "dataset_rows": 1717,
+    "dataset_unique_keys": 1717,
+    "expected_units_excluding_excluded_terms": 1653,
+    "old_result_rows": 300,
+    "old_result_unique_keys": 300,
+    "missing_units": 1353,
+    "frozen_rows": 1353
+  },
+  "missing_by_condition": {
+    "cond0_noctx": 176,
+    "cond1_default": 176,
+    "cond2_gaming": 176,
+    "cond3_glossary": 177,
+    "cond4_frame_everyday": 177,
+    "cond5_frame_gaming": 177,
+    "cond6_glossary_explain": 177,
+    "cond7_glossary_clean": 117
+  },
+  "old_by_condition": {
+    "cond0_noctx": 40,
+    "cond1_default": 40,
+    "cond2_gaming": 40,
+    "cond3_glossary": 39,
+    "cond4_frame_everyday": 39,
+    "cond5_frame_gaming": 39,
+    "cond6_glossary_explain": 39,
+    "cond7_glossary_clean": 24
+  },
+  "expected_by_condition": {
+    "cond0_noctx": 216,
+    "cond1_default": 216,
+    "cond2_gaming": 216,
+    "cond3_glossary": 216,
+    "cond4_frame_everyday": 216,
+    "cond5_frame_gaming": 216,
+    "cond6_glossary_explain": 216,
+    "cond7_glossary_clean": 141
+  },
+  "hashes": {
+    "dataset_sha256": "80b3f7459bd411303dbfcf9619d39508787cf7c7807858174e8062b8ba79977f",
+    "old_result_sha256": "35f1ba731ec6c157d9d683e74459e59a51ffdf2f3f8a83ba3efa2c418cd12686",
+    "frozen_file_sha256": "2406bb28055f97f7554016c5ef7e25eab393996930160c92592ed4e01703c40e",
+    "records_sha256": "c7d2c3c00d2eca28f153eb9de5661dc199da936bd46a35ea9654c81a075ef1bd",
+    "missing_keys_sha256": "2257e69fd91ca7ae963efd8d618a498b3de91b89d7c21f36664ec304c7777c25"
+  },
+  "paths": {
+    "frozen": "results/repair_20260917/dsh002/frozen/dataset_freegen-14bi-missing1353-v1.jsonl",
+    "meta": "results/repair_20260917/dsh002/frozen/dataset_freegen-14bi-missing1353-v1.meta.json",
+    "report": "results/repair_20260917/dsh002/evidence/missing_dataset_report.json"
+  },
+  "excluded_terms": [
+    "burst",
+    "drop",
+    "flash",
+    "life",
+    "lock",
+    "push",
+    "skip",
+    "tempo"
+  ],
+  "old_result_identity": "legacy_not_verified",
+  "new_result_identity": "to_be_created_by_run_guard"
+}

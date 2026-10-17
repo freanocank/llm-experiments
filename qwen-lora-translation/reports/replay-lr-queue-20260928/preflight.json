@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "utc": "2026-09-28T07:39:33+00:00",
+  "only_changed_training_parameter": "learning_rate",
+  "old_lr": 2.5e-06,
+  "new_lr": 1.25e-06,
+  "unchanged_training_fields": [
+    "initializer",
+    "initializer_sha256",
+    "base_model",
+    "base_sha256",
+    "steps",
+    "rank",
+    "layers",
+    "scale",
+    "dropout",
+    "optimizer",
+    "gradient_clip",
+    "batch_size",
+    "seed",
+    "max_training_sequence",
+    "truncation",
+    "loss",
+    "checkpoints",
+    "validation",
+    "inference",
+    "frozen_data"
+  ],
+  "unchanged_optimizer_update_checkpoint_AST": true,
+  "old_frozen_files_rechecked": 67,
+  "arms": [
+    {
+      "arm": "random_matched",
+      "rows": 256,
+      "supervised_tokens": 13616,
+      "original_targets_unchanged": true,
+      "EOS_supervised": true,
+      "isolation": {
+        "dev200": {
+          "id": 0,
+          "group": 0,
+          "normalized_source": 0
+        },
+        "regression300": {
+          "id": 0,
+          "group": 0,
+          "normalized_source": 0
+        }
+      }
+    },
+    {
+      "arm": "targeted",
+      "rows": 256,
+      "supervised_tokens": 13616,
+      "original_targets_unchanged": true,
+      "EOS_supervised": true,
+      "isolation": {
+        "dev200": {
+          "id": 0,
+          "group": 0,
+          "normalized_source": 0
+        },
+        "regression300": {
+          "id": 0,
+          "group": 0,
+          "normalized_source": 0
+        }
+      }
+    }
+  ],
+  "GPU_probe": "NOT_RUN",
+  "new_generation": "NOT_RUN",
+  "new_API_calls": 0,
+  "challenge_opened": false
+}

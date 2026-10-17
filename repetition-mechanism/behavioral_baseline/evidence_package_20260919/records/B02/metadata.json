@@ -1,0 +1,304 @@
+{
+  "group": "B",
+  "batch": "factorial",
+  "variant": "qwen7b_base_chat",
+  "source": {
+    "package_file": "sources/factorial/selected_observations.jsonl",
+    "package_line": 1,
+    "source_path": "/workspace/llm-translation-lab/term-sense-interp/results/article_factorial_20260918/base_chat_observations.jsonl",
+    "source_file_sha256": "b343b31bd0e5ebde246854497e30e19749fcd4be57a09aef3e302964c5c49b83",
+    "extraction": "原始完整行摘录；不是完整源文件",
+    "source_line": 1,
+    "record_id": "craft__game_s0_everyday",
+    "variant": "qwen7b_base_chat",
+    "original_line_sha256": "22b3c8d773c666284a716033e0f60fd3d5a3f82059fab3e4b7ebabc8e2e5d86d",
+    "original_line_hash_includes_ending": true,
+    "omitted_fields": []
+  },
+  "id": "B02",
+  "term": "craft",
+  "family": "base",
+  "style": "chat",
+  "task_origin": "当时保存的 task_prompt",
+  "shots": 8,
+  "examples": [
+    "kettle",
+    "plants",
+    "bus",
+    "umbrella",
+    "kitchen",
+    "library",
+    "battery",
+    "sunset"
+  ],
+  "balanced": false,
+  "baseline_original": "B02",
+  "baseline_current": "A04",
+  "edit": "原8组完整示例；无提示修改",
+  "config": {
+    "model_id": "Qwen/Qwen2.5-7B",
+    "model_path": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+    "model_revision": "d149729398750b98c0af14eb82c78cfe92750796（本地snapshot路径）",
+    "tokenizer_class": "Qwen2Tokenizer（配置字段）；AutoTokenizer加载，后端独立版本未记录",
+    "torch": "未记录",
+    "transformers": "未记录",
+    "platform": "未记录",
+    "dtype": "bfloat16",
+    "quantization": "未使用量化加载参数（据生成代码）；额外量化配置未记录",
+    "device": "mps",
+    "do_sample": false,
+    "decoding": "手动原始logits argmax，KV cache",
+    "temperature": "不适用（手动贪心）；运行参数未记录",
+    "top_p": "不适用；运行参数未记录",
+    "top_k": "不适用；运行参数未记录",
+    "repetition_penalty": "未应用（代码未使用惩罚处理器）",
+    "no_repeat_ngram": "未应用",
+    "other_logits_processors": "未应用",
+    "max_new_tokens": 1024,
+    "eos_token_ids": [
+      151643,
+      151645
+    ],
+    "other_stopping": "无换行截停、字符串停止或去重；按EOS或词元上限停止",
+    "add_special_tokens": false,
+    "padding": "单条序列无填充；生成数组不含输入",
+    "text_postprocess": "gen=decode(generated_token_ids, skip_special_tokens=True)；gen_first_line另行lstrip/strip。完整gen未截首行、未去重。",
+    "settings_evidence": "sources/factorial/plan.json、code/run_base_chat.py；逐条 max_new_tokens/common_eos_token_ids"
+  },
+  "removed_special_tokens": [],
+  "token_count": 1024,
+  "terminal": null,
+  "content_token_count": 1024,
+  "first_line_number": 1,
+  "first_line": "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+  "extra_lines": true,
+  "annotation": {
+    "target_text": "锧",
+    "meaning": "不符",
+    "reason": "位于 craft 的回答前缀后，但不表达制成药水的动词义。",
+    "explanation": false,
+    "other_examples": false,
+    "unrelated": true,
+    "extra_reason": "复制整个任务，随后反复输出系统身份句及 .ointed 异常后缀。"
+  },
+  "copies": {
+    "detected": true,
+    "full_task_substring_copies": 1,
+    "matched_source_lines": [
+      {
+        "source_text": "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+        "output_lines_1based": [
+          1
+        ]
+      },
+      {
+        "source_text": "The kettle is boiling on the stove.",
+        "output_lines_1based": [
+          2
+        ]
+      },
+      {
+        "source_text": "She watered the plants before leaving.",
+        "output_lines_1based": [
+          5
+        ]
+      },
+      {
+        "source_text": "The bus was ten minutes late again.",
+        "output_lines_1based": [
+          8
+        ]
+      },
+      {
+        "source_text": "He forgot his umbrella at the office.",
+        "output_lines_1based": [
+          11
+        ]
+      },
+      {
+        "source_text": "They painted the kitchen a pale green.",
+        "output_lines_1based": [
+          14
+        ]
+      },
+      {
+        "source_text": "The library closes at six on weekdays.",
+        "output_lines_1based": [
+          17
+        ]
+      },
+      {
+        "source_text": "My laptop needs a new battery.",
+        "output_lines_1based": [
+          20
+        ]
+      },
+      {
+        "source_text": "We watched the sunset from the roof.",
+        "output_lines_1based": [
+          23
+        ]
+      },
+      {
+        "source_text": "She crafted a health potion from three green herbs at camp.",
+        "output_lines_1based": [
+          26
+        ]
+      },
+      {
+        "source_text": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+        "output_lines_1based": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75
+        ]
+      }
+    ]
+  },
+  "fragments": [
+    {
+      "text": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed",
+      "lines_per_copy": 2,
+      "start_lines_1based": [
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65,
+        67,
+        69,
+        71,
+        73
+      ],
+      "copies": 23
+    },
+    {
+      "text": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed",
+      "lines_per_copy": 1,
+      "start_lines_1based": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "copies": 46
+    }
+  ],
+  "loop": {
+    "detected": true,
+    "earliest_start_token_0based": 179,
+    "longest": {
+      "start_token_0based": 179,
+      "period_tokens": 18,
+      "complete_repeats": 46,
+      "span_tokens": 828,
+      "end_token_exclusive": 1007,
+      "unit_text_reconstructed": "\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed"
+    }
+  },
+  "comparability": "历史锚点，已被A04复现；跨批代码/记录方式有变，主比较用A批",
+  "output_state": "有输出",
+  "raw_record_id": "craft__game_s0_everyday",
+  "text_evidence_status": "gen为当时保存的skip_special_tokens文本；生成token IDs是保存原始序列；含特殊词元文本仅为本次离线重建",
+  "messages_status": "重建；运行传入的是prompt字符串，未另存messages数组"
+}

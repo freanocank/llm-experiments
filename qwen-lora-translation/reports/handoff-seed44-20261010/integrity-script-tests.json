@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "Small temporary fixture; no payload weights or user rating cells modified",
+  "cases": [
+    {
+      "case": "original_fixed_and_review",
+      "returncode": 0,
+      "stdout": "{\"status\": \"PASS\", \"fixed_files_checked\": 1, \"editable_review_files\": [{\"path\": \"review.csv\", \"status\": \"UNCHANGED_TEMPLATE\"}], \"note\": \"Hashes validate fixed file integrity, not translation quality or CUDA performance. Editing the listed review CSVs is allowed.\"}\n",
+      "stderr": ""
+    },
+    {
+      "case": "human_review_edit_allowed",
+      "returncode": 0,
+      "stdout": "{\"status\": \"PASS\", \"fixed_files_checked\": 1, \"editable_review_files\": [{\"path\": \"review.csv\", \"status\": \"USER_EDITED_ALLOWED\"}], \"note\": \"Hashes validate fixed file integrity, not translation quality or CUDA performance. Editing the listed review CSVs is allowed.\"}\n",
+      "stderr": ""
+    },
+    {
+      "case": "fixed_payload_corruption_rejected",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/llm-translation-lab/qwen-lora-translation/reports/handoff-seed44-20261010/integrity-script-fixture/scripts/verify_package.py\", line 40, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/llm-translation-lab/qwen-lora-translation/reports/handoff-seed44-20261010/integrity-script-fixture/scripts/verify_package.py\", line 23, in main\n    raise RuntimeError(f\"Checksum mismatch: {relative}\")\nRuntimeError: Checksum mismatch: weights.bin\n"
+    }
+  ]
+}

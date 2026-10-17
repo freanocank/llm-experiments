@@ -1,0 +1,668 @@
+{
+  "status": "RAW_OUTPUTS_AND1300_SCORE_LINKS_RECONCILED_39_METRICS_RECALCULATED",
+  "utc": "2026-10-12T07:15:08.082107+00:00",
+  "official_scores_changed": false,
+  "neural_rescoring": false,
+  "api_calls": 0,
+  "training_updates": 0,
+  "metrics": {
+    "base": {
+      "COMET": 0.8274898642301559,
+      "BLEU": 47.40075464437893,
+      "chrF": 63.648320085929
+    },
+    "sft": {
+      "COMET": 0.8559762585163116,
+      "BLEU": 57.34940086261621,
+      "chrF": 71.20915004838291
+    },
+    "seed44": {
+      "COMET": 0.8648717707395553,
+      "BLEU": 58.048699516817265,
+      "chrF": 72.53750875278496
+    },
+    "DS_01": {
+      "COMET": 0.8469355067610741,
+      "BLEU": 55.264366468848976,
+      "chrF": 69.41616042453279
+    },
+    "DS_02": {
+      "COMET": 0.8473380678892135,
+      "BLEU": 55.10644797722344,
+      "chrF": 69.86927582823934
+    },
+    "DS_03": {
+      "COMET": 0.8484988117218017,
+      "BLEU": 54.628388360900765,
+      "chrF": 69.4494266875543
+    },
+    "DS_04": {
+      "COMET": 0.8476321136951447,
+      "BLEU": 55.35972937851367,
+      "chrF": 69.88721504540185
+    },
+    "DS_05": {
+      "COMET": 0.8475256913900375,
+      "BLEU": 54.86924509547027,
+      "chrF": 70.34837362458349
+    },
+    "DS_06": {
+      "COMET": 0.8496622580289841,
+      "BLEU": 55.14234682779473,
+      "chrF": 70.25641061601033
+    },
+    "DS_07": {
+      "COMET": 0.845414223074913,
+      "BLEU": 54.32022512338123,
+      "chrF": 69.28882396653776
+    },
+    "DS_08": {
+      "COMET": 0.8486570233106613,
+      "BLEU": 54.31707049231232,
+      "chrF": 69.42932427862756
+    },
+    "DS_09": {
+      "COMET": 0.8501504004001618,
+      "BLEU": 54.7953507280747,
+      "chrF": 70.18966910037352
+    },
+    "DS_10": {
+      "COMET": 0.8483319461345673,
+      "BLEU": 54.7889987673024,
+      "chrF": 69.66275608217165
+    }
+  },
+  "influence": {
+    "delta_mean": 0.016857166498899467,
+    "delta_median": 0.003775125741958596,
+    "positive": 58,
+    "negative": 39,
+    "equal": 3,
+    "top_omission_diagnostics_not_replacement_metrics": {
+      "1": {
+        "remaining_n": 99,
+        "remaining_mean_COMET_delta": 0.014763649033777648,
+        "omitted_contribution_fraction": 0.1329496244582926
+      },
+      "3": {
+        "remaining_n": 97,
+        "remaining_mean_COMET_delta": 0.011507847475022391,
+        "omitted_contribution_fraction": 0.3378120782338788
+      },
+      "5": {
+        "remaining_n": 95,
+        "remaining_mean_COMET_delta": 0.009566624886111215,
+        "omitted_contribution_fraction": 0.46086469262796986
+      },
+      "10": {
+        "remaining_n": 90,
+        "remaining_mean_COMET_delta": 0.0057919881410068985,
+        "omitted_contribution_fraction": 0.6907671685365075
+      },
+      "20": {
+        "remaining_n": 80,
+        "remaining_mean_COMET_delta": 0.0009451790899038346,
+        "omitted_contribution_fraction": 0.9551441061003679
+      }
+    },
+    "two_sided_trim10_mean_delta": 0.009478030093014244,
+    "leave_one_group_out": [
+      {
+        "group": "EK2-G-04158acf76d75697382f",
+        "excluded_n": 2,
+        "COMET_delta": 0.01739686584594299
+      },
+      {
+        "group": "EK2-G-50835a3e5a1ecffb4cc3",
+        "excluded_n": 4,
+        "COMET_delta": 0.01754308035597206
+      },
+      {
+        "group": "EK2-G-40b0cb3ac4fad133d8ea",
+        "excluded_n": 1,
+        "COMET_delta": 0.01704217505575431
+      },
+      {
+        "group": "EK2-G-43a507375178a5117fea",
+        "excluded_n": 2,
+        "COMET_delta": 0.017080080478775267
+      },
+      {
+        "group": "EK2-G-8a2ca38fd90c29e7da0a",
+        "excluded_n": 2,
+        "COMET_delta": 0.016655083548049544
+      },
+      {
+        "group": "EK2-G-d01cd6a34bab222a804a",
+        "excluded_n": 2,
+        "COMET_delta": 0.017557665431986055
+      },
+      {
+        "group": "EK2-G-fd37ec8108972fa1e18b",
+        "excluded_n": 5,
+        "COMET_delta": 0.018331431746482853
+      },
+      {
+        "group": "EK2-G-ec09b1b7581f8d3025e2",
+        "excluded_n": 2,
+        "COMET_delta": 0.01652244296000929
+      },
+      {
+        "group": "EK2-G-7426574ab91e5077cbe7",
+        "excluded_n": 2,
+        "COMET_delta": 0.016511774428036755
+      },
+      {
+        "group": "EK2-G-e796ff7ceb2655048789",
+        "excluded_n": 5,
+        "COMET_delta": 0.017377486009346816
+      },
+      {
+        "group": "EK2-G-2b785007b677cac78c13",
+        "excluded_n": 2,
+        "COMET_delta": 0.016070885895466323
+      },
+      {
+        "group": "EK2-G-311eeaf2e26e3f4057d2",
+        "excluded_n": 2,
+        "COMET_delta": 0.017080886053795725
+      },
+      {
+        "group": "EK2-G-0854b89940613bee98d5",
+        "excluded_n": 5,
+        "COMET_delta": 0.017639448611359854
+      },
+      {
+        "group": "EK2-G-3da001cd66d4cadd8a00",
+        "excluded_n": 3,
+        "COMET_delta": 0.016357399784412585
+      },
+      {
+        "group": "EK2-G-b591c44bff71b7e6f448",
+        "excluded_n": 2,
+        "COMET_delta": 0.017194714321165677
+      },
+      {
+        "group": "EK2-G-80b2c336222a505bbc4b",
+        "excluded_n": 3,
+        "COMET_delta": 0.016529309165846447
+      },
+      {
+        "group": "EK2-G-b104455590bb1fdc747b",
+        "excluded_n": 4,
+        "COMET_delta": 0.016983918442080425
+      },
+      {
+        "group": "EK2-G-4fb272ca36d52ca7a4cb",
+        "excluded_n": 2,
+        "COMET_delta": 0.017581706235603418
+      },
+      {
+        "group": "EK2-G-38bca7b063555e5020c6",
+        "excluded_n": 2,
+        "COMET_delta": 0.017099596620822447
+      },
+      {
+        "group": "EK2-G-7302a32372992db4e830",
+        "excluded_n": 2,
+        "COMET_delta": 0.017122220354420806
+      },
+      {
+        "group": "EK2-G-4fcb3de9e15e4207c927",
+        "excluded_n": 3,
+        "COMET_delta": 0.015579323147990046
+      },
+      {
+        "group": "EK2-G-5224f47208e29e013533",
+        "excluded_n": 1,
+        "COMET_delta": 0.016942748246770924
+      },
+      {
+        "group": "EK2-G-95903e24aa6ed8b62fe0",
+        "excluded_n": 2,
+        "COMET_delta": 0.016988499340962398
+      },
+      {
+        "group": "EK2-G-7eb289fdc33c4c8048c4",
+        "excluded_n": 2,
+        "COMET_delta": 0.01702597272031162
+      },
+      {
+        "group": "EK2-G-a2ebeda6ceaf068897be",
+        "excluded_n": 2,
+        "COMET_delta": 0.01701837848035657
+      },
+      {
+        "group": "EK2-G-596e452aaf90bac292d6",
+        "excluded_n": 1,
+        "COMET_delta": 0.017057120167847842
+      },
+      {
+        "group": "EK2-G-f532742a105792d08fee",
+        "excluded_n": 2,
+        "COMET_delta": 0.017213641836935165
+      },
+      {
+        "group": "EK2-G-bf1f60cf7720105434e4",
+        "excluded_n": 2,
+        "COMET_delta": 0.01723701324389906
+      },
+      {
+        "group": "EK2-G-c587dff72a311acbdc0f",
+        "excluded_n": 2,
+        "COMET_delta": 0.01722632911132307
+      },
+      {
+        "group": "EK2-G-fcfaeddaecd9518958d2",
+        "excluded_n": 2,
+        "COMET_delta": 0.01708511025929938
+      },
+      {
+        "group": "EK2-G-0667141a21347710a76d",
+        "excluded_n": 2,
+        "COMET_delta": 0.01747581931401273
+      },
+      {
+        "group": "EK2-G-c40558fd1a5ad9a9b5f6",
+        "excluded_n": 4,
+        "COMET_delta": 0.015973154672731964
+      },
+      {
+        "group": "EK2-G-48fbc5a4d32181d116c3",
+        "excluded_n": 5,
+        "COMET_delta": 0.017737862530507548
+      },
+      {
+        "group": "EK2-G-1f59cc9d3ecceb6ce9d5",
+        "excluded_n": 3,
+        "COMET_delta": 0.01700517089711023
+      },
+      {
+        "group": "EK2-G-826c29e65e3595436907",
+        "excluded_n": 2,
+        "COMET_delta": 0.01378159507804988
+      },
+      {
+        "group": "EK2-G-572529834ab027e54190",
+        "excluded_n": 2,
+        "COMET_delta": 0.017124146922510505
+      },
+      {
+        "group": "EK2-G-c5c7cbee08cdd1bc2916",
+        "excluded_n": 2,
+        "COMET_delta": 0.013677312251256443
+      },
+      {
+        "group": "EK2-G-decc7925d45578b661ff",
+        "excluded_n": 3,
+        "COMET_delta": 0.017413084377947547
+      },
+      {
+        "group": "EK2-G-4f617d7b8ff93480e68f",
+        "excluded_n": 2,
+        "COMET_delta": 0.017065798171928957
+      },
+      {
+        "group": "EK2-G-f87ef1048371f8ec1335",
+        "excluded_n": 2,
+        "COMET_delta": 0.016071815058893095
+      }
+    ],
+    "leave_one_group_COMET_delta_range": [
+      0.013677312251256443,
+      0.018331431746482853
+    ],
+    "equal_weight_group_mean_COMET_delta": 0.018271616463859882
+  },
+  "per_module": [
+    {
+      "module": "decision_description",
+      "n": 7,
+      "COMET_delta": 0.004498291015625012
+    },
+    {
+      "module": "decision_ui",
+      "n": 1,
+      "COMET_delta": 0.016299057006835982
+    },
+    {
+      "module": "event_choice",
+      "n": 13,
+      "COMET_delta": 0.047919182135508616
+    },
+    {
+      "module": "event_narrative",
+      "n": 43,
+      "COMET_delta": 0.01861487751783327
+    },
+    {
+      "module": "event_other",
+      "n": 6,
+      "COMET_delta": -0.0008025467395782656
+    },
+    {
+      "module": "event_title",
+      "n": 1,
+      "COMET_delta": 0.08742964267730713
+    },
+    {
+      "module": "lore_description",
+      "n": 14,
+      "COMET_delta": 0.00824126281908581
+    },
+    {
+      "module": "mechanics_tooltip",
+      "n": 8,
+      "COMET_delta": 0.010627730935812013
+    },
+    {
+      "module": "ui_misc",
+      "n": 7,
+      "COMET_delta": -0.009781919206891738
+    }
+  ],
+  "profiles": {
+    "challenge": {
+      "n": 100,
+      "groups": 40,
+      "complexity": {
+        "medium": 16,
+        "high": 73,
+        "low": 11
+      },
+      "module": {
+        "event_choice": 13,
+        "event_other": 6,
+        "lore_description": 14,
+        "event_narrative": 43,
+        "mechanics_tooltip": 8,
+        "decision_description": 7,
+        "ui_misc": 7,
+        "decision_ui": 1,
+        "event_title": 1
+      },
+      "strata": {
+        "narrative_dialogue": 63,
+        "lore_culture_religion": 14,
+        "mechanics_decisions_ui": 23
+      },
+      "source_word_median": 42.0,
+      "source_word_mean": 49.03,
+      "words_over80": 25
+    },
+    "test": {
+      "n": 300,
+      "groups": 23,
+      "complexity": {
+        "low": 121,
+        "medium": 161,
+        "high": 18
+      },
+      "module": {
+        "lore_description": 42,
+        "mechanics_tooltip": 41,
+        "event_choice": 63,
+        "ui_misc": 30,
+        "event_narrative": 80,
+        "event_other": 36,
+        "decision_description": 4,
+        "item_description": 1,
+        "decision_ui": 1,
+        "event_title": 2
+      },
+      "strata": {
+        "lore_culture_religion": 42,
+        "mechanics_decisions_ui": 77,
+        "narrative_dialogue": 181
+      },
+      "source_word_median": 11.0,
+      "source_word_mean": 23.296666666666667,
+      "words_over80": 16
+    },
+    "valid": {
+      "n": 200,
+      "groups": 21,
+      "complexity": {
+        "low": 106,
+        "medium": 77,
+        "high": 17
+      },
+      "module": {
+        "event_other": 44,
+        "event_narrative": 22,
+        "mechanics_tooltip": 23,
+        "ui_misc": 21,
+        "lore_description": 32,
+        "event_choice": 51,
+        "decision_ui": 4,
+        "event_title": 3
+      },
+      "strata": {
+        "narrative_dialogue": 120,
+        "mechanics_decisions_ui": 48,
+        "lore_culture_religion": 32
+      },
+      "source_word_median": 9.0,
+      "source_word_mean": 24.055,
+      "words_over80": 14
+    },
+    "expanded_sft": {
+      "n": 6928,
+      "groups": 997,
+      "complexity": {
+        "medium": 2580,
+        "low": 4020,
+        "high": 328
+      },
+      "module": {
+        "event_narrative": 946,
+        "lore_description": 688,
+        "mechanics_tooltip": 722,
+        "ui_misc": 949,
+        "event_other": 688,
+        "event_choice": 1748,
+        "event_title": 123,
+        "decision_description": 199,
+        "decision_ui": 201,
+        "item_description": 567,
+        "flavor_text": 97
+      },
+      "strata": {
+        "narrative_dialogue": 3602,
+        "lore_culture_religion": 688,
+        "mechanics_decisions_ui": 2638
+      },
+      "source_word_median": 9.0,
+      "source_word_mean": 19.22300808314088,
+      "words_over80": 230
+    }
+  },
+  "training_exact_reference_overlap": [],
+  "repeat_behavior": {
+    "same_all10": 13,
+    "unique_outputs_by_entry": [
+      1,
+      3,
+      2,
+      10,
+      1,
+      1,
+      10,
+      8,
+      1,
+      4,
+      1,
+      9,
+      3,
+      6,
+      1,
+      7,
+      5,
+      6,
+      9,
+      5,
+      2,
+      7,
+      4,
+      7,
+      6,
+      7,
+      8,
+      10,
+      8,
+      9,
+      5,
+      1,
+      8,
+      3,
+      2,
+      8,
+      7,
+      2,
+      1,
+      2,
+      1,
+      6,
+      2,
+      1,
+      10,
+      10,
+      4,
+      7,
+      9,
+      1,
+      7,
+      8,
+      10,
+      9,
+      7,
+      3,
+      10,
+      3,
+      6,
+      3,
+      2,
+      10,
+      3,
+      8,
+      1,
+      9,
+      8,
+      3,
+      1,
+      9,
+      3,
+      10,
+      7,
+      8,
+      2,
+      5,
+      8,
+      2,
+      4,
+      3,
+      9,
+      10,
+      10,
+      7,
+      2,
+      5,
+      5,
+      4,
+      2,
+      6,
+      9,
+      4,
+      2,
+      5,
+      3,
+      3,
+      9,
+      2,
+      9,
+      5
+    ],
+    "DS_round_deltas": {
+      "DS_01": {
+        "COMET": 0.01793626397848125,
+        "BLEU": 2.784333047968289,
+        "chrF": 3.121348328252168
+      },
+      "DS_02": {
+        "COMET": 0.017533702850341837,
+        "BLEU": 2.9422515395938262,
+        "chrF": 2.66823292454562
+      },
+      "DS_03": {
+        "COMET": 0.016372959017753597,
+        "BLEU": 3.420311155916501,
+        "chrF": 3.0880820652306653
+      },
+      "DS_04": {
+        "COMET": 0.01723965704441066,
+        "BLEU": 2.6889701383035955,
+        "chrF": 2.6502937073831134
+      },
+      "DS_05": {
+        "COMET": 0.017346079349517818,
+        "BLEU": 3.179454421346996,
+        "chrF": 2.189135128201471
+      },
+      "DS_06": {
+        "COMET": 0.015209512710571249,
+        "BLEU": 2.9063526890225333,
+        "chrF": 2.281098136774631
+      },
+      "DS_07": {
+        "COMET": 0.01945754766464236,
+        "BLEU": 3.728474393436038,
+        "chrF": 3.248684786247196
+      },
+      "DS_08": {
+        "COMET": 0.01621474742889406,
+        "BLEU": 3.7316290245049473,
+        "chrF": 3.1081844741573974
+      },
+      "DS_09": {
+        "COMET": 0.01472137033939358,
+        "BLEU": 3.2533487887425636,
+        "chrF": 2.3478396524114373
+      },
+      "DS_10": {
+        "COMET": 0.01653982460498804,
+        "BLEU": 3.259700749514863,
+        "chrF": 2.8747526706133044
+      }
+    }
+  },
+  "sources": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-20261012/summary.json",
+      "sha256": "d470e76583edc32551443f9888639ac44790ab9434e265354bfbedfa9abd1953"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-20261012/comparison.local.json",
+      "sha256": "079e98a0acdd8f0a65e307d58fc8806df6366d2cb33b122da80a097a8246b5c1"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/challenge.jsonl",
+      "sha256": "1a2b5573b1edca1f0489d6b7c7f56d6ca0e066bf24ae638e7532d47bf3b662ed"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/test.jsonl",
+      "sha256": "490b56bf9fba7e5725e045d30aae458913553bd6c4539e504193ca0c49c7f5c9"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+      "sha256": "4957f1a525bd2afa6d230f1f63e3b583ba962dfdfc822185c818a095ca0cd3f3"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/prepare_real_corpus.py",
+      "sha256": "ad4b3301bb052573d60ee861392d49f9900e5bd3d60e498d09a4fed1b2b4432b"
+    }
+  ]
+}

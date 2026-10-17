@@ -1,0 +1,228 @@
+# 交接文档（2026-09-17 14:50）
+
+> **给接手的人。** 只写"现在在哪、缺什么、怎么接着做"。
+> 结论本身看 `notes/15-最终结论汇总.md`；过程与坑看 `notes/12-弯路台账.md`；
+> 审查往来与口径看 `review/00-索引.md`。
+
+---
+
+## 零、一分钟看懂这个项目
+
+**问题**：模型把游戏术语翻错时，是**压根不知道**这个领域义项，还是**知道但没调用**？
+
+**做法**：224 个多义游戏术语 × 8 个 prompt 条件 × 8 个模型，
+看"两个义项候选的 logit 差"怎么随条件变化。
+
+**一句话结论**：**给术语表能大幅把模型推向游戏义（行为口径 8.8% → 55.6%），
+语境次之，框架最弱；但"模型是不是早就知道"这个问题，本项目回答不了。**
+
+---
+
+## 一、产物清单（全部已完成）
+
+### 1.1 基线（七条件，各 1568 行）
+
+| 产物 | 行数 | 说明 |
+|---|---|---|
+| `results/baseline/exp224-05b.jsonl` | 1568 | Qwen2.5-0.5B base |
+| `results/baseline/exp224.jsonl` | 1568 | 1.5B base |
+| `results/baseline/exp224-7b.jsonl` | 1568 | 7B base |
+| `results/baseline/exp224-14b.jsonl` | 1568 | 14B base（多次续跑完成） |
+| `results/baseline/exp224-05b-instruct.jsonl` | 1568 | 0.5B chat |
+| `results/baseline/exp224-15b-instruct.jsonl` | 1568 | 1.5B chat |
+| `results/baseline/exp224-7b-instruct.jsonl` | 1568 | 7B chat |
+| **`results/baseline/exp224-14b-instruct.jsonl`** | **1717** | **14B chat + cond7**（唯一含 cond7 的基线文件） |
+
+### 1.2 cond7（干净解释，回应审查 X1）
+
+| 产物 | 行数 | 分析结果 |
+|---|---|---|
+| `exp224-cond7.jsonl` | 1717 | `results/analysis/cond7_15b.json` |
+| `exp224-7b-cond7.jsonl` | 1717 | `cond7_7b.json` |
+| `exp224-14b-cond7.jsonl` | 1717 | `cond7_14b.json` |
+| `exp224-15b-instruct-cond7.jsonl` | 1717 | `cond7_15bi.json` |
+| `exp224-7b-instruct-cond7.jsonl` | 1717 | `cond7_7bi.json` |
+| （14B instruct 在基线文件里） | — | `cond7_14bi.json` |
+
+**汇总表：`results/analysis/cond7_final.md`（六产物终稿，可直接用）**
+
+### 1.3 行为口径（自由生成）
+
+| 产物 | 行数 | 状态 |
+|---|---|---|
+| `freegen_freegen-05b.jsonl` | 1653 | ✅ |
+| `freegen_freegen-15b.jsonl` | 1653 | ✅ |
+| `freegen_freegen-14b.jsonl` | 1653 | ✅ |
+| `freegen_freegen-05bi.jsonl` | 1653 | ✅ |
+| **`freegen_freegen-15bi.jsonl`** | **1300** | 🟡 **需续跑 353 条** |
+| **`freegen_freegen-14bi.jsonl`** | **300** | 🟡 **需续跑 1353 条** |
+
+### 1.4 其他
+
+| 产物 | 说明 |
+|---|---|
+| `results/analysis/itemvar_itemvar-15b.jsonl` | item 方差实验（81 词 × 2 句） |
+| `results/analysis/item_variance_audit.md` | 上面的结论 |
+| `results/analysis/miss_507_audit.md` | 528 条未命中三分类 |
+| `results/analysis/wordlevel_exp224{,-7b,-14b}.jsonl` | 整词口径（P32 稳健性） |
+| `results/patching/exp224{,-7b}.jsonl` | patching 各 7040 行 |
+| `results/patching/summary.json` | patching 汇总 |
+| `results/analysis/cond7_final.md` | cond7 六产物终稿 |
+
+---
+
+## 二、还差什么（按优先级）
+
+### 🔴 1. 续跑两个自由生成（各 10–60 分钟）
+
+```bash
+cd /workspace/term-sense-interp
+
+# 1.5B-instruct：还差 353 条
+.venv/bin/python scripts/21_freegen.py \
+  --model models/Qwen2.5-1.5B-Instruct --tag freegen-15bi --instruct
+
+# 14B-instruct：还差 1353 条（慢，MPS 内存紧，约 1 小时）
+.venv/bin/python scripts/21_freegen.py \
+  --model models/Qwen2.5-14B-Instruct --tag freegen-14bi --instruct --dtype bfloat16 --big
+```
+
+- **会自动断点续跑**（`load_done_keys`），不用加 `--force`
+- **`--instruct` 必须加**：不加就是拿补全式 prompt 喂 chat 模型，等于用错格式
+- 跑完用下面的脚本出汇总
+
+### 🟡 2. 出自由生成汇总表
+
+目前**没有把自由生成汇总成一张正式表格的脚本**，
+分析用的那段代码是临时的。建议写成 `scripts/22_freegen_summary.py`，
+输出格式参考 `results/analysis/cond7_final.md`（现成的样子）。
+
+已知结果（我临时算的，**未写成正式产物**）：
+
+**"吐出游戏义"占比：**
+
+| | 日常句 | 游戏句 | 术语表(译法) | 术语表(解释) | **术语表(干净解释)** |
+|---|---|---|---|---|---|
+| 0.5B base | 4.2% | 7.4% | 48.1% | 19.4% | 14.9% |
+| 1.5B base | 4.2% | 10.2% | 56.5% | 43.1% | 13.5% |
+| 14B base | 2.8% | 11.6% | **62.5%** | 77.8% | **39.0%** |
+| 0.5B inst | 3.2% | 6.0% | 43.1% | 18.1% | 10.6% |
+| 1.5B inst 🟡 | 3.5% | 10.6% | 35.3% | 46.7% | 22.1% |
+
+**"第三种译法"（不在候选里）占比：**
+
+| | 日常句 | 游戏句 | 术语表(译法) | 干净解释 |
+|---|---|---|---|---|
+| 0.5B base | 27.8% | 36.6% | 17.6% | 41.8% |
+| 1.5B base | 18.5% | 27.3% | 11.1% | 35.5% |
+| 14B base | 13.0% | 18.5% | 5.6% | 23.4% |
+| **0.5B inst** | **45.4%** | **48.6%** | 21.3% | 41.8% |
+
+> **两条从这张表读出来的**：
+> ① **"第三种译法"随规模下降**（base 上 27.8%→18.5%→13.0%），
+> 说明**二选一框架在大模型上更合用**；
+> ② **instruct 比同尺度 base 更容易跑出候选之外**（0.5B 上 45.4% vs 27.8%）。
+
+### ⚪ 3. 没做的（都有明确原因，已写进 limitation）
+
+| 项 | 原因 |
+|---|---|
+| **框架效应 / 术语表效应的 item 方差** | 只做了语境效应（`itemvar_15b`）。再写 ~50 词第 2 句即可补 |
+| **14B-Instruct 自由生成** | 正在续跑；MPS 内存极紧（空闲常低于 300MB），慢 |
+| **InternLM 跨家族** | remote code 与 `transformers` 5.17 不兼容（`DynamicCache.from_legacy_cache` 已删） |
+| **MiniCPM3-4B 跨家族** | 只有 chat 版、无纯 base；审查方建议加，我判断会变成"第二个 instruct 对照"而未加 —— **待裁决** |
+| **候选集重建** | 约 1/3 输出在候选之外，但换候选 = 换 DV，已有结果会全部不可比 |
+| **14B patching** | 本机 48G 内存的硬限制（14B bf16 就要 28G） |
+| 博客初稿 | 未开始 |
+
+---
+
+## 三、环境与关键约束（**接手必读**）
+
+### 3.1 机器
+
+- **48GB 内存**，MPS 后端，**MPS 硬上限 28.08 GiB**（`PYTORCH_MPS_HIGH_WATERMARK_RATIO` 改不动）
+- 14B 用 bfloat16 就要 **28G**，所以 **14B 上生成类实验极慢且容易挂**
+- 磁盘剩余约 560GB
+
+### 3.2 跑批的硬规矩
+
+| 规矩 | 原因（都是踩过的坑） |
+|---|---|
+| **每个单元后 `del` + `gc.collect()` + `torch.mps.empty_cache()`** | 不然 MPS 分配器一路涨到 28G 上限（P40） |
+| **14B 必须用 `02_extract_big.py` / `21_freegen.py --big`** | 省内存模式；普通脚本直接 OOM |
+| **断点续跑会自动生效**，崩溃后直接重跑同一命令 | `load_done_keys` |
+| **不要用 `path.open("w")` 写中间产物** | 用 `_readout.atomic_write_jsonl` |
+| **跑前先跑 `preflight_candidates`** | 查零宽 token、字节回退、两候选首 token 碰撞（P35） |
+
+### 3.3 两种模型目录布局（P33，很容易踩）
+
+- `models/Qwen2.5-1.5B` 是 **symlink 到 HF 缓存**，要用 `_readout.resolve_model_path()` 解析
+- `models/Qwen2.5-14B-Instruct` 是**平铺**的
+- 传错会报 `Couldn't instantiate the backend tokenizer ... sentencepiece or tiktoken`，
+  **症状和"缺依赖/没下完"一模一样**
+
+### 3.4 模型清单
+
+| 模型 | 路径 | 状态 |
+|---|---|---|
+| Qwen2.5-0.5B / 1.5B / 7B / 14B | `models/` 或 HF 缓存 | ✅ |
+| Qwen2.5-0.5B/1.5B/7B/14B-Instruct | `models/` | ✅ 14B 是 29.55G，8 分片逐字节校验通过 |
+| Llama-3.2-1B | `unsloth/Llama-3.2-1B`（HF 缓存） | ✅ |
+| Yi-1.5-9B | `01-ai/Yi-1.5-9B`（HF 缓存） | ✅ 结果在 `wordlevel_xfam-yi15-9b.jsonl` |
+| InternLM2.5-1.8B | `internlm/internlm2_5-1_8b` | ⚠️ 加载不兼容，已放弃 |
+
+---
+
+## 四、文档地图
+
+| 文档 | 看什么 |
+|---|---|
+| **`notes/15-最终结论汇总.md`** | ⭐ **不再改口的结论**。能说什么/不能说什么/回答不了什么 |
+| `results/analysis/cond7_final.md` | cond7 六产物终稿表 |
+| `notes/13-多尺度与新增实验.md` | 十五节，多尺度全过程（**第八节那条已被 cond7 修正，读之前先看提示**） |
+| `notes/12-弯路台账.md` | **P1–P40 全部坑**，接手前强烈建议扫一遍 |
+| `notes/14-改进方案.md` | 怎么改的结构化方案（**独立性与候选集两条我已按用户判断下调了定位**） |
+| `notes/11`、`notes/10` | 审查问题核对、原理教程（大白话版看 `notes/10`） |
+| `review/00-索引.md` | 审查往来索引 + 最新状态快照 |
+| `review/回答合集6.md` | 对《问题合集 6》《问题合集 7》《总体评估》的逐条回应 |
+| `results/void/VOID.md` | **作废产物清单，不要引用** |
+
+---
+
+## 五、最容易犯的三个错（我犯过）
+
+1. **把"能说谁比谁大"当成"能说大多少"**
+   同一现象换把尺子差 2–4 倍（首 token +7.18 / 整串 +3.30 / 软 +1.77）。
+   **只报排序和同向率，绝不报绝对值当"效应大小"。**
+
+2. **"完美零效应"不先怀疑是 bug**
+   cond7 曾算出 `+0.00`、sd `0.00`、141 条无一例外 ——
+   真相是脚本漏了一个分支，两列数据同源（P39）。
+   **任何"完全等于常数"的结果，先查是不是两列同源。**
+
+3. **拿小样本快照下结论**
+   曾用"修复后头 50 条"报出 52%，累积一算是 32%（P37）。
+   **修复类改动后要看累积曲线是否收敛。**
+
+---
+
+## 六、接手后建议的第一步
+
+```bash
+cd /workspace/term-sense-interp
+
+# 1) 先看结论，建立预期
+less notes/15-最终结论汇总.md
+
+# 2) 扫一遍坑
+less notes/12-弯路台账.md
+
+# 3) 续跑两个自由生成（可后台挂着）
+nohup .venv/bin/python scripts/21_freegen.py \
+  --model models/Qwen2.5-1.5B-Instruct --tag freegen-15bi --instruct \
+  > results/logs/fg_15bi.log 2>&1 &
+
+# 4) 复现主结果，确认环境是通的
+.venv/bin/python scripts/08_stats.py --tags exp224-05b exp224 exp224-7b exp224-14b
+```

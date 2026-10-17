@@ -1,0 +1,56 @@
+{
+  "utc": "2026-10-12T06:22:01.222797+00:00",
+  "authorization": "User explicitly selected ten repeats on these 100 challenge entries, with USD5 maximum new fees.",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
+  "version_from_official_docs": "DeepSeek-V4.1-Flash",
+  "repeats": 10,
+  "records_per_repeat": 100,
+  "max_attempts_per_entry_per_repeat": 3,
+  "workers": 8,
+  "hard_cap_usd": 5.0,
+  "price_bound_usd_per_million": {
+    "input_cache_miss": 0.3,
+    "output": 1.2
+  },
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "model_source": "https://api-docs.deepseek.com/quick/_start/pricing/",
+  "checked_utc": "2026-10-12T06:20:00+00:00",
+  "payload_without_messages": {
+    "model": "deepseek-flash",
+    "messages": [],
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 512,
+    "thinking": {
+      "type": "disabled"
+    },
+    "stream": false,
+    "presence_penalty": 0,
+    "frequency_penalty": 0
+  },
+  "budget_policy": "Reserve UTF8 message bytes plus256 input tokens and all512 output tokens at peak prices before every attempt; never refund failed/uncertain attempts. Stop before exceeding5.",
+  "interpretation": "Mean and spread of all ten complete runs, no best-of-ten selection; 100 unique source entries, not1000 independent examples.",
+  "source_files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/challenge100_20261012.json",
+      "bytes": 20472,
+      "sha256": "6bf9410fcde11384e390fbb59fe43fd204c469c4ef367bec7938d1702ba51c88"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-12_challenge100_01/inputs/prompts.jsonl",
+      "bytes": 284320,
+      "sha256": "67dee66d2bc5fb1c1df86c1be4fa11fa6d40a121a2a698a6a911b9de35f5be90"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_challenge100_api_20261012.py",
+      "bytes": 10756,
+      "sha256": "4d5c3d0655b3b2ae95cffbb3dec9e2e5989c34c310dd4c827ca769ba8d5c8b07"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_deepseek_valid.py",
+      "bytes": 7676,
+      "sha256": "545f9c5365121abdc6e24d501a44390a252984bb8fb3e82239e78cbaaf40ab0f"
+    }
+  ]
+}

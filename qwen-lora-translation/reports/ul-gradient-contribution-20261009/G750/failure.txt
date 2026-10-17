@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_ul_gradient_contribution_20261009.py", line 102, in <module>
+    try:main(args.point)
+        ~~~~^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_ul_gradient_contribution_20261009.py", line 77, in main
+    archive_gradient('DPO',pair,grads,scalar)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_ul_gradient_contribution_20261009.py", line 62, in archive_gradient
+    'norm_float64':math.sqrt(sum(float(np.sum(v.astype(np.float64)**2)) for v in host.values())),'peak_GiB':peak_guard()}
+                                                                                                            ~~~~~~~~~~^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_ul_gradient_contribution_20261009.py", line 54, in peak_guard
+    raise RuntimeError('Observed Metal peak exceeds preregistered boundary; no optimizer update')
+RuntimeError: Observed Metal peak exceeds preregistered boundary; no optimizer update

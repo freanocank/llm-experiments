@@ -1,0 +1,21 @@
+{
+  "judge": "Agent 非独立初评；逐配对保留维度与不确定性，不合成改善分数。",
+  "pairs": {
+    "base__craft__A -> base__craft__A_plus_S": "首译均为“制作”；两者都续写例题、检出精确重复并到上限。S 改变续写内容，没有得到只输出译词的结果。",
+    "base__craft__B_empty_system -> base__craft__B": "“助手”变为“锧”，均不合适；两者重复并到上限。B 额外复制完整 P 和 S，不能称为改善。",
+    "base__craft__A -> base__craft__B_empty_system": "首译从合适的“制作”变为不合适的“助手”；仍重复并到上限。该配对的语义表现恶化。",
+    "base__craft__A_plus_S -> base__craft__B": "“制作”变为“锧”；两者到上限，B 复制完整 P 并重复 S。语义恶化，没有观察到停止改善。",
+    "base__support__A -> base__support__A_plus_S": "均答“支持”，角色含义问题未解决；由重复后生成 EOS 变为续写其他例题直到上限。停止表现恶化。",
+    "base__support__B_empty_system -> base__support__B": "“助手”（语义不确定）变为符号“++)”；两者仍重复并到上限。B 没有可用目标译词，且复制整份 P。",
+    "base__support__A -> base__support__B_empty_system": "“支持”变为“助手”，后者语义保留不确定；由重复后 EOS 变为长度上限。不能据译词变化宣称整体改善。",
+    "base__support__A_plus_S -> base__support__B": "“支持”变为符号“++)”；均重复到上限，B 改为复制整份 P。没有修复该任务。",
+    "instruct__craft__A -> instruct__craft__A_plus_S": "均先答“制作”，均续写例题、检出精确重复并到上限；重复内容变化，任务完成方式没有改善。",
+    "instruct__craft__B_empty_system -> instruct__craft__B": "完整生成 IDs 相同：“制作”加 im_end，无额外内容。该固定条件下 S 正文不是这种输出的必要条件。",
+    "instruct__craft__A -> instruct__craft__B_empty_system": "“制作”保留，续写与重复消失，生成 im_end；语义保持且格式/停止改善。只支持整套结构的条件化差异。",
+    "instruct__craft__A_plus_S -> instruct__craft__B": "“制作”保留，其他例题和重复消失，生成 im_end；此配对格式/停止改善，不能归因于单个标记。",
+    "instruct__support__A -> instruct__support__A_plus_S": "“辅助位”变为“支持位”（语义不确定）；均大量续写到上限。精确相邻重复由检出变为未检出，但不能据此称为任务已修复或所有重复被消除。",
+    "instruct__support__B_empty_system -> instruct__support__B": "完整生成 IDs 相同：“支持”加 im_end，无额外内容。S 不改变本次输出；两者均未清楚表达辅助角色。",
+    "instruct__support__A -> instruct__support__B_empty_system": "由“辅助位”加续写变为仅“支持”加 im_end；格式/停止改善，目标语义初评恶化。不能只用长度宣布整体改善。",
+    "instruct__support__A_plus_S -> instruct__support__B": "由“支持位”（不确定）加续写变为仅“支持”加 im_end；格式/停止改善，语义仍不合适。"
+  }
+}

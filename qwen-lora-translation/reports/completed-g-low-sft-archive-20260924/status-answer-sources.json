@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "completed-quality-results",
+      "title": "BLEU差距缩小，但尚无双指标领先",
+      "queries": [
+        {
+          "id": "matched-development-results",
+          "source": {
+            "label": "完整200条开发验证",
+            "files": [
+              {
+                "label": "sft-v2-low-lr-20260924/summary.json"
+              },
+              {
+                "label": "strong-sft-grpo-g-20260924/summary.json"
+              },
+              {
+                "label": "rank32-deepseek-ten-round-readback.json"
+              },
+              {
+                "label": "manual-final-readback-20260924.json"
+              }
+            ],
+            "filters": [
+              "同一200条开发验证",
+              "相同无额外共享资料的输入条件",
+              "完整译文与评分均保留"
+            ],
+            "metricDefinitions": [
+              {
+                "name": "COMET",
+                "definition": "COMET为本项目固定评分器对完整200条译文评分的均值。"
+              },
+              {
+                "name": "BLEU",
+                "definition": "BLEU按本项目固定配置在完整200条译文上计算。"
+              },
+              {
+                "name": "chrF",
+                "definition": "chrF按本项目固定配置计算字符层面的参考译文相似度。"
+              }
+            ],
+            "caveats": [
+              "所有分数均为反复使用的开发验证结果，不能据此宣称独立测试或稳定胜出。",
+              "低学习率SFT的1.5轮是观察端点，按预先声明的最低验证loss仍选择原6928步。",
+              "DeepSeek列为十次完整测量的均值；原G和SFT为各自单个训练种子。"
+            ]
+          },
+          "rows": [
+            {
+              "system": "原SFT 1轮",
+              "COMET": 0.8456855684518814,
+              "BLEU": 45.528583732540355,
+              "chrF": 55.09614590816885
+            },
+            {
+              "system": "低LR SFT 1.5轮（观察）",
+              "COMET": 0.8422752787172795,
+              "BLEU": 46.452743424510224,
+              "chrF": 56.16549376505109
+            },
+            {
+              "system": "SFT＋GRPO 原G",
+              "COMET": 0.8488243353366852,
+              "BLEU": 45.287948293491134,
+              "chrF": 55.29709776399546
+            },
+            {
+              "system": "DeepSeek 十轮均值",
+              "COMET": 0.8462743439972401,
+              "BLEU": 46.52903088768951,
+              "chrF": 55.26335812341712
+            }
+          ],
+          "columns": [
+            "system",
+            "COMET",
+            "BLEU",
+            "chrF"
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "四个系统的完整开发验证汇总。",
+            "totalRows": 4
+          },
+          "methods": [
+            {
+              "language": "calculation",
+              "code": "低LR SFT 1.5轮相对原SFT：BLEU = 46.452743424510224 - 45.528583732540355 = +0.9241596919698694；COMET = 0.8422752787172795 - 0.8456855684518814 = -0.00341028973460189。\n相对DeepSeek十轮BLEU均值：46.452743424510224 - 46.52903088768951 = -0.076287463179286。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formal-training-started",
+      "title": "GRPO减半学习率已进入正式训练",
+      "queries": [
+        {
+          "id": "manual-live-observation",
+          "source": {
+            "label": "GRPO半学习率运行记录",
+            "files": [
+              {
+                "label": "smoke-independent-audit.json"
+              },
+              {
+                "label": "manual-progress-20260924T094716Z.json"
+              },
+              {
+                "label": "grpo_strong_v2_rank16_low_lr_20260924.json"
+              }
+            ],
+            "filters": [
+              "从原SFT第6928步重新起跑",
+              "初始学习率由5e-6改为2.5e-6",
+              "奖励系数与真实训练语料保持原对照配置"
+            ],
+            "caveats": [
+              "50组短测通过代表技术流程可运行，不代表翻译质量提高。",
+              "正式1003组尚在运行；完整COMET、BLEU、chrF质量分数尚未产生。"
+            ]
+          },
+          "rows": [
+            {
+              "smoke_groups": 50,
+              "smoke_candidates_fully_scored": 200,
+              "formal_groups_observed": 75,
+              "formal_goal": 1003,
+              "initial_learning_rate": 2.5e-06
+            }
+          ],
+          "columns": [
+            "smoke_groups",
+            "smoke_candidates_fully_scored",
+            "formal_groups_observed",
+            "formal_goal",
+            "initial_learning_rate"
+          ],
+          "capturedAt": "2026-09-24T09:47:16.578781+00:00",
+          "summary": "实际PID与递增训练日志共同确认正式训练仍在运行；短测结束后重置到声明的SFT起点。"
+        }
+      ]
+    },
+    {
+      "id": "workbook-saved",
+      "title": "逐条结果、曲线与人工评价格已保存",
+      "queries": [
+        {
+          "id": "committed-workbook-audit",
+          "source": {
+            "label": "主实验Excel与独立核查",
+            "files": [
+              {
+                "label": "实验记录与译文评价.xlsx"
+              },
+              {
+                "label": "workbook-preservation-check.json"
+              },
+              {
+                "label": "workbook-postcommit-check.json"
+              },
+              {
+                "label": "workbook-visual-check.json"
+              }
+            ]
+          },
+          "summary": "备份后提交主工作簿，新增三组共600条译文及八张训练曲线；旧单元格、115张旧图与2200个人工評价格保留。",
+          "rows": [
+            {
+              "sheets": 53,
+              "charts": 123,
+              "appended_translations": 600,
+              "new_review_rows": 200,
+              "preserved_old_manual_cells": 2200
+            }
+          ],
+          "columns": [
+            "sheets",
+            "charts",
+            "appended_translations",
+            "new_review_rows",
+            "preserved_old_manual_cells"
+          ],
+          "capturedAt": "2026-09-24T09:47:16.578781+00:00"
+        }
+      ]
+    }
+  ]
+}

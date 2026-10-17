@@ -1,0 +1,983 @@
+[
+  {
+    "term": "snowball",
+    "everyday_zh": "雪球",
+    "gaming_zh": "滚雪球式扩大优势",
+    "shift_type": "metaphor",
+    "genre": [
+      "MOBA",
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "MOBA 中指小幅领先被不断放大；日常义为冬日滚的雪球，隐喻扩展极其自然。"
+  },
+  {
+    "term": "feed",
+    "everyday_zh": "喂养",
+    "gaming_zh": "送人头",
+    "shift_type": "metonymy",
+    "genre": [
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "把对手『喂』肥，动作代结果；中文社区固化为『送人头』。"
+  },
+  {
+    "term": "farm",
+    "everyday_zh": "农场",
+    "gaming_zh": "刷资源练级",
+    "shift_type": "narrowing",
+    "genre": [
+      "MOBA",
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "日常义为种地场所，游戏义特化为重复性获取资源的行为。"
+  },
+  {
+    "term": "carry",
+    "everyday_zh": "携带",
+    "gaming_zh": "一己之力带飞",
+    "shift_type": "broadening",
+    "genre": [
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由『搬运实物』泛化为『独自扛起团队胜负』。"
+  },
+  {
+    "term": "tank",
+    "everyday_zh": "坦克",
+    "gaming_zh": "肉盾抗伤位",
+    "shift_type": "broadening",
+    "genre": [
+      "MOBA",
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "从具体军用载具泛化为任何吸收伤害的角色定位。"
+  },
+  {
+    "term": "support",
+    "everyday_zh": "支持",
+    "gaming_zh": "辅助位",
+    "shift_type": "narrowing",
+    "genre": [
+      "MOBA",
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "抽象动词在团队游戏里特化为一个具体职业定位。"
+  },
+  {
+    "term": "lane",
+    "everyday_zh": "小路",
+    "gaming_zh": "分路兵线",
+    "shift_type": "narrowing",
+    "genre": [
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "日常义为乡间小道，MOBA 中特化地图上的三条对线通道。"
+  },
+  {
+    "term": "jungle",
+    "everyday_zh": "丛林",
+    "gaming_zh": "打野位",
+    "shift_type": "narrowing",
+    "genre": [
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由野外植被区特化为地图野区及在其中游走的角色分工。"
+  },
+  {
+    "term": "kite",
+    "everyday_zh": "风筝",
+    "gaming_zh": "拉扯走位",
+    "shift_type": "metaphor",
+    "genre": [
+      "MOBA",
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "像放风筝一样牵着敌人跑；中英两地都保留了风筝意象。"
+  },
+  {
+    "term": "poke",
+    "everyday_zh": "戳",
+    "gaming_zh": "远程消耗",
+    "shift_type": "metaphor",
+    "genre": [
+      "MOBA",
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "用指尖轻戳的意象映射为远距离零敲碎打的消耗打法。"
+  },
+  {
+    "term": "burst",
+    "everyday_zh": "爆裂",
+    "gaming_zh": "爆发伤害",
+    "shift_type": "metaphor",
+    "genre": [
+      "MOBA",
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": false,
+    "note": "日常义与游戏义都以『爆』起头，首位字符不区分，做 logit 对比时需注意。"
+  },
+  {
+    "term": "tilt",
+    "everyday_zh": "倾斜",
+    "gaming_zh": "心态崩盘",
+    "shift_type": "metaphor",
+    "genre": [
+      "MOBA",
+      "TCG"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "源自弹珠台倾斜机身的说法，映射为情绪失控导致操作变形。"
+  },
+  {
+    "term": "throw",
+    "everyday_zh": "投掷",
+    "gaming_zh": "故意送输",
+    "shift_type": "metaphor",
+    "genre": [
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "『把比赛扔掉』，与 throw away 的日常隐喻用法同源。"
+  },
+  {
+    "term": "mob",
+    "everyday_zh": "暴民",
+    "gaming_zh": "小怪群",
+    "shift_type": "narrowing",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "日常义为乌合之众，MMO 中特化为可击杀的普通怪物单位。"
+  },
+  {
+    "term": "creep",
+    "everyday_zh": "爬行",
+    "gaming_zh": "小兵单位",
+    "shift_type": "metaphor",
+    "genre": [
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "源自即时战略中沿路线缓慢推进的电脑单位，现为 MOBA 核心词。"
+  },
+  {
+    "term": "harass",
+    "everyday_zh": "骚扰",
+    "gaming_zh": "线上消耗",
+    "shift_type": "narrowing",
+    "genre": [
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "日常义泛指打扰，游戏义特化为对线期小规模持续消耗。"
+  },
+  {
+    "term": "push",
+    "everyday_zh": "推挤",
+    "gaming_zh": "兵线推进",
+    "shift_type": "narrowing",
+    "genre": [
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由物理推动特化为推动兵线或战线向前。"
+  },
+  {
+    "term": "backdoor",
+    "everyday_zh": "后门",
+    "gaming_zh": "偷家拆基地",
+    "shift_type": "metaphor",
+    "genre": [
+      "MOBA",
+      "RTS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "绕过正门的后门意象映射为绕开正面战场直取敌方基地。"
+  },
+  {
+    "term": "camp",
+    "everyday_zh": "露营",
+    "gaming_zh": "蹲点埋伏",
+    "shift_type": "narrowing",
+    "genre": [
+      "FPS",
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "在固定地点长时间停留的日常义被特化为守株待兔式埋伏。"
+  },
+  {
+    "term": "spray",
+    "everyday_zh": "喷洒",
+    "gaming_zh": "扫射压枪",
+    "shift_type": "metaphor",
+    "genre": [
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "液体四散喷射的意象映射为全自动武器的弹道扩散。"
+  },
+  {
+    "term": "clutch",
+    "everyday_zh": "离合器",
+    "gaming_zh": "关键时刻救主",
+    "shift_type": "metaphor",
+    "genre": [
+      "FPS",
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "『踩下离合器咬合』映射为残局力挽狂澜；英语日常义取机械零件。"
+  },
+  {
+    "term": "peek",
+    "everyday_zh": "偷看",
+    "gaming_zh": "探头对枪",
+    "shift_type": "narrowing",
+    "genre": [
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由悄悄瞄一眼特化为从掩体后探身获取视野的战术动作。"
+  },
+  {
+    "term": "rush",
+    "everyday_zh": "匆忙",
+    "gaming_zh": "快攻冲锋",
+    "shift_type": "narrowing",
+    "genre": [
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "日常义为赶时间，FPS 中特化为集体快速冲击某点位。"
+  },
+  {
+    "term": "headshot",
+    "everyday_zh": "证件头像照",
+    "gaming_zh": "爆头击杀",
+    "shift_type": "metaphor",
+    "genre": [
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "同一合成词在演艺/职场中指头像照，在射击游戏中指命中头部。"
+  },
+  {
+    "term": "smoke",
+    "everyday_zh": "吸烟",
+    "gaming_zh": "烟雾弹掩护",
+    "shift_type": "metonymy",
+    "genre": [
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "以产生的烟雾代指产生烟雾的道具，典型材料代物体。"
+  },
+  {
+    "term": "flash",
+    "everyday_zh": "闪光灯",
+    "gaming_zh": "闪光弹致盲",
+    "shift_type": "metonymy",
+    "genre": [
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": false,
+    "note": "以效果代道具；两义中文均以『闪』起头，首位字符不区分。"
+  },
+  {
+    "term": "eco",
+    "everyday_zh": "生态环保",
+    "gaming_zh": "经济局",
+    "shift_type": "abbreviation_expansion",
+    "genre": [
+      "FPS"
+    ],
+    "confidence": "medium",
+    "zh_first_char_distinct": true,
+    "note": "缩自 economy round；日常英语中 eco 多作环保前缀，独立成词频率中等。"
+  },
+  {
+    "term": "ace",
+    "everyday_zh": "王牌",
+    "gaming_zh": "单人灭队",
+    "shift_type": "metonymy",
+    "genre": [
+      "FPS",
+      "TCG"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "以最强的一张牌代指最强的选手，再专指一人团灭对手。"
+  },
+  {
+    "term": "spawn",
+    "everyday_zh": "产卵",
+    "gaming_zh": "出生点生成",
+    "shift_type": "loan_shift",
+    "genre": [
+      "FPS",
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由生物繁殖词借入后语义漂移为系统生成单位/角色。"
+  },
+  {
+    "term": "whiff",
+    "everyday_zh": "一阵气味",
+    "gaming_zh": "挥空落空",
+    "shift_type": "metaphor",
+    "genre": [
+      "FPS",
+      "Fighting"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "日常义为飘来的一股气味，格斗/射击中引申为攻击完全落空。"
+  },
+  {
+    "term": "recoil",
+    "everyday_zh": "退缩",
+    "gaming_zh": "后坐力",
+    "shift_type": "narrowing",
+    "genre": [
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "日常义为因恐惧而退避，射击语境中特化为枪械反冲。"
+  },
+  {
+    "term": "lag",
+    "everyday_zh": "滞后",
+    "gaming_zh": "网络延迟",
+    "shift_type": "narrowing",
+    "genre": [
+      "FPS",
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "泛指落后于预期，联网游戏中特化为网络传输延迟。"
+  },
+  {
+    "term": "aggro",
+    "everyday_zh": "好斗的",
+    "gaming_zh": "仇恨值",
+    "shift_type": "loan_shift",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "medium",
+    "zh_first_char_distinct": true,
+    "note": "英式口语 aggro=aggravation/aggressive，借入 MMO 后转为怪物的仇恨计量。"
+  },
+  {
+    "term": "loot",
+    "everyday_zh": "掠夺",
+    "gaming_zh": "战利品掉落",
+    "shift_type": "metonymy",
+    "genre": [
+      "MMO",
+      "BattleRoyale"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由掠夺的动作代指掠夺所得之物，动作转结果。"
+  },
+  {
+    "term": "raid",
+    "everyday_zh": "突袭",
+    "gaming_zh": "团队副本",
+    "shift_type": "narrowing",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "军事突袭义特化为需要大队人马协作的高难副本。"
+  },
+  {
+    "term": "dungeon",
+    "everyday_zh": "地牢",
+    "gaming_zh": "副本关卡",
+    "shift_type": "narrowing",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由真实地牢特化为独立实例化的探索战斗区域。"
+  },
+  {
+    "term": "trash",
+    "everyday_zh": "垃圾",
+    "gaming_zh": "杂兵小怪",
+    "shift_type": "metaphor",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "『不值钱的东西』映射为副本里可随手清掉的杂兵。"
+  },
+  {
+    "term": "wipe",
+    "everyday_zh": "擦拭",
+    "gaming_zh": "团灭",
+    "shift_type": "metaphor",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "『把板子擦干净』映射为全队阵亡、进度归零。"
+  },
+  {
+    "term": "pull",
+    "everyday_zh": "拖拽",
+    "gaming_zh": "拉怪开怪",
+    "shift_type": "narrowing",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由一般拖拽特化为把怪群引到预定位置开战。"
+  },
+  {
+    "term": "grind",
+    "everyday_zh": "磨碎",
+    "gaming_zh": "枯燥刷本",
+    "shift_type": "metaphor",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "反复研磨的机械感映射为长时间重复刷取资源。"
+  },
+  {
+    "term": "alt",
+    "everyday_zh": "替代选项",
+    "gaming_zh": "小号角色",
+    "shift_type": "abbreviation_expansion",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "缩自 alternative；由『备选项』扩展为玩家的第二个账号角色。"
+  },
+  {
+    "term": "ninja",
+    "everyday_zh": "忍者",
+    "gaming_zh": "抢装备",
+    "shift_type": "metaphor",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "以忍者神出鬼没、暗中下手的特点映射为偷抢掉落物。"
+  },
+  {
+    "term": "mount",
+    "everyday_zh": "山峰",
+    "gaming_zh": "坐骑",
+    "shift_type": "narrowing",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "另有『骑上』的日常动词义；游戏义特化为可骑乘的宠物单位。"
+  },
+  {
+    "term": "pet",
+    "everyday_zh": "宠物",
+    "gaming_zh": "战宠随从",
+    "shift_type": "narrowing",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由家养玩赏动物特化为具备战斗功能的随从单位。"
+  },
+  {
+    "term": "guild",
+    "everyday_zh": "行会协会",
+    "gaming_zh": "游戏公会",
+    "shift_type": "broadening",
+    "genre": [
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由中世纪手工业行会泛化为任何玩家自组织团体。"
+  },
+  {
+    "term": "nerf",
+    "everyday_zh": "软弹玩具枪",
+    "gaming_zh": "削弱",
+    "shift_type": "loan_shift",
+    "genre": [
+      "MOBA",
+      "FPS"
+    ],
+    "confidence": "medium",
+    "zh_first_char_distinct": true,
+    "note": "源自泡沫玩具枪品牌 NERF，借入游戏圈后语义转为下调数值。"
+  },
+  {
+    "term": "buff",
+    "everyday_zh": "爱好者",
+    "gaming_zh": "增益状态",
+    "shift_type": "narrowing",
+    "genre": [
+      "MOBA",
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "日常义如 a film buff（影迷）；游戏义由 buff up『增强』特化而来。"
+  },
+  {
+    "term": "smurf",
+    "everyday_zh": "蓝精灵",
+    "gaming_zh": "炸鱼小号",
+    "shift_type": "loan_shift",
+    "genre": [
+      "MOBA",
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "源自《蓝精灵》卡通形象，因早期两名高手开小号而语义漂移为虐菜账号。"
+  },
+  {
+    "term": "cheese",
+    "everyday_zh": "奶酪",
+    "gaming_zh": "无脑取巧打法",
+    "shift_type": "metaphor",
+    "genre": [
+      "FPS",
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "源自古早街机『廉价』之意，映射为不讲道理的低成本必胜套路。"
+  },
+  {
+    "term": "exploit",
+    "everyday_zh": "剥削利用",
+    "gaming_zh": "漏洞利用",
+    "shift_type": "narrowing",
+    "genre": [
+      "FPS",
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由泛指利用特化为利用程序缺陷牟利。"
+  },
+  {
+    "term": "grief",
+    "everyday_zh": "悲伤",
+    "gaming_zh": "恶意破坏体验",
+    "shift_type": "metaphor",
+    "genre": [
+      "MOBA",
+      "MMO"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由『使人痛苦』映射为故意给队友制造痛苦的捣乱行为。"
+  },
+  {
+    "term": "troll",
+    "everyday_zh": "巨魔",
+    "gaming_zh": "钓鱼引战搞事",
+    "shift_type": "metaphor",
+    "genre": [
+      "MOBA",
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "北欧神话中的洞穴巨怪，映射为专门惹恼他人的网络行为者。"
+  },
+  {
+    "term": "banner",
+    "everyday_zh": "横幅旗帜",
+    "gaming_zh": "抽卡卡池",
+    "shift_type": "metonymy",
+    "genre": [
+      "Gacha"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "以卡池的宣传横幅代指整个限时抽取活动，典型部分代整体。"
+  },
+  {
+    "term": "pity",
+    "everyday_zh": "怜悯",
+    "gaming_zh": "保底机制",
+    "shift_type": "metaphor",
+    "genre": [
+      "Gacha"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "把系统的兜底设计拟人化为对玩家的『怜悯』。"
+  },
+  {
+    "term": "roll",
+    "everyday_zh": "滚动",
+    "gaming_zh": "抽卡开抽",
+    "shift_type": "narrowing",
+    "genre": [
+      "Gacha",
+      "TCG"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由掷骰子的 roll 特化为消耗资源进行一次随机抽取。"
+  },
+  {
+    "term": "whale",
+    "everyday_zh": "鲸鱼",
+    "gaming_zh": "重氪大佬",
+    "shift_type": "metaphor",
+    "genre": [
+      "Gacha"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "博彩业 big whale 的隐喻沿用，指消费额极高的玩家。"
+  },
+  {
+    "term": "salty",
+    "everyday_zh": "咸的",
+    "gaming_zh": "气急败坏",
+    "shift_type": "metaphor",
+    "genre": [
+      "Gacha",
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由『咸』引申为心里不是滋味，专指输掉后的怨气。"
+  },
+  {
+    "term": "reroll",
+    "everyday_zh": "重新掷骰",
+    "gaming_zh": "刷初始号",
+    "shift_type": "narrowing",
+    "genre": [
+      "Gacha"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由重掷骰子特化为反复重开账号以博取理想开局。"
+  },
+  {
+    "term": "punish",
+    "everyday_zh": "惩罚",
+    "gaming_zh": "抓破绽反击",
+    "shift_type": "narrowing",
+    "genre": [
+      "Fighting"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由泛指处罚特化为对对手失误施以确定性的高伤害反击。"
+  },
+  {
+    "term": "combo",
+    "everyday_zh": "组合套餐",
+    "gaming_zh": "连招连击",
+    "shift_type": "narrowing",
+    "genre": [
+      "Fighting",
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "日常义如快餐组合套餐，格斗游戏中特化为不可脱离的连续技。"
+  },
+  {
+    "term": "juggle",
+    "everyday_zh": "杂耍抛接",
+    "gaming_zh": "空中连击",
+    "shift_type": "metaphor",
+    "genre": [
+      "Fighting"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "把对手像球一样抛在空中反复击打，意象高度对应。"
+  },
+  {
+    "term": "frame",
+    "everyday_zh": "框架相框",
+    "gaming_zh": "帧数判定",
+    "shift_type": "narrowing",
+    "genre": [
+      "Fighting",
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由框架/画幅特化为以帧为单位的判定时间窗口。"
+  },
+  {
+    "term": "counter",
+    "everyday_zh": "柜台",
+    "gaming_zh": "反击技",
+    "shift_type": "narrowing",
+    "genre": [
+      "Fighting"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "日常名词义为柜台；游戏义由 counter-attack 特化为特定反击招式。"
+  },
+  {
+    "term": "stun",
+    "everyday_zh": "使震惊",
+    "gaming_zh": "硬直眩晕",
+    "shift_type": "narrowing",
+    "genre": [
+      "Fighting",
+      "MOBA"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由心理上的震惊特化为角色短时间内无法行动的状态。"
+  },
+  {
+    "term": "tier",
+    "everyday_zh": "层",
+    "gaming_zh": "角色强度榜",
+    "shift_type": "narrowing",
+    "genre": [
+      "Fighting",
+      "Gacha"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由分层特化为社区对角色强弱的梯队排名（T0/T1）。"
+  },
+  {
+    "term": "spam",
+    "everyday_zh": "垃圾邮件",
+    "gaming_zh": "无脑连发",
+    "shift_type": "narrowing",
+    "genre": [
+      "Fighting",
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由滥发邮件特化为重复使用同一招式或动作。"
+  },
+  {
+    "term": "read",
+    "everyday_zh": "阅读",
+    "gaming_zh": "预判读人",
+    "shift_type": "narrowing",
+    "genre": [
+      "Fighting"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由读取文本特化为读懂对手习惯并提前应对。"
+  },
+  {
+    "term": "split",
+    "everyday_zh": "裂开",
+    "gaming_zh": "分段计时",
+    "shift_type": "narrowing",
+    "genre": [
+      "Speedrun"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由分割特化为速通中按关卡节点记录的时间分段。"
+  },
+  {
+    "term": "skip",
+    "everyday_zh": "省略",
+    "gaming_zh": "跳关",
+    "shift_type": "narrowing",
+    "genre": [
+      "Speedrun"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由略过特化为跳过整个流程段落，是速通的核心手段。"
+  },
+  {
+    "term": "glitch",
+    "everyday_zh": "小故障",
+    "gaming_zh": "穿模漏洞",
+    "shift_type": "narrowing",
+    "genre": [
+      "Speedrun",
+      "FPS"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由泛指小故障特化为可被玩家稳定复现并利用的程序缺陷。"
+  },
+  {
+    "term": "route",
+    "everyday_zh": "航线",
+    "gaming_zh": "速通路线",
+    "shift_type": "narrowing",
+    "genre": [
+      "Speedrun"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由既定路线特化为速通社区公认的最优通关路径。"
+  },
+  {
+    "term": "mill",
+    "everyday_zh": "碾碎",
+    "gaming_zh": "磨牌库",
+    "shift_type": "metaphor",
+    "genre": [
+      "TCG"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "把对手牌库像谷物一样磨光，源自万智牌 Millstone 卡。"
+  },
+  {
+    "term": "ramp",
+    "everyday_zh": "坡道",
+    "gaming_zh": "加速爆费",
+    "shift_type": "metaphor",
+    "genre": [
+      "TCG"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由斜坡引申为资源曲线快速抬升，源出万智牌 Ramp 套牌。"
+  },
+  {
+    "term": "tutor",
+    "everyday_zh": "家教导师",
+    "gaming_zh": "检索牌",
+    "shift_type": "metaphor",
+    "genre": [
+      "TCG"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由私人教师引申为从牌库中定向找出所需之牌。"
+  },
+  {
+    "term": "burn",
+    "everyday_zh": "燃烧",
+    "gaming_zh": "直伤烧血",
+    "shift_type": "metaphor",
+    "genre": [
+      "TCG"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由灼烧引申为绕过场面直接削减对手生命值。"
+  },
+  {
+    "term": "token",
+    "everyday_zh": "代币象征",
+    "gaming_zh": "衍生物",
+    "shift_type": "metaphor",
+    "genre": [
+      "TCG"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由代币/象征物引申为对局中临时生成的生物或物件。"
+  },
+  {
+    "term": "draft",
+    "everyday_zh": "草稿征兵",
+    "gaming_zh": "轮抽赛制",
+    "shift_type": "narrowing",
+    "genre": [
+      "TCG"
+    ],
+    "confidence": "high",
+    "zh_first_char_distinct": true,
+    "note": "由『征召挑选』特化为依次选牌的限时赛制。"
+  },
+  {
+    "_meta": {
+      "count": 77,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Glossary_of_video_game_terms",
+        "https://zh.wikipedia.org/wiki/電子遊戲術語列表",
+        "https://www.vgover.com/news/219198",
+        "https://getrivals.com/blog/esports-glossary-terms/",
+        "https://dotesports.com/general/news/what-does-clutch-mean-in-gaming",
+        "https://www.speedrun.com/forums",
+        "https://wiki.supercombo.gg/",
+        "https://www.fightinggameguide.com/okizeme.html",
+        "https://www.hearthpwn.com/forums/hearthstone-general/general-discussion/11347-deck-type-terminology",
+        "https://gamingimba.com/beginners-guide-to-gaming-terms/",
+        "https://langeek.co/en/vocab/subcategory/10683/word-list"
+      ],
+      "shift_type_counts": {
+        "metaphor": 28,
+        "narrowing": 34,
+        "metonymy": 6,
+        "broadening": 3,
+        "loan_shift": 4,
+        "abbreviation_expansion": 2
+      }
+    }
+  }
+]

@@ -1,0 +1,135 @@
+{
+  "utc": "2026-09-24T01:32:04.232197+00:00",
+  "status": "HEALTHY_IN_PROGRESS_NOT_A_FINAL_RESULT",
+  "process_snapshot": "  PID  PPID ELAPSED      TIME  %CPU    RSS STAT COMMAND\n65220 85807   29:01   0:00.05   0.0  15392 Ss+  /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_sft_v2_next_stage_queue_20260924.py\n65229 65220   29:01  27:36.84  60.1 3008304 R+   /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_sft_v2_rank16_epochs_20260924.py --protocol configs/sft_v2_rank16_epochs_20260924.json --run-dir runs/2026-09-24_sft_v2_rank16_epochs_01\n67585 85807   18:17   0:00.13   0.0  25904 Ss+  /workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python -u scripts/run_strong_sft_grpo_queue_20260924.py\n",
+  "memory_pressure": "The system has 51539607552 (3145728 pages with a page size of 16384).\nSystem-wide memory free percentage: 58%\n",
+  "queue_frozen_audits": {
+    "sft-v2-next-stage-queue-20260924": {
+      "plan_sha256": "43298142a09f5e374922c2e7a6929676b26a11e5dc5c2cf10a5e9aaa72eab594",
+      "frozen_file_count": 16,
+      "mismatches": [],
+      "state": {
+        "utc": "2026-09-24T01:03:04+00:00",
+        "stage": "PROCESS_RUNNING",
+        "queue_pid": 65220,
+        "name": "rank16_continuation",
+        "pid": 65229,
+        "command": [
+          "/home/researcher/venvs/mlx-vlm/bin/python",
+          "-u",
+          "scripts/run_sft_v2_rank16_epochs_20260924.py",
+          "--protocol",
+          "configs/sft_v2_rank16_epochs_20260924.json",
+          "--run-dir",
+          "runs/2026-09-24_sft_v2_rank16_epochs_01"
+        ]
+      }
+    },
+    "strong-sft-grpo-queue-20260924": {
+      "plan_sha256": "dbd110910bda4afed8eec30767616441d27e07e61b00f7a713e3751bd6d73494",
+      "frozen_file_count": 20,
+      "mismatches": [],
+      "state": {
+        "utc": "2026-09-24T01:13:48+00:00",
+        "stage": "WAITING_FOR_SFT_QUEUE",
+        "queue_pid": 67585,
+        "upstream_pid": 65220
+      }
+    }
+  },
+  "run_manifest_sha256": "c64c432f76c2fba15a634d9e57f3e131c8a1b7c3a318f76861f8603e4d29fa05",
+  "train_snapshot": {
+    "complete_rows": 1276,
+    "first_step": 6929,
+    "last_step": 8204,
+    "supervised_tokens_new": 36267,
+    "complete_prefix_sha256": "cf690f790187477e34ecfaa52e3fc186390240ae7eab3c7ccc5576f480fe54e0",
+    "complete_prefix_bytes": 417468,
+    "contiguous_and_finite": true,
+    "last_record": {
+      "step": 8204,
+      "epoch": 1.1841801385681294,
+      "step_in_epoch": 1276,
+      "segment_id": "EK2-eb1aa171d40ad928c51f",
+      "loss": 0.27052775025367737,
+      "gradient_norm_before_clip": 21.535253524780273,
+      "seconds": 2.533205999992788,
+      "complete_tokens": 225,
+      "supervised_tokens": 56,
+      "peak_metal_gb": 15.542663266,
+      "active_metal_gb": 3.424140886
+    }
+  },
+  "recovery_checkpoint_checks": [
+    {
+      "step": 7428,
+      "record": {
+        "step": 7428,
+        "path": "adapters/2026-09-24_sft_v2_rank16_epochs_01/recovery-step-7428",
+        "sha256": "226bae908fd7a7f568e918ba5b455d249213628928b6b349d6a8225670211a16",
+        "optimizer_sha256": "25b58756ff674cdb6cb255bca7c9b3a433fe8fd103b0eadd93abd55c829a91ad",
+        "config_sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+        "adam_step": 7428
+      },
+      "actual_files": {
+        "adapters.safetensors": "226bae908fd7a7f568e918ba5b455d249213628928b6b349d6a8225670211a16",
+        "adapter_config.json": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+        "optimizer.safetensors": "25b58756ff674cdb6cb255bca7c9b3a433fe8fd103b0eadd93abd55c829a91ad"
+      }
+    },
+    {
+      "step": 7928,
+      "record": {
+        "step": 7928,
+        "path": "adapters/2026-09-24_sft_v2_rank16_epochs_01/recovery-step-7928",
+        "sha256": "b4d931edf33fd100d79aa23c4026283e26a7f7ce14b48940e26880241b58c992",
+        "optimizer_sha256": "44bef86ee52caf6ad64056cb10b51f92abd811b6fffe546c3858eafdd7015cd4",
+        "config_sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+        "adam_step": 7928
+      },
+      "actual_files": {
+        "adapters.safetensors": "b4d931edf33fd100d79aa23c4026283e26a7f7ce14b48940e26880241b58c992",
+        "adapter_config.json": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+        "optimizer.safetensors": "44bef86ee52caf6ad64056cb10b51f92abd811b6fffe546c3858eafdd7015cd4"
+      }
+    }
+  ],
+  "restore_verification": {
+    "resume_check.json": {
+      "sha256": "71412b434fd8e2cc6cc492464c2820dd67079c1c228e1078cb42e5fd6656c8a5",
+      "contents": {
+        "status": "PASS",
+        "step": 6928,
+        "adam_step": 6928,
+        "valid_loss": 1.219385681971712,
+        "difference": 0.0,
+        "max_row_loss_difference": 0.0
+      }
+    },
+    "first_update_replay_check.json": {
+      "sha256": "670858286493861b1bbb4ad2e08535dee582b5cd2974fd70c787f54215735185",
+      "contents": {
+        "status": "PASS",
+        "step": 6929,
+        "adapter_tensors_exact": true,
+        "adam_tensors_exact": true,
+        "loss_difference": 0.0,
+        "gradient_difference": 0.0,
+        "discarded_probe_updates": 1,
+        "effective_new_updates": 1
+      }
+    }
+  },
+  "planned_validation_endpoints": [
+    8660,
+    10392
+  ],
+  "new_full_evaluations_completed": 0,
+  "rank32": "QUEUED_NOT_STARTED",
+  "G": "WAITING_NOT_SMOKE_PASSED",
+  "comparison_output_counts": {
+    "step_8660_translations.local.jsonl": 0,
+    "step_10392_translations.local.jsonl": 0
+  },
+  "action": "Continue existing processes. No frozen source or output changed; no new computation launched."
+}

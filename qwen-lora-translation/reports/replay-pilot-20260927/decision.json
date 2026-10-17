@@ -1,0 +1,40 @@
+{
+  "utc": "2026-09-27T12:55:08.412446+00:00",
+  "conclusion": "TARGETED_REPLAY_ADVANTAGE_NOT_DEMONSTRATED",
+  "protocol_kept": true,
+  "fixed_endpoint": 256,
+  "gates": {
+    "dev200": {
+      "target_has_fewer_caps": false,
+      "target_has_fewer_large_dynamic_repetitions": false,
+      "target_has_no_COMET_decline": true,
+      "target_has_no_BLEU_decline": true,
+      "raw_format_candidate_counts": [
+        3,
+        3
+      ],
+      "raw_counts_are_not_error_rates": true
+    },
+    "regression300": {
+      "target_has_fewer_caps": false,
+      "target_has_fewer_large_dynamic_repetitions": false,
+      "target_has_no_COMET_decline": true,
+      "target_has_no_BLEU_decline": false,
+      "raw_format_candidate_counts": [
+        3,
+        3
+      ],
+      "raw_counts_are_not_error_rates": true
+    }
+  },
+  "observed_positive": "Both replay arms eliminated the one known parent loop and completed every new generation with EOS. Regression point estimates exceed the old SFT in all three metrics.",
+  "limitations": [
+    "Both arms slightly reduced development COMET and BLEU versus the GRPO parent.",
+    "Both regression COMET intervals versus DeepSeek10 remain below zero; BLEU and chrF intervals cross zero.",
+    "Targeted vs random paired intervals all cross zero; one common initializer and replay seed do not establish stability.",
+    "All 300 regression sources were exposed before this exploratory design. Human review remains NOT_RUN; challenge100 unopened."
+  ],
+  "next_candidate_not_run": "Reduce the fixed replay dose before enlarging complex-only exposure; prospective 64/128-step matched random replay from the same GRPO parent, predeclare development-only selection and structural review. Do not claim old test300 as independent evidence.",
+  "new_experiments_after_this_pilot": "NOT_STARTED",
+  "no_auto_monitor": true
+}

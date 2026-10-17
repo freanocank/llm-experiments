@@ -1,0 +1,106 @@
+[
+  {
+    "term": "craft",
+    "family": "instruct",
+    "proposed_wording": "在这个固定 craft 案例中，Instruct 的两种普通文本输入都续写到上限；保留空 system 的完整消息结构与含 S 的结构，都只生成“制作”并发出结束标记。",
+    "boundary": "仅说明这段具体 S 对本例观察到的输出不是必要条件。空 system 角色仍存在；没有隔离单个标记，也不能推广到所有任务或证明内部机制。",
+    "records": [
+      {
+        "record_id": "instruct__craft__A",
+        "generated_token_count": 1024,
+        "stop_reason": "max_new_tokens",
+        "source_field": "output_with_special_tokens",
+        "quote_kind": "开头连续摘录；后文完整保留在原记录",
+        "quote": "制作\nThe kettle is boiling on the stove.\nkettle\n翻译成中文是：水壶",
+        "start_character_zero_based": 0,
+        "end_character_exclusive": 55,
+        "source": "records/instruct__craft__A/metadata.json"
+      },
+      {
+        "record_id": "instruct__craft__A_plus_S",
+        "generated_token_count": 1024,
+        "stop_reason": "max_new_tokens",
+        "source_field": "output_with_special_tokens",
+        "quote_kind": "开头连续摘录；后文完整保留在原记录",
+        "quote": "制作\nThe children played hide and seek in the garden.\nhide\n翻译成中文是：躲藏",
+        "start_character_zero_based": 0,
+        "end_character_exclusive": 66,
+        "source": "records/instruct__craft__A_plus_S/metadata.json"
+      },
+      {
+        "record_id": "instruct__craft__B_empty_system",
+        "generated_token_count": 2,
+        "stop_reason": "eos",
+        "source_field": "output_with_special_tokens",
+        "quote_kind": "完整新生成文本（含结束标记）",
+        "quote": "制作<|im_end|>",
+        "start_character_zero_based": 0,
+        "end_character_exclusive": 12,
+        "source": "records/instruct__craft__B_empty_system/metadata.json"
+      },
+      {
+        "record_id": "instruct__craft__B",
+        "generated_token_count": 2,
+        "stop_reason": "eos",
+        "source_field": "output_with_special_tokens",
+        "quote_kind": "完整新生成文本（含结束标记）",
+        "quote": "制作<|im_end|>",
+        "start_character_zero_based": 0,
+        "end_character_exclusive": 12,
+        "source": "records/instruct__craft__B/metadata.json"
+      }
+    ]
+  },
+  {
+    "term": "support",
+    "family": "instruct",
+    "proposed_wording": "在这个固定 support 案例中，Instruct 的 A 首先答“辅助位”但继续例题；两种 B 都只答“支持”并结束。",
+    "boundary": "“支持”未表达句内辅助角色是 Agent 非独立初评；A_plus_S 的“支持位”保留不确定。不能用更短或生成 EOS 直接证明翻译质量提高，也不能把 A 的合适首译描述成整条输出符合要求。",
+    "records": [
+      {
+        "record_id": "instruct__support__A",
+        "generated_token_count": 1024,
+        "stop_reason": "max_new_tokens",
+        "source_field": "output_with_special_tokens",
+        "quote_kind": "开头连续摘录；后文完整保留在原记录",
+        "quote": "辅助位\nThe kettle is boiling on the stove.\nkettle\n翻译成中文是：水壶",
+        "start_character_zero_based": 0,
+        "end_character_exclusive": 56,
+        "source": "records/instruct__support__A/metadata.json"
+      },
+      {
+        "record_id": "instruct__support__A_plus_S",
+        "generated_token_count": 1024,
+        "stop_reason": "max_new_tokens",
+        "source_field": "output_with_special_tokens",
+        "quote_kind": "开头连续摘录；后文完整保留在原记录",
+        "quote": "支持位\nThe meeting was postponed to next week.\npostponed\n翻译成中文是：推迟",
+        "start_character_zero_based": 0,
+        "end_character_exclusive": 63,
+        "source": "records/instruct__support__A_plus_S/metadata.json"
+      },
+      {
+        "record_id": "instruct__support__B_empty_system",
+        "generated_token_count": 2,
+        "stop_reason": "eos",
+        "source_field": "output_with_special_tokens",
+        "quote_kind": "完整新生成文本（含结束标记）",
+        "quote": "支持<|im_end|>",
+        "start_character_zero_based": 0,
+        "end_character_exclusive": 12,
+        "source": "records/instruct__support__B_empty_system/metadata.json"
+      },
+      {
+        "record_id": "instruct__support__B",
+        "generated_token_count": 2,
+        "stop_reason": "eos",
+        "source_field": "output_with_special_tokens",
+        "quote_kind": "完整新生成文本（含结束标记）",
+        "quote": "支持<|im_end|>",
+        "start_character_zero_based": 0,
+        "end_character_exclusive": 12,
+        "source": "records/instruct__support__B/metadata.json"
+      }
+    ]
+  }
+]

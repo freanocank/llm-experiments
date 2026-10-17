@@ -1,0 +1,151 @@
+# DSH-RUN-004.log · DSH-TASK-004 执行记录（命令与退出码）
+# 工作目录：/workspace/term-sense-interp
+# 时间：2026-09-17 15:38–15:43 +08:00
+# 约束：不启动模型权重、不改数据、不改全局配置
+
+[文档]
+  cp notes/16-修复与学习指南.md review/history/notes16-修复与学习指南-20260917-1529.md   exit 0
+  （旧版 sha256 bb33586de64fe7bfea045a47ea469ca14f8e1c6361177904d4d2a666d2cb86d6，468 行）
+  notes/16-修复与学习指南.md ← 任务书短版正文（仅补已核对数字与文件链接）          exit 0
+  HANDOFF.md：1653 分解 → 216×7+141；旧 224×7+85 标历史错误；产物索引补 dsh003/dsh004 exit 0
+  review/DSH-REPORT-001.md：顶部"首轮未通过验收"提示 + 2 处历史错误标注               exit 0
+  review/DSH-REPORT-004.md、outputs/repair/DSH-摘要-004.md                          exit 0
+  outputs/repair/notes16-修复与学习指南.md ← 短版（工作区副本）                      exit 0
+
+[验收命令]
+  1) .venv/bin/python scripts/31_dsh_verify_final.py --json results/repair_20260917/dsh004/evidence/final_readonly_check.json
+     exit 0  → 27/27 unchanged; 47 raw: only results/analysis/freegen_freegen-15bi.jsonl changed (1653 行/1653 键); 216x7+141=1653
+  2) .venv/bin/python -m unittest discover -s tests -v
+     exit 0  → Ran 45 tests, OK                                logs/01_unittest_all.log
+  3) .venv/bin/python -m unittest discover -s tests -p 'test_chat_position.py' -v
+     exit 0  → Ran 19 tests, OK                                logs/02_chat_position_19.log
+  4) .venv/bin/python -m unittest discover -s tests -p 'test_repair.py' -v
+     exit 0  → Ran 26 tests, OK                                logs/03_repair_failure_paths.log
+  5) .venv/bin/python scripts/29_dsh_verify_round.py --json results/repair_20260917/dsh004/evidence/round_verify_rerun.json
+     exit 0  → ALL CHECKS PASSED（27 哈希 / 冻结输入 / 文档数字 / 旧 tag 前提）
+                                                               logs/04_gate29_rerun.log
+  6) .venv/bin/python results/repair_20260917/dsh003/evidence/verify_0p5b_chat_span.py \
+       --json results/repair_20260917/dsh004/evidence/chat_span_verification_rerun.json
+     exit 0  → REQUIRED_CHECKS_PASSED=True（tokenizer-only；1717/1717 唯一匹配、偏移 24；4 个额外 tokenizer 同）
+                                                               logs/05_chat_span_003.log
+
+[失败/未完成]
+  cp → /home/researcher/Documents/Codex/2026-09-17/new-chat/outputs/repair/
+    cp: Operation not permitted（沙箱拒绝）
+    升级 danger-full-access：需要审批，但无审批通道 → 未写入
+    等价文件已放 outputs/repair/（notes16-修复与学习指南.md、DSH-摘要-004.md），可手动复制
+
+[未做（按要求停止）]
+  未跑 14B；未重跑任何历史结果；未改 data/models/results 历史产物；未新增理论
+dsh: reasoning:
+Now final round-end verification: re-run script 31 (read-only) to confirm nothing changed after all edits. Save to a round-end JSON? I'll re-run with same JSON path (it will update generated_at) — or better write `final_readonly_check_round_end.json` too. Let me do round-end run to a separate file and compare key fields.
+
+Then update STATUS to complete, and also update the report §五 table to mention round-end re-run? Maybe add a line. Let's do the run first.
+dsh: reasoning:
+Note the EXIT=$? after a pipe reports tail's exit code (0). The script's own exit code is masked by the pipe. I should verify the actual exit code properly. Run again with output redirect without pipe and echo $?. Actually I already know it exits 0 (last run). But for the round-end log, let me capture properly.
+
+Also update the report to mention round-end re-run file and hash values. Let me add a short note to §五 and §七. Also record artifact hashes maybe in report.
+
+Let me run the exact command with proper exit capture, appending to logs/06_round_end_check.log.
+dsh: reasoning:
+Also update the report §五 table item 1 to include the round-end run row? The added note covers it. Also mention logs/06 in table row 1? Fine.
+
+Now also add 06_round_end_check to DSH-RUN-004.log. And update the run log with the final note.
+
+Then update STATUS JSON to complete. Include: task, status complete, report path, exit codes summary, copy blocked note, artifacts.
+
+Let me do those.
+dsh: reasoning:
+Now final sanity checks:
+1. Validate STATUS JSON parses.
+2. Ensure review/DSH-REPORT-004.md references exist (notes/16 link to 004 exists).
+3. Confirm notes/16 short version content matches task-provided text (spot check via diff against extracted task section?). Good idea: extract the short text from DSH-TASK-004.md lines 8-52 and diff with notes/16 up to the added footer. Let me do it to guarantee fidelity.
+4. Check no stray issues: the report says "旧长版仍有两处历史副本 ... outputs/repair/notes16-修复与学习指南.md（本次已同步替换为短版）" — wording is contradictory: I said old long version has two historical copies including outputs/repair, then say it's been replaced. Let me fix that sentence.
+
+Let me fix §二 wording.
+
+5. Also confirm the tests dir pycache etc. fine.
+
+Let me do the fidelity diff first.
+dsh: reasoning:
+The diff shows line 45 replaced: the last line of the reference text was replaced by the footer. Wait — the new file line 45 is "---" and the reference's line 45 is the closing line "项目交接入口…". Did I lose the closing line? No — the footer at the end includes it: "项目交接入口：HANDOFF.md。验证报告见review/DSH-REPORT-002.md与review/DSH-REPORT-003.md，最终验收见review/DSH-REPORT-004.md。" It's at the end of the file, not line 45. But head -52 only showed the first 52 lines; the footer started at line 45. So the body text (lines 1-44) matches exactly; line 45 onward is my footer, which ends with the closing sentence. Good — that's an allowed addition (links). The body 1-44 is identical.
+
+Let me verify the whole file diff against ref where ref's last line appears at the end. Fine.
+
+Now fix the §二 wording contradiction in the report. Let me read that paragraph and edit.
+dsh: reasoning:
+Now also update the DSH-002 report? Task didn't ask. No.
+
+Final checks:
+- Does anything still point to notes/16 old content? HANDOFF line 9 says "方法与三个'为什么'看 notes/16" — still fine (short version covers the three lessons).
+- review/00-索引.md may index DSH-REPORT files; not required to update, but for consistency maybe add 004? Let me check the index briefly to see if it lists reports; updating it would help Codex. Let me grep.
+dsh: reasoning:
+Index doesn't reference them. Fine.
+
+Now check DSH-REPORT-004 mentions "logs/01…06" — updated? I changed to "logs/01…06" yes.
+
+Now verify the final state of key files with a last read of the report head/tail for sanity, and ensure no broken markdown table (the one I edited in §七 inserted a table right after the code fence). Let me view the tail of the report.
+dsh: reasoning:
+There's a stray "```" at line 174 (leftover from the original fence) after the table. I need to remove it. Let me fix: replace the block from line 173-174:
+
+```
+| `outputs/repair/DSH-摘要-004.md` | `c229598b...` |
+```
+```
+with just the table row.
+
+The old_string "```" appears multiple times; use context.
+dsh: reasoning:
+Now, final hash of report changed; the hash table inside covers other files, not the report itself — fine.
+
+Final validation: run a markdown sanity check? Not necessary. But let me re-run the readonly check one last time? The last edits (report text) don't affect checked files. But round-end check already passed before the last two report edits; the report isn't in the checked set. Fine.
+
+However — one consideration: `review/DSH-STATUS-004.json` says updated 15:44, status complete. Task says "结束时写complete或blocked及报告路径" — done.
+
+One more requirement re-read: "用户优先减少Codex消耗：最终回复不超过500汉字，只列完成项、检查数量与退出码、产物路径、未解决项。完整证据写项目文件；无需输出长篇进度或解释。"
+
+So my final answer must be ≤500 Chinese characters, listing: completed items, check counts and exit codes, artifact paths, unresolved items.
+
+Let me also double-check that no pending background jobs exist. None started.
+
+Let me do a final quick verification of the whole file set: STATUS parse, report exists, no leftover stray fence (grep for triple backticks count parity). Let me count fences in report: should be even.
+dsh: reasoning:
+Everything done. Mark todos completed. Then final answer ≤500 Chinese characters.
+
+Wait — one thing: the outputs/repair/notes16 copy was made before my last edits? No, notes/16 hasn't changed since the copy (the copy was at 15:40 after writing short version at 15:39; subsequent edits were to the report and summary, not notes/16). Verification: both hashes identical (9b5712...) — confirmed earlier after copy. Good.
+
+Also the outputs/repair/DSH-摘要-004.md was edited after the cp attempt (I edited the copy-status line before cp? Order: wrote summary, then edited its last line, then ran cp which included both files → the cp of summary happened at 15:40 in the same command as notes16, after the summary edit. Yes: I wrote summary, then edited copy status, then ran the cp command (which copied both). The user-dir cp failed, but outputs/repair copy succeeded with the edited version. Then I edited outputs/repair/DSH-摘要-004.md again? Let me check: I edited the summary's user-dir line at 15:41 via the edit tool on outputs/repair/DSH-摘要-004.md, and the cp command ran before that? Order of my messages:
+
+1. write outputs/repair/DSH-摘要-004.md
+2. bash cp (copied notes16 → outputs; attempted user dir) — this copied summary to user dir attempt
+3. escalate retry (failed)
+4. edit outputs/repair/DSH-摘要-004.md (user-dir line)
+5. ...
+
+Wait, step 4 was after the cp; the hash c229598... was computed in the round-end command AFTER the edit. Fine. The user-dir copy didn't happen anyway.
+
+Final answer now. Must be ≤500 Chinese characters. Include: 完成项、检查数量与退出码、产物路径、未解决项.
+
+Draft:
+
+DSH-004 完成（状态 review/DSH-STATUS-004.json = complete）。
+
+完成项：
+1. notes/16 换成短版；旧版(468行,bb33586d)归档 review/history/notes16-…-1529.md。
+2. HANDOFF 1653 分解改为 216×7+141；旧 224×7+85 标历史错误；REPORT-001 顶部加未通过验收提示+2处更正。
+3. 哈希：27个轮次起始文件27/27未变；47个早期快照仅 freegen-15bi 不同（时间差33秒，现1653条），不归因。
+4. 验收：31号只读校验 exit 0；单测45项/19项定位/26项失败路径均 exit 0；29号门禁 exit 0；003 tokenizer-only 1717/1717 exit 0（未加载权重）。轮次结束复跑 exit 0。
+5. 产物：review/DSH-REPORT-004.md、review/DSH-RUN-004.log、results/repair_20260917/dsh004/、outputs/repair/{notes16-…,DSH-摘要-004.md}。
+
+未解决：复制到 /home/researcher/Documents/.../outputs/repair/ 被沙箱拒绝（无审批通道），文件已备在 outputs/repair/ 可手动拖入；14B 1353条未补跑；三项历史结果待新tag重跑。
+
+Count characters: probably around 400-450. Good. Let me finalize todos first.
+DSH-004 完成，状态已写 `review/DSH-STATUS-004.json`（complete）。
+
+完成项：①notes/16 已换短版，旧版（468 行，bb33586d…）归档 `review/history/notes16-…-1529.md`；②HANDOFF 1653 分解改为 216×7+141，旧 224×7+85 标历史错误；REPORT-001 顶部加“未通过验收”提示并就地更正 2 处；③哈希：27 个轮次起始文件 27/27 未变；47 个早期快照仅 freegen-15bi 不同（快照晚 33 秒，现 1653 条），只记时间差、不归因。
+
+检查数量与退出码：31 号只读校验 exit 0；单测 45 项、003 定位 19 项、002 失败路径 26 项均 exit 0；29 号门禁 exit 0；003 tokenizer-only 1717/1717、exit 0（未加载权重）；轮次结束复跑 exit 0。
+
+产物：`review/DSH-REPORT-004.md`、`review/DSH-RUN-004.log`、`results/repair_20260917/dsh004/`、`outputs/repair/notes16-修复与学习指南.md`、`outputs/repair/DSH-摘要-004.md`。
+
+未解决：复制到 `/home/researcher/Documents/.../outputs/repair/` 被沙箱拒绝（升级无审批通道），等价文件已在 `outputs/repair/`，可手动拖入；14B 缺 1353 条未补跑；三项历史结果待新 tag 重跑。

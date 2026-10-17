@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6101.54it/s]
+[dsh001_smoke_patch] patching(HF) 层=[0, 20, 23] 术语=2
+[dsh001_smoke_patch] 2/2  3s
+[dsh001_smoke_patch] 落盘 batch_000.jsonl（30 行）
+[dsh001_smoke_patch] 合写出 results/patching/dsh001_smoke_patch.jsonl  行数=30
+
+原始位移（nats，越正越偏游戏义）
+   层        真移植       自移植     等距离随机    等距离跨术语    置零破坏对照
+   0      -0.00      0.00     -0.00      0.00      2.80
+  20       2.36      0.00      0.45      4.05      7.30
+  23          -         -         -         -         -
+仅报告描述性变化；置零是破坏对照，不以 shift 最大者判定机制。
+EXIT=0

@@ -1,0 +1,89 @@
+{
+  "utc": "2026-09-23T01:35:33+00:00",
+  "scope": "EXPLORATORY_SAME_200_VALIDATION_NOT_FINAL_TEST",
+  "records": 200,
+  "groups": 21,
+  "control_arm": "expanded_fresh",
+  "candidate_arm": "expanded_depth32",
+  "single_training_change": "last_blocks",
+  "aggregate_metrics": {
+    "COMET": {
+      "control": 0.8364238776266575,
+      "candidate": 0.8422539111971855,
+      "deepseek": 0.8465676185488701
+    },
+    "BLEU": {
+      "control": 43.67480681301615,
+      "candidate": 44.66732754436033,
+      "deepseek": 46.34728957175113
+    },
+    "chrF": {
+      "control": 53.8746412753278,
+      "candidate": 54.70882924903879,
+      "deepseek": 55.410353313145556
+    }
+  },
+  "contrasts": {
+    "candidate_minus_control": {
+      "COMET": {
+        "delta": 0.005830033570528026,
+        "paired_group_bootstrap_95_percent": [
+          -0.00018629862404450913,
+          0.011725062356951298
+        ]
+      },
+      "BLEU": {
+        "delta": 0.992520731344186,
+        "paired_group_bootstrap_95_percent": [
+          -0.8623136491730893,
+          2.972343400084455
+        ]
+      },
+      "chrF": {
+        "delta": 0.8341879737109963,
+        "paired_group_bootstrap_95_percent": [
+          -0.3939625126550137,
+          2.16430801338298
+        ]
+      }
+    },
+    "candidate_minus_deepseek": {
+      "COMET": {
+        "delta": -0.00431370735168457,
+        "paired_group_bootstrap_95_percent": [
+          -0.011497205379473555,
+          0.0026844433546306017
+        ]
+      },
+      "BLEU": {
+        "delta": -1.6799620273908005,
+        "paired_group_bootstrap_95_percent": [
+          -3.795912163152298,
+          1.0627964956110314
+        ]
+      },
+      "chrF": {
+        "delta": -0.7015240641067635,
+        "paired_group_bootstrap_95_percent": [
+          -2.463461540764528,
+          0.8826284773338452
+        ]
+      }
+    }
+  },
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 42,
+    "unit": "leakage_group",
+    "multiplicity_adjustment": false
+  },
+  "sources": {
+    "reports/sft-expanded-expanded_fresh-20260923/analysis-manifest.json": "fd4a063e976d1002c07d892cde5c77d1e91a06919659dff5afc0410cd9930487",
+    "reports/sft-expanded-expanded_depth32-20260923/analysis-manifest.json": "22e2af4a17a4b3e3c8ab151f8414653199522189258ea6bccff094f8330adb4e"
+  },
+  "test_challenge": "NOT_USED"
+}

@@ -1,0 +1,47 @@
+{
+  "utc": "2026-10-08T22:04:29+00:00",
+  "status": "TECHNICAL_GATES_PASS_FORMAL_TRAINING_PROGRESS_ACTUALLY_VERIFIED",
+  "queue_pid": 27554,
+  "training_pid": 27564,
+  "ps": "  PID  PPID  %CPU    RSS ELAPSED COMMAND\n27554 54559   0.0   9360   06:31 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_error_span_anchor_queue_20261009.py\n27564 27554  62.4 581584   06:27 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /workspace/llm-translation-lab/qwen-lora-translation/scripts/run_error_span_anchor_dpo_20261009.py --arm dpo\n",
+  "formal_steps": 14,
+  "total_steps": 44,
+  "examples_seen": 28,
+  "initial_native_full200_loss": 1.2347110283049827,
+  "technical": {
+    "status": "PASS",
+    "all_adapter_and_Adam_tensors_equal": true,
+    "adapter_tensors": 496,
+    "Adam_tensors": 994,
+    "probe_save_reload_equal": true,
+    "discarded_probe_updates": 1,
+    "formal_updates_at_audit": 1,
+    "initializer_reset": true
+  },
+  "probe_files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-09_error_span_anchor_dpo_01/outputs/all-objective-probes.json",
+      "sha256": "f08a65a1de1fab771dd3fa4b4fdb1dc5bef22087543f97364b8f01e1352d3093",
+      "bytes": 1154
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-09_error_span_anchor_dpo_01/outputs/all-accumulation-probes.json",
+      "sha256": "36af89a5324fcc1978b4b4dd1790ec2cf2e017eed678ae6ffefb0fed606a6e25",
+      "bytes": 926
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-09_error_span_anchor_dpo_01/outputs/all-anchor-probes.json",
+      "sha256": "e49e6df7c8df7e5f113e6910e334c5f784128724270e891b749655bfbcb9a5f9",
+      "bytes": 2258
+    }
+  ],
+  "train_log_snapshot": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-09_error_span_anchor_dpo_01/logs/train_steps.jsonl",
+    "sha256": "760ffea4018be60585a05d5090dc7964ecfc21b556816eb768405029759d8a7d",
+    "bytes": 24302
+  },
+  "peak_gib_including_technical_probes": 43.95456577092409,
+  "pressure": "The system has 51539607552 (3145728 pages with a page size of 16384).\nSystem-wide memory free percentage: 61%\n",
+  "quality_scores": "NOT_RUN",
+  "postcompute_review": "REGISTERED_NOT_RUN"
+}

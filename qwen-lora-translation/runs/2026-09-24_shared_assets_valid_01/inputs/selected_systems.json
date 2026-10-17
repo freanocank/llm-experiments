@@ -1,0 +1,196 @@
+{
+  "frozen_utc": "2026-09-23T16:36:03.816079+00:00",
+  "systems": {
+    "A": {
+      "adapter": null
+    },
+    "B": {
+      "adapter": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-09-22_sft_01/step-1006",
+      "selected_step": 1006,
+      "selection_metric": "validation_loss",
+      "files": [
+        {
+          "path": "adapters/2026-09-22_sft_01/step-1006/adapters.safetensors",
+          "bytes": 32495978,
+          "sha256": "bf36514a222eae84c577200b33cf654290eb7d696a74e7c259d719ce1d68f694"
+        },
+        {
+          "path": "adapters/2026-09-22_sft_01/step-1006/adapter_config.json",
+          "bytes": 7355,
+          "sha256": "001add3fbb8d2b56975d95fb43b0f67d5724ab841bb87271e9610d749df8efd5"
+        }
+      ]
+    },
+    "C": {
+      "adapter": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-09-22_metricx_grpo_c_01/step-0500",
+      "selected_step": 500,
+      "selection_metric": "MetricX_QE_lower_is_better",
+      "files": [
+        {
+          "path": "adapters/2026-09-22_metricx_grpo_c_01/step-0500/adapters.safetensors",
+          "bytes": 32495978,
+          "sha256": "b7f29364580b33c5acf1480b653d1172ccb1f4af43b9590e58a323a3b02ec58f"
+        },
+        {
+          "path": "adapters/2026-09-22_metricx_grpo_c_01/step-0500/adapter_config.json",
+          "bytes": 7355,
+          "sha256": "001add3fbb8d2b56975d95fb43b0f67d5724ab841bb87271e9610d749df8efd5"
+        }
+      ]
+    },
+    "D": {
+      "adapter": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-09-22_metricx_grpo_d_01/step-1003",
+      "selected_step": 1003,
+      "selection_metric": "MetricX_QE_lower_is_better",
+      "files": [
+        {
+          "path": "adapters/2026-09-22_metricx_grpo_d_01/step-1003/adapters.safetensors",
+          "bytes": 32495978,
+          "sha256": "c3eeec6ec2a9eb04d7ea48db8ceaf47a7fa8a1428119147490434732866b9640"
+        },
+        {
+          "path": "adapters/2026-09-22_metricx_grpo_d_01/step-1003/adapter_config.json",
+          "bytes": 7355,
+          "sha256": "001add3fbb8d2b56975d95fb43b0f67d5724ab841bb87271e9610d749df8efd5"
+        }
+      ]
+    },
+    "F": {
+      "adapter": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-09-22_metricx_grpo_f_01/step-1003",
+      "selected_step": 1003,
+      "selection_metric": "MetricX_QE_lower_is_better",
+      "files": [
+        {
+          "path": "adapters/2026-09-22_metricx_grpo_f_01/step-1003/adapters.safetensors",
+          "bytes": 32495978,
+          "sha256": "5e047957447f390b920e32f679400849ff25eb334f1c26936864fd4246820a76"
+        },
+        {
+          "path": "adapters/2026-09-22_metricx_grpo_f_01/step-1003/adapter_config.json",
+          "bytes": 7355,
+          "sha256": "001add3fbb8d2b56975d95fb43b0f67d5724ab841bb87271e9610d749df8efd5"
+        }
+      ]
+    },
+    "E": {
+      "api": {
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "model": "deepseek-flash",
+        "alias_is_moving": true,
+        "temperature": 0,
+        "top_p": 1,
+        "max_tokens": 512,
+        "thinking": {
+          "type": "disabled"
+        },
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "stream": false,
+        "max_parallel_requests": 2,
+        "max_attempts": 3,
+        "timeout_seconds": 60,
+        "repeats": 1,
+        "best_of_n": false,
+        "budget_usd": 5.0,
+        "billing": "reserve peak-price conservative input bytes+256 and512 output tokens for every attempt, including uncertain retries; retain successful usage and pricing estimates separately from actual billed cost",
+        "prices_peak_per_million_usd": {
+          "input_cache_miss": 0.3,
+          "input_cache_hit": 0.006,
+          "output": 1.2
+        },
+        "price_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "price_checked_utc": "2026-09-23T16:35:12.297223+00:00",
+        "reference_translations_sent": false,
+        "repeat_purpose": "One contemporaneous E0/E1 pair on the same 200 development rows; original E0 and ten repeats remain separate, never best-of-n."
+      }
+    }
+  },
+  "training": {
+    "B": {
+      "run": "runs/2026-09-22_sft_01",
+      "manifest_sha256": "30c97febb407ffc2f49362c9d538a3e1204a12c20aebdd4aba84d74ee5e40fad"
+    },
+    "C": {
+      "run": "runs/2026-09-22_metricx_grpo_c_01",
+      "manifest_sha256": "63fa7e6e7d8ca36a840a8bc81466539f3116c2ad508e7c946fdb3f40d1afff1c"
+    },
+    "D": {
+      "run": "runs/2026-09-22_metricx_grpo_d_01",
+      "manifest_sha256": "88c9fde80898e4fd5d65fed277fdc0e521a5152d06128fded242f34222b6de24"
+    },
+    "F": {
+      "run": "runs/2026-09-22_metricx_grpo_f_01",
+      "manifest_sha256": "43754877bad66559794f08f2fa3b1b6072ef3be737687110346e4ce9810a5d8b"
+    }
+  },
+  "model_dir": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "model_files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 1570,
+      "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2273,
+      "sha256": "49c0a725bdd22705d2d34b93cfe20463b673e3339ce4de8b81a340c05cfef5bc"
+    },
+    {
+      "path": "SOURCE.json",
+      "bytes": 3993,
+      "sha256": "f2c74f3a85a5261635729272defab57b1b9aaa37c2e7a2684ce01ed049a8d22f"
+    },
+    {
+      "path": "chat_template.jinja",
+      "bytes": 7756,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    {
+      "path": "config.json",
+      "bytes": 3366,
+      "sha256": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa"
+    },
+    {
+      "path": "model.safetensors",
+      "bytes": 3034300695,
+      "sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db"
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "bytes": 101944,
+      "sha256": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a"
+    },
+    {
+      "path": "preprocessor_config.json",
+      "bytes": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    {
+      "path": "processor_config.json",
+      "bytes": 1300,
+      "sha256": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 19989343,
+      "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 1139,
+      "sha256": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+    },
+    {
+      "path": "video_preprocessor_config.json",
+      "bytes": 385,
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+    },
+    {
+      "path": "vocab.json",
+      "bytes": 6722759,
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    }
+  ],
+  "scope": "EXPLORATORY_DEVELOPMENT_VALIDATION_NOT_FINAL_TEST",
+  "final_test_challenge_read": false
+}

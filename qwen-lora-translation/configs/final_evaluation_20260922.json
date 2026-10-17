@@ -1,0 +1,296 @@
+{
+  "version": "final-evaluation-2026-09-22-v1",
+  "status": "PROTOCOL_FROZEN_BEFORE_FINAL_TEST_ACCESS",
+  "scope": "Six declared systems x two input conditions; routine test300 and challenge100 reported separately",
+  "training_queue": "reports/grpo-queue-2026-09-22",
+  "training_analysis": "reports/grpo-2026-09-22",
+  "training_runs": {
+    "B": "runs/2026-09-22_sft_01",
+    "C": "runs/2026-09-22_grpo_c_02",
+    "D": "runs/2026-09-22_grpo_d_02",
+    "F": "runs/2026-09-22_grpo_f_01"
+  },
+  "systems": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "conditions": [
+    0,
+    1
+  ],
+  "splits": {
+    "test": 300,
+    "challenge": 100
+  },
+  "dataset": "data/prepared/ek2-real-v0.1",
+  "dataset_manifest_sha256": "398a91b7372d9c0b505b8e2dd88b4df87e31463c73c913361202e8d0cd20999b",
+  "base_model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "base_prompt": "data/prepared/ek2-real-v0.1/prompt.json",
+  "shared_prompt": "prompts/translation_shared_v1.json",
+  "shared_prompt_sha256": "76c144f2a7997fc1eb54f7a8747fada1d239b2272530eaf7b1d1337de9a6bbb0",
+  "shared_asset_manifest": "resources/shared-project-assets-20260922/manifest.json",
+  "shared_asset_manifest_sha256": "d2acfa2adab6df591d26e533e7770170308500ec472a83690154d66df332c59b",
+  "selection": {
+    "B": "original first-epoch adapter, unchanged by later ablations",
+    "C_D_F": "highest validation COMET among250,500,750,1003; exact tie earliest; reuse same selected adapter for both conditions",
+    "freeze_before_test_access": true,
+    "test_guided_training_or_selection": false
+  },
+  "local_generation": {
+    "precision": "native mixed BF16/FP32, packed4-bit base unchanged",
+    "MLX_ENABLE_TF32": "1",
+    "seed": 42,
+    "algorithm": "same run_valid_comparison.generate, greedy argmax",
+    "max_completion_tokens": 512,
+    "max_total_tokens": 4096,
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "cross_sample_cache_reuse": false,
+    "replicates": 1,
+    "postprocessing": "strip outer whitespace only; retain original text and token IDs",
+    "max_gpu_workers": 1
+  },
+  "api": {
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "alias_is_moving": true,
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 512,
+    "thinking": {
+      "type": "disabled"
+    },
+    "presence_penalty": 0,
+    "frequency_penalty": 0,
+    "stream": false,
+    "max_parallel_requests": 2,
+    "max_attempts": 3,
+    "timeout_seconds": 60,
+    "repeats": 1,
+    "best_of_n": false,
+    "budget_usd": 5.0,
+    "billing": "reserve peak-price conservative input bytes+256 and512 output tokens for every attempt, including uncertain retries; retain successful usage and pricing estimates separately from actual billed cost",
+    "prices_peak_per_million_usd": {
+      "input_cache_miss": 0.3,
+      "input_cache_hit": 0.006,
+      "output": 1.2
+    },
+    "price_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "price_checked_utc": "2026-09-22T11:30:00+00:00",
+    "reference_translations_sent": false
+  },
+  "metrics": {
+    "COMET": "wmt22-comet-da raw un-clipped float32 MPS scores",
+    "comet_sha256": "e213091cde220f97b89f8bdfa750c458cfea741ad62affb455b59900210ff2af",
+    "comet_overlength": "Do not truncate. Retain IDs and report coverage. COMET uses the same eligible rows across all12 cells, each src/ref/mt <=512 COMET tokens. BLEU/chrF and operational counts always use all rows. Any exclusion must be explicit.",
+    "BLEU": "sacrebleu2.6.0 corpus BLEU tokenize=zh smooth=exp effective_order=false",
+    "chrF": "sacrebleu2.6.0 char_order6 word_order0 beta2",
+    "empty_or_API_failure": "retain blank hypothesis in full denominator and label status, no silent removal",
+    "format": "CK3 rule risk flags only, not engine-verified error rate",
+    "terminology": "source term/target variant surface-cooccurrence diagnostics, not correctness or contextual accuracy"
+  },
+  "bootstrap": {
+    "unit": "leakage_group_id",
+    "resamples": 2000,
+    "seed": 42,
+    "same_draws_all_cells": true,
+    "interval": "95% percentile",
+    "multiplicity_adjustment": false,
+    "interpretation": "single training seed, paired corpus sampling uncertainty only"
+  },
+  "contrasts": [
+    {
+      "id": "project_sft",
+      "left_cell": "A0",
+      "right_cell": "B0",
+      "delta": "B0_minus_A0",
+      "purpose": "Effect of project SFT on held-out same-project translations.",
+      "classification": "primary"
+    },
+    {
+      "id": "additional_grpo",
+      "left_cell": "B0",
+      "right_cell": "C0",
+      "delta": "C0_minus_B0",
+      "purpose": "Effect of adding GRPO; not a comparison against equal-budget continued SFT.",
+      "classification": "secondary"
+    },
+    {
+      "id": "direct_grpo",
+      "left_cell": "A0",
+      "right_cell": "F0",
+      "delta": "F0_minus_A0",
+      "purpose": "Effect of GRPO without project SFT.",
+      "classification": "secondary"
+    },
+    {
+      "id": "sft_initialization",
+      "left_cell": "F0",
+      "right_cell": "C0",
+      "delta": "C0_minus_F0",
+      "purpose": "Effect of prior project SFT at the same GRPO budget; total training cost and exposure differ.",
+      "classification": "secondary"
+    },
+    {
+      "id": "diversity_reward",
+      "left_cell": "C0",
+      "right_cell": "D0",
+      "delta": "D0_minus_C0",
+      "purpose": "Effect of nonzero diversity reward with all other reward coefficients and training settings held fixed.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_A",
+      "left_cell": "A0",
+      "right_cell": "A1",
+      "delta": "A1_minus_A0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_B",
+      "left_cell": "B0",
+      "right_cell": "B1",
+      "delta": "B1_minus_B0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_C",
+      "left_cell": "C0",
+      "right_cell": "C1",
+      "delta": "C1_minus_C0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_D",
+      "left_cell": "D0",
+      "right_cell": "D1",
+      "delta": "D1_minus_D0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_E",
+      "left_cell": "E0",
+      "right_cell": "E1",
+      "delta": "E1_minus_E0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "shared_assets_F",
+      "left_cell": "F0",
+      "right_cell": "F1",
+      "delta": "F1_minus_F0",
+      "purpose": "Effect of the same frozen project assets at inference.",
+      "classification": "secondary"
+    },
+    {
+      "id": "frontier_B0",
+      "left_cell": "B0",
+      "right_cell": "E0",
+      "delta": "E0_minus_B0",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_C0",
+      "left_cell": "C0",
+      "right_cell": "E0",
+      "delta": "E0_minus_C0",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_D0",
+      "left_cell": "D0",
+      "right_cell": "E0",
+      "delta": "E0_minus_D0",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_F0",
+      "left_cell": "F0",
+      "right_cell": "E0",
+      "delta": "E0_minus_F0",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_B1",
+      "left_cell": "B1",
+      "right_cell": "E1",
+      "delta": "E1_minus_B1",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_C1",
+      "left_cell": "C1",
+      "right_cell": "E1",
+      "delta": "E1_minus_C1",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_D1",
+      "left_cell": "D1",
+      "right_cell": "E1",
+      "delta": "E1_minus_D1",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    },
+    {
+      "id": "frontier_F1",
+      "left_cell": "F1",
+      "right_cell": "E1",
+      "delta": "E1_minus_F1",
+      "purpose": "External quality and cost comparison under the same asset condition.",
+      "classification": "descriptive_external"
+    }
+  ],
+  "human_review": {
+    "preselected_rows": {
+      "test": 100,
+      "challenge": 50
+    },
+    "selection": "module x source word-count bucket, proportional largest-remainder allocation, seed42, before model generation and scores",
+    "blind_panels": "same sampled sources under both conditions, 6 translations randomly assigned letters per panel; separate assignment key; no metric/model identity in blind CSV",
+    "columns": [
+      "source",
+      "reference",
+      "candidate1",
+      "candidate2",
+      "candidate3",
+      "candidate4",
+      "candidate5",
+      "candidate6",
+      "preferred_candidates",
+      "my_notes"
+    ],
+    "reference_policy": "project reference retained as evidence, valid alternative translations accepted; reference is not certified gold",
+    "completed_human_reviews": 0
+  },
+  "case_selection": {
+    "random": "preselected source-only sample above",
+    "metric_selected": "up to10 largest positive and10 largest negative COMET deltas per declared contrast and split, labeled exploratory; never substitute them for full-set results"
+  },
+  "limitations": [
+    "COMET/BLEU were GRPO rewards, so increases alone do not establish independent quality improvement",
+    "SFT+GRPO has more training exposure and cost than pure SFT or direct GRPO",
+    "Shared terms are experimental training-derived conventions, not an officially approved termbase",
+    "Moving API alias and single responses do not establish permanent deterministic provider behavior",
+    "No equal-energy or isolated timing comparison",
+    "All12 final outputs retained, no post-test best-model selection"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "utc": "2026-09-28T08:55:58+00:00",
+  "profiles": {
+    "SFT6928": {
+      "rows": 6928,
+      "rows_with_matched_literals": 1990,
+      "bracket_rows": 1813,
+      "bracket_matched_spans": 3321,
+      "reference_rows": 348,
+      "reference_matched_spans": 416,
+      "icon_rows": 28,
+      "icon_matched_spans": 28,
+      "number_rows": 35,
+      "number_matched_spans": 41
+    },
+    "random_matched": {
+      "rows": 256,
+      "rows_with_matched_literals": 167,
+      "bracket_rows": 163,
+      "bracket_matched_spans": 349,
+      "reference_rows": 21,
+      "reference_matched_spans": 33,
+      "icon_rows": 0,
+      "icon_matched_spans": 0,
+      "number_rows": 6,
+      "number_matched_spans": 8
+    },
+    "targeted": {
+      "rows": 256,
+      "rows_with_matched_literals": 251,
+      "bracket_rows": 251,
+      "bracket_matched_spans": 586,
+      "reference_rows": 17,
+      "reference_matched_spans": 23,
+      "icon_rows": 1,
+      "icon_matched_spans": 1,
+      "number_rows": 5,
+      "number_matched_spans": 7
+    }
+  },
+  "GRPO_candidate_audit": {
+    "42": {
+      "candidates": 4012,
+      "literal_review_candidates": 58,
+      "literal_review_and_positive_advantage": 23,
+      "bracket_review_and_positive_advantage": 17,
+      "number_review_and_positive_advantage": 3,
+      "reference_review_and_positive_advantage": 4
+    },
+    "43": {
+      "candidates": 4012,
+      "literal_review_candidates": 74,
+      "literal_review_and_positive_advantage": 34,
+      "bracket_review_and_positive_advantage": 29,
+      "reference_review_and_positive_advantage": 2,
+      "number_review_and_positive_advantage": 4
+    },
+    "44": {
+      "candidates": 4012,
+      "literal_review_candidates": 63,
+      "literal_review_and_positive_advantage": 24,
+      "bracket_review_and_positive_advantage": 21,
+      "number_review_and_positive_advantage": 2,
+      "reference_review_and_positive_advantage": 1
+    }
+  },
+  "sources": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+      "sha256": "4957f1a525bd2afa6d230f1f63e3b583ba962dfdfc822185c818a095ca0cd3f3"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-replay-paired-v1-20260927/random_matched/canonical/train_sft.jsonl",
+      "sha256": "75367ef6274de50f1306b913d26cf62ffa0278774a9846c7cb742843169aa6b4"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-replay-paired-v1-20260927/targeted/canonical/train_sft.jsonl",
+      "sha256": "0e345cc6b9eca97d3e0fc6d524dbad28ff15cafc8d32a541f6f708cae1e28ee2"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl",
+      "sha256": "071e0f7a6e181b884f14c5ab926eb031a03af809917f43886dfff81f17205015"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_low_lr_01/outputs/rollouts.local.jsonl",
+      "sha256": "e4a30aad6f457a4a9825c05ba373ca05a8826c679ef46943373423f57f3972f7"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_metricx_half_lr_seed43_train_01/outputs/rollouts.local.jsonl",
+      "sha256": "6ce1eff5432ec89c7272f0a9d3183cdf115429814ab8b51a8456a5d2eb16a878"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_metricx_half_lr_seed44_train_01/outputs/rollouts.local.jsonl",
+      "sha256": "b73600b555747c0bbbb4734f512e14eb8ba7c0ad423a362df0db8731f441ff87"
+    }
+  ],
+  "limits": [
+    "No semantic role classifier; original references are not independently certified.",
+    "Flags are review candidates; Chinese number words and grammar can justify differences.",
+    "No dev, regression or challenge text read by this diagnostic."
+  ],
+  "reference_rewrites": 0,
+  "new_model_scoring": 0,
+  "new_API_calls": 0
+}

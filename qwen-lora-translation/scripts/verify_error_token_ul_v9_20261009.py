@@ -1,0 +1,139 @@
+"""Independent CPU budget, output, metric and selection audit for semantic preference pilot."""
+import argparse
+import math
+from datetime import datetime
+
+import numpy as np
+from sacrebleu.metrics import BLEU, CHRF
+
+from error_token_ul_support_v9_20261009 import *
+from audit_error_token_ul_training_v9_20261009 import verify_training
+
+
+def main(training_only=False):
+    training = verify_training()
+    if training_only:
+        save(QUEUE / 'training-audit.json', {'status': 'PASS', 'utc': utc(), 'arms': training}, exclusive=True)
+        print('TRAINING_AUDIT_PASS', flush=True)
+        return
+    cfg = read(PROTOCOL)
+    assert read(QUEUE / 'training-audit.json')['status'] == 'PASS'
+    summaries, all_cases, checks = {}, [], []
+    new_count = 0
+    new_keys = ['error_token_ul61_dpo']
+    for split, n in [('dev200', 200), ('regression300', 300)]:
+        verify(read(REPORT / f'{split}.analysis-manifest.json')['files'])
+        info = read(REPORT / f'{split}.summary.json')
+        summaries[split] = info
+        rows = read(REPORT / f'{split}.comparison.json')
+        old = read(OLD_REPORT / f'{split}.comparison.json')
+        assert len(rows) == len(old) == info['records'] == n
+        assert len({r['segment_id'] for r in rows}) == n
+        for row, before in zip(rows, old):
+            for field in ['segment_id', 'group_id', 'source', 'reference', 'module']:
+                assert row[field] == before[field]
+            for key in before['translations']:
+                name = {'sft':'batch2_sft','dpo':'batch2_dpo'}.get(key,key)
+                assert row['translations'][name] == before['translations'][key]
+                assert row['COMET'][name] == before['COMET'][key]
+        capacities = read(REPORT / f'{split}.capacity.json')['systems']
+        for arm in cfg['generated_arms']:
+            key = 'error_token_ul61_dpo'
+            path = generation_path(arm, cfg['steps'], split)
+            complete = read(path.with_suffix('.complete.json'))
+            verify(complete['files'])
+            metadata = read(ROOT / cfg['generation_run'] / f"inputs/{split}__{arm}_{cfg['steps']:03}.json")
+            assert metadata['adapter']['sha256'] == sha(endpoint_path(arm) / 'adapters.safetensors')
+            raw = read_jsonl(path)
+            scores = read(REPORT / f'{split}__{key}.scores.json')
+            assert len(raw) == len(scores) == n
+            for x, score, row in zip(raw, scores, rows):
+                assert x['segment_id'] == score['segment_id'] == row['segment_id']
+                assert x['group_id'] == row['group_id']
+                assert x['raw_text'].strip() == row['translations'][key]
+                assert score['COMET'] == row['COMET'][key]
+                assert x['output_tokens'] == len(x['generated_token_ids'])
+                assert x['stop_reason'] in ['eos', 'max_tokens', 'length']
+                assert (score['COMET'] is None) == bool(capacities[key]['overflow'])
+                assert score['COMET'] is None or math.isfinite(score['COMET'])
+            assert info['diagnostics'][key]['caps'] == sum(x['stop_reason'] != 'eos' for x in raw)
+            new_count += n
+        boot = np.load(REPORT / f'{split}.bootstrap.npz')
+        refs = [r['reference'] for r in rows]
+        groups = sorted({r['group_id'] for r in rows})
+        indices = [[i for i, r in enumerate(rows) if r['group_id'] == g] for g in groups]
+        draws = np.random.default_rng(42).integers(0, len(groups), (2000, len(groups)))
+        for key in rows[0]['translations']:
+            texts = [r['translations'][key] for r in rows]
+            cs = [r['COMET'][key] for r in rows]
+            for metric, scorer in [('BLEU', BLEU(tokenize='zh', smooth_method='exp', effective_order=False)),
+                                   ('chrF', CHRF(char_order=6, word_order=0, beta=2))]:
+                assert abs(scorer.corpus_score(texts, [refs]).score - info['metrics'][metric][key]) < 1e-10
+                for sample in [1, 511, 1555]:
+                    ix = [i for gi in draws[sample] for i in indices[gi]]
+                    value = scorer.corpus_score([texts[i] for i in ix], [[refs[i] for i in ix]]).score
+                    assert abs(value - boot[f'{metric}__{key}'][sample]) < 1e-10
+            if any(x is None for x in cs):
+                assert all(x is None for x in cs) and info['metrics']['COMET'][key] is None
+            else:
+                assert abs(sum(cs) / n - info['metrics']['COMET'][key]) < 1e-10
+        ds_keys = [f'DS_{i:02}' for i in range(1, 11)]
+        ds_draws = np.random.default_rng(20260927).integers(0, 10, (2000, 10))
+        for metric, comparison in info['comparisons'].items():
+            values = info['metrics'][metric]
+            ds_mean = sum(values[k] for k in ds_keys) / 10
+            assert abs(ds_mean - comparison['DeepSeek10_mean']) < 1e-12
+            ds_boot = np.stack([boot[f'{metric}__{k}'] for k in ds_keys])
+            ds_boot = ds_boot[ds_draws, np.arange(2000)[:, None]].mean(axis=1)
+            for pair, value in comparison['pairs'].items():
+                left, right = pair.split('_minus_')
+                rv = ds_mean if right == 'DeepSeek10' else values[right]
+                good = values[left] is not None and rv is not None
+                if not good:
+                    assert value['delta'] is None and value['ci95'] is None
+                    continue
+                assert abs(values[left] - rv - value['delta']) < 1e-12
+                rb = ds_boot if right == 'DeepSeek10' else boot[f'{metric}__{right}']
+                expected = np.quantile(boot[f'{metric}__{left}'] - rb, [.025, .975])
+                assert np.allclose(expected, value['ci95'], rtol=0, atol=1e-12)
+        for row in rows:
+            if any(row['checks'][k]['syntax_review_flags'] or row['checks'][k]['large_dynamic_repetition'] for k in new_keys):
+                all_cases.append({'split': split, **row, 'model_review': 'PENDING', 'human_review': 'NOT_RUN'})
+        checks.append({'split': split, 'records': n, 'systems': len(rows[0]['translations']),
+                       'all_full_corpus_metrics_and_pairwise_intervals_recomputed_three_bootstrap_draws_cross_checked': True})
+    assert new_count == 500
+    decision = read(REPORT / 'dev-selection.json')
+    dev = summaries['dev200']
+    eligible = []
+    for key in new_keys:
+        diag = dev['diagnostics'][key]
+        comet = dev['metrics']['COMET'][key]
+        ok = (comet is not None and diag['caps'] == diag['empty'] == diag['large_dynamic_repetition'] == 0
+              and comet >= dev['metrics']['COMET']['G_parent']
+              and dev['metrics']['BLEU'][key] >= dev['metrics']['BLEU']['G_parent']
+              and diag['syntax_review_candidates'] <= dev['diagnostics']['G_parent']['syntax_review_candidates'])
+        assert decision['eligibility'][key]['eligible'] == ok
+        if ok:
+            eligible.append(key)
+    eligible.sort(key=lambda k: (-dev['metrics']['COMET'][k], -dev['metrics']['BLEU'][k], k))
+    assert decision['eligible_order'] == eligible
+    assert decision['provisional_candidate'] == (eligible[0] if eligible else None)
+    boundary = datetime.fromisoformat(decision['utc']).timestamp()
+    for arm in cfg['generated_arms']:
+        assert generation_path(arm, cfg['steps'], 'regression300').stat().st_mtime >= boundary
+    expected_summary={'scope': cfg['scope'], 'splits': summaries, 'dev_selection': decision,
+         'full_new_outputs': new_count, 'actual_new_COMET_scores': sum(v['actual_new_COMET_scores'] for v in summaries.values()),
+         'challenge_opened': False, 'human_review': 'NOT_RUN', 'new_API_calls': 0}
+    assert read(REPORT/'summary.json')==expected_summary
+    save(REPORT / 'structural-review-cases.json', all_cases, exclusive=True)
+    save(REPORT / 'independent-audit.json', {'status': 'PASS', 'utc': utc(), 'training': training,
+         'checks': checks, 'new_raw_output_links_verified': new_count, 'all_cached_results_unchanged': True,
+         'dev_selection_independently_recomputed_before_regression': True,
+         'summary': item(REPORT / 'summary.json')}, exclusive=True)
+    print('FULL_AUDIT_PASS_500_NEW_OUTPUTS_OLD_CONTROL_REUSED', flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--training-only', action='store_true')
+    main(parser.parse_args().training_only)

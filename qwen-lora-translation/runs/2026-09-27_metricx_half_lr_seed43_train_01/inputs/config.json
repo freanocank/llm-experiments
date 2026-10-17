@@ -1,0 +1,207 @@
+{
+  "version": "2026-09-27-G-half-LR-replication-seed43",
+  "status": "FROZEN_BEFORE_METRICX_SMOKES_AND_FORMAL_RUNS",
+  "method": "GRPO with completion-token mean then group mean, one optimizer update per source group",
+  "paper": "https://aclanthology.org/2026.eamt-1.17.pdf",
+  "author_code_revision": "cecf74be2480073c09d8631da881a19e4d0578f6",
+  "source_priority": "Paper Table 1 weights and appendix learning rate, temperature, scheduler, beta. Repository contains other experiments with different settings; do not substitute them.",
+  "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "sft_adapter": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928",
+  "sft_adapter_sha256": "4c70830084ad5615bcc683334b4072daff1f5630d75640f5b01624edb9a6dd19",
+  "dataset": "ek2-real-v0.1",
+  "train_count": 1003,
+  "valid_count": 200,
+  "branches": {
+    "G": {
+      "initialization": "sft",
+      "diversity_weight": 0.2
+    }
+  },
+  "seed": 43,
+  "order": "numpy.default_rng(43).permutation(1003)",
+  "rollout_seed": "43 + source step, reset for each group",
+  "group_size": 4,
+  "temperature": 0.6,
+  "top_p": 1.0,
+  "top_k": null,
+  "max_completion_tokens": 512,
+  "max_total_tokens": 1024,
+  "eos_token_ids": [
+    248044,
+    248046
+  ],
+  "include_eos_in_policy_loss": true,
+  "truncate_prompt_or_completion_for_training": false,
+  "reward": {
+    "bleu_weight": 0.3,
+    "length_weight": 0.1,
+    "disabled_diversity_weight_redistributed": false,
+    "bleu": "sacrebleu 2.6.0, tokenize=zh, sentence BLEU/100, exp smoothing, effective_order=true",
+    "diversity": "1 - mean pairwise sentence BLEU/100 against other nonempty candidates in the same source group; keep duplicates; no available pair yields 0",
+    "length": "max(-abs(log(nonwhitespace_visible_character_count / reference_count)), -2)",
+    "visible_preprocessing": "grpo_rewards.PROTECTED regex v1; remove CK3 brackets, references, icons, formatting codes including numeric parameters, escaped whitespace and whitespace",
+    "empty_output_reward": -1.0,
+    "format_gate": "DISABLED: syntax flags are diagnostic review candidates, not verified hard failures",
+    "zero_visible_reference": "fail audit before training",
+    "std_ddof": 1,
+    "normalization_epsilon": 0.0001,
+    "normalize": "weighted total first, then (reward - group mean)/(group sample std + epsilon)",
+    "zero_variance": "zero advantages; skip optimizer update including AdamW decay; count source group toward fixed budget",
+    "quality_metric": "MetricX-24-Hybrid-Large",
+    "quality_weight": 0.4,
+    "quality_mapping": "1 - MetricX_raw / 25",
+    "quality_model_revision": "febb720e29a059df2e8af3ffd71dcdc9e0a24910",
+    "input_limit_including_eos": 1536,
+    "output_overflow": "preserve_and_fail",
+    "scoring_dtype": "float32 from published bf16 weights",
+    "truncate": false
+  },
+  "optimizer": {
+    "name": "MLX AdamW",
+    "learning_rate": 2.5e-06,
+    "scheduler": "linear to zero across 1003 source groups, no warmup",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.01,
+    "bias_correction": true,
+    "gradient_clip_norm": 1.0,
+    "gradient_accumulation_candidates": 4,
+    "optimizer_updates_per_group": 1,
+    "clip_epsilon": 0.2,
+    "kl_beta": 0.0,
+    "kl_reference_model": null
+  },
+  "adapter": {
+    "rank": 16,
+    "last_blocks": 32,
+    "scale": 20,
+    "dropout": 0,
+    "base_frozen": true
+  },
+  "validation": {
+    "steps": [
+      250,
+      500,
+      750,
+      1003
+    ],
+    "decoding": "same condition-0 greedy generation as A/B, max_new_tokens=512",
+    "selection": "lowest mean validation MetricX across all 200 rows among four checkpoints; exact tie selects earliest step",
+    "baseline": "Frozen stronger v2 rank16 SFT scores; not an eligible trained GRPO checkpoint; report before/after",
+    "weights_tuned_on_validation": false,
+    "test_or_challenge_access": "hash verification only, no text consumption",
+    "independent_reporting": "COMET, corpus BLEU, chrF on selected checkpoint, all 200 rows; COMET is never replaced by MetricX or averaged over a subset"
+  },
+  "technical_smoke": {
+    "groups": 50,
+    "selection": "longest prompt, prior step47 numerical and step216 overflow source IDs, then seeded rows to 50 unique groups",
+    "formal_initialization": "discard smoke adapter; reset from original declared initialization",
+    "sampling_vs_training_logp_gate": {
+      "max_abs": 0.05,
+      "mean_abs": 0.005
+    },
+    "checks": [
+      "objective math",
+      "positive-advantage gradient direction",
+      "equal-reward zero gradient",
+      "sample/teacher-forcing probability parity",
+      "finite gradients",
+      "adapter changed",
+      "fresh reload",
+      "base file unchanged"
+    ],
+    "regression_source_ids": [
+      "EK2-25ff83bced76b4df943a",
+      "EK2-59d484e6964f3f8dec6f"
+    ]
+  },
+  "runtime": {
+    "mlx_memory_limit_bytes": 25769803776,
+    "mlx_cache_limit_bytes": 1073741824,
+    "reward_device": "mps",
+    "reward_batch": 1,
+    "serial_reward_and_policy_compute": true
+  },
+  "adaptations": [
+    "English-Chinese game text rather than literary translation",
+    "group size 4 instead of paper 8 for local memory",
+    "MLX FP32 optimizer states instead of 8-bit AdamW",
+    "Chinese BLEU tokenization and visible-character length",
+    "empty-output override; no syntax hard gate",
+    "50-source end-to-end technical smoke replaces proposed 50-100-source reward-only pilot",
+    "FP32 floating arithmetic for sampled policy and gradients, preserving packed 4-bit tensors; restore original mixed precision for validation and deployment comparisons",
+    "Disable reduced-precision FP32 matrix arithmetic in policy process only; native evaluation stays in a separate default-precision process",
+    "Replace COMET reward for every candidate and every C/D/F arm with 1-MetricX/25; numerical coefficients retained, effective reward balance is not equivalent to the paper",
+    "Select GRPO checkpoints by complete-input mean MetricX; report COMET and BLEU separately against frozen A/B/E outputs",
+    "MetricX official code has only a verified dummy decoder tensor device patch; FP32, sequential batch1 scoring, truncation disabled",
+    "New G initializes from frozen 6928-pair v2 SFT, all32 blocks rank16; same before/after capacity; not a pure initializer ablation versus original D.",
+    "SFT Adam is intentionally replaced by fresh GRPO AdamW for the new objective; SFT continuation is a separate experiment.",
+    "No choosing a later SFT endpoint after seeing continuation/rank32 scores; initializer fixed before G runs.",
+    "Independent G learning-rate ablation after low-LR SFT yielded a COMET/BLEU tradeoff; original G remains frozen.",
+    "Three GRPO seeds 42/43/44 conditional on one fixed SFT initializer; not independent full SFT+GRPO reruns."
+  ],
+  "supersedes": "v3/v4 stopped; new runs restart from declared B/base, with no overflow penalty and no skipped unscorable candidate",
+  "numerical_policy": {
+    "training_floating_dtype": "float32",
+    "packed_four_bit_weights": "unchanged integer tensors; no dequantization or requantization",
+    "native_evaluation": "Fresh subprocess with original BF16/FP32 parameters and MLX_ENABLE_TF32=1, identical native generation function as prior A/B",
+    "evidence": [
+      "runs/2026-09-22_grpo_precision_audit_02/outputs/result.json",
+      "runs/2026-09-22_grpo_precision_audit_03/outputs/result.json"
+    ],
+    "gate_unchanged": true,
+    "gate_applies_to_every_nonzero_advantage_formal_update": true,
+    "formal_requires_matching_completed_arm_smoke": true,
+    "native_round_trip_loss_exact_required": true,
+    "training_mlx_enable_tf32": "0",
+    "evaluation_mlx_enable_tf32": "1",
+    "primary_source": "https://ml-explore.github.io/mlx/build/html/usage/precision.html"
+  },
+  "sft_training_canonical": "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+  "hypothesis": "Repeat the fixed half-LR GRPO recipe from the same SFT checkpoint with a new training seed.",
+  "primary_contrast": "Report all three fixed seeds 42,43,44; compare their mean and spread, not the best run.",
+  "initialization_sources": [
+    {
+      "path": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/run-manifest.json",
+      "sha256": "f08a83b2ceb406ffa85911132afe607ae941cbb879242a15b909adac27cdc233"
+    },
+    {
+      "path": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/outputs/result.json",
+      "sha256": "14ee3fa4b0ed1f4b92e2beb3696eac304b821da0668459deea549cff41c5ba96"
+    },
+    {
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapters.safetensors",
+      "sha256": "4c70830084ad5615bcc683334b4072daff1f5630d75640f5b01624edb9a6dd19"
+    },
+    {
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505"
+    },
+    {
+      "path": "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+      "sha256": "4957f1a525bd2afa6d230f1f63e3b583ba962dfdfc822185c818a095ca0cd3f3"
+    },
+    {
+      "path": "reports/sft-v2-rank16-resumed-20260924/analysis-manifest.json",
+      "sha256": "df496baf2a197eb2128419909f76e168dd287d7df5b73c08523aca6655512a07"
+    }
+  ],
+  "experiment_label": "G_half_LR_seed43",
+  "matched_control": {
+    "run": "runs/2026-09-24_metricx_strong_sft_low_lr_01",
+    "report": "reports/strong-sft-grpo-low-lr-20260924",
+    "only_training_change": "training seed 42 -> 43, affecting data permutation and rollout RNG"
+  },
+  "arm": "G",
+  "mode": "train",
+  "branch": {
+    "initialization": "sft",
+    "diversity_weight": 0.2
+  },
+  "dataset_manifest_sha256": "398a91b7372d9c0b505b8e2dd88b4df87e31463c73c913361202e8d0cd20999b"
+}

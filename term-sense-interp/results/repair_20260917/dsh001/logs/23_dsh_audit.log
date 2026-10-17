@@ -1,0 +1,71 @@
+==============================================================================
+1) 自由生成键覆盖（以文件内 (term, condition) 键集合为准，不看行数）
+==============================================================================
+  freegen-05b    行=1653  唯一键=1653  重复行=0 literal-v2=有 原始judge为旧设计=True
+       literal-v2 行=1653 键集与原始一致=True gen 文本不一致=0 版本=['literal-v2']
+       标签分布={'exact_everyday_candidate': 594, 'exact_gaming_candidate': 145, 'needs_review': 888, 'no_chinese': 26}
+  freegen-05bi   行=1653  唯一键=1653  重复行=0 literal-v2=有 原始judge为旧设计=True
+       literal-v2 行=1653 键集与原始一致=True gen 文本不一致=0 版本=['literal-v2']
+       标签分布={'exact_everyday_candidate': 376, 'exact_gaming_candidate': 120, 'needs_review': 998, 'no_chinese': 159}
+  freegen-15b    行=1653  唯一键=1653  重复行=0 literal-v2=有 原始judge为旧设计=True
+       literal-v2 行=1653 键集与原始一致=True gen 文本不一致=0 版本=['literal-v2']
+       标签分布={'exact_everyday_candidate': 650, 'exact_gaming_candidate': 249, 'needs_review': 690, 'no_chinese': 64}
+  freegen-15bi   行=1653  唯一键=1653  重复行=0 literal-v2=有 原始judge为旧设计=True
+       literal-v2 行=1653 键集与原始一致=True gen 文本不一致=0 版本=['literal-v2']
+       标签分布={'exact_everyday_candidate': 517, 'exact_gaming_candidate': 181, 'needs_review': 879, 'no_chinese': 76}
+  freegen-14b    行=1653  唯一键=1653  重复行=0 literal-v2=有 原始judge为旧设计=True
+       literal-v2 行=1653 键集与原始一致=True gen 文本不一致=0 版本=['literal-v2']
+       标签分布={'exact_everyday_candidate': 709, 'exact_gaming_candidate': 349, 'needs_review': 587, 'no_chinese': 8}
+  freegen-14bi   行=300   唯一键=300   重复行=0 literal-v2=有 原始judge为旧设计=False
+       literal-v2 行=300 键集与原始一致=True gen 文本不一致=0 版本=['literal-v2']
+       标签分布={'exact_everyday_candidate': 103, 'exact_gaming_candidate': 56, 'needs_review': 141}
+
+  数据集：单元=1717 唯一键=1717 非排除术语单元=1653
+  数据集合集缺失键=0
+  ✅ freegen-05b    缺失键=0     多余键=0
+  ✅ freegen-05bi   缺失键=0     多余键=0
+  ✅ freegen-15b    缺失键=0     多余键=0
+  ✅ freegen-15bi   缺失键=0     多余键=0
+  ✅ freegen-14b    缺失键=0     多余键=0
+  🟡 freegen-14bi   缺失键=1353  多余键=0
+
+==============================================================================
+2) 候选重叠（不动 gold，仅列待人工审核）
+==============================================================================
+  同一游戏候选 '仇恨值' 挂在：[('aggro', '好斗的'), ('threat', '威胁')]
+  同一游戏候选 '守点' 挂在：[('anchor', '船锚'), ('hold', '握住')]
+  同一游戏候选 '卡池' 挂在：[('banner', '横幅'), ('pool', '水池')]
+  同一游戏候选 '掩护' 挂在：[('cover', '覆盖'), ('screen', '屏幕')]
+  同一游戏候选 '小兵' 挂在：[('creep', '爬行'), ('minion', '仆从')]
+  同一游戏候选 '杂兵' 挂在：[('grunt', '嘀咕'), ('trash', '垃圾')]
+  同一游戏候选 '消耗' 挂在：[('harass', '骚扰'), ('sink', '下沉')]
+  同一游戏候选 '延迟' 挂在：[('lag', '滞后'), ('ping', '发消息')]
+  同一日常候选 '投掷' 挂在：[('cast', '施法'), ('throw', '送掉比赛')]
+  跨术语首 token 相同：25 组
+    首token='杂'（100092）：作为游戏候选=['grunt', 'trash'] 作为日常候选=['juggle']
+    首token='磨'（100268）：作为游戏候选=['mill'] 作为日常候选=['grind', 'scuffed']
+    首token='跳'（100421）：作为游戏候选=['skip'] 作为日常候选=['dive', 'skip']
+    首token='生命'（100702）：作为游戏候选=['life'] 作为日常候选=['life']
+    首token='横'（101209）：作为游戏候选=['sweep'] 作为日常候选=['banner']
+    首token='偷'（101329）：作为游戏候选=['backdoor'] 作为日常候选=['peek']
+    首token='喷'（102125）：作为游戏候选=['flame'] 作为日常候选=['fountain', 'spray']
+    首token='英雄'（104182）：作为游戏候选=['champion'] 作为日常候选=['hero']
+    首token='坦克'（108961）：作为游戏候选=['tanker'] 作为日常候选=['tank']
+    首token='闪光'（115328）：作为游戏候选=['flash'] 作为日常候选=['flash']
+    首token='掉落'（118286）：作为游戏候选=['drop'] 作为日常候选=['drop']
+    首token='碾'（119136）：作为游戏候选=['dunk'] 作为日常候选=['mill']
+    首token='重'（29258）：作为游戏候选=['whale'] 作为日常候选=['mulligan', 'reset', 'smite']
+    首token='开'（29767）：作为游戏候选=['initiator', 'pull', 'scope'] 作为日常候选=['cracked']
+    首token='代'（30540）：作为游戏候选=['boost'] 作为日常候选=['token']
+    首token='小'（30709）：作为游戏候选=['creep', 'minion', 'mob'] 作为日常候选=['glitch', 'lane']
+    首token='后'（33447）：作为游戏候选=['recoil'] 作为日常候选=['backdoor']
+    首token='拉'（72225）：作为游戏候选=['choke', 'kite', 'scuffed', 'space', 'taunt'] 作为日常候选=['pull']
+    首token='气'（99180）：作为游戏候选=['salty'] 作为日常候选=['aura']
+    首token='护'（99280）：作为游戏候选=['shield'] 作为日常候选=['ranger']
+    首token='神'（99315）：作为游戏候选=['cracked'] 作为日常候选=['cleric']
+    首token='迷'（99589）：作为游戏候选=['fog'] 作为日常候选=['enchant']
+    首token='补'（99622）：作为游戏候选=['box', 'fill'] 作为日常候选=['patch']
+    首token='爆'（99849）：作为游戏候选=['headshot', 'ramp'] 作为日常候选=['burst']
+    首token='奶'（99968）：作为游戏候选=['healer'] 作为日常候选=['cheese']
+
+写出 results/repair_20260917/dsh001/evidence/audit_coverage.json

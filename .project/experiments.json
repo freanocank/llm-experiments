@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "experiments": [
+    {
+      "id": "base-instruct-shot-ablation",
+      "path": "repetition-mechanism/behavioral_baseline/experiment",
+      "title": "Base / Instruct 输入条件与输出行为",
+      "readme": "repetition-mechanism/behavioral_baseline/README.md",
+      "report": "repetition-mechanism/behavioral_baseline/docs/行为实验总览.md",
+      "status_sources": [
+        "repetition-mechanism/behavioral_baseline/experiment/status.json",
+        "repetition-mechanism/behavioral_baseline/experiment/validation.json",
+        "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/status.json",
+        "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/validation.json",
+        "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/DELIVERY_VALIDATION.json"
+      ],
+      "scope": "两个固定任务。旧 24 条示例数量补测与新 16 条主四组复验/系统提示正文交叉对照分批报告；4 项实现核对单列。行为对照不证明内部机制，语义是 Agent 非独立初评。",
+      "batches": [
+        {
+          "run_id": null,
+          "label": "0/1/8-example behavioral ablation",
+          "path": "repetition-mechanism/behavioral_baseline/experiment",
+          "main_records": 24,
+          "report": "repetition-mechanism/behavioral_baseline/evidence_package_20260919/提示词调整与重复生成_补测材料.md"
+        },
+        {
+          "run_id": "system_prompt_crossover_20260919",
+          "label": "Original four groups and system-body/message-structure crossover",
+          "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919",
+          "main_records": 16,
+          "separate_implementation_checks": 4,
+          "report": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/主四组复验与交叉对照_报告.md",
+          "relationship": "Eight A/B records rerun historical conditions; eight records add input conditions. Same two tasks, not 16 independent tasks."
+        }
+      ]
+    },
+    {
+      "id": "repetition-mechanism",
+      "path": "repetition-mechanism/mechanism_study",
+      "title": "重复生成：行为与机制研究",
+      "readme": "repetition-mechanism/mechanism_study/README.md",
+      "report": "repetition-mechanism/mechanism_study/REPORT.md",
+      "status_sources": [
+        "repetition-mechanism/mechanism_study/COMPLETION.json",
+        "repetition-mechanism/mechanism_study/attention_history/runs/status.json",
+        "repetition-mechanism/mechanism_study/attention_history/head_followup/runs/status.json",
+        "repetition-mechanism/mechanism_study/attention_history/head_followup/validation.json"
+      ],
+      "scope": "首轮、神经元补测及注意力补测分别核查。COMPLETION.json 不覆盖后来新增批次；具体限制见对应报告。"
+    },
+    {
+      "id": "term-sense-interp",
+      "path": "term-sense-interp",
+      "title": "游戏术语义项研究",
+      "readme": "term-sense-interp/README.md",
+      "report": "term-sense-interp/docs/实验导读.md",
+      "status_sources": [
+        "term-sense-interp/results/replication_20260918/queue.status.json",
+        "term-sense-interp/results/position_controls_20260918/queue.status.json",
+        "term-sense-interp/results/position_controls_20260918/delivery_validation.json"
+      ],
+      "scope": "多个历史批次；独立人工输出语义审核仍以各批记录为准。"
+    },
+    {
+      "id": "qwen-lora-translation",
+      "path": "qwen-lora-translation",
+      "title": "千问项目翻译 LoRA 微调实验",
+      "readme": "qwen-lora-translation/README.md",
+      "report": "qwen-lora-translation/reports/challenge100-20261012/README_ZH.md",
+      "status_sources": [
+        "qwen-lora-translation/status.json"
+      ],
+      "scope": "SFT/MetricX-GRPO and controlled follow-ups are archived. Fixed Seed44 leads DeepSeek ten-run means on challenge100 but trails on prior test300; no overall superiority or independent human-gold claim. The later semantic restart was not promoted."
+    },
+    {
+      "id": "translation-norm-intervention",
+      "path": "translation_norm_intervention",
+      "title": "翻译中的残差模长干预",
+      "readme": "translation_norm_intervention/README.md",
+      "report": "translation_norm_intervention/runs/2026-10-17_radial_marked_cpu_fp32_03/analysis_v2/INTERPRETATION_ZH.md",
+      "status_sources": [
+        "translation_norm_intervention/runs/2026-10-17_radial_marked_cpu_fp32_03/status.json",
+        "translation_norm_intervention/runs/2026-10-17_radial_marked_cpu_fp32_03/independent-validation-v1.json",
+        "translation_norm_intervention/runs/2026-10-17_radial_marked_cpu_fp32_03/taskability.json"
+      ],
+      "scope": "Qualified marked-word Qwen2.5-1.5B-Instruct CPU FP32 fallback completed60synthetic cases/1782design records. 36exploratory cases selected conditions before24fresh heldout cases. Numerical/design auditPASS; no human semantic certification or stable quality-gain claim. Earlier task-inadequate run and7B failures retained."
+    }
+  ]
+}

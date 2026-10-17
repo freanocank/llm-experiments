@@ -1,0 +1,30 @@
+{
+  "utc": "2026-09-28T07:43:54.063862+00:00",
+  "actual_process_check": "  PID  PPID ELAPSED  %CPU    RSS COMMAND\n27417 53569   02:12   0.0  11072 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_replay_lr_queue_20260928.py\n27444 27417   02:10  98.3 2582672 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /workspace/llm-translation-lab/qwen-lora-translation/scripts/run_replay_lr_20260928.py --arm random_matched\n",
+  "queue_pid": 27417,
+  "training_pid": 27444,
+  "observed_stage": "train_random_matched",
+  "formal_updates": 88,
+  "goal_updates": 256,
+  "earlier_observed_updates": 6,
+  "log_progress_confirmed": true,
+  "latest_step": {
+    "step": 88,
+    "segment_id": "EK2-fdaad89778e2ddb8af6f",
+    "loss": 1.0093458890914917,
+    "gradient_norm_before_clip": 27.28829574584961,
+    "learning_rate": 1.249999968422344e-06,
+    "seconds": 1.0741142079932615,
+    "supervised_tokens": 59,
+    "complete_tokens": 236,
+    "peak_metal_gb": 14.71211959
+  },
+  "technical_probe": "PASS_RESET_AND_REPLAY_EXACT",
+  "initial_complete200_validation_loss": 1.2347110283049827,
+  "first_Adam_non_LR_states_equal_old": true,
+  "run_manifest_status": "running",
+  "second_arm": "QUEUED",
+  "new_quality_scores": "NOT_YET_COMPUTED",
+  "queue_session_id": 13091,
+  "no_automatic_monitoring": true
+}

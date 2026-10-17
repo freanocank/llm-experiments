@@ -1,0 +1,28 @@
+== 同设置产物对比 ==
+  A = dsh002_smoke_15bi（dsh002_smoke_15bi.jsonl）
+  B = dsh002_smoke_15bi_big（dsh002_smoke_15bi_big.jsonl）
+  单元=8  键集一致=是
+
+字段                        A 非空    B 非空         最大绝对差      完全一致
+margin_readout               8       8     0.000e+00      8/8
+margin_term                  8       8     0.000e+00      8/8
+margin_first_soft            0       0             —      0/0
+margin_seq_norm              0       0             —      0/0
+readout_pos                  8       8     0.000e+00      8/8
+term_start                   8       8     0.000e+00      8/8
+term_end                     8       8     0.000e+00      8/8
+prompt_len                   8       8     0.000e+00      8/8
+decode_top1_is_everyday                                    8/8
+decode_top1_is_gaming                                     8/8
+prefix_ok_both                                            8/8
+
+  decode_top1 不同：0/8  []
+  margin_by_layer 最大绝对差：None（比较 0 个数）
+
+== 产物自我一致性 ==
+  dsh002_smoke_15bi: term_end 越界=0 readout_pos≠末位=0 lens_error max=2.002716064453125e-05 (n=8) 含 term_pos 字段=否
+  dsh002_smoke_15bi_big: term_end 越界=0 readout_pos≠末位=0 lens_error max=2.002716064453125e-05 (n=8) 含 term_pos 字段=否
+
+写出 /workspace/term-sense-interp/results/repair_20260917/dsh002/evidence/instruct_hf_vs_big_strict.json
+
+✅ 所有比较与自洽性检查通过

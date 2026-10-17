@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "status": "VALIDATION_PREVIEW_COMPLETE_FINAL_TEST_NOT_RUN",
+  "required_final_metrics": [
+    "COMET",
+    "BLEU"
+  ],
+  "primary": {
+    "metric": "COMET",
+    "repo_id": "Unbabel/wmt22-comet-da",
+    "observed_revision": "2760a223ac957f30acfb18c8aa649b01cf1d75f2",
+    "frozen_revision": "2760a223ac957f30acfb18c8aa649b01cf1d75f2",
+    "input_fields": [
+      "src",
+      "mt",
+      "ref"
+    ],
+    "device_initial": "cpu",
+    "batch_size_initial": 1,
+    "mps_status": "PASS_SMOKE_04_CPU_DIFFERENCE_2.38E-7",
+    "score_is_accuracy_percentage": false,
+    "role": "PRIMARY_AUTOMATIC_METRIC; NOT_SOLE_SUCCESS_CRITERION",
+    "used_in_grpo_reward": true
+  },
+  "secondary": {
+    "sacrebleu": {
+      "metric": "BLEU",
+      "required_in_final_report": true,
+      "target_language": "zh",
+      "tokenize": "zh",
+      "frozen_version": "2.6.0",
+      "report_signature": true,
+      "report_corpus_bleu": true,
+      "aggregation": "Corpus BLEU computed from the full aligned corpus; never the arithmetic mean of sentence BLEU scores.",
+      "comparison_policy": "Use identical frozen reference texts, segment ID order, output-processing rules and SacreBLEU settings for every matrix cell within a reported test split.",
+      "score_scale": "0-100; not translation accuracy percentage",
+      "reward_overlap_note": "GRPO uses sentence BLEU and evaluation uses corpus BLEU; the aggregation differs but both optimize/reference n-gram overlap, so this is not a fully independent quality check."
+    },
+    "chrf": {
+      "char_order": 6,
+      "word_order": 0,
+      "beta": 2,
+      "report_signature": true
+    },
+    "terminology": "Correct annotated applicable term occurrences / all annotated applicable occurrences; approved contextual variants allowed; unknown applicability goes to review.",
+    "placeholders": "Exact placeholder token identity and multiplicity; record ordering constraints only where syntax requires them.",
+    "tags": "CK3/Paradox-aware checks for bracket expressions, $references$, @icons!, #markup and escaped newlines; required structure and multiplicity, with engine syntax validation still to be implemented.",
+    "generation_failures": [
+      "empty",
+      "exception",
+      "reasoning_content",
+      "extra_content",
+      "repetition",
+      "length_cap",
+      "eos"
+    ]
+  },
+  "paired_comparison": {
+    "join_key": "segment_id",
+    "delta": "right_cell_minus_left_cell_as_declared_per_contrast",
+    "bootstrap_unit": "leakage_group_id",
+    "bleu_bootstrap": "Recompute corpus BLEU for each system on each paired group resample, then take the score difference; do not average sentence BLEU deltas.",
+    "bootstrap_resamples": 2000,
+    "confidence_level": 0.95,
+    "seed": 42,
+    "report_by": [
+      "module",
+      "length_bucket",
+      "has_terms",
+      "has_placeholders"
+    ],
+    "missing_output_policy": "Retain every test ID; report failures over the full denominator. Report paired metric coverage separately and never silently drop failed rows.",
+    "contrasts_source": "configs/comparison_arms.json#/contrasts",
+    "primary_contrast_id": "project_sft",
+    "multiplicity": "Only project_sft is primary. Secondary/external comparisons are exploratory or descriptive; report every declared comparison and do not infer significance from a post-test best arm."
+  },
+  "human_review": {
+    "sampling": "Preselect a stratified random sample by source module and length before seeing system scores.",
+    "target_sample_size": 100,
+    "randomize_ab_per_segment": true,
+    "keep_assignment_key_separate": true,
+    "categories": [
+      "mistranslation",
+      "omission",
+      "addition",
+      "terminology",
+      "fluency",
+      "style",
+      "format"
+    ],
+    "severities": [
+      "minor",
+      "major",
+      "critical"
+    ],
+    "preference_values": [
+      "A",
+      "B",
+      "tie",
+      "unjudgeable"
+    ],
+    "schema": "evaluation/human_review.schema.json",
+    "agent_review_counts_as_independent_human_review": false,
+    "contrast_source": "configs/comparison_arms.json#/contrasts",
+    "label_policy": "Anonymous A/B labels are rerandomized per segment and contrast; they are not the matrix system labels A/B. Freeze review allocation before seeing system scores.",
+    "role": "Required independent evidence for claims of overall translation-quality improvement, alongside project correctness checks; apply the same rubric to all systems.",
+    "rubric_policy": "Blind system identities and evaluate meaning, omissions, additions, contextual terminology, fluency, style and format. Accept valid alternative translations. Predeclare severity rules and review allocation before viewing test outputs."
+  },
+  "optional_xcomet": {
+    "enabled": false,
+    "repo_id": "Unbabel/XCOMET-XL",
+    "purpose": "Optional error spans after the first experiment",
+    "download_decision": "DEFERRED_TO_USER"
+  },
+  "decision_policy": "Report COMET and BLEU separately as required final metrics, alongside the other automatic and human checks; do not combine their raw scores into one index. Interpret effect sizes, paired uncertainty and human/format regressions together. One seed is exploratory; no universal COMET or BLEU pass threshold is assumed.",
+  "dataset_config": "configs/experiment.json",
+  "comparison_matrix_config": "configs/comparison_arms.json",
+  "required_metric_scope": "Every declared matrix cell: six systems, two input conditions.",
+  "training_reward_distinction": "GRPO may combine normalized training rewards; final evaluation reports raw COMET and corpus BLEU separately. Never substitute average sentence BLEU or training reward for the final metrics.",
+  "reward_overlap_audit": {
+    "same_final_standard_for_all_arms": true,
+    "test_is_held_out_from_gradients_reward_and_selection": true,
+    "test_separation_removes_metric_optimization_bias": false,
+    "core_independent_evidence": [
+      "blinded_human_review",
+      "annotated_contextual_terminology"
+    ],
+    "format_check_role": "Always report. If the proposed format reward gate is enabled, repeated automatic format checks are constraint compliance, not independent validation; human review must check remaining errors.",
+    "auxiliary_metric_limit": "chrF is unused as a reward but correlated with reference overlap. Optional XCOMET is another learned metric and is not a substitute for blinded human evidence.",
+    "permitted_claim_without_independent_review": "Higher held-out automatic metric scores, with coverage and uncertainty; overall translation-quality improvement remains unestablished.",
+    "never_use_training_reward_as_final_quality_score": true
+  },
+  "validation_preview": {
+    "report": "reports/validation-2026-09-22-v2/summary.json",
+    "run": "runs/2026-09-22_valid_comet_01",
+    "device": "mps",
+    "batch_size": 4,
+    "scope": "Development preview; checkpoint selected on this split; final-test parameters remain separately frozen before execution."
+  }
+}

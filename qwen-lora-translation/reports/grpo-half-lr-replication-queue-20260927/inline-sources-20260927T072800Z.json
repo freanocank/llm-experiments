@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "completed-seed43",
+      "title": "种子43完整结果",
+      "queries": [
+        {
+          "id": "verified-complete-scores",
+          "source": {
+            "label": "GRPO复验与DeepSeek缓存",
+            "files": [
+              "grpo-half-lr-seed43-20260927/summary.json",
+              "strong-sft-grpo-low-lr-20260924/summary.json",
+              "rank32-deepseek-ten-round-readback.json",
+              "seed43-manual-final-audit-20260927.json"
+            ],
+            "metricDefinitions": [
+              {
+                "name": "完整开发分数",
+                "definition": "COMET、BLEU、chrF均在同一200条开发验证上计算，越高越好。"
+              }
+            ],
+            "filters": [
+              "种子42和43均按最低验证MetricX选择750组",
+              "DeepSeek使用已完成十轮的均值"
+            ],
+            "caveats": [
+              "开发集反复用于选点和实验探索，不能宣称独立测试稳定胜出。",
+              "种子43与原DeepSeek单轮的三指标配对区间均跨零；对十轮均值仅作描述比较。"
+            ],
+            "executedAt": "2026-09-27T07:28:00.425901+00:00",
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "独立复核",
+                "detail": "种子43的4012个完整候选、选点、来源哈希与200条最终得分复核通过，未重新调用API或神经评分。"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "system": "种子42，已选750组",
+              "COMET": 0.8469294147193431,
+              "BLEU": 46.51685350971875,
+              "chrF": 55.75513715175124
+            },
+            {
+              "system": "种子43，已选750组",
+              "COMET": 0.8495203113555908,
+              "BLEU": 46.30495919885352,
+              "chrF": 55.494443989195595
+            },
+            {
+              "system": "DeepSeek十轮均值",
+              "COMET": 0.8462743439972401,
+              "BLEU": 46.52903088768951,
+              "chrF": 55.26335812341712
+            }
+          ],
+          "columns": [
+            "system",
+            "COMET",
+            "BLEU",
+            "chrF"
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "完整200条开发验证的系统均值",
+            "totalRows": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "seed44-interim",
+      "title": "种子44仍在训练",
+      "queries": [
+        {
+          "id": "live-progress",
+          "source": {
+            "label": "实际进程与训练日志",
+            "files": [
+              "state.json",
+              "seed44 train_steps.jsonl"
+            ],
+            "filters": [
+              "仅正式1003组训练，排除50组短测"
+            ],
+            "caveats": [
+              "进度为本次实际检查快照，后续会继续变化。"
+            ],
+            "executedAt": "2026-09-27T07:28:00.425901+00:00"
+          },
+          "rows": [
+            {
+              "seed": 44,
+              "completed_groups": 610,
+              "goal_groups": 1003,
+              "status": "训练中"
+            }
+          ],
+          "columns": [
+            "seed",
+            "completed_groups",
+            "goal_groups",
+            "status"
+          ]
+        },
+        {
+          "id": "interim-checkpoints",
+          "source": {
+            "label": "种子44验证节点",
+            "files": [
+              "seed44 valid_step_0250.local.json",
+              "seed44 valid_step_0500.local.json"
+            ],
+            "metricDefinitions": [
+              {
+                "name": "中途BLEU与chrF",
+                "definition": "中途BLEU与chrF使用完整200条开发验证全文，越高越好。"
+              }
+            ],
+            "filters": [
+              "只列已完成的250和500组节点"
+            ],
+            "caveats": [
+              "COMET尚未评分；500组不是已经确定的最终选择节点。"
+            ],
+            "executedAt": "2026-09-27T07:28:00.425901+00:00",
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "分数复算",
+                "detail": "两个节点的200条ID和分组一致，无空译文或生成截止；BLEU、chrF及记录MetricX均值均已复算匹配。"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "seed": 44,
+              "step": 250,
+              "records": 200,
+              "BLEU": 45.79226684113701,
+              "chrF": 55.18908906398019,
+              "COMET": null
+            },
+            {
+              "seed": 44,
+              "step": 500,
+              "records": 200,
+              "BLEU": 46.80483516548063,
+              "chrF": 56.063557369826874,
+              "COMET": null
+            }
+          ],
+          "columns": [
+            "seed",
+            "step",
+            "records",
+            "BLEU",
+            "chrF",
+            "COMET"
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "训练进行中的完整验证节点，COMET为空表示未评分",
+            "totalRows": 2
+          }
+        }
+      ]
+    }
+  ]
+}

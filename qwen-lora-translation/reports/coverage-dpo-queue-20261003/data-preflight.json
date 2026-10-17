@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-03T13:05:59+00:00",
+  "pairs": 44,
+  "legacy_pairs": 27,
+  "new_pairs": 17,
+  "passes": 2,
+  "steps": 88,
+  "chosen_tokens_per_pass": 3444,
+  "rejected_tokens_per_pass": 3339,
+  "chosen_tokens_total": 6888,
+  "rejected_tokens_total": 6678,
+  "max_complete_sequence": 638,
+  "categories": {
+    "terminology": 1,
+    "proper_name": 1,
+    "semantic_omission": 4,
+    "choice_merge": 1,
+    "semantic_roles": 7,
+    "predicate_meaning": 2,
+    "terminology_omission": 1,
+    "terminology_and_coherence": 1,
+    "mechanics_noun": 1,
+    "counterfactual_mood": 1,
+    "idiom_meaning": 1,
+    "semantic_relation": 3,
+    "quantified_scope": 1,
+    "anaphora_object": 1,
+    "untranslated_content": 1,
+    "material_meaning": 1,
+    "proper_name_hallucination": 3,
+    "condition_causality": 1,
+    "conditional_branch": 1,
+    "authority_meaning": 1,
+    "quantified_condition": 1,
+    "semantic_scope": 2,
+    "roles_and_literal_integrity": 1,
+    "mechanics_omission": 1,
+    "negation_exception": 1,
+    "meaning_reversal": 1,
+    "roles_omission": 1,
+    "semantic_literal_omission": 1,
+    "untranslated_and_meaning_reversal": 1
+  },
+  "coverage": {
+    "long80": 9,
+    "new_multi_root": 4,
+    "new_cues": {
+      "long_80words": 9,
+      "condition_or_negation_cue": 8,
+      "multiple_dynamic_entities": 4
+    }
+  },
+  "source_target_negative_provenance_exact": true,
+  "same_prompt_tokens_as_saved_rollouts": true,
+  "all_EOS_supervised": true,
+  "heldout_checks": [
+    {
+      "split": "dev200",
+      "rows": 200,
+      "id_group_normalized_source_overlap": 0,
+      "source": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/valid.jsonl",
+        "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+        "bytes": 483903
+      }
+    },
+    {
+      "split": "exposed_regression300",
+      "rows": 300,
+      "id_group_normalized_source_overlap": 0,
+      "source": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/test.jsonl",
+        "sha256": "490b56bf9fba7e5725e045d30aae458913553bd6c4539e504193ca0c49c7f5c9",
+        "bytes": 732550
+      }
+    }
+  ],
+  "human_gold": false
+}

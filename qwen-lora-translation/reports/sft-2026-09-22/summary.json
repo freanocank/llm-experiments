@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "mode": "train",
+  "steps": 1006,
+  "train_examples": 1006,
+  "supervised_tokens_seen": 39688,
+  "changed_adapter_tensors": 248,
+  "trainable_parameters": 8116224,
+  "baseline_valid_loss": 1.6181399018404363,
+  "selected_valid_loss": 1.3442151551338242,
+  "selected_step": 1006,
+  "selected_adapter": "adapters/2026-09-22_sft_01/step-1006",
+  "checkpoints": [
+    {
+      "step": 250,
+      "loss": 1.3810561084929358,
+      "path": "adapters/2026-09-22_sft_01/step-0250",
+      "sha256": "a1f8399fb4d692254a0939007658adac3ae43c74dcf7aea345a6b5dcbc5369af"
+    },
+    {
+      "step": 500,
+      "loss": 1.3754074745335307,
+      "path": "adapters/2026-09-22_sft_01/step-0500",
+      "sha256": "95e085036be0bb72dbd46871378456af76b192a034b2a48469c90d9a0746500c"
+    },
+    {
+      "step": 750,
+      "loss": 1.3542382793625607,
+      "path": "adapters/2026-09-22_sft_01/step-0750",
+      "sha256": "7f23a5d583a27ceb0668221a37baa16c30c801d4f7d18869203d8131cdc20970"
+    },
+    {
+      "step": 1000,
+      "loss": 1.3472935071059555,
+      "path": "adapters/2026-09-22_sft_01/step-1000",
+      "sha256": "4e6dc5924f993f3e763e9d265bae4148439748a04c502b7e0edeadf33e6f102c"
+    },
+    {
+      "step": 1006,
+      "loss": 1.3442151551338242,
+      "path": "adapters/2026-09-22_sft_01/step-1006",
+      "sha256": "bf36514a222eae84c577200b33cf654290eb7d696a74e7c259d719ce1d68f694"
+    }
+  ],
+  "probe_base_loss": 1.0713497400283813,
+  "probe_selected_loss": 0.5093201398849487,
+  "reload_loss_difference": 0.0,
+  "reload_greedy_tokens_equal": true,
+  "greedy_probe_changed": true,
+  "base_weight_hash_unchanged": true,
+  "peak_metal_gb": 10.375120946,
+  "process_max_rss_bytes": 3535388672,
+  "training_and_validation_seconds": 707.0752670000074,
+  "swap_at_end": "vm.swapusage: total = 14336.00M  used = 13757.19M  free = 578.81M  (encrypted)",
+  "translation_quality_claim": "NOT_EVALUATED; no test generation, COMET or BLEU scores",
+  "baseline_valid_loss_recomputed": 1.6181399018404363,
+  "valid_loss_absolute_change": -0.27392474670661215,
+  "valid_loss_relative_change_percent": -16.92837228691142,
+  "valid_loss_by_step": [
+    {
+      "step": 0,
+      "loss": 1.6181399018404363
+    },
+    {
+      "step": 250,
+      "loss": 1.3810561084929358
+    },
+    {
+      "step": 500,
+      "loss": 1.3754074745335307
+    },
+    {
+      "step": 750,
+      "loss": 1.3542382793625607
+    },
+    {
+      "step": 1000,
+      "loss": 1.3472935071059555
+    },
+    {
+      "step": 1006,
+      "loss": 1.3442151551338242
+    }
+  ],
+  "sum_update_seconds": 569.9740635821945,
+  "median_update_seconds": 0.5023878329666331,
+  "max_update_seconds": 1.30995600001188,
+  "train_complete_tokens_seen": 185360,
+  "gradient_clip_triggered_steps": 1006,
+  "training_count_and_order_audit": "PASS_1006_UNIQUE_EXAMPLES_ONCE",
+  "validation_aggregation_and_selection_audit": "PASS",
+  "run_artifact_hash_audit": "PASS",
+  "checkpoint_hash_audit": "PASS",
+  "validation_schedule_deviation": {
+    "prelisted_steps": [
+      0,
+      250,
+      500,
+      750,
+      1006
+    ],
+    "actual_steps": [
+      0,
+      250,
+      500,
+      750,
+      1000,
+      1006
+    ],
+    "reason": "The frozen runner used step % 250 == 0 or final step, adding step 1000. Original configuration, code and outputs are preserved.",
+    "prelisted_schedule_selected_step": 1006,
+    "selection_unchanged": true
+  },
+  "process_wall_seconds": 735.0,
+  "run_manifest_sha256": "30c97febb407ffc2f49362c9d538a3e1204a12c20aebdd4aba84d74ee5e40fad",
+  "source_log_sha256": "d3f8a43c1bd7d2ab43ed4fdea7b80374ef50824bd29dc8cb8601dc3b1e3a588a",
+  "closed_console_sha256": "a8ef61470c75734bd207160f64dc35ae7d6845272e82dfcc498cdbf26a92fabe",
+  "interpretation": "Validation teacher-forced cross-entropy is development evidence, not COMET/BLEU or measured free-generation quality."
+}

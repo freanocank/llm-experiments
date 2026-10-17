@@ -1,0 +1,9 @@
+Token indices sequence length is longer than the specified maximum sequence length for this model (881 > 512). Running this sequence through the model will result in indexing errors
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/analyze_final_relation_sft_20261009.py", line 118, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--split',required=True,choices=['dev200','regression300']);analyze(p.parse_args().split)
+                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/analyze_final_relation_sft_20261009.py", line 34, in analyze
+    assert not any(v['overflow'] for v in capacities.values()), 'New full text exceeds COMET capacity; preserve all text and repair a versioned scorer before continuing.'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: New full text exceeds COMET capacity; preserve all text and repair a versioned scorer before continuing.

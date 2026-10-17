@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_error_token_ul_dpo_v2_20261009.py", line 278, in <module>
+    try:main(args.arm)
+        ~~~~^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_error_token_ul_dpo_v2_20261009.py", line 175, in main
+    anchor_probes=objective.technical_probes(pairs[0],new_pairs,run/'outputs',save,item)
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/error_token_ul_objective_v2_20261009.py", line 120, in technical_probes
+    files.append(self.compare(actual,expected,value,independent,[pair],output/f'ul-gradient-{i}.json',save,item,
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        label='stable UL versus detached negative weighted CE; all496 LoRA'))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/error_span_anchor_objective_20261009.py", line 92, in compare
+    assert passed,'Technical gradient identity failed; full tensors and inputs preserved'
+           ^^^^^^
+AssertionError: Technical gradient identity failed; full tensors and inputs preserved

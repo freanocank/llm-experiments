@@ -1,0 +1,256 @@
+{
+  "utc": "2026-09-24T03:02:47+00:00",
+  "scope": "EXPLORATORY_SAME_200_DEVELOPMENT_NOT_FINAL_TEST",
+  "records": 200,
+  "groups": 21,
+  "sources": {
+    "run": "runs/2026-09-24_sft_v2_rank16_epochs_01",
+    "run_manifest_sha256": "97624ed621ed935fd191141316a18b4561852a95805bbdb0ba151b26f8c1a668",
+    "control_report": "reports/sft-v2-rank16-resumed-20260924",
+    "control_report_manifest_sha256": "df496baf2a197eb2128419909f76e168dd287d7df5b73c08523aca6655512a07"
+  },
+  "result": {
+    "status": "PASS",
+    "parent_run": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01",
+    "initial_step": 6928,
+    "new_steps": 3464,
+    "total_steps": 10392,
+    "new_supervised_tokens": 96841,
+    "total_supervised_tokens": 289933,
+    "train_records": 6928,
+    "rank": 16,
+    "last_blocks": 32,
+    "learning_rate": 5e-06,
+    "checkpoints": [
+      {
+        "step": 6928,
+        "epoch": 1.0,
+        "loss": 1.219385681971712,
+        "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928",
+        "sha256": "4c70830084ad5615bcc683334b4072daff1f5630d75640f5b01624edb9a6dd19",
+        "optimizer_sha256": "8ff9092981ef936829c70f1fca974791cd683025cef3218e81d611eebecf997b"
+      },
+      {
+        "step": 8660,
+        "path": "adapters/2026-09-24_sft_v2_rank16_epochs_01/step-8660",
+        "sha256": "6e56a3a6676f29d1d11bcb5e9dc7df0907d8d1b08df9e0858da802dda337da57",
+        "optimizer_sha256": "83bf30ef4e277bbadd1443291ec82411187f09d079db41c8ef4a22ab0ff7f261",
+        "config_sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+        "adam_step": 8660,
+        "loss": 1.330602866484437,
+        "epoch": 1.25
+      },
+      {
+        "step": 10392,
+        "path": "adapters/2026-09-24_sft_v2_rank16_epochs_01/step-10392",
+        "sha256": "1144e42e6601b376fd35c6d87722a5e519b59531103a303997adc1f11b59b004",
+        "optimizer_sha256": "d39e272a0ef1f6c9278512887221829c8ac68acfa1de41bae0f756064c869ab4",
+        "config_sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+        "adam_step": 10392,
+        "loss": 1.3122068480176312,
+        "epoch": 1.5
+      }
+    ],
+    "selected_step": 6928,
+    "selected_adapter": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928",
+    "selection": "minimum reference-token-weighted validation loss among 6928/8660/10392; earliest tie; report all three regardless of selection",
+    "trainable_parameters": 32464896,
+    "continuation_token_weighted_loss": 0.7758155903634407,
+    "training_update_seconds": 6605.964574139449,
+    "training_validation_wall_seconds": 6767.595263666939,
+    "peak_training_metal_gb": 19.455882612,
+    "process_max_rss_bytes": 4392779776,
+    "generation": {
+      "8660": {
+        "translations": 200,
+        "caps": 0,
+        "empty": 0,
+        "format_risk_records": 4,
+        "reload_loss_difference": 0.0,
+        "reload_greedy_equal": true
+      },
+      "10392": {
+        "translations": 200,
+        "caps": 0,
+        "empty": 0,
+        "format_risk_records": 4,
+        "reload_loss_difference": 0.0,
+        "reload_greedy_equal": true
+      }
+    },
+    "base_weight_unchanged": true,
+    "COMET_BLEU_chrF": "PENDING_SEPARATE_SCORING",
+    "test_challenge": "NOT_USED"
+  },
+  "aggregate_metrics": {
+    "COMET": {
+      "epoch_1p0": 0.8456855684518814,
+      "deepseek_original": 0.8465676185488701,
+      "epoch_1p25": 0.8393494954705238,
+      "epoch_1p5": 0.8399620160460473
+    },
+    "BLEU": {
+      "epoch_1p0": 45.528583732540355,
+      "deepseek_original": 46.34728957175113,
+      "epoch_1p25": 44.28384889812209,
+      "epoch_1p5": 45.086360701682864
+    },
+    "chrF": {
+      "epoch_1p0": 55.09614590816885,
+      "deepseek_original": 55.410353313145556,
+      "epoch_1p25": 54.82486835205819,
+      "epoch_1p5": 55.29120604288199
+    }
+  },
+  "contrasts": {
+    "epoch_1p25_minus_epoch_1p0": {
+      "COMET": {
+        "delta": -0.006336072981357521,
+        "paired_group_bootstrap_95_percent": [
+          -0.01238717329715944,
+          -0.0008946911870416728
+        ]
+      },
+      "BLEU": {
+        "delta": -1.2447348344182672,
+        "paired_group_bootstrap_95_percent": [
+          -2.668011625647584,
+          0.08299441077302727
+        ]
+      },
+      "chrF": {
+        "delta": -0.27127755611066107,
+        "paired_group_bootstrap_95_percent": [
+          -1.3015155486679746,
+          0.6688603518236355
+        ]
+      }
+    },
+    "epoch_1p5_minus_epoch_1p0": {
+      "COMET": {
+        "delta": -0.005723552405834109,
+        "paired_group_bootstrap_95_percent": [
+          -0.011072663824927293,
+          -0.00047312983166631386
+        ]
+      },
+      "BLEU": {
+        "delta": -0.44222303085749104,
+        "paired_group_bootstrap_95_percent": [
+          -2.262250396839512,
+          1.207291562370525
+        ]
+      },
+      "chrF": {
+        "delta": 0.1950601347131382,
+        "paired_group_bootstrap_95_percent": [
+          -1.1736714154000816,
+          1.4651552092859625
+        ]
+      }
+    },
+    "epoch_1p5_minus_epoch_1p25": {
+      "COMET": {
+        "delta": 0.000612520575523412,
+        "paired_group_bootstrap_95_percent": [
+          -0.002548607870643707,
+          0.003726030627616321
+        ]
+      },
+      "BLEU": {
+        "delta": 0.8025118035607761,
+        "paired_group_bootstrap_95_percent": [
+          -0.6685067185015084,
+          2.157440282699715
+        ]
+      },
+      "chrF": {
+        "delta": 0.4663376908237993,
+        "paired_group_bootstrap_95_percent": [
+          -0.438379722162823,
+          1.3040810606139652
+        ]
+      }
+    },
+    "epoch_1p25_minus_deepseek_original": {
+      "COMET": {
+        "delta": -0.007218123078346239,
+        "paired_group_bootstrap_95_percent": [
+          -0.014921275223835895,
+          0.000280953389218413
+        ]
+      },
+      "BLEU": {
+        "delta": -2.063440673629046,
+        "paired_group_bootstrap_95_percent": [
+          -3.7291741974846326,
+          0.06944429177568157
+        ]
+      },
+      "chrF": {
+        "delta": -0.5854849610873671,
+        "paired_group_bootstrap_95_percent": [
+          -1.8903618347109128,
+          0.5781382043697619
+        ]
+      }
+    },
+    "epoch_1p5_minus_deepseek_original": {
+      "COMET": {
+        "delta": -0.006605602502822827,
+        "paired_group_bootstrap_95_percent": [
+          -0.014039904491616637,
+          0.0007707201641974822
+        ]
+      },
+      "BLEU": {
+        "delta": -1.2609288700682697,
+        "paired_group_bootstrap_95_percent": [
+          -3.296545616909696,
+          1.0977963892503495
+        ]
+      },
+      "chrF": {
+        "delta": -0.11914727026356786,
+        "paired_group_bootstrap_95_percent": [
+          -1.707412998274529,
+          1.2364106030251556
+        ]
+      }
+    }
+  },
+  "selected_step_by_predeclared_validation_loss": 6928,
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 42,
+    "unit": "leakage_group",
+    "multiplicity_adjustment": false
+  },
+  "changes_vs_epoch1": {
+    "epoch_1p25": {
+      "higher_COMET": 67,
+      "lower_COMET": 87,
+      "identical_translations": 46
+    },
+    "epoch_1p5": {
+      "higher_COMET": 59,
+      "lower_COMET": 100,
+      "identical_translations": 41
+    }
+  },
+  "both_development_means_above_original_deepseek": {
+    "epoch_1p25": false,
+    "epoch_1p5": false
+  },
+  "limitations": [
+    "Same repeatedly inspected development set; no final test or challenge",
+    "One training seed; intervals unadjusted for repeated exploration",
+    "Only exposure duration changes; additional updates and tokens are expected",
+    "Original DeepSeek single cache kept distinct from ten repeats and shared-assets batch",
+    "Metric directions are not human judgments"
+  ]
+}

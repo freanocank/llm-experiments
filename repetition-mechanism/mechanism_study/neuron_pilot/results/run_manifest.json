@@ -1,0 +1,91 @@
+{
+  "created_utc": "2026-09-18T18:38:43.568886+00:00",
+  "release": {
+    "path": "/workspace/llm-translation-lab/base-instruct-shot-ablation/experiment/INFERENCE_RELEASED.json",
+    "sha256": "cf7ee987a34008f9a1cf1535aa8b919b759c927a51baec2f26aade7d46e7b3df",
+    "value": {
+      "released": true,
+      "status": "complete",
+      "completed": 24,
+      "released_utc": "2026-09-18T18:09:01.988648+00:00"
+    }
+  },
+  "model_path": "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct",
+  "identity": {
+    "model_config_tokenizer_sha256": {
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "weight_file_stats": {
+      "model-00001-of-00004.safetensors": [
+        "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct/model-00001-of-00004.safetensors",
+        3945441440,
+        1789585460019706618
+      ],
+      "model-00002-of-00004.safetensors": [
+        "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct/model-00002-of-00004.safetensors",
+        3864726352,
+        1789589501105654711
+      ],
+      "model-00003-of-00004.safetensors": [
+        "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct/model-00003-of-00004.safetensors",
+        3864726424,
+        1789595273260747010
+      ],
+      "model-00004-of-00004.safetensors": [
+        "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct/model-00004-of-00004.safetensors",
+        3556377672,
+        1789603871445215422
+      ]
+    }
+  },
+  "torch": "2.14.0",
+  "transformers": "5.17.0",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "k": [
+    128,
+    1024
+  ],
+  "seeds": [
+    619,
+    1237,
+    2027
+  ],
+  "radius": 30,
+  "loop_window": 96,
+  "chat_window": 16,
+  "heldout_records": [
+    "qwen7b_instruct_plain__craft__shots0",
+    "qwen7b_instruct_plain__craft__shots1",
+    "qwen7b_instruct_plain__craft__shots8"
+  ],
+  "chat_records": [
+    "qwen7b_instruct_chat__craft__shots0",
+    "qwen7b_instruct_chat__craft__shots1",
+    "qwen7b_instruct_chat__craft__shots8",
+    "qwen7b_instruct_chat__support__shots0",
+    "qwen7b_instruct_chat__support__shots1",
+    "qwen7b_instruct_chat__support__shots8"
+  ],
+  "discovery": "full prefill; input token positions [onset-30,onset) and [onset,onset+30)",
+  "loop_intervention": "cached natural prefix; first hook processes token at onset-1 to predict onset",
+  "selection": "mean post-minus-pre across other two conditions; global top positive coordinates",
+  "input_sha256": "2d3cce25e3ef4fffc3368a789b7cf018e28199397dc2f7fd3609c28b6b26d856",
+  "audit_sha256": "62621eac64d834b9eb942720f47ffbaf0660425e798ce324d1e07f60f9f9e543",
+  "frozen_sha256": {
+    "run.py": "d10d9908e6eeadf29590e0a9894543b1a940598e00c9e3cac23f5cbf1bfcbee1",
+    "PLAN.md": "db35a9375fd14489941d6268c247b8c422218f3e1333540359075c19b8cbb502",
+    "components.py": "d3222cdd703a560f01a431c7509e32d8415fe625b1c423b0e9ec75da990ea247"
+  },
+  "shared_code_sha256": {
+    "common.py": "161c5385526cc85c2434f07a229e60e8364a5b6bc0e5bd951df9c74c0b9aec4e",
+    "engine.py": "4e0dc3afb1f42adc6fd3a9ea33748f1b263925f88cf9618ab41ae8bd4ade75ae"
+  }
+}

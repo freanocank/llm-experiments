@@ -1,0 +1,79 @@
+{
+  "utc": "2026-10-12T07:57:32.668449+00:00",
+  "status": "PREREGISTERED_BEFORE_NEW_SCORES",
+  "question": "Does the challenge100 score advantage persist after deterministic output/header or code removal?",
+  "scope": "Post-hoc sensitivity on the same already exposed 100 rows; not an independent confirmation or pure semantic LQE.",
+  "records_per_cell": 100,
+  "groups": 40,
+  "systems": [
+    "base",
+    "sft",
+    "seed44",
+    "DS_01",
+    "DS_02",
+    "DS_03",
+    "DS_04",
+    "DS_05",
+    "DS_06",
+    "DS_07",
+    "DS_08",
+    "DS_09",
+    "DS_10"
+  ],
+  "conditions": {
+    "header_only": "Anchored Module/模块 metadata through first blank line; optional Source text/源文本/译文/翻译/正文/内容 label. Preserve complete suffix byte-for-byte. No correction of English copies or broken placeholders.",
+    "visible_text_sensitivity": "First apply header_only, then the same listed patterns to source, reference and every hypothesis, replacing each match by a space and collapsing whitespace. No lexical rewriting or number/punctuation removal."
+  },
+  "mask_patterns_in_order": [
+    [
+      "bracket",
+      "\\[[^\\[\\]]*\\]"
+    ],
+    [
+      "reference",
+      "\\$[^$\\r\\n]+\\$"
+    ],
+    [
+      "icon",
+      "@[^@!\\s]+!"
+    ],
+    [
+      "style",
+      "#!|#[A-Za-z_][A-Za-z_0-9]*(?:;[A-Za-z_][A-Za-z_0-9]*)*"
+    ],
+    [
+      "escaped_whitespace",
+      "\\\\[ntr]"
+    ]
+  ],
+  "limits": [
+    "Removing dynamic fields also removes semantic role and entity information, so visible_text_sensitivity is not a pure semantic score.",
+    "Malformed unmatched tags not matching the fixed patterns remain; no results-driven cleanup.",
+    "No row is dropped; untranslated English remains.",
+    "Different conditions change the metric input distribution; compare systems within a condition.",
+    "Group/round bootstrap intervals are descriptive, unadjusted and from exposed challenge data."
+  ],
+  "scoring": {
+    "COMET": "same frozen wmt22-comet-da checkpoint, existing MPS scorer, full input capacity checks; unchanged exact triples use original score cache",
+    "BLEU": "SacreBLEU zh, exp, effective_order=False",
+    "chrF": "char_order=6 word_order=0 beta=2",
+    "DS_summary": "Mean of 10 complete corpus scores, never select the best output per item"
+  },
+  "no_API": true,
+  "no_training_or_new_generation": true,
+  "header_counts": {
+    "base": 25,
+    "sft": 0,
+    "seed44": 0,
+    "DS_01": 9,
+    "DS_02": 16,
+    "DS_03": 16,
+    "DS_04": 14,
+    "DS_05": 17,
+    "DS_06": 15,
+    "DS_07": 16,
+    "DS_08": 15,
+    "DS_09": 16,
+    "DS_10": 16
+  }
+}

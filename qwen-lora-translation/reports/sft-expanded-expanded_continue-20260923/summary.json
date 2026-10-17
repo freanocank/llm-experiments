@@ -1,0 +1,232 @@
+{
+  "scope": "EXPLORATORY_VALIDATION_NOT_FINAL_TEST",
+  "records": 200,
+  "groups": 21,
+  "aggregate_metrics": {
+    "COMET": {
+      "base": 0.8167802879214286,
+      "sft": 0.8294137664139271,
+      "deepseek": 0.8465676185488701,
+      "expanded_continue": 0.8344624121487141
+    },
+    "BLEU": {
+      "base": 37.00481644594096,
+      "sft": 41.666115255369554,
+      "deepseek": 46.34728957175113,
+      "expanded_continue": 44.44966277802241
+    },
+    "chrF": {
+      "base": 47.93549191556446,
+      "sft": 52.41026872985801,
+      "deepseek": 55.410353313145556,
+      "expanded_continue": 54.47295280817468
+    }
+  },
+  "contrasts": {
+    "expanded_continue_minus_base": {
+      "COMET": {
+        "delta": 0.017682124227285434,
+        "paired_group_bootstrap_95_percent": [
+          0.009699303988367292,
+          0.02635865286606374
+        ]
+      },
+      "BLEU": {
+        "delta": 7.444846332081447,
+        "paired_group_bootstrap_95_percent": [
+          4.65283354513157,
+          10.482927937058864
+        ]
+      },
+      "chrF": {
+        "delta": 6.53746089261022,
+        "paired_group_bootstrap_95_percent": [
+          3.7784360936283203,
+          9.191512835491999
+        ]
+      }
+    },
+    "expanded_continue_minus_sft": {
+      "COMET": {
+        "delta": 0.005048645734787027,
+        "paired_group_bootstrap_95_percent": [
+          -0.0012483697657547975,
+          0.011465212856255553
+        ]
+      },
+      "BLEU": {
+        "delta": 2.783547522652853,
+        "paired_group_bootstrap_95_percent": [
+          1.5522259867454298,
+          4.121157734072172
+        ]
+      },
+      "chrF": {
+        "delta": 2.0626840783166713,
+        "paired_group_bootstrap_95_percent": [
+          1.2082582861587299,
+          3.1423239557325178
+        ]
+      }
+    },
+    "expanded_continue_minus_deepseek": {
+      "COMET": {
+        "delta": -0.012105206400155999,
+        "paired_group_bootstrap_95_percent": [
+          -0.019803106981191188,
+          -0.0037567003856061494
+        ]
+      },
+      "BLEU": {
+        "delta": -1.8976267937287261,
+        "paired_group_bootstrap_95_percent": [
+          -2.8770702537193147,
+          -0.07350279197150361
+        ]
+      },
+      "chrF": {
+        "delta": -0.9374005049708742,
+        "paired_group_bootstrap_95_percent": [
+          -1.9937888024699428,
+          0.10841493219889367
+        ]
+      }
+    }
+  },
+  "results": {
+    "expanded_continue": {
+      "status": "PASS",
+      "arm": "expanded_continue",
+      "rank": 8,
+      "learning_rate": 5e-06,
+      "steps": 6463,
+      "initialization": "continue_best_sft",
+      "dataset": "data/prepared/ek2-expanded-sft-v1",
+      "supervised_tokens_seen": 179858,
+      "changed_adapter_tensors": 248,
+      "trainable_parameters": 8116224,
+      "training_token_weighted_loss": 1.1988811911676023,
+      "baseline_valid_loss": 1.3506210966271515,
+      "endpoint_valid_loss": 1.2737994182097065,
+      "selected_step": 6463,
+      "selected_valid_loss": 1.2737994182097065,
+      "selection": "minimum reference-token-weighted validation loss over predeclared checkpoints; earliest tie",
+      "selected_adapter": "adapters/2026-09-23_sft_expanded_continue_01/step-6463",
+      "checkpoints": [
+        {
+          "step": 1000,
+          "loss": 1.3231743965102303,
+          "path": "adapters/2026-09-23_sft_expanded_continue_01/step-1000",
+          "sha256": "f3e08d61aeb50d53667700e7a8585c7c1c61c74108f56762d7c2e6372bc75473",
+          "optimizer_sha256": "f4c199233cb5561841dc746be6044920eeeb40f95ce9978d47c61ae6b033547f"
+        },
+        {
+          "step": 2000,
+          "loss": 1.311300917059562,
+          "path": "adapters/2026-09-23_sft_expanded_continue_01/step-2000",
+          "sha256": "06babfdf28a42f1ea9f2a7e5459d691fcb69296ee8fbe8df39dae28d4ad3abfa",
+          "optimizer_sha256": "3cc88cee6c0f6232c318a5549d518ea61219ab4bc25530f479d3448d30b1c1ea"
+        },
+        {
+          "step": 3000,
+          "loss": 1.311793536078051,
+          "path": "adapters/2026-09-23_sft_expanded_continue_01/step-3000",
+          "sha256": "c95f5cd48142fd0d93584d6d776b751500d17b252aa462f70c429024d6e8c06c",
+          "optimizer_sha256": "82c904d0a3ffbfb3d694fa1d25fbb8da9d60cdd312340d740e672e37596b0bae"
+        },
+        {
+          "step": 4000,
+          "loss": 1.3018408099059664,
+          "path": "adapters/2026-09-23_sft_expanded_continue_01/step-4000",
+          "sha256": "8195ee5f4fb87e339a1c994865046c0540e51fc6e1f2c4bb0174cb7342ebb730",
+          "optimizer_sha256": "2c7ff580532cb4b5080b0f1bccdd29966c71226a66e0a0dc78f038b18422841c"
+        },
+        {
+          "step": 5000,
+          "loss": 1.2937957061317709,
+          "path": "adapters/2026-09-23_sft_expanded_continue_01/step-5000",
+          "sha256": "db035b5c21e843a9975f990ed29974b593d574b69a10bdea98872db9d64426c9",
+          "optimizer_sha256": "42baaaf77d7d2323469f9ff02492a1e7807c61ce930aec6175f428cba07686a5"
+        },
+        {
+          "step": 6000,
+          "loss": 1.28310425425666,
+          "path": "adapters/2026-09-23_sft_expanded_continue_01/step-6000",
+          "sha256": "cb335cac2bf57e608a5522e2f68cbaf29a1dc4bb948f7c1a3d8319308cc66461",
+          "optimizer_sha256": "89e35f18d8044c19ff0a0b5aedc9b4c77d4b5839b9cef2532e8d4b5871929c3f"
+        },
+        {
+          "step": 6463,
+          "loss": 1.2737994182097065,
+          "path": "adapters/2026-09-23_sft_expanded_continue_01/step-6463",
+          "sha256": "4dab1f7f135b446c380b74c211572defe56c4b35682ebc6f2168b8d65744a022",
+          "optimizer_sha256": "bb0f49f8503cbea119946b3a50b0f586f4a5de4c6dde27f5cbc851a010a024a9"
+        }
+      ],
+      "training_update_seconds": 5562.922618260549,
+      "training_validation_wall_seconds": 5841.870147417008,
+      "peak_training_metal_gb": 12.608647648,
+      "process_max_rss_bytes": 3722182656,
+      "reload_loss_difference": 0.0,
+      "reload_greedy_equal": true,
+      "base_weight_unchanged": true,
+      "original_base_probe_tokens": [
+        96181,
+        96347,
+        3709,
+        58,
+        23141,
+        10136,
+        2162,
+        45658,
+        402,
+        1034,
+        452,
+        467,
+        8547,
+        27045,
+        60,
+        3709,
+        96220,
+        97872,
+        96606,
+        117671,
+        135400,
+        6115
+      ],
+      "translations": 200,
+      "caps": 0,
+      "empty": 0,
+      "format_risk_records": 7,
+      "COMET_BLEU": "PENDING_SEPARATE_SCORING",
+      "test_generation": "NOT_RUN",
+      "timing_scope": "May overlap another MLX job; no isolated speed or energy claim"
+    }
+  },
+  "sources": {
+    "expanded_continue": {
+      "run": "runs/2026-09-23_sft_expanded_continue_01",
+      "manifest_sha256": "3809ca1a1fa683638614be62def00f1ade50ffaf0e7bf523aa0a26ce1d576abe"
+    }
+  },
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "reference_sha256": "c2242036836faf2f841646befb8402fcf6456f52a4a8ed018b428585b09207e2",
+  "bootstrap": {
+    "unit": "leakage_group",
+    "resamples": 2000,
+    "seed": 42,
+    "multiplicity_adjustment": false
+  },
+  "both_validation_means_exceed_deepseek": {
+    "expanded_continue": false
+  },
+  "limitations": [
+    "Validation selected checkpoint and has been inspected repeatedly",
+    "Dataset size and optimization budget both increase",
+    "References and QE filtering are not human certification",
+    "No final test or challenge generation occurred"
+  ]
+}

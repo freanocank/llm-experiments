@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-10-17T10:08:17.394937+00:00",
+  "sample_id": "bank_finance_01",
+  "layer": 15,
+  "scales_including_clean": [
+    1.0,
+    0.5,
+    2.0
+  ],
+  "primary_run": "2026-10-17_radial_qwen15b_cpu_fp32_02",
+  "selection_reason": "Fixed first original starter case and original smoke condition; not chosen by held-out output or exploratory ranking.",
+  "purpose": "Retain full selected-position module vectors and all-position layerwise KV projections to complement the six-case scalar traces.",
+  "addition_timing": "Added after the original smoke passed and before condition selection / held-out generation. It does not alter primary scores, selection or validation.",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dtype": "float32",
+  "device": "cpu",
+  "expected_forward_calls": 3,
+  "numerical_criterion": "Fresh first-token logits must exactly equal corresponding primary saved logits; causal-prefix module and KV differences must be zero."
+}

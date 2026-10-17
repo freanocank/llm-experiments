@@ -1,0 +1,23 @@
+{
+  "protocol": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/semantic_dpo_20260928.json",
+    "sha256": "a5e3287baf97979632e1ab6d1d4c09080d83aa5fb6bbba35afaa534f7091c692",
+    "bytes": 8954
+  },
+  "order": [
+    "sft",
+    "dpo"
+  ],
+  "GPU_serial": true,
+  "finite_queue_only": true,
+  "automatic_monitoring": false,
+  "phases": [
+    "train both54",
+    "independent training audit",
+    "dev200 both and full scores",
+    "freeze dev gates",
+    "regression300 both and full scores",
+    "independent audit",
+    "curves and editable Excel"
+  ]
+}

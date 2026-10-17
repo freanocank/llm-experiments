@@ -1,0 +1,13 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"utc": "2026-09-22T06:23:16+00:00", "phase": "inputs_verified", "arm": "C", "groups": 10, "candidates_per_group": 4, "worker": {"status": "ready", "device": "mps", "load_seconds": 10.118696208985057}, "swap": "vm.swapusage: total = 14336.00M  used = 13549.19M  free = 786.81M  (encrypted)"}
+{"utc": "2026-09-22T06:23:30+00:00", "phase": "failed", "error": "ValueError", "message": "Sampled policy and training forward probabilities exceed frozen tolerance"}
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_ek2_grpo.py", line 272, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_ek2_grpo.py", line 259, in main
+    train(args,rec,client)
+    ~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_ek2_grpo.py", line 162, in train
+    raise ValueError('Sampled policy and training forward probabilities exceed frozen tolerance')
+ValueError: Sampled policy and training forward probabilities exceed frozen tolerance

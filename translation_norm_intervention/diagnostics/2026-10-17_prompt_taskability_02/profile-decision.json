@@ -1,0 +1,47 @@
+{
+  "created_utc": "2026-10-17T10:34:58.879046+00:00",
+  "selected_profile": "zh_bracket",
+  "instruction": "结合句子语境，把方括号里的英文单词翻译成简体中文。只输出这个词的中文译文。\n句子：",
+  "original_automatic_rule_status": "NO_QUALIFIED_PROFILE",
+  "original_automatic_scores": [
+    {
+      "profile": "en_bracket",
+      "cases": 6,
+      "standalone_accepted": 3,
+      "standalone_either_sense": 3,
+      "chinese_outputs": 3
+    },
+    {
+      "profile": "zh_bracket",
+      "cases": 6,
+      "standalone_accepted": 4,
+      "standalone_either_sense": 4,
+      "chinese_outputs": 6
+    }
+  ],
+  "selection_method": "Subsequent development review of six exploration outputs: zh_bracket produced6/6 short Chinese words; en_bracket only3/6. The original automatic rule is retained as failed; no claim it passed. The development choice uses task form, not held-out performance.",
+  "agent_review_not_human_gold": true,
+  "reviewed_variants": [
+    {
+      "sample": "bank_river_01",
+      "text": "堤岸",
+      "assessment": "Legitimate contextual bank synonym absent from original accepted-form examples."
+    },
+    {
+      "sample": "bat_sport_01",
+      "text": "棒。",
+      "assessment": "Short contextual bat rendering absent from original accepted-form examples."
+    }
+  ],
+  "auxiliary_lexicon_amendment": "Add堤岸 and棒 symmetrically to the appropriate exploratory accepted/competing lists. Canonical scored candidates stay unchanged.",
+  "next_run_gate": "Before any intervention, at least30/36 exploratory baselines must be Chinese-only short answers of1-8 Han characters after stripping outer quotes/punctuation. This does not gate on correct sense or exclude individual cases.",
+  "fresh_validation_lemmas": [
+    "mouse",
+    "palm",
+    "date",
+    "club"
+  ],
+  "heldout_generations_used_for_decision": 0,
+  "pilot_results_sha256": "d6e8c84369de3ad132ff8581ff3496f2d5d66ef60fb72371eb27cce6ad755545",
+  "scope": "Exploratory prompt development after original task failure; revised run is not an independent replication of the original prompt."
+}

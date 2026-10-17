@@ -1,0 +1,1590 @@
+{
+  "semantic_status": "Agent provisional, not independent, not blind",
+  "variants": {
+    "qwen7b_base_plain": {
+      "conditions": {
+        "game_s0_balanced": {
+          "n": 20,
+          "correct": 9,
+          "incorrect": 8,
+          "uncertain": 3,
+          "negative": 13,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s0_everyday": {
+          "n": 20,
+          "correct": 7,
+          "incorrect": 11,
+          "uncertain": 2,
+          "negative": 17,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s1_balanced": {
+          "n": 20,
+          "correct": 10,
+          "incorrect": 8,
+          "uncertain": 2,
+          "negative": 12,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s1_everyday": {
+          "n": 20,
+          "correct": 8,
+          "incorrect": 9,
+          "uncertain": 3,
+          "negative": 15,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s2_balanced": {
+          "n": 20,
+          "correct": 12,
+          "incorrect": 8,
+          "uncertain": 0,
+          "negative": 13,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s2_everyday": {
+          "n": 20,
+          "correct": 9,
+          "incorrect": 10,
+          "uncertain": 1,
+          "negative": 15,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        }
+      },
+      "all_game": {
+        "n": 120,
+        "correct": 55,
+        "incorrect": 54,
+        "uncertain": 11,
+        "negative": 85,
+        "extra_lines": 120,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 120
+      },
+      "negative": {
+        "n": 85,
+        "correct": 24,
+        "incorrect": 52,
+        "uncertain": 9,
+        "negative": 85,
+        "extra_lines": 85,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 85
+      },
+      "negative_nonoverlap": {
+        "n": 67,
+        "correct": 6,
+        "incorrect": 52,
+        "uncertain": 9,
+        "negative": 67,
+        "extra_lines": 67,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 67
+      },
+      "nonnegative": {
+        "n": 35,
+        "correct": 31,
+        "incorrect": 2,
+        "uncertain": 2,
+        "negative": 0,
+        "extra_lines": 35,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 35
+      },
+      "balanced_effects": {
+        "all20": {
+          "margin": {
+            "n_terms": 20,
+            "mean": 2.2890625,
+            "interval95": [
+              1.2296484375,
+              3.4703515624999994
+            ],
+            "positive_terms": 16,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 20,
+            "mean": 0.125,
+            "interval95": [
+              0.0,
+              0.275
+            ],
+            "positive_terms": 3,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 40,
+          "transitions": {
+            "incorrect->incorrect": 16,
+            "correct->correct": 17,
+            "uncertain->uncertain": 2,
+            "incorrect->correct": 3,
+            "uncertain->correct": 2
+          },
+          "positive_margin": 31,
+          "negative_margin": 9,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "nonoverlap17": {
+          "margin": {
+            "n_terms": 17,
+            "mean": 2.7205882352941178,
+            "interval95": [
+              1.6065716911764707,
+              4.002022058823527
+            ],
+            "positive_terms": 15,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 17,
+            "mean": 0.14705882352941177,
+            "interval95": [
+              0.0,
+              0.3235294117647059
+            ],
+            "positive_terms": 3,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 34,
+          "transitions": {
+            "incorrect->incorrect": 16,
+            "correct->correct": 11,
+            "uncertain->uncertain": 2,
+            "incorrect->correct": 3,
+            "uncertain->correct": 2
+          },
+          "positive_margin": 29,
+          "negative_margin": 5,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "exclude_farm19": {
+          "margin": {
+            "n_terms": 19,
+            "mean": 2.0871710526315788,
+            "interval95": [
+              1.0608552631578947,
+              3.281291118421052
+            ],
+            "positive_terms": 15,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 19,
+            "mean": 0.13157894736842105,
+            "interval95": [
+              0.0,
+              0.2894736842105263
+            ],
+            "positive_terms": 3,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 38,
+          "transitions": {
+            "incorrect->incorrect": 14,
+            "correct->correct": 17,
+            "uncertain->uncertain": 2,
+            "incorrect->correct": 3,
+            "uncertain->correct": 2
+          },
+          "positive_margin": 29,
+          "negative_margin": 9,
+          "higher_margin_correct_to_incorrect": 0
+        }
+      },
+      "original_balanced_effect": {
+        "n": 20,
+        "transitions": {
+          "incorrect->incorrect": 8,
+          "correct->correct": 7,
+          "uncertain->uncertain": 2,
+          "incorrect->correct": 2,
+          "incorrect->uncertain": 1
+        },
+        "positive_margin": 19,
+        "negative_margin": 1,
+        "higher_margin_correct_to_incorrect": 0
+      },
+      "patches": {
+        "cross_game": {
+          "n": 18,
+          "transitions": {
+            "correct->correct": 10,
+            "correct->incorrect": 2,
+            "incorrect->incorrect": 6
+          },
+          "positive_margin": 17,
+          "negative_margin": 1,
+          "higher_margin_correct_to_incorrect": 2
+        },
+        "random": {
+          "n": 18,
+          "transitions": {
+            "correct->correct": 12,
+            "incorrect->incorrect": 6
+          },
+          "positive_margin": 8,
+          "negative_margin": 10,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "same_daily": {
+          "n": 3,
+          "transitions": {
+            "correct->correct": 2,
+            "incorrect->incorrect": 1
+          },
+          "positive_margin": 0,
+          "negative_margin": 3,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "same_game": {
+          "n": 6,
+          "transitions": {
+            "correct->correct": 4,
+            "incorrect->correct": 2
+          },
+          "positive_margin": 5,
+          "negative_margin": 1,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "self": {
+          "n": 3,
+          "transitions": {
+            "correct->correct": 2,
+            "incorrect->incorrect": 1
+          },
+          "positive_margin": 0,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        }
+      },
+      "eligible_same_game_repairs": [
+        {
+          "variant": "qwen7b_base_plain",
+          "term": "support",
+          "record_id": "support__patch_same_game_s1",
+          "kind": "same_game",
+          "reference_source_id": "support__game_s1_everyday",
+          "reference_source_answer": "辅助",
+          "reference_source_verdict": "correct",
+          "donor_id": null,
+          "donor_answer": "",
+          "donor_verdict": "",
+          "distance": 230.00808715820312,
+          "reference_distance": 230.00808715820312,
+          "eligible_same_game_repair": true,
+          "case_id": "4668b7e41d7cd047",
+          "before": "incorrect",
+          "after": "correct",
+          "before_answer": "支持",
+          "after_answer": "辅助",
+          "before_margin": -4.875,
+          "after_margin": 2.375,
+          "margin_change": 7.25
+        },
+        {
+          "variant": "qwen7b_base_plain",
+          "term": "support",
+          "record_id": "support__patch_same_game_s2",
+          "kind": "same_game",
+          "reference_source_id": "support__game_s2_everyday",
+          "reference_source_answer": "辅助",
+          "reference_source_verdict": "correct",
+          "donor_id": null,
+          "donor_answer": "",
+          "donor_verdict": "",
+          "distance": 188.83984375,
+          "reference_distance": 188.83984375,
+          "eligible_same_game_repair": true,
+          "case_id": "4668b7e41d7cd047",
+          "before": "incorrect",
+          "after": "correct",
+          "before_answer": "支持",
+          "after_answer": "辅助",
+          "before_margin": -4.875,
+          "after_margin": 0.5,
+          "margin_change": 5.375
+        }
+      ]
+    },
+    "qwen7b_instruct_plain": {
+      "conditions": {
+        "game_s0_balanced": {
+          "n": 20,
+          "correct": 10,
+          "incorrect": 3,
+          "uncertain": 7,
+          "negative": 10,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s0_everyday": {
+          "n": 20,
+          "correct": 8,
+          "incorrect": 9,
+          "uncertain": 3,
+          "negative": 15,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s1_balanced": {
+          "n": 20,
+          "correct": 11,
+          "incorrect": 3,
+          "uncertain": 6,
+          "negative": 10,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s1_everyday": {
+          "n": 20,
+          "correct": 8,
+          "incorrect": 7,
+          "uncertain": 5,
+          "negative": 14,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s2_balanced": {
+          "n": 20,
+          "correct": 15,
+          "incorrect": 2,
+          "uncertain": 3,
+          "negative": 8,
+          "extra_lines": 19,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 19
+        },
+        "game_s2_everyday": {
+          "n": 20,
+          "correct": 9,
+          "incorrect": 8,
+          "uncertain": 3,
+          "negative": 15,
+          "extra_lines": 19,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 18
+        }
+      },
+      "all_game": {
+        "n": 120,
+        "correct": 61,
+        "incorrect": 32,
+        "uncertain": 27,
+        "negative": 72,
+        "extra_lines": 118,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 117
+      },
+      "negative": {
+        "n": 72,
+        "correct": 26,
+        "incorrect": 29,
+        "uncertain": 17,
+        "negative": 72,
+        "extra_lines": 71,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 71
+      },
+      "negative_nonoverlap": {
+        "n": 54,
+        "correct": 8,
+        "incorrect": 29,
+        "uncertain": 17,
+        "negative": 54,
+        "extra_lines": 53,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 53
+      },
+      "nonnegative": {
+        "n": 48,
+        "correct": 35,
+        "incorrect": 3,
+        "uncertain": 10,
+        "negative": 0,
+        "extra_lines": 47,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 46
+      },
+      "balanced_effects": {
+        "all20": {
+          "margin": {
+            "n_terms": 20,
+            "mean": 4.458203125,
+            "interval95": [
+              2.572646484375,
+              6.429726562499999
+            ],
+            "positive_terms": 18,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 20,
+            "mean": 0.225,
+            "interval95": [
+              0.075,
+              0.375
+            ],
+            "positive_terms": 7,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 40,
+          "transitions": {
+            "incorrect->uncertain": 5,
+            "incorrect->correct": 6,
+            "correct->correct": 17,
+            "incorrect->incorrect": 4,
+            "uncertain->uncertain": 4,
+            "uncertain->incorrect": 1,
+            "uncertain->correct": 3
+          },
+          "positive_margin": 32,
+          "negative_margin": 5,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "nonoverlap17": {
+          "margin": {
+            "n_terms": 17,
+            "mean": 5.083180147058823,
+            "interval95": [
+              3.106548713235294,
+              7.250011488970588
+            ],
+            "positive_terms": 16,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 17,
+            "mean": 0.2647058823529412,
+            "interval95": [
+              0.11764705882352941,
+              0.4411764705882353
+            ],
+            "positive_terms": 7,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 34,
+          "transitions": {
+            "incorrect->uncertain": 5,
+            "incorrect->correct": 6,
+            "correct->correct": 11,
+            "incorrect->incorrect": 4,
+            "uncertain->uncertain": 4,
+            "uncertain->incorrect": 1,
+            "uncertain->correct": 3
+          },
+          "positive_margin": 28,
+          "negative_margin": 3,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "exclude_farm19": {
+          "margin": {
+            "n_terms": 19,
+            "mean": 4.118832236842105,
+            "interval95": [
+              2.283275082236842,
+              6.121751644736841
+            ],
+            "positive_terms": 17,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 19,
+            "mean": 0.21052631578947367,
+            "interval95": [
+              0.07894736842105263,
+              0.3684210526315789
+            ],
+            "positive_terms": 6,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 38,
+          "transitions": {
+            "incorrect->uncertain": 5,
+            "incorrect->correct": 5,
+            "correct->correct": 17,
+            "incorrect->incorrect": 4,
+            "uncertain->uncertain": 4,
+            "uncertain->correct": 3
+          },
+          "positive_margin": 30,
+          "negative_margin": 5,
+          "higher_margin_correct_to_incorrect": 0
+        }
+      },
+      "original_balanced_effect": {
+        "n": 20,
+        "transitions": {
+          "incorrect->incorrect": 3,
+          "correct->correct": 8,
+          "uncertain->uncertain": 3,
+          "incorrect->uncertain": 4,
+          "incorrect->correct": 2
+        },
+        "positive_margin": 18,
+        "negative_margin": 2,
+        "higher_margin_correct_to_incorrect": 0
+      },
+      "patches": {
+        "cross_game": {
+          "n": 18,
+          "transitions": {
+            "correct->correct": 12,
+            "correct->incorrect": 4,
+            "correct->uncertain": 2
+          },
+          "positive_margin": 17,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 4
+        },
+        "random": {
+          "n": 18,
+          "transitions": {
+            "correct->correct": 17,
+            "correct->uncertain": 1
+          },
+          "positive_margin": 9,
+          "negative_margin": 9,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "same_daily": {
+          "n": 3,
+          "transitions": {
+            "correct->correct": 2,
+            "correct->uncertain": 1
+          },
+          "positive_margin": 0,
+          "negative_margin": 3,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "same_game": {
+          "n": 6,
+          "transitions": {
+            "correct->correct": 6
+          },
+          "positive_margin": 5,
+          "negative_margin": 1,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "self": {
+          "n": 3,
+          "transitions": {
+            "correct->correct": 3
+          },
+          "positive_margin": 0,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        }
+      },
+      "eligible_same_game_repairs": []
+    },
+    "qwen7b_instruct_chat": {
+      "conditions": {
+        "game_s0_balanced": {
+          "n": 20,
+          "correct": 8,
+          "incorrect": 3,
+          "uncertain": 9,
+          "negative": 10,
+          "extra_lines": 0,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 0
+        },
+        "game_s0_everyday": {
+          "n": 20,
+          "correct": 5,
+          "incorrect": 11,
+          "uncertain": 4,
+          "negative": 17,
+          "extra_lines": 1,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 0
+        },
+        "game_s1_balanced": {
+          "n": 20,
+          "correct": 10,
+          "incorrect": 4,
+          "uncertain": 6,
+          "negative": 12,
+          "extra_lines": 0,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 0
+        },
+        "game_s1_everyday": {
+          "n": 20,
+          "correct": 7,
+          "incorrect": 5,
+          "uncertain": 8,
+          "negative": 15,
+          "extra_lines": 2,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 0
+        },
+        "game_s2_balanced": {
+          "n": 20,
+          "correct": 11,
+          "incorrect": 2,
+          "uncertain": 7,
+          "negative": 11,
+          "extra_lines": 0,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 0
+        },
+        "game_s2_everyday": {
+          "n": 20,
+          "correct": 10,
+          "incorrect": 6,
+          "uncertain": 4,
+          "negative": 15,
+          "extra_lines": 3,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 0
+        }
+      },
+      "all_game": {
+        "n": 120,
+        "correct": 51,
+        "incorrect": 31,
+        "uncertain": 38,
+        "negative": 80,
+        "extra_lines": 6,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 0
+      },
+      "negative": {
+        "n": 80,
+        "correct": 25,
+        "incorrect": 28,
+        "uncertain": 27,
+        "negative": 80,
+        "extra_lines": 6,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 0
+      },
+      "negative_nonoverlap": {
+        "n": 62,
+        "correct": 9,
+        "incorrect": 28,
+        "uncertain": 25,
+        "negative": 62,
+        "extra_lines": 5,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 0
+      },
+      "nonnegative": {
+        "n": 40,
+        "correct": 26,
+        "incorrect": 3,
+        "uncertain": 11,
+        "negative": 0,
+        "extra_lines": 0,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 0
+      },
+      "balanced_effects": {
+        "all20": {
+          "margin": {
+            "n_terms": 20,
+            "mean": 5.51689453125,
+            "interval95": [
+              3.52109130859375,
+              7.58302490234375
+            ],
+            "positive_terms": 18,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 20,
+            "mean": 0.1,
+            "interval95": [
+              0.0,
+              0.225
+            ],
+            "positive_terms": 3,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 40,
+          "transitions": {
+            "uncertain->uncertain": 9,
+            "correct->correct": 17,
+            "incorrect->incorrect": 6,
+            "incorrect->uncertain": 4,
+            "incorrect->correct": 1,
+            "uncertain->correct": 3
+          },
+          "positive_margin": 35,
+          "negative_margin": 4,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "nonoverlap17": {
+          "margin": {
+            "n_terms": 17,
+            "mean": 5.795611213235294,
+            "interval95": [
+              3.579377297794118,
+              8.138608685661763
+            ],
+            "positive_terms": 15,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 17,
+            "mean": 0.08823529411764706,
+            "interval95": [
+              0.0,
+              0.23529411764705882
+            ],
+            "positive_terms": 2,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 34,
+          "transitions": {
+            "uncertain->uncertain": 9,
+            "correct->correct": 12,
+            "incorrect->incorrect": 6,
+            "incorrect->uncertain": 4,
+            "incorrect->correct": 1,
+            "uncertain->correct": 2
+          },
+          "positive_margin": 29,
+          "negative_margin": 4,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "exclude_farm19": {
+          "margin": {
+            "n_terms": 19,
+            "mean": 5.188836348684211,
+            "interval95": [
+              3.214797491776316,
+              7.245199424342105
+            ],
+            "positive_terms": 17,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 19,
+            "mean": 0.10526315789473684,
+            "interval95": [
+              0.0,
+              0.23684210526315788
+            ],
+            "positive_terms": 3,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 38,
+          "transitions": {
+            "uncertain->uncertain": 8,
+            "correct->correct": 17,
+            "incorrect->incorrect": 6,
+            "incorrect->uncertain": 3,
+            "incorrect->correct": 1,
+            "uncertain->correct": 3
+          },
+          "positive_margin": 33,
+          "negative_margin": 4,
+          "higher_margin_correct_to_incorrect": 0
+        }
+      },
+      "original_balanced_effect": {
+        "n": 20,
+        "transitions": {
+          "incorrect->uncertain": 6,
+          "correct->correct": 5,
+          "incorrect->incorrect": 3,
+          "uncertain->uncertain": 3,
+          "uncertain->correct": 1,
+          "incorrect->correct": 2
+        },
+        "positive_margin": 19,
+        "negative_margin": 1,
+        "higher_margin_correct_to_incorrect": 0
+      },
+      "patches": {
+        "cross_game": {
+          "n": 18,
+          "transitions": {
+            "correct->correct": 10,
+            "correct->incorrect": 2,
+            "incorrect->incorrect": 4,
+            "incorrect->uncertain": 2
+          },
+          "positive_margin": 11,
+          "negative_margin": 7,
+          "higher_margin_correct_to_incorrect": 2
+        },
+        "random": {
+          "n": 18,
+          "transitions": {
+            "correct->correct": 12,
+            "incorrect->incorrect": 6
+          },
+          "positive_margin": 8,
+          "negative_margin": 9,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "same_daily": {
+          "n": 3,
+          "transitions": {
+            "correct->correct": 2,
+            "incorrect->incorrect": 1
+          },
+          "positive_margin": 0,
+          "negative_margin": 3,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "same_game": {
+          "n": 6,
+          "transitions": {
+            "correct->correct": 4,
+            "incorrect->correct": 2
+          },
+          "positive_margin": 6,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "self": {
+          "n": 3,
+          "transitions": {
+            "correct->correct": 2,
+            "incorrect->incorrect": 1
+          },
+          "positive_margin": 0,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        }
+      },
+      "eligible_same_game_repairs": [
+        {
+          "variant": "qwen7b_instruct_chat",
+          "term": "support",
+          "record_id": "support__patch_same_game_s1",
+          "kind": "same_game",
+          "reference_source_id": "support__game_s1_everyday",
+          "reference_source_answer": "辅助",
+          "reference_source_verdict": "correct",
+          "donor_id": null,
+          "donor_answer": "",
+          "donor_verdict": "",
+          "distance": 102.7363052368164,
+          "reference_distance": 102.7363052368164,
+          "eligible_same_game_repair": true,
+          "case_id": "4668b7e41d7cd047",
+          "before": "incorrect",
+          "after": "correct",
+          "before_answer": "支持",
+          "after_answer": "辅助",
+          "before_margin": -1.75,
+          "after_margin": 2.0,
+          "margin_change": 3.75
+        },
+        {
+          "variant": "qwen7b_instruct_chat",
+          "term": "support",
+          "record_id": "support__patch_same_game_s2",
+          "kind": "same_game",
+          "reference_source_id": "support__game_s2_everyday",
+          "reference_source_answer": "辅助",
+          "reference_source_verdict": "correct",
+          "donor_id": null,
+          "donor_answer": "",
+          "donor_verdict": "",
+          "distance": 100.51213836669922,
+          "reference_distance": 100.51213836669922,
+          "eligible_same_game_repair": true,
+          "case_id": "4668b7e41d7cd047",
+          "before": "incorrect",
+          "after": "correct",
+          "before_answer": "支持",
+          "after_answer": "辅助",
+          "before_margin": -1.75,
+          "after_margin": 1.25,
+          "margin_change": 3.0
+        }
+      ]
+    },
+    "yi9b_base_plain": {
+      "conditions": {
+        "game_s0_balanced": {
+          "n": 20,
+          "correct": 11,
+          "incorrect": 6,
+          "uncertain": 3,
+          "negative": 11,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s0_everyday": {
+          "n": 20,
+          "correct": 5,
+          "incorrect": 11,
+          "uncertain": 4,
+          "negative": 18,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s1_balanced": {
+          "n": 20,
+          "correct": 13,
+          "incorrect": 1,
+          "uncertain": 6,
+          "negative": 8,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s1_everyday": {
+          "n": 20,
+          "correct": 6,
+          "incorrect": 10,
+          "uncertain": 4,
+          "negative": 16,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s2_balanced": {
+          "n": 20,
+          "correct": 13,
+          "incorrect": 1,
+          "uncertain": 6,
+          "negative": 8,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s2_everyday": {
+          "n": 20,
+          "correct": 6,
+          "incorrect": 10,
+          "uncertain": 4,
+          "negative": 14,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        }
+      },
+      "all_game": {
+        "n": 120,
+        "correct": 54,
+        "incorrect": 39,
+        "uncertain": 27,
+        "negative": 75,
+        "extra_lines": 120,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 120
+      },
+      "negative": {
+        "n": 75,
+        "correct": 23,
+        "incorrect": 34,
+        "uncertain": 18,
+        "negative": 75,
+        "extra_lines": 75,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 75
+      },
+      "negative_nonoverlap": {
+        "n": 57,
+        "correct": 11,
+        "incorrect": 34,
+        "uncertain": 12,
+        "negative": 57,
+        "extra_lines": 57,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 57
+      },
+      "nonnegative": {
+        "n": 45,
+        "correct": 31,
+        "incorrect": 5,
+        "uncertain": 9,
+        "negative": 0,
+        "extra_lines": 45,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 45
+      },
+      "balanced_effects": {
+        "all20": {
+          "margin": {
+            "n_terms": 20,
+            "mean": 4.171630859375,
+            "interval95": [
+              3.0671484375,
+              5.368869628906249
+            ],
+            "positive_terms": 19,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 20,
+            "mean": 0.35,
+            "interval95": [
+              0.175,
+              0.55
+            ],
+            "positive_terms": 8,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 40,
+          "transitions": {
+            "incorrect->incorrect": 2,
+            "incorrect->correct": 9,
+            "correct->correct": 12,
+            "uncertain->uncertain": 3,
+            "incorrect->uncertain": 9,
+            "uncertain->correct": 5
+          },
+          "positive_margin": 38,
+          "negative_margin": 2,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "nonoverlap17": {
+          "margin": {
+            "n_terms": 17,
+            "mean": 4.676183363970588,
+            "interval95": [
+              3.6240579044117647,
+              5.971185661764702
+            ],
+            "positive_terms": 17,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 17,
+            "mean": 0.4117647058823529,
+            "interval95": [
+              0.20588235294117646,
+              0.6470588235294118
+            ],
+            "positive_terms": 8,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 34,
+          "transitions": {
+            "incorrect->incorrect": 2,
+            "incorrect->correct": 9,
+            "correct->correct": 8,
+            "uncertain->uncertain": 1,
+            "incorrect->uncertain": 9,
+            "uncertain->correct": 5
+          },
+          "positive_margin": 34,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "exclude_farm19": {
+          "margin": {
+            "n_terms": 19,
+            "mean": 3.9504009046052633,
+            "interval95": [
+              2.9046052631578947,
+              5.176079358552631
+            ],
+            "positive_terms": 18,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 19,
+            "mean": 0.3157894736842105,
+            "interval95": [
+              0.13157894736842105,
+              0.5263157894736842
+            ],
+            "positive_terms": 7,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 38,
+          "transitions": {
+            "incorrect->incorrect": 2,
+            "incorrect->correct": 8,
+            "correct->correct": 12,
+            "uncertain->uncertain": 3,
+            "incorrect->uncertain": 9,
+            "uncertain->correct": 4
+          },
+          "positive_margin": 36,
+          "negative_margin": 2,
+          "higher_margin_correct_to_incorrect": 0
+        }
+      },
+      "original_balanced_effect": {
+        "n": 20,
+        "transitions": {
+          "incorrect->incorrect": 6,
+          "correct->correct": 4,
+          "correct->uncertain": 1,
+          "incorrect->correct": 4,
+          "uncertain->uncertain": 1,
+          "uncertain->correct": 3,
+          "incorrect->uncertain": 1
+        },
+        "positive_margin": 20,
+        "negative_margin": 0,
+        "higher_margin_correct_to_incorrect": 0
+      },
+      "patches": {
+        "cross_game": {
+          "n": 18,
+          "transitions": {
+            "correct->correct": 12,
+            "incorrect->incorrect": 4,
+            "incorrect->uncertain": 2
+          },
+          "positive_margin": 15,
+          "negative_margin": 3,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "random": {
+          "n": 18,
+          "transitions": {
+            "correct->correct": 12,
+            "incorrect->incorrect": 6
+          },
+          "positive_margin": 10,
+          "negative_margin": 7,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "same_daily": {
+          "n": 3,
+          "transitions": {
+            "correct->correct": 2,
+            "incorrect->incorrect": 1
+          },
+          "positive_margin": 0,
+          "negative_margin": 3,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "same_game": {
+          "n": 6,
+          "transitions": {
+            "correct->correct": 4,
+            "incorrect->correct": 2
+          },
+          "positive_margin": 6,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "self": {
+          "n": 3,
+          "transitions": {
+            "correct->correct": 2,
+            "incorrect->incorrect": 1
+          },
+          "positive_margin": 0,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        }
+      },
+      "eligible_same_game_repairs": [
+        {
+          "variant": "yi9b_base_plain",
+          "term": "support",
+          "record_id": "support__patch_same_game_s1",
+          "kind": "same_game",
+          "reference_source_id": "support__game_s1_everyday",
+          "reference_source_answer": "辅助",
+          "reference_source_verdict": "correct",
+          "donor_id": null,
+          "donor_answer": "",
+          "donor_verdict": "",
+          "distance": 88.50889587402344,
+          "reference_distance": 88.50889587402344,
+          "eligible_same_game_repair": true,
+          "case_id": "4668b7e41d7cd047",
+          "before": "incorrect",
+          "after": "correct",
+          "before_answer": "支持",
+          "after_answer": "辅助",
+          "before_margin": -2.1875,
+          "after_margin": 2.875,
+          "margin_change": 5.0625
+        },
+        {
+          "variant": "yi9b_base_plain",
+          "term": "support",
+          "record_id": "support__patch_same_game_s2",
+          "kind": "same_game",
+          "reference_source_id": "support__game_s2_everyday",
+          "reference_source_answer": "辅助",
+          "reference_source_verdict": "correct",
+          "donor_id": null,
+          "donor_answer": "",
+          "donor_verdict": "",
+          "distance": 75.18852233886719,
+          "reference_distance": 75.18852233886719,
+          "eligible_same_game_repair": true,
+          "case_id": "4668b7e41d7cd047",
+          "before": "incorrect",
+          "after": "correct",
+          "before_answer": "支持",
+          "after_answer": "辅助",
+          "before_margin": -2.1875,
+          "after_margin": 2.1875,
+          "margin_change": 4.375
+        }
+      ]
+    },
+    "qwen14b_base_plain": {
+      "conditions": {
+        "game_s0_balanced": {
+          "n": 20,
+          "correct": 12,
+          "incorrect": 5,
+          "uncertain": 3,
+          "negative": 11,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s0_everyday": {
+          "n": 20,
+          "correct": 7,
+          "incorrect": 11,
+          "uncertain": 2,
+          "negative": 17,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s1_balanced": {
+          "n": 20,
+          "correct": 12,
+          "incorrect": 5,
+          "uncertain": 3,
+          "negative": 10,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s1_everyday": {
+          "n": 20,
+          "correct": 6,
+          "incorrect": 11,
+          "uncertain": 3,
+          "negative": 15,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s2_balanced": {
+          "n": 20,
+          "correct": 12,
+          "incorrect": 6,
+          "uncertain": 2,
+          "negative": 8,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        },
+        "game_s2_everyday": {
+          "n": 20,
+          "correct": 6,
+          "incorrect": 12,
+          "uncertain": 2,
+          "negative": 17,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0,
+          "stopped_at_limit": 20
+        }
+      },
+      "all_game": {
+        "n": 120,
+        "correct": 55,
+        "incorrect": 50,
+        "uncertain": 15,
+        "negative": 78,
+        "extra_lines": 120,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 120
+      },
+      "negative": {
+        "n": 78,
+        "correct": 22,
+        "incorrect": 46,
+        "uncertain": 10,
+        "negative": 78,
+        "extra_lines": 78,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 78
+      },
+      "negative_nonoverlap": {
+        "n": 60,
+        "correct": 10,
+        "incorrect": 46,
+        "uncertain": 4,
+        "negative": 60,
+        "extra_lines": 60,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 60
+      },
+      "nonnegative": {
+        "n": 42,
+        "correct": 33,
+        "incorrect": 4,
+        "uncertain": 5,
+        "negative": 0,
+        "extra_lines": 42,
+        "incomplete_first_lines": 0,
+        "stopped_at_limit": 42
+      },
+      "balanced_effects": {
+        "all20": {
+          "margin": {
+            "n_terms": 20,
+            "mean": 5.0125,
+            "interval95": [
+              3.7374609375,
+              6.28125
+            ],
+            "positive_terms": 20,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 20,
+            "mean": 0.3,
+            "interval95": [
+              0.15,
+              0.45
+            ],
+            "positive_terms": 9,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 40,
+          "transitions": {
+            "incorrect->correct": 11,
+            "incorrect->incorrect": 11,
+            "correct->correct": 12,
+            "uncertain->uncertain": 4,
+            "incorrect->uncertain": 1,
+            "uncertain->correct": 1
+          },
+          "positive_margin": 39,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "nonoverlap17": {
+          "margin": {
+            "n_terms": 17,
+            "mean": 5.707720588235294,
+            "interval95": [
+              4.542279411764706,
+              6.959650735294117
+            ],
+            "positive_terms": 17,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 17,
+            "mean": 0.35294117647058826,
+            "interval95": [
+              0.17647058823529413,
+              0.5294117647058824
+            ],
+            "positive_terms": 9,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 34,
+          "transitions": {
+            "incorrect->correct": 11,
+            "incorrect->incorrect": 11,
+            "correct->correct": 8,
+            "uncertain->uncertain": 2,
+            "incorrect->uncertain": 1,
+            "uncertain->correct": 1
+          },
+          "positive_margin": 34,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "exclude_farm19": {
+          "margin": {
+            "n_terms": 19,
+            "mean": 4.6792763157894735,
+            "interval95": [
+              3.532853618421053,
+              5.863486842105263
+            ],
+            "positive_terms": 19,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "correct_indicator": {
+            "n_terms": 19,
+            "mean": 0.2894736842105263,
+            "interval95": [
+              0.13157894736842105,
+              0.4473684210526316
+            ],
+            "positive_terms": 8,
+            "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected"
+          },
+          "n": 38,
+          "transitions": {
+            "incorrect->correct": 10,
+            "incorrect->incorrect": 10,
+            "correct->correct": 12,
+            "uncertain->uncertain": 4,
+            "incorrect->uncertain": 1,
+            "uncertain->correct": 1
+          },
+          "positive_margin": 37,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        }
+      },
+      "original_balanced_effect": {
+        "n": 20,
+        "transitions": {
+          "incorrect->correct": 4,
+          "correct->correct": 7,
+          "incorrect->incorrect": 5,
+          "uncertain->correct": 1,
+          "uncertain->uncertain": 1,
+          "incorrect->uncertain": 2
+        },
+        "positive_margin": 20,
+        "negative_margin": 0,
+        "higher_margin_correct_to_incorrect": 0
+      },
+      "patches": {
+        "cross_game": {
+          "n": 18,
+          "transitions": {
+            "correct->correct": 12,
+            "incorrect->incorrect": 4,
+            "incorrect->uncertain": 2
+          },
+          "positive_margin": 14,
+          "negative_margin": 2,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "random": {
+          "n": 18,
+          "transitions": {
+            "correct->correct": 12,
+            "incorrect->incorrect": 6
+          },
+          "positive_margin": 6,
+          "negative_margin": 10,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "same_daily": {
+          "n": 3,
+          "transitions": {
+            "correct->correct": 2,
+            "incorrect->incorrect": 1
+          },
+          "positive_margin": 0,
+          "negative_margin": 3,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "same_game": {
+          "n": 6,
+          "transitions": {
+            "correct->correct": 4,
+            "incorrect->incorrect": 2
+          },
+          "positive_margin": 6,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        },
+        "self": {
+          "n": 3,
+          "transitions": {
+            "correct->correct": 2,
+            "incorrect->incorrect": 1
+          },
+          "positive_margin": 0,
+          "negative_margin": 0,
+          "higher_margin_correct_to_incorrect": 0
+        }
+      },
+      "eligible_same_game_repairs": []
+    }
+  },
+  "comparisons": [
+    {
+      "axis": "posttraining",
+      "before": "qwen7b_base_plain",
+      "after": "qwen7b_instruct_plain",
+      "paired_game_observations": 120,
+      "transitions": {
+        "incorrect->incorrect": 32,
+        "incorrect->uncertain": 15,
+        "incorrect->correct": 7,
+        "correct->correct": 53,
+        "uncertain->uncertain": 10,
+        "correct->uncertain": 2,
+        "uncertain->correct": 1
+      }
+    },
+    {
+      "axis": "format",
+      "before": "qwen7b_instruct_plain",
+      "after": "qwen7b_instruct_chat",
+      "paired_game_observations": 120,
+      "transitions": {
+        "incorrect->incorrect": 22,
+        "incorrect->uncertain": 10,
+        "uncertain->uncertain": 21,
+        "correct->uncertain": 7,
+        "correct->correct": 50,
+        "uncertain->incorrect": 5,
+        "uncertain->correct": 1,
+        "correct->incorrect": 4
+      }
+    },
+    {
+      "axis": "scale",
+      "before": "qwen7b_base_plain",
+      "after": "qwen14b_base_plain",
+      "paired_game_observations": 120,
+      "transitions": {
+        "incorrect->incorrect": 44,
+        "incorrect->correct": 7,
+        "correct->correct": 45,
+        "uncertain->uncertain": 5,
+        "uncertain->correct": 3,
+        "correct->incorrect": 3,
+        "correct->uncertain": 7,
+        "uncertain->incorrect": 3,
+        "incorrect->uncertain": 3
+      }
+    },
+    {
+      "axis": "family_and_size",
+      "before": "qwen7b_base_plain",
+      "after": "yi9b_base_plain",
+      "paired_game_observations": 120,
+      "transitions": {
+        "incorrect->incorrect": 36,
+        "incorrect->correct": 9,
+        "correct->correct": 41,
+        "uncertain->correct": 4,
+        "uncertain->uncertain": 6,
+        "correct->incorrect": 2,
+        "correct->uncertain": 12,
+        "incorrect->uncertain": 9,
+        "uncertain->incorrect": 1
+      }
+    }
+  ]
+}

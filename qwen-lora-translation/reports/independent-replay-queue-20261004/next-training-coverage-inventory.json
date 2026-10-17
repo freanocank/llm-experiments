@@ -1,0 +1,57 @@
+{
+  "utc": "2026-10-04T10:29:15+00:00",
+  "status": "READ_ONLY_CUE_INVENTORY_NO_SELECTION_OR_TRAINING",
+  "sources": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+      "sha256": "4957f1a525bd2afa6d230f1f63e3b583ba962dfdfc822185c818a095ca0cd3f3",
+      "bytes": 17064563
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/preference-pairs.json",
+      "sha256": "60683ecb111af32ffa8101d9423e3d3fd8593741bc9d0101e07c53235b550a25",
+      "bytes": 378368
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-independent-replay-20261004/canonical/train_sft.jsonl",
+      "sha256": "cf7eca786ae01c3e31e03d868069d89e4ee5d461de60ffb923b1ca9244740627",
+      "bytes": 112474
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "bytes": 483903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+      "sha256": "e09d7f0933ea6daf04d776ad1bb278f0e043f752c7456197d1c5cf1b613b1213",
+      "bytes": 571480
+    }
+  ],
+  "whole_original_pool": {
+    "rows": 6928,
+    "groups": 997,
+    "any_icon_rows": 28,
+    "multiple_icon_occurrence_rows": 0,
+    "different_icon_combination_rows": 0,
+    "combination_icon_counters_match_rows": 0,
+    "combination_icon_counters_match_groups": 0,
+    "combination_counter_match_candidate_ids": []
+  },
+  "disjoint_remaining_pool": {
+    "rows": 5072,
+    "groups": 960,
+    "any_icon_rows": 6,
+    "multiple_icon_occurrence_rows": 0,
+    "different_icon_combination_rows": 0,
+    "combination_icon_counters_match_rows": 0,
+    "combination_icon_counters_match_groups": 0,
+    "combination_counter_match_candidate_ids": []
+  },
+  "exclusion": "Exclude ID, inherited group and NFKC/casefold/space-normalized source overlap with preference44, replay44, dev200 and exposed regression300.",
+  "limitations": [
+    "Literal counter matching is not semantic, reference-version or gameplay correctness.",
+    "No candidate was promoted into a new training package or automatically labeled as a correct target.",
+    "All remaining rows were already in the parent SFT corpus. Challenge100 was not opened."
+  ]
+}

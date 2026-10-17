@@ -1,0 +1,79 @@
+{
+  "utc": "2026-09-27T07:28:00.425901+00:00",
+  "status": "PASS_SEED43_FINAL_AND_SEED44_INTERIM",
+  "processes": "  PID  PPID  %CPU    RSS  ELAPSED COMMAND\n68968     1   0.0  10912 03:30:27 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_grpo_seed_replication_queue_20260927.py\n90915 68968  57.8 2331312 01:06:52 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_metricx_grpo_seeded_20260927.py --arm G --config configs/grpo_half_lr_seed44_20260927.json --mode train --run-dir runs/2026-09-27_metricx_half_lr_seed44_train_01 --smoke-run runs/2026-09-27_metricx_half_lr_seed44_smoke_01\n",
+  "queue_pid": 68968,
+  "training_pid": 90915,
+  "seed43_audit": {
+    "utc": "2026-09-27T07:25:50+00:00",
+    "status": "PASS",
+    "seed": 43,
+    "groups": 1003,
+    "complete_candidates": 4012,
+    "order_recomputed_from_seed": true,
+    "actual_LR_schedule_verified": true,
+    "native_reload_verified": true,
+    "run_manifest_sha256": "9af0327caabf894253f9b9b95405a7648667744fa1b6f3c1c6f68e47709ad23f",
+    "records": 200,
+    "selected_step": 750,
+    "metrics": {
+      "COMET": 0.8495203113555908,
+      "BLEU": 46.30495919885352,
+      "chrF": 55.494443989195595
+    },
+    "report_manifest_sha256": "2292988bd532daa6f89171f2711f89cbf57e173ea2faaec541056ac7c9185aa9",
+    "test_challenge": "NOT_USED"
+  },
+  "seed43_curve_source_hashes": "PASS",
+  "seed43_curve_visual_review": "PASS_FULL_1003_LABELS_AXES_LEGEND_AND_RESOURCE_SCOPE",
+  "completed_scores": [
+    {
+      "system": "种子42，已选750组",
+      "COMET": 0.8469294147193431,
+      "BLEU": 46.51685350971875,
+      "chrF": 55.75513715175124
+    },
+    {
+      "system": "种子43，已选750组",
+      "COMET": 0.8495203113555908,
+      "BLEU": 46.30495919885352,
+      "chrF": 55.494443989195595
+    },
+    {
+      "system": "DeepSeek十轮均值",
+      "COMET": 0.8462743439972401,
+      "BLEU": 46.52903088768951,
+      "chrF": 55.26335812341712
+    }
+  ],
+  "seed44_formal_groups": 610,
+  "seed44_goal": 1003,
+  "seed44_checkpoints": [
+    {
+      "seed": 44,
+      "step": 250,
+      "records": 200,
+      "MetricX": 2.6837881522253157,
+      "BLEU": 45.79226684113701,
+      "chrF": 55.18908906398019,
+      "COMET": null,
+      "path": "runs/2026-09-27_metricx_half_lr_seed44_train_01/outputs/valid_step_0250.local.json",
+      "sha256": "1d2ab48a5c28b2bbcff0a249233d294681762191cf1fa7871e7562aa928737f7"
+    },
+    {
+      "seed": 44,
+      "step": 500,
+      "records": 200,
+      "MetricX": 2.6310910438373685,
+      "BLEU": 46.80483516548063,
+      "chrF": 56.063557369826874,
+      "COMET": null,
+      "path": "runs/2026-09-27_metricx_half_lr_seed44_train_01/outputs/valid_step_0500.local.json",
+      "sha256": "b3410f72657fad39759e6968e3faecd3a7da67f899497ed9f275c2068a03a460"
+    }
+  ],
+  "frozen_files_checked": 49,
+  "recurring_monitor": false,
+  "test_challenge": "NOT_USED",
+  "new_scores_main_Excel": "PENDING_BOTH_SEEDS"
+}

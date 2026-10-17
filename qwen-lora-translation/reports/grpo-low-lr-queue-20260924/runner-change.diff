@@ -1,0 +1,65 @@
+--- run_metricx_grpo_v2_rank16_20260924.py
++++ run_metricx_grpo_v2_rank16_low_lr_20260924.py
+@@ -114,7 +114,7 @@
+             raise ValueError('Matching arm smoke did not pass')
+         if sha(smoke_root/'inputs/frozen_protocol.json') != sha(protocol_path):
+             raise ValueError('Smoke and formal protocol differ')
+-        for name in ('run_metricx_grpo_v2_rank16_20260924.py','grpo_policy.py','grpo_precision.py','grpo_rewards.py','metricx_reward_worker.py','metricx_rewards.py','grpo_client.py','run_valid_comparison.py','run_ek2_sft.py','grpo_native_eval.py','run_expanded_sft_depth32_v2.py'):
++        for name in ('run_metricx_grpo_v2_rank16_low_lr_20260924.py','grpo_policy.py','grpo_precision.py','grpo_rewards.py','metricx_reward_worker.py','metricx_rewards.py','grpo_client.py','run_valid_comparison.py','run_ek2_sft.py','grpo_native_eval.py','run_expanded_sft_depth32_v2.py'):
+             if sha(smoke_root/'inputs'/name) != sha(root/'scripts'/name):
+                 raise ValueError('Runner changed since smoke: '+name)
+         for section in ('inputs','outputs'):
+@@ -142,7 +142,7 @@
+             raise ValueError('Dataset hash changed: '+item['path'])
+     config['dataset_manifest_sha256'] = sha(package/'manifest.json')
+     rec.freeze_code_and_environment(config)
+-    for name in ('run_metricx_grpo_v2_rank16_20260924.py','grpo_policy.py','grpo_precision.py','grpo_rewards.py','metricx_reward_worker.py','metricx_rewards.py','grpo_client.py','run_valid_comparison.py','grpo_native_eval.py','run_expanded_sft_depth32_v2.py'):
++    for name in ('run_metricx_grpo_v2_rank16_low_lr_20260924.py','grpo_policy.py','grpo_precision.py','grpo_rewards.py','metricx_reward_worker.py','metricx_rewards.py','grpo_client.py','run_valid_comparison.py','grpo_native_eval.py','run_expanded_sft_depth32_v2.py'):
+         shutil.copyfile(root/'scripts'/name,rec.root/'inputs'/name)
+     shutil.copyfile(root/'env/metricx-20260922.lock.txt',rec.root/'inputs/reward_environment.lock.txt')
+     shutil.copyfile(root/'reports/metricx-preflight-20260922/metricx_models_device.py',rec.root/'inputs/metricx_models_device.py')
+@@ -150,7 +150,7 @@
+         shutil.copyfile(root/'resources'/name,rec.root/'inputs'/name)
+     shutil.copyfile(protocol_path,rec.root/'inputs/frozen_protocol.json')
+     rec.manifest['model'].update(id=config['model'],revision=config['revision'],tokenizer_id=config['model'],tokenizer_revision=config['revision'],dtype='MLX affine 4-bit packed weights; training floating arithmetic FP32; validation restored to native BF16/FP32',device='Apple Metal GPU')
+-    rec.manifest['command'] = f'{os.sys.executable} scripts/run_metricx_grpo_v2_rank16_20260924.py --mode {args.mode} --arm {args.arm} --run-dir {args.run_dir} --config {args.config}' + (f' --smoke-run {args.smoke_run}' if args.smoke_run else '')
++    rec.manifest['command'] = f'{os.sys.executable} scripts/run_metricx_grpo_v2_rank16_low_lr_20260924.py --mode {args.mode} --arm {args.arm} --run-dir {args.run_dir} --config {args.config}' + (f' --smoke-run {args.smoke_run}' if args.smoke_run else '')
+     rec.manifest['generation'].update(do_sample=True,temperature=.6,top_p=1,seed=42,max_new_tokens=512,eos_token_ids=[248044,248046],postprocessing='outer whitespace strip for rewards only; raw text and all sampled tokens retained')
+     rec.save()
+     write_json(rec.root/'inputs/objective_math_checks.json',check_math())
+@@ -204,7 +204,7 @@
+                      native_dtypes={k:str(v) for k,v in native_dtypes.items()})
+     write_json(rec.root/'inputs/precision_policy.json',precision)
+     rec.event('precision_verified',native_loss=native_before,packed_tensors_unchanged=precision['packed_integer_tensors_unchanged'])
+-    optimizer = optim.AdamW(learning_rate=5e-6,betas=[.9,.999],eps=1e-8,weight_decay=.01,bias_correction=True)
++    optimizer = optim.AdamW(learning_rate=config['optimizer']['learning_rate'],betas=[.9,.999],eps=1e-8,weight_decay=.01,bias_correction=True)
+     value_grad = nn.value_and_grad(model,policy_loss)
+     destination = root/'adapters'/rec.manifest['run_id']
+     destination.mkdir(exist_ok=False)
+@@ -283,7 +283,7 @@
+             norm_value = float(norm.item())
+             if not math.isfinite(norm_value):
+                 raise ValueError('Nonfinite accumulated gradient')
+-            learning_rate = 5e-6*(1-(step-1)/1003)
++            learning_rate = config['optimizer']['learning_rate']*(1-(step-1)/1003)
+             optimizer.learning_rate = learning_rate
+             optimizer.update(model,accumulated)
+             mx.eval(model.trainable_parameters(),optimizer.state)
+@@ -292,7 +292,7 @@
+             del accumulated,norm
+         metrics = {'step':step,'segment_id':row['segment_id'],'optimizer_updates':updates,'zero_variance_groups':zero_groups,
+             'mean_reward':rewards['mean_reward'],'reward_std':rewards['reward_std'],'loss':loss_value,
+-            'gradient_norm_before_clip':norm_value,'learning_rate':5e-6*(1-(step-1)/1003),
++            'gradient_norm_before_clip':norm_value,'learning_rate':config['optimizer']['learning_rate']*(1-(step-1)/1003),
+             'sampling_seconds':candidates[0]['group_sampling_seconds'],'reward_seconds':rewards['seconds'],
+             'seconds':time.monotonic()-t0,'completion_tokens':sum(len(c['completion_ids']) for c in candidates),
+             'caps':sum(c['stop_reason']=='max_tokens' for c in candidates),'empty':sum(c['empty'] for c in candidates),
+@@ -368,7 +368,7 @@
+     parser.add_argument('--run-dir',type=Path,required=True)
+     parser.add_argument('--arm',choices=('G',),required=True)
+     parser.add_argument('--mode',choices=('smoke','train'),required=True)
+-    parser.add_argument('--config',type=Path,default=Path(__file__).resolve().parents[1]/'configs/grpo_20260922_v5_metricx.json')
++    parser.add_argument('--config',type=Path,default=Path(__file__).resolve().parents[1]/'configs/grpo_strong_v2_rank16_low_lr_20260924.json')
+     parser.add_argument('--smoke-run',type=Path)
+     parser.add_argument('--model-dir',type=Path,default=Path(os.environ.get('LOCAL_MODEL_ROOT',Path.home()/'Models'))/'mlx/Qwen3.5-4B-MLX-4bit')
+     args = parser.parse_args();rec = Recorder(args.run_dir);client = None

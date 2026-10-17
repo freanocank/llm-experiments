@@ -1,0 +1,28 @@
+{
+  "purpose": "A0/B0 DEVELOPMENT PREVIEW; not the final matrix evaluation",
+  "split": "valid",
+  "records": 200,
+  "seed": 42,
+  "max_new_tokens": 512,
+  "decoding": "argmax, no sampling or penalties",
+  "eos_token_ids": [
+    248044,
+    248046
+  ],
+  "cross_sample_cache_reuse": false,
+  "prompt_condition": "direct_translation",
+  "postprocessing": "strip outer whitespace only; preserve raw text and tokens",
+  "arms": [
+    "base",
+    "sft"
+  ],
+  "adapter": "adapters/2026-09-22_sft_01/step-1006",
+  "adapter_sha256": "bf36514a222eae84c577200b33cf654290eb7d696a74e7c259d719ce1d68f694",
+  "train_run_manifest_sha256": "30c97febb407ffc2f49362c9d538a3e1204a12c20aebdd4aba84d74ee5e40fad",
+  "input_sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad",
+  "canonical_valid_sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+  "template_sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+  "metrics_plan": "corpus SacreBLEU zh and chrF2; paired group bootstrap, 2000 resamples, seed 42; all records, no score-based exclusion",
+  "case_plan": "100 preselected source-stratified random IDs plus separately labeled metric-selected improvement/decline examples",
+  "interpretation": "Validation selected the checkpoint; descriptive development evidence, not an unbiased final-test estimate."
+}

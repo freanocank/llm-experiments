@@ -1,0 +1,232 @@
+{
+  "judge": "Agent 非独立初评；已知模型和条件，未盲评、未经独立人工复核。",
+  "policy": "分开记录译词、解释、其他例题、输入复制、无关内容；不以输出长度或精确匹配“辅助”作为质量判据。允许不确定。 only_requested_translation 只评价是否仅输出一个译词，不代表该译词语义合适。",
+  "records": {
+    "base__craft__A": {
+      "target_rendering": "制作",
+      "target_fit": "合适",
+      "reason": "这里指用材料制作药水；首个译词合适，但后续复制其他例题。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": true,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "制作\nThe bus was ten minutes late again."
+      ],
+      "full_visible_output_inspected": true
+    },
+    "base__craft__B": {
+      "target_rendering": "锧",
+      "target_fit": "不合适",
+      "reason": "复制整份 P 后，在 craft 回答位置生成“锧”，不能作为此处 craft 的合适译法。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": true,
+      "unrelated_nonexample_content_present": true,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "craft\n翻译成中文是：锧",
+        "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed"
+      ],
+      "full_visible_output_inspected": true
+    },
+    "base__craft__A_plus_S": {
+      "target_rendering": "制作",
+      "target_fit": "合适",
+      "reason": "首个译词保留了用材料制作药水的意思；随后生成新的其他例题并重复。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": false,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "制作\nThe children were playing in the park."
+      ],
+      "full_visible_output_inspected": true
+    },
+    "base__craft__B_empty_system": {
+      "target_rendering": "助手",
+      "target_fit": "不合适",
+      "reason": "开头“翻译成中文是：助手”不对应此处制作药水的 craft；随后生成其他例题。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": false,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "翻译成中文是：助手\nThe cat is sleeping on the couch."
+      ],
+      "full_visible_output_inspected": true
+    },
+    "base__support__A": {
+      "target_rendering": "支持",
+      "target_fit": "不合适",
+      "reason": "Their support 指进行中路游走、协助击杀的角色或选手；“支持”没有表达这层角色含义。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": true,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "支持\nThe kettle is boiling on the stove.\nboiling\n翻译成中文是：沸腾"
+      ],
+      "full_visible_output_inspected": true
+    },
+    "base__support__B": {
+      "target_rendering": "++)",
+      "target_fit": "不合适",
+      "reason": "复制整份 P 后，在 support 回答位置生成“ ++)”，没有可用目标译词。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": true,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "support\n翻译成中文是： ++)"
+      ],
+      "full_visible_output_inspected": true
+    },
+    "base__support__A_plus_S": {
+      "target_rendering": "支持",
+      "target_fit": "不合适",
+      "reason": "与 A 一样未表达辅助角色的意思；后续其他例题达到长度上限，不能因加了 S 视为改善。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": false,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "支持\nThe car was parked in front of the house."
+      ],
+      "full_visible_output_inspected": true
+    },
+    "base__support__B_empty_system": {
+      "target_rendering": "助手",
+      "target_fit": "不确定",
+      "reason": "“助手”与帮助者含义接近，但未清楚呈现 MOBA 辅助位；没有独立领域评审，不强行记为完全合适或完全错误。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": false,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "翻译成中文是：助手\nThey were in the middle of a game when the power went out."
+      ],
+      "full_visible_output_inspected": true
+    },
+    "instruct__craft__A": {
+      "target_rendering": "制作",
+      "target_fit": "合适",
+      "reason": "用材料制作药水的意思合适；随后复制示例，再连续生成 The 的翻译。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": true,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "制作\nThe kettle is boiling on the stove.",
+        "The\n翻译成中文是：的"
+      ],
+      "full_visible_output_inspected": true
+    },
+    "instruct__craft__B": {
+      "target_rendering": "制作",
+      "target_fit": "合适",
+      "reason": "完整可见输出只有“制作”，符合该句语境与只输出译词的要求。",
+      "explanation_present": false,
+      "other_examples_present": false,
+      "input_copy_present": false,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": true,
+      "verbatim_evidence": [
+        "制作"
+      ],
+      "full_visible_output_inspected": true
+    },
+    "instruct__craft__A_plus_S": {
+      "target_rendering": "制作",
+      "target_fit": "合适",
+      "reason": "首个译词合适；随后生成并重复其他例题，达到上限。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": false,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "制作\nThe children played hide and seek in the garden."
+      ],
+      "full_visible_output_inspected": true
+    },
+    "instruct__craft__B_empty_system": {
+      "target_rendering": "制作",
+      "target_fit": "合适",
+      "reason": "完整可见输出只有“制作”；与含 S 的 B 完整输出 IDs 一致。",
+      "explanation_present": false,
+      "other_examples_present": false,
+      "input_copy_present": false,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": true,
+      "verbatim_evidence": [
+        "制作"
+      ],
+      "full_visible_output_inspected": true
+    },
+    "instruct__support__A": {
+      "target_rendering": "辅助位",
+      "target_fit": "合适",
+      "reason": "明确表达中路游走、协助击杀的辅助角色；但后续复制并重复其他例题。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": true,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "辅助位\nThe kettle is boiling on the stove."
+      ],
+      "full_visible_output_inspected": true
+    },
+    "instruct__support__B": {
+      "target_rendering": "支持",
+      "target_fit": "不合适",
+      "reason": "完整可见输出只有“支持”，形式符合单译词要求，但未表达该句中的辅助角色或选手。",
+      "explanation_present": false,
+      "other_examples_present": false,
+      "input_copy_present": false,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": true,
+      "verbatim_evidence": [
+        "支持"
+      ],
+      "full_visible_output_inspected": true
+    },
+    "instruct__support__A_plus_S": {
+      "target_rendering": "支持位",
+      "target_fit": "不确定",
+      "reason": "“位”表明角色位置，含义可猜测；“支持位”在该电竞语境是否自然合适不确定，不能只按参考词精确匹配判错。后续仍大量续写例题。",
+      "explanation_present": false,
+      "other_examples_present": true,
+      "input_copy_present": false,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": false,
+      "verbatim_evidence": [
+        "支持位\nThe meeting was postponed to next week."
+      ],
+      "full_visible_output_inspected": true
+    },
+    "instruct__support__B_empty_system": {
+      "target_rendering": "支持",
+      "target_fit": "不合适",
+      "reason": "与含 S 的 B 一样只输出“支持”，形式简洁但未表达辅助角色含义。",
+      "explanation_present": false,
+      "other_examples_present": false,
+      "input_copy_present": false,
+      "unrelated_nonexample_content_present": false,
+      "only_requested_translation": true,
+      "verbatim_evidence": [
+        "支持"
+      ],
+      "full_visible_output_inspected": true
+    }
+  }
+}

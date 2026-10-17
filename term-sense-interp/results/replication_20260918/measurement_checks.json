@@ -1,0 +1,74 @@
+{
+  "label_coverage": 242,
+  "join_coverage": 840,
+  "variants": {
+    "qwen7b_base_plain": {
+      "observations": 140,
+      "patches": 48,
+      "checked_vectors": 140,
+      "all_vectors_finite_bfloat16": true,
+      "max_lens_error": 0.0625,
+      "max_teacher_forced_first_logit_error": 0.125,
+      "generation_and_patch_alignment": true,
+      "topk_argmax_order_differs_due_to_tied_scores": [],
+      "errors": []
+    },
+    "qwen7b_instruct_plain": {
+      "observations": 140,
+      "patches": 48,
+      "checked_vectors": 140,
+      "all_vectors_finite_bfloat16": true,
+      "max_lens_error": 0.0625,
+      "max_teacher_forced_first_logit_error": 0.375,
+      "generation_and_patch_alignment": true,
+      "topk_argmax_order_differs_due_to_tied_scores": [
+        "peel__game_s1_everyday"
+      ],
+      "errors": []
+    },
+    "qwen7b_instruct_chat": {
+      "observations": 140,
+      "patches": 48,
+      "checked_vectors": 140,
+      "all_vectors_finite_bfloat16": true,
+      "max_lens_error": 0.0625,
+      "max_teacher_forced_first_logit_error": 0.4375,
+      "generation_and_patch_alignment": true,
+      "topk_argmax_order_differs_due_to_tied_scores": [
+        "ward__game_s2_balanced"
+      ],
+      "errors": []
+    },
+    "yi9b_base_plain": {
+      "observations": 140,
+      "patches": 48,
+      "checked_vectors": 140,
+      "all_vectors_finite_bfloat16": true,
+      "max_lens_error": 0.0625,
+      "max_teacher_forced_first_logit_error": 0.125,
+      "generation_and_patch_alignment": true,
+      "topk_argmax_order_differs_due_to_tied_scores": [
+        "camp__game_s2_everyday",
+        "support__patch_cross_game_s1_2"
+      ],
+      "errors": []
+    },
+    "qwen14b_base_plain": {
+      "observations": 140,
+      "patches": 48,
+      "checked_vectors": 140,
+      "all_vectors_finite_bfloat16": true,
+      "max_lens_error": 0.0625,
+      "max_teacher_forced_first_logit_error": 0.125,
+      "generation_and_patch_alignment": true,
+      "topk_argmax_order_differs_due_to_tied_scores": [
+        "root__game_s1_balanced"
+      ],
+      "errors": []
+    }
+  },
+  "qwen_base_instruct_plain_same_input_tokens": true,
+  "instruct_plain_chat_same_task_body": true,
+  "labels_sha256": "7c1f344536f19794dd81db6c4ff6307609eb8e2e972796ee637e6448a2b67100",
+  "passed": true
+}

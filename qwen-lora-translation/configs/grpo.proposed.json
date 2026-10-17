@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "status": "DESIGN_RECORDED_RUNTIME_AND_RUN_SETTINGS_NOT_FROZEN",
+  "execution": "NOT_RUN",
+  "executable": false,
+  "matrix_config": "configs/comparison_arms.json",
+  "design_document": "docs/07-实验矩阵与GRPO方案.md",
+  "method_sources": {
+    "translation_adaptation": {
+      "title": "Diversity-Aware Literary Machine Translation with Multi-Reward Policy Optimization",
+      "authors": [
+        "Zeynep Yirmibeşoğlu Balal",
+        "Tunga Güngör"
+      ],
+      "venue": "EAMT 2026, Volume 1, pages 231-244",
+      "paper_url": "https://aclanthology.org/2026.eamt-1.17/",
+      "pdf_url": "https://aclanthology.org/2026.eamt-1.17.pdf",
+      "code_url": "https://github.com/zeynepyirmibes/mt_multi_objective_optimization_unsloth",
+      "borrowed": "SFT followed by translation GRPO with quality, overlap, diversity and length rewards; fixed-other-weight diversity ablation.",
+      "replication_claim": "TASK_ADAPTATION_NOT_FULL_REPLICATION"
+    },
+    "algorithm_origin": {
+      "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      "paper_url": "https://arxiv.org/abs/2402.03300",
+      "distinction": "GRPO is a general policy optimization algorithm; COMET and BLEU are task-specific reward choices."
+    },
+    "our_extensions": [
+      "English-to-Chinese game corpus",
+      "Qwen3.5-4B MLX 4-bit target",
+      "Direct GRPO without project SFT",
+      "Shared project assets at inference",
+      "DeepSeek API comparison"
+    ]
+  },
+  "data": {
+    "source_config": "configs/experiment.json",
+    "synthetic_allowed": false,
+    "stage_split_policy": "Frozen disjoint SFT/GRPO groups; all GRPO branches use the same 1003 training IDs.",
+    "train_id_manifest": "data/splits/ek2-real-v0.1/train_grpo.ids.jsonl",
+    "valid_id_manifest": "data/splits/ek2-real-v0.1/valid.ids.jsonl",
+    "same_grpo_train_ids_for_all_branches": true,
+    "test_used_for_reward_or_selection": false,
+    "training_input_condition": "direct_translation",
+    "project_assets_in_prompt": false,
+    "train_export": "data/prepared/ek2-real-v0.1/training/grpo/train.jsonl",
+    "valid_export": "data/prepared/ek2-real-v0.1/training/grpo/valid.jsonl",
+    "export_contract": "Reference stored separately from source-only prompt; runner integration remains pending."
+  },
+  "branches": [
+    {
+      "id": "post_sft_d0",
+      "matrix_arm": "grpo_no_diversity",
+      "initialization_arm": "lora",
+      "diversity_weight": 0.0,
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "post_sft_d02",
+      "matrix_arm": "grpo_diversity",
+      "initialization_arm": "lora",
+      "diversity_weight": 0.2,
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "direct_d0",
+      "matrix_arm": "grpo_direct",
+      "initialization_arm": "base",
+      "diversity_weight": 0.0,
+      "execution": "NOT_RUN"
+    }
+  ],
+  "initialization_policy": {
+    "post_sft": "Independently copy the same validation-selected SFT adapter for the full-reward and zero-diversity branches; reset optimizer state. Never resume one branch into another.",
+    "direct": "Fresh LoRA initialization on the same original quantized checkpoint, matching the SFT/GRPO adapter module layout.",
+    "merge_or_requantize_base_between_arms": false,
+    "same_grpo_budget_and_settings": true,
+    "total_cost_caveat": "SFT+GRPO includes additional SFT compute and data exposure; it is not total-compute-matched to direct GRPO."
+  },
+  "reward": {
+    "formula": "0.4 * comet_clipped + 0.3 * sentence_bleu_div100 + lambda * diversity + 0.1 * length_penalty",
+    "fixed_weights": {
+      "comet": 0.4,
+      "bleu": 0.3,
+      "length_penalty": 0.1
+    },
+    "redistribute_disabled_diversity_weight": false,
+    "aggregation_proposal": "Weighted sum first, then group-relative normalization; implementation and epsilon must be frozen explicitly.",
+    "comet": {
+      "model_config": "configs/evaluation.json",
+      "training_clip": [
+        0.0,
+        1.0
+      ],
+      "apply_training_clip_to_final_evaluation": false
+    },
+    "bleu": {
+      "library": "sacrebleu",
+      "tokenize": "zh",
+      "reward_aggregation": "sentence",
+      "scale_divisor": 100.0,
+      "frozen_version": null,
+      "smooth_method": null,
+      "effective_order": null
+    },
+    "diversity": {
+      "method_proposal": "one_minus_pairwise_self_bleu",
+      "definition": "For each valid candidate, one minus mean sentence BLEU / 100 against other valid candidates of the same source; keep duplicate completions as separate candidates.",
+      "fewer_than_two_valid_candidates": 0.0,
+      "protected_syntax_preprocessing_version": null
+    },
+    "length": {
+      "formula": "max(-abs(log(generated_length / reference_length)), -2)",
+      "unit_proposal": "visible_target_characters",
+      "protected_syntax_preprocessing_version": null,
+      "empty_output_handled_before_log": true,
+      "zero_visible_reference_policy": "Exclude during data audit and record reason."
+    },
+    "format_gate": {
+      "status": "NOT_IMPLEMENTED",
+      "conditions": [
+        "empty_output",
+        "verified_protected_format_failure"
+      ],
+      "fixed_reward_proposal": -1.0,
+      "semantic_error_detection_claimed": false
+    },
+    "term_or_style_reward": false,
+    "frontier_judge_reward": false,
+    "full_reward_weights": {
+      "comet": 0.4,
+      "bleu": 0.3,
+      "diversity": 0.2,
+      "length_penalty": 0.1
+    },
+    "weight_policy": "USER_SELECTED_PAPER_TABLE_1_WEIGHTS; NO_WEIGHT_SEARCH",
+    "ablation": "C and F zero only the diversity contribution, equivalent to the paper dummy-reward ablation; other weights remain fixed.",
+    "weight_source": "https://aclanthology.org/2026.eamt-1.17.pdf#page=5"
+  },
+  "pilot": {
+    "source_split": "train_only",
+    "source_count_range_proposed": [
+      50,
+      100
+    ],
+    "candidates_per_source_proposed": 4,
+    "purpose": "Implementation and feasibility checks only: inspect component scales and candidate rankings; do not search or retune the user-selected paper weights.",
+    "execution": "NOT_RUN"
+  },
+  "sampling": {
+    "group_size_proposed": 4,
+    "temperature_proposed": 0.6,
+    "frozen_group_size": null,
+    "frozen_temperature": null,
+    "max_completion_tokens": null,
+    "note": "Training rollouts require sampling; do not inherit the greedy final-evaluation generation profile."
+  },
+  "optimization": {
+    "backend": null,
+    "backend_version": null,
+    "loss_type": null,
+    "learning_rate": null,
+    "optimizer_steps": null,
+    "seed_proposed": 42,
+    "clip_epsilon": null,
+    "kl_beta": null,
+    "kl_reference_policy": null,
+    "group_normalization_epsilon": null,
+    "zero_reward_variance_policy_proposal": "Zero advantages and log the group; do not divide by zero."
+  },
+  "selection": {
+    "split": "valid_only",
+    "checkpoint_rule": null,
+    "rule_status": "Checkpoint selection only; declare the validation rule before formal training. Reward weights are fixed from the paper and are not selected on validation.",
+    "retain_zero_diversity_arm": true,
+    "retain_and_report_nonzero_arm_even_if_worse_than_zero": true,
+    "fixed_diversity_weight": 0.2,
+    "weight_search": false
+  },
+  "runtime": {
+    "mlx_grpo_compatibility": "NOT_VERIFIED",
+    "runner": "NOT_IMPLEMENTED",
+    "paper_code_backend": "NVIDIA/Unsloth/vLLM",
+    "backend_change_policy": "If checkpoint format, quantization or backend must change, declare a new matched baseline before attributing differences to GRPO."
+  }
+}

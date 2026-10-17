@@ -1,0 +1,30 @@
+{
+  "checked_utc": "2026-09-21T10:55:27.929296+00:00",
+  "status": "PASS",
+  "scope": "Scaffold syntax, links, example schema, prompt substitution and local file inventory only; no model inference/training/evaluation. This snapshot predates the later synthetic-data addition; its dedicated checks are under data/synthetic/v0.1/qa/.",
+  "checks": {
+    "json_documents": 7,
+    "jsonl_example_records": 4,
+    "yaml_documents": 1,
+    "python_syntax_files": 1,
+    "internal_markdown_links": 138,
+    "dataset_examples": "JSON_SCHEMA_PASS",
+    "placeholder_preservation_in_prompt": "PASS",
+    "train_inference_thinking_config_declarations": "MATCH_RUNTIME_NOT_TESTED",
+    "remote_and_local_weight_file_sizes": "MATCH",
+    "local_safetensors_header_and_index": "PASS",
+    "workspace_maintenance_tests": "6/6 PASS"
+  },
+  "weight_sha256_verification": "NOT_RUN",
+  "model_runtime_smoke": "NOT_RUN",
+  "repository_check_baseline": {
+    "status": "FAIL",
+    "existing_error": "Extra visible root entry; move shared maintenance into .project/: translation_norm_intervention.zip"
+  },
+  "repository_check_after": {
+    "status": "FAIL_PREEXISTING_ONLY",
+    "new_errors": 0,
+    "frozen_files_checked": 719,
+    "error": "Extra visible root entry; move shared maintenance into .project/: translation_norm_intervention.zip"
+  }
+}

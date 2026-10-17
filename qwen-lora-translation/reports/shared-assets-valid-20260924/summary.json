@@ -1,0 +1,1240 @@
+{
+  "scope": "EXPLORATORY_SAME_200_DEVELOPMENT_VALIDATION_NOT_FINAL_TEST",
+  "protocol": {
+    "version": "2026-09-24-development-matrix-completion-v1",
+    "status": "PROTOCOL_FROZEN_BEFORE_FINAL_TEST_ACCESS",
+    "scope": "EXPLORATORY_DEVELOPMENT_VALIDATION_NOT_FINAL_TEST",
+    "training_queue": null,
+    "training_analysis": null,
+    "training_runs": {
+      "B": "runs/2026-09-22_sft_01",
+      "C": "runs/2026-09-22_metricx_grpo_c_01",
+      "D": "runs/2026-09-22_metricx_grpo_d_01",
+      "F": "runs/2026-09-22_metricx_grpo_f_01"
+    },
+    "systems": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "conditions": [
+      0,
+      1
+    ],
+    "splits": {
+      "valid": 200
+    },
+    "dataset": "data/prepared/ek2-real-v0.1",
+    "dataset_manifest_sha256": "398a91b7372d9c0b505b8e2dd88b4df87e31463c73c913361202e8d0cd20999b",
+    "base_model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+    "base_prompt": "data/prepared/ek2-real-v0.1/prompt.json",
+    "shared_prompt": "prompts/translation_shared_v1.json",
+    "shared_prompt_sha256": "76c144f2a7997fc1eb54f7a8747fada1d239b2272530eaf7b1d1337de9a6bbb0",
+    "shared_asset_manifest": "resources/shared-project-assets-20260922/manifest.json",
+    "shared_asset_manifest_sha256": "d2acfa2adab6df591d26e533e7770170308500ec472a83690154d66df332c59b",
+    "selection": {
+      "B": "original first-epoch adapter, unchanged by later ablations",
+      "C_D_F": "highest validation COMET among250,500,750,1003; exact tie earliest; reuse same selected adapter for both conditions",
+      "freeze_before_test_access": true,
+      "test_guided_training_or_selection": false
+    },
+    "local_generation": {
+      "precision": "native mixed BF16/FP32, packed4-bit base unchanged",
+      "MLX_ENABLE_TF32": "1",
+      "seed": 42,
+      "algorithm": "same run_valid_comparison.generate, greedy argmax",
+      "max_completion_tokens": 512,
+      "max_total_tokens": 4096,
+      "eos_token_ids": [
+        248044,
+        248046
+      ],
+      "cross_sample_cache_reuse": false,
+      "replicates": 1,
+      "postprocessing": "strip outer whitespace only; retain original text and token IDs",
+      "max_gpu_workers": 1
+    },
+    "api": {
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "model": "deepseek-flash",
+      "alias_is_moving": true,
+      "temperature": 0,
+      "top_p": 1,
+      "max_tokens": 512,
+      "thinking": {
+        "type": "disabled"
+      },
+      "presence_penalty": 0,
+      "frequency_penalty": 0,
+      "stream": false,
+      "max_parallel_requests": 2,
+      "max_attempts": 3,
+      "timeout_seconds": 60,
+      "repeats": 1,
+      "best_of_n": false,
+      "budget_usd": 5.0,
+      "billing": "reserve peak-price conservative input bytes+256 and512 output tokens for every attempt, including uncertain retries; retain successful usage and pricing estimates separately from actual billed cost",
+      "prices_peak_per_million_usd": {
+        "input_cache_miss": 0.3,
+        "input_cache_hit": 0.006,
+        "output": 1.2
+      },
+      "price_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "price_checked_utc": "2026-09-23T16:35:12.297223+00:00",
+      "reference_translations_sent": false,
+      "repeat_purpose": "One contemporaneous E0/E1 pair on the same 200 development rows; original E0 and ten repeats remain separate, never best-of-n."
+    },
+    "metrics": {
+      "COMET": "wmt22-comet-da raw un-clipped float32 MPS scores",
+      "comet_sha256": "e213091cde220f97b89f8bdfa750c458cfea741ad62affb455b59900210ff2af",
+      "comet_overlength": "Stop if any full source/reference/hypothesis exceeds validated scoring capacity. No truncation, omitted scores or invented penalty.",
+      "BLEU": "sacrebleu2.6.0 corpus BLEU tokenize=zh smooth=exp effective_order=false",
+      "chrF": "sacrebleu2.6.0 char_order6 word_order0 beta2",
+      "empty_or_API_failure": "Retain failure record, stop complete-matrix analysis until resolved in a versioned attempt.",
+      "format": "CK3 rule risk flags only, not engine-verified error rate",
+      "terminology": "source term/target variant surface-cooccurrence diagnostics, not correctness or contextual accuracy"
+    },
+    "bootstrap": {
+      "unit": "leakage_group_id",
+      "resamples": 2000,
+      "seed": 42,
+      "same_draws_all_cells": true,
+      "interval": "95% percentile",
+      "multiplicity_adjustment": false,
+      "interpretation": "single training seed, paired corpus sampling uncertainty only"
+    },
+    "contrasts": [
+      {
+        "id": "project_sft",
+        "left_cell": "A0",
+        "right_cell": "B0",
+        "delta": "B0_minus_A0",
+        "purpose": "Effect of project SFT on held-out same-project translations.",
+        "classification": "primary"
+      },
+      {
+        "id": "additional_grpo",
+        "left_cell": "B0",
+        "right_cell": "C0",
+        "delta": "C0_minus_B0",
+        "purpose": "Effect of adding GRPO; not a comparison against equal-budget continued SFT.",
+        "classification": "secondary"
+      },
+      {
+        "id": "direct_grpo",
+        "left_cell": "A0",
+        "right_cell": "F0",
+        "delta": "F0_minus_A0",
+        "purpose": "Effect of GRPO without project SFT.",
+        "classification": "secondary"
+      },
+      {
+        "id": "sft_initialization",
+        "left_cell": "F0",
+        "right_cell": "C0",
+        "delta": "C0_minus_F0",
+        "purpose": "Effect of prior project SFT at the same GRPO budget; total training cost and exposure differ.",
+        "classification": "secondary"
+      },
+      {
+        "id": "diversity_reward",
+        "left_cell": "C0",
+        "right_cell": "D0",
+        "delta": "D0_minus_C0",
+        "purpose": "Effect of nonzero diversity reward with all other reward coefficients and training settings held fixed.",
+        "classification": "secondary"
+      },
+      {
+        "id": "shared_assets_A",
+        "left_cell": "A0",
+        "right_cell": "A1",
+        "delta": "A1_minus_A0",
+        "purpose": "Effect of the same frozen project assets at inference.",
+        "classification": "secondary"
+      },
+      {
+        "id": "shared_assets_B",
+        "left_cell": "B0",
+        "right_cell": "B1",
+        "delta": "B1_minus_B0",
+        "purpose": "Effect of the same frozen project assets at inference.",
+        "classification": "secondary"
+      },
+      {
+        "id": "shared_assets_C",
+        "left_cell": "C0",
+        "right_cell": "C1",
+        "delta": "C1_minus_C0",
+        "purpose": "Effect of the same frozen project assets at inference.",
+        "classification": "secondary"
+      },
+      {
+        "id": "shared_assets_D",
+        "left_cell": "D0",
+        "right_cell": "D1",
+        "delta": "D1_minus_D0",
+        "purpose": "Effect of the same frozen project assets at inference.",
+        "classification": "secondary"
+      },
+      {
+        "id": "shared_assets_E",
+        "left_cell": "E0",
+        "right_cell": "E1",
+        "delta": "E1_minus_E0",
+        "purpose": "Effect of the same frozen project assets at inference.",
+        "classification": "secondary"
+      },
+      {
+        "id": "shared_assets_F",
+        "left_cell": "F0",
+        "right_cell": "F1",
+        "delta": "F1_minus_F0",
+        "purpose": "Effect of the same frozen project assets at inference.",
+        "classification": "secondary"
+      },
+      {
+        "id": "frontier_B0",
+        "left_cell": "B0",
+        "right_cell": "E0",
+        "delta": "E0_minus_B0",
+        "purpose": "External quality and cost comparison under the same asset condition.",
+        "classification": "descriptive_external"
+      },
+      {
+        "id": "frontier_C0",
+        "left_cell": "C0",
+        "right_cell": "E0",
+        "delta": "E0_minus_C0",
+        "purpose": "External quality and cost comparison under the same asset condition.",
+        "classification": "descriptive_external"
+      },
+      {
+        "id": "frontier_D0",
+        "left_cell": "D0",
+        "right_cell": "E0",
+        "delta": "E0_minus_D0",
+        "purpose": "External quality and cost comparison under the same asset condition.",
+        "classification": "descriptive_external"
+      },
+      {
+        "id": "frontier_F0",
+        "left_cell": "F0",
+        "right_cell": "E0",
+        "delta": "E0_minus_F0",
+        "purpose": "External quality and cost comparison under the same asset condition.",
+        "classification": "descriptive_external"
+      },
+      {
+        "id": "frontier_B1",
+        "left_cell": "B1",
+        "right_cell": "E1",
+        "delta": "E1_minus_B1",
+        "purpose": "External quality and cost comparison under the same asset condition.",
+        "classification": "descriptive_external"
+      },
+      {
+        "id": "frontier_C1",
+        "left_cell": "C1",
+        "right_cell": "E1",
+        "delta": "E1_minus_C1",
+        "purpose": "External quality and cost comparison under the same asset condition.",
+        "classification": "descriptive_external"
+      },
+      {
+        "id": "frontier_D1",
+        "left_cell": "D1",
+        "right_cell": "E1",
+        "delta": "E1_minus_D1",
+        "purpose": "External quality and cost comparison under the same asset condition.",
+        "classification": "descriptive_external"
+      },
+      {
+        "id": "frontier_F1",
+        "left_cell": "F1",
+        "right_cell": "E1",
+        "delta": "E1_minus_F1",
+        "purpose": "External quality and cost comparison under the same asset condition.",
+        "classification": "descriptive_external"
+      }
+    ],
+    "human_review": {
+      "preselected_rows": {
+        "valid": 100
+      },
+      "selection": "module x source word-count bucket, proportional largest-remainder allocation, seed42, before model generation and scores",
+      "blind_panels": "same sampled sources under both conditions, 6 translations randomly assigned letters per panel; separate assignment key; no metric/model identity in blind CSV",
+      "columns": [
+        "source",
+        "reference",
+        "candidate1",
+        "candidate2",
+        "candidate3",
+        "candidate4",
+        "candidate5",
+        "candidate6",
+        "preferred_candidates",
+        "my_notes"
+      ],
+      "reference_policy": "project reference retained as evidence, valid alternative translations accepted; reference is not certified gold",
+      "completed_human_reviews": 0
+    },
+    "case_selection": {
+      "random": "preselected source-only sample above",
+      "metric_selected": "up to10 largest positive and10 largest negative COMET deltas per declared contrast and split, labeled exploratory; never substitute them for full-set results"
+    },
+    "limitations": [
+      "Development set repeatedly inspected; no final-test claim.",
+      "C/D/F use the archived MetricX adaptation of the GRPO reward, not the original COMET reward.",
+      "Shared assets comprise 17 training-derived terms and 3 style rules, not an official project-approved glossary.",
+      "Adding assets jointly changes glossary and style; this does not isolate their separate effects.",
+      "Single local training seed; group-bootstrap intervals unadjusted for repeated development exploration.",
+      "DeepSeek moving alias and one fresh response per cell; archived ten E0 repeats are separate.",
+      "No isolated energy/speed comparison.",
+      "Final test/challenge remain unused in this job."
+    ],
+    "supersedes": "Development execution mapping only; does not overwrite historical protocols or final evaluation.",
+    "single_changed_inference_variable": "Append the same frozen project asset suffix to the system message; same source, context, generation parameters and per-arm adapter."
+  },
+  "run": "runs/2026-09-24_shared_assets_valid_01",
+  "splits": {
+    "valid": {
+      "records": 200,
+      "groups": 21,
+      "aggregate_metrics": {
+        "COMET": {
+          "A0": 0.8167802879214286,
+          "A1": 0.8258908659219741,
+          "B0": 0.8294137664139271,
+          "B1": 0.8298747545480728,
+          "C0": 0.8315920814871788,
+          "C1": 0.831977473795414,
+          "D0": 0.8336532330513,
+          "D1": 0.8336480577290059,
+          "E0": 0.8471152789890766,
+          "E1": 0.8436897452175617,
+          "F0": 0.8305260615050792,
+          "F1": 0.8307753069698811
+        },
+        "BLEU": {
+          "A0": 37.00481644594096,
+          "A1": 37.57417261856031,
+          "B0": 41.666115255369554,
+          "B1": 42.563104617001194,
+          "C0": 43.128302355391945,
+          "C1": 43.69099151559129,
+          "D0": 43.76302562745736,
+          "D1": 43.974017510901966,
+          "E0": 45.99243212102233,
+          "E1": 47.367750752274766,
+          "F0": 42.61542038608509,
+          "F1": 43.12419914083531
+        },
+        "chrF": {
+          "A0": 47.93549191556446,
+          "A1": 47.17673893806569,
+          "B0": 52.41026872985801,
+          "B1": 53.278490903063854,
+          "C0": 52.761435172565186,
+          "C1": 53.0999097117334,
+          "D0": 53.82891313297852,
+          "D1": 53.975145532289645,
+          "E0": 54.66194087544694,
+          "E1": 56.08765649009981,
+          "F0": 53.24699501223249,
+          "F1": 52.90891396205114
+        }
+      },
+      "contrasts": {
+        "project_sft": {
+          "definition": {
+            "id": "project_sft",
+            "left_cell": "A0",
+            "right_cell": "B0",
+            "delta": "B0_minus_A0",
+            "purpose": "Effect of project SFT on held-out same-project translations.",
+            "classification": "primary"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.012633478492498407,
+              "paired_group_bootstrap_95_percent": [
+                0.0024826901093104926,
+                0.023579742954578313
+              ]
+            },
+            "BLEU": {
+              "delta": 4.661298809428594,
+              "paired_group_bootstrap_95_percent": [
+                1.9555736470041454,
+                7.5103867081105165
+              ]
+            },
+            "chrF": {
+              "delta": 4.4747768142935485,
+              "paired_group_bootstrap_95_percent": [
+                1.8989169477530736,
+                7.032820438239756
+              ]
+            }
+          }
+        },
+        "additional_grpo": {
+          "definition": {
+            "id": "additional_grpo",
+            "left_cell": "B0",
+            "right_cell": "C0",
+            "delta": "C0_minus_B0",
+            "purpose": "Effect of adding GRPO; not a comparison against equal-budget continued SFT.",
+            "classification": "secondary"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.0021783150732517242,
+              "paired_group_bootstrap_95_percent": [
+                -0.003764743436918197,
+                0.007959020854324463
+              ]
+            },
+            "BLEU": {
+              "delta": 1.4621871000223905,
+              "paired_group_bootstrap_95_percent": [
+                -0.05314194685141514,
+                2.5349046731887355
+              ]
+            },
+            "chrF": {
+              "delta": 0.351166442707175,
+              "paired_group_bootstrap_95_percent": [
+                -1.237097209890289,
+                1.52592326200055
+              ]
+            }
+          }
+        },
+        "direct_grpo": {
+          "definition": {
+            "id": "direct_grpo",
+            "left_cell": "A0",
+            "right_cell": "F0",
+            "delta": "F0_minus_A0",
+            "purpose": "Effect of GRPO without project SFT.",
+            "classification": "secondary"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.013745773583650589,
+              "paired_group_bootstrap_95_percent": [
+                0.00558010900988668,
+                0.02335082687050675
+              ]
+            },
+            "BLEU": {
+              "delta": 5.610603940144131,
+              "paired_group_bootstrap_95_percent": [
+                2.7596781932996324,
+                8.638745596434042
+              ]
+            },
+            "chrF": {
+              "delta": 5.311503096668027,
+              "paired_group_bootstrap_95_percent": [
+                2.6140301019617596,
+                8.199997143156768
+              ]
+            }
+          }
+        },
+        "sft_initialization": {
+          "definition": {
+            "id": "sft_initialization",
+            "left_cell": "F0",
+            "right_cell": "C0",
+            "delta": "C0_minus_F0",
+            "purpose": "Effect of prior project SFT at the same GRPO budget; total training cost and exposure differ.",
+            "classification": "secondary"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.001066019982099542,
+              "paired_group_bootstrap_95_percent": [
+                -0.0063979537917473435,
+                0.00803149879905235
+              ]
+            },
+            "BLEU": {
+              "delta": 0.5128819693068536,
+              "paired_group_bootstrap_95_percent": [
+                -0.5006433556412833,
+                1.5781610098787284
+              ]
+            },
+            "chrF": {
+              "delta": -0.4855598396673031,
+              "paired_group_bootstrap_95_percent": [
+                -1.7740453277327373,
+                0.5988897896358649
+              ]
+            }
+          }
+        },
+        "diversity_reward": {
+          "definition": {
+            "id": "diversity_reward",
+            "left_cell": "C0",
+            "right_cell": "D0",
+            "delta": "D0_minus_C0",
+            "purpose": "Effect of nonzero diversity reward with all other reward coefficients and training settings held fixed.",
+            "classification": "secondary"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.002061151564121233,
+              "paired_group_bootstrap_95_percent": [
+                -0.004273566824768871,
+                0.007810963483449322
+              ]
+            },
+            "BLEU": {
+              "delta": 0.6347232720654148,
+              "paired_group_bootstrap_95_percent": [
+                -0.08498304451027108,
+                1.7846252404215142
+              ]
+            },
+            "chrF": {
+              "delta": 1.0674779604133349,
+              "paired_group_bootstrap_95_percent": [
+                0.11031638147971137,
+                2.4673717216751863
+              ]
+            }
+          }
+        },
+        "shared_assets_A": {
+          "definition": {
+            "id": "shared_assets_A",
+            "left_cell": "A0",
+            "right_cell": "A1",
+            "delta": "A1_minus_A0",
+            "purpose": "Effect of the same frozen project assets at inference.",
+            "classification": "secondary"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.009110578000545488,
+              "paired_group_bootstrap_95_percent": [
+                0.0013343795348341597,
+                0.01900574405645503
+              ]
+            },
+            "BLEU": {
+              "delta": 0.5693561726193508,
+              "paired_group_bootstrap_95_percent": [
+                -0.8953382771419228,
+                1.8869702242979476
+              ]
+            },
+            "chrF": {
+              "delta": -0.7587529774987729,
+              "paired_group_bootstrap_95_percent": [
+                -2.976368504582231,
+                1.1102182961314673
+              ]
+            }
+          }
+        },
+        "shared_assets_B": {
+          "definition": {
+            "id": "shared_assets_B",
+            "left_cell": "B0",
+            "right_cell": "B1",
+            "delta": "B1_minus_B0",
+            "purpose": "Effect of the same frozen project assets at inference.",
+            "classification": "secondary"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.0004609881341457456,
+              "paired_group_bootstrap_95_percent": [
+                -0.0044702447043622005,
+                0.005378472337149784
+              ]
+            },
+            "BLEU": {
+              "delta": 0.8969893616316398,
+              "paired_group_bootstrap_95_percent": [
+                -0.15559696186012334,
+                2.285096977148218
+              ]
+            },
+            "chrF": {
+              "delta": 0.8682221732058437,
+              "paired_group_bootstrap_95_percent": [
+                -0.029349300800218532,
+                1.8541550702321108
+              ]
+            }
+          }
+        },
+        "shared_assets_C": {
+          "definition": {
+            "id": "shared_assets_C",
+            "left_cell": "C0",
+            "right_cell": "C1",
+            "delta": "C1_minus_C0",
+            "purpose": "Effect of the same frozen project assets at inference.",
+            "classification": "secondary"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.00038539230823519954,
+              "paired_group_bootstrap_95_percent": [
+                -0.004888270069026634,
+                0.005633968383073833
+              ]
+            },
+            "BLEU": {
+              "delta": 0.5626891601993478,
+              "paired_group_bootstrap_95_percent": [
+                -0.31826255295943023,
+                1.4911391047068376
+              ]
+            },
+            "chrF": {
+              "delta": 0.33847453916821735,
+              "paired_group_bootstrap_95_percent": [
+                -0.4801519847447816,
+                1.050522331777953
+              ]
+            }
+          }
+        },
+        "shared_assets_D": {
+          "definition": {
+            "id": "shared_assets_D",
+            "left_cell": "D0",
+            "right_cell": "D1",
+            "delta": "D1_minus_D0",
+            "purpose": "Effect of the same frozen project assets at inference.",
+            "classification": "secondary"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": -5.175322294159734e-06,
+              "paired_group_bootstrap_95_percent": [
+                -0.004665074004193401,
+                0.00525107743869238
+              ]
+            },
+            "BLEU": {
+              "delta": 0.2109918834446063,
+              "paired_group_bootstrap_95_percent": [
+                -0.6400528711027634,
+                1.006421310385809
+              ]
+            },
+            "chrF": {
+              "delta": 0.14623239931112408,
+              "paired_group_bootstrap_95_percent": [
+                -0.582340997099082,
+                0.8230600353446794
+              ]
+            }
+          }
+        },
+        "shared_assets_E": {
+          "definition": {
+            "id": "shared_assets_E",
+            "left_cell": "E0",
+            "right_cell": "E1",
+            "delta": "E1_minus_E0",
+            "purpose": "Effect of the same frozen project assets at inference.",
+            "classification": "secondary"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": -0.003425533771514888,
+              "paired_group_bootstrap_95_percent": [
+                -0.01243450249430512,
+                0.0032983627103692747
+              ]
+            },
+            "BLEU": {
+              "delta": 1.3753186312524335,
+              "paired_group_bootstrap_95_percent": [
+                0.08466775841761258,
+                2.475461729812471
+              ]
+            },
+            "chrF": {
+              "delta": 1.4257156146528729,
+              "paired_group_bootstrap_95_percent": [
+                0.07101318942098604,
+                3.303552628389131
+              ]
+            }
+          }
+        },
+        "shared_assets_F": {
+          "definition": {
+            "id": "shared_assets_F",
+            "left_cell": "F0",
+            "right_cell": "F1",
+            "delta": "F1_minus_F0",
+            "purpose": "Effect of the same frozen project assets at inference.",
+            "classification": "secondary"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.0002492454648018727,
+              "paired_group_bootstrap_95_percent": [
+                -0.006623381253498667,
+                0.007657166094965846
+              ]
+            },
+            "BLEU": {
+              "delta": 0.5087787547502174,
+              "paired_group_bootstrap_95_percent": [
+                -0.3513097239424184,
+                1.265786719191918
+              ]
+            },
+            "chrF": {
+              "delta": -0.3380810501813514,
+              "paired_group_bootstrap_95_percent": [
+                -1.4511531033032725,
+                0.6648471236483462
+              ]
+            }
+          }
+        },
+        "frontier_B0": {
+          "definition": {
+            "id": "frontier_B0",
+            "left_cell": "B0",
+            "right_cell": "E0",
+            "delta": "E0_minus_B0",
+            "purpose": "External quality and cost comparison under the same asset condition.",
+            "classification": "descriptive_external"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.017701512575149514,
+              "paired_group_bootstrap_95_percent": [
+                0.008452688908726021,
+                0.027767796212522795
+              ]
+            },
+            "BLEU": {
+              "delta": 4.326316865652778,
+              "paired_group_bootstrap_95_percent": [
+                1.744534258029846,
+                6.240684319089607
+              ]
+            },
+            "chrF": {
+              "delta": 2.251672145588927,
+              "paired_group_bootstrap_95_percent": [
+                0.32028834158777747,
+                3.8400901614943392
+              ]
+            }
+          }
+        },
+        "frontier_C0": {
+          "definition": {
+            "id": "frontier_C0",
+            "left_cell": "C0",
+            "right_cell": "E0",
+            "delta": "E0_minus_C0",
+            "purpose": "External quality and cost comparison under the same asset condition.",
+            "classification": "descriptive_external"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.01552319750189779,
+              "paired_group_bootstrap_95_percent": [
+                0.006676380562457745,
+                0.025669468034889162
+              ]
+            },
+            "BLEU": {
+              "delta": 2.8641297656303877,
+              "paired_group_bootstrap_95_percent": [
+                0.8059494565846992,
+                4.933049807345762
+              ]
+            },
+            "chrF": {
+              "delta": 1.9005057028817518,
+              "paired_group_bootstrap_95_percent": [
+                -0.397009330773847,
+                4.1559029068535684
+              ]
+            }
+          }
+        },
+        "frontier_D0": {
+          "definition": {
+            "id": "frontier_D0",
+            "left_cell": "D0",
+            "right_cell": "E0",
+            "delta": "E0_minus_D0",
+            "purpose": "External quality and cost comparison under the same asset condition.",
+            "classification": "descriptive_external"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.013462045937776557,
+              "paired_group_bootstrap_95_percent": [
+                0.004123502472151083,
+                0.023799593918214363
+              ]
+            },
+            "BLEU": {
+              "delta": 2.229406493564973,
+              "paired_group_bootstrap_95_percent": [
+                -0.19198933782808486,
+                4.033467988701537
+              ]
+            },
+            "chrF": {
+              "delta": 0.8330277424684169,
+              "paired_group_bootstrap_95_percent": [
+                -1.2026148547047915,
+                2.4861984598853026
+              ]
+            }
+          }
+        },
+        "frontier_F0": {
+          "definition": {
+            "id": "frontier_F0",
+            "left_cell": "F0",
+            "right_cell": "E0",
+            "delta": "E0_minus_F0",
+            "purpose": "External quality and cost comparison under the same asset condition.",
+            "classification": "descriptive_external"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.01658921748399733,
+              "paired_group_bootstrap_95_percent": [
+                0.007360719632124896,
+                0.027289985576889126
+              ]
+            },
+            "BLEU": {
+              "delta": 3.3770117349372413,
+              "paired_group_bootstrap_95_percent": [
+                1.1489877477418786,
+                5.532356755659823
+              ]
+            },
+            "chrF": {
+              "delta": 1.4149458632144487,
+              "paired_group_bootstrap_95_percent": [
+                -0.8100435725857197,
+                3.468919169333386
+              ]
+            }
+          }
+        },
+        "frontier_B1": {
+          "definition": {
+            "id": "frontier_B1",
+            "left_cell": "B1",
+            "right_cell": "E1",
+            "delta": "E1_minus_B1",
+            "purpose": "External quality and cost comparison under the same asset condition.",
+            "classification": "descriptive_external"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.01381499066948888,
+              "paired_group_bootstrap_95_percent": [
+                0.0072599999702636754,
+                0.02014000759119204
+              ]
+            },
+            "BLEU": {
+              "delta": 4.804646135273572,
+              "paired_group_bootstrap_95_percent": [
+                2.57390219327497,
+                6.225954241162115
+              ]
+            },
+            "chrF": {
+              "delta": 2.809165587035956,
+              "paired_group_bootstrap_95_percent": [
+                1.7171920344781635,
+                4.0817123756703975
+              ]
+            }
+          }
+        },
+        "frontier_C1": {
+          "definition": {
+            "id": "frontier_C1",
+            "left_cell": "C1",
+            "right_cell": "E1",
+            "delta": "E1_minus_C1",
+            "purpose": "External quality and cost comparison under the same asset condition.",
+            "classification": "descriptive_external"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.011712271422147702,
+              "paired_group_bootstrap_95_percent": [
+                0.004356714910881421,
+                0.019103623396634285
+              ]
+            },
+            "BLEU": {
+              "delta": 3.6767592366834734,
+              "paired_group_bootstrap_95_percent": [
+                2.2364397006182783,
+                4.691204372433999
+              ]
+            },
+            "chrF": {
+              "delta": 2.9877467783664073,
+              "paired_group_bootstrap_95_percent": [
+                1.8180926782516706,
+                4.460900501242971
+              ]
+            }
+          }
+        },
+        "frontier_D1": {
+          "definition": {
+            "id": "frontier_D1",
+            "left_cell": "D1",
+            "right_cell": "E1",
+            "delta": "E1_minus_D1",
+            "purpose": "External quality and cost comparison under the same asset condition.",
+            "classification": "descriptive_external"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.010041687488555828,
+              "paired_group_bootstrap_95_percent": [
+                0.004014246519652228,
+                0.01630570104587599
+              ]
+            },
+            "BLEU": {
+              "delta": 3.3937332413728,
+              "paired_group_bootstrap_95_percent": [
+                1.767978550113005,
+                4.708680980253155
+              ]
+            },
+            "chrF": {
+              "delta": 2.1125109578101657,
+              "paired_group_bootstrap_95_percent": [
+                1.15402038527595,
+                3.287329553301122
+              ]
+            }
+          }
+        },
+        "frontier_F1": {
+          "definition": {
+            "id": "frontier_F1",
+            "left_cell": "F1",
+            "right_cell": "E1",
+            "delta": "E1_minus_F1",
+            "purpose": "External quality and cost comparison under the same asset condition.",
+            "classification": "descriptive_external"
+          },
+          "metrics": {
+            "COMET": {
+              "delta": 0.01291443824768057,
+              "paired_group_bootstrap_95_percent": [
+                0.0037184721804554262,
+                0.021141624503015797
+              ]
+            },
+            "BLEU": {
+              "delta": 4.243551611439457,
+              "paired_group_bootstrap_95_percent": [
+                2.3637627296827266,
+                6.029098923663103
+              ]
+            },
+            "chrF": {
+              "delta": 3.178742528048673,
+              "paired_group_bootstrap_95_percent": [
+                1.5231612658268119,
+                4.9261074026369895
+              ]
+            }
+          }
+        }
+      },
+      "operational": {
+        "A0": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 29,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 10,
+          "tokens": 7460,
+          "record_seconds_sum": 99.28480426373426
+        },
+        "A1": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 24,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 21,
+          "tokens": 7289,
+          "record_seconds_sum": 122.59703005105257
+        },
+        "B0": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 10,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 16,
+          "tokens": 6672,
+          "record_seconds_sum": 127.7328507861821
+        },
+        "B1": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 8,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 19,
+          "tokens": 6819,
+          "record_seconds_sum": 157.77358400146477
+        },
+        "C0": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 12,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 18,
+          "tokens": 6809,
+          "record_seconds_sum": 130.1698000493925
+        },
+        "C1": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 11,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 19,
+          "tokens": 6809,
+          "record_seconds_sum": 158.13749926560558
+        },
+        "D0": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 8,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 17,
+          "tokens": 6797,
+          "record_seconds_sum": 129.80388620716985
+        },
+        "D1": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 8,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 19,
+          "tokens": 6863,
+          "record_seconds_sum": 158.58376149903052
+        },
+        "E0": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 13,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 13,
+          "tokens": 7300,
+          "record_seconds_sum": 113.06521104264539
+        },
+        "E1": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 11,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 19,
+          "tokens": 7259,
+          "record_seconds_sum": 113.1957906660391
+        },
+        "F0": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 5,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 10,
+          "tokens": 7046,
+          "record_seconds_sum": 135.35174637427554
+        },
+        "F1": {
+          "records": 200,
+          "failures": 0,
+          "empty": 0,
+          "length_caps": 0,
+          "nonempty_reasoning": 0,
+          "format_risk_records": 10,
+          "COMET_scoreable_records": 200,
+          "term_source_records": 24,
+          "term_surface_matched_records": 19,
+          "tokens": 7058,
+          "record_seconds_sum": 163.84156582772266
+        }
+      },
+      "signatures": {
+        "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+        "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+      },
+      "COMET_common_coverage": 200,
+      "COMET_common_excluded_ids": [],
+      "COMET_valid_bootstrap_draws": 2000
+    }
+  },
+  "completed_human_reviews": 0,
+  "source_files": [
+    {
+      "path": "inputs/code/analyze_development_matrix_20260924.py",
+      "bytes": 13430,
+      "sha256": "310cce4b1200360c466e850fbf1ab7d1d0aada324a7e571e2f28050c036077ae"
+    },
+    {
+      "path": "inputs/code/analyze_sft_ablation.py",
+      "bytes": 12731,
+      "sha256": "67d4eb0d895bff81033321d6ae873a5a5c8d7922ea9722469edaeb459ed0e107"
+    },
+    {
+      "path": "inputs/code/corpus_rules.py",
+      "bytes": 13566,
+      "sha256": "2171fe84c67f5c2c7d233b71c332151d4bfef402e7d857e88d67b86f8a666a3b"
+    },
+    {
+      "path": "inputs/code/final_eval_support.py",
+      "bytes": 5079,
+      "sha256": "cb3558dc82e9bdf3ea13d2ae8e85a438e0bfda9d5743eee940c1e17f67445c27"
+    },
+    {
+      "path": "inputs/code/grpo_reward_worker.py",
+      "bytes": 5796,
+      "sha256": "eea5c24cec583c67bbdfd42911d9b6f74052397d852dfd88027f4e6a196d1bc3"
+    },
+    {
+      "path": "inputs/code/prepare_development_matrix_20260924.py",
+      "bytes": 6859,
+      "sha256": "4a71bea01d7c3c89ddb27d3bd4bb5c82f8d99023cfd1df69de3cd5378f0e2608"
+    },
+    {
+      "path": "inputs/code/run_deepseek_valid.py",
+      "bytes": 7676,
+      "sha256": "545f9c5365121abdc6e24d501a44390a252984bb8fb3e82239e78cbaaf40ab0f"
+    },
+    {
+      "path": "inputs/code/run_development_local_20260924.py",
+      "bytes": 829,
+      "sha256": "476529e26e0096dd0e51fdfa177a1f4bbe2b747979b4bb55d9c3e0d2d496a472"
+    },
+    {
+      "path": "inputs/code/run_final_deepseek.py",
+      "bytes": 8731,
+      "sha256": "56c0e24398496d737f577bb194fd380a5c5bd210297cf73bd1280e7c27dec12b"
+    },
+    {
+      "path": "inputs/code/run_final_local.py",
+      "bytes": 3884,
+      "sha256": "f5f18f790157548ae99f6a702df5f98264716f97b62760307dd373f4ab87bc11"
+    },
+    {
+      "path": "inputs/code/run_valid_comparison.py",
+      "bytes": 8333,
+      "sha256": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822"
+    },
+    {
+      "path": "inputs/code/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    },
+    {
+      "path": "inputs/final_protocol.json",
+      "bytes": 11137,
+      "sha256": "cd05f188859be494940374dc12c80a6c0f934f84313f1f3fee2a36bf0ab2c43d"
+    },
+    {
+      "path": "inputs/prompts.local.jsonl",
+      "bytes": 1376264,
+      "sha256": "15e5716981fead2c80f743a6cfd6a28c7b1716879a80f665f001549016fc9d71"
+    },
+    {
+      "path": "inputs/review_assignment.local.json",
+      "bytes": 54920,
+      "sha256": "7893723fde0428ddbd9baefc95d7d752b4cda361e12dfc28d1fd7941abeeb199"
+    },
+    {
+      "path": "inputs/selected_systems.json",
+      "bytes": 6969,
+      "sha256": "d2bf99b36e50761bbdb056e00925796956fe5b1bd2d57f7d7cd1e508f18cb390"
+    }
+  ],
+  "final_test_challenge_used": false,
+  "repeated_development_exploration": true,
+  "review": {
+    "preselected_source_rows": 100,
+    "blind_panels": 200,
+    "blind_csv": "盲评随机样例.csv",
+    "assignment_key": "run inputs/review_assignment.local.json",
+    "CSV_formula_prefixes_neutralized": true,
+    "status": "AWAITING_HUMAN_REVIEW"
+  }
+}

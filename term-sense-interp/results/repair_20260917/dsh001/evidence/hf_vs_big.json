@@ -1,0 +1,99 @@
+{
+  "a": "results/baseline/dsh001_smoke_hf.jsonl",
+  "b": "results/baseline/dsh001_smoke_big.jsonl",
+  "label_a": "dsh001_smoke_hf",
+  "label_b": "dsh001_smoke_big",
+  "n_units": 8,
+  "key_set_equal": true,
+  "num_fields": {
+    "margin_readout": {
+      "a_nonnull": 8,
+      "b_nonnull": 8,
+      "n_compared": 8,
+      "max_abs_diff": 0.0,
+      "exact_equal": 8
+    },
+    "margin_term": {
+      "a_nonnull": 8,
+      "b_nonnull": 8,
+      "n_compared": 8,
+      "max_abs_diff": 0.0,
+      "exact_equal": 8
+    },
+    "margin_first_soft": {
+      "a_nonnull": 8,
+      "b_nonnull": 0,
+      "n_compared": 0,
+      "max_abs_diff": null,
+      "exact_equal": 0
+    },
+    "margin_seq_norm": {
+      "a_nonnull": 8,
+      "b_nonnull": 0,
+      "n_compared": 0,
+      "max_abs_diff": null,
+      "exact_equal": 0
+    },
+    "readout_pos": {
+      "a_nonnull": 8,
+      "b_nonnull": 8,
+      "n_compared": 8,
+      "max_abs_diff": 0,
+      "exact_equal": 8
+    },
+    "term_start": {
+      "a_nonnull": 8,
+      "b_nonnull": 8,
+      "n_compared": 8,
+      "max_abs_diff": 0,
+      "exact_equal": 8
+    },
+    "term_end": {
+      "a_nonnull": 8,
+      "b_nonnull": 8,
+      "n_compared": 8,
+      "max_abs_diff": 0,
+      "exact_equal": 8
+    },
+    "prompt_len": {
+      "a_nonnull": 8,
+      "b_nonnull": 8,
+      "n_compared": 8,
+      "max_abs_diff": 0,
+      "exact_equal": 8
+    }
+  },
+  "bool_fields": {
+    "decode_top1_is_everyday": {
+      "agree": 8,
+      "n": 8
+    },
+    "decode_top1_is_gaming": {
+      "agree": 8,
+      "n": 8
+    },
+    "prefix_ok_both": {
+      "agree": 8,
+      "n": 8
+    }
+  },
+  "decode_top1_diff": [],
+  "margin_by_layer_max_abs_diff": 1.430511474609375e-06,
+  "self_consistency": {
+    "dsh001_smoke_hf": {
+      "term_end_out_of_range": 0,
+      "readout_pos_not_last": 0,
+      "lens_error_max": 1.71661376953125e-05,
+      "lens_error_n": 8,
+      "has_term_pos_field": false
+    },
+    "dsh001_smoke_big": {
+      "term_end_out_of_range": 0,
+      "readout_pos_not_last": 0,
+      "lens_error_max": 1.71661376953125e-05,
+      "lens_error_n": 8,
+      "has_term_pos_field": false
+    }
+  },
+  "margin_by_layer_n_compared": 192
+}

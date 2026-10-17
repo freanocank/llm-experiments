@@ -1,0 +1,21 @@
+.venv-*/
+*.ckpt
+# Private project TM and local model paths are not automatically publishable.
+/data/raw/*
+!/data/raw/README.md
+!/data/raw/README_ZH.md
+# User-supplied and installed-game text derivatives remain local.
+/data/prepared/paratranz-5600-v0.1/
+/data/prepared/ek2-real-v0.1/
+/data/prepared/ek2-curation-*/
+# Local sentence-level generation and review derivatives; numerical logs stay tracked.
+/runs/*/inputs/*.local.jsonl
+/runs/*/outputs/*.local.jsonl
+/reports/*/*.local.csv
+/reports/*/*.local.html
+/reports/*/*.local.md
+# Editable workbook and previews contain private project texts and user notes.
+/reports/workbook-*/outputs/**/*.xlsx
+/reports/workbook-*/outputs/**/*.xlsx.bak
+/reports/workbook-*/outputs/**/preview-*.png
+/reports/workbook-*/outputs/**/review-updated.png

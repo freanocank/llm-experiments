@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "sample_id": "bank_finance_01",
+  "layer": 15,
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "device": "cpu",
+  "dtype": "float32",
+  "module_vector_positions_in_order": {
+    "source": 69,
+    "previous": 68,
+    "readout": 75
+  },
+  "module_arrays": "Each module array contains full hidden vectors at the three ordered positions; all-position KV arrays are also saved.",
+  "first_source_kv_layer_above_1e_6": {
+    "0.5": 15,
+    "2.0": 15
+  },
+  "checks": [
+    {
+      "name": "fresh_capture_matches_primary_logits_exactly",
+      "alpha": 1.0,
+      "max_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "fresh_capture_matches_primary_logits_exactly",
+      "alpha": 0.5,
+      "max_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "module_causal_prefix_unchanged",
+      "alpha": 0.5,
+      "passed": true
+    },
+    {
+      "name": "kv_causal_prefix_unchanged",
+      "alpha": 0.5,
+      "passed": true
+    },
+    {
+      "name": "fresh_capture_matches_primary_logits_exactly",
+      "alpha": 2.0,
+      "max_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "module_causal_prefix_unchanged",
+      "alpha": 2.0,
+      "passed": true
+    },
+    {
+      "name": "kv_causal_prefix_unchanged",
+      "alpha": 2.0,
+      "passed": true
+    }
+  ],
+  "training_updates": 0,
+  "forward_calls": 3,
+  "scope": "One fixed first starter case, L15 alpha0.5/2.0. Companion mechanism measurement; not additional independent semantic evidence.",
+  "primary_results_sha256": "a1b07ee9fbebc88863e1c142c22e109eb06b3c2697a3291dd992cddf54e6cf21"
+}

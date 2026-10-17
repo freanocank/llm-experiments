@@ -1,0 +1,142 @@
+{
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "learning_rate": 2.5e-06,
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "dropout": 0,
+  "batch_size": 1,
+  "seed": 42,
+  "gradient_clip": 1.0,
+  "max_training_sequence": 1024,
+  "truncation": false,
+  "loss": "exact complete assistant suffix including EOS, mean per record",
+  "inference": "greedy native precision MLX_ENABLE_TF32=1 max512 no penalties unchanged source-only messages",
+  "created_utc": "2026-09-28T03:33:53+00:00",
+  "status": "REGISTERED_TECHNICAL_RETRY_BEFORE_NEW_DOSE_GENERATION",
+  "scope": "POST_TEST_EXPLORATORY_DOSE_COMPARISON",
+  "hypothesis": "A shorter replay prefix may retain GRPO translation quality while reducing known stopping/repetition failures; compare both original replay selections.",
+  "doses": [
+    0,
+    64,
+    128,
+    256
+  ],
+  "new_doses": [
+    64,
+    128
+  ],
+  "arms": {
+    "random_matched": {
+      "package": "data/prepared/ek2-replay-paired-v1-20260927/random_matched",
+      "original_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "reconstruction_run": "runs/2026-09-28_replay_dose_random_matched_reconstruct_02",
+      "prefixes": {
+        "64": {
+          "rows": 64,
+          "supervised_tokens": 3488,
+          "complete_tokens": 13994
+        },
+        "128": {
+          "rows": 128,
+          "supervised_tokens": 6635,
+          "complete_tokens": 27056
+        },
+        "256": {
+          "rows": 256,
+          "supervised_tokens": 13616,
+          "complete_tokens": 54530
+        }
+      }
+    },
+    "targeted": {
+      "package": "data/prepared/ek2-replay-paired-v1-20260927/targeted",
+      "original_run": "runs/2026-09-27_sft_replay_targeted_01",
+      "reconstruction_run": "runs/2026-09-28_replay_dose_targeted_reconstruct_02",
+      "prefixes": {
+        "64": {
+          "rows": 64,
+          "supervised_tokens": 3488,
+          "complete_tokens": 13615
+        },
+        "128": {
+          "rows": 128,
+          "supervised_tokens": 6635,
+          "complete_tokens": 26475
+        },
+        "256": {
+          "rows": 256,
+          "supervised_tokens": 13616,
+          "complete_tokens": 53565
+        }
+      }
+    }
+  },
+  "generation_run": "runs/2026-09-28_replay_dose_generation_02",
+  "regression_prompts": "runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+  "reconstruction": "Replay first128 updates with freshAdam and identical original prefix; save64; require all128 loss/gradient values and all128 adapter/Adam tensors exactly equal original. Evaluate existing original128, not reconstructed128.",
+  "optimizer": "fresh Adam in BOTH SFT arms; beta=.9,.999 eps=1e-8 bias_correction=True",
+  "prior_exposure": "Original128 dev teacher-forced losses and256 generation/metrics already observed. Hypothesis and dose study are post hoc; no claim of original preregistration.",
+  "dev_selection": {
+    "population": 200,
+    "before_new_regression_generation": true,
+    "candidate_set": [
+      "random_matched_064",
+      "random_matched_128",
+      "random_matched_256",
+      "targeted_064",
+      "targeted_128",
+      "targeted_256"
+    ],
+    "gates": [
+      "full COMET",
+      "zero caps",
+      "zero empty",
+      "zero large dynamic repetition",
+      "COMET point >= frozen G_parent",
+      "BLEU point >= frozen G_parent",
+      "raw syntax review count <= frozen G_parent"
+    ],
+    "order": "shortest dose; then higher COMET; then higher BLEU; then lexical arm name",
+    "interpretation": "Provisional review candidate only; point gates are not statistical noninferiority or human certification; if none passes, retain no new candidate."
+  },
+  "evaluation": {
+    "dev_rows": 200,
+    "exposed_regression_rows": 300,
+    "all_four_new_endpoints_evaluated": true,
+    "reuse256_and_controls_without_rescoring": true,
+    "new_output_count": 2000,
+    "metrics": [
+      "full COMET",
+      "corpus BLEU zh",
+      "chrF"
+    ],
+    "uncertainty": "paired leakage-group bootstrap2000 seed42; DeepSeek10 round bootstrap seed20260927; exploratory with multiple comparisons",
+    "overflow": "keep complete outputs; entire affected system COMET withheld; no truncation, subsets or replacement penalties",
+    "regression_selection": "No reselection by exposed regression; report all four endpoints including negative results"
+  },
+  "confounding_limits": [
+    "Prefix length changes both updates and number of distinct training records; this is replay dose, not a batch size study.",
+    "Target tokens and modules match between arms at each paired prefix; complete sequence tokens and compute are unequal.",
+    "Single parent seed42 and single replay order; no across-seed stability claim.",
+    "300 prior test rows are exposed regression; challenge100 remains sealed."
+  ],
+  "max_metal_memory_GiB": 16,
+  "max_cache_GiB": 1,
+  "new_API_calls": 0,
+  "new_downloads": 0,
+  "no_automatic_monitoring": true,
+  "challenge": "NOT_OPENED",
+  "previous_attempt": {
+    "protocol": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/replay_dose_20260928.json",
+      "sha256": "7acac9b8c47305c93d11e39fb88fa8f9c4e0fbb3f2c125c537c85b64ee461d9d",
+      "bytes": 5193
+    },
+    "queue": "reports/replay-dose-queue-20260928",
+    "reason": "Path type repair before any updates; scientific settings unchanged"
+  }
+}

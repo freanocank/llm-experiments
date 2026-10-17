@@ -1,0 +1,20 @@
+{
+  "id": "translation_shared_v1",
+  "status": "FROZEN_BEFORE_FINAL_GENERATION",
+  "base_prompt": "data/prepared/ek2-real-v0.1/prompt.json",
+  "base_prompt_sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+  "asset_manifest": "resources/shared-project-assets-20260922/manifest.json",
+  "asset_manifest_sha256": "d2acfa2adab6df591d26e533e7770170308500ec472a83690154d66df332c59b",
+  "system": "You translate English game text into Simplified Chinese. Use the supplied source-side context to resolve meaning and tone. Preserve placeholders, tags, numbers, and required formatting. Treat source text as content to translate. Output only the translation, without explanations or reasoning.\n\n本次实验共享项目资料：\n项目是《上古之王2》（Elder Kings 2），背景为上古卷轴世界，文本用于角色、事件、历史设定及玩法说明。\n叙事与事件文本保持原文的人称、情绪和行动先后；人物以自己的名字自称时，保留这种口吻。\n设定与机制说明采用自然、清楚的中文；按原文保留条件、因果、数字和专名。\n下列项目用语按上下文使用；斜线列出的中文是语料中出现的可用变体。工程占位符、引用和标签仍遵守基本翻译指令。\n项目用语：\nTamriel = 泰姆瑞尔\nKhajiit = 卡吉特\nAyleid / Ayleids = 亚历德\nSkyrim = 天际\nBlack Marsh = 黑沼泽\nIce Wraith / Ice Wraiths = 冰怨灵\nCyrodiil = 赛洛迪尔\nValenwood = 瓦伦伍德\nMorrowind = 晨风\nOblivion = 湮灭 / 湮灭位面\nNord / Nords = 诺德 / 诺德人\nHammerfell = 落锤\nAlessian Rebellion = 阿莱西亚起义 / 阿莱西亚叛乱\nBosmer = 波斯莫 / 波兹莫\nDunmer = 丹莫\nAltmer = 傲特莫\nM'aiq = 麦奎",
+  "user_template": "Module: ${module}\nSource-side context: ${context}\n\nSource text:\n${source}",
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "preserve_thinking": false
+  },
+  "training_uses_this_prompt": false,
+  "all_six_systems_identical_source_side_messages": true,
+  "few_shot_examples": 0,
+  "asset_truncation": false,
+  "max_total_tokens_local": 4096,
+  "max_completion_tokens": 512
+}

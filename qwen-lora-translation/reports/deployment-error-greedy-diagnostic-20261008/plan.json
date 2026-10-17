@@ -1,0 +1,187 @@
+{
+  "utc": "2026-10-08T10:55:27.132256+00:00",
+  "status_at_registration": "PREREGISTERED_DIAGNOSTIC_NOT_RUN",
+  "hypothesis_zh": "53对的训练margin均正但泛化整体未提升；实际greedy可能仍未修复用于偏好的错误，需检查教师强制排序与生成行为之间的差距，再选择新训练方向。",
+  "scope": "POSTHOC_TRAINING_SIDE_MECHANISM_ONLY_NOT_HELDOUT_CONFIRMATION",
+  "base": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "adapter": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-08_deployment_error_dpo_01/step-0044",
+  "prompts": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-20261008/generation-prompts.jsonl",
+  "rows": 30,
+  "selected_into_new9": [
+    "EK2-28499ee095aea3857ec5",
+    "EK2-38c3492826ab0907e330",
+    "EK2-55a6ef9c4ece965d26b8",
+    "EK2-833d8cde475c999f3eba",
+    "EK2-a4b76d9b5d303de8bfad",
+    "EK2-b297175c046418731f45",
+    "EK2-ed9ddb1487bed57d1f23",
+    "EK2-ee89c4657fcc5b2d139d",
+    "EK2-f89ad9c6a92ef29f77ed"
+  ],
+  "unselected_same_mining_pool_rows": 21,
+  "not_random_unseen_control": true,
+  "read_all_source_reference_outputs": true,
+  "review_rule_zh": "逐条阅读全部30新输出，对9个原文明确错误判断已修复/仍存在/变成其他实质错误/不确定；对其余21条记录新错误或含义不清。不把措辞相似、项目术语或自动旗标作为单独标准，不估计人工准确率。原选入负例生成器分别记录，非同统一父模型都错误。",
+  "generation": {
+    "native": true,
+    "MLX_ENABLE_TF32": "1",
+    "greedy": true,
+    "max_new_tokens": 512,
+    "eos_ids": [
+      248044,
+      248046
+    ],
+    "cross_sample_cache_reuse": false,
+    "reference_input": false
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "preserve_thinking": false
+  },
+  "no_metrics_or_new_training": true,
+  "dev_decision_remains_frozen": true,
+  "no_API_costs_or_downloads": true,
+  "challenge_body_read": false,
+  "inputs": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_deployment_greedy_20261008.py",
+      "sha256": "ac5f0d5a3255f1e531f58d91ac25ab708bc0fe2902e2427b63c8795f917e21ab",
+      "bytes": 4549
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/generate_deployment_errors_20261008.py",
+      "sha256": "9801e0e73e9f09d90805b286f08f7625d24f2561b4e25717319333cefb6e10a9",
+      "bytes": 10353
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-20261008/generation-prompts.jsonl",
+      "sha256": "6790077a60bf6ac1caca6a5aa3ce8511fcfe51b64e82135ab4113ac613cfa77e",
+      "bytes": 107994
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-20261008/source-review.json",
+      "sha256": "4899a219f0fa3505c93e035e0b09c7fe3392c06a5a39c3be81b56069094f95f8",
+      "bytes": 54062
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-20261008/source-candidates.json",
+      "sha256": "077f6e85e7c96dd0052cef2e885628868b100fb4b69e88d0d17c3d0220be0769",
+      "bytes": 262080
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-20261008/accepted-candidates.json",
+      "sha256": "a9668fd9b98525fece6638aa3c6960adc8a27b3bfcc9b979b73eca9bf621baa9",
+      "bytes": 77849
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-20261008/generated-candidates.jsonl",
+      "sha256": "545ed7405423ddf26363c09285dfe4f3db42077aeee7ed09691f25d6d21abfc8",
+      "bytes": 98532
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/preference-pairs.json",
+      "sha256": "86a249272708b85ba16e7347e7bf5ad393c8d0eade079a549497e2949cdccd0a",
+      "bytes": 539998
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/deployment_error_dpo_20261008.json",
+      "sha256": "2f393fcb1f1fb878ba294bb155126d277cdcc29928db1f1dcdf47a85cf836583",
+      "bytes": 10516
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-dpo-20261008/dev-selection.json",
+      "sha256": "0da4913ec9e36cc13bbf973b8f50c9f90b528bc45d8b7c568c898f7359f7f6b7",
+      "bytes": 1011
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-dpo-20261008/independent-audit.json",
+      "sha256": "a2da7eaf8e5a93b92e9036dff9bbc2344ab86b348df8890997272bf127417204",
+      "bytes": 1498
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-dpo-20261008/summary.json",
+      "sha256": "c6cd8054541af236753a69a5ab8fb6446436b189588c815608a94f15c378f3b4",
+      "bytes": 47567
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "bytes": 1222
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors",
+      "sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+      "bytes": 3034300695
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/tokenizer_config.json",
+      "sha256": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+      "bytes": 1139
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/SOURCE.json",
+      "sha256": "f2c74f3a85a5261635729272defab57b1b9aaa37c2e7a2684ce01ed049a8d22f",
+      "bytes": 3993
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/config.json",
+      "sha256": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa",
+      "bytes": 3366
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/tokenizer.json",
+      "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "bytes": 19989343
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/processor_config.json",
+      "sha256": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b",
+      "bytes": 1300
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/README.md",
+      "sha256": "49c0a725bdd22705d2d34b93cfe20463b673e3339ce4de8b81a340c05cfef5bc",
+      "bytes": 2273
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/chat_template.jinja",
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "bytes": 7756
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/.gitattributes",
+      "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+      "bytes": 1570
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/vocab.json",
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+      "bytes": 6722759
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors.index.json",
+      "sha256": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a",
+      "bytes": 101944
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/video_preprocessor_config.json",
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "bytes": 385
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/preprocessor_config.json",
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "bytes": 390
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-08_deployment_error_dpo_01/step-0044/adapters.safetensors",
+      "sha256": "ae9082ea1341db1748021e26892ce5bab01678969a2779a4338615ded80987be",
+      "bytes": 129922531
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-08_deployment_error_dpo_01/step-0044/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+      "bytes": 14482
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"utc": "2026-09-22T11:52:11+00:00", "phase": "inputs_verified", "arm": "D", "groups": 50, "candidates_per_group": 4, "worker": {"status": "ready", "device": "mps", "load_seconds": 8.69822199997725}, "swap": "vm.swapusage: total = 31744.00M  used = 30627.19M  free = 1116.81M  (encrypted)"}
+{"utc": "2026-09-22T11:52:13+00:00", "phase": "precision_verified", "native_loss": 0.10279276221990585, "packed_tensors_unchanged": 249}
+{"utc": "2026-09-22T11:53:00+00:00", "phase": "training", "arm": "D", "groups_total": 50, "elapsed_seconds": 47.199099500023294, "step": 1, "segment_id": "EK2-44ab8eb84b1db185e7e0", "optimizer_updates": 1, "zero_variance_groups": 0, "mean_reward": 0.5185972565914951, "reward_std": 0.08376599545303018, "loss": -3.0547380447387695e-07, "gradient_norm_before_clip": 1.612534523010254, "learning_rate": 5e-06, "sampling_seconds": 14.522808541019913, "reward_seconds": 1.504218874964863, "seconds": 47.19863595900824, "completion_tokens": 1121, "caps": 0, "empty": 0, "comet_output_overflow": 0, "max_logp_difference": 6.67572021484375e-05, "mean_clipped_fraction": 0.0, "max_candidate_mean_logp_difference": 7.643166100024246e-07, "peak_metal_gb": 14.954076878, "active_metal_gb": 4.064103462, "mean_comet_raw": 0.9570927172899246, "mean_bleu": 0.9401180411409034, "mean_diversity": 0.05783098152315139, "mean_length": -1.5784143897137604}
+{"utc": "2026-09-22T11:54:37+00:00", "phase": "training", "arm": "D", "groups_total": 50, "elapsed_seconds": 143.21338862500852, "step": 10, "segment_id": "EK2-7306a82fe0164ab1abe7", "optimizer_updates": 10, "zero_variance_groups": 0, "mean_reward": 0.3488041940598786, "reward_std": 0.020595489372832256, "loss": 2.0042061805725098e-06, "gradient_norm_before_clip": 23.50619888305664, "learning_rate": 4.955134596211366e-06, "sampling_seconds": 2.1265555830323137, "reward_seconds": 0.1515762909548357, "seconds": 8.651301458012313, "completion_tokens": 54, "caps": 0, "empty": 0, "comet_output_overflow": 0, "max_logp_difference": 5.7220458984375e-05, "mean_clipped_fraction": 0.0, "max_candidate_mean_logp_difference": 1.1852809620904736e-05, "peak_metal_gb": 14.954076878, "active_metal_gb": 4.064100394, "mean_comet_raw": 0.8270978927612305, "mean_bleu": 0.04157470811549426, "mean_diversity": 0.7548459201154989, "mean_length": -1.4547655950236167}
+{"utc": "2026-09-22T11:56:20+00:00", "phase": "training", "arm": "D", "groups_total": 50, "elapsed_seconds": 246.37619933404494, "step": 20, "segment_id": "EK2-8234e0caca7b2974bc0e", "optimizer_updates": 20, "zero_variance_groups": 0, "mean_reward": 0.5452638233671124, "reward_std": 0.022569936389689307, "loss": -3.8743019104003906e-07, "gradient_norm_before_clip": 6.453517436981201, "learning_rate": 4.905284147557328e-06, "sampling_seconds": 8.521621999971103, "reward_seconds": 0.6366587080410682, "seconds": 25.95746504102135, "completion_tokens": 502, "caps": 0, "empty": 0, "comet_output_overflow": 0, "max_logp_difference": 5.91278076171875e-05, "mean_clipped_fraction": 0.0, "max_candidate_mean_logp_difference": 5.306158072926337e-06, "peak_metal_gb": 14.954076878, "active_metal_gb": 4.064100902, "mean_comet_raw": 0.843649759888649, "mean_bleu": 0.41903849714208863, "mean_diversity": 0.46395835850281936, "mean_length": -0.1069930143153761}
+{"utc": "2026-09-22T11:56:38+00:00", "phase": "failed", "error": "KeyboardInterrupt", "message": ""}
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_ek2_grpo.py", line 356, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_ek2_grpo.py", line 340, in main
+    train(args,rec,client)
+    ~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_ek2_grpo.py", line 218, in train
+    lp = np.array(token_logp(model,x,row['prefix'],.6))
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/grpo_policy.py", line 15, in token_logp
+    logits = model.language_model(tokens[:,:-1]).logits[:,prefix-1:,:].astype(mx.float32)/temperature
+             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/language.py", line 1794, in __call__
+    out = self.model(
+        inputs,
+    ...<4 lines>...
+        hidden_sink=hidden_sink,
+    )
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/language.py", line 1357, in __call__
+    h = layer(
+        h,
+    ...<3 lines>...
+        position_embeddings=position_embeddings,
+    )
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/language.py", line 1182, in __call__
+    r = self.linear_attn(
+        self.input_layernorm(x),
+        mask,
+        cache,
+    )
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/language.py", line 1135, in __call__
+    out, _ = gated_delta_update(
+             ~~~~~~~~~~~~~~~~~~^
+        q,
+        ^^
+    ...<8 lines>...
+        cache=cache,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/gated_delta.py", line 447, in gated_delta_update
+    return gated_delta_chunked(q, k, v, g, beta, state, mask)
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/models/qwen3_5/gated_delta.py", line 375, in gated_delta_chunked
+    mx.async_eval(Y, S)
+    ~~~~~~~~~~~~~^^^^^^
+KeyboardInterrupt

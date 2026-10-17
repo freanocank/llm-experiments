@@ -1,0 +1,280 @@
+--- results/repair_20260917/dsh001/HANDOFF.md.before_dsh001	2026-09-17 14:47:48
++++ HANDOFF.md	2026-09-17 15:14:43
+@@ -1,8 +1,11 @@
+-# 交接文档（2026-09-17 14:50）
++# 交接文档（2026-09-17 15:25，DSH 001 更新）
+ 
+-> **给接手的人。** 只写"现在在哪、缺什么、怎么接着做"。
+-> 结论本身看 `notes/15-最终结论汇总.md`；过程与坑看 `notes/12-弯路台账.md`；
+-> 审查往来与口径看 `review/00-索引.md`。
++> **给接手的人。** 只写"现在在哪、缺什么、怎么接着做、哪些数字不能再用"。
++> 上一版（14:50）已归档：`review/history/HANDOFF-20260917-1450.md`（内容保留，但
++> 其中的自由生成行数、续跑命令与"准确率"表**已被本轮实测取代**）。
++> 结论看 `notes/15-最终结论汇总.md`（顶部有新加的更正提示）；
++> 方法与三个"为什么"看 **`notes/16-修复与学习指南.md`**；
++> 本轮改了什么、证据在哪看 **`review/DSH-REPORT-001.md`**。
+ 
+ ---
+ 
+@@ -16,11 +19,17 @@
+ **一句话结论**：**给术语表能大幅把模型推向游戏义（行为口径 8.8% → 55.6%），
+ 语境次之，框架最弱；但"模型是不是早就知道"这个问题，本项目回答不了。**
+ 
++> ⚠️ **两条表述必须改写**（本轮实测确认）：
++> ① 旧自由生成的"命中率/准确率"是**旧四分类 + 子串判定**算的，**不能引用**；
++> 现行口径是保守字面匹配（literal-v2），近一半输出属于 `needs_review`。
++> ② `cond6 − cond7` 的"照抄比例"是**条件差值**，两个条件同时改了措辞/信息量，
++> **不能归因给"照抄"**，也不能说 cond7 排除了词面提示。
++
+ ---
+ 
+-## 一、产物清单（全部已完成）
++## 一、产物清单（含本轮实测的真实覆盖）
+ 
+-### 1.1 基线（七条件，各 1568 行）
++### 1.1 基线（各 1568 行 + cond7）
+ 
+ | 产物 | 行数 | 说明 |
+ |---|---|---|
+@@ -31,107 +40,86 @@
+ | `results/baseline/exp224-05b-instruct.jsonl` | 1568 | 0.5B chat |
+ | `results/baseline/exp224-15b-instruct.jsonl` | 1568 | 1.5B chat |
+ | `results/baseline/exp224-7b-instruct.jsonl` | 1568 | 7B chat |
+-| **`results/baseline/exp224-14b-instruct.jsonl`** | **1717** | **14B chat + cond7**（唯一含 cond7 的基线文件） |
++| **`results/baseline/exp224-14b-instruct.jsonl`** | **1717** | 14B chat + cond7（唯一含 cond7 的基线文件） |
+ 
+-### 1.2 cond7（干净解释，回应审查 X1）
++### 1.2 cond7（干净解释）
+ 
+-| 产物 | 行数 | 分析结果 |
+-|---|---|---|
+-| `exp224-cond7.jsonl` | 1717 | `results/analysis/cond7_15b.json` |
+-| `exp224-7b-cond7.jsonl` | 1717 | `cond7_7b.json` |
+-| `exp224-14b-cond7.jsonl` | 1717 | `cond7_14b.json` |
+-| `exp224-15b-instruct-cond7.jsonl` | 1717 | `cond7_15bi.json` |
+-| `exp224-7b-instruct-cond7.jsonl` | 1717 | `cond7_7bi.json` |
+-| （14B instruct 在基线文件里） | — | `cond7_14bi.json` |
++六产物终稿：`results/analysis/cond7_final.md`（**顶部有更正提示**）。
+ 
+-**汇总表：`results/analysis/cond7_final.md`（六产物终稿，可直接用）**
++### 1.3 行为口径（自由生成）——**本轮逐文件核对过键覆盖**
+ 
+-### 1.3 行为口径（自由生成）
++判定以**文件内 `(term, condition)` 键集合**为准，不看行数。非排除术语的应有键数 = **1653**。
+ 
+-| 产物 | 行数 | 状态 |
+-|---|---|---|
+-| `freegen_freegen-05b.jsonl` | 1653 | ✅ |
+-| `freegen_freegen-15b.jsonl` | 1653 | ✅ |
+-| `freegen_freegen-14b.jsonl` | 1653 | ✅ |
+-| `freegen_freegen-05bi.jsonl` | 1653 | ✅ |
+-| **`freegen_freegen-15bi.jsonl`** | **1300** | 🟡 **需续跑 353 条** |
+-| **`freegen_freegen-14bi.jsonl`** | **300** | 🟡 **需续跑 1353 条** |
++| 产物 | 行数 | 唯一键 | 缺失键 | 状态 |
++|---|---|---|---|---|
++| `freegen_freegen-05b.jsonl` | 1653 | 1653 | 0 | ✅ |
++| `freegen_freegen-05bi.jsonl` | 1653 | 1653 | 0 | ✅ |
++| `freegen_freegen-15b.jsonl` | 1653 | 1653 | 0 | ✅ |
++| **`freegen_freegen-15bi.jsonl`** | **1653** | **1653** | **0** | ✅ **旧交接说"缺 353"已过时** |
++| `freegen_freegen-14b.jsonl` | 1653 | 1653 | 0 | ✅ |
++| **`freegen_freegen-14bi.jsonl`** | **300** | **300** | **1353** | 🟡 **仍需续跑** |
+ 
++复现：`.venv/bin/python scripts/23_dsh_audit.py`
++
+ ### 1.4 其他
+ 
+ | 产物 | 说明 |
+ |---|---|
+-| `results/analysis/itemvar_itemvar-15b.jsonl` | item 方差实验（81 词 × 2 句） |
+-| `results/analysis/item_variance_audit.md` | 上面的结论 |
++| `results/analysis/itemvar_itemvar-15b.jsonl` / `item_variance_audit.md` | item 方差实验（81 词 × 2 句） |
+ | `results/analysis/miss_507_audit.md` | 528 条未命中三分类 |
+ | `results/analysis/wordlevel_exp224{,-7b,-14b}.jsonl` | 整词口径（P32 稳健性） |
+-| `results/patching/exp224{,-7b}.jsonl` | patching 各 7040 行 |
+-| `results/patching/summary.json` | patching 汇总 |
+-| `results/analysis/cond7_final.md` | cond7 六产物终稿 |
++| `results/patching/exp224{,-7b}.jsonl`、`summary.json` | patching 各 7040 行 |
++| `results/repair_20260917/` | literal-v2 重判产物 + 汇总 + 盲样本 |
++| **`results/repair_20260917/dsh001/`** | **本轮全部证据、烟测产物、修改前副本、unified diff** |
+ 
+ ---
+ 
+ ## 二、还差什么（按优先级）
+ 
+-### 🔴 1. 续跑两个自由生成（各 10–60 分钟）
++### 🔴 1. 续跑 14B-instruct 自由生成（还差 1353 条）
+ 
+ ```bash
+ cd /workspace/term-sense-interp
+-
+-# 1.5B-instruct：还差 353 条
+ .venv/bin/python scripts/21_freegen.py \
+-  --model models/Qwen2.5-1.5B-Instruct --tag freegen-15bi --instruct
+-
+-# 14B-instruct：还差 1353 条（慢，MPS 内存紧，约 1 小时）
+-.venv/bin/python scripts/21_freegen.py \
+   --model models/Qwen2.5-14B-Instruct --tag freegen-14bi --instruct --dtype bfloat16 --big
+ ```
+ 
+ - **会自动断点续跑**（`load_done_keys`），不用加 `--force`
+-- **`--instruct` 必须加**：不加就是拿补全式 prompt 喂 chat 模型，等于用错格式
+-- 跑完用下面的脚本出汇总
++- **`--instruct` 必须加**：不加就是拿补全式 prompt 喂 chat 模型
++- 会写进 `results/analysis/freegen_freegen-14bi.jsonl`（原始产物目录），
++  跑完请**用新 tag 重判**，不要直接改旧行
+ 
+-### 🟡 2. 出自由生成汇总表
++### 🟡 2. 自由生成汇总（脚本已经有了）
+ 
+-目前**没有把自由生成汇总成一张正式表格的脚本**，
+-分析用的那段代码是临时的。建议写成 `scripts/22_freegen_summary.py`，
+-输出格式参考 `results/analysis/cond7_final.md`（现成的样子）。
++```bash
++.venv/bin/python scripts/22_freegen_summary.py \
++  --files results/analysis/freegen_*.jsonl \
++  --out-dir results/repair_20260917/dsh001_rerun
++```
+ 
+-已知结果（我临时算的，**未写成正式产物**）：
++会输出 `*.literal-v2.jsonl` + `freegen_summary.md` + 30 条盲样本。
++**注意**：`semantic_label` 全是 `not_reviewed`，需要人（或明确标注为 AI 辅助）去填。
+ 
+-**"吐出游戏义"占比：**
++### 🟡 3. 用新口径重跑整词口径的生成部分
+ 
+-| | 日常句 | 游戏句 | 术语表(译法) | 术语表(解释) | **术语表(干净解释)** |
+-|---|---|---|---|---|---|
+-| 0.5B base | 4.2% | 7.4% | 48.1% | 19.4% | 14.9% |
+-| 1.5B base | 4.2% | 10.2% | 56.5% | 43.1% | 13.5% |
+-| 14B base | 2.8% | 11.6% | **62.5%** | 77.8% | **39.0%** |
+-| 0.5B inst | 3.2% | 6.0% | 43.1% | 18.1% | 10.6% |
+-| 1.5B inst 🟡 | 3.5% | 10.6% | 35.3% | 46.7% | 22.1% |
++`results/analysis/wordlevel_*.jsonl` 里的 `gen_pick` 是**旧四分类**，
++本轮已把 `16_wordlevel.py --generate` 改成 literal-v2，但**历史产物没有重跑**：
+ 
+-**"第三种译法"（不在候选里）占比：**
++```bash
++.venv/bin/python scripts/16_wordlevel.py \
++  --model models/Qwen2.5-1.5B --tag exp224-litv2 --generate \
++  --out-dir results/repair_20260917/dsh001_rerun/wordlevel
++```
+ 
+-| | 日常句 | 游戏句 | 术语表(译法) | 干净解释 |
+-|---|---|---|---|---|
+-| 0.5B base | 27.8% | 36.6% | 17.6% | 41.8% |
+-| 1.5B base | 18.5% | 27.3% | 11.1% | 35.5% |
+-| 14B base | 13.0% | 18.5% | 5.6% | 23.4% |
+-| **0.5B inst** | **45.4%** | **48.6%** | 21.3% | 41.8% |
++### ⚪ 4. 没做的（都有明确原因）
+ 
+-> **两条从这张表读出来的**：
+-> ① **"第三种译法"随规模下降**（base 上 27.8%→18.5%→13.0%），
+-> 说明**二选一框架在大模型上更合用**；
+-> ② **instruct 比同尺度 base 更容易跑出候选之外**（0.5B 上 45.4% vs 27.8%）。
+-
+-### ⚪ 3. 没做的（都有明确原因，已写进 limitation）
+-
+ | 项 | 原因 |
+ |---|---|
+-| **框架效应 / 术语表效应的 item 方差** | 只做了语境效应（`itemvar_15b`）。再写 ~50 词第 2 句即可补 |
+-| **14B-Instruct 自由生成** | 正在续跑；MPS 内存极紧（空闲常低于 300MB），慢 |
+-| **InternLM 跨家族** | remote code 与 `transformers` 5.17 不兼容（`DynamicCache.from_legacy_cache` 已删） |
+-| **MiniCPM3-4B 跨家族** | 只有 chat 版、无纯 base；审查方建议加，我判断会变成"第二个 instruct 对照"而未加 —— **待裁决** |
+-| **候选集重建** | 约 1/3 输出在候选之外，但换候选 = 换 DV，已有结果会全部不可比 |
++| **框架效应 / 术语表效应的 item 方差** | 只做了语境效应（`itemvar_15b`） |
++| **InternLM 跨家族** | remote code 与 `transformers` 5.17 不兼容 |
++| **MiniCPM3-4B 跨家族** | 只有 chat 版，会变成"第二个 instruct 对照" —— **待裁决** |
++| **候选集重建** | 约 1/3 输出在候选之外，但换候选 = 换 DV，已有结果全部不可比 |
++| **候选重叠的领域裁决** | `bomb=下包点` / `plant=下包`、`tank=坦克` / `tanker=坦克位` 等 10 组（见 `notes/16` 第二节），**必须人工定，本轮不擅自改 gold** |
+ | **14B patching** | 本机 48G 内存的硬限制（14B bf16 就要 28G） |
+ | 博客初稿 | 未开始 |
+ 
+@@ -151,8 +139,9 @@
+ |---|---|
+ | **每个单元后 `del` + `gc.collect()` + `torch.mps.empty_cache()`** | 不然 MPS 分配器一路涨到 28G 上限（P40） |
+ | **14B 必须用 `02_extract_big.py` / `21_freegen.py --big`** | 省内存模式；普通脚本直接 OOM |
+-| **断点续跑会自动生效**，崩溃后直接重跑同一命令 | `load_done_keys` |
++| **断点续跑会自动生效**，崩溃后直接重跑同一命令 | `load_done_keys` + `.run.json` 指纹 |
+ | **不要用 `path.open("w")` 写中间产物** | 用 `_readout.atomic_write_jsonl` |
++| **换了脚本/参数/数据就必须换新 tag** | `_run_guard.prepare_run` 会拒绝续跑（这是保护，不是 bug） |
+ | **跑前先跑 `preflight_candidates`** | 查零宽 token、字节回退、两候选首 token 碰撞（P35） |
+ 
+ ### 3.3 两种模型目录布局（P33，很容易踩）
+@@ -169,7 +158,7 @@
+ | Qwen2.5-0.5B / 1.5B / 7B / 14B | `models/` 或 HF 缓存 | ✅ |
+ | Qwen2.5-0.5B/1.5B/7B/14B-Instruct | `models/` | ✅ 14B 是 29.55G，8 分片逐字节校验通过 |
+ | Llama-3.2-1B | `unsloth/Llama-3.2-1B`（HF 缓存） | ✅ |
+-| Yi-1.5-9B | `01-ai/Yi-1.5-9B`（HF 缓存） | ✅ 结果在 `wordlevel_xfam-yi15-9b.jsonl` |
++| Yi-1.5-9B | `01-ai/Yi-1.5-9B`（HF 缓存） | ✅ |
+ | InternLM2.5-1.8B | `internlm/internlm2_5-1_8b` | ⚠️ 加载不兼容，已放弃 |
+ 
+ ---
+@@ -178,19 +167,18 @@
+ 
+ | 文档 | 看什么 |
+ |---|---|
+-| **`notes/15-最终结论汇总.md`** | ⭐ **不再改口的结论**。能说什么/不能说什么/回答不了什么 |
+-| `results/analysis/cond7_final.md` | cond7 六产物终稿表 |
+-| `notes/13-多尺度与新增实验.md` | 十五节，多尺度全过程（**第八节那条已被 cond7 修正，读之前先看提示**） |
++| **`notes/15-最终结论汇总.md`** | 能说什么/不能说什么（**顶部有本轮更正提示**） |
++| **`notes/16-修复与学习指南.md`** | ⭐ 本轮新增：三个"为什么"、待人工审核清单、什么必须重跑 |
++| **`review/DSH-REPORT-001.md`** | 本轮命令、退出码、证据路径、失败与未做项 |
++| `results/analysis/cond7_final.md` | cond7 六产物终稿（**顶部有更正提示**） |
++| `notes/13-多尺度与新增实验.md` | 多尺度全过程（第八节那条已被 cond7 修正） |
+ | `notes/12-弯路台账.md` | **P1–P40 全部坑**，接手前强烈建议扫一遍 |
+-| `notes/14-改进方案.md` | 怎么改的结构化方案（**独立性与候选集两条我已按用户判断下调了定位**） |
+-| `notes/11`、`notes/10` | 审查问题核对、原理教程（大白话版看 `notes/10`） |
+-| `review/00-索引.md` | 审查往来索引 + 最新状态快照 |
+-| `review/回答合集6.md` | 对《问题合集 6》《问题合集 7》《总体评估》的逐条回应 |
++| `review/00-索引.md` | 审查往来索引 + 状态快照 |
+ | `results/void/VOID.md` | **作废产物清单，不要引用** |
+ 
+ ---
+ 
+-## 五、最容易犯的三个错（我犯过）
++## 五、最容易犯的四个错（我犯过）
+ 
+ 1. **把"能说谁比谁大"当成"能说大多少"**
+    同一现象换把尺子差 2–4 倍（首 token +7.18 / 整串 +3.30 / 软 +1.77）。
+@@ -199,12 +187,14 @@
+ 2. **"完美零效应"不先怀疑是 bug**
+    cond7 曾算出 `+0.00`、sd `0.00`、141 条无一例外 ——
+    真相是脚本漏了一个分支，两列数据同源（P39）。
+-   **任何"完全等于常数"的结果，先查是不是两列同源。**
+ 
+ 3. **拿小样本快照下结论**
+    曾用"修复后头 50 条"报出 52%，累积一算是 32%（P37）。
+-   **修复类改动后要看累积曲线是否收敛。**
+ 
++4. **（本轮新增）把"条件差"当成"因素贡献"**
++   `cond6 − cond7` 同时改了措辞/句长/信息量，差值不能归因给"照抄"。
++   **两个条件同时变，就只能报告差值，不能报告归因。**
++
+ ---
+ 
+ ## 六、接手后建议的第一步
+@@ -212,16 +202,18 @@
+ ```bash
+ cd /workspace/term-sense-interp
+ 
+-# 1) 先看结论，建立预期
++# 1) 先看结论与新指南，建立预期
+ less notes/15-最终结论汇总.md
++less notes/16-修复与学习指南.md
+ 
+-# 2) 扫一遍坑
+-less notes/12-弯路台账.md
++# 2) 跑一遍单测与只读审计，确认测量工具是好的
++.venv/bin/python -m unittest discover -s tests -v
++.venv/bin/python scripts/23_dsh_audit.py
+ 
+-# 3) 续跑两个自由生成（可后台挂着）
++# 3) 续跑 14B-instruct 自由生成（可后台挂着，注意 MPS 内存）
+ nohup .venv/bin/python scripts/21_freegen.py \
+-  --model models/Qwen2.5-1.5B-Instruct --tag freegen-15bi --instruct \
+-  > results/logs/fg_15bi.log 2>&1 &
++  --model models/Qwen2.5-14B-Instruct --tag freegen-14bi --instruct --dtype bfloat16 --big \
++  > results/logs/fg_14bi.log 2>&1 &
+ 
+ # 4) 复现主结果，确认环境是通的
+ .venv/bin/python scripts/08_stats.py --tags exp224-05b exp224 exp224-7b exp224-14b

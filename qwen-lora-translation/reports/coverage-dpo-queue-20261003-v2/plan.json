@@ -1,0 +1,24 @@
+{
+  "protocol": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/coverage_dpo_v2_20261003.json",
+    "sha256": "774eb6811c83e786f025c50e95921d08a42695844e35dca5c04be3ea16e726b8",
+    "bytes": 10867
+  },
+  "order": [
+    "sft",
+    "dpo"
+  ],
+  "GPU_serial": true,
+  "finite_queue_only": true,
+  "automatic_monitoring": false,
+  "phases": [
+    "train both88",
+    "independent training audit",
+    "dev200 both and full scores",
+    "freeze dev gates",
+    "exposed regression300 both and full scores",
+    "independent audit",
+    "curves and editable Excel"
+  ],
+  "supersedes_failed_queue": "reports/coverage-dpo-queue-20261003"
+}

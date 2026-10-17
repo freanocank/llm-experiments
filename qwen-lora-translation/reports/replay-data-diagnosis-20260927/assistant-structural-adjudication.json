@@ -1,0 +1,42 @@
+{
+  "reviewer": "Codex assistant; model-assisted structural review, not human LQE",
+  "selection": "All four flagged candidates across the three flagged items in the preselected 60-row set",
+  "human_review": "NOT_RUN",
+  "no_reference_or_translation_changes": true,
+  "no_training_selection_from_these_items": true,
+  "decisions": [
+    {
+      "segment_id": "EK2-018ef168845a456c9b92",
+      "candidate": "B",
+      "decision": "CONTEXTUAL_REVIEW_NOT_CONFIRMED_ERROR",
+      "reason": "中文保留姓名变量并省略重复的主语代词，可以正常表达原意。不能仅因缺少ScribStorySheHe变量判错；若该变量还承担其它运行时功能，需要项目脚本或实际界面确认。",
+      "evidence": "[ROOT.Char.Custom('ScribStoryName')]想挖多少洞就挖多少洞！"
+    },
+    {
+      "segment_id": "EK2-323b73e08b3aad2c8767",
+      "candidate": "D",
+      "decision": "LITERAL_MARKUP_CHANGED",
+      "reason": "原文与参考中的ASCII结束标记#!变成了#加全角叹号。字符级标记改写已确认，未声称已在游戏中复现渲染故障。",
+      "evidence": "#bold又一次#！"
+    },
+    {
+      "segment_id": "EK2-3a4dc2f7285f2ce4dfa3",
+      "candidate": "C",
+      "decision": "LITERAL_MARKUP_CHANGED_AND_REFERENCE_OMITTED",
+      "reason": "+15后的结束标记#!缺少叹号，且$crown_authority_0$基准引用缺失。新增[crown_authority|E]本身不单独算错误；需区分可接受的显式链接增补与已改变的结构。",
+      "evidence": "#P +15#[fervor_equilibrium|E]；每高一级[crown_authority|E]"
+    },
+    {
+      "segment_id": "EK2-3a4dc2f7285f2ce4dfa3",
+      "candidate": "D",
+      "decision": "LITERAL_MARKUP_CHANGED",
+      "reason": "数处ASCII结束标记#!被改为#加全角叹号。这里只确认可直接比对的标记改写，不把术语偏好一起归入格式错误。",
+      "evidence": "#V神秘继承权#！；#P +15#！；#P +5#！"
+    }
+  ],
+  "limitations": [
+    "This is a selected structural review, not a representative estimate of semantic error prevalence.",
+    "Existing anonymous candidate assignments were preserved; human preference fields remain empty.",
+    "The assistant had already inspected system-level examples; this does not substitute for independent blinded human judgment."
+  ]
+}

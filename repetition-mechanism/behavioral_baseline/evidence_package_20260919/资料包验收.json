@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-09-18T18:53:03.893697+00:00",
+  "original_source_files_checked_unchanged": 62,
+  "records_exact_output_and_input_checks": 52,
+  "source_package_hashes_checked": 62,
+  "recommended_case_groups": 4,
+  "recommended_case_full_io_records": 11,
+  "record_links_verified": 52,
+  "repeated_fragment_locations_verified": true,
+  "strict_token_repetition_ranges_verified": true,
+  "input_copies_retained": true,
+  "credential_scan": {
+    "files": 463,
+    "patterns": [
+      "private_key",
+      "openai_key",
+      "huggingface_key",
+      "github_key",
+      "aws_access_key",
+      "bearer_value",
+      "credential_url",
+      "literal_secret"
+    ],
+    "findings": 0,
+    "note": "对明确白名单文本文件作模式扫描；未发现凭据，无需改写原记录。扫描不构成无限范围的秘密不存在证明。"
+  },
+  "weights_or_internal_activation_data_packaged": false,
+  "new_inference_calls": 0,
+  "archive": "提示词调整与重复生成_资料包.zip",
+  "archive_checks": "ZIP写入后逐文件SHA-256、成员集合、CRC检验；脚本仅在通过后返回成功"
+}

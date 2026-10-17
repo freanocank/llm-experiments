@@ -1,0 +1,678 @@
+{
+  "script": "scripts/31_dsh_verify_final.py",
+  "generated_at": "2026-09-17T15:39:12+08:00",
+  "mode": "read-only (no model weights loaded, no project data written)",
+  "exit_codes": {
+    "all_ok": 0,
+    "round_start_changed": 2,
+    "before_snapshot_unexpected_change": 3,
+    "decomposition_mismatch": 4
+  },
+  "A_round_start_27": {
+    "manifest": "results/repair_20260917/dsh001/evidence/hashes_round_start.txt",
+    "n": 27,
+    "unchanged": 27,
+    "mismatched": [],
+    "missing": [],
+    "files": [
+      {
+        "path": "data/processed/dataset.jsonl",
+        "status": "unchanged",
+        "expected": "80b3f7459bd411303dbfcf9619d39508787cf7c7807858174e8062b8ba79977f",
+        "actual": "80b3f7459bd411303dbfcf9619d39508787cf7c7807858174e8062b8ba79977f"
+      },
+      {
+        "path": "data/raw/gaming_polysemy_terms.json",
+        "status": "unchanged",
+        "expected": "77e7d0b596ffd676bdd3e78a6e57095f95d6ee306d2c182474c3a2d80245a44e",
+        "actual": "77e7d0b596ffd676bdd3e78a6e57095f95d6ee306d2c182474c3a2d80245a44e"
+      },
+      {
+        "path": "results/baseline/exp224-05b-instruct.jsonl",
+        "status": "unchanged",
+        "expected": "b3b84c6fd3f625952e1b545ecc87a14ec13c67079f486b4ae26f510e19184d30",
+        "actual": "b3b84c6fd3f625952e1b545ecc87a14ec13c67079f486b4ae26f510e19184d30"
+      },
+      {
+        "path": "results/baseline/exp224-05b.jsonl",
+        "status": "unchanged",
+        "expected": "a79f606151e70cae1d10c2770d48ab631e66a77a85ac8430b155da88a0c2951f",
+        "actual": "a79f606151e70cae1d10c2770d48ab631e66a77a85ac8430b155da88a0c2951f"
+      },
+      {
+        "path": "results/baseline/exp224-14b-cond7.jsonl",
+        "status": "unchanged",
+        "expected": "993654a1841f66805453d9c0468c7f315e5da6cf06c11008173d3e475061bf5f",
+        "actual": "993654a1841f66805453d9c0468c7f315e5da6cf06c11008173d3e475061bf5f"
+      },
+      {
+        "path": "results/baseline/exp224-14b-instruct.jsonl",
+        "status": "unchanged",
+        "expected": "7a0e10bb87e34c4bcb675bde3e13dbcea71a10ee5106461184d1917d76ffb392",
+        "actual": "7a0e10bb87e34c4bcb675bde3e13dbcea71a10ee5106461184d1917d76ffb392"
+      },
+      {
+        "path": "results/baseline/exp224-14b.jsonl",
+        "status": "unchanged",
+        "expected": "62745a5289b5729b98d8b3fd5c886f5db27ced059adf8608d91ec46d72f3a3fa",
+        "actual": "62745a5289b5729b98d8b3fd5c886f5db27ced059adf8608d91ec46d72f3a3fa"
+      },
+      {
+        "path": "results/baseline/exp224-15b-instruct-cond7.jsonl",
+        "status": "unchanged",
+        "expected": "97291781b00baeabe8052d0bbcc3f0cc369ebde44a92c4237baff987b5ff44dd",
+        "actual": "97291781b00baeabe8052d0bbcc3f0cc369ebde44a92c4237baff987b5ff44dd"
+      },
+      {
+        "path": "results/baseline/exp224-15b-instruct.jsonl",
+        "status": "unchanged",
+        "expected": "b3b002b56d3e71d827a195c0b6c264891cc721e07faa7c302306c3c46e6b22d3",
+        "actual": "b3b002b56d3e71d827a195c0b6c264891cc721e07faa7c302306c3c46e6b22d3"
+      },
+      {
+        "path": "results/baseline/exp224-7b-cond7.jsonl",
+        "status": "unchanged",
+        "expected": "746d0d46d496bb4b4d9c2f763f564b471f8741421ee44f2db01481b0c1035678",
+        "actual": "746d0d46d496bb4b4d9c2f763f564b471f8741421ee44f2db01481b0c1035678"
+      },
+      {
+        "path": "results/baseline/exp224-7b-instruct-cond7.jsonl",
+        "status": "unchanged",
+        "expected": "7239135f33bcbad1bc7843b8e428778530fcbcfdfdd835af319bc25dcf9fa0a7",
+        "actual": "7239135f33bcbad1bc7843b8e428778530fcbcfdfdd835af319bc25dcf9fa0a7"
+      },
+      {
+        "path": "results/baseline/exp224-7b-instruct.jsonl",
+        "status": "unchanged",
+        "expected": "7a82c53d9b66b1dd129a8e9b9592a5a734e7b139805bd20048f77d9adc802e0f",
+        "actual": "7a82c53d9b66b1dd129a8e9b9592a5a734e7b139805bd20048f77d9adc802e0f"
+      },
+      {
+        "path": "results/baseline/exp224-7b.jsonl",
+        "status": "unchanged",
+        "expected": "50f6a5325b69b2c121d8619432e77ae4fab2b68f390ae293df797df56336af55",
+        "actual": "50f6a5325b69b2c121d8619432e77ae4fab2b68f390ae293df797df56336af55"
+      },
+      {
+        "path": "results/baseline/exp224-cond7.jsonl",
+        "status": "unchanged",
+        "expected": "9bf02653ad35aaf979c1e2ec794e56a45855cddb7c7d3b9b6b9776da6113e490",
+        "actual": "9bf02653ad35aaf979c1e2ec794e56a45855cddb7c7d3b9b6b9776da6113e490"
+      },
+      {
+        "path": "results/baseline/exp224.jsonl",
+        "status": "unchanged",
+        "expected": "679b85d7c697f6f2cbcbcef67b2c07b53c1c0a42620d9056b62bce9794e54b16",
+        "actual": "679b85d7c697f6f2cbcbcef67b2c07b53c1c0a42620d9056b62bce9794e54b16"
+      },
+      {
+        "path": "results/analysis/freegen_freegen-05b.jsonl",
+        "status": "unchanged",
+        "expected": "22ff25526a5d408bad170ea3c2d4a0971030fb1b23f3b1037ead9b82a25528b5",
+        "actual": "22ff25526a5d408bad170ea3c2d4a0971030fb1b23f3b1037ead9b82a25528b5"
+      },
+      {
+        "path": "results/analysis/freegen_freegen-05bi.jsonl",
+        "status": "unchanged",
+        "expected": "f44195792677eba870042bdf4f38bdf54e6c5266379078457cce9392e5b4c433",
+        "actual": "f44195792677eba870042bdf4f38bdf54e6c5266379078457cce9392e5b4c433"
+      },
+      {
+        "path": "results/analysis/freegen_freegen-14b.jsonl",
+        "status": "unchanged",
+        "expected": "530de5982e8feeac6bbae170d78de3ccb744db74f6aba4fd4ace2879b23fda64",
+        "actual": "530de5982e8feeac6bbae170d78de3ccb744db74f6aba4fd4ace2879b23fda64"
+      },
+      {
+        "path": "results/analysis/freegen_freegen-14bi.jsonl",
+        "status": "unchanged",
+        "expected": "35f1ba731ec6c157d9d683e74459e59a51ffdf2f3f8a83ba3efa2c418cd12686",
+        "actual": "35f1ba731ec6c157d9d683e74459e59a51ffdf2f3f8a83ba3efa2c418cd12686"
+      },
+      {
+        "path": "results/analysis/freegen_freegen-15b.jsonl",
+        "status": "unchanged",
+        "expected": "fc3fa99e5fbbb4ee6278abdefd4e7160c7c1236bd1bd9fa091fd88920cd900cd",
+        "actual": "fc3fa99e5fbbb4ee6278abdefd4e7160c7c1236bd1bd9fa091fd88920cd900cd"
+      },
+      {
+        "path": "results/analysis/freegen_freegen-15bi.jsonl",
+        "status": "unchanged",
+        "expected": "cf79e5ee5e5b8b84170d525e4c3e111778bc48c6ac83af0a0f262c1cdeca30d5",
+        "actual": "cf79e5ee5e5b8b84170d525e4c3e111778bc48c6ac83af0a0f262c1cdeca30d5"
+      },
+      {
+        "path": "results/analysis/cond7_14b.json",
+        "status": "unchanged",
+        "expected": "bc758c77e6396648a04f1a574d471688575c418fc304961211e2c21c0344a637",
+        "actual": "bc758c77e6396648a04f1a574d471688575c418fc304961211e2c21c0344a637"
+      },
+      {
+        "path": "results/analysis/cond7_14bi.json",
+        "status": "unchanged",
+        "expected": "dd43591156f8fbaef278b0657906a6f4d93a7ad0bd221fefe8657037b80caed9",
+        "actual": "dd43591156f8fbaef278b0657906a6f4d93a7ad0bd221fefe8657037b80caed9"
+      },
+      {
+        "path": "results/analysis/cond7_15b.json",
+        "status": "unchanged",
+        "expected": "abc3f1c2b6989a07dffb3c5c6bcd41a62721128c5eda99928ee92186434b0fc9",
+        "actual": "abc3f1c2b6989a07dffb3c5c6bcd41a62721128c5eda99928ee92186434b0fc9"
+      },
+      {
+        "path": "results/analysis/cond7_15bi.json",
+        "status": "unchanged",
+        "expected": "8ba75182030b8bde8859b3c3f657f04b04618f62062d1b73c227bf4c42e5609e",
+        "actual": "8ba75182030b8bde8859b3c3f657f04b04618f62062d1b73c227bf4c42e5609e"
+      },
+      {
+        "path": "results/analysis/cond7_7b.json",
+        "status": "unchanged",
+        "expected": "bf63ffa0837696e337c0e55b4ff7e71e9da57682423b08f2f962b7586378f397",
+        "actual": "bf63ffa0837696e337c0e55b4ff7e71e9da57682423b08f2f962b7586378f397"
+      },
+      {
+        "path": "results/analysis/cond7_7bi.json",
+        "status": "unchanged",
+        "expected": "5b1947dd3422e5590a832effdd16899a4aa03047976a72c52a8073bd55056e10",
+        "actual": "5b1947dd3422e5590a832effdd16899a4aa03047976a72c52a8073bd55056e10"
+      }
+    ]
+  },
+  "B_before_snapshot_47": {
+    "snapshot_utc": "2026-09-17T06:49:08.283746+00:00",
+    "n_raw": 47,
+    "changed": [
+      "results/analysis/freegen_freegen-15bi.jsonl"
+    ],
+    "allowed_changed": [
+      "results/analysis/freegen_freegen-15bi.jsonl"
+    ],
+    "unexpected_changed": [],
+    "files": [
+      {
+        "path": "results/baseline/exp224-05b.jsonl",
+        "snapshot_sha256": "a79f606151e70cae1d10c2770d48ab631e66a77a85ac8430b155da88a0c2951f",
+        "mtime": "2026-09-17T05:59:50+08:00",
+        "size": 1942034,
+        "current_sha256": "a79f606151e70cae1d10c2770d48ab631e66a77a85ac8430b155da88a0c2951f",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "results/baseline/exp95-7b.jsonl",
+        "snapshot_sha256": "8d75b6706b074fadce8ed259b2268d7e0893dbeb820b495e977c93aa7ef899e6",
+        "mtime": "2026-09-16T20:48:44+08:00",
+        "size": 660600,
+        "current_sha256": "8d75b6706b074fadce8ed259b2268d7e0893dbeb820b495e977c93aa7ef899e6",
+        "status": "unchanged",
+        "lines": 570,
+        "unique_keys": 570
+      },
+      {
+        "path": "results/baseline/exp224-14b-cond7.jsonl",
+        "snapshot_sha256": "993654a1841f66805453d9c0468c7f315e5da6cf06c11008173d3e475061bf5f",
+        "mtime": "2026-09-17T11:49:08+08:00",
+        "size": 2196807,
+        "current_sha256": "993654a1841f66805453d9c0468c7f315e5da6cf06c11008173d3e475061bf5f",
+        "status": "unchanged",
+        "lines": 1717,
+        "unique_keys": 1717
+      },
+      {
+        "path": "results/baseline/exp95_gain.jsonl",
+        "snapshot_sha256": "7210b9b524919a96520169340c2fed379e7539a32934f6bfd2561aeebf8adb56",
+        "mtime": "2026-09-16T20:39:42+08:00",
+        "size": 1849243,
+        "current_sha256": "7210b9b524919a96520169340c2fed379e7539a32934f6bfd2561aeebf8adb56",
+        "status": "unchanged",
+        "lines": 570,
+        "unique_keys": 570
+      },
+      {
+        "path": "results/baseline/exp224-7b-cond7.jsonl",
+        "snapshot_sha256": "746d0d46d496bb4b4d9c2f763f564b471f8741421ee44f2db01481b0c1035678",
+        "mtime": "2026-09-17T11:17:28+08:00",
+        "size": 1789803,
+        "current_sha256": "746d0d46d496bb4b4d9c2f763f564b471f8741421ee44f2db01481b0c1035678",
+        "status": "unchanged",
+        "lines": 1717,
+        "unique_keys": 1717
+      },
+      {
+        "path": "results/baseline/exp224-7b-instruct-cond7.jsonl",
+        "snapshot_sha256": "7239135f33bcbad1bc7843b8e428778530fcbcfdfdd835af319bc25dcf9fa0a7",
+        "mtime": "2026-09-17T11:58:27+08:00",
+        "size": 958546,
+        "current_sha256": "7239135f33bcbad1bc7843b8e428778530fcbcfdfdd835af319bc25dcf9fa0a7",
+        "status": "unchanged",
+        "lines": 1717,
+        "unique_keys": 1717
+      },
+      {
+        "path": "results/baseline/exp224-7b.jsonl",
+        "snapshot_sha256": "50f6a5325b69b2c121d8619432e77ae4fab2b68f390ae293df797df56336af55",
+        "mtime": "2026-09-17T04:10:39+08:00",
+        "size": 2074230,
+        "current_sha256": "50f6a5325b69b2c121d8619432e77ae4fab2b68f390ae293df797df56336af55",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "results/baseline/exp166-7b_166words_backup.jsonl",
+        "snapshot_sha256": "0d7244a14a43e5a282f2641f7ecf9f5dce29ce3f95e625e504ec0838fa268084",
+        "mtime": "2026-09-16T22:45:21+08:00",
+        "size": 1157809,
+        "current_sha256": "0d7244a14a43e5a282f2641f7ecf9f5dce29ce3f95e625e504ec0838fa268084",
+        "status": "unchanged",
+        "lines": 996,
+        "unique_keys": 996
+      },
+      {
+        "path": "results/baseline/qwen2.5-7b.jsonl",
+        "snapshot_sha256": "8e6dac300563a89a366e1703f3836bb0983c47f743106eccf4d63ecedba00d6b",
+        "mtime": "2026-09-16T19:45:48+08:00",
+        "size": 334085,
+        "current_sha256": "8e6dac300563a89a366e1703f3836bb0983c47f743106eccf4d63ecedba00d6b",
+        "status": "unchanged",
+        "lines": 288,
+        "unique_keys": 288
+      },
+      {
+        "path": "results/baseline/exp224-cond7.jsonl",
+        "snapshot_sha256": "9bf02653ad35aaf979c1e2ec794e56a45855cddb7c7d3b9b6b9776da6113e490",
+        "mtime": "2026-09-17T10:30:28+08:00",
+        "size": 4041997,
+        "current_sha256": "9bf02653ad35aaf979c1e2ec794e56a45855cddb7c7d3b9b6b9776da6113e490",
+        "status": "unchanged",
+        "lines": 1717,
+        "unique_keys": 1717
+      },
+      {
+        "path": "results/baseline/exp95.jsonl",
+        "snapshot_sha256": "8aca9d50369386eae2ea86b99d5a842a95641d784b7e0fe00c45a37e78b203a2",
+        "mtime": "2026-09-16T20:34:38+08:00",
+        "size": 1187436,
+        "current_sha256": "8aca9d50369386eae2ea86b99d5a842a95641d784b7e0fe00c45a37e78b203a2",
+        "status": "unchanged",
+        "lines": 570,
+        "unique_keys": 570
+      },
+      {
+        "path": "results/baseline/qwen2.5-1.5b-v3_gain.jsonl",
+        "snapshot_sha256": "c8545ff85ee02509a04bfcd2f6c11ad3644605220fdab019c2bbdd30c42d8c3a",
+        "mtime": "2026-09-16T18:40:29+08:00",
+        "size": 923032,
+        "current_sha256": "c8545ff85ee02509a04bfcd2f6c11ad3644605220fdab019c2bbdd30c42d8c3a",
+        "status": "unchanged",
+        "lines": 288,
+        "unique_keys": 288
+      },
+      {
+        "path": "results/baseline/exp224-15b-instruct-cond7.jsonl",
+        "snapshot_sha256": "97291781b00baeabe8052d0bbcc3f0cc369ebde44a92c4237baff987b5ff44dd",
+        "mtime": "2026-09-17T11:53:48+08:00",
+        "size": 977812,
+        "current_sha256": "97291781b00baeabe8052d0bbcc3f0cc369ebde44a92c4237baff987b5ff44dd",
+        "status": "unchanged",
+        "lines": 1717,
+        "unique_keys": 1717
+      },
+      {
+        "path": "results/baseline/exp224-15b-instruct.jsonl",
+        "snapshot_sha256": "b3b002b56d3e71d827a195c0b6c264891cc721e07faa7c302306c3c46e6b22d3",
+        "mtime": "2026-09-17T05:58:09+08:00",
+        "size": 874427,
+        "current_sha256": "b3b002b56d3e71d827a195c0b6c264891cc721e07faa7c302306c3c46e6b22d3",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "results/baseline/exp224-14b.jsonl",
+        "snapshot_sha256": "62745a5289b5729b98d8b3fd5c886f5db27ced059adf8608d91ec46d72f3a3fa",
+        "mtime": "2026-09-17T07:07:25+08:00",
+        "size": 2006594,
+        "current_sha256": "62745a5289b5729b98d8b3fd5c886f5db27ced059adf8608d91ec46d72f3a3fa",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "results/baseline/exp166-7b.jsonl",
+        "snapshot_sha256": "f2fdbc3777d446276808d0f7038bfc23dbec524593bdbfab6dd6b91206c9a839",
+        "mtime": "2026-09-16T22:47:34+08:00",
+        "size": 1537831,
+        "current_sha256": "f2fdbc3777d446276808d0f7038bfc23dbec524593bdbfab6dd6b91206c9a839",
+        "status": "unchanged",
+        "lines": 1314,
+        "unique_keys": 1314
+      },
+      {
+        "path": "results/baseline/qwen2.5-1.5b-v3.jsonl",
+        "snapshot_sha256": "7f3153df4146f2586c49191000d8ad44bb834f78077437b1bcfebcacfe4e4ca7",
+        "mtime": "2026-09-16T18:34:19+08:00",
+        "size": 590200,
+        "current_sha256": "7f3153df4146f2586c49191000d8ad44bb834f78077437b1bcfebcacfe4e4ca7",
+        "status": "unchanged",
+        "lines": 288,
+        "unique_keys": 288
+      },
+      {
+        "path": "results/baseline/exp224-7b-instruct.jsonl",
+        "snapshot_sha256": "7a82c53d9b66b1dd129a8e9b9592a5a734e7b139805bd20048f77d9adc802e0f",
+        "mtime": "2026-09-17T08:23:42+08:00",
+        "size": 874822,
+        "current_sha256": "7a82c53d9b66b1dd129a8e9b9592a5a734e7b139805bd20048f77d9adc802e0f",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "results/baseline/exp166_gain.jsonl",
+        "snapshot_sha256": "240ed9d48a203b84f6552a5848d25c8101cbaec7972c4121c18b0b0ca7f608ff",
+        "mtime": "2026-09-16T22:29:30+08:00",
+        "size": 4285788,
+        "current_sha256": "240ed9d48a203b84f6552a5848d25c8101cbaec7972c4121c18b0b0ca7f608ff",
+        "status": "unchanged",
+        "lines": 1314,
+        "unique_keys": 1314
+      },
+      {
+        "path": "results/baseline/qwen2.5-1.5b-v4.jsonl",
+        "snapshot_sha256": "f4c1655ef6c5dc7efa55e38947023175299e5a069031fba91af9404639c35200",
+        "mtime": "2026-09-16T19:26:57+08:00",
+        "size": 600064,
+        "current_sha256": "f4c1655ef6c5dc7efa55e38947023175299e5a069031fba91af9404639c35200",
+        "status": "unchanged",
+        "lines": 288,
+        "unique_keys": 288
+      },
+      {
+        "path": "results/baseline/exp224.jsonl",
+        "snapshot_sha256": "679b85d7c697f6f2cbcbcef67b2c07b53c1c0a42620d9056b62bce9794e54b16",
+        "mtime": "2026-09-17T04:23:56+08:00",
+        "size": 3692034,
+        "current_sha256": "679b85d7c697f6f2cbcbcef67b2c07b53c1c0a42620d9056b62bce9794e54b16",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "results/baseline/exp224-05b-instruct.jsonl",
+        "snapshot_sha256": "b3b84c6fd3f625952e1b545ecc87a14ec13c67079f486b4ae26f510e19184d30",
+        "mtime": "2026-09-17T06:01:39+08:00",
+        "size": 873286,
+        "current_sha256": "b3b84c6fd3f625952e1b545ecc87a14ec13c67079f486b4ae26f510e19184d30",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "results/baseline/exp166.jsonl",
+        "snapshot_sha256": "dcdd62c76e57f05651759460f7d424cc44f0159a64341577c6668e734b62474a",
+        "mtime": "2026-09-16T23:00:13+08:00",
+        "size": 2816566,
+        "current_sha256": "dcdd62c76e57f05651759460f7d424cc44f0159a64341577c6668e734b62474a",
+        "status": "unchanged",
+        "lines": 1344,
+        "unique_keys": 1344
+      },
+      {
+        "path": "results/baseline/exp224-14b-instruct.jsonl",
+        "snapshot_sha256": "7a0e10bb87e34c4bcb675bde3e13dbcea71a10ee5106461184d1917d76ffb392",
+        "mtime": "2026-09-17T13:02:42+08:00",
+        "size": 1029521,
+        "current_sha256": "7a0e10bb87e34c4bcb675bde3e13dbcea71a10ee5106461184d1917d76ffb392",
+        "status": "unchanged",
+        "lines": 1717,
+        "unique_keys": 1717
+      },
+      {
+        "path": "results/baseline/qwen2.5-1.5b-v4_gain.jsonl",
+        "snapshot_sha256": "a010ca03d8608b6f4799be5edbadb2ecfc5ffda1b9dc075f980f5176ba2e7d77",
+        "mtime": "2026-09-16T19:43:16+08:00",
+        "size": 932896,
+        "current_sha256": "a010ca03d8608b6f4799be5edbadb2ecfc5ffda1b9dc075f980f5176ba2e7d77",
+        "status": "unchanged",
+        "lines": 288,
+        "unique_keys": 288
+      },
+      {
+        "path": "results/patching/exp224-7b.jsonl",
+        "snapshot_sha256": "292cc6907f98c4e824604cb8ea2350ad6f23d645cc86df9a40071d4400bc8143",
+        "mtime": "2026-09-17T07:19:48+08:00",
+        "size": 1610839,
+        "current_sha256": "292cc6907f98c4e824604cb8ea2350ad6f23d645cc86df9a40071d4400bc8143",
+        "status": "unchanged",
+        "lines": 7040,
+        "unique_keys": 220
+      },
+      {
+        "path": "results/patching/qwen2.5-7b.jsonl",
+        "snapshot_sha256": "525a5129915ed7458470e7d822ba9b4ee767dce5f490d5acc910325d11381426",
+        "mtime": "2026-09-16T20:11:45+08:00",
+        "size": 233233,
+        "current_sha256": "525a5129915ed7458470e7d822ba9b4ee767dce5f490d5acc910325d11381426",
+        "status": "unchanged",
+        "lines": 1472,
+        "unique_keys": 46
+      },
+      {
+        "path": "results/patching/qwen2.5-1.5b.jsonl",
+        "snapshot_sha256": "09a536c696b9c3bc3bb9004d300a48bca79e819cd64885a54b8aa4c8b4378590",
+        "mtime": "2026-09-16T20:02:06+08:00",
+        "size": 261672,
+        "current_sha256": "09a536c696b9c3bc3bb9004d300a48bca79e819cd64885a54b8aa4c8b4378590",
+        "status": "unchanged",
+        "lines": 1472,
+        "unique_keys": 46
+      },
+      {
+        "path": "results/patching/exp166-7b.jsonl",
+        "snapshot_sha256": "af667eeb6d0e7e2235468b17444ec0b10ea5e9d4bd325e15a3af078103afe825",
+        "mtime": "2026-09-16T23:16:31+08:00",
+        "size": 1098671,
+        "current_sha256": "af667eeb6d0e7e2235468b17444ec0b10ea5e9d4bd325e15a3af078103afe825",
+        "status": "unchanged",
+        "lines": 6912,
+        "unique_keys": 216
+      },
+      {
+        "path": "results/patching/exp224.jsonl",
+        "snapshot_sha256": "25856e052bd212f96431629c16daf68ad1ea7b3f136f31f427e092d5bec0e484",
+        "mtime": "2026-09-17T07:17:48+08:00",
+        "size": 2152037,
+        "current_sha256": "25856e052bd212f96431629c16daf68ad1ea7b3f136f31f427e092d5bec0e484",
+        "status": "unchanged",
+        "lines": 7040,
+        "unique_keys": 220
+      },
+      {
+        "path": "results/patching/exp219.jsonl",
+        "snapshot_sha256": "a10ba803f6e431bfbaedd2c0ad6b1a2faee905ea239053132dedde679c65339f",
+        "mtime": "2026-09-17T01:28:50+08:00",
+        "size": 1285135,
+        "current_sha256": "a10ba803f6e431bfbaedd2c0ad6b1a2faee905ea239053132dedde679c65339f",
+        "status": "unchanged",
+        "lines": 7072,
+        "unique_keys": 221
+      },
+      {
+        "path": "results/patching/exp166.jsonl",
+        "snapshot_sha256": "b54603da4a39ed2435c505576fff895566e67b9f8108d1ecc260a1a9a8063afb",
+        "mtime": "2026-09-16T22:12:26+08:00",
+        "size": 1230369,
+        "current_sha256": "b54603da4a39ed2435c505576fff895566e67b9f8108d1ecc260a1a9a8063afb",
+        "status": "unchanged",
+        "lines": 6912,
+        "unique_keys": 216
+      },
+      {
+        "path": "results/patching/exp219-7b.jsonl",
+        "snapshot_sha256": "4dcf16e3706ce45fecc921e9d453639bba0fb807a8e790e1354e2e12f1d462e2",
+        "mtime": "2026-09-17T01:58:07+08:00",
+        "size": 916571,
+        "current_sha256": "4dcf16e3706ce45fecc921e9d453639bba0fb807a8e790e1354e2e12f1d462e2",
+        "status": "unchanged",
+        "lines": 7072,
+        "unique_keys": 221
+      },
+      {
+        "path": "results/analysis/freegen_freegen-15bi.jsonl",
+        "snapshot_sha256": "f84cfd039860a8706938bf5fbc1414da7a5c1679831867e8226504c1ff012301",
+        "mtime": "2026-09-17T14:49:41+08:00",
+        "size": 330071,
+        "current_sha256": "cf79e5ee5e5b8b84170d525e4c3e111778bc48c6ac83af0a0f262c1cdeca30d5",
+        "status": "CHANGED",
+        "lines": 1653,
+        "unique_keys": 1653
+      },
+      {
+        "path": "results/analysis/freegen_freegen-05bi.jsonl",
+        "snapshot_sha256": "f44195792677eba870042bdf4f38bdf54e6c5266379078457cce9392e5b4c433",
+        "mtime": "2026-09-17T14:39:03+08:00",
+        "size": 352700,
+        "current_sha256": "f44195792677eba870042bdf4f38bdf54e6c5266379078457cce9392e5b4c433",
+        "status": "unchanged",
+        "lines": 1653,
+        "unique_keys": 1653
+      },
+      {
+        "path": "results/analysis/freegen_freegen-14b.jsonl",
+        "snapshot_sha256": "530de5982e8feeac6bbae170d78de3ccb744db74f6aba4fd4ace2879b23fda64",
+        "mtime": "2026-09-17T14:04:35+08:00",
+        "size": 435153,
+        "current_sha256": "530de5982e8feeac6bbae170d78de3ccb744db74f6aba4fd4ace2879b23fda64",
+        "status": "unchanged",
+        "lines": 1653,
+        "unique_keys": 1653
+      },
+      {
+        "path": "results/analysis/wordlevel_exp224.jsonl",
+        "snapshot_sha256": "3ba0fac5bce2583bda31ec4dccd4464d55d4e8831289e2ded3fcd33381f98ff6",
+        "mtime": "2026-09-17T07:50:30+08:00",
+        "size": 1160428,
+        "current_sha256": "3ba0fac5bce2583bda31ec4dccd4464d55d4e8831289e2ded3fcd33381f98ff6",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "results/analysis/freegen_freegen-14bi.jsonl",
+        "snapshot_sha256": "35f1ba731ec6c157d9d683e74459e59a51ffdf2f3f8a83ba3efa2c418cd12686",
+        "mtime": "2026-09-17T14:29:11+08:00",
+        "size": 78693,
+        "current_sha256": "35f1ba731ec6c157d9d683e74459e59a51ffdf2f3f8a83ba3efa2c418cd12686",
+        "status": "unchanged",
+        "lines": 300,
+        "unique_keys": 300
+      },
+      {
+        "path": "results/analysis/wordlevel_xfam-yi15-9b.jsonl",
+        "snapshot_sha256": "9988d5937b2289f8f09450a9b389440cc30f8cf64fcb97157271b8d92ba92c61",
+        "mtime": "2026-09-17T09:50:00+08:00",
+        "size": 1051552,
+        "current_sha256": "9988d5937b2289f8f09450a9b389440cc30f8cf64fcb97157271b8d92ba92c61",
+        "status": "unchanged",
+        "lines": 1350,
+        "unique_keys": 1350
+      },
+      {
+        "path": "results/analysis/wordlevel_exp224-14b.jsonl",
+        "snapshot_sha256": "8fc7f1abc3e0bde51d9c351584585080b7011a7a2c92be153f51b06ae48ff5e9",
+        "mtime": "2026-09-17T08:49:30+08:00",
+        "size": 1053446,
+        "current_sha256": "8fc7f1abc3e0bde51d9c351584585080b7011a7a2c92be153f51b06ae48ff5e9",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "results/analysis/freegen_freegen-15b.jsonl",
+        "snapshot_sha256": "fc3fa99e5fbbb4ee6278abdefd4e7160c7c1236bd1bd9fa091fd88920cd900cd",
+        "mtime": "2026-09-17T12:33:34+08:00",
+        "size": 427976,
+        "current_sha256": "fc3fa99e5fbbb4ee6278abdefd4e7160c7c1236bd1bd9fa091fd88920cd900cd",
+        "status": "unchanged",
+        "lines": 1653,
+        "unique_keys": 1653
+      },
+      {
+        "path": "results/analysis/wordlevel_xfam-yi15-9b.BOSBUG.jsonl",
+        "snapshot_sha256": "8467bdb262d6b55167253195d2b84034847ec36d69cfc6061af0846a1b88e484",
+        "mtime": "2026-09-17T09:22:15+08:00",
+        "size": 1215361,
+        "current_sha256": "8467bdb262d6b55167253195d2b84034847ec36d69cfc6061af0846a1b88e484",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "results/analysis/freegen_freegen-05b.jsonl",
+        "snapshot_sha256": "22ff25526a5d408bad170ea3c2d4a0971030fb1b23f3b1037ead9b82a25528b5",
+        "mtime": "2026-09-17T12:17:58+08:00",
+        "size": 427005,
+        "current_sha256": "22ff25526a5d408bad170ea3c2d4a0971030fb1b23f3b1037ead9b82a25528b5",
+        "status": "unchanged",
+        "lines": 1653,
+        "unique_keys": 1653
+      },
+      {
+        "path": "results/analysis/wordlevel_xfam-llama32-1b.jsonl",
+        "snapshot_sha256": "5ae268af054308df176eab68879c417b7ef885f2858511ecd319e068c90e5ca2",
+        "mtime": "2026-09-17T08:06:13+08:00",
+        "size": 1218060,
+        "current_sha256": "5ae268af054308df176eab68879c417b7ef885f2858511ecd319e068c90e5ca2",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "results/analysis/itemvar_itemvar-15b.jsonl",
+        "snapshot_sha256": "e0b900fbb79831b499fbc9c32cf1ff551de712d34b9fb212bf0f03a5144bc955",
+        "mtime": "2026-09-17T12:03:06+08:00",
+        "size": 72598,
+        "current_sha256": "e0b900fbb79831b499fbc9c32cf1ff551de712d34b9fb212bf0f03a5144bc955",
+        "status": "unchanged",
+        "lines": 316,
+        "unique_keys": 158
+      },
+      {
+        "path": "results/analysis/wordlevel_exp224-7b.jsonl",
+        "snapshot_sha256": "b142fc4d79b90cb4b305e3ca80ef5987090a73aceeeb46ede8de02645ce16ace",
+        "mtime": "2026-09-17T08:18:10+08:00",
+        "size": 1227641,
+        "current_sha256": "b142fc4d79b90cb4b305e3ca80ef5987090a73aceeeb46ede8de02645ce16ace",
+        "status": "unchanged",
+        "lines": 1568,
+        "unique_keys": 1568
+      },
+      {
+        "path": "data/processed/dataset.jsonl",
+        "snapshot_sha256": "80b3f7459bd411303dbfcf9619d39508787cf7c7807858174e8062b8ba79977f",
+        "mtime": "2026-09-17T09:54:10+08:00",
+        "size": 1825228,
+        "current_sha256": "80b3f7459bd411303dbfcf9619d39508787cf7c7807858174e8062b8ba79977f",
+        "status": "unchanged",
+        "lines": 1717,
+        "unique_keys": 1717
+      }
+    ]
+  },
+  "C_decomposition_1653": {
+    "total_units": 1717,
+    "terms_all": 224,
+    "terms_non_excluded": 216,
+    "non_excluded_units": 1653,
+    "non_excluded_regular_units": 1512,
+    "non_excluded_cond7_units": 141,
+    "all_cond7_units": 149,
+    "correct_decomposition": "216x7+141=1653",
+    "old_decomposition_numeric_coincidence": "224x7+85=1653 (both factors wrong)",
+    "correct_is_1653": true
+  },
+  "result": "ALL READ-ONLY CHECKS PASSED"
+}

@@ -1,0 +1,209 @@
+{
+  "status": "REGISTERED_CPU_INPUTS_NOT_GPU_RESULT",
+  "utc": "2026-10-09T11:04:24.824780+00:00",
+  "base": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "adapter": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-09_ul_context_refresh_dpo_01/step-0044",
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "preserve_thinking": false
+  },
+  "segment_ids": [
+    "EK2-595784b9dbe8d4782911",
+    "EK2-7098e971ce9cf6114767",
+    "EK2-5428d2afd1ece137c39f",
+    "EK2-964d0ce2e934a622d2fc",
+    "EK2-c78d955f9360afd91369",
+    "EK2-03729e49d96060c364d8",
+    "EK2-25559f333d531b5ce20d",
+    "EK2-e321fbb887614e9c288c"
+  ],
+  "conditions": [
+    {
+      "key": "native_tf32_1",
+      "promote_fp32": false,
+      "MLX_ENABLE_TF32": "1"
+    },
+    {
+      "key": "native_tf32_0",
+      "promote_fp32": false,
+      "MLX_ENABLE_TF32": "0"
+    },
+    {
+      "key": "fp32_tf32_0",
+      "promote_fp32": true,
+      "MLX_ENABLE_TF32": "0"
+    },
+    {
+      "key": "fp32_tf32_1",
+      "promote_fp32": true,
+      "MLX_ENABLE_TF32": "1"
+    }
+  ],
+  "fixed_output_tokens": 866,
+  "fixed_tokens_with_EOS_per_condition": 874,
+  "sequences": 32,
+  "model_points": 1,
+  "optimizer_updates": 0,
+  "new_translations": 0,
+  "COMET_calls": 0,
+  "API_calls": 0,
+  "memory_limit_GiB": 16,
+  "observed_peak_stop_GiB": 24,
+  "argmax_identity_allowed_differences": 0,
+  "logp_audit_tolerance": 1e-05,
+  "workbook_before_GPU": "/workspace/llm-translation-lab/qwen-lora-translation/reports/ul-context-refresh-queue-20261009/workbook-postcommit-check.json",
+  "sources": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/prepare_generation_precision_path_20261009.py",
+      "sha256": "47993556f0d7e49fb7a2289dd1fe1198e2bce4dc79ef665c1c8015b7cbdcc908",
+      "bytes": 5457
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/docs/45-同一冻结模型的生成精度路径诊断.md",
+      "sha256": "b24f94836e06c83a963a4e641480ac8f5eac6b9110756bdb295deac6d8981a1f",
+      "bytes": 3108
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/ul-context-refresh-greedy-diagnostic-20261009/plan.json",
+      "sha256": "ddcc93568728390839c5fb3d81e063095c971158ddd7aa9d9202d93ebbbdfd90",
+      "bytes": 6370
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/ul-context-refresh-greedy-diagnostic-20261009/generated-candidates.jsonl",
+      "sha256": "e2f017b0fc11a427b82d866abbaf26ec30349350bed550df9fc6f4b5032f7902",
+      "bytes": 40161
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/ul-context-refresh-greedy-diagnostic-20261009/independent-token-audit.json",
+      "sha256": "f3c0a49666aee361acd04e0df32b8b9fcf00a67d888d0b2a86883be14f2fc7b1",
+      "bytes": 1242
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/ul-context-refresh-greedy-diagnostic-20261009/review.json",
+      "sha256": "067ee44af387f78bdc0f42beae7c082bad7768a61d193cd311a015598fc65f38",
+      "bytes": 10900
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/generation-prompts.jsonl",
+      "sha256": "22d1cf2e1c6df922cf559675e0793c9aaf7f35543a68c3fda15f075e7201d407",
+      "bytes": 86874
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/preference-pairs.json",
+      "sha256": "93441206ef84afb2c2b2c40447061df72b557af184fa448e3cf03e59fc9e45ef",
+      "bytes": 673139
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/ul-context-refresh-20261009/independent-audit.json",
+      "sha256": "0d13a99595f6a5052bbe576e68df66207e3304fedeab71f8c20265daaa4e2293",
+      "bytes": 1654
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/ul-context-refresh-20261009/summary.json",
+      "sha256": "f7cc1e67c2f81932f7281ef6500869ec86b2e8cf6ca4ec538f252dad29649794",
+      "bytes": 67446
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/ul-context-refresh-20261009/decision-after-review.json",
+      "sha256": "4f845bb69c97b9a10f35ad22322aaf50d9a6a332abfd14a195953a9c7a1647e5",
+      "bytes": 2903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/grpo_precision.py",
+      "sha256": "3f91ad7b52aac121f9c10063f8b8d65ed9bac12be27104dc9d1fbd56060831dd",
+      "bytes": 2127
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/generate_deployment_errors_20261008.py",
+      "sha256": "9801e0e73e9f09d90805b286f08f7625d24f2561b4e25717319333cefb6e10a9",
+      "bytes": 10353
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_ul_context_refresh_greedy_20261009.py",
+      "sha256": "879d3853d3b6ccde5fb52d65f9d45e7426808bb141118d921242a0d325c9efd3",
+      "bytes": 4960
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-09_ul_context_refresh_dpo_01/step-0044/adapters.safetensors",
+      "sha256": "d401dec8f204039ac199241893f2b191421a5e74e136a1703f3335010f30fc7f",
+      "bytes": 129922531
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-09_ul_context_refresh_dpo_01/step-0044/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+      "bytes": 14482
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/.gitattributes",
+      "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+      "bytes": 1570
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/README.md",
+      "sha256": "49c0a725bdd22705d2d34b93cfe20463b673e3339ce4de8b81a340c05cfef5bc",
+      "bytes": 2273
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/SOURCE.json",
+      "sha256": "f2c74f3a85a5261635729272defab57b1b9aaa37c2e7a2684ce01ed049a8d22f",
+      "bytes": 3993
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/chat_template.jinja",
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "bytes": 7756
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/config.json",
+      "sha256": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa",
+      "bytes": 3366
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors",
+      "sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+      "bytes": 3034300695
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors.index.json",
+      "sha256": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a",
+      "bytes": 101944
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/preprocessor_config.json",
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "bytes": 390
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/processor_config.json",
+      "sha256": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b",
+      "bytes": 1300
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/tokenizer.json",
+      "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "bytes": 19989343
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/tokenizer_config.json",
+      "sha256": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+      "bytes": 1139
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/video_preprocessor_config.json",
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "bytes": 385
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/vocab.json",
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+      "bytes": 6722759
+    }
+  ],
+  "limitations": [
+    "One frozen unpromoted endpoint, eight training cases, no independent quality inference.",
+    "After first disagreement all subsequent prefixes are forced old history, not new free generation.",
+    "FP32 cached evaluation is not the differentiable full-sequence training graph.",
+    "Configured TF32 flag is recorded, not assumed to affect every operator.",
+    "No alternate references or composite branches are created."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "NOT_PROMOTED",
+  "utc": "2026-10-09T08:16:12.703Z",
+  "human_gold": false,
+  "dev_selection": "NO_ENDPOINT_PASSES_DEV_GATE",
+  "reason": "开发BLEU低于冻结G750；总体指标未稳定同时改善，固定8个训练目标没有新增修复，并保留新语义退化。",
+  "metrics": {
+    "dev200": {
+      "COMET": 0.8477972765266896,
+      "BLEU": 46.158841326310174,
+      "chrF": 55.663697312121755
+    },
+    "regression300": {
+      "COMET": 0.8355093120535215,
+      "BLEU": 47.40945880775177,
+      "chrF": 58.22276996383974
+    }
+  },
+  "reviewed_eval_cases": 61,
+  "reviewed_training_side": 27,
+  "target8": {
+    "maintained": 3,
+    "unresolved": 5,
+    "new_fixes": 0
+  },
+  "masked4": {
+    "maintained": 1,
+    "unresolved": 3,
+    "new_fixes": 0
+  },
+  "training_side_headline": "8目标：3保持、5未解决、0新增修复；四个抑制目标为1保持3仍错，非独立准确率。",
+  "workbook_headlines": [
+    "既定开发门槛未过：COMET高G750，但BLEU仍低；不晋级。",
+    "比普通61开发COMET微升、BLEU微降；回归三项点值升，仅chrF描述区间不跨零。",
+    "500新输出均EOS，无cap、空译或大规模动态重复；已见关系错译仍需保留。"
+  ],
+  "workbook_notes": [
+    "61对完整字典和88顺序与普通61相同；四处真实负例错误增加alpha0.1 UL，原译不改。",
+    "原G750/freshAdam，LR1e-6、beta.1、32层rank16、scale20；两原始梯度均值后clip1。",
+    "44固定末点、22仅诊断；原译7961/负例7788；6唯一错误token、5条目曝光、7局部token。",
+    "同图双VJP与CPU float64全词表导数修复：两次合计3258完整序列/3248实际输入token，非等算力。",
+    "v2数值门槛失败0正式更新，v3–v8仅实现诊断；v9全部496模型梯度独立核查通过，未放宽容差。",
+    "完整执行器累计Metal峰值43.955GiB，包含技术探针；独立四例13.986GiB不能替代这一峰值。",
+    "61评测例、同27训练侧全文实际读完；8目标3保持5未解决0新增修复，不是独立准确率。",
+    "四个被抑制目标中，侍女错误维持消失；人类、已经到来、没来得及仍出现在实际greedy。",
+    "新反例：感谢你的支持变成我对你的支持；秩序替代变化毁灭的逻辑丢失。近义大分差另标注。",
+    "回归chrF较普通61差值+0.285938，区间[0.049891,0.573616]；多轮探索后不当独立显著性证据。",
+    "原G750回归COMET全组空值保留；DeepSeek十轮及其他对照用原缓存，零新增API。",
+    "开发200与暴露回归300都反复探索，challenge正文封存；旧表及人工评价保留，新增栏待人工填写。"
+  ],
+  "next_direction": "先登记四处同图DPO/UL梯度贡献与冲突的零更新诊断，区分有效方向不足、梯度抵消与生成前缀差异；不自动加alpha或轮数。",
+  "claims_not_made": [
+    "independent accuracy",
+    "stable superiority over DeepSeek",
+    "COMET is semantic truth",
+    "masked-token training implies repaired greedy output"
+  ]
+}

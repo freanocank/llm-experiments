@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project translation segment before MLX serialization",
+  "type": "object",
+  "required": ["segment_id", "project_id", "source_lang", "target_lang", "source", "target", "module", "context", "leakage_group_id", "provenance", "synthetic"],
+  "properties": {
+    "segment_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "source_lang": {"type": "string", "minLength": 1},
+    "target_lang": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "target": {"type": "string", "minLength": 1},
+    "module": {"type": "string", "minLength": 1},
+    "context": {"type": "string"},
+    "speaker": {"type": ["string", "null"]},
+    "source_file": {"type": ["string", "null"]},
+    "scene_id": {"type": ["string", "null"]},
+    "leakage_group_id": {"type": "string", "minLength": 1},
+    "synthetic": {"type": "boolean"},
+    "provenance": {
+      "type": "object",
+      "required": ["origin", "permission_status"],
+      "properties": {
+        "origin": {"type": "string"},
+        "permission_status": {"enum": ["pending", "authorized_for_local_experiment", "synthetic_demo", "synthetic_experiment"]},
+        "exported_at": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "additionalProperties": false
+}

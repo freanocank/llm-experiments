@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/term-sense-interp/results/support_sentence_mediation_20261016/code/run.py", line 205, in <module>
+    main()
+  File "/workspace/llm-translation-lab/term-sense-interp/results/support_sentence_mediation_20261016/code/run.py", line 27, in main
+    design=json.loads((HERE/'frozen/design.json').read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/llm-translation-lab/term-sense-interp/results/support_sentence_mediation_20261016/frozen/design.json'

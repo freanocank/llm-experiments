@@ -1,0 +1,79 @@
+{
+  "schema": "support-input-paths-20261016-v1",
+  "frozen_utc": "2026-10-16T08:23:05.968477+00:00",
+  "authorization": "用户：继续啊，你有信心查清楚吗",
+  "model": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+  "dtype": "bfloat16",
+  "device": "mps",
+  "backend": "sdpa",
+  "mask_dtype": "bool: True is allowed",
+  "max_new_tokens": 8,
+  "generation_units": 245,
+  "units": {
+    "native_path_baselines": 5,
+    "explicit_neutral": 5,
+    "primary_cuts": 55,
+    "layer_sweeps": 108,
+    "natural_behavior": 32,
+    "new_sentence_path_checks": 40
+  },
+  "primary_outcomes": [
+    "first selected token",
+    "raw logit(辅助)-raw logit(支持)"
+  ],
+  "intervention": "所有mask条件均显式构造完整下三角；仅prefill阶段切指定query×key边；28层均走同一显式mask接口。之后正常缓存生成。",
+  "strict_identities": [
+    {
+      "left": "A__demos_to_target",
+      "right": "B__demos_to_target",
+      "region": "target"
+    },
+    {
+      "left": "A__sentence_to_term_answer",
+      "right": "D__sentence_to_term_answer",
+      "region": "term_answer"
+    },
+    {
+      "left": "C__sentence_to_term_answer",
+      "right": "E__sentence_to_term_answer",
+      "region": "term_answer"
+    }
+  ],
+  "checks": {
+    "expected_unique_keys": 245,
+    "neutral_same_first_token": true,
+    "neutral_candidate_max_abs_error": 0.25,
+    "neutral_margin_max_abs_error": 0.25,
+    "saved_final_norm_readout_margin_max_abs_error": 0.25,
+    "strict_identity_all_selected_region_states_and_first_logits": true,
+    "hooks_only_prefill_once_per_layer": true,
+    "no_future_edges": true
+  },
+  "semantic_judgment": "新增六句只看实际首词的义项；支持/辅助差值不判物理支撑义质量。另做条件隐藏Agent初评，非独立人工。",
+  "limitations": [
+    "按既有结果设计的探索性后续。",
+    "局部demo切边仍可经其他demo位置转发，非删去全部该组信息。",
+    "阻断并重新归一化attention会改变可读信息的分配，非自然输入。",
+    "只研究首token的信息路径，后续生成恢复正常，可再次读取缓存。",
+    "显式mask可能改变SDPA/GQA内核路径，必须先过neutral核对。",
+    "layer sweep显示阻断敏感范围，非证明唯一读取层或语义知识储存位置。",
+    "自然输入对照同时有词元与词形变化，等长条件单列，其余明确记录。",
+    "heal与healing对照同时改变例句与词形，不是纯词性因果实验。"
+  ],
+  "source_sha256": {
+    "results/support_mechanism_20261016/code/run.py": "c0ba59a2e26520f9dcd2d6e9c6adbcdadf4ba33ed86bbe1e7329901478f6f179",
+    "results/support_mechanism_20261016/frozen/observations.jsonl": "cb28a7d3cadb00701492046d83f1bb175dcec0d27456c0a2516e31c67b32b75b",
+    "results/support_mechanism_20261016/runs/qwen7b_base_plain/records.jsonl": "ea5ac906daf7f7bf02cfa2edf5f6234466186ce813705b0c3bda19b45d910cf5",
+    "results/support_mechanism_20261016/runs/qwen7b_base_plain/readout_weights.pt": "5e8dbf888eb0895edff2216698acafc5e860ed13b807c8cb7c3837da468ec5c0",
+    "results/replication_20260918/runs/qwen7b_base_plain/observations.jsonl": "3ed002fb3cd261e6ae6587845a7c7884a8898003f5474029504ebbcbac88f12c",
+    "results/support_mechanism_joint_20261016/analysis/summary.json": "863afc36856effe0f37864871f962aae200fcade5bb98ce6b3e438cc7abc0684"
+  },
+  "data_sha256": {
+    "records.jsonl": "619f78d20587a628359019c0126cf516d8c909741a45c5e27754f35914f98d54"
+  },
+  "code_sha256": {
+    "run.py": "df5c2309e4d11d5f0f5ee077a5f99a697de69172b467b41ba7589948b8a150b4",
+    "freeze.py": "5e6c55e8d6f659ccbb2f7f3e63b6e0703ca0714310a75296a24c9ce6b61964ff",
+    "verify_analyze.py": "0480c1cc41d2badfd212665f556f35d8555bbbb92be608e554b444f1985238ad"
+  }
+}

@@ -1,0 +1,1 @@
+The first launch stopped before model loading. The new verifier resolved a model symlink before comparing it with the stored configured path. File sizes, mtimes, and model configuration hashes were unchanged. The corrected verifier uses the same configured-path check as the parent run. No inference results were produced by this failed launch.

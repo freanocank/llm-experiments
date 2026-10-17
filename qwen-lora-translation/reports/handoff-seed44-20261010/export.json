@@ -1,0 +1,5987 @@
+{
+  "status": "EXPORTED_TENSOR_AND_RUNTIME_AUDIT_PENDING",
+  "source_base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "source_adapter_sha256": "9681ee56b379ac2f8073186e86bd52cfe85f36fd1db75a51bba9031c52116426",
+  "tensors": [
+    {
+      "source_key": "language_model.model.embed_tokens.weight",
+      "target_key": "model.embed_tokens.weight",
+      "shape": [
+        248320,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 1271398400,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.0.input_layernorm.weight",
+      "target_key": "model.layers.0.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.0.linear_attn.A_log",
+      "target_key": "model.layers.0.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.0.linear_attn.conv1d.weight",
+      "target_key": "model.layers.0.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.0.linear_attn.dt_bias",
+      "target_key": "model.layers.0.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.0.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.0.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.692243576049805e-05
+    },
+    {
+      "source_key": "language_model.model.layers.0.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.0.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.619492053985596e-05
+    },
+    {
+      "source_key": "language_model.model.layers.0.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.0.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00012031197547912598
+    },
+    {
+      "source_key": "language_model.model.layers.0.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.0.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011923909187316895
+    },
+    {
+      "source_key": "language_model.model.layers.0.linear_attn.norm.weight",
+      "target_key": "model.layers.0.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.0.linear_attn.out_proj.weight",
+      "target_key": "model.layers.0.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011247396469116211
+    },
+    {
+      "source_key": "language_model.model.layers.0.mlp.down_proj.weight",
+      "target_key": "model.layers.0.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 8.83340835571289e-05
+    },
+    {
+      "source_key": "language_model.model.layers.0.mlp.gate_proj.weight",
+      "target_key": "model.layers.0.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.733966827392578e-05
+    },
+    {
+      "source_key": "language_model.model.layers.0.mlp.up_proj.weight",
+      "target_key": "model.layers.0.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 2.755969762802124e-05
+    },
+    {
+      "source_key": "language_model.model.layers.0.post_attention_layernorm.weight",
+      "target_key": "model.layers.0.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.1.input_layernorm.weight",
+      "target_key": "model.layers.1.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.1.linear_attn.A_log",
+      "target_key": "model.layers.1.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.1.linear_attn.conv1d.weight",
+      "target_key": "model.layers.1.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.1.linear_attn.dt_bias",
+      "target_key": "model.layers.1.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.1.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.1.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.760788917541504e-05
+    },
+    {
+      "source_key": "language_model.model.layers.1.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.1.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.961954593658447e-05
+    },
+    {
+      "source_key": "language_model.model.layers.1.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.1.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.070733070373535e-05
+    },
+    {
+      "source_key": "language_model.model.layers.1.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.1.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.6684017181396484e-05
+    },
+    {
+      "source_key": "language_model.model.layers.1.linear_attn.norm.weight",
+      "target_key": "model.layers.1.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.1.linear_attn.out_proj.weight",
+      "target_key": "model.layers.1.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011909008026123047
+    },
+    {
+      "source_key": "language_model.model.layers.1.mlp.down_proj.weight",
+      "target_key": "model.layers.1.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0001093447208404541
+    },
+    {
+      "source_key": "language_model.model.layers.1.mlp.gate_proj.weight",
+      "target_key": "model.layers.1.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.961954593658447e-05
+    },
+    {
+      "source_key": "language_model.model.layers.1.mlp.up_proj.weight",
+      "target_key": "model.layers.1.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.821883678436279e-05
+    },
+    {
+      "source_key": "language_model.model.layers.1.post_attention_layernorm.weight",
+      "target_key": "model.layers.1.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.10.input_layernorm.weight",
+      "target_key": "model.layers.10.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.10.linear_attn.A_log",
+      "target_key": "model.layers.10.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.10.linear_attn.conv1d.weight",
+      "target_key": "model.layers.10.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.10.linear_attn.dt_bias",
+      "target_key": "model.layers.10.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.10.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.10.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.81890344619751e-05
+    },
+    {
+      "source_key": "language_model.model.layers.10.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.10.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.001093864440918e-05
+    },
+    {
+      "source_key": "language_model.model.layers.10.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.10.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.0945749282836914e-05
+    },
+    {
+      "source_key": "language_model.model.layers.10.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.10.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.066262722015381e-05
+    },
+    {
+      "source_key": "language_model.model.layers.10.linear_attn.norm.weight",
+      "target_key": "model.layers.10.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.10.linear_attn.out_proj.weight",
+      "target_key": "model.layers.10.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.897351264953613e-05
+    },
+    {
+      "source_key": "language_model.model.layers.10.mlp.down_proj.weight",
+      "target_key": "model.layers.10.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.990266799926758e-05
+    },
+    {
+      "source_key": "language_model.model.layers.10.mlp.gate_proj.weight",
+      "target_key": "model.layers.10.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.102025508880615e-05
+    },
+    {
+      "source_key": "language_model.model.layers.10.mlp.up_proj.weight",
+      "target_key": "model.layers.10.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.59266996383667e-05
+    },
+    {
+      "source_key": "language_model.model.layers.10.post_attention_layernorm.weight",
+      "target_key": "model.layers.10.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.11.input_layernorm.weight",
+      "target_key": "model.layers.11.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.11.mlp.down_proj.weight",
+      "target_key": "model.layers.11.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.821751594543457e-05
+    },
+    {
+      "source_key": "language_model.model.layers.11.mlp.gate_proj.weight",
+      "target_key": "model.layers.11.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.0498714447021484e-05
+    },
+    {
+      "source_key": "language_model.model.layers.11.mlp.up_proj.weight",
+      "target_key": "model.layers.11.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.87728214263916e-05
+    },
+    {
+      "source_key": "language_model.model.layers.11.post_attention_layernorm.weight",
+      "target_key": "model.layers.11.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.11.self_attn.k_norm.weight",
+      "target_key": "model.layers.11.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.11.self_attn.k_proj.weight",
+      "target_key": "model.layers.11.self_attn.k_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.844235420227051e-05
+    },
+    {
+      "source_key": "language_model.model.layers.11.self_attn.o_proj.weight",
+      "target_key": "model.layers.11.self_attn.o_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.899369716644287e-05
+    },
+    {
+      "source_key": "language_model.model.layers.11.self_attn.q_norm.weight",
+      "target_key": "model.layers.11.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.11.self_attn.q_proj.weight",
+      "target_key": "model.layers.11.self_attn.q_proj.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.021559238433838e-05
+    },
+    {
+      "source_key": "language_model.model.layers.11.self_attn.v_proj.weight",
+      "target_key": "model.layers.11.self_attn.v_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.029009819030762e-05
+    },
+    {
+      "source_key": "language_model.model.layers.12.input_layernorm.weight",
+      "target_key": "model.layers.12.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.12.linear_attn.A_log",
+      "target_key": "model.layers.12.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.12.linear_attn.conv1d.weight",
+      "target_key": "model.layers.12.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.12.linear_attn.dt_bias",
+      "target_key": "model.layers.12.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.12.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.12.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.8100948333740234e-05
+    },
+    {
+      "source_key": "language_model.model.layers.12.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.12.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.038346767425537e-05
+    },
+    {
+      "source_key": "language_model.model.layers.12.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.12.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.051361560821533e-05
+    },
+    {
+      "source_key": "language_model.model.layers.12.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.12.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.634129047393799e-05
+    },
+    {
+      "source_key": "language_model.model.layers.12.linear_attn.norm.weight",
+      "target_key": "model.layers.12.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.12.linear_attn.out_proj.weight",
+      "target_key": "model.layers.12.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011453032493591309
+    },
+    {
+      "source_key": "language_model.model.layers.12.mlp.down_proj.weight",
+      "target_key": "model.layers.12.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 7.650256156921387e-05
+    },
+    {
+      "source_key": "language_model.model.layers.12.mlp.gate_proj.weight",
+      "target_key": "model.layers.12.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.863739013671875e-05
+    },
+    {
+      "source_key": "language_model.model.layers.12.mlp.up_proj.weight",
+      "target_key": "model.layers.12.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 2.9616057872772217e-05
+    },
+    {
+      "source_key": "language_model.model.layers.12.post_attention_layernorm.weight",
+      "target_key": "model.layers.12.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.13.input_layernorm.weight",
+      "target_key": "model.layers.13.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.13.linear_attn.A_log",
+      "target_key": "model.layers.13.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.13.linear_attn.conv1d.weight",
+      "target_key": "model.layers.13.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.13.linear_attn.dt_bias",
+      "target_key": "model.layers.13.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.13.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.13.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.97834587097168e-05
+    },
+    {
+      "source_key": "language_model.model.layers.13.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.13.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0413269996643066e-05
+    },
+    {
+      "source_key": "language_model.model.layers.13.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.13.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.099045276641846e-05
+    },
+    {
+      "source_key": "language_model.model.layers.13.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.13.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.678964614868164e-05
+    },
+    {
+      "source_key": "language_model.model.layers.13.linear_attn.norm.weight",
+      "target_key": "model.layers.13.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.13.linear_attn.out_proj.weight",
+      "target_key": "model.layers.13.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011810660362243652
+    },
+    {
+      "source_key": "language_model.model.layers.13.mlp.down_proj.weight",
+      "target_key": "model.layers.13.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0001169741153717041
+    },
+    {
+      "source_key": "language_model.model.layers.13.mlp.gate_proj.weight",
+      "target_key": "model.layers.13.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0510127544403076e-05
+    },
+    {
+      "source_key": "language_model.model.layers.13.mlp.up_proj.weight",
+      "target_key": "model.layers.13.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0450522899627686e-05
+    },
+    {
+      "source_key": "language_model.model.layers.13.post_attention_layernorm.weight",
+      "target_key": "model.layers.13.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.14.input_layernorm.weight",
+      "target_key": "model.layers.14.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.14.linear_attn.A_log",
+      "target_key": "model.layers.14.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.14.linear_attn.conv1d.weight",
+      "target_key": "model.layers.14.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.14.linear_attn.dt_bias",
+      "target_key": "model.layers.14.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.14.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.14.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.993511199951172e-05
+    },
+    {
+      "source_key": "language_model.model.layers.14.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.14.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 2.7395784854888916e-05
+    },
+    {
+      "source_key": "language_model.model.layers.14.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.14.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.59634780883789e-05
+    },
+    {
+      "source_key": "language_model.model.layers.14.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.14.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.51505184173584e-05
+    },
+    {
+      "source_key": "language_model.model.layers.14.linear_attn.norm.weight",
+      "target_key": "model.layers.14.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.14.linear_attn.out_proj.weight",
+      "target_key": "model.layers.14.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.828805923461914e-05
+    },
+    {
+      "source_key": "language_model.model.layers.14.mlp.down_proj.weight",
+      "target_key": "model.layers.14.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.587407112121582e-05
+    },
+    {
+      "source_key": "language_model.model.layers.14.mlp.gate_proj.weight",
+      "target_key": "model.layers.14.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.535781383514404e-05
+    },
+    {
+      "source_key": "language_model.model.layers.14.mlp.up_proj.weight",
+      "target_key": "model.layers.14.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 2.886354923248291e-05
+    },
+    {
+      "source_key": "language_model.model.layers.14.post_attention_layernorm.weight",
+      "target_key": "model.layers.14.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.15.input_layernorm.weight",
+      "target_key": "model.layers.15.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.15.mlp.down_proj.weight",
+      "target_key": "model.layers.15.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.563565254211426e-05
+    },
+    {
+      "source_key": "language_model.model.layers.15.mlp.gate_proj.weight",
+      "target_key": "model.layers.15.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.854930400848389e-05
+    },
+    {
+      "source_key": "language_model.model.layers.15.mlp.up_proj.weight",
+      "target_key": "model.layers.15.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0115246772766113e-05
+    },
+    {
+      "source_key": "language_model.model.layers.15.post_attention_layernorm.weight",
+      "target_key": "model.layers.15.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.15.self_attn.k_norm.weight",
+      "target_key": "model.layers.15.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.15.self_attn.k_proj.weight",
+      "target_key": "model.layers.15.self_attn.k_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.0811638832092285e-05
+    },
+    {
+      "source_key": "language_model.model.layers.15.self_attn.o_proj.weight",
+      "target_key": "model.layers.15.self_attn.o_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.796023368835449e-05
+    },
+    {
+      "source_key": "language_model.model.layers.15.self_attn.q_norm.weight",
+      "target_key": "model.layers.15.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.15.self_attn.q_proj.weight",
+      "target_key": "model.layers.15.self_attn.q_proj.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.097555160522461e-05
+    },
+    {
+      "source_key": "language_model.model.layers.15.self_attn.v_proj.weight",
+      "target_key": "model.layers.15.self_attn.v_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.258619785308838e-05
+    },
+    {
+      "source_key": "language_model.model.layers.16.input_layernorm.weight",
+      "target_key": "model.layers.16.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.16.linear_attn.A_log",
+      "target_key": "model.layers.16.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.16.linear_attn.conv1d.weight",
+      "target_key": "model.layers.16.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.16.linear_attn.dt_bias",
+      "target_key": "model.layers.16.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.16.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.16.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.453824996948242e-05
+    },
+    {
+      "source_key": "language_model.model.layers.16.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.16.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.049522638320923e-05
+    },
+    {
+      "source_key": "language_model.model.layers.16.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.16.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.0930848121643066e-05
+    },
+    {
+      "source_key": "language_model.model.layers.16.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.16.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.1215291023254395e-05
+    },
+    {
+      "source_key": "language_model.model.layers.16.linear_attn.norm.weight",
+      "target_key": "model.layers.16.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.16.linear_attn.out_proj.weight",
+      "target_key": "model.layers.16.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011229515075683594
+    },
+    {
+      "source_key": "language_model.model.layers.16.mlp.down_proj.weight",
+      "target_key": "model.layers.16.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0001004934310913086
+    },
+    {
+      "source_key": "language_model.model.layers.16.mlp.gate_proj.weight",
+      "target_key": "model.layers.16.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.958974361419678e-05
+    },
+    {
+      "source_key": "language_model.model.layers.16.mlp.up_proj.weight",
+      "target_key": "model.layers.16.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.121661186218262e-05
+    },
+    {
+      "source_key": "language_model.model.layers.16.post_attention_layernorm.weight",
+      "target_key": "model.layers.16.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.17.input_layernorm.weight",
+      "target_key": "model.layers.17.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.17.linear_attn.A_log",
+      "target_key": "model.layers.17.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.17.linear_attn.conv1d.weight",
+      "target_key": "model.layers.17.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.17.linear_attn.dt_bias",
+      "target_key": "model.layers.17.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.17.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.17.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.6117773056030273e-05
+    },
+    {
+      "source_key": "language_model.model.layers.17.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.17.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 2.9668211936950684e-05
+    },
+    {
+      "source_key": "language_model.model.layers.17.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.17.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.085634231567383e-05
+    },
+    {
+      "source_key": "language_model.model.layers.17.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.17.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.812942981719971e-05
+    },
+    {
+      "source_key": "language_model.model.layers.17.linear_attn.norm.weight",
+      "target_key": "model.layers.17.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.17.linear_attn.out_proj.weight",
+      "target_key": "model.layers.17.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0001011192798614502
+    },
+    {
+      "source_key": "language_model.model.layers.17.mlp.down_proj.weight",
+      "target_key": "model.layers.17.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.963444709777832e-05
+    },
+    {
+      "source_key": "language_model.model.layers.17.mlp.gate_proj.weight",
+      "target_key": "model.layers.17.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.058812141418457e-05
+    },
+    {
+      "source_key": "language_model.model.layers.17.mlp.up_proj.weight",
+      "target_key": "model.layers.17.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.355741500854492e-05
+    },
+    {
+      "source_key": "language_model.model.layers.17.post_attention_layernorm.weight",
+      "target_key": "model.layers.17.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.18.input_layernorm.weight",
+      "target_key": "model.layers.18.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.18.linear_attn.A_log",
+      "target_key": "model.layers.18.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.18.linear_attn.conv1d.weight",
+      "target_key": "model.layers.18.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.18.linear_attn.dt_bias",
+      "target_key": "model.layers.18.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.18.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.18.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0085444450378418e-05
+    },
+    {
+      "source_key": "language_model.model.layers.18.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.18.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.013014793395996e-05
+    },
+    {
+      "source_key": "language_model.model.layers.18.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.18.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.102025508880615e-05
+    },
+    {
+      "source_key": "language_model.model.layers.18.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.18.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.012618541717529e-05
+    },
+    {
+      "source_key": "language_model.model.layers.18.linear_attn.norm.weight",
+      "target_key": "model.layers.18.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.18.linear_attn.out_proj.weight",
+      "target_key": "model.layers.18.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.927153587341309e-05
+    },
+    {
+      "source_key": "language_model.model.layers.18.mlp.down_proj.weight",
+      "target_key": "model.layers.18.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 7.298588752746582e-05
+    },
+    {
+      "source_key": "language_model.model.layers.18.mlp.gate_proj.weight",
+      "target_key": "model.layers.18.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.060302257537842e-05
+    },
+    {
+      "source_key": "language_model.model.layers.18.mlp.up_proj.weight",
+      "target_key": "model.layers.18.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.990266799926758e-05
+    },
+    {
+      "source_key": "language_model.model.layers.18.post_attention_layernorm.weight",
+      "target_key": "model.layers.18.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.19.input_layernorm.weight",
+      "target_key": "model.layers.19.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.19.mlp.down_proj.weight",
+      "target_key": "model.layers.19.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.875395774841309e-05
+    },
+    {
+      "source_key": "language_model.model.layers.19.mlp.gate_proj.weight",
+      "target_key": "model.layers.19.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 8.594989776611328e-05
+    },
+    {
+      "source_key": "language_model.model.layers.19.mlp.up_proj.weight",
+      "target_key": "model.layers.19.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0159950256347656e-05
+    },
+    {
+      "source_key": "language_model.model.layers.19.post_attention_layernorm.weight",
+      "target_key": "model.layers.19.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.19.self_attn.k_norm.weight",
+      "target_key": "model.layers.19.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.19.self_attn.k_proj.weight",
+      "target_key": "model.layers.19.self_attn.k_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.066262722015381e-05
+    },
+    {
+      "source_key": "language_model.model.layers.19.self_attn.o_proj.weight",
+      "target_key": "model.layers.19.self_attn.o_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011670589447021484
+    },
+    {
+      "source_key": "language_model.model.layers.19.self_attn.q_norm.weight",
+      "target_key": "model.layers.19.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.19.self_attn.q_proj.weight",
+      "target_key": "model.layers.19.self_attn.q_proj.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.860626697540283e-05
+    },
+    {
+      "source_key": "language_model.model.layers.19.self_attn.v_proj.weight",
+      "target_key": "model.layers.19.self_attn.v_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011408329010009766
+    },
+    {
+      "source_key": "language_model.model.layers.2.input_layernorm.weight",
+      "target_key": "model.layers.2.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.2.linear_attn.A_log",
+      "target_key": "model.layers.2.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.2.linear_attn.conv1d.weight",
+      "target_key": "model.layers.2.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.2.linear_attn.dt_bias",
+      "target_key": "model.layers.2.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.2.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.2.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.4836273193359375e-05
+    },
+    {
+      "source_key": "language_model.model.layers.2.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.2.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.792081356048584e-05
+    },
+    {
+      "source_key": "language_model.model.layers.2.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.2.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.027519702911377e-05
+    },
+    {
+      "source_key": "language_model.model.layers.2.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.2.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.321204662322998e-05
+    },
+    {
+      "source_key": "language_model.model.layers.2.linear_attn.norm.weight",
+      "target_key": "model.layers.2.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.2.linear_attn.out_proj.weight",
+      "target_key": "model.layers.2.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011730194091796875
+    },
+    {
+      "source_key": "language_model.model.layers.2.mlp.down_proj.weight",
+      "target_key": "model.layers.2.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00010052323341369629
+    },
+    {
+      "source_key": "language_model.model.layers.2.mlp.gate_proj.weight",
+      "target_key": "model.layers.2.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0308961868286133e-05
+    },
+    {
+      "source_key": "language_model.model.layers.2.mlp.up_proj.weight",
+      "target_key": "model.layers.2.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0003488063812256e-05
+    },
+    {
+      "source_key": "language_model.model.layers.2.post_attention_layernorm.weight",
+      "target_key": "model.layers.2.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.20.input_layernorm.weight",
+      "target_key": "model.layers.20.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.20.linear_attn.A_log",
+      "target_key": "model.layers.20.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.20.linear_attn.conv1d.weight",
+      "target_key": "model.layers.20.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.20.linear_attn.dt_bias",
+      "target_key": "model.layers.20.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.20.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.20.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.885958671569824e-05
+    },
+    {
+      "source_key": "language_model.model.layers.20.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.20.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0063092708587646e-05
+    },
+    {
+      "source_key": "language_model.model.layers.20.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.20.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0001163482666015625
+    },
+    {
+      "source_key": "language_model.model.layers.20.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.20.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.058812141418457e-05
+    },
+    {
+      "source_key": "language_model.model.layers.20.linear_attn.norm.weight",
+      "target_key": "model.layers.20.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.20.linear_attn.out_proj.weight",
+      "target_key": "model.layers.20.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011351704597473145
+    },
+    {
+      "source_key": "language_model.model.layers.20.mlp.down_proj.weight",
+      "target_key": "model.layers.20.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011676549911499023
+    },
+    {
+      "source_key": "language_model.model.layers.20.mlp.gate_proj.weight",
+      "target_key": "model.layers.20.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.096065044403076e-05
+    },
+    {
+      "source_key": "language_model.model.layers.20.mlp.up_proj.weight",
+      "target_key": "model.layers.20.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0435621738433838e-05
+    },
+    {
+      "source_key": "language_model.model.layers.20.post_attention_layernorm.weight",
+      "target_key": "model.layers.20.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.21.input_layernorm.weight",
+      "target_key": "model.layers.21.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.21.linear_attn.A_log",
+      "target_key": "model.layers.21.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.21.linear_attn.conv1d.weight",
+      "target_key": "model.layers.21.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.21.linear_attn.dt_bias",
+      "target_key": "model.layers.21.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.21.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.21.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.064772605895996e-05
+    },
+    {
+      "source_key": "language_model.model.layers.21.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.21.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 2.9921531677246094e-05
+    },
+    {
+      "source_key": "language_model.model.layers.21.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.21.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.015202522277832e-05
+    },
+    {
+      "source_key": "language_model.model.layers.21.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.21.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.021559238433838e-05
+    },
+    {
+      "source_key": "language_model.model.layers.21.linear_attn.norm.weight",
+      "target_key": "model.layers.21.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.21.linear_attn.out_proj.weight",
+      "target_key": "model.layers.21.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00012105703353881836
+    },
+    {
+      "source_key": "language_model.model.layers.21.mlp.down_proj.weight",
+      "target_key": "model.layers.21.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.78761100769043e-05
+    },
+    {
+      "source_key": "language_model.model.layers.21.mlp.gate_proj.weight",
+      "target_key": "model.layers.21.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 8.127093315124512e-05
+    },
+    {
+      "source_key": "language_model.model.layers.21.mlp.up_proj.weight",
+      "target_key": "model.layers.21.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.5089592933654785e-05
+    },
+    {
+      "source_key": "language_model.model.layers.21.post_attention_layernorm.weight",
+      "target_key": "model.layers.21.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.22.input_layernorm.weight",
+      "target_key": "model.layers.22.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.22.linear_attn.A_log",
+      "target_key": "model.layers.22.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.22.linear_attn.conv1d.weight",
+      "target_key": "model.layers.22.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.22.linear_attn.dt_bias",
+      "target_key": "model.layers.22.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.22.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.22.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.669891834259033e-05
+    },
+    {
+      "source_key": "language_model.model.layers.22.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.22.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.013014793395996e-05
+    },
+    {
+      "source_key": "language_model.model.layers.22.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.22.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.0245394706726074e-05
+    },
+    {
+      "source_key": "language_model.model.layers.22.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.22.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.359947681427002e-05
+    },
+    {
+      "source_key": "language_model.model.layers.22.linear_attn.norm.weight",
+      "target_key": "model.layers.22.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.22.linear_attn.out_proj.weight",
+      "target_key": "model.layers.22.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00015401840209960938
+    },
+    {
+      "source_key": "language_model.model.layers.22.mlp.down_proj.weight",
+      "target_key": "model.layers.22.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.29425048828125e-05
+    },
+    {
+      "source_key": "language_model.model.layers.22.mlp.gate_proj.weight",
+      "target_key": "model.layers.22.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.97834587097168e-05
+    },
+    {
+      "source_key": "language_model.model.layers.22.mlp.up_proj.weight",
+      "target_key": "model.layers.22.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.573298454284668e-05
+    },
+    {
+      "source_key": "language_model.model.layers.22.post_attention_layernorm.weight",
+      "target_key": "model.layers.22.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.23.input_layernorm.weight",
+      "target_key": "model.layers.23.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.23.mlp.down_proj.weight",
+      "target_key": "model.layers.23.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.955862045288086e-05
+    },
+    {
+      "source_key": "language_model.model.layers.23.mlp.gate_proj.weight",
+      "target_key": "model.layers.23.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 8.806586265563965e-05
+    },
+    {
+      "source_key": "language_model.model.layers.23.mlp.up_proj.weight",
+      "target_key": "model.layers.23.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.663931369781494e-05
+    },
+    {
+      "source_key": "language_model.model.layers.23.post_attention_layernorm.weight",
+      "target_key": "model.layers.23.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.23.self_attn.k_norm.weight",
+      "target_key": "model.layers.23.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.23.self_attn.k_proj.weight",
+      "target_key": "model.layers.23.self_attn.k_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.577504634857178e-05
+    },
+    {
+      "source_key": "language_model.model.layers.23.self_attn.o_proj.weight",
+      "target_key": "model.layers.23.self_attn.o_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011900067329406738
+    },
+    {
+      "source_key": "language_model.model.layers.23.self_attn.q_norm.weight",
+      "target_key": "model.layers.23.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.23.self_attn.q_proj.weight",
+      "target_key": "model.layers.23.self_attn.q_proj.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.765259265899658e-05
+    },
+    {
+      "source_key": "language_model.model.layers.23.self_attn.v_proj.weight",
+      "target_key": "model.layers.23.self_attn.v_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.0498714447021484e-05
+    },
+    {
+      "source_key": "language_model.model.layers.24.input_layernorm.weight",
+      "target_key": "model.layers.24.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.24.linear_attn.A_log",
+      "target_key": "model.layers.24.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.24.linear_attn.conv1d.weight",
+      "target_key": "model.layers.24.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.24.linear_attn.dt_bias",
+      "target_key": "model.layers.24.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.24.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.24.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.034970283508301e-05
+    },
+    {
+      "source_key": "language_model.model.layers.24.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.24.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.123019218444824e-05
+    },
+    {
+      "source_key": "language_model.model.layers.24.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.24.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011846423149108887
+    },
+    {
+      "source_key": "language_model.model.layers.24.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.24.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.060302257537842e-05
+    },
+    {
+      "source_key": "language_model.model.layers.24.linear_attn.norm.weight",
+      "target_key": "model.layers.24.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.24.linear_attn.out_proj.weight",
+      "target_key": "model.layers.24.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00020509958267211914
+    },
+    {
+      "source_key": "language_model.model.layers.24.mlp.down_proj.weight",
+      "target_key": "model.layers.24.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 8.413195610046387e-05
+    },
+    {
+      "source_key": "language_model.model.layers.24.mlp.gate_proj.weight",
+      "target_key": "model.layers.24.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.492039680480957e-05
+    },
+    {
+      "source_key": "language_model.model.layers.24.mlp.up_proj.weight",
+      "target_key": "model.layers.24.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0450522899627686e-05
+    },
+    {
+      "source_key": "language_model.model.layers.24.post_attention_layernorm.weight",
+      "target_key": "model.layers.24.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.25.input_layernorm.weight",
+      "target_key": "model.layers.25.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.25.linear_attn.A_log",
+      "target_key": "model.layers.25.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.25.linear_attn.conv1d.weight",
+      "target_key": "model.layers.25.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.25.linear_attn.dt_bias",
+      "target_key": "model.layers.25.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.25.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.25.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.0185790061950684e-05
+    },
+    {
+      "source_key": "language_model.model.layers.25.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.25.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.786120891571045e-05
+    },
+    {
+      "source_key": "language_model.model.layers.25.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.25.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011673569679260254
+    },
+    {
+      "source_key": "language_model.model.layers.25.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.25.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.051361560821533e-05
+    },
+    {
+      "source_key": "language_model.model.layers.25.linear_attn.norm.weight",
+      "target_key": "model.layers.25.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.25.linear_attn.out_proj.weight",
+      "target_key": "model.layers.25.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00022369623184204102
+    },
+    {
+      "source_key": "language_model.model.layers.25.mlp.down_proj.weight",
+      "target_key": "model.layers.25.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00012928247451782227
+    },
+    {
+      "source_key": "language_model.model.layers.25.mlp.gate_proj.weight",
+      "target_key": "model.layers.25.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 8.979439735412598e-05
+    },
+    {
+      "source_key": "language_model.model.layers.25.mlp.up_proj.weight",
+      "target_key": "model.layers.25.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.208087921142578e-05
+    },
+    {
+      "source_key": "language_model.model.layers.25.post_attention_layernorm.weight",
+      "target_key": "model.layers.25.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.26.input_layernorm.weight",
+      "target_key": "model.layers.26.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.26.linear_attn.A_log",
+      "target_key": "model.layers.26.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.26.linear_attn.conv1d.weight",
+      "target_key": "model.layers.26.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.26.linear_attn.dt_bias",
+      "target_key": "model.layers.26.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.26.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.26.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.031990051269531e-05
+    },
+    {
+      "source_key": "language_model.model.layers.26.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.26.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0405819416046143e-05
+    },
+    {
+      "source_key": "language_model.model.layers.26.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.26.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00012168288230895996
+    },
+    {
+      "source_key": "language_model.model.layers.26.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.26.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.090104579925537e-05
+    },
+    {
+      "source_key": "language_model.model.layers.26.linear_attn.norm.weight",
+      "target_key": "model.layers.26.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.26.linear_attn.out_proj.weight",
+      "target_key": "model.layers.26.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00017440319061279297
+    },
+    {
+      "source_key": "language_model.model.layers.26.mlp.down_proj.weight",
+      "target_key": "model.layers.26.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.045401096343994e-05
+    },
+    {
+      "source_key": "language_model.model.layers.26.mlp.gate_proj.weight",
+      "target_key": "model.layers.26.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 8.857250213623047e-05
+    },
+    {
+      "source_key": "language_model.model.layers.26.mlp.up_proj.weight",
+      "target_key": "model.layers.26.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0159950256347656e-05
+    },
+    {
+      "source_key": "language_model.model.layers.26.post_attention_layernorm.weight",
+      "target_key": "model.layers.26.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.27.input_layernorm.weight",
+      "target_key": "model.layers.27.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.27.mlp.down_proj.weight",
+      "target_key": "model.layers.27.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 8.440017700195312e-05
+    },
+    {
+      "source_key": "language_model.model.layers.27.mlp.gate_proj.weight",
+      "target_key": "model.layers.27.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00012052059173583984
+    },
+    {
+      "source_key": "language_model.model.layers.27.mlp.up_proj.weight",
+      "target_key": "model.layers.27.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.842745304107666e-05
+    },
+    {
+      "source_key": "language_model.model.layers.27.post_attention_layernorm.weight",
+      "target_key": "model.layers.27.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.27.self_attn.k_norm.weight",
+      "target_key": "model.layers.27.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.27.self_attn.k_proj.weight",
+      "target_key": "model.layers.27.self_attn.k_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.751848220825195e-05
+    },
+    {
+      "source_key": "language_model.model.layers.27.self_attn.o_proj.weight",
+      "target_key": "model.layers.27.self_attn.o_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00022917985916137695
+    },
+    {
+      "source_key": "language_model.model.layers.27.self_attn.q_norm.weight",
+      "target_key": "model.layers.27.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.27.self_attn.q_proj.weight",
+      "target_key": "model.layers.27.self_attn.q_proj.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.9470534324645996e-05
+    },
+    {
+      "source_key": "language_model.model.layers.27.self_attn.v_proj.weight",
+      "target_key": "model.layers.27.self_attn.v_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0002326369285583496
+    },
+    {
+      "source_key": "language_model.model.layers.28.input_layernorm.weight",
+      "target_key": "model.layers.28.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.28.linear_attn.A_log",
+      "target_key": "model.layers.28.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.28.linear_attn.conv1d.weight",
+      "target_key": "model.layers.28.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.28.linear_attn.dt_bias",
+      "target_key": "model.layers.28.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.28.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.28.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.958974361419678e-05
+    },
+    {
+      "source_key": "language_model.model.layers.28.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.28.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.146993160247803e-05
+    },
+    {
+      "source_key": "language_model.model.layers.28.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.28.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011789798736572266
+    },
+    {
+      "source_key": "language_model.model.layers.28.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.28.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 7.042288780212402e-05
+    },
+    {
+      "source_key": "language_model.model.layers.28.linear_attn.norm.weight",
+      "target_key": "model.layers.28.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.28.linear_attn.out_proj.weight",
+      "target_key": "model.layers.28.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 7.024407386779785e-05
+    },
+    {
+      "source_key": "language_model.model.layers.28.mlp.down_proj.weight",
+      "target_key": "model.layers.28.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00010380148887634277
+    },
+    {
+      "source_key": "language_model.model.layers.28.mlp.gate_proj.weight",
+      "target_key": "model.layers.28.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011816620826721191
+    },
+    {
+      "source_key": "language_model.model.layers.28.mlp.up_proj.weight",
+      "target_key": "model.layers.28.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.024803638458252e-05
+    },
+    {
+      "source_key": "language_model.model.layers.28.post_attention_layernorm.weight",
+      "target_key": "model.layers.28.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.29.input_layernorm.weight",
+      "target_key": "model.layers.29.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.29.linear_attn.A_log",
+      "target_key": "model.layers.29.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.29.linear_attn.conv1d.weight",
+      "target_key": "model.layers.29.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.29.linear_attn.dt_bias",
+      "target_key": "model.layers.29.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.29.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.29.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.078183650970459e-05
+    },
+    {
+      "source_key": "language_model.model.layers.29.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.29.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.930662155151367e-05
+    },
+    {
+      "source_key": "language_model.model.layers.29.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.29.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00010260939598083496
+    },
+    {
+      "source_key": "language_model.model.layers.29.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.29.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.034970283508301e-05
+    },
+    {
+      "source_key": "language_model.model.layers.29.linear_attn.norm.weight",
+      "target_key": "model.layers.29.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.29.linear_attn.out_proj.weight",
+      "target_key": "model.layers.29.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.033083915710449e-05
+    },
+    {
+      "source_key": "language_model.model.layers.29.mlp.down_proj.weight",
+      "target_key": "model.layers.29.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 7.393956184387207e-05
+    },
+    {
+      "source_key": "language_model.model.layers.29.mlp.gate_proj.weight",
+      "target_key": "model.layers.29.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0001112520694732666
+    },
+    {
+      "source_key": "language_model.model.layers.29.mlp.up_proj.weight",
+      "target_key": "model.layers.29.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.932152271270752e-05
+    },
+    {
+      "source_key": "language_model.model.layers.29.post_attention_layernorm.weight",
+      "target_key": "model.layers.29.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.3.input_layernorm.weight",
+      "target_key": "model.layers.3.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.3.mlp.down_proj.weight",
+      "target_key": "model.layers.3.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011682510375976562
+    },
+    {
+      "source_key": "language_model.model.layers.3.mlp.gate_proj.weight",
+      "target_key": "model.layers.3.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.1155686378479004e-05
+    },
+    {
+      "source_key": "language_model.model.layers.3.mlp.up_proj.weight",
+      "target_key": "model.layers.3.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 2.761930227279663e-05
+    },
+    {
+      "source_key": "language_model.model.layers.3.post_attention_layernorm.weight",
+      "target_key": "model.layers.3.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.3.self_attn.k_norm.weight",
+      "target_key": "model.layers.3.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.3.self_attn.k_proj.weight",
+      "target_key": "model.layers.3.self_attn.k_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.935264587402344e-05
+    },
+    {
+      "source_key": "language_model.model.layers.3.self_attn.o_proj.weight",
+      "target_key": "model.layers.3.self_attn.o_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0001214146614074707
+    },
+    {
+      "source_key": "language_model.model.layers.3.self_attn.q_norm.weight",
+      "target_key": "model.layers.3.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.3.self_attn.q_proj.weight",
+      "target_key": "model.layers.3.self_attn.q_proj.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0001138448715209961
+    },
+    {
+      "source_key": "language_model.model.layers.3.self_attn.v_proj.weight",
+      "target_key": "model.layers.3.self_attn.v_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.048032522201538e-05
+    },
+    {
+      "source_key": "language_model.model.layers.30.input_layernorm.weight",
+      "target_key": "model.layers.30.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.30.linear_attn.A_log",
+      "target_key": "model.layers.30.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.30.linear_attn.conv1d.weight",
+      "target_key": "model.layers.30.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.30.linear_attn.dt_bias",
+      "target_key": "model.layers.30.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.30.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.30.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.0364603996276855e-05
+    },
+    {
+      "source_key": "language_model.model.layers.30.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.30.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.568563938140869e-05
+    },
+    {
+      "source_key": "language_model.model.layers.30.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.30.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.399652481079102e-05
+    },
+    {
+      "source_key": "language_model.model.layers.30.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.30.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 8.958578109741211e-05
+    },
+    {
+      "source_key": "language_model.model.layers.30.linear_attn.norm.weight",
+      "target_key": "model.layers.30.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.30.linear_attn.out_proj.weight",
+      "target_key": "model.layers.30.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011461973190307617
+    },
+    {
+      "source_key": "language_model.model.layers.30.mlp.down_proj.weight",
+      "target_key": "model.layers.30.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00010097026824951172
+    },
+    {
+      "source_key": "language_model.model.layers.30.mlp.gate_proj.weight",
+      "target_key": "model.layers.30.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011321902275085449
+    },
+    {
+      "source_key": "language_model.model.layers.30.mlp.up_proj.weight",
+      "target_key": "model.layers.30.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.961954593658447e-05
+    },
+    {
+      "source_key": "language_model.model.layers.30.post_attention_layernorm.weight",
+      "target_key": "model.layers.30.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.31.input_layernorm.weight",
+      "target_key": "model.layers.31.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.31.mlp.down_proj.weight",
+      "target_key": "model.layers.31.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0001195073127746582
+    },
+    {
+      "source_key": "language_model.model.layers.31.mlp.gate_proj.weight",
+      "target_key": "model.layers.31.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00012084841728210449
+    },
+    {
+      "source_key": "language_model.model.layers.31.mlp.up_proj.weight",
+      "target_key": "model.layers.31.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.057322025299072e-05
+    },
+    {
+      "source_key": "language_model.model.layers.31.post_attention_layernorm.weight",
+      "target_key": "model.layers.31.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.31.self_attn.k_norm.weight",
+      "target_key": "model.layers.31.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.31.self_attn.k_proj.weight",
+      "target_key": "model.layers.31.self_attn.k_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.1005353927612305e-05
+    },
+    {
+      "source_key": "language_model.model.layers.31.self_attn.o_proj.weight",
+      "target_key": "model.layers.31.self_attn.o_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0001137852668762207
+    },
+    {
+      "source_key": "language_model.model.layers.31.self_attn.q_norm.weight",
+      "target_key": "model.layers.31.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.31.self_attn.q_proj.weight",
+      "target_key": "model.layers.31.self_attn.q_proj.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00010040402412414551
+    },
+    {
+      "source_key": "language_model.model.layers.31.self_attn.v_proj.weight",
+      "target_key": "model.layers.31.self_attn.v_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011903047561645508
+    },
+    {
+      "source_key": "language_model.model.layers.4.input_layernorm.weight",
+      "target_key": "model.layers.4.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.4.linear_attn.A_log",
+      "target_key": "model.layers.4.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.4.linear_attn.conv1d.weight",
+      "target_key": "model.layers.4.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.4.linear_attn.dt_bias",
+      "target_key": "model.layers.4.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.4.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.4.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.7503581047058105e-05
+    },
+    {
+      "source_key": "language_model.model.layers.4.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.4.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.528594970703125e-05
+    },
+    {
+      "source_key": "language_model.model.layers.4.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.4.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.046891212463379e-05
+    },
+    {
+      "source_key": "language_model.model.layers.4.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.4.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.914270877838135e-05
+    },
+    {
+      "source_key": "language_model.model.layers.4.linear_attn.norm.weight",
+      "target_key": "model.layers.4.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.4.linear_attn.out_proj.weight",
+      "target_key": "model.layers.4.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00010344386100769043
+    },
+    {
+      "source_key": "language_model.model.layers.4.mlp.down_proj.weight",
+      "target_key": "model.layers.4.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.0001208186149597168
+    },
+    {
+      "source_key": "language_model.model.layers.4.mlp.gate_proj.weight",
+      "target_key": "model.layers.4.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.0768256187438965e-05
+    },
+    {
+      "source_key": "language_model.model.layers.4.mlp.up_proj.weight",
+      "target_key": "model.layers.4.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.926323890686035e-05
+    },
+    {
+      "source_key": "language_model.model.layers.4.post_attention_layernorm.weight",
+      "target_key": "model.layers.4.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.5.input_layernorm.weight",
+      "target_key": "model.layers.5.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.5.linear_attn.A_log",
+      "target_key": "model.layers.5.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.5.linear_attn.conv1d.weight",
+      "target_key": "model.layers.5.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.5.linear_attn.dt_bias",
+      "target_key": "model.layers.5.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.5.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.5.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.042685031890869e-05
+    },
+    {
+      "source_key": "language_model.model.layers.5.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.5.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.8294663429260254e-05
+    },
+    {
+      "source_key": "language_model.model.layers.5.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.5.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.529820919036865e-05
+    },
+    {
+      "source_key": "language_model.model.layers.5.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.5.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.906820297241211e-05
+    },
+    {
+      "source_key": "language_model.model.layers.5.linear_attn.norm.weight",
+      "target_key": "model.layers.5.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.5.linear_attn.out_proj.weight",
+      "target_key": "model.layers.5.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00012165307998657227
+    },
+    {
+      "source_key": "language_model.model.layers.5.mlp.down_proj.weight",
+      "target_key": "model.layers.5.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 7.900595664978027e-05
+    },
+    {
+      "source_key": "language_model.model.layers.5.mlp.gate_proj.weight",
+      "target_key": "model.layers.5.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.832578659057617e-05
+    },
+    {
+      "source_key": "language_model.model.layers.5.mlp.up_proj.weight",
+      "target_key": "model.layers.5.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0115246772766113e-05
+    },
+    {
+      "source_key": "language_model.model.layers.5.post_attention_layernorm.weight",
+      "target_key": "model.layers.5.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.6.input_layernorm.weight",
+      "target_key": "model.layers.6.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.6.linear_attn.A_log",
+      "target_key": "model.layers.6.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.6.linear_attn.conv1d.weight",
+      "target_key": "model.layers.6.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.6.linear_attn.dt_bias",
+      "target_key": "model.layers.6.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.6.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.6.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0413269996643066e-05
+    },
+    {
+      "source_key": "language_model.model.layers.6.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.6.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0405819416046143e-05
+    },
+    {
+      "source_key": "language_model.model.layers.6.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.6.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.792081356048584e-05
+    },
+    {
+      "source_key": "language_model.model.layers.6.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.6.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.0945749282836914e-05
+    },
+    {
+      "source_key": "language_model.model.layers.6.linear_attn.norm.weight",
+      "target_key": "model.layers.6.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.6.linear_attn.out_proj.weight",
+      "target_key": "model.layers.6.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00012060999870300293
+    },
+    {
+      "source_key": "language_model.model.layers.6.mlp.down_proj.weight",
+      "target_key": "model.layers.6.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.097555160522461e-05
+    },
+    {
+      "source_key": "language_model.model.layers.6.mlp.gate_proj.weight",
+      "target_key": "model.layers.6.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.40614128112793e-05
+    },
+    {
+      "source_key": "language_model.model.layers.6.mlp.up_proj.weight",
+      "target_key": "model.layers.6.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.964934825897217e-05
+    },
+    {
+      "source_key": "language_model.model.layers.6.post_attention_layernorm.weight",
+      "target_key": "model.layers.6.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.7.input_layernorm.weight",
+      "target_key": "model.layers.7.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.7.mlp.down_proj.weight",
+      "target_key": "model.layers.7.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.97834587097168e-05
+    },
+    {
+      "source_key": "language_model.model.layers.7.mlp.gate_proj.weight",
+      "target_key": "model.layers.7.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.666911602020264e-05
+    },
+    {
+      "source_key": "language_model.model.layers.7.mlp.up_proj.weight",
+      "target_key": "model.layers.7.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.365908145904541e-05
+    },
+    {
+      "source_key": "language_model.model.layers.7.post_attention_layernorm.weight",
+      "target_key": "model.layers.7.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.7.self_attn.k_norm.weight",
+      "target_key": "model.layers.7.self_attn.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.7.self_attn.k_proj.weight",
+      "target_key": "model.layers.7.self_attn.k_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.9291720390319824e-05
+    },
+    {
+      "source_key": "language_model.model.layers.7.self_attn.o_proj.weight",
+      "target_key": "model.layers.7.self_attn.o_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011461973190307617
+    },
+    {
+      "source_key": "language_model.model.layers.7.self_attn.q_norm.weight",
+      "target_key": "model.layers.7.self_attn.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 512,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.7.self_attn.q_proj.weight",
+      "target_key": "model.layers.7.self_attn.q_proj.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.052851676940918e-05
+    },
+    {
+      "source_key": "language_model.model.layers.7.self_attn.v_proj.weight",
+      "target_key": "model.layers.7.self_attn.v_proj.weight",
+      "shape": [
+        1024,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5242880,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.911290645599365e-05
+    },
+    {
+      "source_key": "language_model.model.layers.8.input_layernorm.weight",
+      "target_key": "model.layers.8.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.8.linear_attn.A_log",
+      "target_key": "model.layers.8.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.8.linear_attn.conv1d.weight",
+      "target_key": "model.layers.8.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.8.linear_attn.dt_bias",
+      "target_key": "model.layers.8.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.8.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.8.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 4.972517490386963e-05
+    },
+    {
+      "source_key": "language_model.model.layers.8.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.8.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0450522899627686e-05
+    },
+    {
+      "source_key": "language_model.model.layers.8.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.8.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.5417418479919434e-05
+    },
+    {
+      "source_key": "language_model.model.layers.8.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.8.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.568563938140869e-05
+    },
+    {
+      "source_key": "language_model.model.layers.8.linear_attn.norm.weight",
+      "target_key": "model.layers.8.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.8.linear_attn.out_proj.weight",
+      "target_key": "model.layers.8.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011909008026123047
+    },
+    {
+      "source_key": "language_model.model.layers.8.mlp.down_proj.weight",
+      "target_key": "model.layers.8.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 0.00011238455772399902
+    },
+    {
+      "source_key": "language_model.model.layers.8.mlp.gate_proj.weight",
+      "target_key": "model.layers.8.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.061924457550049e-05
+    },
+    {
+      "source_key": "language_model.model.layers.8.mlp.up_proj.weight",
+      "target_key": "model.layers.8.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 2.802908420562744e-05
+    },
+    {
+      "source_key": "language_model.model.layers.8.post_attention_layernorm.weight",
+      "target_key": "model.layers.8.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.9.input_layernorm.weight",
+      "target_key": "model.layers.9.input_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.9.linear_attn.A_log",
+      "target_key": "model.layers.9.linear_attn.A_log",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float32",
+      "bytes": 128,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.9.linear_attn.conv1d.weight",
+      "target_key": "model.layers.9.linear_attn.conv1d.weight",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 65536,
+      "steps": [
+        "reverse_MLX_depthwise_convolution_axes"
+      ],
+      "max_abs_storage_rounding": 2.9802322387695312e-08
+    },
+    {
+      "source_key": "language_model.model.layers.9.linear_attn.dt_bias",
+      "target_key": "model.layers.9.linear_attn.dt_bias",
+      "shape": [
+        32
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 64,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.9.linear_attn.in_proj_a.weight",
+      "target_key": "model.layers.9.linear_attn.in_proj_a.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.2288174629211426e-05
+    },
+    {
+      "source_key": "language_model.model.layers.9.linear_attn.in_proj_b.weight",
+      "target_key": "model.layers.9.linear_attn.in_proj_b.weight",
+      "shape": [
+        32,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 163840,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0316412448883057e-05
+    },
+    {
+      "source_key": "language_model.model.layers.9.linear_attn.in_proj_qkv.weight",
+      "target_key": "model.layers.9.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 41943040,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 6.090104579925537e-05
+    },
+    {
+      "source_key": "language_model.model.layers.9.linear_attn.in_proj_z.weight",
+      "target_key": "model.layers.9.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 5.340576171875e-05
+    },
+    {
+      "source_key": "language_model.model.layers.9.linear_attn.norm.weight",
+      "target_key": "model.layers.9.linear_attn.norm.weight",
+      "shape": [
+        128
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 256,
+      "steps": [],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.layers.9.linear_attn.out_proj.weight",
+      "target_key": "model.layers.9.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 20971520,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 8.934736251831055e-05
+    },
+    {
+      "source_key": "language_model.model.layers.9.mlp.down_proj.weight",
+      "target_key": "model.layers.9.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 9.66191291809082e-05
+    },
+    {
+      "source_key": "language_model.model.layers.9.mlp.gate_proj.weight",
+      "target_key": "model.layers.9.mlp.gate_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.333389759063721e-05
+    },
+    {
+      "source_key": "language_model.model.layers.9.mlp.up_proj.weight",
+      "target_key": "model.layers.9.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 47185920,
+      "steps": [
+        "dequantize_stored_affine4_to_native_BF16",
+        "merge_FP32_scale20_B_transpose_matmul_A_transpose"
+      ],
+      "max_abs_storage_rounding": 3.0465424060821533e-05
+    },
+    {
+      "source_key": "language_model.model.layers.9.post_attention_layernorm.weight",
+      "target_key": "model.layers.9.post_attention_layernorm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    },
+    {
+      "source_key": "language_model.model.norm.weight",
+      "target_key": "model.norm.weight",
+      "shape": [
+        2560
+      ],
+      "dtype": "mlx.core.float16",
+      "bytes": 5120,
+      "steps": [
+        "reverse_MLX_RMSNorm_plus_one_convention"
+      ],
+      "max_abs_storage_rounding": 0.0
+    }
+  ],
+  "tensor_count": 426,
+  "lora_tensors_merged": 496,
+  "stored_bytes": 8411504128,
+  "seconds": 7.152611874975264,
+  "peak_Metal_GiB": 6.253463748842478,
+  "text_only": true,
+  "vision_exported": false,
+  "new_training_updates": 0,
+  "important": "Dequantized existing MLX4bit plus merged LoRA, NOT recovered original full precision weights. FP16 merge and backend change can alter outputs; historical metrics are MLX-only.",
+  "shards": [
+    {
+      "name": "model-00001-of-00006.safetensors",
+      "sha256": "0dc2e092673a08c8bd841f173950aa4e920e418b395224e3f8c7f99d4bf88af0",
+      "bytes": 1560562184
+    },
+    {
+      "name": "model-00002-of-00006.safetensors",
+      "sha256": "031833a48341f14132d95435f5114762c3cbfd16074a96d644b0a6c0dd60dbcb",
+      "bytes": 1559187871
+    },
+    {
+      "name": "model-00003-of-00006.safetensors",
+      "sha256": "0899e014a0ac2cab5be12da41e216ea897841fd1cc11ed344485b84e192c2f97",
+      "bytes": 1570066630
+    },
+    {
+      "name": "model-00004-of-00006.safetensors",
+      "sha256": "e984fa9211a658aeb6a95b2fd7c19ab8b5c203523271ea18a652469504f5a079",
+      "bytes": 1559187930
+    },
+    {
+      "name": "model-00005-of-00006.safetensors",
+      "sha256": "b41e5049c045667154e14b44157e4a88e924860e6dc89c26f8f49a830a5809b1",
+      "bytes": 1543064772
+    },
+    {
+      "name": "model-00006-of-00006.safetensors",
+      "sha256": "88d27902d1f8215ad26e2639180fbcb8a8bffd96d85cbac33b313583a07b5511",
+      "bytes": 619483177
+    }
+  ]
+}

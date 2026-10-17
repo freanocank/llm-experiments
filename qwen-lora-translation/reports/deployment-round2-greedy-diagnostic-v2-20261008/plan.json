@@ -1,0 +1,189 @@
+{
+  "utc": "2026-10-08T17:52:00+00:00",
+  "status_at_registration": "PREREGISTERED_IN_CASE_PLAN_SAME27_ENDPOINT_NOT_YET_GENERATED",
+  "scope": "TRAINING_SIDE_MECHANISM_NOT_INDEPENDENT_CONFIRMATION",
+  "base": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "adapter": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-08_deployment_round2_dpo_v2_01/step-0044",
+  "prompts": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/generation-prompts.jsonl",
+  "rows": 27,
+  "selected_new8": [
+    "EK2-595784b9dbe8d4782911",
+    "EK2-7098e971ce9cf6114767",
+    "EK2-5428d2afd1ece137c39f",
+    "EK2-964d0ce2e934a622d2fc",
+    "EK2-c78d955f9360afd91369",
+    "EK2-03729e49d96060c364d8",
+    "EK2-25559f333d531b5ce20d",
+    "EK2-e321fbb887614e9c288c"
+  ],
+  "unselected_same_mining_pool_rows": 19,
+  "generation": {
+    "native": true,
+    "MLX_ENABLE_TF32": "1",
+    "greedy": true,
+    "max_new_tokens": 512,
+    "eos_ids": [
+      248044,
+      248046
+    ],
+    "cross_sample_cache_reuse": false,
+    "reference_input": false
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "preserve_thinking": false
+  },
+  "review_rule": "Read every new full output/source/unaltered reference and frozen G750/44DPO. Check8 specific errors; record new adverse cases in other19. Not human gold or independent accuracy.",
+  "read_all_source_reference_outputs": false,
+  "dev_decision_remains_frozen": true,
+  "no_metrics_or_new_training": true,
+  "no_API_costs_or_downloads": true,
+  "challenge_body_read": false,
+  "inputs": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/generation-prompts.jsonl",
+      "sha256": "22d1cf2e1c6df922cf559675e0793c9aaf7f35543a68c3fda15f075e7201d407",
+      "bytes": 86874
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/generated-candidates.jsonl",
+      "sha256": "e8d8ef44d7613e8cb28afda547765ebb60b25f73ead0f625aef6b4423fd1631a",
+      "bytes": 76858
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/accepted-candidates.json",
+      "sha256": "490c55b69ebbfe03e66b179334c6c0a9ab21b544b43f6f2596813fa9a3c46a3b",
+      "bytes": 64861
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/source-review.json",
+      "sha256": "7145986f0c73d2bd076a6586acd82ff290ee498c37cb9bdc35857124a25ef962",
+      "bytes": 53885
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/preference-review.json",
+      "sha256": "724bcd5afd267a97c226e90ac362db26fc03ad218b7b083671d750eca2fae19f",
+      "bytes": 46525
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-round2-20261008/mining-audit.json",
+      "sha256": "885ee3a5a14899dd5064d4bcb082c888c2212108080ed39061e0ddc5b1ab5c5f",
+      "bytes": 5328
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-round2-v2-20261008/summary.json",
+      "sha256": "e73e3782cc7b11ec090c96f744adcd6a35534bb377c9493889d4e3ef59526469",
+      "bytes": 55505
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-round2-v2-20261008/independent-audit.json",
+      "sha256": "4b915b36874ac423137ff7fe3e89ac7760debee3e6cd1fe58820d835ed84f2fd",
+      "bytes": 1510
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/deployment_round2_v2_20261008.json",
+      "sha256": "9e054f4d91d9c7facc37fd798be9cc67b9882e99063e778cceaa593c6eadebbc",
+      "bytes": 9476
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "bytes": 1222
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_deployment_round2_greedy_v2_20261008.py",
+      "sha256": "be22a06c69e108091bfd2488d6aef0b8aa3456c39489a0c1fb76f6b6230514f0",
+      "bytes": 4563
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/generate_deployment_errors_20261008.py",
+      "sha256": "9801e0e73e9f09d90805b286f08f7625d24f2561b4e25717319333cefb6e10a9",
+      "bytes": 10353
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/deployment_round2_support_v2_20261008.py",
+      "sha256": "e89e475dc314ca8973c090e7476b9d21835df5df6199aac340494d84af6add12",
+      "bytes": 1115
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-08_deployment_round2_dpo_v2_01/step-0044/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+      "bytes": 14482
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-08_deployment_round2_dpo_v2_01/step-0044/adapters.safetensors",
+      "sha256": "bc577352603250c8217989f80f6ed2a60596b84249d9aaecd174aab5e6e55787",
+      "bytes": 129922531
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-10-08_deployment_round2_dpo_v2_01/step-0044/optimizer.safetensors",
+      "sha256": "38fdf66bd2d9cc8bab19a7fa04ceab85e529bbe29edb0e9eaf529f5bed5422ad",
+      "bytes": 259848068
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/.gitattributes",
+      "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+      "bytes": 1570
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/README.md",
+      "sha256": "49c0a725bdd22705d2d34b93cfe20463b673e3339ce4de8b81a340c05cfef5bc",
+      "bytes": 2273
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/SOURCE.json",
+      "sha256": "f2c74f3a85a5261635729272defab57b1b9aaa37c2e7a2684ce01ed049a8d22f",
+      "bytes": 3993
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/chat_template.jinja",
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "bytes": 7756
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/config.json",
+      "sha256": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa",
+      "bytes": 3366
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors",
+      "sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+      "bytes": 3034300695
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors.index.json",
+      "sha256": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a",
+      "bytes": 101944
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/preprocessor_config.json",
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "bytes": 390
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/processor_config.json",
+      "sha256": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b",
+      "bytes": 1300
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/tokenizer.json",
+      "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "bytes": 19989343
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/tokenizer_config.json",
+      "sha256": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+      "bytes": 1139
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/video_preprocessor_config.json",
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "bytes": 385
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/vocab.json",
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+      "bytes": 6722759
+    }
+  ]
+}

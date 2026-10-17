@@ -1,0 +1,29 @@
+[exp219-14b] 原生 transformers 提取 | device=mps dtype=bfloat16 | 单元数=1344
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights: 100%|██████████| 579/579 [00:00<00:00, 11520.57it/s]
+Traceback (most recent call last):
+  File "/workspace/term-sense-interp/scripts/02_extract_hf.py", line 278, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/term-sense-interp/scripts/02_extract_hf.py", line 116, in main
+    ).to(args.device)
+      ^^^^^^^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 3706, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 26.08 GiB, other allocations: 448.00 KiB, max allowed: 26.21 GiB). Tried to allocate 136.00 MiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).

@@ -1,0 +1,76 @@
+{
+  "schema": "support-natural-cue-20261016-v1",
+  "frozen_utc": "2026-10-16T09:05:53.512682+00:00",
+  "authorization": "用户：继续啊，你有信心查清楚吗",
+  "model": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "backend": "sdpa",
+  "max_new_tokens": 8,
+  "generation_units": 200,
+  "units": {
+    "baselines": 4,
+    "forward": 28,
+    "reverse": 28,
+    "self": 28,
+    "random": 112
+  },
+  "selected_positions": [
+    161,
+    162,
+    163,
+    168
+  ],
+  "selected_words": [
+    "roamed",
+    "mid",
+    "kills"
+  ],
+  "rationale": "持续回放该词组位置可恢复屏蔽后的辅助，但单层cue恢复失败。检验自然输入中的局部反向作用，以区分屏蔽背景的恢复与自然计算中的影响。",
+  "intervention": "保持自然输入的显式neutral因果mask，仅在一个block输出处交换四个位置的状态。",
+  "random_geometry": "随机对照作用于自然B，Frobenius距离匹配同层A供体的四位置改动，四个固定独立seed。",
+  "checks": {
+    "expected_unique_keys": 200,
+    "baseline_exact_prior": true,
+    "self_exact_prefix": true,
+    "random_distance_ratio": [
+      0.95,
+      1.05
+    ],
+    "saved_norm_readout_margin_error": 0.25,
+    "last_block_sentence_patch_exact_prefix": true,
+    "blocked_A_B_sentence_states_exact": true,
+    "validate_existing_controls_before_resume": true
+  },
+  "primary_outcomes": [
+    "first token",
+    "logit(辅助)-logit(支持)及相对自然B的变化"
+  ],
+  "limitations": [
+    "站点与词组依据前批结果选择，探索性而非独立样本确认。",
+    "自然B的优势仅+.375，须同时看分数与随机方向。",
+    "四次随机只是小型方向对照，不是扰动总体的概率估计。",
+    "只交换完整位置状态，不拆分具体语义特征。",
+    "Frobenius匹配只控制四位置整体距离，未逐token匹配。",
+    "双向影响的接收背景不同，不要求对称。"
+  ],
+  "source_sha256": {
+    "results/support_cue_mediation_20261016/frozen/design.json": "8c69fe4863b261240bb34841fa2f2908fcd61587eb1b526d863036a5b0a7310b",
+    "results/support_cue_mediation_20261016/analysis/summary.json": "266ea042a78fd83022149406458e8aabe045f70cf7d23ac8d7c68e700736fe63",
+    "results/support_cue_mediation_20261016/evidence/independent_verification.json": "097b1fafa7aa98815345a2383b6e12e548ddff1e2c323ccaa1dc18f36e5520d0",
+    "results/support_sentence_mediation_20261016/code/run.py": "1ee9ada813ff293854955919472bc55947b63b18e9491ff5dc1fca936fb21ca4",
+    "results/support_sentence_mediation_20261016/code/verify_analyze.py": "a81a4d250071437293dc09138fc1cf88ad122cd68f44a72045a7662644bb1cb7",
+    "results/support_sentence_mediation_20261016/runs/qwen7b_base_plain/records.jsonl": "201a2b9f3c6bacd21822330587561879f537eed391834aeb97537b994a2f6791",
+    "results/support_input_paths_20261016/runs/qwen7b_base_plain/records.jsonl": "2561004d43b472798a2ac0a54d2beb28c3d0ebca6e737ded374bd213fbaf96af",
+    "results/support_mechanism_20261016/code/run.py": "c0ba59a2e26520f9dcd2d6e9c6adbcdadf4ba33ed86bbe1e7329901478f6f179",
+    "results/support_mechanism_20261016/runs/qwen7b_base_plain/readout_weights.pt": "5e8dbf888eb0895edff2216698acafc5e860ed13b807c8cb7c3837da468ec5c0"
+  },
+  "data_sha256": {
+    "records.jsonl": "fa79eb1fc0ac7c8ed7fc3fc52d1e5d0ad063fcb67b5d3d1f3df38772c72556e2"
+  },
+  "code_sha256": {
+    "run.py": "511d269e7029f7632cddfaea72d9540cd997e92752f9673930465bfccecd3428",
+    "freeze.py": "fdd02681e0833cb9170665701facc8631bfd8f57942ad30e7fec2f8d74805ce2",
+    "verify_analyze.py": "8a2ee9532b9f5a148ccd91158328cb98bbe2e6a4e329df00823784876e126c6e"
+  }
+}

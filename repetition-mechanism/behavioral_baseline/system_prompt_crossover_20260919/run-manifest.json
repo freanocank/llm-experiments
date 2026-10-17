@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "experiment_id": "base-instruct-shot-ablation",
+  "run_id": "system_prompt_crossover_20260919",
+  "created_utc": "2026-09-19T09:54:45.946627+00:00",
+  "status": "complete",
+  "validation_status": "file_and_protocol_consistency_PASS",
+  "question": "原四组能否在统一条件下复现；具体系统提示正文与整套消息结构如何条件化输出？",
+  "baseline_run_id": "original_four_groups_and_later_unified_replication",
+  "changes_from_baseline": [
+    "Keep original 8 examples and exact historical A/B inputs.",
+    "Add A_plus_S and B_empty_system, no other main conditions.",
+    "Use uniform MPS/BF16 raw-logit argmax, both EOS IDs, 1024 new tokens.",
+    "Four <=32-token library-prefix implementation checks, separate denominator."
+  ],
+  "code": {
+    "commit": null,
+    "dirty": null,
+    "identity_basis": "Exact pre-generation file hashes in frozen/freeze_manifest.json; Git state was not captured at inference start."
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "dependencies_file": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/frozen/environment.json"
+  },
+  "model": {
+    "id": [
+      "Qwen/Qwen2.5-7B",
+      "Qwen/Qwen2.5-7B-Instruct"
+    ],
+    "revision": {
+      "base": "d149729398750b98c0af14eb82c78cfe92750796",
+      "instruct": null
+    },
+    "tokenizer_id": "matching local tokenizer assets",
+    "tokenizer_revision": null,
+    "dtype": "bfloat16",
+    "device": "mps",
+    "model_and_tokenizer_identity": "frozen/plan.json"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "seed": 0,
+    "repetition_penalty": null,
+    "max_new_tokens": 1024,
+    "eos_token_ids": [
+      151643,
+      151645
+    ],
+    "other_stop_rules": [],
+    "postprocessing": "Two lossless-space decodes, skip_special_tokens False/True; no stripping or deduplication.",
+    "algorithm": "Argmax of full unmodified logits; nullable controls are not applied, not inherited."
+  },
+  "command": "term-sense-interp/.venv/bin/python -u repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/code/run.py",
+  "inputs": [
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/frozen/plan.json",
+      "bytes": 8320,
+      "sha256": "ec0fabb4493f0c19512ecf9f3c589cf3e2140a027c9514df41771e0108cccda8"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/frozen/inputs.jsonl",
+      "bytes": 54716,
+      "sha256": "c2ad72da4d94b2452236e6386e70bdb32e02f8e0e1161555021f41d90ebed7f6"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/frozen/historical_baselines.jsonl",
+      "bytes": 166434,
+      "sha256": "877e4e0fcf95f9f002ae391e5135f772cb9b3dd34d60ba60c7c41c2bcea87de8"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/frozen/freeze_manifest.json",
+      "bytes": 4217,
+      "sha256": "e5466119bdf614dc81d4570d3b01b622008a078ca43b5c7b6e5265c7ec696549"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/main_results.jsonl",
+      "bytes": 2029946,
+      "sha256": "8b21c8f48fa69264dcf67e4d24a306b550e9d7e092f42d9026b5f1b477c166ed"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/主四组复验与交叉对照_报告.md",
+      "bytes": 17590,
+      "sha256": "06527ef2905fe5832fb981e2e54aa35b9ffb4cef4ac24d06774025d70411d06b"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/完整输入输出.md",
+      "bytes": 66999,
+      "sha256": "0f601c2e4d6a22384085d7389f55ffa47b6bc2938e509e57478280861b9e4d68"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/正文候选案例.md",
+      "bytes": 3022,
+      "sha256": "ee00e2b1fa851c34da22548b986c8dc8d989c96d5fddffeda4508afe14b2fb62"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/implementation_checks/results.jsonl",
+      "bytes": 47575,
+      "sha256": "3c5d15817a4d5a1f4b462b0ac640853622abc93e5271ec5ee097aecb70a8afa7"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/analysis/records.jsonl",
+      "bytes": 51768,
+      "sha256": "7017441b33cea7c8bdb5a6851f9f5936bf21ce52dc0325a2dc1c3a15b6131a1e"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/analysis/pairs.jsonl",
+      "bytes": 5229,
+      "sha256": "cd397b558ba6d3e7c0e5357b0498a60f8b689fcd46d4288070f8e89ef89deedc"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/analysis/summary.json",
+      "bytes": 867,
+      "sha256": "16551386756e1eeba7eeedd082284ccaf179124dcc7c473af946412671e8f349"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/validation.json",
+      "bytes": 2877,
+      "sha256": "72b204e4b1d542458bcf8d542ede35daa5f17887065f74911052fc76ba7cdfe2"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/status.json",
+      "bytes": 2848,
+      "sha256": "e3e7b9fce04f0784bb0e72faa57f7a2f60efe53b2247f982a999aa99e1a609ab"
+    },
+    {
+      "path": "repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/INFERENCE_RELEASED.json",
+      "bytes": 153,
+      "sha256": "ccf87b2d7fc7e7d77b0e06838b729d041ec83c1200c7aefc4019e5e06a4fd828"
+    }
+  ],
+  "notes": [
+    "Generated 16 planned main records; four implementation checks are separate.",
+    "Semantic judgments are non-independent Agent assessments; uncertainties retained.",
+    "No historical raw or frozen files overwritten, no article edits, no inference expansion.",
+    "Instruct upstream immutable revision was not recorded in the historical local copy. This batch records full local weight hashes.",
+    "Packaging metadata is indexed separately after sealing; package_manifest covers complete per-record evidence."
+  ]
+}

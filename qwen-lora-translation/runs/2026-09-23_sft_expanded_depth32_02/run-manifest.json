@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "run_id": "2026-09-23_sft_expanded_depth32_02",
+  "created_utc": "2026-09-22T23:38:27.723529+00:00",
+  "status": "complete",
+  "validation_status": "TRAINING_RELOAD_AND_VALIDATION_GENERATION_PASSED_SCORING_PENDING",
+  "question": "Recovered all-32-block LoRA arm: same frozen 6463-pair depth-only comparison, with all adapted layers using differentiable train-mode gated-delta ops.",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies_file": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/environment.lock.txt"
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "MLX affine 4-bit; LoRA float32",
+    "device": "Apple Metal GPU"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "repetition_penalty": 1,
+    "max_new_tokens": 512,
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "other_stop_rules": [],
+    "postprocessing": "strip outer whitespace only; preserve raw text"
+  },
+  "command": "/home/researcher/venvs/mlx-vlm/bin/python scripts/run_expanded_sft_depth32_v2.py --protocol /workspace/llm-translation-lab/qwen-lora-translation/configs/sft_expanded_depth32_20260923_attempt02.json --arm expanded_depth32 --run-dir /workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02",
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/adapter_modules.json",
+      "bytes": 59373,
+      "sha256": "af985ec17bc4cee7819343b347f1d937111a62ab9499590fb7d5ce41b34febe4"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/config.json",
+      "bytes": 2897,
+      "sha256": "e41b4da7f2174b657fb8390bd46532396fe9786d9e5d78d4772143895a08ef27"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/corpus_rules.py",
+      "bytes": 13566,
+      "sha256": "2171fe84c67f5c2c7d233b71c332151d4bfef402e7d857e88d67b86f8a666a3b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/environment.lock.txt",
+      "bytes": 1215,
+      "sha256": "73c646842eaa969872ef7d7d899ff5563a1db941a25e6a72d902758f4e2e3b82"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/frozen_protocol.json",
+      "bytes": 2795,
+      "sha256": "4bd5c388177ce6f7335be315f7fc9f2f0e4f38338bd3769d931cade24ba3a3cb"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/machine.local.json",
+      "bytes": 226,
+      "sha256": "b7acb75fa710711b3935dca296b24b5f055ca51735fdd2555416636f6dc19277"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/matched_control.json",
+      "bytes": 519,
+      "sha256": "ff8f5957c844bc90485de9a5955f73bc9f3e426e5770934b77dc10038ec46b3f"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/mlx_vlm_source.zip",
+      "bytes": 2820075,
+      "sha256": "61fb2b3ab366f773fa00e654b25d272a572cd55cc7dcea17d3d6d79196320d5b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/run_ek2_sft.py",
+      "bytes": 15445,
+      "sha256": "f4113dff143b1393df63b0eaffed8ebb79809da23741d9283092c916527f0d3c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/run_expanded_sft_depth32_v2.py",
+      "bytes": 17031,
+      "sha256": "c078192fdc70af6949161c424c2cf9de8e4bd4fbc5273b79f759fe26bc8904a1"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/run_valid_comparison.py",
+      "bytes": 8333,
+      "sha256": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/runtime_source_manifest.json",
+      "bytes": 188372,
+      "sha256": "c62228d2316616481053fa41002a2e6bc743a563ecec735d09c0b1796aa75986"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/inputs/training_order.json",
+      "bytes": 206834,
+      "sha256": "228d8a1ac11cd1046885a30b179067e8609f9007400812060ace68b486c8a353"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/outputs/result.json",
+      "bytes": 3711,
+      "sha256": "051f03293601e52e58ae24ff960bd8da168f12fc5dc96a391c62ac4fd4a84e8b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/outputs/translations.local.jsonl",
+      "bytes": 133825,
+      "sha256": "a8f8e100e0e2800357605e368360504d8ef74902a962b2caf222626e9970d0dc"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/outputs/valid_step_0000.json",
+      "bytes": 24182,
+      "sha256": "859e4998943c13477f8d427fa5921e2bb75585994c2165986909e63cca30f47b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/outputs/valid_step_1000.json",
+      "bytes": 24200,
+      "sha256": "a6147966ebf09d44e2819ea9080da7931df0a57ca037f55508fd970c6616d751"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/outputs/valid_step_2000.json",
+      "bytes": 24196,
+      "sha256": "345b8a5d9f741070aac5f82688ef28887070a0b8e74f1978b341e9f4f7722414"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/outputs/valid_step_3000.json",
+      "bytes": 24201,
+      "sha256": "65d08c5b4a250e9c5ce0636731ef940dd3c30a80df6f093471b3111139e2cd8c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/outputs/valid_step_4000.json",
+      "bytes": 24197,
+      "sha256": "bd05ea4604c739ea81e0f6f5cb2b4ffef88d5a54ec4834f82383ca30e54f9fa4"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/outputs/valid_step_5000.json",
+      "bytes": 24212,
+      "sha256": "8c38aafce4e93778dde782a41e9ca36bd82b9dafbbec80a1aa9ef77db7807d2c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/outputs/valid_step_6000.json",
+      "bytes": 24208,
+      "sha256": "67592b6952ad170b7eb6e0be711a85c50cee6d085d2fe29c534802c16ee0e173"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/outputs/valid_step_6463.json",
+      "bytes": 24198,
+      "sha256": "86fe01bd855f913b3ad579b06e50562c67764b81a25a3c849d63597741baa694"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/logs/events.jsonl",
+      "bytes": 54899,
+      "sha256": "50711305e53d00b2d6c35f373c96373779104b2aa2101773925233d120d4fe01"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_02/logs/train_steps.jsonl",
+      "bytes": 1780463,
+      "sha256": "88b83c35b05fc339e87dc81625127433db9e625b72e58209ee50b9949281685c"
+    }
+  ],
+  "notes": [
+    "null 表示尚未记录；不要用框架默认值补填。创建模板不表示已经运行。文件清单项使用仓库相对 path、bytes、sha256。",
+    "Repository has no HEAD at run start. Exact runner/config bytes and installed MLX-VLM source are snapshotted; no shared package or model file is modified."
+  ],
+  "started_utc": "2026-09-22T23:39:31+00:00",
+  "finished_utc": "2026-09-23T01:33:52+00:00"
+}

@@ -1,0 +1,153 @@
+{
+  "created_utc": "2026-09-27T12:09:02+00:00",
+  "status": "PREREGISTERED_BEFORE_NEW_UPDATES_AND_OUTPUTS",
+  "hypothesis": "At fixed pretrained GRPO seed42, targeted complex-variable SFT replay improves variable/stopping reliability more than module/target-token-matched random replay without semantic loss.",
+  "scope": "POST_TEST_EXPLORATORY_REPAIR_NOT_INDEPENDENT_CONFIRMATION",
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "initializer_selection": "Original first half-LR GRPO branch, fixed seed42 step750; not the best test seed. Same exact initializer for both arms.",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "arms": {
+    "random_matched": {
+      "package": "data/prepared/ek2-replay-paired-v1-20260927/random_matched",
+      "run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "rows": 256,
+      "supervised_tokens": 13616,
+      "complete_sequence_tokens": 54530,
+      "complex_rows": 93,
+      "module_counts": {
+        "event_narrative": 90,
+        "ui_misc": 34,
+        "event_other": 37,
+        "event_choice": 20,
+        "item_description": 5,
+        "mechanics_tooltip": 25,
+        "lore_description": 20,
+        "decision_ui": 17,
+        "decision_description": 8
+      }
+    },
+    "targeted": {
+      "package": "data/prepared/ek2-replay-paired-v1-20260927/targeted",
+      "run": "runs/2026-09-27_sft_replay_targeted_01",
+      "rows": 256,
+      "supervised_tokens": 13616,
+      "complete_sequence_tokens": 53565,
+      "complex_rows": 256,
+      "module_counts": {
+        "event_narrative": 90,
+        "ui_misc": 34,
+        "event_other": 37,
+        "event_choice": 20,
+        "item_description": 5,
+        "mechanics_tooltip": 25,
+        "lore_description": 20,
+        "decision_ui": 17,
+        "decision_description": 8
+      }
+    }
+  },
+  "steps": 256,
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "dropout": 0,
+  "learning_rate": 2.5e-06,
+  "optimizer": "fresh Adam in BOTH SFT arms; beta=.9,.999 eps=1e-8 bias_correction=True",
+  "gradient_clip": 1.0,
+  "batch_size": 1,
+  "seed": 42,
+  "max_training_sequence": 1024,
+  "truncation": false,
+  "loss": "exact complete assistant suffix including EOS, mean per record",
+  "checkpoints": [
+    128,
+    256
+  ],
+  "selection": "fixed final256 in both arms; midpoint is diagnostics only, no endpoint reselection",
+  "technical_probe": "One reversible update, save/reload/replay equality; discard probe and reset original adapter/fresh Adam before step1.",
+  "validation": "all200 original dev at step0/128/256; same prompt and references",
+  "inference": "greedy native precision MLX_ENABLE_TF32=1 max512 no penalties unchanged source-only messages",
+  "evaluation": {
+    "dev_rows": 200,
+    "exposed_regression_rows": 300,
+    "new_API_calls": 0,
+    "primary_repair_checks": [
+      "caps",
+      "empty",
+      "large dynamic repetition",
+      "raw syntax review counts with qualitative inspection"
+    ],
+    "quality": [
+      "full COMET",
+      "full corpus BLEU zh",
+      "chrF"
+    ],
+    "reference_systems": [
+      "frozen SFT",
+      "frozen GRPO seed42",
+      "cached DeepSeek"
+    ],
+    "COMET_overflow": "retain complete outputs; withhold entire affected system COMET; no truncation, subset mean, replacement score or fabricated penalty",
+    "decision": "Report both endpoints. A repair lead requires fewer objective stopping/repetition failures, no increase in structural review candidates after inspection, and no COMET/BLEU point decline vs the matched random arm. Otherwise inconclusive/negative. All exploratory, not broad superiority.",
+    "uncertainty": "paired leakage-group bootstrap2000 seed42, descriptive; dev reuse and post-test strategy explicitly disclosed"
+  },
+  "training_data": "original authorized SFT6928 only; no synthetic data, rewrites, test references or API-generated targets",
+  "selection_policy": "source has a bracketed function call OR >=4 bracket tokens; random peers sampled within exact module and supervised-token bucket; arms may overlap, recorded; no reference/output-based selection",
+  "confounding_limits": [
+    "Matched supervised tokens and updates, not equal wall time or prefix-token FLOPs.",
+    "Long source structure and wording remain part of the targeted selection treatment.",
+    "One common parent and one replay seed; no future-seed stability claim.",
+    "Original references lack independent semantic/source-version certification."
+  ],
+  "challenge": "NOT_OPENED",
+  "no_automatic_monitoring": true,
+  "max_metal_memory_GiB": 16,
+  "frozen_data": [
+    {
+      "path": "data/prepared/ek2-replay-paired-v1-20260927/paired_order.json",
+      "sha256": "b59ba1879c63bd62b657df25b6e6b5047b23f7bea9263500ab80c36aa49479e2"
+    },
+    {
+      "path": "data/prepared/ek2-replay-paired-v1-20260927/random_matched/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18"
+    },
+    {
+      "path": "data/prepared/ek2-replay-paired-v1-20260927/targeted/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18"
+    },
+    {
+      "path": "data/prepared/ek2-replay-paired-v1-20260927/targeted/canonical/train_sft.jsonl",
+      "sha256": "0e345cc6b9eca97d3e0fc6d524dbad28ff15cafc8d32a541f6f708cae1e28ee2"
+    },
+    {
+      "path": "data/prepared/ek2-replay-paired-v1-20260927/targeted/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234"
+    },
+    {
+      "path": "data/prepared/ek2-replay-paired-v1-20260927/targeted/training/sft/train.jsonl",
+      "sha256": "517e85b9d584ed471976655f0e2bbdca43bbed7c64327e711370bae60d1c7f56"
+    },
+    {
+      "path": "data/prepared/ek2-replay-paired-v1-20260927/targeted/training/sft/valid.jsonl",
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad"
+    },
+    {
+      "path": "data/prepared/ek2-replay-paired-v1-20260927/random_matched/canonical/train_sft.jsonl",
+      "sha256": "75367ef6274de50f1306b913d26cf62ffa0278774a9846c7cb742843169aa6b4"
+    },
+    {
+      "path": "data/prepared/ek2-replay-paired-v1-20260927/random_matched/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234"
+    },
+    {
+      "path": "data/prepared/ek2-replay-paired-v1-20260927/random_matched/training/sft/train.jsonl",
+      "sha256": "6eb7fc83541ddc7e357396beba400f8fd67d9a63c3123a86025e85e1b9e06e27"
+    },
+    {
+      "path": "data/prepared/ek2-replay-paired-v1-20260927/random_matched/training/sft/valid.jsonl",
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad"
+    }
+  ]
+}

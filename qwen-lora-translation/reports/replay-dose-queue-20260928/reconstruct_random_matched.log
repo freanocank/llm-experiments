@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_replay_dose_20260928.py", line 156, in <module>
+    if a.phase=='reconstruct':reconstruct(a.arm)
+                              ~~~~~~~~~~~^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_replay_dose_20260928.py", line 40, in reconstruct
+    initial=ROOT/cfg['initializer'];model=apply_lora_layers(load_model(cfg['base_model'],lazy=False,strict=True,trust_remote_code=False),str(initial))
+                                                            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/utils.py", line 909, in load_model
+    is_offload_dir = (model_path / "offload_index.json").exists()
+                      ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for /: 'str' and 'str'

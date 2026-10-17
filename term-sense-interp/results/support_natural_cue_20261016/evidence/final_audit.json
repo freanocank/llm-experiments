@@ -1,0 +1,4422 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-10-16T09:29:36.834527+00:00",
+  "scope": "Read-only files/identities/results/cache check; no model inference or old receipt rewrite.",
+  "generation_units": 855,
+  "technical_prefills": 5,
+  "technical_generated_tokens": 0,
+  "prior_program_checks": 20168,
+  "passed": 1092,
+  "total": 1092,
+  "batches": [
+    {
+      "tag": "support_input_paths_20261016",
+      "generations": 245,
+      "prior_program_checks": 3480,
+      "raw_records_sha256": "2561004d43b472798a2ac0a54d2beb28c3d0ebca6e737ded374bd213fbaf96af",
+      "design_sha256": "0e58429e988a852a2bb979e2d0e615b8b2dfed4e44b804cbff9be2f9e9620b05",
+      "manifest_sha256": "b9bfb73fb38412ea95fe0e4ffff4856968e10a7b40bdb7c887993b5eb6cbd7e8"
+    },
+    {
+      "tag": "support_sentence_mediation_20261016",
+      "generations": 191,
+      "prior_program_checks": 6716,
+      "raw_records_sha256": "201a2b9f3c6bacd21822330587561879f537eed391834aeb97537b994a2f6791",
+      "design_sha256": "230329a972a734bf20d0ea540e6ce350f01f50bbd303c6f5f080fdf16ac626b7",
+      "manifest_sha256": "2f769202ecca4b0f60b12fcd56138cbe14361e4ed9ff2d238ff86c42a4d33f33"
+    },
+    {
+      "tag": "support_cue_mediation_20261016",
+      "generations": 219,
+      "prior_program_checks": 7115,
+      "raw_records_sha256": "747b60bfa601489f1e41ccc7a9082a6479311e033a707ac7e1e18bc52ca64a06",
+      "design_sha256": "8c69fe4863b261240bb34841fa2f2908fcd61587eb1b526d863036a5b0a7310b",
+      "manifest_sha256": "717431ba6b32b2ed354a5b581c315968e47a2bb919db45efc82c1479836f2c06"
+    },
+    {
+      "tag": "support_natural_cue_20261016",
+      "generations": 200,
+      "prior_program_checks": 2857,
+      "raw_records_sha256": "e1bafa65d174d7ef110b50d7fef33de98a6afb10fa3135f239c425ca35fb5752",
+      "design_sha256": "1db5cbbef9075f12c1c64f76f05440e7d5e70b9ed85121281310a91a0e132923",
+      "manifest_sha256": "7dba2a064d5c2f11bdfa94e0fd46d3082b60944acdec8768450abeb37b5ed8ca"
+    }
+  ],
+  "checks": [
+    {
+      "check": "support_input_paths_20261016:complete",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:exact_keys",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:manifest_signature",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:frozen_digest",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:design_binding",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:existing_verification",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:summary_binding",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:source:results/support_mechanism_20261016/code/run.py",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:source:results/support_mechanism_20261016/frozen/observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:source:results/support_mechanism_20261016/runs/qwen7b_base_plain/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:source:results/support_mechanism_20261016/runs/qwen7b_base_plain/readout_weights.pt",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:source:results/replication_20260918/runs/qwen7b_base_plain/observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:source:results/support_mechanism_joint_20261016/analysis/summary.json",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:data:records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:code:run.py",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:code:freeze.py",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:code:verify_analyze.py",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:manifest_code:freeze.py",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:manifest_code:run.py",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:manifest_code:verify_analyze.py",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:helper:_readout.py",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:helper:_run_guard.py",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:implementation:/workspace/llm-translation-lab/term-sense-interp/.venv/lib/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:implementation:/workspace/llm-translation-lab/term-sense-interp/.venv/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:model_small:config.json",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:model_small:generation_config.json",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:model_small:merges.txt",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:model_small:model.safetensors.index.json",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:model_small:tokenizer.json",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:model_small:tokenizer_config.json",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:model_small:vocab.json",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:weight_identity:model-00001-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:weight_identity:model-00002-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:weight_identity:model-00003-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:weight_identity:model-00004-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__native",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__native",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__native",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__native",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__native",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__demos_to_last",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__first4_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__last4_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__slot5_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__slot6_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__slot7_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__slot8_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__demos_to_last",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__first4_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__last4_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__slot5_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__slot6_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__slot7_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__slot8_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__demos_to_last",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__first4_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__last4_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__slot5_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__slot6_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__slot7_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__slot8_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:C__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__demos_to_last",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__first4_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__last4_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__slot5_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__slot6_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__slot7_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__slot8_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:D__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__demos_to_last",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__first4_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__last4_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__slot5_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__slot6_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__slot7_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__slot8_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:E__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_01",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_02",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_03",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_04",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_05",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_06",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_07",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_08",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_09",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_10",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_11",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_12",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_13",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_14",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_15",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_16",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_17",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_18",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_19",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_20",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_21",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_22",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_23",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_24",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_25",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_26",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__prefix_27",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_02",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_03",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_04",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_05",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_06",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_07",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_08",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_09",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_10",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_11",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_12",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_13",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_14",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_15",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_16",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_17",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_18",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_19",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_20",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_21",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_22",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_23",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_24",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_25",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_26",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_27",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:A__suffix_28",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_01",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_02",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_03",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_04",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_05",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_06",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_07",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_08",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_09",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_10",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_11",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_12",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_13",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_14",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_15",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_16",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_17",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_18",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_19",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_20",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_21",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_22",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_23",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_24",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_25",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_26",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__prefix_27",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_02",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_03",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_04",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_05",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_06",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_07",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_08",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_09",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_10",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_11",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_12",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_13",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_14",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_15",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_16",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_17",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_18",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_19",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_20",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_21",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_22",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_23",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_24",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_25",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_26",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_27",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:B__suffix_28",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__armor_combat_护甲",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__armor_combat_铠甲",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__armor_museum_护甲",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__armor_museum_铠甲",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__domain_main_电子游戏",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__domain_main_日常生活",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__domain_daily_电子游戏",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__domain_daily_日常生活",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__domain_game_ordinary_电子游戏",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__domain_game_ordinary_日常生活",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__format_daily_collapsed",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__format_cooldown_collapsed",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__format_cooldown_original",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__length_natural_exactly",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__target_player",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__target_quickly",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__heal_original",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__healing_noun",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__no_examples_main",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__no_examples_daily",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_game_scout_everyday",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_game_scout_balanced",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_game_level_everyday",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_game_level_balanced",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_game_draft_everyday",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_game_draft_balanced",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_daily_proposal_everyday",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_daily_proposal_balanced",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_daily_shelf_everyday",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_daily_shelf_balanced",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_game_ordinary_everyday",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:behavior__new_game_ordinary_balanced",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F1__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F1__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F1__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F1__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F1__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F2__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F2__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F2__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F2__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F2__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F3__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F3__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F3__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F3__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F3__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F4__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F4__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F4__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F4__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F4__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F5__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F5__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F5__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F5__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F5__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F6__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F6__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F6__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F6__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F6__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F7__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F7__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F7__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F7__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F7__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F8__neutral",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F8__demos_to_target",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F8__demos_to_sentence",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F8__demos_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_input_paths_20261016:row:F8__sentence_to_term_answer",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:complete",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:exact_keys",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:manifest_signature",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:frozen_digest",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:design_binding",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:existing_verification",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:summary_binding",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:source:results/support_input_paths_20261016/frozen/design.json",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:source:results/support_input_paths_20261016/runs/qwen7b_base_plain/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:source:results/support_input_paths_20261016/analysis/summary.json",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:source:results/support_input_paths_20261016/evidence/independent_verification.json",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:source:results/support_mechanism_20261016/code/run.py",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:source:results/support_mechanism_20261016/runs/qwen7b_base_plain/readout_weights.pt",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:data:records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:code:run.py",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:code:freeze.py",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:code:verify_analyze.py",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:manifest_code:freeze.py",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:manifest_code:run.py",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:manifest_code:verify_analyze.py",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:helper:_readout.py",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:helper:_run_guard.py",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:model_small:config.json",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:model_small:generation_config.json",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:model_small:merges.txt",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:model_small:model.safetensors.index.json",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:model_small:tokenizer.json",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:model_small:tokenizer_config.json",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:model_small:vocab.json",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:weight_identity:model-00001-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:weight_identity:model-00002-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:weight_identity:model-00003-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:weight_identity:model-00004-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:baseline_A_native",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:baseline_A_blocked",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:baseline_B_native",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:baseline_B_blocked",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b01_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b01_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b01_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b01_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b02_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b02_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b02_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b02_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b03_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b03_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b03_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b03_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b04_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b04_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b04_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b04_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b05_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b05_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b05_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b05_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b06_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b06_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b06_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b06_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b07_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b07_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b07_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b07_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b08_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b08_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b08_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b08_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b09_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b09_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b09_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b09_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b10_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b10_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b10_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b10_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b11_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b11_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b11_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b11_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b12_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b12_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b12_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b12_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b13_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b13_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b13_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b13_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b14_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b14_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b14_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b14_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b15_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b15_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b15_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b15_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b16_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b16_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b16_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b16_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b17_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b17_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b17_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b17_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b18_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b18_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b18_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b18_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b19_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b19_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b19_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b19_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b20_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b20_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b20_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b20_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b21_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b21_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b21_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b21_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b22_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b22_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b22_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b22_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b23_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b23_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b23_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b23_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b24_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b24_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b24_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b24_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b25_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b25_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b25_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b25_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b26_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b26_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b26_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b26_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b27_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b27_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b27_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b27_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b28_forward",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b28_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b28_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:span_b28_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1000_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1000_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1000_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1000_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1000_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0100_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0100_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0100_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0100_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0100_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1100_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1100_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1100_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1100_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1100_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0010_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0010_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0010_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0010_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0010_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1010_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1010_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1010_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1010_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1010_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0110_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0110_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0110_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0110_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0110_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1110_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1110_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1110_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1110_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1110_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0001_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0001_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0001_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0001_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0001_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1001_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1001_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1001_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1001_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1001_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0101_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0101_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0101_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0101_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0101_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1101_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1101_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1101_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1101_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1101_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0011_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0011_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0011_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0011_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0011_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1011_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1011_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1011_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1011_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1011_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0111_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0111_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0111_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0111_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_0111_random",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1111_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1111_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1111_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1111_self",
+      "passed": true
+    },
+    {
+      "check": "support_sentence_mediation_20261016:row:replay_1111_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:complete",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:exact_keys",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:manifest_signature",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:frozen_digest",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:design_binding",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:existing_verification",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:summary_binding",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:source:results/support_sentence_mediation_20261016/frozen/design.json",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:source:results/support_sentence_mediation_20261016/runs/qwen7b_base_plain/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:source:results/support_sentence_mediation_20261016/analysis/summary.json",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:source:results/support_sentence_mediation_20261016/evidence/independent_verification.json",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:source:results/support_sentence_mediation_20261016/code/run.py",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:source:results/support_sentence_mediation_20261016/code/verify_analyze.py",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:source:results/support_input_paths_20261016/runs/qwen7b_base_plain/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:source:results/support_mechanism_20261016/code/run.py",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:source:results/support_mechanism_20261016/runs/qwen7b_base_plain/readout_weights.pt",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:data:records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:code:run.py",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:code:freeze.py",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:code:verify_analyze.py",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:manifest_code:freeze.py",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:manifest_code:run.py",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:manifest_code:verify_analyze.py",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:helper:_readout.py",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:helper:_run_guard.py",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:model_small:config.json",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:model_small:generation_config.json",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:model_small:merges.txt",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:model_small:model.safetensors.index.json",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:model_small:tokenizer.json",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:model_small:tokenizer_config.json",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:model_small:vocab.json",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:weight_identity:model-00001-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:weight_identity:model-00002-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:weight_identity:model-00003-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:weight_identity:model-00004-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:baseline_A_native",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:baseline_A_blocked",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:baseline_B_native",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:baseline_B_blocked",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b01_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b01_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b01_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b01_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b01_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b02_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b02_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b02_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b02_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b02_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b03_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b03_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b03_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b03_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b03_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b04_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b04_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b04_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b04_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b04_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b05_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b05_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b05_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b05_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b05_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b06_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b06_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b06_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b06_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b06_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b07_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b07_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b07_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b07_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b07_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b08_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b08_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b08_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b08_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b08_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b09_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b09_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b09_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b09_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b09_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b10_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b10_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b10_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b10_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b10_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b11_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b11_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b11_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b11_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b11_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b12_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b12_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b12_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b12_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b12_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b13_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b13_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b13_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b13_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b13_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b14_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b14_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b14_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b14_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b14_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b15_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b15_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b15_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b15_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b15_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b16_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b16_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b16_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b16_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b16_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b17_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b17_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b17_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b17_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b17_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b18_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b18_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b18_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b18_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b18_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b19_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b19_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b19_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b19_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b19_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b20_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b20_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b20_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b20_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b20_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b21_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b21_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b21_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b21_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b21_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b22_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b22_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b22_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b22_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b22_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b23_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b23_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b23_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b23_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b23_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b24_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b24_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b24_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b24_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b24_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b25_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b25_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b25_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b25_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b25_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b26_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b26_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b26_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b26_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b26_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b27_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b27_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b27_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b27_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b27_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b28_forward",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b28_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b28_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b28_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:cue_span_b28_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1000_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1000_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1000_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1000_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1000_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0100_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0100_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0100_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0100_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0100_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1100_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1100_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1100_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1100_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1100_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0010_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0010_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0010_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0010_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0010_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1010_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1010_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1010_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1010_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1010_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0110_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0110_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0110_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0110_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0110_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1110_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1110_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1110_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1110_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1110_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0001_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0001_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0001_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0001_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0001_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1001_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1001_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1001_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1001_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1001_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0101_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0101_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0101_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0101_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0101_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1101_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1101_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1101_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1101_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1101_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0011_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0011_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0011_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0011_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0011_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1011_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1011_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1011_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1011_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1011_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0111_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0111_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0111_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0111_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_0111_random",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1111_rescue_B",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1111_natural_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1111_matched_A",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1111_self",
+      "passed": true
+    },
+    {
+      "check": "support_cue_mediation_20261016:row:replay_1111_random",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:complete",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:exact_keys",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:manifest_signature",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:frozen_digest",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:design_binding",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:existing_verification",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:summary_binding",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:source:results/support_cue_mediation_20261016/frozen/design.json",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:source:results/support_cue_mediation_20261016/analysis/summary.json",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:source:results/support_cue_mediation_20261016/evidence/independent_verification.json",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:source:results/support_sentence_mediation_20261016/code/run.py",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:source:results/support_sentence_mediation_20261016/code/verify_analyze.py",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:source:results/support_sentence_mediation_20261016/runs/qwen7b_base_plain/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:source:results/support_input_paths_20261016/runs/qwen7b_base_plain/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:source:results/support_mechanism_20261016/code/run.py",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:source:results/support_mechanism_20261016/runs/qwen7b_base_plain/readout_weights.pt",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:data:records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:code:run.py",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:code:freeze.py",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:code:verify_analyze.py",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:manifest_code:freeze.py",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:manifest_code:run.py",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:manifest_code:verify_analyze.py",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:helper:_readout.py",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:helper:_run_guard.py",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:model_small:config.json",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:model_small:generation_config.json",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:model_small:merges.txt",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:model_small:model.safetensors.index.json",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:model_small:tokenizer.json",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:model_small:tokenizer_config.json",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:model_small:vocab.json",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:weight_identity:model-00001-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:weight_identity:model-00002-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:weight_identity:model-00003-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:weight_identity:model-00004-of-00004.safetensors",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:baseline_A_native",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:baseline_A_blocked",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:baseline_B_native",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:baseline_B_blocked",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b01_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b01_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b01_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b01_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b01_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b01_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b01_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b02_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b02_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b02_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b02_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b02_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b02_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b02_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b03_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b03_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b03_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b03_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b03_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b03_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b03_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b04_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b04_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b04_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b04_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b04_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b04_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b04_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b05_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b05_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b05_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b05_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b05_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b05_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b05_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b06_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b06_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b06_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b06_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b06_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b06_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b06_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b07_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b07_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b07_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b07_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b07_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b07_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b07_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b08_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b08_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b08_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b08_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b08_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b08_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b08_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b09_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b09_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b09_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b09_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b09_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b09_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b09_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b10_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b10_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b10_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b10_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b10_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b10_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b10_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b11_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b11_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b11_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b11_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b11_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b11_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b11_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b12_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b12_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b12_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b12_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b12_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b12_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b12_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b13_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b13_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b13_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b13_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b13_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b13_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b13_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b14_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b14_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b14_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b14_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b14_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b14_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b14_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b15_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b15_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b15_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b15_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b15_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b15_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b15_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b16_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b16_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b16_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b16_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b16_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b16_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b16_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b17_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b17_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b17_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b17_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b17_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b17_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b17_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b18_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b18_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b18_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b18_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b18_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b18_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b18_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b19_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b19_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b19_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b19_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b19_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b19_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b19_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b20_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b20_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b20_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b20_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b20_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b20_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b20_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b21_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b21_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b21_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b21_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b21_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b21_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b21_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b22_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b22_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b22_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b22_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b22_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b22_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b22_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b23_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b23_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b23_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b23_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b23_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b23_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b23_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b24_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b24_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b24_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b24_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b24_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b24_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b24_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b25_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b25_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b25_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b25_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b25_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b25_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b25_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b26_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b26_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b26_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b26_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b26_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b26_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b26_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b27_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b27_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b27_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b27_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b27_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b27_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b27_random3",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b28_forward",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b28_reverse",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b28_self",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b28_random0",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b28_random1",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b28_random2",
+      "passed": true
+    },
+    {
+      "check": "support_natural_cue_20261016:row:natural_b28_random3",
+      "passed": true
+    },
+    {
+      "check": "report:reverse_13_layers",
+      "passed": true
+    },
+    {
+      "check": "report:random_counts",
+      "passed": true
+    },
+    {
+      "check": "report:reverse_below_all_four",
+      "passed": true
+    },
+    {
+      "check": "report:ties",
+      "passed": true
+    },
+    {
+      "check": "report:forward_no_aux",
+      "passed": true
+    },
+    {
+      "check": "report:two_word_combinations",
+      "passed": true
+    },
+    {
+      "check": "report:generation_count",
+      "passed": true
+    },
+    {
+      "check": "report:prior_program_check_count",
+      "passed": true
+    },
+    {
+      "check": "cache:complete",
+      "passed": true
+    },
+    {
+      "check": "cache:identity",
+      "passed": true
+    },
+    {
+      "check": "cache:raw_binding",
+      "passed": true
+    },
+    {
+      "check": "cache:code:prefill_cache_check.py",
+      "passed": true
+    },
+    {
+      "check": "cache:source_design",
+      "passed": true
+    },
+    {
+      "check": "cache:source_records",
+      "passed": true
+    },
+    {
+      "check": "cache:source_tensor:A_native",
+      "passed": true
+    },
+    {
+      "check": "cache:source_tensor:B_native",
+      "passed": true
+    },
+    {
+      "check": "cache:tensor:native_A",
+      "passed": true
+    },
+    {
+      "check": "cache:shape:native_A",
+      "passed": true
+    },
+    {
+      "check": "cache:tensor:native_B",
+      "passed": true
+    },
+    {
+      "check": "cache:shape:native_B",
+      "passed": true
+    },
+    {
+      "check": "cache:tensor:span28_forward",
+      "passed": true
+    },
+    {
+      "check": "cache:shape:span28_forward",
+      "passed": true
+    },
+    {
+      "check": "cache:tensor:span28_reverse",
+      "passed": true
+    },
+    {
+      "check": "cache:shape:span28_reverse",
+      "passed": true
+    },
+    {
+      "check": "cache:tensor:full_B_restore",
+      "passed": true
+    },
+    {
+      "check": "cache:shape:full_B_restore",
+      "passed": true
+    },
+    {
+      "check": "cache:equal:span28_forward",
+      "passed": true
+    },
+    {
+      "check": "cache:equal:span28_reverse",
+      "passed": true
+    },
+    {
+      "check": "cache:equal:full_B_restore",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:../support_input_paths_20261016/frozen/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:../support_sentence_mediation_20261016/analysis/summary.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:../support_input_paths_20261016/analysis/summary.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:../support_sentence_mediation_20261016/analysis/trajectory_replays.csv",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:../support_cue_mediation_20261016/analysis/natural_word_replays.csv",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:analysis/natural_cue_layers.csv",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:analysis/causal_path_overview.png",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:../support_input_paths_20261016/evidence/sense_review.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:../support_input_paths_20261016/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:../support_sentence_mediation_20261016/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:../support_cue_mediation_20261016/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:README.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:../support_sentence_mediation_20261016/evidence/prefill_cache_audit.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:../support_mechanism_joint_20261016/REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:analysis/causal_path_overview.png",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:analysis/causal_path_overview.svg",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/REPORT.md:evidence/final_audit.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_input_paths_20261016/README.md:frozen/design.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_input_paths_20261016/README.md:frozen/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_input_paths_20261016/README.md:runs/qwen7b_base_plain/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_input_paths_20261016/README.md:runs/qwen7b_base_plain/records.run.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_input_paths_20261016/README.md:status.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_input_paths_20261016/README.md:analysis/summary.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_input_paths_20261016/README.md:analysis/path_effects.csv",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_input_paths_20261016/README.md:analysis/behavior.csv",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_input_paths_20261016/README.md:evidence/independent_verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_input_paths_20261016/README.md:evidence/sense_review.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_input_paths_20261016/README.md:../support_natural_cue_20261016/REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:frozen/design.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:frozen/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:runs/qwen7b_base_plain/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:runs/qwen7b_base_plain/records.run.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:status.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:evidence/independent_verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:analysis/span_scan.csv",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:analysis/trajectory_replays.csv",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:analysis/summary.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:evidence/prefill_cache_audit.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:../support_natural_cue_20261016/REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_sentence_mediation_20261016/README.md:evidence/preflight_notes.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_cue_mediation_20261016/README.md:frozen/design.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_cue_mediation_20261016/README.md:frozen/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_cue_mediation_20261016/README.md:runs/qwen7b_base_plain/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_cue_mediation_20261016/README.md:runs/qwen7b_base_plain/records.run.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_cue_mediation_20261016/README.md:status.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_cue_mediation_20261016/README.md:evidence/independent_verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_cue_mediation_20261016/README.md:analysis/one_shot.csv",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_cue_mediation_20261016/README.md:analysis/natural_word_replays.csv",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_cue_mediation_20261016/README.md:analysis/summary.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_cue_mediation_20261016/README.md:../support_natural_cue_20261016/REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_cue_mediation_20261016/README.md:../support_natural_cue_20261016/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:frozen/design.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:frozen/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:runs/qwen7b_base_plain/records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:runs/qwen7b_base_plain/records.run.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:status.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:evidence/independent_verification.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:analysis/natural_cue_layers.csv",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:analysis/summary.json",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:../support_input_paths_20261016/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:../support_sentence_mediation_20261016/README.md",
+      "passed": true
+    },
+    {
+      "check": "link:results/support_natural_cue_20261016/README.md:../support_cue_mediation_20261016/README.md",
+      "passed": true
+    },
+    {
+      "check": "artifact:REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "artifact:causal_path_overview.png",
+      "passed": true
+    },
+    {
+      "check": "artifact:causal_path_overview.svg",
+      "passed": true
+    },
+    {
+      "check": "no_active_owned_inference",
+      "passed": true,
+      "observed_processes": ""
+    },
+    {
+      "check": "existing_receipts_unchanged",
+      "passed": true
+    }
+  ],
+  "artifacts": {
+    "REPORT.md": "240021f893273a3422cfe80d513423eb51a02f03305d880401c737c65ca0b826",
+    "analysis/causal_path_overview.png": "25f04cb213f1d400e5f6eef44d89a71049c66369303abbb60dd029a34b30e385",
+    "analysis/causal_path_overview.svg": "8dd951ba467afef4b1a7a9c6b126c4f095275f9ac749d95af0212a4c137ae56c"
+  },
+  "audit_script_sha256": "87371a482c4b048466840c5b0d2888ed145f6d158efc8d308d540e8f3bc81521"
+}

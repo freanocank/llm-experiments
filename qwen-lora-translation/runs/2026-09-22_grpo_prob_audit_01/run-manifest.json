@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "run_id": "2026-09-22_grpo_prob_audit_01",
+  "created_utc": "2026-09-22T06:27:16.942615+00:00",
+  "status": "complete",
+  "validation_status": "DIAGNOSTIC_ONLY_NO_UPDATES",
+  "question": "Locate numerical differences between cached sampling and full-sequence training likelihoods before any GRPO updates.",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies_file": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/inputs/environment.lock.txt"
+  },
+  "model": {
+    "id": null,
+    "revision": null,
+    "tokenizer_id": null,
+    "tokenizer_revision": null,
+    "dtype": null,
+    "device": null
+  },
+  "generation": {
+    "do_sample": null,
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": null,
+    "eos_token_ids": null,
+    "other_stop_rules": null,
+    "postprocessing": null
+  },
+  "command": null,
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/inputs/check_grpo_probability_paths.py",
+      "bytes": 2344,
+      "sha256": "5f5fbdda34606a4eebff51e364a73a0030e6864e8597e7c60dd12bd4c2eab2ec"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/inputs/config.json",
+      "bytes": 114,
+      "sha256": "a6d75dd19b0583e0ee88286551ae4af5254263e43964679f9b7189cc5b70a493"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/inputs/environment.lock.txt",
+      "bytes": 1215,
+      "sha256": "73c646842eaa969872ef7d7d899ff5563a1db941a25e6a72d902758f4e2e3b82"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/inputs/grpo_policy.py",
+      "bytes": 3558,
+      "sha256": "0dc4502289a9ee418316673c75430b621c468a526bb83768c32c1b20bee17a73"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/inputs/machine.local.json",
+      "bytes": 226,
+      "sha256": "6ed8259176a9c91347ee8780740d8b3ba482947105e2364c0c01f6a2668e90a1"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/inputs/mlx_vlm_source.zip",
+      "bytes": 2820075,
+      "sha256": "3a20133ffbe50b2a24c720bc354e636b0ae1c6f7313e31f5cbcdcddf8decd961"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/inputs/run_ek2_sft.py",
+      "bytes": 15434,
+      "sha256": "a89af882392018c28d91e49dc8b0688e468843cf1b0370127600c47924106b31"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/inputs/runtime_source_manifest.json",
+      "bytes": 188372,
+      "sha256": "c62228d2316616481053fa41002a2e6bc743a563ecec735d09c0b1796aa75986"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/inputs/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/outputs/diagnosis.local.json",
+      "bytes": 7980,
+      "sha256": "1b5536d885d495c1ab6756de0c499c685a7ed74b366c3c166097c1292e61fef1"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_prob_audit_01/logs/events.jsonl",
+      "bytes": 6093,
+      "sha256": "8c268e413dca085dba2a147b7da155930c6c2cd82b7b53046a8d7fee1f67af8d"
+    }
+  ],
+  "notes": [
+    "null 表示尚未记录；不要用框架默认值补填。创建模板不表示已经运行。文件清单项使用仓库相对 path、bytes、sha256。",
+    "Repository has no HEAD at run start. Exact runner/config bytes and installed MLX-VLM source are snapshotted; no shared package or model file is modified."
+  ],
+  "started_utc": "2026-09-22T06:27:18+00:00",
+  "finished_utc": "2026-09-22T06:27:23+00:00"
+}

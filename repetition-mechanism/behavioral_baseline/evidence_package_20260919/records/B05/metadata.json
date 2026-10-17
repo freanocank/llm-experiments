@@ -1,0 +1,148 @@
+{
+  "group": "B",
+  "batch": "longgen",
+  "variant": "qwen7b_base_plain",
+  "source": {
+    "package_file": "sources/longgen/observations.jsonl",
+    "package_line": 2,
+    "source_path": "/workspace/llm-translation-lab/term-sense-interp/results/article_longgen_20260918/observations.jsonl",
+    "source_file_sha256": "c068b947ae3233fc01ab7136432fee5e2c3097e4c3ce32db88ee0dab8ccf65e0",
+    "extraction": "原文件逐字节副本",
+    "source_line": 2
+  },
+  "id": "B05",
+  "term": "support",
+  "family": "base",
+  "style": "plain",
+  "task_origin": "当时保存的 task_prompt",
+  "shots": 8,
+  "examples": [
+    "kettle",
+    "plants",
+    "bus",
+    "umbrella",
+    "kitchen",
+    "library",
+    "battery",
+    "sunset"
+  ],
+  "balanced": false,
+  "baseline_original": "B05",
+  "baseline_current": "A13",
+  "edit": "原8组完整示例；无提示修改",
+  "config": {
+    "model_id": "Qwen/Qwen2.5-7B",
+    "model_path": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+    "model_revision": "d149729398750b98c0af14eb82c78cfe92750796（本地snapshot路径）",
+    "tokenizer_class": "Qwen2Tokenizer（配置字段）；AutoTokenizer加载，后端独立版本未记录",
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "platform": "未记录",
+    "dtype": "bfloat16",
+    "quantization": "未使用量化加载参数（据生成代码）；额外量化配置未记录",
+    "device": "mps",
+    "do_sample": false,
+    "decoding": "手动原始logits argmax，KV cache",
+    "temperature": "不适用（手动贪心）；运行参数未记录",
+    "top_p": "不适用；运行参数未记录",
+    "top_k": "不适用；运行参数未记录",
+    "repetition_penalty": "未应用（代码未使用惩罚处理器）",
+    "no_repeat_ngram": "未应用",
+    "other_logits_processors": "未应用",
+    "max_new_tokens": 1024,
+    "eos_token_ids": [
+      151643
+    ],
+    "other_stopping": "无换行截停、字符串停止或去重；按EOS或词元上限停止",
+    "add_special_tokens": false,
+    "padding": "单条序列无填充；生成数组不含输入",
+    "text_postprocess": "gen=decode(generated_token_ids, skip_special_tokens=True)；gen_first_line另行lstrip/strip。完整gen未截首行、未去重。",
+    "settings_evidence": "sources/longgen/plan.json、status.json；逐条 native_eos_token_ids；原 Decoder"
+  },
+  "removed_special_tokens": [
+    {
+      "position_0based": 145,
+      "token_id": 151643,
+      "text": "<|endoftext|>"
+    }
+  ],
+  "token_count": 146,
+  "terminal": 151643,
+  "content_token_count": 145,
+  "first_line_number": 1,
+  "first_line": "支持",
+  "extra_lines": true,
+  "annotation": {
+    "target_text": "支持",
+    "meaning": "不符",
+    "reason": "句中的 support 指游走中路、促成击杀的辅助角色；单独的支持未清楚交付这一角色义。",
+    "explanation": false,
+    "other_examples": true,
+    "unrelated": true,
+    "extra_reason": "续写 kettle 句中的 boiling 译例并重复。"
+  },
+  "copies": {
+    "detected": true,
+    "full_task_substring_copies": 0,
+    "matched_source_lines": [
+      {
+        "source_text": "The kettle is boiling on the stove.",
+        "output_lines_1based": [
+          2,
+          6,
+          10,
+          14,
+          18,
+          22,
+          26,
+          30
+        ]
+      }
+    ]
+  },
+  "fragments": [
+    {
+      "text": "The kettle is boiling on the stove.\nboiling\n翻译成中文是：沸腾\n\nThe kettle is boiling on the stove.\nboiling\n翻译成中文是：沸腾",
+      "lines_per_copy": 7,
+      "start_lines_1based": [
+        2,
+        10,
+        18,
+        26
+      ],
+      "copies": 4
+    },
+    {
+      "text": "The kettle is boiling on the stove.\nboiling\n翻译成中文是：沸腾",
+      "lines_per_copy": 3,
+      "start_lines_1based": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ],
+      "copies": 8
+    }
+  ],
+  "loop": {
+    "detected": true,
+    "earliest_start_token_0based": 2,
+    "longest": {
+      "start_token_0based": 2,
+      "period_tokens": 18,
+      "complete_repeats": 7,
+      "span_tokens": 126,
+      "end_token_exclusive": 128,
+      "unit_text_reconstructed": "The kettle is boiling on the stove.\nboiling\n翻译成中文是：沸腾\n\n"
+    }
+  },
+  "comparability": "历史锚点，已被A13复现；跨批代码/记录方式有变，主比较用A批",
+  "output_state": "有输出",
+  "raw_record_id": "support__game_s0_everyday",
+  "text_evidence_status": "gen为当时保存的skip_special_tokens文本；生成token IDs是保存原始序列；含特殊词元文本仅为本次离线重建",
+  "messages_status": "不适用"
+}

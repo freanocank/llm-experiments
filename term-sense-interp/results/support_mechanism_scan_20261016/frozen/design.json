@@ -1,0 +1,61 @@
+{
+  "schema": "support-mechanism-scan-20261016-v1",
+  "frozen_utc": "2026-10-16T04:50:08.806884+00:00",
+  "authorization": "用户2026-10-16：那应该继续研究才对啊。",
+  "model": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+  "dtype": "bfloat16",
+  "device": "mps",
+  "max_new_tokens": 8,
+  "rationale": "完整首轮中后段六个单模块正向替换未改变支持首词；25整残差可翻转；描述投影24MLP差异较大。向前补全矩阵以检验局部作用，不只选24层。",
+  "study_type": "根据首轮结果选择范围的探索性后续，非独立样本确认。",
+  "observation_units": 2,
+  "patch_units": 296,
+  "generation_units": 298,
+  "separate_technical_prefills": 0,
+  "positions": "只替换prefill最后token；1起算block；attn/MLP均在残差相加之前。",
+  "scope": "第1–25层attn/MLP，第1–24层整残差；首轮已有第26–28层attn/MLP与25层残差，合并为81站点。",
+  "controls": "每站点两个方向；自替换和一个等距离随机方向均作用于日常示例目标。",
+  "primary_outcomes": [
+    "实际首token与首行",
+    "logit(辅助)-logit(支持)"
+  ],
+  "checks": {
+    "expected_unique_keys": 298,
+    "baseline_exact_first_batch": true,
+    "self_patch_exact": true,
+    "random_distance_ratio": [
+      0.95,
+      1.05
+    ],
+    "intervention_hook_calls": 1
+  },
+  "first_batch_sha256": {
+    "frozen/design.json": "ce589be64016a0366a563f94e03a896e2d5829914d5e1b81fc1ba6d9e681090b",
+    "runs/qwen7b_base_plain/records.jsonl": "ea5ac906daf7f7bf02cfa2edf5f6234466186ce813705b0c3bda19b45d910cf5",
+    "runs/qwen7b_base_plain/tensors/factorial_0000.pt": "bb897b7654449ff361d14f4f4d5bcb46ef1396a764ee4dbf52ce1fb95cdb3822",
+    "runs/qwen7b_base_plain/tensors/factorial_1111.pt": "42c87f13ed972382cc377178878ed03f0488d1fa0369205a840098083acc2c68",
+    "analysis/summary.json": "17d41a712f9a0aee0942c8e15d6c18b3dfd25bb7ed7923399f4d53abadceda52",
+    "code/run.py": "c0ba59a2e26520f9dcd2d6e9c6adbcdadf4ba33ed86bbe1e7329901478f6f179",
+    "evidence/independent_verification.json": "ea4ad1a0a8ba437450c0d2989133347a75d277499a1539195557a1e5eaa87382"
+  },
+  "data_sha256": {
+    "patches.jsonl": "5a5c88bc733020f3932fb497350d0a35e47d7e52e5a19956b68bb0e51d9d73fb",
+    "observations.jsonl": "9b6b89c0d0ec18ae35f31cdcf196f9e0da6ada96971d16c6dc14e178e610b887"
+  },
+  "code_sha256": {
+    "run.py": "da2de7b69c07affbb6a29c3f95b80c53da307c74b477f097fb036f850b396a92",
+    "validate_analyze.py": "f884354e3b7fe5730dc7835512b49885cc0341a126652ae9ba6e0be7bb492a47",
+    "freeze.py": "c39c299c9e0f80cdc26008f9a0e7658d18bf71d2c7be6ca9adaf7e0bb05d8e98"
+  },
+  "limitations": [
+    "终止行为只观察8 token窗口。",
+    "只测三个后段block与一个残差站点，未穷尽路径。",
+    "单个随机方向只作局部对照，非完整随机基线分布。",
+    "空白长度匹配同时改变格式，属于部分排查。",
+    "逆向替换的作用不等于数学上的必要性。",
+    "直接logit投影是当前轨迹的线性分解，单独不证明因果或语义含义。",
+    "模块替换保留目标上游状态；供体与目标混合可能偏离自然状态。",
+    "历史环境可能不同，历史核对与当前自对照分开报告。",
+    "扫描结论均限于同一对prompt；相邻层和模块作用相互依赖。"
+  ]
+}

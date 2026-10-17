@@ -1,0 +1,43 @@
+{
+  "utc": "2026-10-03T16:58:49+00:00",
+  "status": "PROPOSAL_NOT_RUN",
+  "sources": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/coverage-accum-20261003/summary.json",
+      "sha256": "c176a9b5270beb71e7c591cca0610f1cb6b43ab4b0be8e4d3e498bbdc5f582bd",
+      "bytes": 54057
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/coverage-accum-20261003/review-conclusion.json",
+      "sha256": "c404f69c5a9d3f371dbe5312ec861777899520919a924d85e694e7751ebf5d89",
+      "bytes": 1937
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/preference-pairs.json",
+      "sha256": "60683ecb111af32ffa8101d9423e3d3fd8593741bc9d0101e07c53235b550a25",
+      "bytes": 378368
+    }
+  ],
+  "training_only_coverage_cues": {
+    "pairs": 44,
+    "bracket_positive_rows": 27,
+    "icon_positive_rows": 0,
+    "style_positive_rows": 16
+  },
+  "cues_are_not_semantic_gold": true,
+  "candidate": "pure DPO versus DPO plus disjoint training-only real-data replay",
+  "before_training": [
+    "check original training-only source/target and literal validity",
+    "freeze replay mix, coefficient, update budget, starting policy and reference",
+    "run numerical, replay/reload and memory probes before formal updates"
+  ],
+  "not_repeating": [
+    "same-chosen alpha1 retention unchanged",
+    "literal-only weight2 unchanged",
+    "blind extra epochs or beta sweep"
+  ],
+  "new_data_selected": false,
+  "new_training_started": false,
+  "reference_or_regression_targets_used": false,
+  "challenge_opened": false
+}

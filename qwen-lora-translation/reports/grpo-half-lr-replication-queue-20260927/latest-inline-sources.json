@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "seed43-progress",
+      "title": "种子43训练进展",
+      "queries": [
+        {
+          "id": "live-process-logs",
+          "source": {
+            "label": "GRPO复验执行记录",
+            "files": [
+              "state.json",
+              "train_steps.jsonl",
+              "run-manifest.json"
+            ],
+            "metricDefinitions": [
+              {
+                "name": "已完成组数",
+                "definition": "已完成组数统计正式训练日志中的连续组数，目标为1003组。"
+              }
+            ],
+            "filters": [
+              "训练种子为43",
+              "短测50组不计入正式训练进度"
+            ],
+            "caveats": [
+              "进度为本次实际进程和日志快照，后续会继续变化。"
+            ],
+            "executedAt": "2026-09-27T05:24:29.206663+00:00"
+          },
+          "rows": [
+            {
+              "seed": 43,
+              "completed_groups": 605,
+              "target_groups": 1003,
+              "status": "训练中"
+            },
+            {
+              "seed": 44,
+              "completed_groups": 0,
+              "target_groups": 1003,
+              "status": "排队"
+            }
+          ],
+          "columns": [
+            "seed",
+            "completed_groups",
+            "target_groups",
+            "status"
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "两个已登记正式训练分支",
+            "totalRows": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "seed43-interim-scores",
+      "title": "种子43中途验证分数",
+      "queries": [
+        {
+          "id": "checkpoint-scores",
+          "source": {
+            "label": "固定200条开发验证",
+            "files": [
+              "valid_step_0250.local.json",
+              "valid_step_0500.local.json",
+              "valid.jsonl"
+            ],
+            "metricDefinitions": [
+              {
+                "name": "BLEU",
+                "definition": "BLEU在相同200条开发验证全文上按中文分词计算，越高越好。"
+              },
+              {
+                "name": "chrF",
+                "definition": "chrF在相同200条开发验证全文上计算，越高越好。"
+              },
+              {
+                "name": "MetricX",
+                "definition": "MetricX是本实验GRPO使用的验证选点指标，越低越好，不是COMET。"
+              }
+            ],
+            "filters": [
+              "验证条目数为200",
+              "训练种子为43",
+              "仅已完成的250组和500组验证节点"
+            ],
+            "caveats": [
+              "两个节点属于中途结果；最终节点尚未确定，COMET尚未评分。",
+              "开发集反复用于实验探索，不能据此宣称独立测试已胜出。"
+            ],
+            "executedAt": "2026-09-27T05:24:29.206663+00:00",
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "分数复核",
+                "detail": "两个节点的200条ID及分组顺序一致；BLEU、chrF和记录MetricX的算术均值均已重算匹配。"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "seed": 43,
+              "step": 250,
+              "records": 200,
+              "BLEU": 45.66791902050279,
+              "chrF": 55.09879989523964,
+              "MetricX": 2.6036176078394053
+            },
+            {
+              "seed": 43,
+              "step": 500,
+              "records": 200,
+              "BLEU": 45.82988251378063,
+              "chrF": 55.12862592361504,
+              "MetricX": 2.5515151371434333
+            }
+          ],
+          "columns": [
+            "seed",
+            "step",
+            "records",
+            "BLEU",
+            "chrF",
+            "MetricX"
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "两个完整验证节点的聚合分数",
+            "totalRows": 2
+          }
+        },
+        {
+          "id": "seed42-comparison",
+          "source": {
+            "label": "已完成种子42与DeepSeek缓存",
+            "files": [
+              "strong-sft-grpo-low-lr-20260924/summary.json",
+              "rank32-deepseek-ten-round-readback.json"
+            ],
+            "filters": [
+              "相同200条开发验证"
+            ],
+            "caveats": [
+              "种子42选定节点为750组，另保留同期500组作对照。",
+              "DeepSeek十轮均值为缓存结果，本次未新增API调用。"
+            ],
+            "executedAt": "2026-09-27T05:24:29.206663+00:00"
+          },
+          "rows": [
+            {
+              "system": "seed42 同期500组",
+              "BLEU": 46.658579012740304,
+              "COMET": null
+            },
+            {
+              "system": "seed42 已选750组",
+              "COMET": 0.8469294147193431,
+              "BLEU": 46.51685350971875,
+              "chrF": 55.75513715175124
+            },
+            {
+              "system": "DeepSeek十轮均值",
+              "COMET": 0.8462743439972401,
+              "BLEU": 46.52903088768951,
+              "chrF": 55.26335812341712
+            }
+          ],
+          "columns": [
+            "system",
+            "COMET",
+            "BLEU",
+            "chrF"
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "既有结果用于解释差距，中途与最终选点单独标记",
+            "totalRows": 3
+          }
+        }
+      ]
+    }
+  ]
+}

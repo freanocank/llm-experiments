@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "utc": "2026-09-28T10:36:03+00:00",
+  "pairs": 27,
+  "passes": 2,
+  "steps": 54,
+  "chosen_tokens_per_pass": 1528,
+  "rejected_tokens_per_pass": 1516,
+  "chosen_tokens_total": 3056,
+  "rejected_tokens_total": 3032,
+  "max_complete_sequence": 326,
+  "categories": {
+    "terminology": 1,
+    "proper_name": 1,
+    "predicate_meaning": 2,
+    "terminology_omission": 1,
+    "terminology_and_coherence": 1,
+    "idiom_meaning": 1,
+    "semantic_relation": 2,
+    "semantic_roles": 4,
+    "untranslated_content": 1,
+    "proper_name_hallucination": 3,
+    "condition_causality": 1,
+    "quantified_condition": 1,
+    "roles_and_literal_integrity": 1,
+    "negation_exception": 1,
+    "semantic_omission": 3,
+    "meaning_reversal": 1,
+    "roles_omission": 1,
+    "semantic_scope": 1
+  },
+  "source_target_negative_provenance_exact": true,
+  "same_prompt_tokens_as_saved_rollouts": true,
+  "all_EOS_supervised": true,
+  "heldout_checks": [
+    {
+      "split": "dev200",
+      "rows": 200,
+      "id_group_normalized_source_overlap": 0,
+      "source": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/valid.jsonl",
+        "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+        "bytes": 483903
+      }
+    },
+    {
+      "split": "exposed_regression300",
+      "rows": 300,
+      "id_group_normalized_source_overlap": 0,
+      "source": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/test.jsonl",
+        "sha256": "490b56bf9fba7e5725e045d30aae458913553bd6c4539e504193ca0c49c7f5c9",
+        "bytes": 732550
+      }
+    }
+  ],
+  "human_gold": false
+}

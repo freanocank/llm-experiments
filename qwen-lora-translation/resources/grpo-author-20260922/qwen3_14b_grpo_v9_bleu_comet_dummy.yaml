@@ -1,0 +1,97 @@
+# @package _global_
+# GRPO Training config for Qwen3-14B (SFT adapter) EN-TR
+# BLEU + COMET rewards with fixed weights; diversity slot replaced by dummy (zero signal)
+
+defaults:
+  - /data: literary_en_tr_last100k
+  - /eval: defaults
+  - _self_
+
+experiment_name: "qwen3_14b_grpo_v9_bleu_comet_dummy_en_tr"
+
+model:
+  name: "unsloth/Qwen3-14B"
+  adapter_path: "/arf/scratch/zyirmibesoglu/phd_mt/models/sft/qwen3_14b_sft_16bit_r64_en_tr_50k_v2"
+  max_seq_length: 512                  # Total sequence length (prompt + completion)
+  load_in_4bit: false                  # No quantization for RL by default
+  use_gpu: true                        # Whether to use GPU
+  enable_thinking: false               # Disable Qwen3 thinking (<think> blocks)
+
+# LoRA configuration
+lora:
+  r: 32
+  lora_alpha: 64
+  lora_dropout: 0.0
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  bias: "none"
+  use_gradient_checkpointing: "unsloth"
+  use_rslora: true
+  random_state: 25
+
+# GRPO training configuration
+training:
+  direction: "en_tr"             # Translation direction
+
+  # Sampling / generation
+  use_vllm: false                # CRITICAL: keep false on the current cluster
+  temperature: 1.0
+  top_p: 1.0
+  top_k: -1
+
+  # GRPO-specific
+  num_generations: 8             # Generations per prompt
+  max_prompt_length: 512         # Maximum tokens for the prompt
+  max_completion_length: 256     # Maximum tokens for the completion
+
+  # Optimisation hyperparameters
+  learning_rate: 5e-6
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  lr_scheduler_type: "linear"
+  optim: "adamw_8bit"
+
+  # Logging / steps
+  logging_steps: 10
+  batch_size: 16                     # Per-device batch size (must be divisible by num_generations)
+  gradient_accumulation_steps: 1
+  num_train_epochs: 1                # Full pass through dataset
+  save_steps: 500
+  save_total_limit: 2
+  seed: 42
+  report_to: "wandb"                 # Or "none"
+
+  # Output directory (relative to HOMEPATH if not absolute)
+  output_dir: "models/grpo"
+
+# Reward configuration with weights
+# Quality (80%): BLEU + COMET (30% + 40%)
+# Diversity slot (20%): dummy reward — always returns 0, keeps weights fixed
+reward:
+  functions:
+    - bleu
+    - comet
+    - dummy          # Zero-signal placeholder (replaces self_bleu diversity reward)
+    - length_penalty
+  weights:
+    bleu: 0.2           # 20% weight for BLEU
+    comet: 0.4          # 40% weight for COMET
+    dummy: 0.25  # 25% weight for LOO diversity
+    length_penalty: 0.15  # 15% weight for length penalty
+
+# Post-training inference / evaluation
+inference:
+  run_inference: true
+  split: "test"
+  batch_size: 32
+  max_new_tokens: 256
+  do_sample: false
+
+evaluation:
+  run_eval: true

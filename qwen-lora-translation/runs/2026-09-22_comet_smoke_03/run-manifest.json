@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "run_id": "2026-09-22_comet_smoke_03",
+  "created_utc": "2026-09-22T05:19:34.989002+00:00",
+  "status": "failed",
+  "validation_status": "NOT_PASSED",
+  "question": "Verify offline COMET scoring after matching the official Lightning class dispatch; strict weights and CPU/MPS parity.",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "dependencies_file": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-22_comet_smoke_03/inputs/environment.lock.txt"
+  },
+  "model": {
+    "id": "Unbabel/wmt22-comet-da",
+    "revision": "2760a223ac957f30acfb18c8aa649b01cf1d75f2",
+    "tokenizer_id": null,
+    "tokenizer_revision": null,
+    "dtype": "float32",
+    "device": "cpu"
+  },
+  "generation": {
+    "do_sample": null,
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": null,
+    "eos_token_ids": null,
+    "other_stop_rules": null,
+    "postprocessing": null
+  },
+  "command": "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python scripts/score_valid_comet.py --run-dir runs/2026-09-22_comet_smoke_03 --mode smoke --device cpu --batch-size 3",
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_03/inputs/checkpoint_load_audit.json",
+      "bytes": 291,
+      "sha256": "42fa4d470664fb442b8e997a2c3668c4e13831eeb48bc62b291d1045db2f6a04"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_03/inputs/comet_source.zip",
+      "bytes": 76496,
+      "sha256": "82ff537a7d7ac5ef020bcdb1572f0349d7eaa7c1e6768df9ac91b4d78e794636"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_03/inputs/config.json",
+      "bytes": 1053,
+      "sha256": "d84d5a3851011d53504e1131637a0a8a737891a8236486b8e76d9ea64f5fc191"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_03/inputs/environment.lock.txt",
+      "bytes": 1315,
+      "sha256": "0be3deada6d9c393f6d1417fa6effb0dc3a053cf012b2b6770bd7e91df83d2f0"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_03/inputs/resource_receipt.local.json",
+      "bytes": 4530,
+      "sha256": "31050c05ef70eb13d849ef7ab36d3ed09ece5ad9369f291fa87a32006da85b0b"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_03/inputs/samples.local.json",
+      "bytes": 4198,
+      "sha256": "1297fc39dbb6033a168d1d60730bafeaf86408aff9e8564e00b68aa65bdeaef1"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_03/inputs/score_valid_comet.py",
+      "bytes": 10824,
+      "sha256": "73981ae8963c235569bdbd32b68d040e10208d9766636ba89ca9ebb7fc99ec6f"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_03/inputs/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_03/inputs/token_length_audit.json",
+      "bytes": 290,
+      "sha256": "9600a7729a0afabad89ec9a387d90371abc1232acba1d26afa681598068a8eae"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_03/logs/events.jsonl",
+      "bytes": 294,
+      "sha256": "2305dbad2068dae0bf22537c1010d89e593fc7ba2468b7f605d8973e648b61f7"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_03/logs/failure.txt",
+      "bytes": 1554,
+      "sha256": "60ecb3522530da701ccc9826d280f987499e85bb7b8cbdd7afa8ba07f733943b"
+    }
+  ],
+  "notes": [
+    "null 表示尚未记录；不要用框架默认值补填。创建模板不表示已经运行。文件清单项使用仓库相对 path、bytes、sha256。"
+  ],
+  "started_utc": "2026-09-22T05:19:35+00:00",
+  "finished_utc": "2026-09-22T05:19:45+00:00"
+}

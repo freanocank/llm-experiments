@@ -1,0 +1,56 @@
+{
+  "created_utc": "2026-09-22T15:55:26.315176+00:00",
+  "protocol": "configs/grpo_20260922_v5_metricx.json",
+  "protocol_sha256": "534b07a0606cca565f62487ef3a43e994519adb833a142c928b7e6c773c39b45",
+  "sources": {
+    "run_metricx_grpo.py": "6ae4c640dd2b3a02142ee7f900a2baea06d5b4f6a5f4076b78f8a3c022cfec7d",
+    "grpo_policy.py": "b77621bed6c8675c13259d61362a029f0c487710dba1ad73eae082f7f3d42a34",
+    "grpo_precision.py": "3f91ad7b52aac121f9c10063f8b8d65ed9bac12be27104dc9d1fbd56060831dd",
+    "grpo_rewards.py": "3d74e1c83de23fe7a4040223b3a6c177979ca3a47600455a95db8b5b0163236f",
+    "metricx_rewards.py": "31bd6c194db347804204dd18abcd5504cbb648162e3408821301c4daf6673098",
+    "metricx_reward_worker.py": "9a6568566a36d47b56ef3e504d1bfadea02357609d734c0729682312636a91d8",
+    "grpo_client.py": "dc88fb14ba8747538a79346abefb21f372a0cd2858cdb1389417c4fd5cbd4826",
+    "run_valid_comparison.py": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822",
+    "run_ek2_sft.py": "f4113dff143b1393df63b0eaffed8ebb79809da23741d9283092c916527f0d3c",
+    "grpo_native_eval.py": "e3438abd12a3f3510f335456144dc59964a9eabf3fcb092a2d77048054cb5e4d",
+    "sft_support.py": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+  },
+  "jobs": [
+    {
+      "run": "2026-09-22_metricx_smoke_c_01",
+      "arm": "C",
+      "mode": "smoke"
+    },
+    {
+      "run": "2026-09-22_metricx_grpo_c_01",
+      "arm": "C",
+      "mode": "train",
+      "smoke": "2026-09-22_metricx_smoke_c_01"
+    },
+    {
+      "run": "2026-09-22_metricx_smoke_d_01",
+      "arm": "D",
+      "mode": "smoke"
+    },
+    {
+      "run": "2026-09-22_metricx_grpo_d_01",
+      "arm": "D",
+      "mode": "train",
+      "smoke": "2026-09-22_metricx_smoke_d_01"
+    },
+    {
+      "run": "2026-09-22_metricx_smoke_f_01",
+      "arm": "F",
+      "mode": "smoke"
+    },
+    {
+      "run": "2026-09-22_metricx_grpo_f_01",
+      "arm": "F",
+      "mode": "train",
+      "smoke": "2026-09-22_metricx_smoke_f_01"
+    }
+  ],
+  "max_concurrent_gpu_jobs": 1,
+  "formal_groups_per_arm": 1003,
+  "test_generated": false
+}

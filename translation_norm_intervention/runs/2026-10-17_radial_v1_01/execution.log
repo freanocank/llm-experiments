@@ -1,0 +1,12 @@
+{"status": "running", "phase": "loading_model", "updated_utc": "2026-10-17T09:37:34.991622+00:00", "records": 0, "elapsed_seconds": 0.0}
+{"status": "running", "phase": "technical_checks", "updated_utc": "2026-10-17T09:37:40.772738+00:00", "records": 0, "elapsed_seconds": 5.78}
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/translation_norm_intervention/run_experiment.py", line 217, in <module>
+    main()
+  File "/workspace/llm-translation-lab/translation_norm_intervention/run_experiment.py", line 205, in main
+    run.smoke()
+  File "/workspace/llm-translation-lab/translation_norm_intervention/run_experiment.py", line 146, in smoke
+    self.check("fixed_prefix_cache_recompute_equivalence", max(row["cached_vs_reapplied_uncached_max_error"] for row in probe) <= self.protocol["checks"]["cached_uncached_max_logit_error"], sample=case["id"], alpha=alpha, errors=[row["cached_vs_reapplied_uncached_max_error"] for row in probe])
+  File "/workspace/llm-translation-lab/translation_norm_intervention/run_experiment.py", line 66, in check
+    raise AssertionError((name, details))
+AssertionError: ('fixed_prefix_cache_recompute_equivalence', {'sample': 'bank_finance_01', 'alpha': 0.5, 'errors': [0.0, 0.546875]})

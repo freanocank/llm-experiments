@@ -1,0 +1,55 @@
+--- run_metricx_grpo_v2_rank16_low_lr_20260924.py
++++ run_metricx_grpo_seeded_20260927.py
+@@ -114,7 +114,7 @@
+             raise ValueError('Matching arm smoke did not pass')
+         if sha(smoke_root/'inputs/frozen_protocol.json') != sha(protocol_path):
+             raise ValueError('Smoke and formal protocol differ')
+-        for name in ('run_metricx_grpo_v2_rank16_low_lr_20260924.py','grpo_policy.py','grpo_precision.py','grpo_rewards.py','metricx_reward_worker.py','metricx_rewards.py','grpo_client.py','run_valid_comparison.py','run_ek2_sft.py','grpo_native_eval.py','run_expanded_sft_depth32_v2.py'):
++        for name in ('run_metricx_grpo_seeded_20260927.py','grpo_policy.py','grpo_precision.py','grpo_rewards.py','metricx_reward_worker.py','metricx_rewards.py','grpo_client.py','run_valid_comparison.py','run_ek2_sft.py','grpo_native_eval.py','run_expanded_sft_depth32_v2.py'):
+             if sha(smoke_root/'inputs'/name) != sha(root/'scripts'/name):
+                 raise ValueError('Runner changed since smoke: '+name)
+         for section in ('inputs','outputs'):
+@@ -142,7 +142,7 @@
+             raise ValueError('Dataset hash changed: '+item['path'])
+     config['dataset_manifest_sha256'] = sha(package/'manifest.json')
+     rec.freeze_code_and_environment(config)
+-    for name in ('run_metricx_grpo_v2_rank16_low_lr_20260924.py','grpo_policy.py','grpo_precision.py','grpo_rewards.py','metricx_reward_worker.py','metricx_rewards.py','grpo_client.py','run_valid_comparison.py','grpo_native_eval.py','run_expanded_sft_depth32_v2.py'):
++    for name in ('run_metricx_grpo_seeded_20260927.py','grpo_policy.py','grpo_precision.py','grpo_rewards.py','metricx_reward_worker.py','metricx_rewards.py','grpo_client.py','run_valid_comparison.py','grpo_native_eval.py','run_expanded_sft_depth32_v2.py'):
+         shutil.copyfile(root/'scripts'/name,rec.root/'inputs'/name)
+     shutil.copyfile(root/'env/metricx-20260922.lock.txt',rec.root/'inputs/reward_environment.lock.txt')
+     shutil.copyfile(root/'reports/metricx-preflight-20260922/metricx_models_device.py',rec.root/'inputs/metricx_models_device.py')
+@@ -150,13 +150,13 @@
+         shutil.copyfile(root/'resources'/name,rec.root/'inputs'/name)
+     shutil.copyfile(protocol_path,rec.root/'inputs/frozen_protocol.json')
+     rec.manifest['model'].update(id=config['model'],revision=config['revision'],tokenizer_id=config['model'],tokenizer_revision=config['revision'],dtype='MLX affine 4-bit packed weights; training floating arithmetic FP32; validation restored to native BF16/FP32',device='Apple Metal GPU')
+-    rec.manifest['command'] = f'{os.sys.executable} scripts/run_metricx_grpo_v2_rank16_low_lr_20260924.py --mode {args.mode} --arm {args.arm} --run-dir {args.run_dir} --config {args.config}' + (f' --smoke-run {args.smoke_run}' if args.smoke_run else '')
+-    rec.manifest['generation'].update(do_sample=True,temperature=.6,top_p=1,seed=42,max_new_tokens=512,eos_token_ids=[248044,248046],postprocessing='outer whitespace strip for rewards only; raw text and all sampled tokens retained')
++    rec.manifest['command'] = f'{os.sys.executable} scripts/run_metricx_grpo_seeded_20260927.py --mode {args.mode} --arm {args.arm} --run-dir {args.run_dir} --config {args.config}' + (f' --smoke-run {args.smoke_run}' if args.smoke_run else '')
++    rec.manifest['generation'].update(do_sample=True,temperature=.6,top_p=1,seed=config['seed'],max_new_tokens=512,eos_token_ids=[248044,248046],postprocessing='outer whitespace strip for rewards only; raw text and all sampled tokens retained')
+     rec.save()
+     write_json(rec.root/'inputs/objective_math_checks.json',check_math())
+     mx.set_memory_limit(config['runtime']['mlx_memory_limit_bytes'])
+     mx.set_cache_limit(config['runtime']['mlx_cache_limit_bytes'])
+-    mx.random.seed(42)
++    mx.random.seed(config['seed'])
+     tokenizer = AutoTokenizer.from_pretrained(str(args.model_dir),local_files_only=True,trust_remote_code=False)
+     rows = load_rows(package,tokenizer,'train_grpo')
+     valid = load_rows(package,tokenizer,'valid')
+@@ -164,7 +164,7 @@
+         raise ValueError('Unexpected count or leakage group overlap')
+     if sha(args.model_dir/'model.safetensors') != config['base_sha256']:
+         raise ValueError('Base model hash differs')
+-    order = np.random.default_rng(42).permutation(len(rows)).tolist()
++    order = np.random.default_rng(config['seed']).permutation(len(rows)).tolist()
+     if args.mode=='smoke':
+         longest = max(range(len(rows)),key=lambda i:len(rows[i]['prompt_tokens']))
+         regression = [i for i,r in enumerate(rows) if r['segment_id'] in config['technical_smoke'].get('regression_source_ids',[])]
+@@ -225,7 +225,7 @@
+     rec.preserve_failure_state = preserve_failure_state
+     for step,index in enumerate(order,1):
+         row, t0 = rows[index],time.monotonic()
+-        candidates = sample_group(model,tokenizer,row['prompt_tokens'],4,.6,512,42+step)
++        candidates = sample_group(model,tokenizer,row['prompt_tokens'],4,.6,512,config['seed']+step)
+         append(rec.root/'outputs/unscored_rollouts.local.jsonl',{'step':step,
+             'segment_id':row['segment_id'],'source':row['source'],'reference':row['reference'],
+             'prompt_tokens':row['prompt_tokens'],'candidates':candidates})

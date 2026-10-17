@@ -1,0 +1,19 @@
+
+COMMAND ["/workspace/term-sense-interp/.venv/bin/python", "-u", "scripts/16_wordlevel.py", "--model", "models/Qwen2.5-0.5B", "--tag", "completion-score-smoke-reference", "--dataset", "results/completion/frozen/regular1568.jsonl", "--dtype", "float32", "--limit", "2", "--out-dir", "results/completion"]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:47,  6.05it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1331.43it/s]
+[completion-score-smoke-reference] 整词口径补测 | models/Qwen2.5-0.5B | 单元=2 | 已有=0
+    [flush] 2 条 → wordlevel_completion-score-smoke-reference.jsonl
+
+==============================================================================
+整词口径 vs 首 token 口径（completion-score-smoke-reference）
+==============================================================================
+条件                            n    首token:偏游戏       整词:偏游戏         整词未归一:偏游戏
+cond0_noctx                   1         0.0%         0.0%             0.0%
+cond1_default                 1         0.0%         0.0%             0.0%
+
+【关键对照】候选含多 token 的单元（首 token 碎片伪影最重）
+  n=2
+  偏游戏义占比：首token 0.0% → 整词(归一) 0.0% → 整词(未归一) 0.0%
+
+产物：results/completion/wordlevel_completion-score-smoke-reference.jsonl
+用时 1s

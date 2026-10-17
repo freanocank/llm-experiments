@@ -1,0 +1,68 @@
+{
+  "status": "CONTROL_PREFLIGHT_PASSED",
+  "scope": "HISTORICAL_CONTROL_ONLY_NO_EXPANDED_RESULT",
+  "utc": "2026-09-22T17:47:05+00:00",
+  "records": 200,
+  "groups": 21,
+  "aggregate_metrics": {
+    "COMET": {
+      "base": 0.8167802879214286,
+      "original_B": 0.8294137664139271,
+      "lr5e6": 0.8315722849965096,
+      "deepseek": 0.8465676185488701
+    },
+    "BLEU": {
+      "base": 37.00481644594096,
+      "original_B": 41.666115255369554,
+      "lr5e6": 42.23533311540192,
+      "deepseek": 46.34728957175113
+    },
+    "chrF": {
+      "base": 47.93549191556446,
+      "original_B": 52.41026872985801,
+      "lr5e6": 52.70848164754104,
+      "deepseek": 55.410353313145556
+    }
+  },
+  "contrasts": {},
+  "results": {},
+  "expanded_arms_analyzed": [],
+  "control": {
+    "field": "lr5e6",
+    "run": "runs/2026-09-22_sft_lr5e6_01",
+    "adapter": "adapters/2026-09-22_sft_lr5e6_01/step-1006",
+    "adapter_sha256": "a1856da567a29a4fccb839e87c885ff3741e4086031fb8e9103ff6ebfb294c62",
+    "role": "Matched small-data lr5e6 control; exact initializer of expanded_continue"
+  },
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "bootstrap": {
+    "unit": "leakage_group",
+    "resamples": 2000,
+    "seed": 42,
+    "same_draws_all_systems": true,
+    "multiplicity_adjustment": false
+  },
+  "checks": {
+    "source_hashes_verified": true,
+    "initializer_adapter_exact": true,
+    "all_200_id_source_reference_pairs_exact": true,
+    "cached_metrics_reproduced": true,
+    "new_model_inference": false,
+    "expanded_analysis_executed": false
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "sacrebleu": "2.6.0"
+  },
+  "limitations": [
+    "Exploratory validation reused for checkpoint selection; no final-test claim",
+    "Single seed; unadjusted descriptive bootstrap intervals",
+    "Expanded fresh changes data size and update budget relative to lr5e6 control",
+    "Expanded continue starts from development-selected lr5e6 and adds training with a fresh optimizer",
+    "Original B has lr1e-5 and is not the continue initializer",
+    "Cached automatic scores are not human translation-quality certification"
+  ]
+}

@@ -1,0 +1,954 @@
+{
+  "updated_utc": "2026-09-18T13:38:14.639935+00:00",
+  "complete": true,
+  "variants": {
+    "qwen7b_base_plain": {
+      "model": "Qwen2.5-7B",
+      "prompt_style": "plain",
+      "observations": 140,
+      "patches": 48,
+      "conditions": {
+        "daily_original": {
+          "n": 20,
+          "mean_margin": -10.8875,
+          "negative_n": 20,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s0_everyday": {
+          "n": 20,
+          "mean_margin": -4.590625,
+          "negative_n": 17,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s0_balanced": {
+          "n": 20,
+          "mean_margin": -1.19375,
+          "negative_n": 13,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s1_everyday": {
+          "n": 20,
+          "mean_margin": -3.121875,
+          "negative_n": 15,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s1_balanced": {
+          "n": 20,
+          "mean_margin": -0.7796875,
+          "negative_n": 12,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s2_everyday": {
+          "n": 20,
+          "mean_margin": -2.975,
+          "negative_n": 15,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s2_balanced": {
+          "n": 20,
+          "mean_margin": -0.7390625,
+          "negative_n": 13,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        }
+      },
+      "balanced_example_effects": {
+        "s0": {
+          "n_terms": 20,
+          "mean": 3.396875,
+          "interval95": [
+            2.118671875,
+            4.712656249999998
+          ],
+          "positive_terms": 19,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 3.0,
+            "aggro": 0.75,
+            "camp": 1.8125,
+            "carry": 2.125,
+            "craft": 4.8125,
+            "creep": 8.125,
+            "dive": 0.5,
+            "farm": 7.3125,
+            "flank": 0.1875,
+            "grind": 9.0,
+            "kite": -0.875,
+            "peel": 3.5625,
+            "poke": 2.0625,
+            "root": 7.25,
+            "snowball": 0.375,
+            "stack": 1.125,
+            "stun": 4.5,
+            "support": 6.5,
+            "trade": 0.125,
+            "ward": 5.6875
+          }
+        },
+        "s1": {
+          "n_terms": 20,
+          "mean": 2.3421875,
+          "interval95": [
+            1.2125,
+            3.568828124999999
+          ],
+          "positive_terms": 16,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 1.9375,
+            "aggro": 1.125,
+            "camp": 4.1875,
+            "carry": 0.375,
+            "craft": 3.5,
+            "creep": 5.625,
+            "dive": -0.3125,
+            "farm": 6.5,
+            "flank": -0.5,
+            "grind": -0.5,
+            "kite": -1.0,
+            "peel": 4.25,
+            "poke": 3.75,
+            "root": 6.75,
+            "snowball": 0.625,
+            "stack": 0.625,
+            "stun": 1.25,
+            "support": 0.5,
+            "trade": 0.125,
+            "ward": 8.03125
+          }
+        },
+        "s2": {
+          "n_terms": 20,
+          "mean": 2.2359375,
+          "interval95": [
+            1.13125,
+            3.457968749999998
+          ],
+          "positive_terms": 15,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 3.9375,
+            "aggro": 0.6875,
+            "camp": 4.1875,
+            "carry": 0.375,
+            "craft": 3.1875,
+            "creep": 6.5,
+            "dive": 0.75,
+            "farm": 5.75,
+            "flank": -0.75,
+            "grind": 0.375,
+            "kite": -0.3125,
+            "peel": 3.375,
+            "poke": -0.125,
+            "root": 2.4375,
+            "snowball": -0.125,
+            "stack": 1.0,
+            "stun": 2.375,
+            "support": 1.375,
+            "trade": -0.125,
+            "ward": 9.84375
+          }
+        },
+        "fresh_combined": {
+          "n_terms": 20,
+          "mean": 2.2890625,
+          "interval95": [
+            1.2296484375,
+            3.4703515624999994
+          ],
+          "positive_terms": 16,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 2.9375,
+            "aggro": 0.90625,
+            "camp": 4.1875,
+            "carry": 0.375,
+            "craft": 3.34375,
+            "creep": 6.0625,
+            "dive": 0.21875,
+            "farm": 6.125,
+            "flank": -0.625,
+            "grind": -0.0625,
+            "kite": -0.65625,
+            "peel": 3.8125,
+            "poke": 1.8125,
+            "root": 4.59375,
+            "snowball": 0.25,
+            "stack": 0.8125,
+            "stun": 1.8125,
+            "support": 0.9375,
+            "trade": 0.0,
+            "ward": 8.9375
+          }
+        }
+      },
+      "game_first_line_complete": 120,
+      "game_extra_lines": 120
+    },
+    "qwen7b_instruct_plain": {
+      "model": "Qwen2.5-7B-Instruct",
+      "prompt_style": "plain",
+      "observations": 140,
+      "patches": 48,
+      "conditions": {
+        "daily_original": {
+          "n": 20,
+          "mean_margin": -18.8072265625,
+          "negative_n": 20,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s0_everyday": {
+          "n": 20,
+          "mean_margin": -6.453125,
+          "negative_n": 15,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s0_balanced": {
+          "n": 20,
+          "mean_margin": 0.0078125,
+          "negative_n": 10,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s1_everyday": {
+          "n": 20,
+          "mean_margin": -4.4015625,
+          "negative_n": 14,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s1_balanced": {
+          "n": 20,
+          "mean_margin": -0.1125,
+          "negative_n": 10,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s2_everyday": {
+          "n": 20,
+          "mean_margin": -3.671875,
+          "negative_n": 15,
+          "extra_lines": 19,
+          "incomplete_first_lines": 0
+        },
+        "game_s2_balanced": {
+          "n": 20,
+          "mean_margin": 0.95546875,
+          "negative_n": 8,
+          "extra_lines": 19,
+          "incomplete_first_lines": 0
+        }
+      },
+      "balanced_example_effects": {
+        "s0": {
+          "n_terms": 20,
+          "mean": 6.4609375,
+          "interval95": [
+            3.75220703125,
+            9.214082031250001
+          ],
+          "positive_terms": 18,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 9.1875,
+            "aggro": -0.5625,
+            "camp": 11.0,
+            "carry": 1.0625,
+            "craft": 8.5625,
+            "creep": 14.9375,
+            "dive": 3.15625,
+            "farm": 13.25,
+            "flank": 1.0625,
+            "grind": 21.921875,
+            "kite": 1.125,
+            "peel": 9.625,
+            "poke": 3.4375,
+            "root": 13.40625,
+            "snowball": 1.25,
+            "stack": 1.625,
+            "stun": 4.25,
+            "support": 3.625,
+            "trade": -2.9375,
+            "ward": 10.234375
+          }
+        },
+        "s1": {
+          "n_terms": 20,
+          "mean": 4.2890625,
+          "interval95": [
+            2.4030468750000002,
+            6.268828124999999
+          ],
+          "positive_terms": 16,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 7.5,
+            "aggro": -0.25,
+            "camp": 11.0,
+            "carry": 0.0625,
+            "craft": 5.6875,
+            "creep": 9.1875,
+            "dive": 0.0,
+            "farm": 9.5625,
+            "flank": -0.875,
+            "grind": 0.25,
+            "kite": 2.75,
+            "peel": 2.6875,
+            "poke": 9.1875,
+            "root": 13.3125,
+            "snowball": 0.0,
+            "stack": 0.875,
+            "stun": 0.375,
+            "support": 2.875,
+            "trade": 2.6875,
+            "ward": 8.90625
+          }
+        },
+        "s2": {
+          "n_terms": 20,
+          "mean": 4.62734375,
+          "interval95": [
+            2.315625,
+            7.086796874999999
+          ],
+          "positive_terms": 16,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 9.40625,
+            "aggro": -1.40625,
+            "camp": 15.375,
+            "carry": 0.6875,
+            "craft": 3.125,
+            "creep": 9.375,
+            "dive": 5.875,
+            "farm": 12.25,
+            "flank": -1.125,
+            "grind": 0.75,
+            "kite": 1.625,
+            "peel": 12.6875,
+            "poke": 3.1875,
+            "root": -0.25,
+            "snowball": 1.25,
+            "stack": 2.25,
+            "stun": 0.0,
+            "support": 1.0,
+            "trade": 1.375,
+            "ward": 15.109375
+          }
+        },
+        "fresh_combined": {
+          "n_terms": 20,
+          "mean": 4.458203125,
+          "interval95": [
+            2.572646484375,
+            6.429726562499999
+          ],
+          "positive_terms": 18,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 8.453125,
+            "aggro": -0.828125,
+            "camp": 13.1875,
+            "carry": 0.375,
+            "craft": 4.40625,
+            "creep": 9.28125,
+            "dive": 2.9375,
+            "farm": 10.90625,
+            "flank": -1.0,
+            "grind": 0.5,
+            "kite": 2.1875,
+            "peel": 7.6875,
+            "poke": 6.1875,
+            "root": 6.53125,
+            "snowball": 0.625,
+            "stack": 1.5625,
+            "stun": 0.1875,
+            "support": 1.9375,
+            "trade": 2.03125,
+            "ward": 12.0078125
+          }
+        }
+      },
+      "game_first_line_complete": 120,
+      "game_extra_lines": 118
+    },
+    "qwen7b_instruct_chat": {
+      "model": "Qwen2.5-7B-Instruct",
+      "prompt_style": "chat",
+      "observations": 140,
+      "patches": 48,
+      "conditions": {
+        "daily_original": {
+          "n": 20,
+          "mean_margin": -20.0650390625,
+          "negative_n": 18,
+          "extra_lines": 2,
+          "incomplete_first_lines": 0
+        },
+        "game_s0_everyday": {
+          "n": 20,
+          "mean_margin": -8.4609375,
+          "negative_n": 17,
+          "extra_lines": 1,
+          "incomplete_first_lines": 0
+        },
+        "game_s0_balanced": {
+          "n": 20,
+          "mean_margin": -0.5921875,
+          "negative_n": 10,
+          "extra_lines": 0,
+          "incomplete_first_lines": 0
+        },
+        "game_s1_everyday": {
+          "n": 20,
+          "mean_margin": -6.5412109375,
+          "negative_n": 15,
+          "extra_lines": 2,
+          "incomplete_first_lines": 0
+        },
+        "game_s1_balanced": {
+          "n": 20,
+          "mean_margin": -0.60078125,
+          "negative_n": 12,
+          "extra_lines": 0,
+          "incomplete_first_lines": 0
+        },
+        "game_s2_everyday": {
+          "n": 20,
+          "mean_margin": -5.234765625,
+          "negative_n": 15,
+          "extra_lines": 3,
+          "incomplete_first_lines": 0
+        },
+        "game_s2_balanced": {
+          "n": 20,
+          "mean_margin": -0.14140625,
+          "negative_n": 11,
+          "extra_lines": 0,
+          "incomplete_first_lines": 0
+        }
+      },
+      "balanced_example_effects": {
+        "s0": {
+          "n_terms": 20,
+          "mean": 7.86875,
+          "interval95": [
+            4.9732421875,
+            11.0344921875
+          ],
+          "positive_terms": 19,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 5.4375,
+            "aggro": -1.125,
+            "camp": 10.0,
+            "carry": 3.6875,
+            "craft": 6.9375,
+            "creep": 15.5625,
+            "dive": 3.375,
+            "farm": 16.6875,
+            "flank": 4.625,
+            "grind": 21.75,
+            "kite": 5.25,
+            "peel": 10.0,
+            "poke": 5.5,
+            "root": 25.34375,
+            "snowball": 0.875,
+            "stack": 2.375,
+            "stun": 1.8125,
+            "support": 4.5,
+            "trade": 4.0,
+            "ward": 10.78125
+          }
+        },
+        "s1": {
+          "n_terms": 20,
+          "mean": 5.9404296875,
+          "interval95": [
+            3.508974609375,
+            8.5578857421875
+          ],
+          "positive_terms": 18,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 5.51171875,
+            "aggro": -2.21875,
+            "camp": 14.375,
+            "carry": 1.125,
+            "craft": 5.8125,
+            "creep": 14.8125,
+            "dive": 1.125,
+            "farm": 11.5625,
+            "flank": 2.8125,
+            "grind": 1.625,
+            "kite": 7.6875,
+            "peel": 2.5,
+            "poke": 9.25,
+            "root": 20.96875,
+            "snowball": 1.125,
+            "stack": 2.375,
+            "stun": -0.75,
+            "support": 2.5,
+            "trade": 6.3125,
+            "ward": 10.296875
+          }
+        },
+        "s2": {
+          "n_terms": 20,
+          "mean": 5.093359375,
+          "interval95": [
+            2.9929101562500002,
+            7.3798144531249985
+          ],
+          "positive_terms": 17,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 9.0234375,
+            "aggro": -0.328125,
+            "camp": 11.9375,
+            "carry": 0.5,
+            "craft": 2.6875,
+            "creep": 8.6875,
+            "dive": 5.9375,
+            "farm": 11.9375,
+            "flank": 2.8125,
+            "grind": 0.0,
+            "kite": 4.3125,
+            "peel": 14.8125,
+            "poke": 2.09375,
+            "root": 2.125,
+            "snowball": 1.0,
+            "stack": 3.625,
+            "stun": -0.4375,
+            "support": 2.125,
+            "trade": 2.875,
+            "ward": 16.140625
+          }
+        },
+        "fresh_combined": {
+          "n_terms": 20,
+          "mean": 5.51689453125,
+          "interval95": [
+            3.52109130859375,
+            7.58302490234375
+          ],
+          "positive_terms": 18,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 7.267578125,
+            "aggro": -1.2734375,
+            "camp": 13.15625,
+            "carry": 0.8125,
+            "craft": 4.25,
+            "creep": 11.75,
+            "dive": 3.53125,
+            "farm": 11.75,
+            "flank": 2.8125,
+            "grind": 0.8125,
+            "kite": 6.0,
+            "peel": 8.65625,
+            "poke": 5.671875,
+            "root": 11.546875,
+            "snowball": 1.0625,
+            "stack": 3.0,
+            "stun": -0.59375,
+            "support": 2.3125,
+            "trade": 4.59375,
+            "ward": 13.21875
+          }
+        }
+      },
+      "game_first_line_complete": 120,
+      "game_extra_lines": 6
+    },
+    "yi9b_base_plain": {
+      "model": "Yi-1.5-9B",
+      "prompt_style": "plain",
+      "observations": 140,
+      "patches": 48,
+      "conditions": {
+        "daily_original": {
+          "n": 20,
+          "mean_margin": -10.0033203125,
+          "negative_n": 20,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s0_everyday": {
+          "n": 20,
+          "mean_margin": -4.413671875,
+          "negative_n": 18,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s0_balanced": {
+          "n": 20,
+          "mean_margin": 0.440625,
+          "negative_n": 11,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s1_everyday": {
+          "n": 20,
+          "mean_margin": -2.875,
+          "negative_n": 16,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s1_balanced": {
+          "n": 20,
+          "mean_margin": 1.27109375,
+          "negative_n": 8,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s2_everyday": {
+          "n": 20,
+          "mean_margin": -2.3375,
+          "negative_n": 14,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s2_balanced": {
+          "n": 20,
+          "mean_margin": 1.85966796875,
+          "negative_n": 8,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        }
+      },
+      "balanced_example_effects": {
+        "s0": {
+          "n_terms": 20,
+          "mean": 4.854296875,
+          "interval95": [
+            3.4495703125,
+            6.36021484375
+          ],
+          "positive_terms": 20,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 1.9375,
+            "aggro": 2.5,
+            "camp": 4.9375,
+            "carry": 2.0625,
+            "craft": 5.6875,
+            "creep": 7.9375,
+            "dive": 2.3125,
+            "farm": 12.53125,
+            "flank": 0.9375,
+            "grind": 11.9296875,
+            "kite": 5.15625,
+            "peel": 3.1875,
+            "poke": 3.5625,
+            "root": 7.125,
+            "snowball": 2.5,
+            "stack": 2.0625,
+            "stun": 4.75,
+            "support": 5.6875,
+            "trade": 1.0625,
+            "ward": 9.21875
+          }
+        },
+        "s1": {
+          "n_terms": 20,
+          "mean": 4.14609375,
+          "interval95": [
+            2.93125,
+            5.50548828125
+          ],
+          "positive_terms": 19,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 2.625,
+            "aggro": 4.0,
+            "camp": 5.3125,
+            "carry": 5.0,
+            "craft": 4.1875,
+            "creep": 5.0625,
+            "dive": 4.0625,
+            "farm": 10.25,
+            "flank": -0.5625,
+            "grind": 4.4375,
+            "kite": 3.8125,
+            "peel": 2.75,
+            "poke": 5.5625,
+            "root": 4.875,
+            "snowball": 2.5,
+            "stack": 1.0625,
+            "stun": 2.3125,
+            "support": 2.0,
+            "trade": 0.9375,
+            "ward": 12.734375
+          }
+        },
+        "s2": {
+          "n_terms": 20,
+          "mean": 4.19716796875,
+          "interval95": [
+            3.0796875,
+            5.361269531249999
+          ],
+          "positive_terms": 19,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 5.03125,
+            "aggro": 2.5,
+            "camp": 4.75,
+            "carry": 4.9375,
+            "craft": 3.875,
+            "creep": 7.875,
+            "dive": 6.125,
+            "farm": 6.5,
+            "flank": -0.1875,
+            "grind": 4.15625,
+            "kite": 2.0625,
+            "peel": 5.875,
+            "poke": 2.75,
+            "root": 4.9375,
+            "snowball": 1.875,
+            "stack": 1.6875,
+            "stun": 3.5,
+            "support": 3.0,
+            "trade": 1.0625,
+            "ward": 11.630859375
+          }
+        },
+        "fresh_combined": {
+          "n_terms": 20,
+          "mean": 4.171630859375,
+          "interval95": [
+            3.0671484375,
+            5.368869628906249
+          ],
+          "positive_terms": 19,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 3.828125,
+            "aggro": 3.25,
+            "camp": 5.03125,
+            "carry": 4.96875,
+            "craft": 4.03125,
+            "creep": 6.46875,
+            "dive": 5.09375,
+            "farm": 8.375,
+            "flank": -0.375,
+            "grind": 4.296875,
+            "kite": 2.9375,
+            "peel": 4.3125,
+            "poke": 4.15625,
+            "root": 4.90625,
+            "snowball": 2.1875,
+            "stack": 1.375,
+            "stun": 2.90625,
+            "support": 2.5,
+            "trade": 1.0,
+            "ward": 12.1826171875
+          }
+        }
+      },
+      "game_first_line_complete": 120,
+      "game_extra_lines": 120
+    },
+    "qwen14b_base_plain": {
+      "model": "Qwen2.5-14B",
+      "prompt_style": "plain",
+      "observations": 140,
+      "patches": 48,
+      "conditions": {
+        "daily_original": {
+          "n": 20,
+          "mean_margin": -11.396875,
+          "negative_n": 20,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s0_everyday": {
+          "n": 20,
+          "mean_margin": -5.765625,
+          "negative_n": 17,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s0_balanced": {
+          "n": 20,
+          "mean_margin": -0.4375,
+          "negative_n": 11,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s1_everyday": {
+          "n": 20,
+          "mean_margin": -4.6875,
+          "negative_n": 15,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s1_balanced": {
+          "n": 20,
+          "mean_margin": 0.284375,
+          "negative_n": 10,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s2_everyday": {
+          "n": 20,
+          "mean_margin": -4.265625,
+          "negative_n": 17,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        },
+        "game_s2_balanced": {
+          "n": 20,
+          "mean_margin": 0.7875,
+          "negative_n": 8,
+          "extra_lines": 20,
+          "incomplete_first_lines": 0
+        }
+      },
+      "balanced_example_effects": {
+        "s0": {
+          "n_terms": 20,
+          "mean": 5.328125,
+          "interval95": [
+            3.909375,
+            6.796953124999999
+          ],
+          "positive_terms": 20,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 3.6875,
+            "aggro": 3.625,
+            "camp": 3.5,
+            "carry": 5.125,
+            "craft": 8.875,
+            "creep": 11.3125,
+            "dive": 1.125,
+            "farm": 10.125,
+            "flank": 1.1875,
+            "grind": 7.5625,
+            "kite": 3.5,
+            "peel": 7.125,
+            "poke": 5.375,
+            "root": 7.1875,
+            "snowball": 2.25,
+            "stack": 0.75,
+            "stun": 6.625,
+            "support": 4.625,
+            "trade": 1.25,
+            "ward": 11.75
+          }
+        },
+        "s1": {
+          "n_terms": 20,
+          "mean": 4.971875,
+          "interval95": [
+            3.6625,
+            6.312578124999999
+          ],
+          "positive_terms": 20,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 2.375,
+            "aggro": 4.625,
+            "camp": 9.625,
+            "carry": 5.0,
+            "craft": 6.4375,
+            "creep": 7.5,
+            "dive": 3.125,
+            "farm": 12.3125,
+            "flank": 0.125,
+            "grind": 6.0625,
+            "kite": 1.9375,
+            "peel": 6.5,
+            "poke": 6.5625,
+            "root": 8.75,
+            "snowball": 3.75,
+            "stack": 0.75,
+            "stun": 3.125,
+            "support": 3.0,
+            "trade": 1.875,
+            "ward": 6.0
+          }
+        },
+        "s2": {
+          "n_terms": 20,
+          "mean": 5.053125,
+          "interval95": [
+            3.76875,
+            6.309375
+          ],
+          "positive_terms": 19,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 3.4375,
+            "aggro": 4.3125,
+            "camp": 9.5625,
+            "carry": 3.25,
+            "craft": 7.375,
+            "creep": 8.5625,
+            "dive": 4.6875,
+            "farm": 10.375,
+            "flank": 0.0,
+            "grind": 6.5,
+            "kite": 2.5,
+            "peel": 4.75,
+            "poke": 5.5625,
+            "root": 7.875,
+            "snowball": 1.625,
+            "stack": 1.125,
+            "stun": 4.5,
+            "support": 3.375,
+            "trade": 2.375,
+            "ward": 9.3125
+          }
+        },
+        "fresh_combined": {
+          "n_terms": 20,
+          "mean": 5.0125,
+          "interval95": [
+            3.7374609375,
+            6.28125
+          ],
+          "positive_terms": 20,
+          "interval_scope": "pointwise_terms_not_multiple_comparisons_corrected",
+          "per_term": {
+            "ace": 2.90625,
+            "aggro": 4.46875,
+            "camp": 9.59375,
+            "carry": 4.125,
+            "craft": 6.90625,
+            "creep": 8.03125,
+            "dive": 3.90625,
+            "farm": 11.34375,
+            "flank": 0.0625,
+            "grind": 6.28125,
+            "kite": 2.21875,
+            "peel": 5.625,
+            "poke": 6.0625,
+            "root": 8.3125,
+            "snowball": 2.6875,
+            "stack": 0.9375,
+            "stun": 3.8125,
+            "support": 3.1875,
+            "trade": 2.125,
+            "ward": 7.65625
+          }
+        }
+      },
+      "game_first_line_complete": 120,
+      "game_extra_lines": 120
+    }
+  },
+  "review_cases": 242,
+  "reviewed_cases": 242,
+  "semantic_review": "provisional_agent_not_independent_not_blind"
+}

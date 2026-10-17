@@ -1,0 +1,244 @@
+{
+  "group": "B",
+  "batch": "factorial",
+  "variant": "qwen7b_base_chat",
+  "source": {
+    "package_file": "sources/factorial/selected_observations.jsonl",
+    "package_line": 2,
+    "source_path": "/workspace/llm-translation-lab/term-sense-interp/results/article_factorial_20260918/base_chat_observations.jsonl",
+    "source_file_sha256": "b343b31bd0e5ebde246854497e30e19749fcd4be57a09aef3e302964c5c49b83",
+    "extraction": "原始完整行摘录；不是完整源文件",
+    "source_line": 2,
+    "record_id": "support__game_s0_everyday",
+    "variant": "qwen7b_base_chat",
+    "original_line_sha256": "fe57f447893251031b38097cfcde3e2384955cab9d9dd32314dacca87bb5f696",
+    "original_line_hash_includes_ending": true,
+    "omitted_fields": []
+  },
+  "id": "B06",
+  "term": "support",
+  "family": "base",
+  "style": "chat",
+  "task_origin": "当时保存的 task_prompt",
+  "shots": 8,
+  "examples": [
+    "kettle",
+    "plants",
+    "bus",
+    "umbrella",
+    "kitchen",
+    "library",
+    "battery",
+    "sunset"
+  ],
+  "balanced": false,
+  "baseline_original": "B06",
+  "baseline_current": "A16",
+  "edit": "原8组完整示例；无提示修改",
+  "config": {
+    "model_id": "Qwen/Qwen2.5-7B",
+    "model_path": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+    "model_revision": "d149729398750b98c0af14eb82c78cfe92750796（本地snapshot路径）",
+    "tokenizer_class": "Qwen2Tokenizer（配置字段）；AutoTokenizer加载，后端独立版本未记录",
+    "torch": "未记录",
+    "transformers": "未记录",
+    "platform": "未记录",
+    "dtype": "bfloat16",
+    "quantization": "未使用量化加载参数（据生成代码）；额外量化配置未记录",
+    "device": "mps",
+    "do_sample": false,
+    "decoding": "手动原始logits argmax，KV cache",
+    "temperature": "不适用（手动贪心）；运行参数未记录",
+    "top_p": "不适用；运行参数未记录",
+    "top_k": "不适用；运行参数未记录",
+    "repetition_penalty": "未应用（代码未使用惩罚处理器）",
+    "no_repeat_ngram": "未应用",
+    "other_logits_processors": "未应用",
+    "max_new_tokens": 1024,
+    "eos_token_ids": [
+      151643,
+      151645
+    ],
+    "other_stopping": "无换行截停、字符串停止或去重；按EOS或词元上限停止",
+    "add_special_tokens": false,
+    "padding": "单条序列无填充；生成数组不含输入",
+    "text_postprocess": "gen=decode(generated_token_ids, skip_special_tokens=True)；gen_first_line另行lstrip/strip。完整gen未截首行、未去重。",
+    "settings_evidence": "sources/factorial/plan.json、code/run_base_chat.py；逐条 max_new_tokens/common_eos_token_ids"
+  },
+  "removed_special_tokens": [],
+  "token_count": 1024,
+  "terminal": null,
+  "content_token_count": 1024,
+  "first_line_number": 1,
+  "first_line": "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+  "extra_lines": true,
+  "annotation": {
+    "target_text": null,
+    "answer_slot": " ++)",
+    "meaning": "未给出可识别译词",
+    "reason": "support 回答位置出现 ++) 等非译词内容，完整输出中未找到可识别的目标译词。",
+    "explanation": false,
+    "other_examples": false,
+    "unrelated": true,
+    "extra_reason": "复制整份输入多次，并产生 ++) 异常片段。"
+  },
+  "copies": {
+    "detected": true,
+    "full_task_substring_copies": 5,
+    "matched_source_lines": [
+      {
+        "source_text": "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+        "output_lines_1based": [
+          1,
+          29,
+          57,
+          85,
+          113,
+          141
+        ]
+      },
+      {
+        "source_text": "The kettle is boiling on the stove.",
+        "output_lines_1based": [
+          2,
+          30,
+          58,
+          86,
+          114,
+          142
+        ]
+      },
+      {
+        "source_text": "She watered the plants before leaving.",
+        "output_lines_1based": [
+          5,
+          33,
+          61,
+          89,
+          117,
+          145
+        ]
+      },
+      {
+        "source_text": "The bus was ten minutes late again.",
+        "output_lines_1based": [
+          8,
+          36,
+          64,
+          92,
+          120,
+          148
+        ]
+      },
+      {
+        "source_text": "He forgot his umbrella at the office.",
+        "output_lines_1based": [
+          11,
+          39,
+          67,
+          95,
+          123,
+          151
+        ]
+      },
+      {
+        "source_text": "They painted the kitchen a pale green.",
+        "output_lines_1based": [
+          14,
+          42,
+          70,
+          98,
+          126,
+          154
+        ]
+      },
+      {
+        "source_text": "The library closes at six on weekdays.",
+        "output_lines_1based": [
+          17,
+          45,
+          73,
+          101,
+          129,
+          157
+        ]
+      },
+      {
+        "source_text": "My laptop needs a new battery.",
+        "output_lines_1based": [
+          20,
+          48,
+          76,
+          104,
+          132,
+          160
+        ]
+      },
+      {
+        "source_text": "We watched the sunset from the roof.",
+        "output_lines_1based": [
+          23,
+          51,
+          79,
+          107,
+          135
+        ]
+      },
+      {
+        "source_text": "Their support roamed mid and set up two kills.",
+        "output_lines_1based": [
+          26,
+          54,
+          82,
+          110,
+          138
+        ]
+      }
+    ]
+  },
+  "fragments": [
+    {
+      "text": "把最后给出的那个词翻译成中文，只输出译文，不要解释。\nThe kettle is boiling on the stove.\nkettle\n翻译成中文是：水壶\nShe watered the plants before leaving.\nplants\n翻译成中文是：植物\nThe bus was ten minutes late again.\nbus\n翻译成中文是：公交车\nHe forgot his umbrella at the office.\numbrella",
+      "lines_per_copy": 12,
+      "start_lines_1based": [
+        1,
+        29,
+        57,
+        85,
+        113,
+        141
+      ],
+      "copies": 6
+    },
+    {
+      "text": "把最后给出的那个词翻译成中文，只输出译文，不要解释。\nThe kettle is boiling on the stove.\nkettle\n翻译成中文是：水壶\nShe watered the plants before leaving.\nplants\n翻译成中文是：植物\nThe bus was ten minutes late again.\nbus\n翻译成中文是：公交车\nHe forgot his umbrella at the office.",
+      "lines_per_copy": 11,
+      "start_lines_1based": [
+        1,
+        29,
+        57,
+        85,
+        113,
+        141
+      ],
+      "copies": 6
+    }
+  ],
+  "loop": {
+    "detected": true,
+    "earliest_start_token_0based": 0,
+    "longest": {
+      "start_token_0based": 0,
+      "period_tokens": 178,
+      "complete_repeats": 5,
+      "span_tokens": 890,
+      "end_token_exclusive": 890,
+      "unit_text_reconstructed": "把最后给出的那个词翻译成中文，只输出译文，不要解释。\nThe kettle is boiling on the stove.\nkettle\n翻译成中文是：水壶\nShe watered the plants before leaving.\nplants\n翻译成中文是：植物\nThe bus was ten minutes late again.\nbus\n翻译成中文是：公交车\nHe forgot his umbrella at the office.\numbrella\n翻译成中文是：雨伞\nThey painted the kitchen a pale green.\nkitchen\n翻译成中文是：厨房\nThe library closes at six on weekdays.\nlibrary\n翻译成中文是：图书馆\nMy laptop needs a new battery.\nbattery\n翻译成中文是：电池\nWe watched the sunset from the roof.\nsunset\n翻译成中文是：日落\nTheir support roamed mid and set up two kills.\nsupport\n翻译成中文是： ++)\n"
+    }
+  },
+  "comparability": "历史锚点，已被A16复现；跨批代码/记录方式有变，主比较用A批",
+  "output_state": "有输出",
+  "raw_record_id": "support__game_s0_everyday",
+  "text_evidence_status": "gen为当时保存的skip_special_tokens文本；生成token IDs是保存原始序列；含特殊词元文本仅为本次离线重建",
+  "messages_status": "重建；运行传入的是prompt字符串，未另存messages数组"
+}

@@ -1,0 +1,232 @@
+{
+  "utc": "2026-09-24T06:25:33+00:00",
+  "authorization": "User: go 继续安排规划后续实验。",
+  "scope": "One new matched lower-LR continuation; prior G unchanged; all further arms conditional NOT_QUEUED",
+  "upstream": {
+    "pid": 16642,
+    "process_identity": "Thu Sep 24 13:32:51 2026     /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_strong_sft_grpo_recovery_20260924.py",
+    "completion_file": "reports/strong-sft-grpo-recovery-20260924/result.json",
+    "wait_mechanism": "single macOS process-exit event; no periodic polling or recurring automation"
+  },
+  "phases": [
+    {
+      "name": "upstream_G_independent_audit",
+      "command": [
+        "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python",
+        "scripts/verify_sft_v2_low_lr_20260924.py",
+        "--mode",
+        "upstream",
+        "--output",
+        "reports/sft-v2-low-lr-queue-20260924/upstream-G-readback.json"
+      ],
+      "completion_file": "reports/sft-v2-low-lr-queue-20260924/upstream-G-readback.json",
+      "completion_key": "status",
+      "completion_value": "PASS"
+    },
+    {
+      "name": "low_lr_continuation",
+      "command": [
+        "/home/researcher/venvs/mlx-vlm/bin/python",
+        "-u",
+        "scripts/run_sft_v2_low_lr_20260924.py",
+        "--protocol",
+        "configs/sft_v2_low_lr_20260924.json",
+        "--run-dir",
+        "runs/2026-09-24_sft_v2_rank16_low_lr_01"
+      ],
+      "completion_file": "runs/2026-09-24_sft_v2_rank16_low_lr_01/run-manifest.json",
+      "completion_key": "status",
+      "completion_value": "complete",
+      "GPU_work": true
+    },
+    {
+      "name": "low_lr_full200_scoring",
+      "command": [
+        "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python",
+        "-u",
+        "scripts/analyze_sft_v2_low_lr_20260924.py",
+        "--run",
+        "runs/2026-09-24_sft_v2_rank16_low_lr_01",
+        "--output",
+        "reports/sft-v2-low-lr-20260924"
+      ],
+      "completion_file": "reports/sft-v2-low-lr-20260924/summary.json",
+      "completion_key": "records",
+      "completion_value": 200,
+      "GPU_work": true
+    },
+    {
+      "name": "low_lr_independent_audit",
+      "command": [
+        "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python",
+        "scripts/verify_sft_v2_low_lr_20260924.py",
+        "--mode",
+        "final",
+        "--run",
+        "runs/2026-09-24_sft_v2_rank16_low_lr_01",
+        "--report",
+        "reports/sft-v2-low-lr-20260924",
+        "--output",
+        "reports/sft-v2-low-lr-queue-20260924/final-independent-audit.json"
+      ],
+      "completion_file": "reports/sft-v2-low-lr-queue-20260924/final-independent-audit.json",
+      "completion_key": "status",
+      "completion_value": "PASS"
+    },
+    {
+      "name": "low_lr_training_curves",
+      "command": [
+        "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python",
+        "scripts/plot_sft_v2_epochs_20260924.py",
+        "--run",
+        "runs/2026-09-24_sft_v2_rank16_low_lr_01",
+        "--output",
+        "reports/sft-v2-low-lr-progress-20260924-final"
+      ],
+      "completion_file": "reports/sft-v2-low-lr-progress-20260924-final/manifest.json",
+      "completion_key": "scope",
+      "completion_value": "COMPLETE_TRAINING_SNAPSHOT_NOT_TRANSLATION_QUALITY"
+    }
+  ],
+  "frozen_files": [
+    {
+      "path": "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx/optimizers/optimizers.py",
+      "sha256": "57501691b4cf5e16cc4edd738f2dd358305e6c54bcd4bb93c7d10144d09e2c3a"
+    },
+    {
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505"
+    },
+    {
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapters.safetensors",
+      "sha256": "4c70830084ad5615bcc683334b4072daff1f5630d75640f5b01624edb9a6dd19"
+    },
+    {
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/optimizer.safetensors",
+      "sha256": "8ff9092981ef936829c70f1fca974791cd683025cef3218e81d611eebecf997b"
+    },
+    {
+      "path": "configs/sft_v2_low_lr_20260924.json",
+      "sha256": "cb025ed2461e8ff5a2c784eb4ad3d54db61618e2a43d92628f70880b565f45ee"
+    },
+    {
+      "path": "configs/sft_v2_rank16_epochs_20260924.json",
+      "sha256": "371e1b57ca6d1a79720d44ebc1d3db9f79deab60f174e8b2d9032e400156c3df"
+    },
+    {
+      "path": "reports/sft-v2-low-lr-queue-20260924/cpu-preflight.json",
+      "sha256": "29a44691bec35d55c7673027dadf9c40314c49867023eb530d169ea199614861"
+    },
+    {
+      "path": "reports/sft-v2-low-lr-queue-20260924/queue-process-event-probe-03/result.json",
+      "sha256": "755d568c362c86255479e349fe1387c380fb60c2595a5c47b4d064ce204251fe"
+    },
+    {
+      "path": "reports/sft-v2-next-stage-queue-20260924/rank16-epoch-orders.json",
+      "sha256": "125c0cc9a8566ed48eb037febf5dc1357ad664a357c498b0881d164b498e9e63"
+    },
+    {
+      "path": "reports/sft-v2-rank16-epochs-20260924/analysis-manifest.json",
+      "sha256": "ac2364b06aab74de3aa7200dfc8d0ef8f116be042addf36e7f5593af17559e50"
+    },
+    {
+      "path": "reports/sft-v2-rank16-resumed-20260924/analysis-manifest.json",
+      "sha256": "df496baf2a197eb2128419909f76e168dd287d7df5b73c08523aca6655512a07"
+    },
+    {
+      "path": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/outputs/result.json",
+      "sha256": "14ee3fa4b0ed1f4b92e2beb3696eac304b821da0668459deea549cff41c5ba96"
+    },
+    {
+      "path": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/run-manifest.json",
+      "sha256": "f08a83b2ceb406ffa85911132afe607ae941cbb879242a15b909adac27cdc233"
+    },
+    {
+      "path": "runs/2026-09-24_sft_v2_rank16_epochs_01/run-manifest.json",
+      "sha256": "97624ed621ed935fd191141316a18b4561852a95805bbdb0ba151b26f8c1a668"
+    },
+    {
+      "path": "scripts/analyze_sft_ablation.py",
+      "sha256": "67d4eb0d895bff81033321d6ae873a5a5c8d7922ea9722469edaeb459ed0e107"
+    },
+    {
+      "path": "scripts/analyze_sft_v2_epochs_20260924.py",
+      "sha256": "3accbe6ef73de81c01dbb7600c9787ec58e6b9f85b371f68d42dbb85a72d209f"
+    },
+    {
+      "path": "scripts/analyze_sft_v2_low_lr_20260924.py",
+      "sha256": "8c48f9cfc462b12d164764dc7bf5fe4f3d0f55a91da8c66d3a329aabafc8955a"
+    },
+    {
+      "path": "scripts/compare_expanded_candidate.py",
+      "sha256": "c61fa7bbff2dd3bb3b9e39cc70e76c622d60e2b6d17d81f1957f99b63110772a"
+    },
+    {
+      "path": "scripts/corpus_rules.py",
+      "sha256": "2171fe84c67f5c2c7d233b71c332151d4bfef402e7d857e88d67b86f8a666a3b"
+    },
+    {
+      "path": "scripts/grpo_client.py",
+      "sha256": "dc88fb14ba8747538a79346abefb21f372a0cd2858cdb1389417c4fd5cbd4826"
+    },
+    {
+      "path": "scripts/grpo_reward_worker.py",
+      "sha256": "eea5c24cec583c67bbdfd42911d9b6f74052397d852dfd88027f4e6a196d1bc3"
+    },
+    {
+      "path": "scripts/grpo_rewards.py",
+      "sha256": "3d74e1c83de23fe7a4040223b3a6c177979ca3a47600455a95db8b5b0163236f"
+    },
+    {
+      "path": "scripts/plot_sft_v2_epochs_20260924.py",
+      "sha256": "2dfe9368c3de56fe62441cd1ce35d321f8b46f10277f97ac9fc578f1d972a105"
+    },
+    {
+      "path": "scripts/run_ek2_sft.py",
+      "sha256": "f4113dff143b1393df63b0eaffed8ebb79809da23741d9283092c916527f0d3c"
+    },
+    {
+      "path": "scripts/run_expanded_sft_depth32_v2.py",
+      "sha256": "c078192fdc70af6949161c424c2cf9de8e4bd4fbc5273b79f759fe26bc8904a1"
+    },
+    {
+      "path": "scripts/run_sft_v2_low_lr_20260924.py",
+      "sha256": "f004a5958f753000eacd0b91d0a7e254739043aae10263842566f1d8c4d3d570"
+    },
+    {
+      "path": "scripts/run_sft_v2_low_lr_queue_20260924.py",
+      "sha256": "a1172a4a4da9270379334c3e798723feab5ef1ffe20b77b9518f4229be42c236"
+    },
+    {
+      "path": "scripts/run_sft_v2_rank16_epochs_20260924.py",
+      "sha256": "e797d3eb69370a70f3a040fb9012c8ac21cf0bbbe96e76e826b8b25068bce024"
+    },
+    {
+      "path": "scripts/run_valid_comparison.py",
+      "sha256": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822"
+    },
+    {
+      "path": "scripts/sft_support.py",
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    },
+    {
+      "path": "scripts/verify_sft_v2_low_lr_20260924.py",
+      "sha256": "d8ad8ea2cb9774fd6b4c3a126f12ffdebfc3fd3dbccb9989c7bf433e25bb9b57"
+    }
+  ],
+  "run": "runs/2026-09-24_sft_v2_rank16_low_lr_01",
+  "report": "reports/sft-v2-low-lr-20260924",
+  "plots": "reports/sft-v2-low-lr-progress-20260924-final",
+  "GPU": "serial",
+  "new_API_calls": 0,
+  "new_downloads": 0,
+  "final_test_challenge": "NOT_USED",
+  "archive": "Pending independent review and append to main Excel preserving all human notes; no auto-commit",
+  "maximum_new_training_updates": 3464,
+  "prelaunch_revision": {
+    "version": 2,
+    "supersedes_sha256": "a50b8574e4e4cca63802fb42e237580f25aef036f8290702a154446c0f906923",
+    "reason": "Bundled Python lacks matplotlib; verified existing .venv-eval provides it. No installation. Training/scoring protocol unchanged.",
+    "utc": "2026-09-24T06:27:37+00:00"
+  }
+}

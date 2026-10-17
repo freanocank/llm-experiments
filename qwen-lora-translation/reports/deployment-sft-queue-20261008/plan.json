@@ -1,0 +1,20 @@
+{
+  "utc": "2026-10-08T11:24:22+00:00",
+  "protocol": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/deployment_sft_20261008.json",
+    "sha256": "f49ad4f28d00a280926c2b35fe3f999cb1d102a769e6b5ffba0cbbc75c987686",
+    "bytes": 8892
+  },
+  "queue": "scripts/run_deployment_sft_queue_20261008.py",
+  "pipeline": [
+    "train_after_GPU_checks",
+    "independent_training_audit",
+    "200decode_and_score",
+    "freeze_dev_gate",
+    "300exposed_decode_and_score",
+    "500independent_audit",
+    "actual_plots_full_cases_and_Excel_append_with30diagnostic_pending"
+  ],
+  "new_API_calls": 0,
+  "no_new_downloads": true
+}

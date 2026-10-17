@@ -1,0 +1,64 @@
+{
+  "status": "PASS_SCOPED_DATA_ISOLATION_NOT_HUMAN_GOLD",
+  "utc": "2026-10-04T08:03:20+00:00",
+  "input_pool": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+    "sha256": "4957f1a525bd2afa6d230f1f63e3b583ba962dfdfc822185c818a095ca0cd3f3",
+    "bytes": 17064563
+  },
+  "original_messages": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/training/sft/train.jsonl",
+    "sha256": "26f5fcd619ac9b5a02eefac7476834b326ad4f0b3d9c4f185add4760c6d8b679",
+    "bytes": 5455397
+  },
+  "preference_data": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/preference-pairs.json",
+    "sha256": "60683ecb111af32ffa8101d9423e3d3fd8593741bc9d0101e07c53235b550a25",
+    "bytes": 378368
+  },
+  "candidate_review1": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/independent-replay-queue-20261004/selection-candidates.json",
+    "sha256": "b7a3ed30a539651de607ce48029854dfa60015848a34c2c647f8198c5a74922b",
+    "bytes": 49581
+  },
+  "quotas": {
+    "icon": 12,
+    "other_structure": 10,
+    "ordinary_long": 6,
+    "ordinary": 16
+  },
+  "group_cap": 2,
+  "groups": 37,
+  "isolation": {
+    "preference44": {
+      "id_overlap": [],
+      "group_overlap": [],
+      "normalized_source_overlap": []
+    },
+    "dev200": {
+      "id_overlap": [],
+      "group_overlap": [],
+      "normalized_source_overlap": []
+    },
+    "exposed_regression300": {
+      "id_overlap": [],
+      "group_overlap": [],
+      "normalized_source_overlap": []
+    }
+  },
+  "selection": "SHA priority within previously authorized SFT pool, assistant-visible-source exclusions; no candidate metric selection",
+  "token_counts": {
+    "replay_supervised": 1661,
+    "max_complete_sequence": 366,
+    "rows": 44,
+    "EOS_included": true
+  },
+  "targets_rewritten": false,
+  "challenge_opened": false,
+  "limitations": [
+    "Original source-export revision match remains unverified; visible mismatches excluded, not a complete provenance certification.",
+    "Source grouping is an inherited heuristic, not a proof of no semantic overlap.",
+    "Exact syntax counters and assistant reading do not certify translation quality.",
+    "Replay is disjoint from DPO pairs, not unseen by the parent SFT model; 44 examples are a pilot, not full domain coverage."
+  ]
+}

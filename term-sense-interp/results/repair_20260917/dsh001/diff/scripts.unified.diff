@@ -1,0 +1,429 @@
+diff -ru --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_big.py scripts/02_extract_big.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_big.py	2026-09-17 14:52:41
++++ scripts/02_extract_big.py	2026-09-17 15:10:07
+@@ -164,9 +164,13 @@
+         # 一次性搬运（而不是每层搬一次）
+         grabbed_cpu = {L: t.to("cpu", torch.float32) for L, t in grabbed.items()}
+         grabbed.clear()
+-        check_lens_logits(lens(grabbed_cpu[n_layers][-1], already_normed=False),
+-                          logits[readout], args.dtype)
+-        return {"grabbed": grabbed_cpu, "logits": logits, "n": n, "readout": readout}
++        # 末层重建自校验：hook 抓的是 block 输出（final norm 之前），
++        # 用 lens 重建后必须能还原模型真实 logits；误差**逐单元记录**，
++        # 不是只验第一条。误差超限会在这里抛错终止，不会写出坏产物。
++        lens_err = check_lens_logits(lens(grabbed_cpu[n_layers][-1], already_normed=False),
++                                     logits[readout], args.dtype)
++        return {"grabbed": grabbed_cpu, "logits": logits, "n": n, "readout": readout,
++                "lens_error": lens_err}
+ 
+     for i, rec in enumerate(records, 1):
+         if (rec["term"], rec["condition"]) in done:
+@@ -213,7 +217,7 @@
+             decode_top1_is_everyday=bool(cand_ok and top_id == e_id),
+             decode_top1_is_gaming=bool(cand_ok and top_id == g_id),
+             term_start=(span[0] if span else None), term_end=(span[1] if span else None),
+-            term_pos=(span[0] if span else None), readout_pos=readout,
++            lens_error=res["lens_error"], readout_pos=readout,
+             prompt_len=n, lens_probe=[],
+         ))
+ 
+@@ -231,6 +235,10 @@
+ 
+     atomic_write_jsonl(out_path, rows)
+     print(f"[{args.tag}] 写出 {out_path.relative_to(ROOT)}（{len(rows)} 条）", flush=True)
++    _errs = [r["lens_error"] for r in rows if isinstance(r.get("lens_error"), float)]
++    if _errs:
++        print(f"[{args.tag}] 末层重建自校验（逐单元）：max|Δ|={max(_errs):.6g} "
++              f"n={len(_errs)} tol={args.dtype}", flush=True)
+     finish_run(manifest, rows)
+     print(f"[{args.tag}] 完成，用时 {time.time()-t0:.0f}s", flush=True)
+     return 0
+diff -ru --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_hf.py scripts/02_extract_hf.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_hf.py	2026-09-17 14:55:02
++++ scripts/02_extract_hf.py	2026-09-17 15:11:19
+@@ -188,6 +188,11 @@
+         ids, out = forward(prompt)
+         n_tok = ids.shape[1]
+         logits = out.logits[0].float()
++        # 末层重建自校验**逐单元**记录（不是只验第一条）：hidden_states[-1] 即
++        # final norm 之后的表示，lens(already_normed=True) 必须还原真实 logits。
++        row_lens_error = check_lens_logits(
++            lens(out.hidden_states[-1][0, -1], already_normed=True),
++            logits[n_tok - 1], args.dtype)
+ 
+         # ---- 义项边际（末位：prompt 末尾下一个 token）----
+         first_lp = {}
+@@ -227,8 +232,12 @@
+         cand_ok = bool(e0 and g0 and e0[0] != g0[0])
+ 
+         # ---- 术语定位 ----
++        # span = (首 token, 末 token)。术语位读数用**末 token**（见 _terms_util 说明）；
++        # 产物只保留语义明确的 term_start / term_end 两个字段——
++        # 旧版还额外写过一个 `term_pos`，01/02 两个脚本对它的定义不一致
++        # （一处是首 token、一处是末 token），是这轮修掉的隐患。
+         span = find_term_span_hf(tok, prompt, rec["term"])
+-        term_start, term_pos = (span if span else (None, None))
++        term_start, term_end = (span if span else (None, None))
+ 
+         # ---- 主指标：末位读数（答案位）----
+         # 提示词结构 = 上下文 + 术语 + 答案引出语，末位就是"译文首字"的位置。
+@@ -238,8 +247,8 @@
+ 
+         # ---- 术语位读数（探针，保留供对比）----
+         margin_term = None
+-        if term_pos is not None and cand_ok:
+-            margin_term = (logits[term_pos, g0[0]] - logits[term_pos, e0[0]]).item()
++        if term_end is not None and cand_ok:
++            margin_term = (logits[term_end, g0[0]] - logits[term_end, e0[0]]).item()
+ 
+         # ---- 真实解码指标（读末位）----
+         top_id = int(torch.argmax(logits[readout_pos]))
+@@ -275,8 +284,8 @@
+             decode_top1=decode_top1,
+             decode_top1_is_everyday=decode_top1_is_everyday,
+             decode_top1_is_gaming=decode_top1_is_gaming,
+-            term_pos=term_pos, term_start=term_start, prompt_len=n_tok,
+-            lens_probe=[],
++            term_start=term_start, term_end=term_end, prompt_len=n_tok,
++            lens_error=row_lens_error, lens_probe=[],
+         ))
+ 
+         if i % 20 == 0 or i == len(records):
+diff -ru --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_instruct.py scripts/02_extract_instruct.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_instruct.py	2026-09-17 14:55:02
++++ scripts/02_extract_instruct.py	2026-09-17 15:12:57
+@@ -2,15 +2,19 @@
+ # -*- coding: utf-8 -*-
+ """Instruct 模型提取 —— 实验 1（交接文档《交接-新增实验》）。
+ 
+-## 设计：**唯一变量是模型**
++## 实际做法：**模型与提示词格式同时变了，只比模式**
+ 
+-prompt 文本、few-shot、六个条件**一字不改**，只是把整段 prompt 包进 chat template：
++条件内容仍然来自**冻结数据集**（`prompts.instruct_prompt_from_record` 只从
++`rec["prompt"]` 里取术语表行，取不到就报错，不拿当前 `terms.py` 猜补），
++但**提示词本身不是 base 那段补全式 prompt**，而是 chat 专用格式
++（`prompts.build_prompt_instruct` 重建）。原因见该函数的说明：
++base 的补全式 prompt 直接喂 chat 模型只有约 70% 中文率。
+ 
+-    msgs = [{"role": "user", "content": <现有的整段 prompt>}]
++    msgs = [{"role": "user", "content": <chat 版 prompt>}]
+     ids  = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True)
+ 
+-**不要**为 instruct 重新设计 prompt、不要加 system message、不要精简 few-shot——
+-保持一致才有可比性（交接文档明确要求）。
++所以：**不要把这里的产物说成"和 base 同格式"**——两者在「模型」和
++「提示词格式」上**同时**不同，绝对数字**不能相减**，只能比方向与排序。
+ 
+ ## 读数位要重新标定（交接文档的坑 1）
+ 
+@@ -26,7 +30,8 @@
+ ## 与 base 的可比性
+ 
+ **绝对数字不能与 base 相减**（模型和格式同时变了）。只比"模式"：
+-效应方向、五类排序、命中率高低。
++效应方向、五类排序、命中率高低。产物里 `prompt_style=instruct_chat_v2_frozen`
++就是用来标记这一点的。
+ 
+ 用法：
+     .venv/bin/python scripts/02_extract_instruct.py --model models/Qwen2.5-1.5B-Instruct --tag exp224-15b-instruct
+@@ -59,6 +64,21 @@
+     resolve_model_path,
+ )
+ from _terms_util import find_term_span  # noqa: E402
++
++
++def chat_prefix_len(tok, inner: str, full_ids: list[int]) -> int:
++    """chat 模板在内容**之前**插了多少 token。
++
++    术语位必须在**最终喂给模型的 chat token 序列**上定位：
++    `find_term_span` 只能吃文本，它按 chat 模板之前的内容分词，
++    偏移量比真实序列小一个前缀长度。不补这个偏移，写出的
++    term_start/term_end 就是错位的（P33 同类：读数落点错位）。
++    """
++    inner_ids = tok(inner, add_special_tokens=False)["input_ids"]
++    for start in range(len(full_ids) - len(inner_ids) + 1):
++        if full_ids[start:start + len(inner_ids)] == inner_ids:
++            return start
++    return 0
+ from _run_guard import prepare_run, finish_run
+ from prompts import instruct_prompt_from_record  # noqa: E402
+ 
+@@ -145,8 +165,11 @@
+         ids = enc.input_ids if hasattr(enc, "input_ids") else enc
+         ids_t = torch.tensor([ids], device=args.device)
+ 
+-        # 术语位置：在**原始 prompt** 里定位（chat 模板只是前后包裹，偏移固定）
+-        span = find_term_span(w, rec["chat_prompt"], rec["term"])
++        # 术语位置：先在模板前文本上定位，再补 chat 前缀偏移，
++        # 使 term_start/term_end 落在**真实输入序列**的下标上。
++        span0 = find_term_span(w, rec["chat_prompt"], rec["term"])
++        _off = chat_prefix_len(tok, rec["chat_prompt"], ids)
++        span = (span0[0] + _off, span0[1] + _off) if span0 else None
+         readout = len(ids) - 1                      # 答案位
+ 
+         with torch.no_grad():
+@@ -157,6 +180,9 @@
+         g_id, g_bad = first_token_id(tok, rec["cand_gaming"])
+         cand_ok = e_id is not None and g_id is not None and e_id != g_id
+         margin_readout = ((logits[readout, g_id] - logits[readout, e_id]).item() if cand_ok else None)
++        # 术语位读数（探针）：与 base 提取器同定义 —— 取术语**末** token 位置的 logits
++        margin_term = ((logits[span[1], g_id] - logits[span[1], e_id]).item()
++                       if (span is not None and cand_ok) else None)
+ 
+         top_id = int(torch.argmax(logits[readout]))
+         rows.append(dict(
+@@ -164,7 +190,7 @@
+             genre=rec["genre"], zh_first_char_distinct=rec["zh_first_char_distinct"],
+             cand_everyday=rec["cand_everyday"], cand_gaming=rec["cand_gaming"],
+             cand_first_token_bytebad=bool(e_bad or g_bad),
+-            margin_readout=margin_readout, margin_term=None,
++            margin_readout=margin_readout, margin_term=margin_term,
+             margin_by_layer=[], lens_layers=[],
+             decode_top1=tok.decode([top_id]),
+             decode_top1_is_everyday=bool(cand_ok and top_id == e_id),
+diff -ru --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_instruct_big.py scripts/02_extract_instruct_big.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/02_extract_instruct_big.py	2026-09-17 14:55:02
++++ scripts/02_extract_instruct_big.py	2026-09-17 15:12:57
+@@ -42,6 +42,15 @@
+     resolve_model_path,
+ )
+ from _terms_util import find_term_span  # noqa: E402
++
++
++def chat_prefix_len(tok, inner: str, full_ids: list[int]) -> int:
++    """chat 模板在内容之前插入的 token 数（术语位要补这个偏移）。"""
++    inner_ids = tok(inner, add_special_tokens=False)["input_ids"]
++    for start in range(len(full_ids) - len(inner_ids) + 1):
++        if full_ids[start:start + len(inner_ids)] == inner_ids:
++            return start
++    return 0
+ from _run_guard import prepare_run, finish_run
+ from prompts import instruct_prompt_from_record  # noqa: E402
+ from prompts import FRAME_EVERYDAY, FRAME_GAMING  # noqa: E402
+@@ -108,7 +117,9 @@
+         ids_t = torch.tensor([ids], device=args.device)
+         readout = len(ids) - 1
+ 
+-        span = find_term_span(w, prompt, rec["term"])
++        span0 = find_term_span(w, prompt, rec["term"])
++        _off = chat_prefix_len(tok, prompt, ids)
++        span = (span0[0] + _off, span0[1] + _off) if span0 else None
+         with torch.no_grad():
+             out = model(ids_t)
+         logits = out.logits[0].float().to("cpu")
+@@ -117,6 +128,8 @@
+         g_id, g_bad = first_token_id(tok, rec["cand_gaming"])
+         cand_ok = e_id is not None and g_id is not None and e_id != g_id
+         margin = ((logits[readout, g_id] - logits[readout, e_id]).item() if cand_ok else None)
++        margin_term = ((logits[span[1], g_id] - logits[span[1], e_id]).item()
++                       if (span is not None and cand_ok) else None)
+         top_id = int(torch.argmax(logits[readout]))
+ 
+         rows.append(dict(
+@@ -124,7 +137,7 @@
+             genre=rec["genre"], zh_first_char_distinct=rec["zh_first_char_distinct"],
+             cand_everyday=rec["cand_everyday"], cand_gaming=rec["cand_gaming"],
+             cand_first_token_bytebad=bool(e_bad or g_bad),
+-            margin_readout=margin, margin_term=None, margin_by_layer=[], lens_layers=[],
++            margin_readout=margin, margin_term=margin_term, margin_by_layer=[], lens_layers=[],
+             decode_top1=tok.decode([top_id]),
+             decode_top1_is_everyday=bool(cand_ok and top_id == e_id),
+             decode_top1_is_gaming=bool(cand_ok and top_id == g_id),
+diff -ru --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/04_patch_hf.py scripts/04_patch_hf.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/04_patch_hf.py	2026-09-17 14:59:54
++++ scripts/04_patch_hf.py	2026-09-17 15:09:09
+@@ -102,11 +102,10 @@
+         __file__, key_fields=("term","layer","mode"))
+     model = AutoModelForCausalLM.from_pretrained(model_path, dtype=dtype,
+         low_cpu_mem_usage=True, local_files_only=True).to(args.device).eval()
++    # 这里曾额外复制 lm_head / norm 权重到 CPU（各约 0.1–1GB），是旧版
++    # "从刚写入的 hidden 直接算 margin" 留下的；现在 margin 一律读 forward 返回的
++    # logits（见 margin_from_logits 的说明），这两份副本已无人使用，删除以免白占内存。
+ 
+-    W_U = model.lm_head.weight.detach().to("cpu", torch.float32).T
+-    nw = model.model.norm.weight.detach().to("cpu", torch.float32)
+-    eps = getattr(model.config, "rms_norm_eps", 1e-6)
+-
+     def margin_from_logits(logits_row: torch.Tensor, e_id: int, g_id: int) -> float:
+         """从**模型真实输出**的 logits 行读义项边际。
+ 
+@@ -116,9 +115,8 @@
+         return (logits_row[g_id] - logits_row[e_id]).item()
+ 
+     def capture(prompt: str, layer: int | None = None, vec=None, pos: int | None = None):
+-        """跑一次前向；layer 不为空时在该层替换 pos 位置的激活。返回该层 hidden 列表。"""
++        """跑一次前向；layer 不为空时在该层替换 pos 位置的激活。返回真实 logits 行。"""
+         enc = tok(prompt, return_tensors="pt", add_special_tokens=False)["input_ids"].to(args.device)
+-        holder = {}
+ 
+         def hook(module, inputs, output):
+             hs = output[0] if isinstance(output, tuple) else output
+diff -ru --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/16_wordlevel.py scripts/16_wordlevel.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/16_wordlevel.py	2026-09-17 14:59:54
++++ scripts/16_wordlevel.py	2026-09-17 15:10:09
+@@ -26,11 +26,18 @@
+ 2. **整词口径**：把候选串的**完整 token 序列**概率连乘（长度归一化），
+    比较 `logP(日常义) / logP(游戏义)`，谁高算谁赢。
+ 3. **贪婪生成口径（可选 `--generate`）**：真解码最多 8 个 token，
+-   看生成串是否命中候选（最接近"人读到的译文"）。
++   用 `_evaluation.classify_literal` 做**保守字面判定**（只用首行、归一化外层标点，
++   近义/改写一律进 `needs_review`）。它最接近"人读到的译文"，但仍是字面匹配，
++   不是翻译准确率；`needs_review` 需要人工语义复核。
+ 
+-这样就能回答：**"知道但没调用"的比例在整词口径下会不会变**——
+-如果会，说明之前那个 56–80% 里有一部分是**测量伪影**。
++这样就能回答的问题是：**读数口径换了以后，同一个"偏游戏义"方向的计数会不会变**——
++如果会变，说明按首 token 口径报出的比例里有一部分是**读数伪影**。
+ 
++> ⚠️ 口径与用词：本脚本只产"候选串字面命中 / 边际符号"这类**读数**，
++> **不产出"模型是否知道"的能力结论**。"知道但没调用"是超出这些证据的表述，
++> 本项目（patching 阴性）也没有建立该因果链；`--generate` 的命中率同理，
++> 是**字面匹配**，不是翻译准确率。见 `notes/16-修复与学习指南.md`。
++
+ 用法：
+     .venv/bin/python scripts/16_wordlevel.py --model models/Qwen2.5-1.5B --tag exp224 --limit 20
+     .venv/bin/python scripts/16_wordlevel.py --model models/Qwen2.5-1.5B --tag exp224 --generate
+@@ -57,6 +64,7 @@
+ sys.path.insert(0, str(ROOT / "scripts"))
+ 
+ from _readout import atomic_write_jsonl, load_done_keys, continuation_ids, first_token_id
++from _evaluation import EVALUATION_VERSION, LABELS, classify_literal  # noqa: E402
+ from _run_guard import prepare_run, finish_run  # noqa: E402
+ from _terms_util import find_term_span  # noqa: E402
+ 
+@@ -179,6 +187,8 @@
+     ap.add_argument("--trust-remote-code", action="store_true",
+                     help="InternLM 等自带建模代码的模型必须加（P34）")
+     ap.add_argument("--flush-every", type=int, default=25)
++    ap.add_argument("--out-dir", default=str(OUTDIR),
++                    help="产物目录（默认 results/analysis；烟测可指向独立子目录）")
+     args = ap.parse_args()
+ 
+     mp = resolve_model_path(args.model)
+@@ -193,10 +203,12 @@
+     if args.limit:
+         records = records[: args.limit]
+ 
+-    out_path = OUTDIR / f"wordlevel_{args.tag}.jsonl"
++    out_path = Path(args.out_dir) / f"wordlevel_{args.tag}.jsonl"
++    out_path.parent.mkdir(parents=True, exist_ok=True)
+     manifest = prepare_run(out_path, records, mp,
+         {"dtype": args.dtype, "device": args.device, "generate": args.generate,
+-         "gen_tokens": args.gen_tokens, "continuation": "prefix-stable-no-inserted-space-v2"}, __file__)
++         "gen_tokens": args.gen_tokens, "continuation": "prefix-stable-no-inserted-space-v2",
++         "evaluation": EVALUATION_VERSION}, __file__)
+     model = AutoModelForCausalLM.from_pretrained(
+         mp, dtype=dtype, low_cpu_mem_usage=True, local_files_only=True,
+         trust_remote_code=trc,
+@@ -282,6 +294,9 @@
+             res["word_raw_pick"] = "gaming" if ug > ue else "everyday"
+ 
+         # ④ 贪婪生成（最接近"人读到的译文"）
++        # 判定必须与自由生成同源：用 _evaluation.classify_literal 的保守字面匹配，
++        # 不用子串包含。子串包含会把「不是药水」「水壶」这类输出判成命中
++        # （见 tests/test_repair.py 的已知假阳性用例）。
+         if args.generate:
+             t2 = torch.tensor([ids], device=args.device)
+             with torch.no_grad():
+@@ -289,12 +304,12 @@
+                                      pad_token_id=tok.eos_token_id)
+             txt = tok.decode(gen[0][len(ids):], skip_special_tokens=True)
+             res["gen"] = txt
+-            gs = txt.strip()
+-            res["gen_hits_everyday"] = bool(gs) and (gs in rec["cand_everyday"] or rec["cand_everyday"] in gs)
+-            res["gen_hits_gaming"] = bool(gs) and (gs in rec["cand_gaming"] or rec["cand_gaming"] in gs)
+-            res["gen_pick"] = ("both" if res["gen_hits_everyday"] and res["gen_hits_gaming"]
+-                               else "gaming" if res["gen_hits_gaming"]
+-                               else "everyday" if res["gen_hits_everyday"] else "miss")
++            ev = classify_literal(txt, rec["cand_everyday"], rec["cand_gaming"])
++            res.update(ev)
++            # 与旧字段同名，语义收紧：现在只有"首行归一化后与候选完全相等"才算命中
++            res["gen_hits_everyday"] = ev["literal_label"] == "exact_everyday_candidate"
++            res["gen_hits_gaming"] = ev["literal_label"] == "exact_gaming_candidate"
++            res["gen_pick"] = ev["literal_label"]  # 不再用 everyday/gaming/miss 的旧四分类名
+ 
+         # logit lens 整词口径：各层用 lens 读出候选整串
+         lens = rec.get("lens_probe")
+@@ -339,16 +354,21 @@
+         print(f"{c:<26}{n:>5}{f1:>13.1%}{f2:>13.1%}{f3:>17.1%}")
+ 
+     if args.generate:
+-        print(f"\n贪婪生成口径（命中率）")
+-        print(f"{'条件':<26}{'n':>5}{'日常义':>9}{'游戏义':>9}{'未命中':>9}")
++        # 只用 evaluate 出来的字面标签计数。分母是该条件下的**全部**生成行，
++        # `needs_review` 单列，不与"未命中"混为一谈。
++        print(f"\n贪婪生成口径（保守字面匹配，不是翻译准确率）")
++        print(f"{'条件':<26}{'n':>5}{'日常候选':>9}{'游戏候选':>9}{'两候选相同':>11}{'待复核':>8}{'无中文':>8}")
+         for c in conds:
+             v = [r for r in by_cond[c] if "gen" in r]
+             if not v:
+                 continue
+             n = len(v)
+-            e = sum(1 for r in v if r.get("gen_pick") == "everyday")
+-            g = sum(1 for r in v if r.get("gen_pick") == "gaming")
+-            print(f"{c:<26}{n:>5}{e/n:>9.1%}{g/n:>9.1%}{1-(e+g)/n:>9.1%}")
++            cnt = {label: sum(1 for r in v if r.get("literal_label") == label) for label in LABELS}
++            print(f"{c:<26}{n:>5}{cnt['exact_everyday_candidate']/n:>9.1%}"
++                  f"{cnt['exact_gaming_candidate']/n:>9.1%}{cnt['ambiguous_candidates']/n:>11.1%}"
++                  f"{cnt['needs_review']/n:>8.1%}{cnt['no_chinese']/n:>8.1%}")
++        print("  「待复核」= 首行既不等于任一候选、也没有被判定为纯非中文；"
++              "近义译法、错误答案、半截回答都可能落在这一列，必须人工语义复核后才能下结论。")
+ 
+     # 多 token 术语的分组对比——伪影最重的那批
+     multi = [r for r in rows if r["term"] not in EXCLUDE
+diff -ru --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/17_wordlevel_summary.py scripts/17_wordlevel_summary.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/17_wordlevel_summary.py	2026-09-17 07:56:04
++++ scripts/17_wordlevel_summary.py	2026-09-17 15:09:41
+@@ -162,7 +162,29 @@
+         # ---------- 表 2：生成口径的四类判读 ----------
+         gen_rows = [r for r in rows if "gen" in r]
+         if gen_rows:
+-            print(f"\n【表 2】贪婪生成口径（只取第一行 + 前缀 + 字符重叠）n={len(gen_rows)}")
++            # 2a) 新产物（16_wordlevel.py --generate 修好后）自带 literal-v2 字段，
++            #     这是**保守字面判定**：只有首行归一化后与候选完全相等才算命中。
++            lit_rows = [r for r in gen_rows if "literal_label" in r]
++            if lit_rows:
++                print(f"\n【表 2a】literal-v2 保守字面匹配（新口径，不是翻译准确率）n={len(lit_rows)}")
++                print(f"{'条件':<22}{'n':>5}{'游戏候选':>10}{'日常候选':>10}{'两候选相同':>12}"
++                      f"{'待复核':>9}{'无中文':>8}")
++                for c in CONDS:
++                    v = [r for r in lit_rows if r["condition"] == c]
++                    if not v:
++                        continue
++                    k = len(v)
++
++                    def _cnt(label, vv=v):
++                        return sum(1 for r in vv if r.get("literal_label") == label)
++                    print(f"{LBL[c]:<22}{k:>5}{_cnt('exact_gaming_candidate')/k:>10.1%}"
++                          f"{_cnt('exact_everyday_candidate')/k:>10.1%}"
++                          f"{_cnt('ambiguous_candidates')/k:>12.1%}"
++                          f"{_cnt('needs_review')/k:>9.1%}{_cnt('no_chinese')/k:>8.1%}")
++                print("  「待复核」里的近义译法与错误答案都还没被语义判定，不能当命中率用。")
++            # 2b) 旧临时启发式（前缀 / 包含 / 字符重叠）。它**偏宽**，
++            #     是历史 kb 里那些数字的来源；新旧产物对比时不要混用。
++            print(f"\n【表 2b】旧临时启发式（偏宽，仅供历史产物对照）n={len(gen_rows)}")
+             print(f"{'条件':<22}{'n':>5}{'日常义':>9}{'游戏义':>9}{'近义(游戏)':>11}"
+                   f"{'近义(日常)':>11}{'模糊':>7}{'未命中':>8}")
+             from collections import Counter
+diff -ru --exclude=__pycache__ --exclude=.DS_Store results/repair_20260917/dsh001/scripts_before_dsh001/19_cond7_analysis.py scripts/19_cond7_analysis.py
+--- results/repair_20260917/dsh001/scripts_before_dsh001/19_cond7_analysis.py	2026-09-17 14:52:41
++++ scripts/19_cond7_analysis.py	2026-09-17 15:09:18
+@@ -6,8 +6,12 @@
+ 
+ `cond6_glossary_explain` 的解释里**两个候选串都逐字出现**
+ （`游戏术语，一人团灭的意思，与日常的「王牌」不同`），
+-所以它无法区分"模型读懂了描述后自己推出该用哪个词"与"照抄输入"。
++所以它无法区分"模型读懂了描述后自己推出该用哪个词"与"字面提示/照抄式利用输入"。
+ `cond7_glossary_clean` 用**不含任何候选串**的描述替代（有建库硬门槛保证）。
++
++> ⚠️ 两个条件**不止差"候选串在不在"**：措辞、信息量、句长同时变了。
++> 所以 `cond6 − cond7` **不能归因给单一因素**，更不是"照抄比例"。
++> 这是条件间对比，不是把效应拆成可加成分。
+ 
+ 于是可以算三件事：
+ 
+Only in scripts: 23_dsh_audit.py
+Only in scripts: 24_dsh_make_smoke_dataset.py
+Only in scripts: 25_dsh_compare_extract.py
+Only in scripts: 26_dsh_smoke_verify.py

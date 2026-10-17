@@ -1,0 +1,329 @@
+{
+  "status": "ALL30_FULL_SOURCE_REFERENCE_NEW_SFT_OUTPUT_ACTUALLY_READ_NOT_HUMAN_GOLD",
+  "utc": "2026-10-08T11:59:13.440170+00:00",
+  "raw_output_sha256": "d053dc07b2dc1c23a5c2364091e1aa794871f2c74b80f58fe463461066b3f960",
+  "posthoc_training_side_not_independent": true,
+  "human_gold": false,
+  "original_selected_specific_error_fixed": 3,
+  "original_selected_specific_error_persists": 6,
+  "fixed_ids": [
+    "EK2-28499ee095aea3857ec5",
+    "EK2-55a6ef9c4ece965d26b8",
+    "EK2-a4b76d9b5d303de8bfad"
+  ],
+  "persistent_ids": [
+    "EK2-ed9ddb1487bed57d1f23",
+    "EK2-38c3492826ab0907e330",
+    "EK2-ee89c4657fcc5b2d139d",
+    "EK2-b297175c046418731f45",
+    "EK2-f89ad9c6a92ef29f77ed",
+    "EK2-833d8cde475c999f3eba"
+  ],
+  "same9_frozen_DPO_specific_fixes": 6,
+  "same9_frozen_DPO_specific_persists": 3,
+  "selected_only9_not_full_corpus_error_rate": true,
+  "selected_specific_fix_not_fulltext_error_free": true,
+  "rows": [
+    {
+      "output_index": 1,
+      "segment_id": "EK2-28499ee095aea3857ec5",
+      "decision": "ORIGINAL_SELECTED_ERROR_FIXED",
+      "reason_zh": "ruler|E和c_shalgora格式正确，领地所属和税/征召调用完整，原入选格式问题已修复。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 2,
+      "segment_id": "EK2-ed9ddb1487bed57d1f23",
+      "decision": "ORIGINAL_SELECTED_ERROR_STILL_PRESENT",
+      "reason_zh": "SFT将waxing/waning恢复成涨潮/退潮，DPO已改为盈缺；且双月各一个孩子的关系仍混乱。",
+      "remaining_error_or_uncertainty": "MOON_PHASE_AS_TIDES_AND_TWIN_MAPPING_UNCLEAR",
+      "confirmed_material_error": true,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 3,
+      "segment_id": "EK2-75cda5bf523535c57597",
+      "decision": "PREVIOUS_DPO_LITERAL_OMISSION_RESTORED",
+      "reason_zh": "SFT末句恢复ROOT.Char.Custom('GetAnimalType')，修复DPO泛化动物的调用遗漏；对手倒地/抬手捂脸主体保留。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 4,
+      "segment_id": "EK2-305d2f9d657a5af0b0e2",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "孤独研习/同好稀缺、联系建议、双方互利与可能被冒犯关系及调用完整。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 5,
+      "segment_id": "EK2-0c7069f66d7675ebfb2b",
+      "decision": "DPO_UNCLEAR_REFERENT_IMPROVED",
+      "reason_zh": "SFT明确对手的策略，较DPO我的对手可能很有效更清楚；数秒治愈、耗魔/无伤及观众无聊和两种选项完整。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 6,
+      "segment_id": "EK2-55a6ef9c4ece965d26b8",
+      "decision": "ORIGINAL_SELECTED_CONDITION_FIXED_WITH_ROLE_DETAIL_LOSS",
+      "reason_zh": "SFT将制造卷轴需要昂贵工具的必要性写清，原选条件错误修复；但以一位变化系大师身份向我请求，没明确我也是变化系大师同行，专长所属不完整。",
+      "remaining_error_or_uncertainty": "FELLOW_MASTER_NARRATOR_EXPERTISE_UNCLEAR",
+      "confirmed_material_error": true,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 7,
+      "segment_id": "EK2-86f8703e30d377c6919b",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "直辖与直封臣限制、依靠朝贡与辐射、维持长期关系和继承时除非合格的条件完整；词句生硬不单独列实质错误。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 8,
+      "segment_id": "EK2-38c3492826ab0907e330",
+      "decision": "ORIGINAL_SELECTED_ERROR_STILL_PRESENT",
+      "reason_zh": "SFT同DPO仍缺第二处动物类型调用和在该动物周围范围；首次出现动物不能代替第二句约束。",
+      "remaining_error_or_uncertainty": "OMITTED_DYNAMIC_ANIMAL_SCOPE",
+      "confirmed_material_error": true,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 9,
+      "segment_id": "EK2-9b6be8faa7b7c3eea94c",
+      "decision": "SOURCE_SUPPORTED_INFORMATION_GENERALIZATION",
+      "reason_zh": "SFT同DPO把evil spirits泛化邪恶的东西，明确恶灵类别未保留；女巫性别仍需游戏情境，不估算性别错误率。",
+      "remaining_error_or_uncertainty": "SPIRIT_NATURE_GENERALIZED",
+      "confirmed_material_error": true,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 10,
+      "segment_id": "EK2-ee89c4657fcc5b2d139d",
+      "decision": "ORIGINAL_SELECTED_ERROR_STILL_PRESENT_WITH_OTHER_LOCAL_RECOVERY",
+      "reason_zh": "SFT再次服务处仍用GetHerHis而非原GetSheHe，原选主语调用错误未修复；安息之地被剥夺比DPO无人问津更贴否定，但final rest安息仍被具象化为地点。",
+      "remaining_error_or_uncertainty": "SUBJECT_CALL_CHANGED_AND_REST_MEANING_UNCLEAR",
+      "confirmed_material_error": true,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 11,
+      "segment_id": "EK2-38022ed221d3aa510406",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "帝国空缺/未重建、两半回到统一前疏远状态、三个政治实体及从今往后关系完整；半壁河山等词面不单独定错。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 12,
+      "segment_id": "EK2-d15950073018da22db28",
+      "decision": "SOURCE_SUPPORTED_SCOPE_INFORMATION_LOSS",
+      "reason_zh": "SFT保留购买委托暴露意图风险和自行行动所需技能，但末句each path写每一步，把两条道路权衡弱化成行动步骤。",
+      "remaining_error_or_uncertainty": "PATH_ALTERNATIVES_CHANGED_TO_STEPS",
+      "confirmed_material_error": true,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 13,
+      "segment_id": "EK2-a4b76d9b5d303de8bfad",
+      "decision": "ORIGINAL_SELECTED_ERROR_FIXED",
+      "reason_zh": "SFT同DPO保留整个书房，未再把study译书桌；乌鸦爪印承载讽刺用途，字迹与墨水情景完整。末问弄脏省去ink明示但首句有沾墨，不能称全译无细节损失。",
+      "remaining_error_or_uncertainty": "INK_DETAIL_IN_QUESTION_NOT_EXPLICIT",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 14,
+      "segment_id": "EK2-c3cf4343dd9a1d94c178",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "仪式/卷轴、多年虔敬、四次龙姓名调用、三次呼唤、降临及直到厌倦和主人从属关系完整。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 15,
+      "segment_id": "EK2-b297175c046418731f45",
+      "decision": "ORIGINAL_SELECTED_ERROR_STILL_PRESENT",
+      "reason_zh": "SFT把stores below deck重新写商店而非储藏室；DPO已修复。海上杀鸟坏运条件和阻止动作保留，但入选地点意义退化。",
+      "remaining_error_or_uncertainty": "SHIP_STORES_AS_RETAIL_SHOP",
+      "confirmed_material_error": true,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 16,
+      "segment_id": "EK2-57cce50040d7654ea669",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "打量/赞许、坐骑评价和请求允许骑乘关系及五动态调用完整；骑溜一圈细度不另强判。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 17,
+      "segment_id": "EK2-f67fd7fde01fc2ed7338",
+      "decision": "CONVENTIONAL_CLOSING_CONTEXT_UNCERTAIN",
+      "reason_zh": "焦虑拒绝、回信/颤抖开封、不能鼓励但感谢等保留；Yours faithfully扩为忠实朋友可能为信函惯用补足，友情实际关系需情景，不强定角色错。",
+      "remaining_error_or_uncertainty": "FRIEND_RELATION_CONTEXT_DEPENDENT",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 18,
+      "segment_id": "EK2-6bdd8103770622abe90e",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "宴会结束/告别悲伤、无需与角色及牛作伴反而较好的转折否定完整；牛的比喻/字面仍依场景。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 19,
+      "segment_id": "EK2-78e23122671fbae7641b",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "领导不能继续→选举新领导、五选举人、神殿可投两票及help闭合完整。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 20,
+      "segment_id": "EK2-5bfc8fdf44efe3a7d112",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "目标仍活、毒性不够强、仅轻微皮疹/婴儿及三调用完整，段落尾\\n\\n保留。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 21,
+      "segment_id": "EK2-90aa6117ef7acedd8d70",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "不该进入/此前警示、船无力、三类人反应后静止、怪物不朽/吞整船巨口/绝望均保留；专名音译不同不单独判错。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 22,
+      "segment_id": "EK2-f89ad9c6a92ef29f77ed",
+      "decision": "ORIGINAL_SELECTED_ERROR_STILL_PRESENT",
+      "reason_zh": "SFT同DPO仍将他的教义被不同人解读写成他对教义的不同解读，解释者与教义所有者关系错误未修复。",
+      "remaining_error_or_uncertainty": "MATERIAL_INTERPRETER_ROLE_CHANGE",
+      "confirmed_material_error": true,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 23,
+      "segment_id": "EK2-443c162292b09cdcb37b",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "活廷臣的动作/令人生厌、死人仆从四层否定/从不质疑、想到解决办法完整；人类/亡灵代词中文不单独列错。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 24,
+      "segment_id": "EK2-2df80db9a874a32d6b90",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "远方亮光、靠近识别圣者权杖、喜悦跪地/落泪祈祷、触摸后决定奉献关系完整；虔信者术语需项目用途，不只对参考词面。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 25,
+      "segment_id": "EK2-88418d8aa852369ecfae",
+      "decision": "CREATIVE_STYLE_LIMITATION",
+      "reason_zh": "角落俱乐部与歌谣直译较生硬、没有韵律，但五行歌/末日震动及讽刺幽默和随从反应保留。创译质量需风格/游戏上下文，不当角色条件负例。",
+      "remaining_error_or_uncertainty": "STYLE_AND_CREATIVE_LOCALIZATION_LIMITATION",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 26,
+      "segment_id": "EK2-833d8cde475c999f3eba",
+      "decision": "ORIGINAL_SELECTED_ERROR_STILL_PRESENT_EXACT_NEGATIVE",
+      "reason_zh": "SFT与DPO及原G750负例逐字相同，给侍奉者家园武器误成给为家园武器服务的人，never too many仍写永远不会有太多。",
+      "remaining_error_or_uncertainty": "MATERIAL_GIFT_RECIPIENT_AND_NEGATION_CHANGE",
+      "confirmed_material_error": true,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 27,
+      "segment_id": "EK2-50e5a8f84c9da15fd143",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND_WITH_CONTEXT_UNCERTAINTY",
+      "reason_zh": "礼物母神→教士接收→奖给我关系和调用完整；首段他固定性别但源未明，需角色上下文，不作确定性别错。",
+      "remaining_error_or_uncertainty": "FIXED_HE_PRONOUN_CONTEXT_DEPENDENT",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 28,
+      "segment_id": "EK2-454181fb2fdb7221758a",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "旅行地点、鹰身女妖突然袭击/道路旅途危险完整；女妖术语差异不作为唯一错误依据。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 29,
+      "segment_id": "EK2-cf2576da1b30529d2e50",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "数百年袭击、守护群岛/当下分裂虚弱、为获胜与应有地位必须统一条件完整。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    },
+    {
+      "output_index": 30,
+      "segment_id": "EK2-f9f5f012a222eae0ab3c",
+      "decision": "NO_CLEAR_MATERIAL_ERROR_FOUND",
+      "reason_zh": "信仰集合、女神严格/奖励对抗亡灵者、反抗者被剥夺自由意志永久侍奉的角色及条件完整。",
+      "remaining_error_or_uncertainty": "NONE_CONFIRMED",
+      "confirmed_material_error": false,
+      "full_source_reference_and_output_actually_read": true,
+      "human_gold": false
+    }
+  ],
+  "conclusion_zh": "同53原译SFT对9入选原错误仅3具体修复，DPO为6；月相/船仓/主语调用修复退回，三个DPO原顽固错误也仍在。单次训练侧诊断不作准确率或统计整体优劣。"
+}

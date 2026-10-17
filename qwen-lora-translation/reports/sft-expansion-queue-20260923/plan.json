@@ -1,0 +1,25 @@
+{
+  "utc": "2026-09-22T16:16:11+00:00",
+  "sources": {
+    "run_expanded_sft.py": "9383c8cbbaa34214639fe283a5216d3f670906d8244eb6e075ffa9cc5dcf8cc5",
+    "prepare_expanded_sft.py": "f2ab547d0f5a8abd5d6b071977dc2df68538af19d433d9d7df084dd37d32a34c",
+    "prepare_real_corpus.py": "ad4b3301bb052573d60ee861392d49f9900e5bd3d60e498d09a4fed1b2b4432b",
+    "corpus_rules.py": "2171fe84c67f5c2c7d233b71c332151d4bfef402e7d857e88d67b86f8a666a3b",
+    "sft_support.py": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843",
+    "run_ek2_sft.py": "f4113dff143b1393df63b0eaffed8ebb79809da23741d9283092c916527f0d3c",
+    "run_valid_comparison.py": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822",
+    "analyze_expanded_sft.py": "bfc79229a881d37607c99b3f4ed758b48902ba670e2e2a9d2bd74e7e1d7fc5c0",
+    "analyze_sft_ablation.py": "67d4eb0d895bff81033321d6ae873a5a5c8d7922ea9722469edaeb459ed0e107",
+    "grpo_client.py": "dc88fb14ba8747538a79346abefb21f372a0cd2858cdb1389417c4fd5cbd4826",
+    "grpo_reward_worker.py": "eea5c24cec583c67bbdfd42911d9b6f74052397d852dfd88027f4e6a196d1bc3",
+    "grpo_rewards.py": "3d74e1c83de23fe7a4040223b3a6c177979ca3a47600455a95db8b5b0163236f"
+  },
+  "arms": [
+    "expanded_fresh",
+    "expanded_continue"
+  ],
+  "purpose": "real reserve data expansion; same rank8, last16, scale20, lr5e-6",
+  "concurrency": "one expansion training process; may overlap one GRPO process after CPU QE ends",
+  "checkpoint_selection": "minimum validation loss among each 1000 steps and endpoint; earliest tie",
+  "test_generated": false
+}

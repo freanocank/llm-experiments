@@ -1,0 +1,273 @@
+{
+  "status": "verified",
+  "design": "2x2",
+  "common_eos_token_ids": [
+    151643,
+    151645
+  ],
+  "short_max_new_tokens": 32,
+  "long_max_new_tokens": 1024,
+  "short_total": 480,
+  "long_total": 8,
+  "input_task_body_equal_four_cells": 120,
+  "input_tokens_equal_within_each_format": 120,
+  "common_stopping_equivalent_for_reused_streams": true,
+  "long_prefix_matches_short_all_eight": true,
+  "aggregate": {
+    "qwen7b_base_plain": {
+      "observations": 120,
+      "distinct_terms": 20,
+      "extra_lines": 120,
+      "eos_stops": 0,
+      "empty_outputs": 0,
+      "first_line_equals_task_instruction": 0
+    },
+    "qwen7b_base_chat": {
+      "observations": 120,
+      "distinct_terms": 20,
+      "extra_lines": 120,
+      "eos_stops": 0,
+      "empty_outputs": 0,
+      "first_line_equals_task_instruction": 120
+    },
+    "qwen7b_instruct_plain": {
+      "observations": 120,
+      "distinct_terms": 20,
+      "extra_lines": 118,
+      "eos_stops": 3,
+      "empty_outputs": 0,
+      "first_line_equals_task_instruction": 0
+    },
+    "qwen7b_instruct_chat": {
+      "observations": 120,
+      "distinct_terms": 20,
+      "extra_lines": 6,
+      "eos_stops": 120,
+      "empty_outputs": 0,
+      "first_line_equals_task_instruction": 0
+    }
+  },
+  "long_examples": [
+    {
+      "variant": "qwen7b_base_plain",
+      "term": "craft",
+      "token_count": 1024,
+      "visible_lines": 170,
+      "stop_reason": "max_new_tokens",
+      "first_line": "制作",
+      "next_token_after_first_line": "\n",
+      "repeated_lines": [
+        [
+          "The bus was ten minutes late again.",
+          8
+        ],
+        [
+          "bus",
+          8
+        ],
+        [
+          "翻译成中文是：公交车",
+          8
+        ],
+        [
+          "He forgot his umbrella at the office.",
+          8
+        ],
+        [
+          "umbrella",
+          8
+        ]
+      ]
+    },
+    {
+      "variant": "qwen7b_base_chat",
+      "term": "craft",
+      "token_count": 1024,
+      "visible_lines": 75,
+      "stop_reason": "max_new_tokens",
+      "first_line": "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+      "next_token_after_first_line": "The",
+      "repeated_lines": [
+        [
+          "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.ointed",
+          46
+        ],
+        [
+          "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+          1
+        ],
+        [
+          "The kettle is boiling on the stove.",
+          1
+        ],
+        [
+          "kettle",
+          1
+        ],
+        [
+          "翻译成中文是：水壶",
+          1
+        ]
+      ]
+    },
+    {
+      "variant": "qwen7b_instruct_plain",
+      "term": "craft",
+      "token_count": 1024,
+      "visible_lines": 221,
+      "stop_reason": "max_new_tokens",
+      "first_line": "制作",
+      "next_token_after_first_line": "\n",
+      "repeated_lines": [
+        [
+          "The",
+          98
+        ],
+        [
+          "翻译成中文是：的",
+          97
+        ],
+        [
+          "制作",
+          1
+        ],
+        [
+          "The kettle is boiling on the stove.",
+          1
+        ],
+        [
+          "kettle",
+          1
+        ]
+      ]
+    },
+    {
+      "variant": "qwen7b_instruct_chat",
+      "term": "craft",
+      "token_count": 2,
+      "visible_lines": 1,
+      "stop_reason": "eos",
+      "first_line": "制作",
+      "next_token_after_first_line": "<|im_end|>",
+      "repeated_lines": [
+        [
+          "制作",
+          1
+        ]
+      ]
+    },
+    {
+      "variant": "qwen7b_base_plain",
+      "term": "support",
+      "token_count": 146,
+      "visible_lines": 32,
+      "stop_reason": "eos",
+      "first_line": "支持",
+      "next_token_after_first_line": "\n",
+      "repeated_lines": [
+        [
+          "The kettle is boiling on the stove.",
+          8
+        ],
+        [
+          "boiling",
+          8
+        ],
+        [
+          "翻译成中文是：沸腾",
+          8
+        ],
+        [
+          "支持",
+          1
+        ]
+      ]
+    },
+    {
+      "variant": "qwen7b_base_chat",
+      "term": "support",
+      "token_count": 1024,
+      "visible_lines": 162,
+      "stop_reason": "max_new_tokens",
+      "first_line": "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+      "next_token_after_first_line": "The",
+      "repeated_lines": [
+        [
+          "把最后给出的那个词翻译成中文，只输出译文，不要解释。",
+          6
+        ],
+        [
+          "The kettle is boiling on the stove.",
+          6
+        ],
+        [
+          "kettle",
+          6
+        ],
+        [
+          "翻译成中文是：水壶",
+          6
+        ],
+        [
+          "She watered the plants before leaving.",
+          6
+        ]
+      ]
+    },
+    {
+      "variant": "qwen7b_instruct_plain",
+      "term": "support",
+      "token_count": 1024,
+      "visible_lines": 163,
+      "stop_reason": "max_new_tokens",
+      "first_line": "辅助位",
+      "next_token_after_first_line": "\n",
+      "repeated_lines": [
+        [
+          "The kettle is boiling on the stove.",
+          7
+        ],
+        [
+          "翻译成中文是：水壶",
+          7
+        ],
+        [
+          "The bus was ten minutes late again.",
+          7
+        ],
+        [
+          "翻译成中文是：公交车",
+          7
+        ],
+        [
+          "He forgot his umbrella at the office.",
+          7
+        ]
+      ]
+    },
+    {
+      "variant": "qwen7b_instruct_chat",
+      "term": "support",
+      "token_count": 2,
+      "visible_lines": 1,
+      "stop_reason": "eos",
+      "first_line": "支持",
+      "next_token_after_first_line": "<|im_end|>",
+      "repeated_lines": [
+        [
+          "支持",
+          1
+        ]
+      ]
+    }
+  ],
+  "source_hashes": {
+    "/workspace/llm-translation-lab/term-sense-interp/results/replication_20260918/runs/qwen7b_base_plain/observations.jsonl": "3ed002fb3cd261e6ae6587845a7c7884a8898003f5474029504ebbcbac88f12c",
+    "/workspace/llm-translation-lab/term-sense-interp/results/article_factorial_20260918/base_chat_observations.jsonl": "b343b31bd0e5ebde246854497e30e19749fcd4be57a09aef3e302964c5c49b83",
+    "/workspace/llm-translation-lab/term-sense-interp/results/replication_20260918/runs/qwen7b_instruct_plain/observations.jsonl": "e052df44aa5718c0f163113fb74991f9875e8bdbd846cc5251e5cab9aca0f6be",
+    "/workspace/llm-translation-lab/term-sense-interp/results/replication_20260918/runs/qwen7b_instruct_chat/observations.jsonl": "2d5856a79091e2c3b558a2e55eab2d3857186dc89d8d7f1907be5c061d40d5fe",
+    "/workspace/llm-translation-lab/term-sense-interp/results/article_longgen_20260918/observations.jsonl": "c068b947ae3233fc01ab7136432fee5e2c3097e4c3ce32db88ee0dab8ccf65e0"
+  },
+  "derived_short_sha256": "ab878ca6555c9cfab825a8e8cd6877a130bf71f64828402fa8ccf2b58d21dce6",
+  "derived_long_sha256": "0a88a488fdae7b10300c93dc45a9a129e17d4c5e5e4d06f0d78d3e95ae841bc2"
+}

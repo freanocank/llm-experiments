@@ -1,0 +1,48 @@
+{
+  "utc": "2026-10-09T10:29:39.424702+00:00",
+  "ps": "  PID  PPID ELAPSED  %CPU    RSS COMMAND\n91008 54559   07:35   0.0   9488 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python scripts/run_ul_context_refresh_queue_20261009.py\n91018 91008   07:32 126.0 641568 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /workspace/llm-translation-lab/qwen-lora-translation/scripts/run_ul_context_refresh_dpo_20261009.py --arm dpo\n",
+  "state": {
+    "status": "RUNNING",
+    "pid": 91008,
+    "GPU_probes": 0,
+    "formal_updates": 0,
+    "utc": "2026-10-09T10:17:07.627276+00:00",
+    "stage": "train",
+    "started_utc": "2026-10-09T10:22:07+00:00",
+    "stage_started_utc": "2026-10-09T10:22:07+00:00",
+    "child_pid": 91018
+  },
+  "formal_updates": 18,
+  "examples_seen": 36,
+  "probes": {
+    "all-objective-probes.json": {
+      "status": "PASS",
+      "checked_files": 4
+    },
+    "all-accumulation-probes.json": {
+      "status": "PASS",
+      "checked_files": 3
+    },
+    "all-ul-probes.json": {
+      "status": "PASS",
+      "checked_files": 10
+    }
+  },
+  "technical_gate": {
+    "status": "PASS",
+    "all_adapter_and_Adam_tensors_equal": true,
+    "adapter_tensors": 496,
+    "Adam_tensors": 994,
+    "probe_save_reload_equal": true,
+    "discarded_probe_updates": 1,
+    "formal_updates_at_audit": 1,
+    "initializer_reset": true
+  },
+  "first8_parity": "INDEPENDENTLY_RECHECKED_EXACT",
+  "masked_steps_observed": [
+    9
+  ],
+  "cumulative_peak_metal_GiB": 43.95462668687105,
+  "memory": "The system has 51539607552 (3145728 pages with a page size of 16384).\nSystem-wide memory free percentage: 61%\n",
+  "new_quality_scores": 0
+}

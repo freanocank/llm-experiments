@@ -1,0 +1,14 @@
+{
+  "status": "CPU_REGISTRATION_FINALIZATION_FAILED_NO_GPU",
+  "utc": "2026-10-06T04:44:03+00:00",
+  "script": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/prepare_error_coverage_low_lr_20261006.py",
+    "sha256": "cfd5f89483bda58b702f3d202200db348b94cf8aeaa9b39d0cb0f3f3b13f1336",
+    "bytes": 12829
+  },
+  "error": "NameError: Path is not defined at freeze list creation line84",
+  "traceback": "Traceback (most recent call last):\n  File scripts/prepare_error_coverage_low_lr_20261006.py, line93, in <module>\n    main()\n  File scripts/prepare_error_coverage_low_lr_20261006.py, line84, in main\n    frozen=[...,Path(__file__),...]\nNameError: name Path is not defined. Did you mean: path?",
+  "formal_updates": 0,
+  "existing_registration_data_and_generated_code_preserved": true,
+  "repair": "Separate completion helper imports Path and freezes existing files; no dataset or parameter change."
+}

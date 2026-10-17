@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:49,  3.07it/s]Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 640.99it/s]Loading weights:  99%|█████████▊| 333/338 [00:00<00:00, 682.83it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 571.63it/s]
+Loaded pretrained model Qwen/Qwen2.5-1.5B into HookedTransformer
+[patch15b-smoke] patching 层=[0, 7, 14, 21, 27] 术语数=4
+  跳过 ace：找不到术语 token 位置
+  跳过 aggro：找不到术语 token 位置
+  跳过 backdoor：找不到术语 token 位置
+  跳过 banner：找不到术语 token 位置
+[patch15b-smoke] 写出 results/patching/patch15b-smoke.jsonl  行数=0
+
+   层           term          last          both        random         donor
+   0              -             -             -             -             -
+   7              -             -             -             -             -
+  14              -             -             -             -             -
+  21              -             -             -             -             -
+  27              -             -             -             -             -
+
+（表内为 shift_frac = 移植后相对基线的移动 / 源与基线的差距；1.0=完全翻转，0=没动）

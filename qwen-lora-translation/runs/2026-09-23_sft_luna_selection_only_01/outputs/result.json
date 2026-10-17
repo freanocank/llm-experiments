@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "arm": "luna_selection_only",
+  "rank": 8,
+  "learning_rate": 5e-06,
+  "steps": 6928,
+  "initialization": "fresh_base",
+  "dataset": "data/prepared/ek2-sft-v4-luna-selection-pilot-attempt02-20260923",
+  "supervised_tokens_seen": 193114,
+  "changed_adapter_tensors": 496,
+  "trainable_parameters": 16232448,
+  "training_token_weighted_loss": 1.1856644212733813,
+  "baseline_valid_loss": 1.6181399018404363,
+  "endpoint_valid_loss": 1.2233047264346502,
+  "selected_step": 6928,
+  "selected_valid_loss": 1.2233047264346502,
+  "selection": "minimum reference-token-weighted validation loss over predeclared checkpoints; earliest tie",
+  "selected_adapter": "adapters/2026-09-23_sft_luna_selection_only_01/step-6928",
+  "checkpoints": [
+    {
+      "step": 1000,
+      "loss": 1.3144063520672047,
+      "path": "adapters/2026-09-23_sft_luna_selection_only_01/step-1000",
+      "sha256": "536fbb01d7ad7fa2af1e9eb515c506901ab494fbf72660d849037234795c6869",
+      "optimizer_sha256": "fe5c12b9b24279cc47ace076952b583127bff32c94c3316ef3e9cf746b2a47ff"
+    },
+    {
+      "step": 2000,
+      "loss": 1.2807292375593118,
+      "path": "adapters/2026-09-23_sft_luna_selection_only_01/step-2000",
+      "sha256": "dfd52d2142cf59e8f52e5aa6acc19ee3da0021fcee64330e655bf1c5ae39d0fa",
+      "optimizer_sha256": "29de079a6719637d0d8de95570a10f9d68f002fd6bf79d12bea96c42aadf014f"
+    },
+    {
+      "step": 3000,
+      "loss": 1.2628311820929554,
+      "path": "adapters/2026-09-23_sft_luna_selection_only_01/step-3000",
+      "sha256": "098633f932af538545ba12e456c16d655c0c0a7818936a5be65b28b75e118588",
+      "optimizer_sha256": "b2a629fbdac8ccc6baffe53127d4f5bfe94420f1e4dddc6217b2450ddd8dada8"
+    },
+    {
+      "step": 4000,
+      "loss": 1.2444774294483145,
+      "path": "adapters/2026-09-23_sft_luna_selection_only_01/step-4000",
+      "sha256": "ac78ccb83d84b6f2709caafce72800b8ef156b00b7f33a83d7cfa72ed39ef780",
+      "optimizer_sha256": "1bba751cfea49f9c5e050993801e14ecdb485610b730e8ec72e65cd72089f7db"
+    },
+    {
+      "step": 5000,
+      "loss": 1.238960625412794,
+      "path": "adapters/2026-09-23_sft_luna_selection_only_01/step-5000",
+      "sha256": "1dec474ff9258692b4e54c9dcab7e33b1226616ac2c373e3cac52207bcc689ef",
+      "optimizer_sha256": "9726b846ba189ddeec6f921cd79bb5f089bff25524ad98e0c6717594a150f1e6"
+    },
+    {
+      "step": 6000,
+      "loss": 1.2297997362788142,
+      "path": "adapters/2026-09-23_sft_luna_selection_only_01/step-6000",
+      "sha256": "c1f844922aa944715b2f7765a500e87fe61af42780b9f48b33674e6b5f56e358",
+      "optimizer_sha256": "cb026b1d4c55c478b269f08835c88db5b672f828a559b8760de4110cc5d3efaa"
+    },
+    {
+      "step": 6928,
+      "loss": 1.2233047264346502,
+      "path": "adapters/2026-09-23_sft_luna_selection_only_01/step-6928",
+      "sha256": "99dc62cc7615a5d2b2a04b0adaf9eb52ac1091f24cfb89796b93c8709b1572bb",
+      "optimizer_sha256": "29bca0ed0f1019350fb7d2cc17a083dc1578c41dd537fc1ad1262284deaa6cc7"
+    }
+  ],
+  "training_update_seconds": 5496.086457592552,
+  "training_validation_wall_seconds": 5707.450402957969,
+  "peak_training_metal_gb": 19.258056724,
+  "process_max_rss_bytes": 3840770048,
+  "reload_loss_difference": 0.0,
+  "reload_greedy_equal": true,
+  "base_weight_unchanged": true,
+  "original_base_probe_tokens": [
+    96181,
+    96347,
+    3709,
+    58,
+    23141,
+    10136,
+    2162,
+    45658,
+    402,
+    1034,
+    452,
+    467,
+    8547,
+    27045,
+    60,
+    3709,
+    96220,
+    97872,
+    96606,
+    117671,
+    135400,
+    6115
+  ],
+  "translations": 200,
+  "caps": 0,
+  "empty": 0,
+  "format_risk_records": 6,
+  "COMET_BLEU": "PENDING_SEPARATE_SCORING",
+  "test_generation": "NOT_RUN",
+  "timing_scope": "May overlap another MLX job; no isolated speed or energy claim"
+}

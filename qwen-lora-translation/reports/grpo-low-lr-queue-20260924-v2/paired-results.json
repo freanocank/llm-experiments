@@ -1,0 +1,112 @@
+{
+  "utc": "2026-09-24T12:23:43+00:00",
+  "records": 200,
+  "groups": 21,
+  "aggregate_metrics": {
+    "COMET": {
+      "G_low_lr": 0.8469294147193431,
+      "G_original": 0.8488243353366852,
+      "S": 0.8456855684518814,
+      "DeepSeek_original": 0.8465676185488701
+    },
+    "BLEU": {
+      "G_low_lr": 46.51685350971875,
+      "G_original": 45.287948293491134,
+      "S": 45.528583732540355,
+      "DeepSeek_original": 46.34728957175113
+    },
+    "chrF": {
+      "G_low_lr": 55.75513715175124,
+      "G_original": 55.29709776399546,
+      "S": 55.09614590816885,
+      "DeepSeek_original": 55.410353313145556
+    }
+  },
+  "contrasts": {
+    "G_low_lr_minus_G_original": {
+      "COMET": {
+        "delta": -0.0018949206173420885,
+        "paired_group_bootstrap_95_percent": [
+          -0.0049741038162782,
+          0.0009817491421799716
+        ]
+      },
+      "BLEU": {
+        "delta": 1.2289052162276164,
+        "paired_group_bootstrap_95_percent": [
+          0.21395841302192303,
+          2.1596531156690584
+        ]
+      },
+      "chrF": {
+        "delta": 0.45803938775578246,
+        "paired_group_bootstrap_95_percent": [
+          -0.328724353939883,
+          1.2862231076016446
+        ]
+      }
+    },
+    "G_low_lr_minus_S": {
+      "COMET": {
+        "delta": 0.0012438462674617679,
+        "paired_group_bootstrap_95_percent": [
+          -0.001791562285387624,
+          0.004468431708157544
+        ]
+      },
+      "BLEU": {
+        "delta": 0.9882697771783953,
+        "paired_group_bootstrap_95_percent": [
+          -0.1540811742006557,
+          1.9263767938009493
+        ]
+      },
+      "chrF": {
+        "delta": 0.6589912435823919,
+        "paired_group_bootstrap_95_percent": [
+          -0.08571221152589618,
+          1.4467092293205908
+        ]
+      }
+    },
+    "G_low_lr_minus_DeepSeek_original": {
+      "COMET": {
+        "delta": 0.0003617961704730499,
+        "paired_group_bootstrap_95_percent": [
+          -0.006451447071336611,
+          0.007219642894733527
+        ]
+      },
+      "BLEU": {
+        "delta": 0.1695639379676166,
+        "paired_group_bootstrap_95_percent": [
+          -1.3476151483278282,
+          2.008252392829237
+        ]
+      },
+      "chrF": {
+        "delta": 0.34478383860568584,
+        "paired_group_bootstrap_95_percent": [
+          -0.8504068294102023,
+          1.4926243736413753
+        ]
+      }
+    }
+  },
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "scope": "SINGLE_SEED_REPEATED_DEVELOPMENT_NOT_FINAL_TEST",
+  "source_manifests": {
+    "reports/strong-sft-grpo-g-20260924": "adaf6c188f1f2ea81f320ab106833d617883429c4957b5859c01b80ce5409d2a",
+    "reports/strong-sft-grpo-low-lr-20260924": "7bc85175e6cc506e4bb333cb5eb60f65516f58afd1d5b7e2c01eeba87a9d2247"
+  },
+  "selection": "Each GRPO run independently follows its preregistered minimum MetricX rule",
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 42,
+    "unit": "leakage_group",
+    "multiplicity_adjustment": false
+  }
+}

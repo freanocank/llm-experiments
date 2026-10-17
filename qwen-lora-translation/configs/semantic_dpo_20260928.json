@@ -1,0 +1,191 @@
+{
+  "created_utc": "2026-09-28T10:36:03+00:00",
+  "status": "PREREGISTERED_BEFORE_NEW_UPDATES_AND_OUTPUTS",
+  "hypothesis": "Source-grounded preference pairs may improve actor/condition/meaning fidelity; same-pair positive-only SFT separates data selection from the DPO objective.",
+  "scope": "POST_TEST_EXPLORATORY_SEMANTIC_PREFERENCE_PILOT",
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "initializer_selection": "Original seed42 GRPO checkpoint750, fixed before this direction; not the best exposed-test seed or a replay endpoint.",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "dropout": 0,
+  "learning_rate": 1e-06,
+  "optimizer": "fresh Adam in both arms; betas .9/.999, epsilon1e-8, bias correction",
+  "gradient_clip": 1.0,
+  "batch_size": 1,
+  "seed": 42,
+  "steps": 54,
+  "passes": 2,
+  "checkpoints": [
+    27,
+    54
+  ],
+  "DPO_beta": 0.1,
+  "DPO_label_smoothing": 0,
+  "SFT_auxiliary_loss": 0,
+  "loss": {
+    "sft": "Mean chosen completion cross entropy, prompt masked; same EOS/newline convention as legacy SFT.",
+    "dpo": "softplus(-beta*((sum_logp_chosen-sum_logp_rejected)-(sum_ref_logp_chosen-sum_ref_logp_rejected))); fixed parent reference, no length normalization or auxiliary SFT loss."
+  },
+  "reference_cache": "Compute all27 complete chosen/rejected suffix log probabilities at immutable initializer before any optimizer update; hash and reuse constants.",
+  "technical_probe": "Initial DPO loss log2, sequence logp=-sumCE, full adapter-gradient identity at parent; reversible first update, save/reload/reset/replay equality; fresh reload200 loss.",
+  "selection": "Fixed54 endpoint in BOTH arms. Step27 teacher loss diagnostic only. Dev provisional gates locked before generating new regression; evaluate both endpoints regardless.",
+  "training_data": "27 original authorized project targets +27 existing historical model negatives. No target rewrites, synthetic sources, new API outputs or human-gold claim.",
+  "prior_exposure": "dev200 and old test300 have been seen repeatedly; test300 is regression only, challenge100 unopened.",
+  "max_training_sequence": 1024,
+  "truncation": false,
+  "max_metal_memory_GiB": 16,
+  "inference": "Same frozen source/module/key prompt; native greedy MLX_ENABLE_TF32=1, max512, no glossary or extra context.",
+  "regression_prompts": "runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+  "generation_run": "runs/2026-09-28_semantic_dpo_generation_01",
+  "evaluation": {
+    "dev_rows": 200,
+    "exposed_regression_rows": 300,
+    "quality": [
+      "full COMET",
+      "corpus BLEU zh",
+      "chrF"
+    ],
+    "primary_contrast": "dpo minus same-data sft; report paired group-bootstrap95% intervals and semantic examples, including harms.",
+    "COMET_overflow": "Retain full text, withhold affected entire-system COMET; no truncation or subset average.",
+    "dev_gate": "Full COMET, zero caps/empty/large dynamic repetitions, COMET and BLEU points >= G_parent, syntax-review candidates <= parent. Review flags are not error accuracy.",
+    "regression_reselection": false,
+    "DeepSeek": "Reuse ten frozen rounds, no API calls."
+  },
+  "limitations": [
+    "27 model-reviewed pairs, one order seed and one parent: small exploratory pilot, not stable-superiority evidence.",
+    "Original references and assistant judgments are fallible; exclusions are not a corpus error-rate estimate.",
+    "DPO reads extra negative tokens and does more compute; matched examples/order/updates/learning rate, not matched token compute.",
+    "DPO can raise preference margins while reducing both chosen and rejected likelihood; record each separately.",
+    "Original GRPO rows enter this new SFT control; comparison is new objective ablation, not a replacement for original matrix.",
+    "Training-pair fit is not unseen semantic accuracy; regression is exposed and cannot confirm final superiority."
+  ],
+  "references": [
+    {
+      "title": "Direct Preference Optimization",
+      "url": "https://arxiv.org/abs/2305.18290"
+    },
+    {
+      "title": "Original DPO loss implementation",
+      "url": "https://github.com/eric-mitchell/direct-preference-optimization/blob/main/trainers.py"
+    },
+    {
+      "title": "A Preference-driven Paradigm for Enhanced Translation with Large Language Models",
+      "url": "https://aclanthology.org/2024.naacl-long.186/",
+      "role": "motivation only; that paper uses Plackett-Luce, not this DPO algorithm"
+    },
+    {
+      "title": "Revisiting Negation in Neural Machine Translation",
+      "url": "https://aclanthology.org/2021.tacl-1.45/",
+      "role": "negation must be judged in context; keyword detection is only retrieval"
+    }
+  ],
+  "arms": {
+    "sft": {
+      "run": "runs/2026-09-28_semantic_sft_01",
+      "package": "data/prepared/ek2-semantic-preference-v1-20260928",
+      "initial_loss_reference_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "pairs": 27,
+      "passes": 2,
+      "steps": 54,
+      "chosen_tokens_per_pass": 1528,
+      "rejected_tokens_per_pass": 1516,
+      "chosen_tokens_total": 3056,
+      "rejected_tokens_total": 3032,
+      "max_complete_sequence": 326,
+      "categories": {
+        "terminology": 1,
+        "proper_name": 1,
+        "predicate_meaning": 2,
+        "terminology_omission": 1,
+        "terminology_and_coherence": 1,
+        "idiom_meaning": 1,
+        "semantic_relation": 2,
+        "semantic_roles": 4,
+        "untranslated_content": 1,
+        "proper_name_hallucination": 3,
+        "condition_causality": 1,
+        "quantified_condition": 1,
+        "roles_and_literal_integrity": 1,
+        "negation_exception": 1,
+        "semantic_omission": 3,
+        "meaning_reversal": 1,
+        "roles_omission": 1,
+        "semantic_scope": 1
+      }
+    },
+    "dpo": {
+      "run": "runs/2026-09-28_semantic_dpo_01",
+      "package": "data/prepared/ek2-semantic-preference-v1-20260928",
+      "initial_loss_reference_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "pairs": 27,
+      "passes": 2,
+      "steps": 54,
+      "chosen_tokens_per_pass": 1528,
+      "rejected_tokens_per_pass": 1516,
+      "chosen_tokens_total": 3056,
+      "rejected_tokens_total": 3032,
+      "max_complete_sequence": 326,
+      "categories": {
+        "terminology": 1,
+        "proper_name": 1,
+        "predicate_meaning": 2,
+        "terminology_omission": 1,
+        "terminology_and_coherence": 1,
+        "idiom_meaning": 1,
+        "semantic_relation": 2,
+        "semantic_roles": 4,
+        "untranslated_content": 1,
+        "proper_name_hallucination": 3,
+        "condition_causality": 1,
+        "quantified_condition": 1,
+        "roles_and_literal_integrity": 1,
+        "negation_exception": 1,
+        "semantic_omission": 3,
+        "meaning_reversal": 1,
+        "roles_omission": 1,
+        "semantic_scope": 1
+      }
+    }
+  },
+  "frozen_data": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/canonical/train_sft.jsonl",
+      "sha256": "f75e2b0459f3a73b52704f74138c05350c88e448fc31dee855a89325fa3d7af5",
+      "bytes": 71001
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "bytes": 483903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/preference-pairs.json",
+      "sha256": "79997ba6a46f4a54dd9d46fcbf268a752f04d3fdf8a6c04400118c6c02f4d269",
+      "bytes": 189299
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "bytes": 1222
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/selection.json",
+      "sha256": "a7d07dce292ba71a3db11e08ef2cedc26f8b29bcc494319783f8f4ef0d462b92",
+      "bytes": 3700
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/training/sft/train.jsonl",
+      "sha256": "5691cd9a42a1b8e2c7c1c77153187d14ee1d75fd5a75c43b9059d318c964f53a",
+      "bytes": 27557
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/training/sft/valid.jsonl",
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad",
+      "bytes": 173375
+    }
+  ]
+}

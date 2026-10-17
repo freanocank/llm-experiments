@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "score-distribution",
+      "title": "分数尾部与平均值并非同步变化",
+      "queries": [
+        {
+          "id": "development-distribution",
+          "source": {
+            "label": "G comparison.local.json",
+            "files": [
+              {
+                "label": "G comparison.local.json"
+              }
+            ],
+            "filters": [
+              "同一200条开发验证",
+              "全量逐条分数，无筛除"
+            ],
+            "metricDefinitions": [
+              {
+                "name": "描述分布",
+                "definition": "逐条COMET的分位数及固定分数区间计数。"
+              }
+            ],
+            "caveats": [
+              "0.7和0.8只是描述区间边界，不代表人工判定的及格线。",
+              "DeepSeek的逐条分布来自原固定单轮，不能与十轮平均分布混称。"
+            ],
+            "executedAt": "2026-09-24T08:25:12.312141+00:00"
+          },
+          "rows": [
+            {
+              "model": "未微调",
+              "records": 200,
+              "mean": 0.8167802879214286,
+              "median": 0.8335046768188477,
+              "p10": 0.6837111175060272,
+              "min": 0.46625852584838867,
+              "below_0_7": 24,
+              "below_0_8": 69,
+              "at_least_0_9": 29
+            },
+            {
+              "model": "初次SFT",
+              "records": 200,
+              "mean": 0.8294137664139271,
+              "median": 0.8466149270534515,
+              "p10": 0.7267895221710206,
+              "min": 0.42112454771995544,
+              "below_0_7": 14,
+              "below_0_8": 47,
+              "at_least_0_9": 29
+            },
+            {
+              "model": "较强SFT v2",
+              "records": 200,
+              "mean": 0.8456855684518814,
+              "median": 0.8564967811107635,
+              "p10": 0.7322952628135682,
+              "min": 0.46625852584838867,
+              "below_0_7": 9,
+              "below_0_8": 42,
+              "at_least_0_9": 43
+            },
+            {
+              "model": "较强SFT＋GRPO",
+              "records": 200,
+              "mean": 0.8488243353366852,
+              "median": 0.8614321351051331,
+              "p10": 0.7728934049606324,
+              "min": 0.46625852584838867,
+              "below_0_7": 12,
+              "below_0_8": 34,
+              "at_least_0_9": 42
+            },
+            {
+              "model": "DeepSeek原单轮",
+              "records": 200,
+              "mean": 0.8465676185488701,
+              "median": 0.8566097319126129,
+              "p10": 0.7387424170970917,
+              "min": 0.5506590008735657,
+              "below_0_7": 14,
+              "below_0_8": 44,
+              "at_least_0_9": 50
+            }
+          ],
+          "columns": [
+            "model",
+            "records",
+            "mean",
+            "p10",
+            "below_0_7",
+            "below_0_8"
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "200条完整分数的描述统计。",
+            "totalRows": 5
+          },
+          "methods": [
+            {
+              "language": "calculation",
+              "code": "mean = sum(scores) / 200; below_0_7 = count(score < 0.7); below_0_8 = count(score < 0.8); p10 = linear-interpolated 10th percentile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "absolute-interpretation",
+      "title": "COMET绝对值的解释范围",
+      "queries": [
+        {
+          "id": "comet-primary-docs",
+          "summary": "wmt22-comet-da输出0至1的质量估计，结合源文和参考译文；跨语料及配置的分数比较存在限制。",
+          "source": {
+            "label": "COMET官方说明与原始研究",
+            "links": [
+              {
+                "label": "COMET FAQ",
+                "url": "https://unbabel.github.io/COMET/html/faqs.html"
+              },
+              {
+                "label": "wmt22-comet-da模型卡",
+                "url": "https://huggingface.co/Unbabel/wmt22-comet-da"
+              },
+              {
+                "label": "Pitfalls and Outlooks in Using COMET",
+                "url": "https://aclanthology.org/2024.wmt-1.121/"
+              }
+            ],
+            "caveats": [
+              "本项目尚未用独立人工判定把分数校准成通过率或译后编辑成本。"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

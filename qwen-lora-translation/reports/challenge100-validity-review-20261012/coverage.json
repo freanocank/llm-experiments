@@ -1,0 +1,560 @@
+{
+  "version": 1,
+  "artifact": {
+    "identity": "challenge100-validity-review-20261012",
+    "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+    "view": "Frozen challenge100 arithmetic plus complete Seed44/DS01 unblinded reading and seven all10 cases"
+  },
+  "categories": [
+    {
+      "id": "usefulness",
+      "label": "Report usefulness and completeness",
+      "applicable": true,
+      "assessment": "已覆盖计算准确性、语义可靠性和代表性三个问题；独立人工盲评及完整1000译文语义检查未完成。"
+    },
+    {
+      "id": "clarity",
+      "label": "Analytical clarity",
+      "applicable": true,
+      "assessment": "明确分开DS01个案、十轮均值、指标胜负与人工准确率。"
+    },
+    {
+      "id": "visual",
+      "label": "Visual and interaction consistency",
+      "applicable": false,
+      "assessment": "纯文本复核报告，没有新UI或交互图表。",
+      "reason": "纯文本复核报告，没有新UI或交互图表。"
+    },
+    {
+      "id": "authority",
+      "label": "Source authority and confidence",
+      "applicable": true,
+      "assessment": "三类来源中原项目参考有明确阈值不一致及遗漏；版本与人工金标未确认。"
+    },
+    {
+      "id": "values",
+      "label": "SQL/value accuracy",
+      "applicable": true,
+      "assessment": "三项指标共39汇总从原始译文及逐条分数重算一致；未重新跑神经评分。"
+    },
+    {
+      "id": "agreement",
+      "label": "Within-chart agreement",
+      "applicable": false,
+      "assessment": "没有新图表，本轮范围是逐条文本及数值汇总。",
+      "reason": "没有新图表，本轮范围是逐条文本及数值汇总。"
+    },
+    {
+      "id": "details",
+      "label": "Complete source details",
+      "applicable": true,
+      "assessment": "原样来源与审计路径可读；原文历史版本仍未知。"
+    },
+    {
+      "id": "cross",
+      "label": "Cross-artifact consistency",
+      "applicable": true,
+      "assessment": "本次挑战指标与原始分数一致，普通300相反方向如实并列。"
+    },
+    {
+      "id": "quality",
+      "label": "Data-quality controls",
+      "applicable": true,
+      "assessment": "身份/全文容量/抽样规则有核查；参考不是无误金标，不能算质量百分比。"
+    },
+    {
+      "id": "conclusions",
+      "label": "Conclusion support",
+      "applicable": true,
+      "assessment": "限定挑战自动指标领先有证据；独立人工质量及多种子/跨项目稳定优势仍未验证。"
+    }
+  ],
+  "units": [
+    {
+      "id": "COMET",
+      "label": "COMET 13-system aggregates",
+      "kind": "component",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "values": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "BLEU",
+      "label": "BLEU 13-system aggregates",
+      "kind": "component",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "values": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "chrF",
+      "label": "chrF 13-system aggregates",
+      "kind": "component",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "values": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "source",
+      "label": "Frozen English source",
+      "kind": "component",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "authority": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        },
+        "details": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "reference",
+      "label": "Original project references",
+      "kind": "component",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "authority": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "failed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/逐条译文复核.json#031",
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/逐条译文复核.json#067"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            },
+            {
+              "id": "independent-human-validation",
+              "state": "unverified",
+              "evidence": []
+            }
+          ],
+          "findings": [
+            {
+              "id": "reference-current-source-mismatch",
+              "status": "open",
+              "checkIds": [
+                "observed"
+              ]
+            }
+          ]
+        },
+        "details": {
+          "checks": [
+            {
+              "id": "current-snapshot-provenance",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/逐条译文复核.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            },
+            {
+              "id": "historical-source-version",
+              "state": "unverified",
+              "evidence": []
+            }
+          ],
+          "findings": []
+        },
+        "quality": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "failed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/逐条译文复核.json#031",
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/逐条译文复核.json#067"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            },
+            {
+              "id": "independent-human-validation",
+              "state": "unverified",
+              "evidence": []
+            }
+          ],
+          "findings": [
+            {
+              "id": "reference-current-source-mismatch",
+              "status": "open",
+              "checkIds": [
+                "observed"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "outputs",
+      "label": "Raw complete translations and score links",
+      "kind": "component",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "authority": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        },
+        "details": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "identity",
+      "label": "ID/group/normalized-source isolation",
+      "kind": "control",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "quality": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "capacity",
+      "label": "No empty or capped outputs; full scores",
+      "kind": "control",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "quality": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "sampling",
+      "label": "Deliberate complexity-rich sampling rule",
+      "kind": "control",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "quality": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "recalculation",
+      "label": "Original scores versus recalculation",
+      "kind": "comparison",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "cross": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "populations",
+      "label": "Challenge100 versus prior test300",
+      "kind": "comparison",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "cross": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json",
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/independent-test300-20260927/summary.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "arithmetic",
+      "label": "数值是否准确",
+      "kind": "question",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/结果可靠性复核.md",
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/逐条译文复核.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        },
+        "clarity": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/结果可靠性复核.md",
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/逐条译文复核.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "semantic",
+      "label": "语义判断是否可靠",
+      "kind": "question",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/结果可靠性复核.md",
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/逐条译文复核.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        },
+        "clarity": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/结果可靠性复核.md",
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/逐条译文复核.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "representation",
+      "label": "样本是否有代表性",
+      "kind": "question",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "usefulness": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/结果可靠性复核.md",
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/逐条译文复核.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        },
+        "clarity": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/结果可靠性复核.md",
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/逐条译文复核.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "conditional-lead",
+      "label": "Fixed challenge metric lead",
+      "kind": "claim",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "conclusions": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "passed",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ],
+              "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525"
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "blind-quality",
+      "label": "Independent human quality superiority",
+      "kind": "claim",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "conclusions": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "unverified",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ]
+            }
+          ],
+          "findings": []
+        }
+      }
+    },
+    {
+      "id": "stable-general",
+      "label": "Multi-seed or cross-project stable superiority",
+      "kind": "claim",
+      "revision": "f490acb1df5bb19d682167db78307476c2ccf43b9c3a00a011a2476409cee525",
+      "categories": {
+        "conclusions": {
+          "checks": [
+            {
+              "id": "observed",
+              "state": "unverified",
+              "evidence": [
+                "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-validity-review-20261012/quantitative-audit.json"
+              ]
+            }
+          ],
+          "findings": []
+        }
+      }
+    }
+  ]
+}

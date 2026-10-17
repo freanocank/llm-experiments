@@ -1,0 +1,90 @@
+{
+  "status": "FROZEN_BEFORE_NEW_REGRESSION_OUTPUTS",
+  "utc": "2026-09-28T03:54:48+00:00",
+  "protocol": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/replay_dose_20260928_v2.json",
+    "sha256": "12be958698c70446e60579ea9d2951210d2f15bf7403182a2e83d9cc313881f7",
+    "bytes": 5604
+  },
+  "eligibility": {
+    "random_matched_064": {
+      "gates": {
+        "full_COMET": true,
+        "no_caps": true,
+        "no_empty": true,
+        "no_large_dynamic_repetition": true,
+        "COMET_point_not_below_parent": true,
+        "BLEU_point_not_below_parent": true,
+        "raw_syntax_review_count_not_above_parent": true
+      },
+      "eligible": true
+    },
+    "random_matched_128": {
+      "gates": {
+        "full_COMET": true,
+        "no_caps": true,
+        "no_empty": true,
+        "no_large_dynamic_repetition": true,
+        "COMET_point_not_below_parent": false,
+        "BLEU_point_not_below_parent": false,
+        "raw_syntax_review_count_not_above_parent": true
+      },
+      "eligible": false
+    },
+    "targeted_064": {
+      "gates": {
+        "full_COMET": true,
+        "no_caps": true,
+        "no_empty": true,
+        "no_large_dynamic_repetition": true,
+        "COMET_point_not_below_parent": false,
+        "BLEU_point_not_below_parent": false,
+        "raw_syntax_review_count_not_above_parent": true
+      },
+      "eligible": false
+    },
+    "targeted_128": {
+      "gates": {
+        "full_COMET": true,
+        "no_caps": true,
+        "no_empty": true,
+        "no_large_dynamic_repetition": true,
+        "COMET_point_not_below_parent": true,
+        "BLEU_point_not_below_parent": false,
+        "raw_syntax_review_count_not_above_parent": true
+      },
+      "eligible": false
+    },
+    "random_matched_256": {
+      "gates": {
+        "full_COMET": true,
+        "no_caps": true,
+        "no_empty": true,
+        "no_large_dynamic_repetition": true,
+        "COMET_point_not_below_parent": false,
+        "BLEU_point_not_below_parent": false,
+        "raw_syntax_review_count_not_above_parent": true
+      },
+      "eligible": false
+    },
+    "targeted_256": {
+      "gates": {
+        "full_COMET": true,
+        "no_caps": true,
+        "no_empty": true,
+        "no_large_dynamic_repetition": true,
+        "COMET_point_not_below_parent": false,
+        "BLEU_point_not_below_parent": false,
+        "raw_syntax_review_count_not_above_parent": true
+      },
+      "eligible": false
+    }
+  },
+  "provisional_candidate": "random_matched_064",
+  "eligible_order": [
+    "random_matched_064"
+  ],
+  "decision": "PROVISIONAL_REVIEW_CANDIDATE",
+  "interpretation": "point-value exploration, not statistical noninferiority or human quality certification",
+  "regression_policy": "evaluate all four new endpoints, do not reselect using regression scores"
+}

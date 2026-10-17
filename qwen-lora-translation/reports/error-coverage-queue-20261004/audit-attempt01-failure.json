@@ -1,0 +1,20 @@
+{
+  "utc": "2026-10-06T04:22:10+00:00",
+  "status": "FAIL_CHECKER_SCHEMA_ASSUMPTION",
+  "failure": "AssertionError: ('EK2-e1e1f494a35d02c88e86', 'coverage_origin')",
+  "sources": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/audit_error_coverage_training_20261004.py",
+      "sha256": "403cece1348107e658f19e9c161ad786cd87b6d201679a92ee22824dbd74a696",
+      "bytes": 6145
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/verify_error_coverage_20261004.py",
+      "sha256": "85733ac184e05f85a5e8ee3a51dc9ce6260afe366e6f628f9178a63d5aa5ad58",
+      "bytes": 8364
+    }
+  ],
+  "cause": "Checker compared old provenance grouping with intentionally remapped legacy44 display bucket. All44 have only this metadata difference, exact original/source/target/tokens/ID/group and other fields unchanged. Old origins now explicitly retained in crosswalk.",
+  "training_or_scoring_changed": false,
+  "scientific_tolerances_changed": false
+}

@@ -1,0 +1,95 @@
+{
+  "status": "CPU_SCALAR_AND_TOY_CHECK_PASS",
+  "scope": "OBSERVED_CURRENT_LOGS_PLUS_DERIVED_SCALAR_ANALYSIS_NOT_A_NEW_TRAINING_RESULT",
+  "utc": "2026-10-03T14:26:59+00:00",
+  "source": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-03_coverage_dpo_02/logs/train_steps.jsonl",
+    "sha256": "26a4813b481d5c0b31356c867252863d66afcd9250fc048a30d445584d73077b",
+    "bytes": 45989
+  },
+  "script": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/analyze_dpo_clipping_v2_20261003.py",
+    "sha256": "0d4bede8ec377d60cf0638730459977261e2d224c4361678c9b17902f9c3f60c",
+    "bytes": 4131
+  },
+  "observed_steps": 88,
+  "observed_clip_active_steps": 88,
+  "observed_norm_range": [
+    25.90854263305664,
+    196.50120544433594
+  ],
+  "installed_MLX_clip_formula": "g * min(max_norm / (total_norm + 1e-6), 1)",
+  "DPO_single_pair_gradient": "-beta * sigmoid(-beta*delta) * gradient(logp_chosen - logp_rejected)",
+  "hypothetical_same_policy_rescalings": [
+    {
+      "beta": 0.05,
+      "same_observed_policy_points_only": true,
+      "predicted_norm_min": 20.212928764783896,
+      "predicted_norm_max": 102.19090424631942,
+      "predicted_clip_active_steps": 88,
+      "maximum_relative_clipped_gradient_scale_change": 2.1809265393635258e-08,
+      "alternative_beta_actual_GPU_forward_or_training": "NOT_RUN"
+    },
+    {
+      "beta": 0.1,
+      "same_observed_policy_points_only": true,
+      "predicted_norm_min": 25.90854263305664,
+      "predicted_norm_max": 196.50120544433594,
+      "predicted_clip_active_steps": 88,
+      "maximum_relative_clipped_gradient_scale_change": 0.0,
+      "alternative_beta_actual_GPU_forward_or_training": "NOT_RUN"
+    },
+    {
+      "beta": 0.2,
+      "same_observed_policy_points_only": true,
+      "predicted_norm_min": 4.042921960989437,
+      "predicted_norm_max": 380.095431939915,
+      "predicted_clip_active_steps": 88,
+      "maximum_relative_clipped_gradient_scale_change": 2.0905969055906581e-07,
+      "alternative_beta_actual_GPU_forward_or_training": "NOT_RUN"
+    }
+  ],
+  "toy_not_model_gradients": [
+    {
+      "beta": 0.05,
+      "average_individually_clipped": [
+        -0.49999982211998495,
+        -0.49999977159756265
+      ],
+      "clip_after_raw_gradient_average": [
+        -0.7889604757861838,
+        -0.6144430363546681
+      ]
+    },
+    {
+      "beta": 0.1,
+      "average_individually_clipped": [
+        -0.4999999196734799,
+        -0.4999998675639715
+      ],
+      "clip_after_raw_gradient_average": [
+        -0.8550194015067041,
+        -0.5185954816629621
+      ]
+    },
+    {
+      "beta": 0.2,
+      "average_individually_clipped": [
+        -0.4999999658030163,
+        -0.49999990704297154
+      ],
+      "clip_after_raw_gradient_average": [
+        -0.9385077793127329,
+        -0.34525771738861954
+      ]
+    }
+  ],
+  "toy_finite_difference_max_error": 5.990852258719315e-11,
+  "interpretation": "At batch1 and active global clipping, a positive whole-gradient scalar is nearly normalized away. This is not evidence that clipping caused the quality gap, nor that accumulation will improve translation.",
+  "next_GPU_accumulation_probe": "NOT_RUN",
+  "new_formal_training_updates": 0,
+  "sources": [
+    "https://arxiv.org/abs/2305.18290",
+    "https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.optimizers.clip_grad_norm.html"
+  ]
+}

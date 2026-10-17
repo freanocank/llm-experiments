@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "utc": "2026-09-27T10:40:54.555854+00:00",
+  "independent_records": 300,
+  "groups": 23,
+  "full_text_scores": 3600,
+  "score_records_with_explicit_nulls": 4200,
+  "withheld_systems": [
+    "G_seed42",
+    "G_seed43"
+  ],
+  "primary_endpoint": "NOT_COMPUTABLE",
+  "local_outputs": 1200,
+  "API_successes": 3000,
+  "API_attempts": 3000,
+  "API_conservative_reserved_usd": 2.6680859999999997,
+  "all_public_corpus_metrics_recomputed": {
+    "SFT_S": {
+      "COMET": 0.8337258024017016,
+      "BLEU": 46.6864015099282,
+      "chrF": 57.72989437583066
+    },
+    "G_seed42": {
+      "COMET": null,
+      "BLEU": 46.707558979564475,
+      "chrF": 57.530950919459414
+    },
+    "G_seed43": {
+      "COMET": null,
+      "BLEU": 46.34189737327963,
+      "chrF": 57.10858539088717
+    },
+    "G_seed44": {
+      "COMET": 0.8334621305267016,
+      "BLEU": 47.021898342983874,
+      "chrF": 58.00070214113693
+    },
+    "DS_01": {
+      "COMET": 0.8473894561330477,
+      "BLEU": 49.206582766930765,
+      "chrF": 59.59374593471678
+    },
+    "DS_02": {
+      "COMET": 0.8439056578278542,
+      "BLEU": 48.79932511508976,
+      "chrF": 59.10293042188092
+    },
+    "DS_03": {
+      "COMET": 0.8464935464660327,
+      "BLEU": 49.157716218225836,
+      "chrF": 59.49152355042836
+    },
+    "DS_04": {
+      "COMET": 0.8465028554201126,
+      "BLEU": 48.56749034030413,
+      "chrF": 59.06728544313431
+    },
+    "DS_05": {
+      "COMET": 0.8461734002828598,
+      "BLEU": 48.76633580826453,
+      "chrF": 59.00974175526964
+    },
+    "DS_06": {
+      "COMET": 0.8456588593125344,
+      "BLEU": 48.7468537417417,
+      "chrF": 59.04148195767146
+    },
+    "DS_07": {
+      "COMET": 0.8457952822248141,
+      "BLEU": 48.72884063128114,
+      "chrF": 59.215307946275345
+    },
+    "DS_08": {
+      "COMET": 0.8459048941731453,
+      "BLEU": 49.136788419756805,
+      "chrF": 59.51154265263335
+    },
+    "DS_09": {
+      "COMET": 0.8457455339034399,
+      "BLEU": 48.67489154176549,
+      "chrF": 59.27877123096994
+    },
+    "DS_10": {
+      "COMET": 0.845544170041879,
+      "BLEU": 48.76277706635624,
+      "chrF": 59.34312961663951
+    }
+  },
+  "bootstrap_public_API_spotcheck_iterations": [
+    1,
+    137,
+    511,
+    1023,
+    1555,
+    1998
+  ],
+  "bootstrap_interval_2000_draws_recomputed": true,
+  "frozen_sources_pass": true,
+  "leakage_pass": true,
+  "no_output_exclusions": true,
+  "no_partial_system_COMET_mean": true,
+  "no_truncation_in_scoring": true,
+  "blind_sample_rows": 60,
+  "human_review": "NOT_RUN",
+  "challenge": "NOT_OPENED",
+  "provider_models": [
+    "deepseek-flash"
+  ],
+  "provider_model_identifier_consistent": true,
+  "limitations": [
+    "Model pretraining exposure unknown",
+    "Only23 held-out source groups",
+    "Three GRPO branches share one SFT",
+    "API alias and fingerprints recorded; exact backend weights not independently identifiable"
+  ],
+  "files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/independent-test300-20260927/summary.json",
+      "bytes": 15375,
+      "sha256": "73c4d56edf4de64b219d424f9b2788f7f4ee1120317c51cde1b231b18118948f"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/independent-test300-20260927/comparison.local.json",
+      "bytes": 1200967,
+      "sha256": "6fbe6a97cdadf69b35384bb961936b091ef71cef0b40ddcae9d420949b4fd723"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/independent_test300_20260927.json",
+      "bytes": 11653,
+      "sha256": "d93d2381fabf962bdbad4b4ef83902d556bd3beb5670d0b887671fb77cba3750"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/verify_independent_test300_20260927.py",
+      "bytes": 11175,
+      "sha256": "4f945d800fffc581aa4ab3ea42e426aeb23af56f38bf9ccc46f92d506b781cb1"
+    }
+  ]
+}

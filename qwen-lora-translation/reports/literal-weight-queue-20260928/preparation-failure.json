@@ -1,0 +1,12 @@
+{
+  "status": "PREPARATION_FAILED_BEFORE_ANY_MODEL_UPDATE",
+  "utc": "2026-09-28T09:10:32.645176+00:00",
+  "error": "Target text offset does not match training template",
+  "cause": "Two original targets have trailing spaces that the original chat template strips. Canonical references and serialized tokens were never changed.",
+  "ids": [
+    "EK2-a69047465801f70159d6",
+    "EK2-f6d20a71acc2946f458b"
+  ],
+  "repair": "v2 accounts for only verified template whitespace trim; checks exact serialized IDs and all span offsets",
+  "formal_updates": 0
+}

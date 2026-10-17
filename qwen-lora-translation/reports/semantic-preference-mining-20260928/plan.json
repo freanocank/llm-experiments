@@ -1,0 +1,28 @@
+{
+  "utc": "2026-09-28T10:19:16+00:00",
+  "stage": "REGISTERED_BEFORE_CANDIDATE_REVIEW",
+  "source_scope": "original training-only GRPO1003 and seed42 historical rollouts",
+  "selection": "Each source at most one candidate: highest cached MetricX raw value among full EOS nonempty outputs, not a truth label. Source length6-90 visible words. First32 per ordered cue stratum, descending cached MetricX raw then ID; deduplicate IDs. Fill remaining slots from next qualified candidates to96.",
+  "review": "Accept only when original project translation is supported by source and historical candidate has a specific substantial semantic/terminology/structural defect. Reject stylistic-only preference, uncertain game context, faulty reference, incomplete output. Keep all original texts and reasons. Assistant labels are not human gold.",
+  "sample_rule": "Use all accepted pairs up to64 in fixed hash order; require at least24 pairs or stop preference training to improve evidence. One pair per source; no target rewrite.",
+  "possible_trial": "Same accepted project targets, initializer and training order: positive-only SFT versus standard DPO(beta0.1), fresh Adam LR1e-6, two passes. Only objective differs; DPO necessarily sees rejected completions and extra tokens. Freeze training protocol after review before updates.",
+  "heldout": "No dev/regression/challenge answers used in mining; selected IDs/groups/source fingerprints must be checked after selection. Challenge contents stay sealed.",
+  "new_API_calls": 0,
+  "new_model_generation": 0,
+  "new_model_downloads": 0,
+  "automatic_monitoring": false,
+  "research": [
+    {
+      "url": "https://arxiv.org/abs/2305.18290",
+      "use": "standard binary DPO loss; not full paper replication"
+    },
+    {
+      "url": "https://aclanthology.org/2024.naacl-long.186/",
+      "use": "motivation for translation preference learning and accurate preference labels, not its Plackett-Luce implementation"
+    },
+    {
+      "url": "https://aclanthology.org/2021.tacl-1.45/",
+      "use": "negation cue is candidate retrieval, never a literal marker correctness rule"
+    }
+  ]
+}

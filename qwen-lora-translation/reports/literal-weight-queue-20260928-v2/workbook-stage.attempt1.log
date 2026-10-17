@@ -1,0 +1,12 @@
+file:///workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook.mjs:74
+ ss.getRange(`A${start+1}:H${start+6}`).values=systems.map((k,i)=>[labels[i],...['COMET','BLEU','chrF'].map(m=>d.metrics[m][k]),...['caps','empty','syntax_review_candidates','large_dynamic_repetition'].map(m=>d.diagnostics[k][m])]);
+                                                                                                                                                                                                                                 ^
+
+TypeError: Cannot read properties of undefined (reading 'caps')
+    at file:///workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook.mjs:74:226
+    at Array.map (<anonymous>)
+    at file:///workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook.mjs:74:203
+    at Array.map (<anonymous>)
+    at file:///workspace/llm-translation-lab/qwen-lora-translation/reports/literal-weight-queue-20260928-v2/workbook.mjs:74:56
+
+Node.js v24.19.0

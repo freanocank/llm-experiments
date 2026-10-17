@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "utc": "2026-09-29T04:53:12+00:00",
+  "training": [
+    {
+      "alpha": 0.0,
+      "arm": "dpo_control",
+      "steps": 54,
+      "chosen_tokens": 3056,
+      "optimized_rejected_tokens": 3032,
+      "run_manifest": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-29_dpo_control_replay_01/run-manifest.json",
+        "sha256": "9c589ebf95936e8208f01a803c34524c8d72ee3940d84878d3f0e94cf309e093",
+        "bytes": 8180
+      }
+    },
+    {
+      "alpha": 1.0,
+      "arm": "anchored",
+      "steps": 54,
+      "chosen_tokens": 3056,
+      "optimized_rejected_tokens": 3032,
+      "run_manifest": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-29_dpo_retention_02/run-manifest.json",
+        "sha256": "805e381d9c6d1aef033a958c24ce04e2e988bb963bcd7df8cf9b7f5e2c4aaf92",
+        "bytes": 7520
+      }
+    }
+  ],
+  "checks": [
+    {
+      "split": "dev200",
+      "records": 200,
+      "systems": 17,
+      "full_metrics_and_all_pairwise_intervals_recomputed": true
+    },
+    {
+      "split": "regression300",
+      "records": 300,
+      "systems": 17,
+      "full_metrics_and_all_pairwise_intervals_recomputed": true
+    }
+  ],
+  "new_raw_output_links_verified": 500,
+  "all_cached_results_unchanged": true,
+  "DPO_control54_replay_and_Adam_exact": true,
+  "dev_selection_independently_recomputed_before_regression": true,
+  "summary": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/dpo-retention-20260929-v2/summary.json",
+    "sha256": "c02deb701be38fc83ecc27e79e233f3a5b38a566792d1f1bc4d3b0081bd9529d",
+    "bytes": 31246
+  }
+}

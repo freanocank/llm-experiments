@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "report": "reports/validation-2026-09-22-v2",
+  "all_rows": 200,
+  "prespecified_random_rows": 100,
+  "browser_checks": [
+    "all 200 rows rendered",
+    "random-only checkbox shows 100/200",
+    "exact key search shows expected 1/200 with reference and A/B/E",
+    "clear search restores 200/200",
+    "ascending COMET delta shows ek_major_decisions.0010.desc first"
+  ],
+  "visual_checks": [
+    "metric scores labels and axes",
+    "paired intervals and zero line",
+    "narrow browser summary table",
+    "selected case layout"
+  ],
+  "notes": [
+    "v1/v2 metrics and intervals checked exactly equal",
+    "private file names in public readmes are plain paths because those files are intentionally excluded from Git",
+    "UI verification does not certify translation quality"
+  ]
+}

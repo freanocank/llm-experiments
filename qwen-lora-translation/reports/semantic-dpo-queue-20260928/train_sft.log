@@ -1,0 +1,9 @@
+{"utc": "2026-09-28T10:42:51+00:00", "pid": 60456, "phase": "initializer_verified", "arm": "sft", "valid_loss": 1.2347110283049827, "pairs": 27, "steps": 54, "native_generation_exact": true}
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_semantic_dpo_20260928.py", line 215, in <module>
+    try:main(args.arm)
+        ~~~~^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_semantic_dpo_20260928.py", line 110, in main
+    assert math.isfinite(norm) and norm > 0 and max(diffs.values()) <= 1e-5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

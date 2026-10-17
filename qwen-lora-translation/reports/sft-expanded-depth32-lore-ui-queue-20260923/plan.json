@@ -1,0 +1,24 @@
+{
+  "utc": "2026-09-23T03:18:36.842765+00:00",
+  "purpose": "Previously frozen single data expansion after rank16 missed DeepSeek on COMET and BLEU",
+  "control_run": "runs/2026-09-23_sft_expanded_depth32_02",
+  "rank16_run": "runs/2026-09-23_sft_expanded_depth32_rank16_02",
+  "single_changed_training_variable": "train data v1 6463 to v2 6928 screened real pairs",
+  "command": [
+    "/home/researcher/venvs/mlx-vlm/bin/python",
+    "-u",
+    "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_expanded_sft_depth32_v2.py",
+    "--protocol",
+    "/workspace/llm-translation-lab/qwen-lora-translation/configs/sft_expanded_depth32_lore_ui_20260923.json",
+    "--arm",
+    "expanded_depth32_lore_ui",
+    "--run-dir",
+    "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_lore_ui_01"
+  ],
+  "input_sha256": {
+    "configs/sft_expanded_depth32_lore_ui_20260923.json": "781d3fe16b14b9162df31dd6085cc1b8b5922d030b600a48d5c845cfb92be1e9",
+    "data/prepared/ek2-expanded-sft-v2-lore-ui/manifest.json": "c176d0593a9fa032ffc68b5cd5fc3aa0570b7082c064eb69f11ceb585147a2c7",
+    "scripts/run_expanded_sft_depth32_v2.py": "c078192fdc70af6949161c424c2cf9de8e4bd4fbc5273b79f759fe26bc8904a1"
+  },
+  "test_challenge": "NOT_USED"
+}

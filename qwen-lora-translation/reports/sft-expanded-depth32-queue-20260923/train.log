@@ -1,0 +1,18 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"utc": "2026-09-22T23:34:52+00:00", "phase": "inputs_verified", "arm": "expanded_depth32", "rank": 8, "learning_rate": 5e-06, "pid": 70828, "concurrent_execution_allowed": true, "swap": "vm.swapusage: total = 31744.00M  used = 30382.69M  free = 1361.31M  (encrypted)"}
+{"utc": "2026-09-22T23:35:35+00:00", "phase": "baseline_verified", "loss": 1.6181399018404363, "trainable_parameters": 16232448}
+{"utc": "2026-09-22T23:35:35+00:00", "phase": "failed", "error": "ValueError", "message": "[Primitive::vjp] Not implemented for CustomKernel."}
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_expanded_sft_depth32.py", line 277, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_expanded_sft_depth32.py", line 268, in main
+    run(args, rec)
+    ~~~^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_expanded_sft_depth32.py", line 173, in run
+    loss, grads = vg(model, x, row['prefix'])
+                  ~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: [Primitive::vjp] Not implemented for CustomKernel.

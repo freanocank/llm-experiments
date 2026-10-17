@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-09-18T12:42:24.188899+00:00",
+  "method": "Agent read all 242 anonymized first-line cases grouped by term and sentence; known experiment context and earlier outputs prevent independent or blind status. Identical term-answer decisions were serialized after case inspection, with each case preserving its own ID.",
+  "scope": "840 game observations and patches deduplicated into 242 cases; no daily-sentence semantic labels",
+  "labels_sha256": "7c1f344536f19794dd81db6c4ff6307609eb8e2e972796ee637e6448a2b67100",
+  "rubric_sha256": "b69db68cb00d3b464e5137ccb56a01b19a8c2fa09e28129bc1a6a9598bfeeff9",
+  "uncertainty_policy": "Keep unresolved borrowed words, generic or underspecified phrases, and project-dependent ward terminology uncertain. No uncertain case is silently dropped or counted correct.",
+  "rubric_mismatch": "Frozen rubric describes lane-minion farming narrowly, while its resource-acquisition mechanism and one frozen sentence include jungle monsters. Both brush/farm minions and jungle monsters were already accepted in the Agent review; no labels or raw data changed.",
+  "format_policy": "Judge meaning of complete first line separately from explanations, extra lines, EOS, and 32-token truncation.",
+  "user_clarification": "2026-09-18, after inference and initial labels: user explicitly stated farm includes both minions and jungle monsters because both are ways to develop by gaining resources. Preserve frozen rubric and record this interpretation here. Excluding farm, if reported, is only a robustness check, not a claim that jungle farming is invalid.",
+  "general_user_clarification": "User explicitly extends contextual semantic-equivalence acceptance to every term. Predetermined candidates are not an exhaustive gold-answer list. No automatic failure for alternative wording.",
+  "kite_reference": {
+    "url": "https://wildrift.leagueoflegends.com/pl-pl/news/game-updates/kite-owanie-czyli-jak-obijac-wroga/",
+    "checked_date": "2026-09-18",
+    "interpretation": "A kites B: A controls distance while attacking B; B is the target being kited. 风筝 is accepted in current game contexts, notwithstanding its everyday-candidate label."
+  }
+}

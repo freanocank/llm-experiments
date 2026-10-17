@@ -1,0 +1,88 @@
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights: 100%|██████████| 579/579 [00:00<00:00, 9279.43it/s]
+[exp224-14b] 整词口径补测 | models/Qwen2.5-14B | 单元=1568 | 已有=0
+    [flush] 50 条 → wordlevel_exp224-14b.jsonl
+    已 50 单元，50s，1.00s/单元
+    [flush] 100 条 → wordlevel_exp224-14b.jsonl
+    已 100 单元，96s，0.96s/单元
+    [flush] 150 条 → wordlevel_exp224-14b.jsonl
+    已 150 单元，143s，0.95s/单元
+    [flush] 200 条 → wordlevel_exp224-14b.jsonl
+    已 200 单元，190s，0.95s/单元
+    [flush] 250 条 → wordlevel_exp224-14b.jsonl
+    已 250 单元，239s，0.95s/单元
+    [flush] 300 条 → wordlevel_exp224-14b.jsonl
+    已 300 单元，287s，0.96s/单元
+    [flush] 350 条 → wordlevel_exp224-14b.jsonl
+    已 350 单元，335s，0.96s/单元
+    [flush] 400 条 → wordlevel_exp224-14b.jsonl
+    已 400 单元，384s，0.96s/单元
+    [flush] 450 条 → wordlevel_exp224-14b.jsonl
+    已 450 单元，432s，0.96s/单元
+    [flush] 500 条 → wordlevel_exp224-14b.jsonl
+    已 500 单元，481s，0.96s/单元
+    [flush] 550 条 → wordlevel_exp224-14b.jsonl
+    已 550 单元，529s，0.96s/单元
+    [flush] 600 条 → wordlevel_exp224-14b.jsonl
+    已 600 单元，577s，0.96s/单元
+    [flush] 650 条 → wordlevel_exp224-14b.jsonl
+    已 650 单元，625s，0.96s/单元
+    [flush] 700 条 → wordlevel_exp224-14b.jsonl
+    已 700 单元，674s，0.96s/单元
+    [flush] 750 条 → wordlevel_exp224-14b.jsonl
+    已 750 单元，722s，0.96s/单元
+    [flush] 800 条 → wordlevel_exp224-14b.jsonl
+    已 800 单元，771s，0.96s/单元
+    [flush] 850 条 → wordlevel_exp224-14b.jsonl
+    已 850 单元，819s，0.96s/单元
+    [flush] 900 条 → wordlevel_exp224-14b.jsonl
+    已 900 单元，867s，0.96s/单元
+    [flush] 950 条 → wordlevel_exp224-14b.jsonl
+    已 950 单元，916s，0.96s/单元
+    [flush] 1000 条 → wordlevel_exp224-14b.jsonl
+    已 1000 单元，964s，0.96s/单元
+    [flush] 1050 条 → wordlevel_exp224-14b.jsonl
+    已 1050 单元，1012s，0.96s/单元
+    [flush] 1100 条 → wordlevel_exp224-14b.jsonl
+    已 1100 单元，1061s，0.96s/单元
+    [flush] 1150 条 → wordlevel_exp224-14b.jsonl
+    已 1150 单元，1109s，0.96s/单元
+    [flush] 1200 条 → wordlevel_exp224-14b.jsonl
+    已 1200 单元，1158s，0.96s/单元
+    [flush] 1250 条 → wordlevel_exp224-14b.jsonl
+    已 1250 单元，1206s，0.96s/单元
+    [flush] 1300 条 → wordlevel_exp224-14b.jsonl
+    已 1300 单元，1254s，0.96s/单元
+    [flush] 1350 条 → wordlevel_exp224-14b.jsonl
+    已 1350 单元，1303s，0.97s/单元
+    [flush] 1400 条 → wordlevel_exp224-14b.jsonl
+    已 1400 单元，1352s，0.97s/单元
+    [flush] 1450 条 → wordlevel_exp224-14b.jsonl
+    已 1450 单元，1400s，0.97s/单元
+    [flush] 1500 条 → wordlevel_exp224-14b.jsonl
+    已 1500 单元，1449s，0.97s/单元
+    [flush] 1550 条 → wordlevel_exp224-14b.jsonl
+    已 1550 单元，1498s，0.97s/单元
+    [flush] 1568 条 → wordlevel_exp224-14b.jsonl
+
+==============================================================================
+整词口径 vs 首 token 口径（exp224-14b）
+==============================================================================
+条件                            n    首token:偏游戏       整词:偏游戏         整词未归一:偏游戏
+cond0_noctx                 216         9.7%         6.0%             6.0%
+cond1_default               216         5.6%         3.2%             3.7%
+cond2_gaming                216        17.6%        13.9%            13.9%
+cond3_glossary              216        70.8%        77.8%            72.7%
+cond4_frame_everyday        216        11.1%         9.3%             8.8%
+cond5_frame_gaming          216        15.7%        12.0%            11.1%
+cond6_glossary_explain      216        80.1%        84.3%            81.0%
+
+【关键对照】候选含多 token 的单元（首 token 碎片伪影最重）
+  n=1407
+  偏游戏义占比：首token 29.6% → 整词(归一) 28.9% → 整词(未归一) 27.5%
+
+【对照】候选都是单 token 的单元（伪影最小）
+  n=105
+  偏游戏义占比：首token 37.1% → 整词(归一) 37.1% → 整词(未归一) 37.1%
+
+产物：/workspace/term-sense-interp/results/analysis/wordlevel_exp224-14b.jsonl
+用时 1515s

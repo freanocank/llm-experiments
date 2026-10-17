@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-06T04:43:09+00:00",
+  "isolation": {
+    "dev200": {
+      "checks": {
+        "ids": [],
+        "groups": [],
+        "normalized_sources": []
+      },
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-error-coverage-v3-20261004/canonical/valid.jsonl",
+        "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+        "bytes": 483903
+      },
+      "rows": 200
+    },
+    "exposed_regression300": {
+      "checks": {
+        "ids": [],
+        "groups": [],
+        "normalized_sources": []
+      },
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+        "sha256": "e09d7f0933ea6daf04d776ad1bb278f0e043f752c7456197d1c5cf1b613b1213",
+        "bytes": 571480
+      },
+      "rows": 300
+    },
+    "challenge_identity_only": {
+      "id_overlap": 0,
+      "group_overlap": 0,
+      "body_read": false,
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/ids/challenge.jsonl",
+        "sha256": "39315fabb444cf7127b3edbf62426c6e45794ce06bc3e921f8cb756d19465834",
+        "bytes": 9300
+      }
+    }
+  },
+  "pairs": 58,
+  "examples_seen": 88,
+  "updates": 44,
+  "chosen_tokens": 7557,
+  "rejected_tokens": 7312,
+  "training_order": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-error-coverage-v3-20261004/training-order.json",
+    "sha256": "76dabeaf2a7857e0df813ef45ad37af147262ad2ac3e25511c4230f0d172dcc5",
+    "bytes": 9030
+  },
+  "only_scientific_hyperparameter_change": "learning_rate1e-6→5e-7",
+  "all_other_execution_fields_equal": [
+    "initializer",
+    "initializer_sha256",
+    "base_model",
+    "base_sha256",
+    "rank",
+    "layers",
+    "scale",
+    "dropout",
+    "optimizer",
+    "gradient_clip",
+    "batch_size",
+    "seed",
+    "steps",
+    "passes",
+    "checkpoints",
+    "DPO_beta",
+    "DPO_label_smoothing",
+    "SFT_auxiliary_loss",
+    "loss",
+    "selection",
+    "max_training_sequence",
+    "truncation",
+    "max_metal_memory_GiB",
+    "inference",
+    "regression_prompts",
+    "numerical_policy",
+    "reference_cache_source",
+    "reference_cache_sha256",
+    "micro_batch_size",
+    "gradient_accumulation",
+    "exposure_budget",
+    "frozen_data"
+  ]
+}

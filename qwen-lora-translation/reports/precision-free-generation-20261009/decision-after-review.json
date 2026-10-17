@@ -1,0 +1,114 @@
+{
+  "status": "NO_CONDITION_PASSES_PREREGISTERED_SCREEN",
+  "utc": "2026-10-09T12:12:40.815259+00:00",
+  "conditions": [
+    {
+      "key": "native_tf32_1",
+      "outputs": 27,
+      "changed_fulltexts_vs_cached": 0,
+      "eos": 27,
+      "caps": 0,
+      "empty": 0,
+      "new_target_repairs_of5": 0,
+      "controls_preserved_of3": 3,
+      "controls_regressed_of3": 0,
+      "rows_with_missing_dynamic_fields": 0,
+      "missing_dynamic_fields": [],
+      "screen_pass": false,
+      "peak_GiB": null
+    },
+    {
+      "key": "native_tf32_0",
+      "outputs": 27,
+      "changed_fulltexts_vs_cached": 16,
+      "eos": 27,
+      "caps": 0,
+      "empty": 0,
+      "new_target_repairs_of5": 1,
+      "controls_preserved_of3": 2,
+      "controls_regressed_of3": 1,
+      "rows_with_missing_dynamic_fields": 1,
+      "missing_dynamic_fields": [
+        {
+          "segment_id": "EK2-964d0ce2e934a622d2fc",
+          "missing_occurrences": {
+            "[ROOT.Char.GetFaith.AltPriestTermPlural]": 1
+          }
+        }
+      ],
+      "screen_pass": false,
+      "peak_GiB": 4.109075203537941
+    },
+    {
+      "key": "fp32_tf32_0",
+      "outputs": 27,
+      "changed_fulltexts_vs_cached": 16,
+      "eos": 27,
+      "caps": 0,
+      "empty": 0,
+      "new_target_repairs_of5": 0,
+      "controls_preserved_of3": 2,
+      "controls_regressed_of3": 1,
+      "rows_with_missing_dynamic_fields": 1,
+      "missing_dynamic_fields": [
+        {
+          "segment_id": "EK2-964d0ce2e934a622d2fc",
+          "missing_occurrences": {
+            "[ROOT.Char.GetFaith.AltPriestTermPlural]": 1
+          }
+        }
+      ],
+      "screen_pass": false,
+      "peak_GiB": 5.499619886279106
+    },
+    {
+      "key": "fp32_tf32_1",
+      "outputs": 27,
+      "changed_fulltexts_vs_cached": 16,
+      "eos": 27,
+      "caps": 0,
+      "empty": 0,
+      "new_target_repairs_of5": 0,
+      "controls_preserved_of3": 2,
+      "controls_regressed_of3": 1,
+      "rows_with_missing_dynamic_fields": 1,
+      "missing_dynamic_fields": [
+        {
+          "segment_id": "EK2-964d0ce2e934a622d2fc",
+          "missing_occurrences": {
+            "[ROOT.Char.GetFaith.AltPriestTermPlural]": 1
+          }
+        }
+      ],
+      "screen_pass": false,
+      "peak_GiB": 5.42976513504982
+    }
+  ],
+  "fp32_flags_identical_full_token_outputs": 27,
+  "all108_eos_no_caps_empty": true,
+  "semantic_repetition_review": "All108 read; no large dynamic or sentence looping observed. Ordinary local phrasing repetition retained.",
+  "reason": "三个替代设置均丢失狼被熊阻止控制并删祭司动态字段；仅native TF32=0恢复1个印章工具目标，少于预设2。FP32两条件27输出逐token完全相同。",
+  "next_action": "不开展此精度方向开发200扩评、不改变历史生成设置、不因单条改善续训；下一步需独立登记基于当前差距的方向。",
+  "optimizer_updates": 0,
+  "COMET_calls": 0,
+  "API_calls": 0,
+  "independent_quality_confirmation": false,
+  "sources": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/precision-free-generation-20261009/plan.json",
+      "sha256": "62329bcf1587044c402b0c17afa2af55da493c00b4d40f117c6f360754f144fc"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/precision-free-generation-20261009/comparison.json",
+      "sha256": "e1d7d05b9a0dd60d79e6315c70031725a5e7da32ef3891a3254389feec6e8e08"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/precision-free-generation-20261009/independent-token-audit.json",
+      "sha256": "1c0f0f4be030cbb98d381b165cdfb5c0b0e17232a2590df2f810aa5d69751eb5"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/precision-free-generation-20261009/semantic-review.json",
+      "sha256": "50719cb063282b6ec73803aad07df3f24d083b7e0f5bfa316c25ba1656387c07"
+    }
+  ]
+}

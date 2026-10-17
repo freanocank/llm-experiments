@@ -1,0 +1,91 @@
+{
+  "schema": "support-sentence-mediation-20261016-v1",
+  "frozen_utc": "2026-10-16T08:45:46.375047+00:00",
+  "authorization": "用户：继续啊，你有信心查清楚吗",
+  "model": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "backend": "sdpa",
+  "max_new_tokens": 8,
+  "generation_units": 191,
+  "units": {
+    "baselines": 4,
+    "span_patches": 112,
+    "trajectory_replays": 75
+  },
+  "question": "示例引起的句子区域状态差异能否传到回答区？哪组句子位置的干预可恢复被阻断后的首词？",
+  "rationale": "245批通过：B示例→句子阻断把辅助+.375改为支持−6；严格等长对齐及三项28层身份检查通过。",
+  "groups": {
+    "support": [
+      160
+    ],
+    "cues": [
+      161,
+      162,
+      163,
+      167,
+      168
+    ],
+    "other": [
+      159,
+      164,
+      165,
+      166
+    ],
+    "separator": [
+      169
+    ]
+  },
+  "group_bit_order": [
+    "support",
+    "cues",
+    "other",
+    "separator"
+  ],
+  "intervention": "每层显式因果mask；仅prefill。span在一个block输出处交换完整句子区域。replay在28个block输出处钳制所选位置。",
+  "controls": "单层交换含正/逆/恒等/Frobenius随机。轨迹重放含B自然恢复、A自然对照、按B实际距离缩放的A方向、动态恒等与随机。",
+  "random_geometry": "每个干预站点按选中位置×隐藏维度矩阵的整体Frobenius距离匹配；不是逐token范数匹配。零半径恒等。",
+  "checks": {
+    "expected_unique_keys": 191,
+    "baseline_exact_prior": true,
+    "self_exact_prefix": true,
+    "random_distance_ratio": [
+      0.95,
+      1.05
+    ],
+    "saved_norm_readout_margin_error": 0.25,
+    "last_block_sentence_patch_exact_prefix": true,
+    "blocked_A_B_sentence_states_exact": true,
+    "full_B_replay_exact_native_suffix_and_prefix": true,
+    "validate_existing_controls_before_resume": true
+  },
+  "primary_outcomes": [
+    "first selected token",
+    "logit(辅助)-logit(支持)"
+  ],
+  "limitations": [
+    "根据245批结果选择的探索性中介检验。",
+    "人工钳制的混合轨迹，不保证等同自然信息路径。",
+    "局部位置重放可经其他句子位置转发，不证明自然载体唯一。",
+    "随机匹配矩阵整体距离，不控制各token的距离分配。",
+    "A自然对照与B恢复的幅度可能不同，matched_A单独报告。",
+    "集合内的恢复不等于普遍必要性，也不是完整语义电路。",
+    "只在prefill介入，普通组后续生成恢复正常。"
+  ],
+  "source_sha256": {
+    "results/support_input_paths_20261016/frozen/design.json": "0e58429e988a852a2bb979e2d0e615b8b2dfed4e44b804cbff9be2f9e9620b05",
+    "results/support_input_paths_20261016/runs/qwen7b_base_plain/records.jsonl": "2561004d43b472798a2ac0a54d2beb28c3d0ebca6e737ded374bd213fbaf96af",
+    "results/support_input_paths_20261016/analysis/summary.json": "58b21eeb071dff8af4ca18abe3350bcf77c1e8ea636ced072c16ad1c2a14be2b",
+    "results/support_input_paths_20261016/evidence/independent_verification.json": "fbe3c1c114433ad61a510dc0e1de4986899034cdc18257eef29ee5a9c93d4d83",
+    "results/support_mechanism_20261016/code/run.py": "c0ba59a2e26520f9dcd2d6e9c6adbcdadf4ba33ed86bbe1e7329901478f6f179",
+    "results/support_mechanism_20261016/runs/qwen7b_base_plain/readout_weights.pt": "5e8dbf888eb0895edff2216698acafc5e860ed13b807c8cb7c3837da468ec5c0"
+  },
+  "data_sha256": {
+    "records.jsonl": "7630d490ec03ad8fd7c20e9cfcc957f0f091aedaeac6b2dbb21bbba88cc4958f"
+  },
+  "code_sha256": {
+    "run.py": "1ee9ada813ff293854955919472bc55947b63b18e9491ff5dc1fca936fb21ca4",
+    "freeze.py": "ca7086c607df0f1556594900db20dc354571d4ac5b0f8de6c680f312021da6eb",
+    "verify_analyze.py": "a81a4d250071437293dc09138fc1cf88ad122cd68f44a72045a7662644bb1cb7"
+  }
+}

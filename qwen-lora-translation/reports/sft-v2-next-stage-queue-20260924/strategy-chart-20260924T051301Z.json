@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "rank-capacity-validation",
+  "queryId": "rank-capacity-validation",
+  "title": "rank16 与 rank32：验证 loss（越低越好）",
+  "chart": {
+    "type": "line",
+    "x": "step",
+    "y": "validation_loss",
+    "series": "rank",
+    "xLabel": "训练步数",
+    "yLabel": "验证 loss",
+    "showXAxisLabel": true,
+    "showYAxisLabel": true,
+    "startAtZero": false,
+    "showLegend": true
+  },
+  "rows": [
+    {
+      "step": 1000,
+      "rank": "rank16",
+      "validation_loss": 1.3026258497524157
+    },
+    {
+      "step": 1000,
+      "rank": "rank32",
+      "validation_loss": 1.2971777981337655
+    },
+    {
+      "step": 2000,
+      "rank": "rank16",
+      "validation_loss": 1.2729227138856183
+    },
+    {
+      "step": 2000,
+      "rank": "rank32",
+      "validation_loss": 1.2687198186371498
+    },
+    {
+      "step": 3000,
+      "rank": "rank16",
+      "validation_loss": 1.256970754346819
+    },
+    {
+      "step": 3000,
+      "rank": "rank32",
+      "validation_loss": 1.2563761597393197
+    },
+    {
+      "step": 4000,
+      "rank": "rank16",
+      "validation_loss": 1.2368220157402368
+    },
+    {
+      "step": 4000,
+      "rank": "rank32",
+      "validation_loss": 1.2344688357693447
+    },
+    {
+      "step": 5000,
+      "rank": "rank16",
+      "validation_loss": 1.2357366478496379
+    },
+    {
+      "step": 5000,
+      "rank": "rank32",
+      "validation_loss": 1.239937810879368
+    },
+    {
+      "step": 6000,
+      "rank": "rank16",
+      "validation_loss": 1.220951183163651
+    },
+    {
+      "step": 6000,
+      "rank": "rank32",
+      "validation_loss": 1.2358511710056037
+    },
+    {
+      "step": 6928,
+      "rank": "rank16",
+      "validation_loss": 1.219385681971712
+    }
+  ],
+  "columns": [
+    "step",
+    "rank",
+    "validation_loss"
+  ],
+  "source": {
+    "label": "rank16 / rank32 固定验证节点",
+    "files": [
+      {
+        "label": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/outputs/valid_step_*.json"
+      },
+      {
+        "label": "runs/2026-09-24_sft_v2_rank32_01/outputs/valid_step_*.json"
+      }
+    ],
+    "filters": [
+      "同一200条开发验证集",
+      "全32层，同一6928条训练语料",
+      "图中展示1000步起的已完成验证节点"
+    ],
+    "metricDefinitions": [
+      {
+        "id": "validation-loss",
+        "label": "验证loss",
+        "definition": "验证loss按200条参考译文的监督token加权，越低表示对这些参考token赋予的概率越高。"
+      }
+    ],
+    "caveats": [
+      "验证loss不是COMET或BLEU，不能单独证明翻译质量提高。",
+      "开发集已经反复用于选点和比较，最终测试与挑战集未参与。"
+    ],
+    "evidenceFlow": [
+      {
+        "kind": "validation",
+        "title": "同一验证总体",
+        "detail": "各已完成节点均含200个唯一条目；ID顺序和参考token数逐条一致，加权loss重算一致。"
+      }
+    ]
+  },
+  "generatedAt": "2026-09-24T05:13:01.613404+00:00",
+  "height": 310,
+  "theme": "codex-classic"
+}

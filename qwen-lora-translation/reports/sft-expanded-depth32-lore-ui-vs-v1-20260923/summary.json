@@ -1,0 +1,113 @@
+{
+  "utc": "2026-09-23T05:02:00+00:00",
+  "scope": "EXPLORATORY_SAME_200_DEVELOPMENT_NOT_FINAL_TEST",
+  "data_change": {
+    "old_train": 6463,
+    "new_train": 6928,
+    "added_real": 465,
+    "added_modules": {
+      "lore_description": 272,
+      "ui_misc": 193
+    },
+    "same_valid_and_prompt": true,
+    "same_runtime_and_generation": true
+  },
+  "groups": 21,
+  "aggregate_metrics": {
+    "COMET": {
+      "control": 0.8422539111971855,
+      "candidate": 0.841340560913086,
+      "deepseek_original": 0.8465676185488701
+    },
+    "BLEU": {
+      "control": 44.66732754436033,
+      "candidate": 45.26294853640252,
+      "deepseek_original": 46.34728957175113
+    },
+    "chrF": {
+      "control": 54.70882924903879,
+      "candidate": 55.01343542529455,
+      "deepseek_original": 55.410353313145556
+    }
+  },
+  "contrasts": {
+    "candidate_minus_control": {
+      "COMET": {
+        "delta": -0.0009133502840995567,
+        "paired_group_bootstrap_95_percent": [
+          -0.004779927021159041,
+          0.0032857897339006264
+        ]
+      },
+      "BLEU": {
+        "delta": 0.5956209920421855,
+        "paired_group_bootstrap_95_percent": [
+          -0.5101157991697904,
+          1.7019455262120973
+        ]
+      },
+      "chrF": {
+        "delta": 0.3046061762557599,
+        "paired_group_bootstrap_95_percent": [
+          -0.49030335444632894,
+          1.191986350567325
+        ]
+      }
+    },
+    "candidate_minus_deepseek_original": {
+      "COMET": {
+        "delta": -0.005227057635784127,
+        "paired_group_bootstrap_95_percent": [
+          -0.012578199369656751,
+          0.00214532398294778
+        ]
+      },
+      "BLEU": {
+        "delta": -1.084341035348615,
+        "paired_group_bootstrap_95_percent": [
+          -2.4042039103244734,
+          1.1164906333963216
+        ]
+      },
+      "chrF": {
+        "delta": -0.39691788785100357,
+        "paired_group_bootstrap_95_percent": [
+          -1.6467015103577325,
+          0.8444167671014343
+        ]
+      }
+    }
+  },
+  "deepseek_ten_round_mean": {
+    "COMET": 0.8462743439972401,
+    "BLEU": 46.52903088768951,
+    "chrF": 55.26335812341712
+  },
+  "candidate_minus_deepseek_ten_round_mean": {
+    "COMET": -0.004933783084154153,
+    "BLEU": -1.2660823512869896,
+    "chrF": -0.2499226981225675
+  },
+  "candidate_exceeds_both_deepseek_ten_round_means": false,
+  "deepseek_rounds_exceeded_on_both": 0,
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "bootstrap": {
+    "unit": "leakage_group",
+    "resamples": 2000,
+    "seed": 42,
+    "multiplicity_adjustment": false
+  },
+  "limitations": [
+    "The 200 development records were inspected repeatedly",
+    "Training data and number of optimizer updates changed together",
+    "Single local seed; final test and challenge not used"
+  ],
+  "sources": {
+    "reports/sft-expanded-expanded_depth32-20260923/analysis-manifest.json": "22e2af4a17a4b3e3c8ab151f8414653199522189258ea6bccff094f8330adb4e",
+    "reports/sft-expanded-expanded_depth32_lore_ui-20260923/analysis-manifest.json": "5eba747955437e150c0778ca13701f69cb18e2cce906e4df6088b627e195cdc4",
+    "reports/deepseek-repeat-scores-20260923/analysis-manifest.json": "d6e8e7ffe0c312cb5478216240068d533cbc1b02db6082983b7aaaca30d9def8"
+  }
+}

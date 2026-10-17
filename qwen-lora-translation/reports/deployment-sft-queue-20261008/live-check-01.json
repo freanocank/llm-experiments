@@ -1,0 +1,98 @@
+{
+  "status": "ACTUAL_GPU_CHECKS_PASS_AND_FORMAL_LOG_PROGRESS_VERIFIED",
+  "utc": "2026-10-08T11:34:04.142789+00:00",
+  "checks": {
+    "all-objective-probes.json": [
+      {
+        "segment_id": "EK2-e1e1f494a35d02c88e86",
+        "gradient_identity_max_difference": 0.0,
+        "gradient_tensor_count": 496,
+        "complete_chosen_sequence": 162
+      },
+      {
+        "segment_id": "EK2-d0c6bb59808cac819925",
+        "gradient_identity_max_difference": 0.0,
+        "gradient_tensor_count": 496,
+        "complete_chosen_sequence": 638
+      }
+    ],
+    "all-sft-objective-probes.json": [
+      {
+        "segment_id": "EK2-e1e1f494a35d02c88e86",
+        "gradient_max_absolute_difference": 0.0,
+        "gradient_relative_L2": 0.0,
+        "loss_difference": 1.1920928955078125e-07,
+        "gradient_tensor_count": 496,
+        "complete_chosen_sequence": 162
+      },
+      {
+        "segment_id": "EK2-d0c6bb59808cac819925",
+        "gradient_max_absolute_difference": 0.0,
+        "gradient_relative_L2": 0.0,
+        "loss_difference": 0.0,
+        "gradient_tensor_count": 496,
+        "complete_chosen_sequence": 638
+      }
+    ],
+    "all-accumulation-probes.json": [
+      {
+        "segment_ids": [
+          "EK2-e1e1f494a35d02c88e86",
+          "EK2-344d982671ca4b1c30c6"
+        ],
+        "gradient_max_absolute_difference": 0.0,
+        "gradient_relative_L2": 0.0,
+        "loss_difference": 5.960464477539063e-08,
+        "gradient_tensor_count": 496,
+        "complete_sequence_lengths": [
+          [
+            162,
+            163
+          ],
+          [
+            248,
+            241
+          ]
+        ]
+      },
+      {
+        "segment_ids": [
+          "EK2-e1e1f494a35d02c88e86",
+          "EK2-d0c6bb59808cac819925"
+        ],
+        "gradient_max_absolute_difference": 0.0,
+        "gradient_relative_L2": 0.0,
+        "loss_difference": 0.0,
+        "gradient_tensor_count": 496,
+        "complete_sequence_lengths": [
+          [
+            162,
+            163
+          ],
+          [
+            638,
+            623
+          ]
+        ]
+      }
+    ]
+  },
+  "replay": {
+    "status": "PASS",
+    "all_adapter_and_Adam_tensors_equal": true,
+    "probe_save_reload_equal": true,
+    "discarded_probe_updates": 1,
+    "formal_updates_at_audit": 1,
+    "initializer_reset": true
+  },
+  "actual_ps": {
+    "pid": "75512 03:56  12032 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python scripts/run_deployment_sft_queue_20261008.py",
+    "child_pid": "75535 03:52 1025904 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /workspace/llm-translation-lab/qwen-lora-translation/scripts/run_deployment_sft_20261008.py --arm sft"
+  },
+  "formal_update_rows": 22,
+  "last_step": 22,
+  "last_log_utc": null,
+  "training_steps_sha256_snapshot": "0ebf669e363d6f1da08af1e676a0e397435ba583c05b11956206af41dfcac6a9",
+  "native_loss0": 1.2347110283049827,
+  "new_API_calls": 0
+}

@@ -1,0 +1,25 @@
+{
+  "utc": "2026-09-23T01:40:53.892460+00:00",
+  "stage": "FAILED_BEFORE_RUN_CREATION",
+  "run": "runs/2026-09-23_sft_expanded_depth32_rank16_01",
+  "protocol": "configs/sft_expanded_depth32_rank16_20260923.json",
+  "protocol_sha256": "30bf49f27afaf116f31973df339ced9a4de5ebf31f8ccf8983d70278cdd1d8ba",
+  "pid": 92487,
+  "command": [
+    "/home/researcher/venvs/mlx-vlm/bin/python",
+    "-u",
+    "scripts/run_expanded_sft_depth32_v2.py",
+    "--protocol",
+    "/workspace/llm-translation-lab/qwen-lora-translation/configs/sft_expanded_depth32_rank16_20260923.json",
+    "--arm",
+    "expanded_depth32_rank16",
+    "--run-dir",
+    "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_rank16_01"
+  ],
+  "log": "reports/sft-expanded-depth32-rank16-queue-20260923/train.log",
+  "control_run": "runs/2026-09-23_sft_expanded_depth32_02",
+  "single_change": "rank 8 -> 16",
+  "failure_reason": "Runner requires a pre-created planned run-manifest; initial launcher omitted prepare_run. No model load or optimizer update occurred.",
+  "exit_confirmed": true,
+  "failure_log_sha256": "2f8dd2c064ea5e1593f7e76ab277d270f21d286fb2b9f7515a450a62d51fd7a5"
+}

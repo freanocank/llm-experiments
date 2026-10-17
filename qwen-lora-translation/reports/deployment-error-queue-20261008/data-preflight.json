@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-08T09:26:28+00:00",
+  "isolation": {
+    "dev200": {
+      "checks": {
+        "ids": [],
+        "groups": [],
+        "normalized_sources": []
+      },
+      "rows": 200,
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/canonical/valid.jsonl",
+        "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+        "bytes": 483903
+      }
+    },
+    "exposed_regression300": {
+      "checks": {
+        "ids": [],
+        "groups": [],
+        "normalized_sources": []
+      },
+      "rows": 300,
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+        "sha256": "e09d7f0933ea6daf04d776ad1bb278f0e043f752c7456197d1c5cf1b613b1213",
+        "bytes": 571480
+      }
+    },
+    "challenge_identity_only": {
+      "id_overlap": 0,
+      "group_overlap": 0,
+      "body_read": false,
+      "normalized_body_checked": false,
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/ids/challenge.jsonl",
+        "sha256": "39315fabb444cf7127b3edbf62426c6e45794ce06bc3e921f8cb756d19465834",
+        "bytes": 9300
+      }
+    }
+  },
+  "data_gate": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/deployment-error-mining-20261008/preference-review.json",
+    "sha256": "468de610fc7eb0317bb67103309ac65e07290c434262192746b765978e131ec6",
+    "bytes": 52531
+  },
+  "pairs": 53,
+  "legacy_pairs": 44,
+  "new_pairs": 9,
+  "training_groups": 24,
+  "steps": 44,
+  "examples_seen": 88,
+  "effective_batch_size": 2,
+  "chosen_tokens_total": 7731,
+  "rejected_tokens_total": 7533,
+  "chosen_tokens_per_unique_pass": 4631,
+  "rejected_tokens_per_unique_pass": 4503,
+  "max_complete_sequence": 638,
+  "exposure_origins": {
+    "legacy44": 73,
+    "deployment_greedy9": 15
+  },
+  "frequency_counts": {
+    "2": 35,
+    "1": 18
+  },
+  "effective_exposure_passes": 1.6603773584905661
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "exact-cross-split-overlap",
+      "title": "本地训练集与保留集有没有相同条目？",
+      "queries": [
+        {
+          "id": "canonical-overlap-audit",
+          "source": {
+            "label": "EK2 冻结 canonical 数据与复核结果",
+            "files": [
+              {"label": "data/prepared/ek2-real-v0.1/canonical/{train_sft,train_grpo,valid,test,challenge}.jsonl"},
+              {"label": "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl"},
+              {"label": "reports/data-overlap-audit-20260923/results.json"},
+              {"label": "scripts/audit_training_overlap.py"}
+            ],
+            "metricDefinitions": [
+              {"label": "完全重合", "definition": "完全重合按条目 ID、泄漏分组 ID、NFKC 规范化英文原文及原文加译文配对分别统计集合交集。"}
+            ],
+            "filters": ["本地 EK2 语料；SFT v2 6,928 条，对照验证 200、测试 300、挑战 100、GRPO 1,003 条。"],
+            "caveats": ["这项审计不覆盖模型的预训练语料或项目之外的公开语料。"],
+            "evidenceFlow": [
+              {"kind": "source", "title": "逐条复核", "detail": "脚本读取冻结 JSONL，并核验实际训练顺序的 6,928 个唯一 ID 与 v2 canonical 完全一致。"}
+            ]
+          },
+          "sourceRoles": [
+            {"kind": "file", "label": "reports/data-overlap-audit-20260923/results.json", "role": "各交集计数与输入哈希。"},
+            {"kind": "file", "label": "scripts/audit_training_overlap.py", "role": "可复跑的计算方法。"}
+          ],
+          "columns": ["对照集合", "相同条目 ID", "相同分组 ID", "相同英文原文", "相同双语配对"],
+          "rows": [
+            {"对照集合": "SFT v2 × 验证", "相同条目 ID": 0, "相同分组 ID": 0, "相同英文原文": 0, "相同双语配对": 0},
+            {"对照集合": "SFT v2 × 测试", "相同条目 ID": 0, "相同分组 ID": 0, "相同英文原文": 0, "相同双语配对": 0},
+            {"对照集合": "SFT v2 × 挑战", "相同条目 ID": 0, "相同分组 ID": 0, "相同英文原文": 0, "相同双语配对": 0},
+            {"对照集合": "SFT v2 × GRPO", "相同条目 ID": 0, "相同分组 ID": 0, "相同英文原文": 0, "相同双语配对": 0}
+          ],
+          "methods": [{"language": "python", "code": "normalized_source = re.sub(r'\\s+', ' ', unicodedata.normalize('NFKC', source)).strip().casefold()\noverlap = len(set(train_values) & set(holdout_values))"}]
+        }
+      ]
+    },
+    {
+      "id": "nested-versions-and-near-matches",
+      "title": "训练版本复用与近似文本",
+      "queries": [
+        {
+          "id": "fuzzy-and-version-audit",
+          "source": {
+            "label": "EK2 数据版本与近似检查",
+            "files": [
+              {"label": "data/prepared/ek2-expanded-sft-v1/canonical/train_sft.jsonl"},
+              {"label": "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl"},
+              {"label": "reports/data-overlap-audit-20260923/results.json"}
+            ],
+            "metricDefinitions": [
+              {"label": "近似候选", "definition": "近似候选按占位符遮罩后的词三元组 Jaccard 或短字符串字符相似度筛查；候选不等于相同条目。"}
+            ],
+            "caveats": ["近似筛查不能穷尽所有语义改写；较低阈值会包含仅使用相同句式的不同文本。"],
+            "evidenceFlow": [
+              {"kind": "source", "title": "版本包含关系", "detail": "原 SFT 的 1,006 条逐条包含于 v1；v1 的 6,463 条逐条包含于 v2。"},
+              {"kind": "source", "title": "验证近似候选", "detail": "验证集 5/200 条在预设近似检查或相同中文目标检查中被标记，其中 1 条名称的中文目标与训练条目相同。"}
+            ]
+          },
+          "sourceRoles": [{"kind": "file", "label": "reports/data-overlap-audit-20260923/results.json", "role": "复用与近似候选的逐项证据。"}],
+          "columns": ["检查", "观察值"],
+          "rows": [
+            {"检查": "原 SFT 原样包含于 v1", "观察值": "1,006/1,006"},
+            {"检查": "v1 原样包含于 v2", "观察值": "6,463/6,463"},
+            {"检查": "SFT v2 与验证近似候选", "观察值": "5/200"},
+            {"检查": "SFT v2 与测试近似候选", "观察值": "0/300"},
+            {"检查": "SFT v2 与挑战近似候选", "观察值": "1/100"}
+          ]
+        }
+      ]
+    }
+  ]
+}

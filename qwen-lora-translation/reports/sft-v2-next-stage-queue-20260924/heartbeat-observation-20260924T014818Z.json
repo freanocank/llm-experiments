@@ -1,0 +1,141 @@
+{
+  "utc": "2026-09-24T01:48:18.766995+00:00",
+  "status": "HEALTHY_IN_PROGRESS_NOT_A_FINAL_RESULT",
+  "process_snapshot": "  PID  PPID ELAPSED      TIME  %CPU    RSS STAT COMMAND\n65220 85807   45:15   0:00.06   0.0  15392 Ss+  /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_sft_v2_next_stage_queue_20260924.py\n65229 65220   45:15  40:40.91  27.2 3007248 S+   /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_sft_v2_rank16_epochs_20260924.py --protocol configs/sft_v2_rank16_epochs_20260924.json --run-dir runs/2026-09-24_sft_v2_rank16_epochs_01\n67585 85807   34:31   0:00.16   0.0  25904 Ss+  /workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python -u scripts/run_strong_sft_grpo_queue_20260924.py\n",
+  "memory_pressure": "The system has 51539607552 (3145728 pages with a page size of 16384).\nSystem-wide memory free percentage: 64%\n",
+  "queue_frozen_audits": {
+    "sft-v2-next-stage-queue-20260924": {
+      "plan_sha256": "43298142a09f5e374922c2e7a6929676b26a11e5dc5c2cf10a5e9aaa72eab594",
+      "frozen_file_count": 16,
+      "mismatches": [],
+      "state": {
+        "utc": "2026-09-24T01:03:04+00:00",
+        "stage": "PROCESS_RUNNING",
+        "queue_pid": 65220,
+        "name": "rank16_continuation",
+        "pid": 65229,
+        "command": [
+          "/home/researcher/venvs/mlx-vlm/bin/python",
+          "-u",
+          "scripts/run_sft_v2_rank16_epochs_20260924.py",
+          "--protocol",
+          "configs/sft_v2_rank16_epochs_20260924.json",
+          "--run-dir",
+          "runs/2026-09-24_sft_v2_rank16_epochs_01"
+        ]
+      }
+    },
+    "strong-sft-grpo-queue-20260924": {
+      "plan_sha256": "dbd110910bda4afed8eec30767616441d27e07e61b00f7a713e3751bd6d73494",
+      "frozen_file_count": 20,
+      "mismatches": [],
+      "state": {
+        "utc": "2026-09-24T01:13:48+00:00",
+        "stage": "WAITING_FOR_SFT_QUEUE",
+        "queue_pid": 67585,
+        "upstream_pid": 65220
+      }
+    }
+  },
+  "run_manifest_sha256": "c64c432f76c2fba15a634d9e57f3e131c8a1b7c3a318f76861f8603e4d29fa05",
+  "train_snapshot": {
+    "complete_rows": 1732,
+    "first_step": 6929,
+    "last_step": 8660,
+    "supervised_tokens_new": 48836,
+    "complete_prefix_sha256": "faa414ed04b7fa331730529f908f9fb3122467ca889e61bcfd8f3bdcd439e52f",
+    "complete_prefix_bytes": 567024,
+    "contiguous_and_finite_and_frozen_order_matched": true,
+    "last_record": {
+      "step": 8660,
+      "epoch": 1.25,
+      "step_in_epoch": 1732,
+      "segment_id": "EK2-2cf13c232823c1112b67",
+      "loss": 0.8589938879013062,
+      "gradient_norm_before_clip": 38.16975021362305,
+      "seconds": 2.8661762920673937,
+      "complete_tokens": 183,
+      "supervised_tokens": 41,
+      "peak_metal_gb": 15.542663266,
+      "active_metal_gb": 3.424140886
+    }
+  },
+  "progress_since_previous": {
+    "observation": "reports/sft-v2-next-stage-queue-20260924/heartbeat-observation-20260924T013204Z.json",
+    "sha256": "431e10c2c21cd20eaa48045d6808dcd631d9ee4750edd507a195daa25ceda3a8",
+    "new_updates": 456
+  },
+  "recovery_checkpoint_checks": [
+    {
+      "step": 7428,
+      "actual_files": {
+        "adapters.safetensors": "226bae908fd7a7f568e918ba5b455d249213628928b6b349d6a8225670211a16",
+        "adapter_config.json": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+        "optimizer.safetensors": "25b58756ff674cdb6cb255bca7c9b3a433fe8fd103b0eadd93abd55c829a91ad"
+      }
+    },
+    {
+      "step": 7928,
+      "actual_files": {
+        "adapters.safetensors": "b4d931edf33fd100d79aa23c4026283e26a7f7ce14b48940e26880241b58c992",
+        "adapter_config.json": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+        "optimizer.safetensors": "44bef86ee52caf6ad64056cb10b51f92abd811b6fffe546c3858eafdd7015cd4"
+      }
+    },
+    {
+      "step": 8428,
+      "actual_files": {
+        "adapters.safetensors": "c481e07bda2be18eac3f185dc39099c3769bd630660a010a5250355c600f530a",
+        "adapter_config.json": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+        "optimizer.safetensors": "92923e1c7690552021eea8eedf1298c96dee77c766380331f7ef8a0757d4f80e"
+      }
+    }
+  ],
+  "fixed_initializer_source_checks": [
+    {
+      "path": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/run-manifest.json",
+      "sha256": "f08a83b2ceb406ffa85911132afe607ae941cbb879242a15b909adac27cdc233"
+    },
+    {
+      "path": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/outputs/result.json",
+      "sha256": "14ee3fa4b0ed1f4b92e2beb3696eac304b821da0668459deea549cff41c5ba96"
+    },
+    {
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapters.safetensors",
+      "sha256": "4c70830084ad5615bcc683334b4072daff1f5630d75640f5b01624edb9a6dd19"
+    },
+    {
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505"
+    },
+    {
+      "path": "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+      "sha256": "4957f1a525bd2afa6d230f1f63e3b583ba962dfdfc822185c818a095ca0cd3f3"
+    },
+    {
+      "path": "reports/sft-v2-rank16-resumed-20260924/analysis-manifest.json",
+      "sha256": "df496baf2a197eb2128419909f76e168dd287d7df5b73c08523aca6655512a07"
+    }
+  ],
+  "validation_loss_snapshots": [
+    {
+      "file": "runs/2026-09-24_sft_v2_rank16_epochs_01/outputs/valid_step_6928.json",
+      "sha256": "af275a353d7194a3ab0fca6ab17488d5a65ab3592d5a6602aab816e47a3a083a",
+      "step": 6928,
+      "loss": 1.219385681971712,
+      "row_count": 200
+    }
+  ],
+  "planned_validation_endpoints": [
+    8660,
+    10392
+  ],
+  "new_full_translation_evaluations_completed": 0,
+  "rank32": "QUEUED_NOT_STARTED",
+  "G": "WAITING_NOT_SMOKE_PASSED",
+  "comparison_output_counts": {
+    "step_8660_translations.local.jsonl": 0,
+    "step_10392_translations.local.jsonl": 0
+  },
+  "action": "Continue existing processes. No frozen source or output changed; no new computation launched."
+}

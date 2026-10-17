@@ -1,0 +1,51 @@
+{
+  "utc": "2026-10-09T08:00:37.436592+00:00",
+  "training_complete": true,
+  "steps": 44,
+  "examples": 88,
+  "training_audit": "PASS",
+  "dev_decision": {
+    "status": "FROZEN_BEFORE_NEW_REGRESSION_OUTPUTS",
+    "utc": "2026-10-09T07:57:37+00:00",
+    "protocol": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/error_token_ul_execution_v9_20261009.json",
+      "sha256": "54e59c5636511ea0cffae97d492c20268fe4492e2441ac49466448cae17b39d9",
+      "bytes": 13301
+    },
+    "eligibility": {
+      "error_token_ul61_dpo": {
+        "gates": {
+          "full_COMET": true,
+          "no_caps": true,
+          "no_empty": true,
+          "no_large_dynamic_repetition": true,
+          "COMET_point_not_below_parent": true,
+          "BLEU_point_not_below_parent": false,
+          "raw_syntax_review_count_not_above_parent": true
+        },
+        "eligible": false
+      }
+    },
+    "provisional_candidate": null,
+    "eligible_order": [],
+    "decision": "NO_ENDPOINT_PASSES_DEV_GATE",
+    "interpretation": "point-value exploration, not statistical noninferiority or human quality certification",
+    "regression_policy": "evaluate fixed new endpoint, do not reselect using regression scores"
+  },
+  "current_queue": {
+    "status": "RUNNING",
+    "pid": 73240,
+    "formal_updates": 0,
+    "quality_outputs": 0,
+    "utc": "2026-10-09T07:33:30.070366+00:00",
+    "stage": "decode_regression",
+    "started_utc": "2026-10-09T07:35:23+00:00",
+    "stage_started_utc": "2026-10-09T07:57:41+00:00",
+    "child_pid": 78615,
+    "last_exit_code": 0,
+    "last_stage": "analyze_dev"
+  },
+  "ps": "  PID  PPID ELAPSED  %CPU COMMAND\n73240 54559   25:18   0.0 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u scripts/run_error_token_ul_queue_v9_20261009.py\n78615 73240   02:56  47.2 /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /workspace/llm-translation-lab/qwen-lora-translation/scripts/decode_error_token_ul_v9_20261009.py --arm dpo --split regression300\n",
+  "manifest_sha256": "e52649394790033dea7d77b01082176675f49da521d39da02ab0a0a4ef61f3bc",
+  "result_sha256": "65cefbba959b1cf2a79621768b429b182ac3963bf898ff49abf5d5d41ad35c01"
+}

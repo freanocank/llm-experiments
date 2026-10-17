@@ -1,0 +1,68 @@
+{
+  "version": "2026-09-23-expanded-real-sft-depth32-rank16-attempt02-v1",
+  "status": "FROZEN_BEFORE_TRAINING_ATTEMPT02_NOT_STARTED",
+  "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "dataset": "data/prepared/ek2-expanded-sft-v1",
+  "dataset_manifest_sha256": "0ace2b85c10eb4cb7b2227a2328d13553571f0f48bd9d5be379e46464b5af99d",
+  "train_count": 6463,
+  "supervised_tokens": 179858,
+  "reference": {
+    "run": "runs/2026-09-22_sft_lr5e6_01",
+    "adapter": "adapters/2026-09-22_sft_lr5e6_01/step-1006",
+    "adapter_sha256": "a1856da567a29a4fccb839e87c885ff3741e4086031fb8e9103ff6ebfb294c62"
+  },
+  "arms": {
+    "expanded_depth32_rank16": {
+      "rank": 16,
+      "learning_rate": 5e-06,
+      "initialization": "fresh_base"
+    }
+  },
+  "validation_steps": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000,
+    6463
+  ],
+  "checkpoint_selection": "minimum reference-token-weighted validation loss over predeclared checkpoints; earliest tie",
+  "selection_excludes_untrained_initializer": true,
+  "epochs": 1,
+  "batch_size": 1,
+  "seed": 42,
+  "last_blocks": 32,
+  "lora_direct_scale": 20,
+  "dropout": 0,
+  "optimizer": "fresh Adam in both arms",
+  "lr_schedule": "constant",
+  "gradient_clip_norm": 1.0,
+  "max_sequence_tokens": 1024,
+  "truncation": false,
+  "same_prompt_and_validation": true,
+  "new_data_are_original_project_translations": true,
+  "limitations": [
+    "QE selection is not independently certified semantic annotation",
+    "One random seed and development validation repeatedly inspected; intervals are descriptive and not multiplicity-adjusted",
+    "Rank 8 to 16 doubles trainable LoRA parameter count at the same all-32-block coverage",
+    "Final test and challenge remain untouched until a single candidate is selected"
+  ],
+  "parent_protocol": "configs/sft_expanded_depth32_20260923_attempt02.json",
+  "parent_protocol_sha256": "4bd5c388177ce6f7335be315f7fc9f2f0e4f38338bd3769d931cade24ba3a3cb",
+  "experiment_question": "At identical all-32-block LoRA coverage, 6463 real pairs, fresh base and fixed settings, does rank 16 improve full-200 COMET and BLEU over rank 8?",
+  "single_changed_training_variable": "LoRA rank: 8 -> 16",
+  "control_run": "runs/2026-09-23_sft_expanded_depth32_02",
+  "capacity_reference_run": "runs/2026-09-23_sft_expanded_rank16_02",
+  "candidate_run": "runs/2026-09-23_sft_expanded_depth32_rank16_02",
+  "runner": "scripts/run_expanded_sft_depth32_v2.py",
+  "recovery_of": "reports/sft-expanded-depth32-rank16-queue-20260923/failure.json",
+  "recovery_reason": "Attempt01 launcher omitted planned run-manifest preparation, failing before model load. Attempt02 prepares run with project new_run.py then invokes same frozen runner and training settings.",
+  "parent_attempt_protocol": "configs/sft_expanded_depth32_rank16_20260923.json",
+  "parent_attempt_protocol_sha256": "30bf49f27afaf116f31973df339ced9a4de5ebf31f8ccf8983d70278cdd1d8ba",
+  "arm": "expanded_depth32_rank16",
+  "rank": 16,
+  "learning_rate": 5e-06,
+  "initialization": "fresh_base"
+}

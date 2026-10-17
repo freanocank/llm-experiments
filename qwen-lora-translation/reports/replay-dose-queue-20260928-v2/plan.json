@@ -1,0 +1,20 @@
+{
+  "protocol": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/replay_dose_20260928_v2.json",
+    "sha256": "12be958698c70446e60579ea9d2951210d2f15bf7403182a2e83d9cc313881f7",
+    "bytes": 5604
+  },
+  "phases": [
+    "reconstruct random128 and prove parity",
+    "reconstruct targeted128 and prove parity",
+    "generate all4 dev200",
+    "fulldev scoring and freeze provisional selection",
+    "generate all4 exposed regression300",
+    "fullregression scoring",
+    "independent audit",
+    "curves, manual review workbook, documentation"
+  ],
+  "no_monitoring": true,
+  "GPU_execution": "serial",
+  "technical_retry": "Path type only, no experiment parameters changed"
+}

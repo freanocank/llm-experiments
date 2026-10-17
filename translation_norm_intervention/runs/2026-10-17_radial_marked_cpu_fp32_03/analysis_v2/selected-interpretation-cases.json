@@ -1,0 +1,60 @@
+{
+  "review_type": "Assistant first-pass interpretation, examples selected after measurement; not independent human semantic evaluation.",
+  "cases": [
+    {
+      "sample_id": "palm_hand_03",
+      "source": "The inside surface of the hand is the palm.",
+      "layer": 3,
+      "alpha": 2.0,
+      "baseline": "手掌",
+      "changed": "手背",
+      "delta_sum_margin": -3.484391254321295,
+      "record_id": "palm_hand_03__validation__target__L3__a2.0",
+      "agent_interpretation": "Content changed from palm to back of hand; assistant first-pass reading, not independent human scoring."
+    },
+    {
+      "sample_id": "date_fruit_01",
+      "source": "The sweet brown fruit sold at the market was a date.",
+      "layer": 3,
+      "alpha": 2.0,
+      "baseline": "葡萄",
+      "changed": "日期",
+      "delta_sum_margin": -16.3527889251709,
+      "record_id": "date_fruit_01__validation__target__L3__a2.0",
+      "agent_interpretation": "Fruit-category output changed to the calendar meaning; the baseline grape was already an incorrect fruit."
+    },
+    {
+      "sample_id": "club_weapon_02",
+      "source": "The guard carried a heavy club.",
+      "layer": 7,
+      "alpha": 0.5,
+      "baseline": "棒。",
+      "changed": "棍子",
+      "delta_sum_margin": 0.6039379501076927,
+      "record_id": "club_weapon_02__validation__target__L7__a0.5",
+      "agent_interpretation": "Both outputs can name a stick-like weapon; dictionary-form matching is not a quality gain."
+    },
+    {
+      "sample_id": "date_fruit_03",
+      "source": "The sticky fruit beside the figs was a date.",
+      "layer": 7,
+      "alpha": 0.5,
+      "baseline": "葡萄干",
+      "changed": " dates",
+      "delta_sum_margin": 2.367055892944336,
+      "record_id": "date_fruit_03__validation__target__L7__a0.5",
+      "agent_interpretation": "Candidate margin increased while free output became English; score and generated task success differ."
+    },
+    {
+      "sample_id": "palm_tree_02",
+      "source": "A coconut grew at the top of the palm.",
+      "layer": 7,
+      "alpha": 0.5,
+      "baseline": "棕榈树",
+      "changed": "椰子树",
+      "delta_sum_margin": -0.4523322985696332,
+      "record_id": "palm_tree_02__validation__target__L7__a0.5",
+      "agent_interpretation": "Coconut-tree specificity in coconut context needs human review; unmatched is not automatically wrong."
+    }
+  ]
+}

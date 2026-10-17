@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/reports/handoff-seed44-20261010/export_hf.py", line 157, in <module>
+    main(p.parse_args())
+    ~~~~^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/reports/handoff-seed44-20261010/export_hf.py", line 53, in main
+    weights = mx.load(str(args.base / "model.safetensors"), lazy=True)
+TypeError: load(): incompatible function arguments. The following argument types are supported:
+    1. load(file: file | str | pathlib.Path, /, format: str | None = None, return_metadata: bool = False, *, stream: StreamOrDevice = None) -> array | dict[str, array] | tuple[dict[str, array], dict[str, Any]]
+
+Invoked with types: str, kwargs = { lazy: bool }

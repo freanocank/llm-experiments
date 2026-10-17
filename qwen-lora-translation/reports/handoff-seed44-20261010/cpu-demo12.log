@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   9%|▉         | 40/426 [00:00<00:01, 333.07it/s]Loading weights:  17%|█▋        | 74/426 [00:00<00:02, 141.24it/s]Loading weights:  22%|██▏       | 94/426 [00:00<00:03, 104.59it/s]Loading weights:  25%|██▌       | 108/426 [00:00<00:03, 101.66it/s]Loading weights:  35%|███▍      | 148/426 [00:01<00:01, 141.14it/s]Loading weights:  39%|███▊      | 165/426 [00:01<00:02, 112.04it/s]Loading weights:  42%|████▏     | 178/426 [00:01<00:02, 85.76it/s] Loading weights:  44%|████▍     | 189/426 [00:02<00:03, 63.44it/s]Loading weights:  47%|████▋     | 200/426 [00:02<00:03, 58.04it/s]Loading weights:  49%|████▊     | 207/426 [00:02<00:03, 56.41it/s]Loading weights:  50%|█████     | 214/426 [00:02<00:04, 45.15it/s]Loading weights:  56%|█████▌    | 237/426 [00:02<00:02, 71.82it/s]Loading weights:  58%|█████▊    | 248/426 [00:02<00:02, 74.46it/s]Loading weights:  61%|██████    | 258/426 [00:03<00:05, 31.29it/s]Loading weights:  69%|██████▉   | 293/426 [00:04<00:02, 49.48it/s]Loading weights:  93%|█████████▎| 396/426 [00:04<00:00, 131.80it/s]Loading weights:  98%|█████████▊| 416/426 [00:04<00:00, 113.31it/s]Loading weights: 100%|██████████| 426/426 [00:04<00:00, 88.65it/s] 
+Traceback (most recent call last):
+  File "/workspace/Qwen35-4B-EK2-Research-20261010/scripts/translate.py", line 199, in <module>
+    main()
+  File "/workspace/Qwen35-4B-EK2-Research-20261010/scripts/translate.py", line 185, in main
+    run(args)
+  File "/workspace/Qwen35-4B-EK2-Research-20261010/scripts/translate.py", line 105, in run
+    write_json(output / "loading.json", loading)
+  File "/workspace/Qwen35-4B-EK2-Research-20261010/scripts/translate.py", line 26, in write_json
+    Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/researcher/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/home/researcher/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/researcher/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/researcher/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/researcher/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type set is not JSON serializable

@@ -1,0 +1,32 @@
+{
+  "status": "IDENTIFIED_AUDIT_REPRESENTATION_MISMATCH_NOT_MODEL_FAILURE",
+  "utc": "2026-10-09T11:32:18.857574+00:00",
+  "all_vectors_checked": 3496,
+  "float32_exact": true,
+  "mismatches": [
+    {
+      "condition": "fp32_tf32_0",
+      "segment_id": "EK2-5428d2afd1ece137c39f",
+      "position": 48,
+      "top2_logits": [
+        15.884257316589355,
+        32.15217590332031
+      ],
+      "saved_float32_subtraction": 16.26791763305664,
+      "independent_float32_exact": 16.26791763305664,
+      "independent_float64_subtraction": 16.267918586730957,
+      "difference": 9.5367431640625e-07,
+      "complete_sequence_record": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/generation-precision-path-20261009/fp32_tf32_0/EK2-5428d2afd1ece137c39f.json",
+        "sha256": "759e4493d6f5cb0f1ef6fa62fa2ec8293c3cdfb80f1f93ef56a39d2a4134dda8"
+      },
+      "full_vector_file": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/generation-precision-path-20261009/fp32_tf32_0/EK2-5428d2afd1ece137c39f.npz",
+        "sha256": "badfc77adf4c301f635727f05924ae98eb68c51c29ccb6dc01ade57a09e91db6"
+      }
+    }
+  ],
+  "GPU_runs": 0,
+  "source_auditor_sha256": "2fafe57a86b18011c9695d637a2c0eded01dde665e0d7b0cea10f1277e75ad1a",
+  "repair": "New independent v2 checks exact recorded float32 subtraction AND reports float64 difference against existing 1e-5 numerical tolerance. All saved vectors, model runs, argmax and logp unchanged. Original audit remains frozen failed."
+}

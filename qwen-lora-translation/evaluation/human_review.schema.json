@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One completed blinded translation review",
+  "type": "object",
+  "required": ["segment_id", "comparison_id", "condition", "reviewer_id", "source", "reference", "candidate_A", "candidate_B", "preference", "errors", "notes"],
+  "properties": {
+    "segment_id": {"type": "string"},
+    "comparison_id": {"type": "string", "description": "Anonymous pair identity; the model-name decoding key stays separate."},
+    "condition": {"enum": ["direct_translation", "shared_project_assets"]},
+    "reviewer_id": {"type": "string"},
+    "source": {"type": "string"},
+    "reference": {"type": "string"},
+    "context": {"type": "string"},
+    "candidate_A": {"type": "string"},
+    "candidate_B": {"type": "string"},
+    "preference": {"enum": ["A", "B", "tie", "unjudgeable"]},
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["candidate", "category", "severity", "description"],
+        "properties": {
+          "candidate": {"enum": ["A", "B"]},
+          "category": {"enum": ["mistranslation", "omission", "addition", "terminology", "fluency", "style", "format"]},
+          "severity": {"enum": ["minor", "major", "critical"]},
+          "description": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

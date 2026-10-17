@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "experiment_id": "translation-norm-intervention",
+  "run_id": "2026-10-17_radial_v1_01",
+  "created_utc": "2026-10-17T09:37:32.708819+00:00",
+  "status": "failed",
+  "validation_status": "failed",
+  "question": "Does one-shot positive scaling of a single source-token residual change translation choices and downstream computation?",
+  "baseline_run_id": null,
+  "changes_from_baseline": [
+    "Positive radial scaling at one source-token position before block input RMSNorm"
+  ],
+  "code": {
+    "commit": "00555b135c6d8b988d98f0fd503fa193bdd7b495",
+    "dirty": true,
+    "dirty_scope": "Other historical projects are not committed yet; execution modules equal the frozen committed copies."
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS Apple Silicon",
+    "dependencies_file": null
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": null,
+    "tokenizer_id": "Qwen/Qwen2.5-7B-Instruct",
+    "tokenizer_revision": null,
+    "dtype": "bfloat16",
+    "device": "mps",
+    "identity_file": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/model-identity.json"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "seed": 0,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 16,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "other_stop_rules": [],
+    "postprocessing": "Tokenizer decoding only; preserve raw token IDs including EOS."
+  },
+  "command": "python run_experiment.py --model <LOCAL_QWEN2_5_7B_INSTRUCT> --run runs/2026-10-17_radial_v1_01",
+  "inputs": [
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/README.md",
+      "bytes": 1235,
+      "sha256": "319ebf07b1b969a8767bbbb7a480c48842a96384876ea71001252066ea9fe6f2"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/cases.jsonl",
+      "bytes": 554772,
+      "sha256": "39747e1337d66d2ddb122b3b0fcc628a3433dd3eb59a702970fd00b5f4879002"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/code/model_ops.py",
+      "bytes": 7001,
+      "sha256": "3f8e185f096e9a346ba93b684a186311de04e0db3f65f69d98167c9f8f68c6a0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/code/prepare_run.py",
+      "bytes": 11926,
+      "sha256": "c3c94207843e9c30f9e4a3f1b5d73c903058bc81ac01b23ae60ffe26ca96270f"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/code/radial_intervention.py",
+      "bytes": 5330,
+      "sha256": "a3d2f3231192a86fdd159ac9671c68059a4886181021c44ac6df715c3f9b5643"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/code/run_experiment.py",
+      "bytes": 13382,
+      "sha256": "57ac9ed7b1571fa11e702b8df2c857f693bd358f40fd5128fcdac536a6ee5dda"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/code/test_radial_intervention.py",
+      "bytes": 2775,
+      "sha256": "8440d1c10f1243224f1d6dafbe6aa55528c3c3de4b62cf353406d6c0fa44bc7e"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/code/trace_ops.py",
+      "bytes": 4213,
+      "sha256": "66c2f391ea45084d41ded1106983e4ca17ef457ba6ae001e29e402ba765d27ab"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/experiment_spec.md",
+      "bytes": 29544,
+      "sha256": "fac2dd568f63ba9d8f47f8a71be5ec95994a85cfa5cac48ebf4c50169f1e1c11"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/model-identity.json",
+      "bytes": 1773,
+      "sha256": "147632c37d1fe9ce2e6fd36c56d140b5c22ceccb47b2e58cde00767edbdcd9e0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/protocol.json",
+      "bytes": 2001,
+      "sha256": "5164fd65afb394f526a44402e6e004f22332cfa20adf471965e01689b39b9a39"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/frozen/starter_cases.jsonl",
+      "bytes": 3347,
+      "sha256": "ea3317060db49cc423c58ac1adc9e8920b8db599d57789a06b626755ca1c4ab7"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/README.md",
+      "bytes": 238,
+      "sha256": "8b35ca3af750536e91acb1fa5152767edf0462d9001104a3b3616b111527ce2a"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/README_ZH.md",
+      "bytes": 201,
+      "sha256": "3bb6a978fd281f608852ba30c08f809544ce78e297aa7837b23659472452d52b"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/execution.log",
+      "bytes": 1239,
+      "sha256": "7c24e3ba76724acf34f826eaa7f2abe24faea82f0c7eddc4a5843e39540dbf2c"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/failure.json",
+      "bytes": 209,
+      "sha256": "5e232b3c81de7de7288464ad99ce8fe04ae191e17c7e390b0df77cce6afd14d0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/results.jsonl",
+      "bytes": 30628,
+      "sha256": "81113b7a925ef5795bd810bf6d0dacc6cf53981e496944753882ab3cf6b72097"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/status.json",
+      "bytes": 209,
+      "sha256": "5e232b3c81de7de7288464ad99ce8fe04ae191e17c7e390b0df77cce6afd14d0"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/technical-checks.json",
+      "bytes": 5911,
+      "sha256": "42f4fedf79a7f3653499c55c70f4ef3e04128e8b3fd56128260760cd32439527"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/technical-checks.jsonl",
+      "bytes": 4349,
+      "sha256": "219061559abca2ba57625ff7b4e198530665a777b4fd056cb062590f9845bd88"
+    },
+    {
+      "path": "translation_norm_intervention/runs/2026-10-17_radial_v1_01/traces/bank_finance_01__L15__a0.5.json",
+      "bytes": 100048,
+      "sha256": "ba82503f5fd9ec0e47750e7337803f077d76cc389720da9aa82e706409036f22"
+    }
+  ],
+  "notes": [
+    "Existing local model has no recorded immutable upstream revision; all four weight shards are identified by full SHA-256.",
+    "No training, paid APIs or model downloads. Auxiliary semantic labels are not independent human gold.",
+    "Stopped at fixed-prefix cache/full-recompute equivalence: max logit error 0.546875 exceeds preregistered 0.25. No exploratory or validation-lemma scan ran.",
+    "Early v1 persistence buffered full first-step logits until case completion; the failed first case has JSONL outputs but its buffered full-logit arrays were not saved. This limitation is retained, not backfilled."
+  ]
+}

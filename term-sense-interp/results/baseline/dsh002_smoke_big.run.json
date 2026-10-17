@@ -1,0 +1,132 @@
+{
+  "signature": "b162f230bdf976e29ba63fd7078a0282060e91c081c2cb264557d927661a0ede",
+  "identity": {
+    "schema": "run-identity-v2",
+    "model_path": "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-0.5B",
+    "model_config_tokenizer_sha256": {
+      "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+      "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "weight_file_stats": {
+      "model.safetensors": [
+        "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-0.5B/model.safetensors",
+        988097824,
+        1789575009655519374
+      ]
+    },
+    "records_sha256": "4a69a8efcb953bcb6033b4e2f6705e1b3ea94a04ba5c6fbf5dc2884e03112e73",
+    "settings": {
+      "dtype": "float32",
+      "device": "mps",
+      "layers": "",
+      "readout_version": "v2"
+    },
+    "entrypoint": "02_extract_big.py",
+    "sources_sha256": {
+      "00_download_models.py": "930bf68d300f5adb9292043062e272792f22d3499c52627dbc7e55b4f39993d9",
+      "00_download_modelscope.py": "355ecfb405c02bb3c6e527a66c4328b61c9773f6e05d2b4215e54109d40245f9",
+      "00b_fetch_resume.py": "ff8b328046422b00f5d68101bcf0d42a01daa6522f3211ba5452a392109073b1",
+      "01_build_dataset.py": "edad612dd9f721a541ff2385f2c6a2cd1e54abb3470330f40a2ec62c2bf96593",
+      "02_extract.py": "13e30a81e51d94ced9d49565b36c278d454c63f91c4d8eb1800bf4a4df716d05",
+      "02_extract_big.py": "bff4d7072c35746f9f49aee9438490ddf1eb8453966039036db223c74068a48f",
+      "02_extract_hf.py": "775728ff8a1c8b73e3258c0058eb4417b055104cd7e08731f1ae1da128f774e2",
+      "02_extract_instruct.py": "cf9df8d8f0b94d56e491a03351ee43f8aea020e020f6dfc2b1089c11620a7f7e",
+      "02_extract_instruct_big.py": "61b8bcd943b3b3f1c97734b9859b1c5a36c9a535094220d92d09c33b11b1a774",
+      "02b_neutral.py": "4c8b3d11c66de7d1b5555f0a4ee2f78c9e8583037983f6ef7e7bbfc615d45027",
+      "03_analyze.py": "48a7ce68a52f26b5059f8bfbb9eaf8bd50b184cecee1f1f5a6aee2d9254140ed",
+      "04_patch.py": "3ed697d4ec55989e40a0a6d59a5479c29cd2adc1733607393507685be6707219",
+      "04_patch_hf.py": "ecc23b935c0c02df35e2aeafd9e1715dd893419fc996893e6230713ff3a96c60",
+      "05_onset_analysis.py": "9642065568b9de88b6bc73f31651bad3772640bdd6d1099c172f2552d2e10c0d",
+      "06_patch_analysis.py": "fae3d47fb631079f8875b5b7f6cdd650ed939c46b4d08a6596bf82a74c2b96a7",
+      "07_repr_behavior.py": "42f2e4de7d0d0654693c09456c56ce048e73df7adaa78ce20aa8cf27e8df6808",
+      "08_stats.py": "df9880a67116e42e424558dc9b3f8cc7dfc11944011d8b604372b8417c64665f",
+      "09_validate_corpus.py": "7a700cd0ea2257f8eaeb4b2996f6e4d585eea3f9bd31e0f3cb544dc919a2bf14",
+      "10_group_analysis.py": "e9bf8b2634014d0f9737cb2a87cc9d75563bb212bc17bfcd24940fcb59147426",
+      "11_coverage.py": "d1b3f0a91ab9a703f2dd0dfbe63cb4cfd348b74c5967348e34b903013d53147b",
+      "12_miss_audit.py": "f4fb71117f14e5fccc32b67ee9b28a5373915334b9f1c9503c49e20ed7524aa8",
+      "13_tokenizer_health.py": "a14c2484c71863794135544c03f6a7d519ecc6032fe76018f806a67f05667dce",
+      "14_multiscale.py": "e1d94e4fcd51c7214bace3b5ae5fd46c0417a8256815276a8ebc3c593a344a9e",
+      "15_crossfamily.py": "19052d7d0d136a2a50ddc77b67c2f9a7c64076bf7a41410fe27464ad79483ce8",
+      "16_wordlevel.py": "e0e9b1203c31fc74d4cd430354f89ca551f126417afe1601d0e70a01e5ac6e88",
+      "17_wordlevel_summary.py": "df4438a17ccf9f2d448b8cc0fcfe0583a07ad345baef6ee3e8c8a7d61a535652",
+      "19_cond7_analysis.py": "2e83d449f59361727e7588ccfa3f3d84ccf968143ed72343c8bab86d8109614e",
+      "20_item_variance.py": "b92495d96d4f93e30f8d542cb7336e187d4eafd382ad59d8b86ae583648d540f",
+      "21_freegen.py": "ed5a78920a27cc8cdff67024ece1cd29ea224068b4d003fffbd6d8b8d1449213",
+      "22_freegen_summary.py": "37c26e00ea3cb1f25fed0895f30f9d787f4adec28b3e5206f267272001648f50",
+      "23_dsh_audit.py": "d5a5404170a5641449e560f308efc9815667a2bd57a9ab8be710ec851b3699f5",
+      "24_dsh_make_smoke_dataset.py": "096bcbea6236c4071b3ce2e3f1820590f578b2d7d8ca48348181424f4fadece7",
+      "25_dsh_compare_extract.py": "07c1d96e9ea229030333bd7e7e8c08a4436bebfb51f69589a05c201d14211be6",
+      "26_dsh_smoke_verify.py": "e1b0dcdfce34b4f5642f1b8ce3e6f7cbd30b83cded00a6c097cc5388f91f559e",
+      "27_dsh_make_missing_dataset.py": "df34c5a2ea953f71339ecd5196e579282c6946d87ac96124348058e28b55455a",
+      "28_dsh_verify_claims.py": "28c4d1974f6ed7d6f733bf36ecdbc229c45afc640992c080430b6c181350e78e",
+      "29_dsh_verify_round.py": "0f401f9d6c511f4a4d0e73cb07aab633802301afb34239929ca19eeb6b749dca",
+      "30_download_alt_families.py": "67ee0801d9b74ee4c3f7036ea074617e8d250ccc10572aa6b91cbc2da58faba9",
+      "RUN_DEMO.py": "994bbe82ac9866b90d695f150023b14856bbf8c641c4fd66ccd74db44207ec00",
+      "_chat_span.py": "1fc69db95133fc2c9f530513738b44b5c6d9b7b279e091fd8a99d5cf5efbf82b",
+      "_debug_lens.py": "7b681c4be53006dd6c3ca1a06b49401a0b0ef4394320f800e8e1851181b93cce",
+      "_evaluation.py": "fd007002093cbff651aec7d94c9a98e0a56dd95674294ae54dafe703f1b9df7c",
+      "_lens.py": "7600a2ac24a8621319d4d02410027029b735069c030754db9f12af0fa61139c7",
+      "_patch_controls.py": "4e296f99c7d6c47faaf1ed972a1edbf637d0409954392ecaf674bdb9a2668150",
+      "_readout.py": "8e3328a96fbf7e2eef02e9822ecfa949b974ff3cbc442bc4bc593059123b7916",
+      "_run_guard.py": "ce7f7c7bc176bf51485b94cf93c75ad3b4fc7ddb4ea3b5bc413da00983d295b1",
+      "_terms_util.py": "700e1265c2482dfffc3bff4cacefd274f2a34fc5200c55d4f522c0ab486654d7",
+      "archive_04_patch_v1.py": "1ae5b4ce43b083647b8e3386626d7f1f66cde8673caeba7801e9221389f83f42",
+      "demo_layers.py": "c556cc8b955e267db8a647aec5eaeb7b8bad03ee00dd2ef80b111d13ecbf28bb",
+      "prompts.py": "130e1b4043ef460b36bf680ea4ba9281cd92d48a2e7586a710a00afa779784fa",
+      "terms.py": "b42aaa325e75b46cfaed27e9abd3fecfb359ae22303e352ddeb5dcc9308b75b6",
+      "terms_b.py": "28f8c24bba112af9caf7c13a93fd19a736588dba56f97350e40bbc255d861556",
+      "terms_c.py": "e230b2c0709c0ad5521c4d0b33da4995f84e59e19fb517fdb4449e81bb3819f7",
+      "terms_clean.py": "67700d3e8eb248fbb76fd723c925a1939cb2f0c2a04289b21fbbbd4624f36e89",
+      "terms_d.py": "3cef563870997404d55d38d6aa43afc0632b0ce0cd60fe4b313d3a8f86e925ae",
+      "terms_e.py": "043751df713cbe14ae4ad224555fc8995ee9344f87090a4be5f0cceb618ca412",
+      "terms_sent2.py": "92cdd6d7f78ade981211f1e5d1df409caccfbd63261c4516e37daeadddd71e36"
+    },
+    "key_fields": [
+      "term",
+      "condition"
+    ],
+    "expected_keys": [
+      [
+        "ace",
+        "cond0_noctx"
+      ],
+      [
+        "ace",
+        "cond1_default"
+      ],
+      [
+        "ace",
+        "cond2_gaming"
+      ],
+      [
+        "ace",
+        "cond3_glossary"
+      ],
+      [
+        "ace",
+        "cond4_frame_everyday"
+      ],
+      [
+        "ace",
+        "cond5_frame_gaming"
+      ],
+      [
+        "ace",
+        "cond6_glossary_explain"
+      ],
+      [
+        "ace",
+        "cond7_glossary_clean"
+      ]
+    ]
+  },
+  "status": "complete",
+  "started_or_resumed_utc": "2026-09-17T07:25:27.031682+00:00",
+  "completed_units": 8,
+  "expected_units": 8,
+  "checked_utc": "2026-09-17T07:25:30.478753+00:00"
+}

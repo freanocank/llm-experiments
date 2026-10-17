@@ -1,0 +1,56 @@
+{
+  "utc": "2026-10-12T08:01:14.754601+00:00",
+  "status": "PASS",
+  "checks": [
+    "original inputs and new protocol/prepared input hashes unchanged",
+    "all2600 transformed triples and1300 original outputs reconciled with full body preservation for header condition",
+    "all scores linked to full new inputs or identical frozen original triples; no dropped rows",
+    "78 aggregate values independently recomputed with public SacreBLEU and arithmetic means",
+    "group+round bootstrap uses the original fixed algorithm, with public API spotchecks in the analyzer"
+  ],
+  "neural_scores_recomputed_here": false,
+  "new_COMET_unique_full_inputs": 842,
+  "new_generation_or_API_or_training": false,
+  "conditions": {
+    "header_only": {
+      "logical_rows": 1300,
+      "headers_removed": 175,
+      "all_IDs_order_and_full_suffix_roundtrips": true,
+      "input_transform_independently_reconstructed": true,
+      "all39_aggregates_independently_recomputed": true,
+      "all_score_links_verified": true,
+      "leftover_marker_rows": 0
+    },
+    "visible_text_sensitivity": {
+      "logical_rows": 1300,
+      "headers_removed": 175,
+      "all_IDs_order_and_full_suffix_roundtrips": true,
+      "input_transform_independently_reconstructed": true,
+      "all39_aggregates_independently_recomputed": true,
+      "all_score_links_verified": true,
+      "leftover_marker_rows": 33
+    }
+  },
+  "files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-format-ablation-20261012/summary.json",
+      "sha256": "402725330e1ff1f003437b0cd4babc8c000f0d866d8b141d2f1145a98125f5b8"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-format-ablation-20261012/new-comet-scores.jsonl",
+      "sha256": "51a7d75a2d1b58f25cf88c1c813c36ee85f12a36c93df0bcb451051f29428075"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-format-ablation-20261012/逐条去格式对照.csv",
+      "sha256": "a482a25b2e27574b63555dc1937f65e7d2172f597204ab5b8f6eb4508ec81c88"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-format-ablation-20261012/汇总.csv",
+      "sha256": "4c7fbe1b4d520cbc08d032eaf48006d65a67809c840c8451af252c60b729a021"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/audit_challenge_format_ablation_20261012.py",
+      "sha256": "78ec33fc6f223456aef1e6f5f9b211994fee4b9304d39e0f0aa5aa6103f097d1"
+    }
+  ]
+}

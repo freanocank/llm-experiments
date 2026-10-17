@@ -1,0 +1,6 @@
+负向自检 A：比较脚本键集不同 → 非零退出
+  scripts/25_dsh_compare_extract.py --a <8单元> --b <4单元> --strict
+  → ValueError + 退出码 1（实测）
+
+负向自检 B：把 patching 的 term_self.shift 改成 0.5 → 26 号脚本必须失败
+  → 见 26_negative_test.txt

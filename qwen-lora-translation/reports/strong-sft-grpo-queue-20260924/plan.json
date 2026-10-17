@@ -1,0 +1,163 @@
+{
+  "utc": "2026-09-24T01:13:28.612732+00:00",
+  "scope": "Separate G from fixed v2 rank16 SFT step6928; smoke then reset/formal then full independent metrics",
+  "upstream_pid": 65220,
+  "upstream_plan_sha256": "43298142a09f5e374922c2e7a6929676b26a11e5dc5c2cf10a5e9aaa72eab594",
+  "phases": [
+    {
+      "name": "upstream_independent_audit",
+      "command": [
+        "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python",
+        "-u",
+        "scripts/verify_sft_v2_next_stage_20260924.py"
+      ],
+      "completion_file": "reports/sft-v2-next-stage-queue-20260924/independent-compute-audit.json",
+      "completion_key": "status",
+      "completion_value": "PASS"
+    },
+    {
+      "name": "G_smoke",
+      "command": [
+        "/home/researcher/venvs/mlx-vlm/bin/python",
+        "-u",
+        "scripts/run_metricx_grpo_v2_rank16_20260924.py",
+        "--mode",
+        "smoke",
+        "--arm",
+        "G",
+        "--config",
+        "configs/grpo_strong_v2_rank16_20260924.json",
+        "--run-dir",
+        "runs/2026-09-24_metricx_strong_sft_smoke_g_01"
+      ],
+      "completion_file": "runs/2026-09-24_metricx_strong_sft_smoke_g_01/run-manifest.json",
+      "completion_key": "status",
+      "completion_value": "complete",
+      "policy_training": true
+    },
+    {
+      "name": "G_formal",
+      "command": [
+        "/home/researcher/venvs/mlx-vlm/bin/python",
+        "-u",
+        "scripts/run_metricx_grpo_v2_rank16_20260924.py",
+        "--mode",
+        "train",
+        "--arm",
+        "G",
+        "--config",
+        "configs/grpo_strong_v2_rank16_20260924.json",
+        "--run-dir",
+        "runs/2026-09-24_metricx_strong_sft_grpo_g_01",
+        "--smoke-run",
+        "runs/2026-09-24_metricx_strong_sft_smoke_g_01"
+      ],
+      "completion_file": "runs/2026-09-24_metricx_strong_sft_grpo_g_01/run-manifest.json",
+      "completion_key": "status",
+      "completion_value": "complete",
+      "policy_training": true
+    },
+    {
+      "name": "G_COMET_BLEU_chrF",
+      "command": [
+        "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/bin/python",
+        "-u",
+        "scripts/analyze_metricx_grpo_v2_rank16_20260924.py",
+        "--runs",
+        "runs/2026-09-24_metricx_strong_sft_grpo_g_01",
+        "--output",
+        "reports/strong-sft-grpo-g-20260924"
+      ],
+      "completion_file": "reports/strong-sft-grpo-g-20260924/summary.json",
+      "completion_key": "records",
+      "completion_value": 200
+    }
+  ],
+  "frozen_files": [
+    {
+      "path": "scripts/run_strong_sft_grpo_queue_20260924.py",
+      "sha256": "983332c41bf8f32d022bf93069a17e0f2976d12bc72d5837733a6eee826a8bee"
+    },
+    {
+      "path": "scripts/verify_sft_v2_next_stage_20260924.py",
+      "sha256": "90dc563061f694b54c35748888028f4d5a145e53a07374f646b88b229e37fe0b"
+    },
+    {
+      "path": "scripts/run_metricx_grpo_v2_rank16_20260924.py",
+      "sha256": "29f216457fd14b729e62fdc83438f5bb097023ce5a85c842134d7c3f6c96bea6"
+    },
+    {
+      "path": "scripts/analyze_metricx_grpo_v2_rank16_20260924.py",
+      "sha256": "e59febff3095fabbf907117dc3a42f0ef9463c5df44f5f2e1bfa511071b2ff7f"
+    },
+    {
+      "path": "scripts/analyze_sft_v2_epochs_20260924.py",
+      "sha256": "3accbe6ef73de81c01dbb7600c9787ec58e6b9f85b371f68d42dbb85a72d209f"
+    },
+    {
+      "path": "scripts/analyze_sft_ablation.py",
+      "sha256": "67d4eb0d895bff81033321d6ae873a5a5c8d7922ea9722469edaeb459ed0e107"
+    },
+    {
+      "path": "scripts/compare_expanded_candidate.py",
+      "sha256": "c61fa7bbff2dd3bb3b9e39cc70e76c622d60e2b6d17d81f1957f99b63110772a"
+    },
+    {
+      "path": "scripts/grpo_policy.py",
+      "sha256": "b77621bed6c8675c13259d61362a029f0c487710dba1ad73eae082f7f3d42a34"
+    },
+    {
+      "path": "scripts/grpo_precision.py",
+      "sha256": "3f91ad7b52aac121f9c10063f8b8d65ed9bac12be27104dc9d1fbd56060831dd"
+    },
+    {
+      "path": "scripts/grpo_rewards.py",
+      "sha256": "3d74e1c83de23fe7a4040223b3a6c177979ca3a47600455a95db8b5b0163236f"
+    },
+    {
+      "path": "scripts/metricx_rewards.py",
+      "sha256": "31bd6c194db347804204dd18abcd5504cbb648162e3408821301c4daf6673098"
+    },
+    {
+      "path": "scripts/metricx_reward_worker.py",
+      "sha256": "9a6568566a36d47b56ef3e504d1bfadea02357609d734c0729682312636a91d8"
+    },
+    {
+      "path": "scripts/grpo_client.py",
+      "sha256": "dc88fb14ba8747538a79346abefb21f372a0cd2858cdb1389417c4fd5cbd4826"
+    },
+    {
+      "path": "scripts/run_valid_comparison.py",
+      "sha256": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822"
+    },
+    {
+      "path": "scripts/run_ek2_sft.py",
+      "sha256": "f4113dff143b1393df63b0eaffed8ebb79809da23741d9283092c916527f0d3c"
+    },
+    {
+      "path": "scripts/grpo_native_eval.py",
+      "sha256": "e3438abd12a3f3510f335456144dc59964a9eabf3fcb092a2d77048054cb5e4d"
+    },
+    {
+      "path": "scripts/sft_support.py",
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    },
+    {
+      "path": "scripts/run_expanded_sft_depth32_v2.py",
+      "sha256": "c078192fdc70af6949161c424c2cf9de8e4bd4fbc5273b79f759fe26bc8904a1"
+    },
+    {
+      "path": "scripts/corpus_rules.py",
+      "sha256": "2171fe84c67f5c2c7d233b71c332151d4bfef402e7d857e88d67b86f8a666a3b"
+    },
+    {
+      "path": "configs/grpo_strong_v2_rank16_20260924.json",
+      "sha256": "998316f9d71cd979e6794478b241be3566d576f2df050da225b2eb2f6865911a"
+    }
+  ],
+  "max_concurrent_GPU_training": 1,
+  "final_test_challenge": "NOT_USED",
+  "new_downloads": 0,
+  "new_API_calls": 0,
+  "archive": "PENDING_AFTER_VERIFIED_RESULTS"
+}

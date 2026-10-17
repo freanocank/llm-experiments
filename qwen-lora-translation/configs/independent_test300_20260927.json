@@ -1,0 +1,261 @@
+{
+  "created_utc": "2026-09-27T10:07:02.024362+00:00",
+  "status": "PREREGISTERED_BEFORE_TEST_TEXT_ACCESS",
+  "authorization": "User go after recommendation to freeze four candidates and execute independent test300; no new training or recurring automation",
+  "candidates": [
+    {
+      "system": "SFT_S",
+      "selected_step": 6928,
+      "adapter": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapters.safetensors",
+      "sha256": "4c70830084ad5615bcc683334b4072daff1f5630d75640f5b01624edb9a6dd19",
+      "reproduction_report": "reports/strong-sft-grpo-low-lr-20260924/comparison.local.json",
+      "reproduction_column": "S"
+    },
+    {
+      "system": "G_seed42",
+      "seed": 42,
+      "selected_step": 750,
+      "selection": "lowest validation MetricX among original four checkpoints; unchanged",
+      "adapter": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750/adapters.safetensors",
+      "sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+      "report_manifest_sha256": "7bc85175e6cc506e4bb333cb5eb60f65516f58afd1d5b7e2c01eeba87a9d2247",
+      "reproduction_report": "reports/strong-sft-grpo-low-lr-20260924/comparison.local.json",
+      "reproduction_column": "G"
+    },
+    {
+      "system": "G_seed43",
+      "seed": 43,
+      "selected_step": 750,
+      "selection": "lowest validation MetricX among original four checkpoints; unchanged",
+      "adapter": "adapters/2026-09-27_metricx_half_lr_seed43_train_01/step-0750/adapters.safetensors",
+      "sha256": "6874c495e7d00197d5b459c9beacf4ced03befd5f8113b85fc1e31b3a81b628a",
+      "report_manifest_sha256": "2292988bd532daa6f89171f2711f89cbf57e173ea2faaec541056ac7c9185aa9",
+      "reproduction_report": "reports/grpo-half-lr-seed43-20260927/comparison.local.json",
+      "reproduction_column": "G"
+    },
+    {
+      "system": "G_seed44",
+      "seed": 44,
+      "selected_step": 500,
+      "selection": "lowest validation MetricX among original four checkpoints; unchanged",
+      "adapter": "adapters/2026-09-27_metricx_half_lr_seed44_train_01/step-0500/adapters.safetensors",
+      "sha256": "9681ee56b379ac2f8073186e86bd52cfe85f36fd1db75a51bba9031c52116426",
+      "report_manifest_sha256": "db06ba1276af64b71becf92559a7221f2765616c91fd823f793c4384093069ac",
+      "reproduction_report": "reports/grpo-half-lr-seed44-20260927/comparison.local.json",
+      "reproduction_column": "G"
+    }
+  ],
+  "required_files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/test.jsonl",
+      "bytes": 732550,
+      "sha256": "490b56bf9fba7e5725e045d30aae458913553bd6c4539e504193ca0c49c7f5c9"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/evaluation/test.inputs.jsonl",
+      "bytes": 318624,
+      "sha256": "82dd49bfd53ffc7f13440d8e70696c201c81e5fdd1b87a79c9da4fd17edd9d5a"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/evaluation/test.references.jsonl",
+      "bytes": 143101,
+      "sha256": "d0de04ec3f4e8c782469ff8ab3814bf73f17b79f53d6cebb7ab32ba75f4a8fb8"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/prompt.json",
+      "bytes": 1222,
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/training/sft/valid.jsonl",
+      "bytes": 173375,
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/grpo-half-lr-seed43-20260927/comparison.local.json",
+      "bytes": 422590,
+      "sha256": "e3d7cd0990c3632133235e429879522751c7b81becf010ba7d44e07d533cbc28"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/grpo-half-lr-seed44-20260927/comparison.local.json",
+      "bytes": 422206,
+      "sha256": "815fea6c0c8cf915ecc1f62dbd6411bd4c0ad24f551bbcc466d1c011e85de006"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/strong-sft-grpo-low-lr-20260924/comparison.local.json",
+      "bytes": 422552,
+      "sha256": "33b1948759b86cabc9cf61312f3437619702602e80a2a8814421c808f1edcdba"
+    },
+    {
+      "path": "/home/researcher/Models/metrics/wmt22-comet-da/checkpoints/model.ckpt",
+      "bytes": 2323649073,
+      "sha256": "e213091cde220f97b89f8bdfa750c458cfea741ad62affb455b59900210ff2af"
+    },
+    {
+      "path": "/home/researcher/Models/metrics/xlm-roberta-large-tokenizer/README.md",
+      "bytes": 5241,
+      "sha256": "91cd3a7fe31e0695240283d76aad420bbbca29fe5fcc45f7c260362c2949beb9"
+    },
+    {
+      "path": "/home/researcher/Models/metrics/xlm-roberta-large-tokenizer/config.json",
+      "bytes": 616,
+      "sha256": "ec7c3a99c58a38ebb702a2297f1c4586944e841b5eb29d201ff87e0f9c9abe0e"
+    },
+    {
+      "path": "/home/researcher/Models/metrics/xlm-roberta-large-tokenizer/sentencepiece.bpe.model",
+      "bytes": 5069051,
+      "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+    },
+    {
+      "path": "/home/researcher/Models/metrics/xlm-roberta-large-tokenizer/tokenizer.json",
+      "bytes": 9096718,
+      "sha256": "a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c"
+    },
+    {
+      "path": "/home/researcher/Models/metrics/xlm-roberta-large-tokenizer/tokenizer_config.json",
+      "bytes": 25,
+      "sha256": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/SOURCE.json",
+      "bytes": 3993,
+      "sha256": "f2c74f3a85a5261635729272defab57b1b9aaa37c2e7a2684ce01ed049a8d22f"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/chat_template.jinja",
+      "bytes": 7756,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/config.json",
+      "bytes": 3366,
+      "sha256": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors",
+      "bytes": 3034300695,
+      "sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/model.safetensors.index.json",
+      "bytes": 101944,
+      "sha256": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/preprocessor_config.json",
+      "bytes": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/processor_config.json",
+      "bytes": 1300,
+      "sha256": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/tokenizer.json",
+      "bytes": 19989343,
+      "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/tokenizer_config.json",
+      "bytes": 1139,
+      "sha256": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/video_preprocessor_config.json",
+      "bytes": 385,
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+    },
+    {
+      "path": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit/vocab.json",
+      "bytes": 6722759,
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    }
+  ],
+  "test_population": 300,
+  "challenge_access": "NOT_PERMITTED_THIS_RUN",
+  "generation": {
+    "max_new_tokens": 512,
+    "local": "greedy argmax native precision, fresh cache each item, seed42, no penalties",
+    "api_temperature": 0,
+    "top_p": 1,
+    "thinking": false,
+    "prompt": "unchanged serialized source-only messages",
+    "local_total_context_limit": 4096,
+    "postprocessing": "strip outer whitespace only",
+    "retain_full_raw_text_and_tokens": true
+  },
+  "api": {
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "repetitions": 10,
+    "max_parallel": 2,
+    "attempts_per_record": 3,
+    "hard_cap_usd": 5.0,
+    "reserve_every_attempt_before_send": true,
+    "no_refund_uncertain_failures": true,
+    "price_checked_utc": "2026-09-27T10:07:02.024502+00:00",
+    "price_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "conservative_peak_usd_per_million": {
+      "input": 0.3,
+      "output": 1.2
+    },
+    "price_estimate_not_invoice": true
+  },
+  "scoring": {
+    "COMET": "wmt22-comet-da fixed local checkpoint, raw mean, no clamp",
+    "COMET_input_capacity_with_special_tokens": 512,
+    "batch_size": 4,
+    "device": "mps",
+    "overflow": "STOP primary comparison; preserve all full outputs; no truncation, substitution, subset or synthetic penalty",
+    "BLEU": "SacreBLEU zh exp smoothing effective_order=False",
+    "chrF": "char_order6 word_order0 beta2",
+    "all_outputs_included": true
+  },
+  "inference_failure": "stop affected computation preserving output and recoverable prefix; never fabricate output; no selective output retry",
+  "primary_contrast": "mean of three frozen GRPO system corpus scores minus mean of ten DeepSeek repetition corpus scores; not ensemble, 300 independent source rows not 3900",
+  "uncertainty": {
+    "paired_cluster": "leakage_group_id",
+    "group_bootstrap_draws": 2000,
+    "group_seed": 42,
+    "deepseek_repeat_resampling": 10,
+    "repeat_seed": 20260927,
+    "interval": "two-sided percentile95",
+    "GRPO_seeds": "three fixed conditional branches, all included without seed resampling; future seed generalization not claimed",
+    "BLEU": "recompute corpus metric for each source-group resample, then average systems"
+  },
+  "stable_numeric_lead_rule": "Each of three fixed GRPO point estimates exceeds DeepSeek ten-repeat mean on both COMET and BLEU, and both primary paired group plus repeat bootstrap 95% lower bounds exceed zero. chrF auxiliary. Human localization quality and formatting reported separately; no omnibus quality claim without review.",
+  "no_test_reselection_or_tuning": true,
+  "validation_claims_are_separate": true,
+  "format": "syntax_flags are review candidates, not confirmed error rates; retain caps/empty outputs",
+  "review": {
+    "source_stratified_items": 60,
+    "seed": 42,
+    "arms": [
+      "SFT_S",
+      "G_seed42",
+      "G_seed43",
+      "G_seed44",
+      "DS_01"
+    ],
+    "DS_round": "round1 fixed before output",
+    "human_status": "NOT_RUN"
+  },
+  "training_and_development_files": {
+    "SFT_expanded6928": "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+    "SFT_initial1006": "data/prepared/ek2-real-v0.1/canonical/train_sft.jsonl",
+    "GRPO1003": "data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl",
+    "validation200": "data/prepared/ek2-real-v0.1/canonical/valid.jsonl"
+  },
+  "generation_source_files": [
+    "independent_test_support_20260927.py",
+    "prepare_independent_test300_20260927.py",
+    "run_independent_local_20260927.py",
+    "run_independent_api_20260927.py",
+    "run_valid_comparison.py",
+    "run_deepseek_valid.py",
+    "sft_support.py",
+    "corpus_rules.py",
+    "final_eval_support.py"
+  ]
+}

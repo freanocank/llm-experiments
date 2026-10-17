@@ -1,0 +1,275 @@
+{
+  "completed_utc": "2026-09-22T12:02:34+00:00",
+  "capacity": {
+    "checkpoint_sha256": "e213091cde220f97b89f8bdfa750c458cfea741ad62affb455b59900210ff2af",
+    "encoder_config_max_position_embeddings": 514,
+    "actual_position_embedding_shape": [
+      514,
+      1024
+    ],
+    "encoder_max_positions": 512,
+    "tokenizer_model_max_length": 512,
+    "actual_prepare_sample_max_length": 510,
+    "embedding_checks": [
+      {
+        "sequence_tokens": 512,
+        "highest_position": 513,
+        "result": "accepted"
+      },
+      {
+        "sequence_tokens": 513,
+        "highest_position": 514,
+        "result": "IndexError"
+      },
+      {
+        "sequence_tokens": 1024,
+        "highest_position": 1025,
+        "result": "IndexError"
+      }
+    ],
+    "fixture_raw_tokens": 2002,
+    "fixture_actual_encoded_tokens": 510
+  },
+  "historical_audits": [
+    {
+      "scope": "completed_validation_base",
+      "records": 200,
+      "maximum_tokens": {
+        "src": 267,
+        "mt": 284,
+        "ref": 266
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "completed_validation_sft",
+      "records": 200,
+      "maximum_tokens": {
+        "src": 267,
+        "mt": 233,
+        "ref": 266
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "completed_validation_deepseek",
+      "records": 200,
+      "maximum_tokens": {
+        "src": 267,
+        "mt": 238,
+        "ref": 266
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "completed_validation_sft_2",
+      "records": 200,
+      "maximum_tokens": {
+        "src": 267,
+        "mt": 243,
+        "ref": 266
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "completed_validation_sft_3",
+      "records": 200,
+      "maximum_tokens": {
+        "src": 267,
+        "mt": 241,
+        "ref": 266
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "completed_validation_sft_4",
+      "records": 200,
+      "maximum_tokens": {
+        "src": 267,
+        "mt": 248,
+        "ref": 266
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "completed_validation_rank16",
+      "records": 200,
+      "maximum_tokens": {
+        "src": 267,
+        "mt": 241,
+        "ref": 266
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "completed_validation_lr5e6",
+      "records": 200,
+      "maximum_tokens": {
+        "src": 267,
+        "mt": 236,
+        "ref": 266
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_c_01",
+      "records": 188,
+      "maximum_tokens": {
+        "src": 186,
+        "mt": 180,
+        "ref": 183
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_c_02",
+      "records": 860,
+      "maximum_tokens": {
+        "src": 266,
+        "mt": 273,
+        "ref": 238
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_d_01",
+      "records": 336,
+      "maximum_tokens": {
+        "src": 246,
+        "mt": 254,
+        "ref": 183
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_d_02",
+      "records": 860,
+      "maximum_tokens": {
+        "src": 266,
+        "mt": 277,
+        "ref": 238
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_smoke_01",
+      "records": 4,
+      "maximum_tokens": {
+        "src": 445,
+        "mt": 436,
+        "ref": 434
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_smoke_02",
+      "records": 40,
+      "maximum_tokens": {
+        "src": 445,
+        "mt": 436,
+        "ref": 434
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_smoke_c_03",
+      "records": 200,
+      "maximum_tokens": {
+        "src": 445,
+        "mt": 436,
+        "ref": 434
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_smoke_c_04",
+      "records": 88,
+      "maximum_tokens": {
+        "src": 445,
+        "mt": 436,
+        "ref": 434
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_smoke_d_01",
+      "records": 40,
+      "maximum_tokens": {
+        "src": 445,
+        "mt": 436,
+        "ref": 434
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_smoke_d_02",
+      "records": 200,
+      "maximum_tokens": {
+        "src": 445,
+        "mt": 436,
+        "ref": 434
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_smoke_d_03",
+      "records": 88,
+      "maximum_tokens": {
+        "src": 445,
+        "mt": 436,
+        "ref": 434
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_smoke_f_01",
+      "records": 40,
+      "maximum_tokens": {
+        "src": 445,
+        "mt": 429,
+        "ref": 434
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    },
+    {
+      "scope": "2026-09-22_grpo_smoke_f_02",
+      "records": 200,
+      "maximum_tokens": {
+        "src": 445,
+        "mt": 429,
+        "ref": 434
+      },
+      "over_actual_preprocessing_limit": 0,
+      "affected": []
+    }
+  ],
+  "normal_score_check": {
+    "new_cpu_score": 0.7732095718383789,
+    "historical_mps_score": 0.7732102870941162,
+    "absolute_difference": 7.152557373046875e-07
+  },
+  "policy_updates": 0,
+  "final_test_text_access": false,
+  "physical_embedding_probe_not_a_full_encoder_forward": true,
+  "failed_step216_candidates_unavailable": true
+}

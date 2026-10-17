@@ -1,0 +1,28 @@
+{
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
+  "model_id_kind": "moving API alias; retain returned model and fingerprint",
+  "temperature": 0,
+  "top_p": 1,
+  "max_tokens": 512,
+  "thinking": {
+    "type": "disabled"
+  },
+  "stream": false,
+  "presence_penalty": 0,
+  "frequency_penalty": 0,
+  "seed": null,
+  "seed_note": "Provider seed not supported/assumed; local greedy seed is not an API reproducibility guarantee.",
+  "sample": "same 200 validation prompts as local A/B",
+  "prompt_file_sha256": "67b9ad2880cedab717e06ce5a01e46a086aa11a2dd6679f4961b058c435348ac",
+  "source_documentation": [
+    "https://api-docs.deepseek.com/api/create-chat-completion/",
+    "https://api-docs.deepseek.com/guides/thinking_mode/"
+  ],
+  "max_parallel_requests": 2,
+  "max_attempts_per_record": 3,
+  "timeout_seconds": 60,
+  "postprocessing": "strip outer whitespace only; retain complete raw provider response",
+  "scope": "VALIDATION DEVELOPMENT PREVIEW; no final test, no project assets",
+  "credentials": "read from local private configuration; never copied to run artifacts"
+}

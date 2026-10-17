@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "parent_run": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01",
+  "initial_step": 6928,
+  "new_steps": 3464,
+  "total_steps": 10392,
+  "new_supervised_tokens": 96841,
+  "total_supervised_tokens": 289933,
+  "train_records": 6928,
+  "rank": 16,
+  "last_blocks": 32,
+  "learning_rate": 5e-06,
+  "checkpoints": [
+    {
+      "step": 6928,
+      "epoch": 1.0,
+      "loss": 1.219385681971712,
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928",
+      "sha256": "4c70830084ad5615bcc683334b4072daff1f5630d75640f5b01624edb9a6dd19",
+      "optimizer_sha256": "8ff9092981ef936829c70f1fca974791cd683025cef3218e81d611eebecf997b"
+    },
+    {
+      "step": 8660,
+      "path": "adapters/2026-09-24_sft_v2_rank16_epochs_01/step-8660",
+      "sha256": "6e56a3a6676f29d1d11bcb5e9dc7df0907d8d1b08df9e0858da802dda337da57",
+      "optimizer_sha256": "83bf30ef4e277bbadd1443291ec82411187f09d079db41c8ef4a22ab0ff7f261",
+      "config_sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+      "adam_step": 8660,
+      "loss": 1.330602866484437,
+      "epoch": 1.25
+    },
+    {
+      "step": 10392,
+      "path": "adapters/2026-09-24_sft_v2_rank16_epochs_01/step-10392",
+      "sha256": "1144e42e6601b376fd35c6d87722a5e519b59531103a303997adc1f11b59b004",
+      "optimizer_sha256": "d39e272a0ef1f6c9278512887221829c8ac68acfa1de41bae0f756064c869ab4",
+      "config_sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+      "adam_step": 10392,
+      "loss": 1.3122068480176312,
+      "epoch": 1.5
+    }
+  ],
+  "selected_step": 6928,
+  "selected_adapter": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928",
+  "selection": "minimum reference-token-weighted validation loss among 6928/8660/10392; earliest tie; report all three regardless of selection",
+  "trainable_parameters": 32464896,
+  "continuation_token_weighted_loss": 0.7758155903634407,
+  "training_update_seconds": 6605.964574139449,
+  "training_validation_wall_seconds": 6767.595263666939,
+  "peak_training_metal_gb": 19.455882612,
+  "process_max_rss_bytes": 4392779776,
+  "generation": {
+    "8660": {
+      "translations": 200,
+      "caps": 0,
+      "empty": 0,
+      "format_risk_records": 4,
+      "reload_loss_difference": 0.0,
+      "reload_greedy_equal": true
+    },
+    "10392": {
+      "translations": 200,
+      "caps": 0,
+      "empty": 0,
+      "format_risk_records": 4,
+      "reload_loss_difference": 0.0,
+      "reload_greedy_equal": true
+    }
+  },
+  "base_weight_unchanged": true,
+  "COMET_BLEU_chrF": "PENDING_SEPARATE_SCORING",
+  "test_challenge": "NOT_USED"
+}

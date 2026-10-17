@@ -1,0 +1,67 @@
+{
+  "utc": "2026-09-24T06:19:06+00:00",
+  "protocol_sha256": "cb025ed2461e8ff5a2c784eb4ad3d54db61618e2a43d92628f70880b565f45ee",
+  "status": "PASS",
+  "scope": "CPU_STATIC_AND_REAL_ADAM_RESTORE_NOT_GPU_TRAINING",
+  "verified_source_files": 115,
+  "matched_fields": [
+    "model",
+    "base_sha256",
+    "dataset",
+    "dataset_manifest_sha256",
+    "seed",
+    "rank",
+    "last_blocks",
+    "lora_direct_scale",
+    "dropout",
+    "batch_size",
+    "lr_schedule",
+    "gradient_clip_norm",
+    "max_sequence_tokens",
+    "truncation",
+    "parent_run",
+    "parent_manifest_sha256",
+    "initial_adapter",
+    "initial_step",
+    "train_count",
+    "first_epoch_supervised_tokens",
+    "additional_steps",
+    "validation_steps",
+    "comparison_steps",
+    "checkpoint_selection",
+    "sample_order",
+    "order_file",
+    "runtime_helpers",
+    "technical_probe",
+    "recovery_every_new_steps",
+    "reference_report",
+    "new_supervised_tokens",
+    "test_challenge",
+    "no_new_api_calls"
+  ],
+  "only_effective_training_setting_changed": {
+    "learning_rate": [
+      5e-06,
+      1e-06
+    ]
+  },
+  "train_records": 6928,
+  "valid_records": 200,
+  "new_steps": 3464,
+  "new_supervised_tokens": 96841,
+  "restored_real_adam": {
+    "status": "PASS",
+    "step": 6928,
+    "parent_learning_rate": 4.999999873689376e-06,
+    "effective_learning_rate": 9.999999974752427e-07,
+    "unchanged_state_tensors_except_learning_rate": 993,
+    "moments_and_counter_exact": true,
+    "optimizer_reset": false
+  },
+  "state_tensor_names_changed": [
+    "learning_rate"
+  ],
+  "wrong_parent_learning_rate_rejected": true,
+  "GPU_restore_loss_and_first_update": "NOT_RUN_UNTIL_UPSTREAM_G_EXITS",
+  "final_test_challenge": "NOT_OPENED_NOT_USED"
+}

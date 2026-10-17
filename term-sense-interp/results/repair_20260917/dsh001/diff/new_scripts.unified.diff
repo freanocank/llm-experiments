@@ -1,0 +1,566 @@
+--- a/scripts/23_dsh_audit.py	2026-09-17 15:15:56
++++ b/scripts/23_dsh_audit.py	2026-09-17 15:08:32
+@@ -0,0 +1,252 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""只读现状审计（DSH 任务 001 / 第 1 项）。
++
++**本脚本不做任何修复、不写任何结果产物**，只回答三个问题：
++
++1. 每个自由生成文件的 (term, condition) **真实键覆盖**是多少？缺哪些键？
++   （旧 HANDOFF 说 1.5B-instruct 只有 1300 条、14B-instruct 只有 300 条，
++    需要用**文件本身的键集合**核对，而不是行数，也不采信旧交接的数字。）
++2. literal-v2 产物与原始自由生成产物的 `gen` 字段是否**逐条一致**
++   （即重判分没有连带改动原始生成文本）？两者的 SHA-256 是否稳定？
++3. 数据集的候选集里有没有**跨术语重叠**（同一个中文候选挂在两个术语上、
++   以及两术语的候选首 token 相同）——这些单元的读数彼此不独立，
++   必须列入待人工审核，**本脚本不修改任何 gold**。
++
++用法：
++    .venv/bin/python scripts/23_dsh_audit.py                 # 全量审计
++    .venv/bin/python scripts/23_dsh_audit.py --json out.json # 另存 JSON
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import sys
++from collections import defaultdict
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT / "scripts"))
++
++from _evaluation import LABELS, EVALUATION_VERSION  # noqa: E402
++from _readout import first_token_id, resolve_model_path  # noqa: E402
++
++DATASET = ROOT / "data" / "processed" / "dataset.jsonl"
++ANALYSIS = ROOT / "results" / "analysis"
++REPAIR = ROOT / "results" / "repair_20260917"
++EXCLUDE = {"burst", "push", "flash", "skip", "tempo", "drop", "lock", "life"}
++DEFAULT_TAGS = ["freegen-05b", "freegen-05bi", "freegen-15b", "freegen-15bi",
++                "freegen-14b", "freegen-14bi"]
++# 这些产物的原始 design 不是 literal-v2；只作为历史行数参考，不与新口径混用。
++LEGACY_JUDGES = {"zh_cand", "en_cand", "other", "nonzh", "ambiguous", "empty", "unknown"}
++
++
++def sha256(path: Path) -> str:
++    h = hashlib.sha256()
++    with path.open("rb") as f:
++        for chunk in iter(lambda: f.read(1 << 20), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def read_jsonl(path: Path) -> list[dict]:
++    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
++
++
++def audit_freegen(tag: str, model_for_tokenizer: str | None = None) -> dict:
++    raw = ANALYSIS / f"freegen_{tag}.jsonl"
++    lit = REPAIR / f"freegen_{tag}.literal-v2.jsonl"
++    out: dict = {"tag": tag, "raw": str(raw.relative_to(ROOT)), "literal_v2": str(lit.relative_to(ROOT))}
++    if not raw.exists():
++        out["error"] = "原始自由生成产物不存在"
++        return out
++    rows = read_jsonl(raw)
++    keys = [(r["term"], r["condition"]) for r in rows]
++    out["exists"] = True
++    out["lines"] = len(rows)
++    out["unique_keys"] = len(set(keys))
++    out["duplicate_lines"] = len(keys) - len(set(keys))
++    conds = defaultdict(int)
++    for r in rows:
++        conds[r["condition"]] += 1
++    out["by_condition"] = dict(sorted(conds.items()))
++    out["sha256"] = sha256(raw)
++    judges = defaultdict(int)
++    for r in rows:
++        judges[r.get("judge")] += 1
++    out["judge_counts_raw"] = dict(sorted(judges.items(), key=lambda kv: str(kv[0])))
++    out["raw_judge_is_legacy_design"] = any(j in LEGACY_JUDGES for j in judges)
++
++    if lit.exists():
++        lrows = read_jsonl(lit)
++        lkeys = [(r["term"], r["condition"]) for r in lrows]
++        out["literal_v2_lines"] = len(lrows)
++        out["literal_v2_sha256"] = sha256(lit)
++        out["literal_v2_key_set_equals_raw"] = set(lkeys) == set(keys)
++        by_key = {(r["term"], r["condition"]): r for r in rows}
++        mismatch = [k for k in lkeys if k in by_key and lrows[lkeys.index(k)].get("gen") != by_key[k].get("gen")]
++        out["gen_text_mismatch_vs_raw"] = len(mismatch)
++        out["literal_v2_versions"] = sorted({r.get("evaluation_version") for r in lrows})
++        lj = defaultdict(int)
++        for r in lrows:
++            lj[r.get("literal_label")] += 1
++        out["literal_label_counts"] = dict(sorted(lj.items()))
++    else:
++        out["literal_v2_missing"] = True
++    return out
++
++
++def dataset_expected(tags: list[str]) -> dict:
++    ds = read_jsonl(DATASET)
++    all_keys = {(r["term"], r["condition"]) for r in ds}
++    no_excl = {k for k in all_keys if k[0] not in EXCLUDE}
++    conds = defaultdict(set)
++    for t, c in no_excl:
++        conds[t].add(c)
++    out = {
++        "dataset_units": len(ds),
++        "dataset_unique_keys": len(all_keys),
++        "dataset_sha256": sha256(DATASET),
++        "units_excluding_EXCLUDE_terms": len(no_excl),
++        "conditions": {c: len({k for k in all_keys if k[1] == c}) for c in sorted({k[1] for k in all_keys})},
++    }
++    cov = {}
++    per_tag_missing = {}
++    union = set()
++    for tag in tags:
++        p = ANALYSIS / f"freegen_{tag}.jsonl"
++        if not p.exists():
++            per_tag_missing[tag] = {"missing_file": True, "missing_keys": sorted(no_excl)}
++            continue
++        rows = read_jsonl(p)
++        have = {(r["term"], r["condition"]) for r in rows}
++        union |= have
++        missing = sorted(no_excl - have)
++        extra = sorted(have - all_keys)
++        cov[tag] = {
++            "lines": len(rows), "unique_keys": len(have),
++            "missing": len(missing), "extra_keys_not_in_dataset": len(extra),
++            "missing_keys": [{"term": t, "condition": c} for t, c in missing],
++            "extra_keys": [{"term": t, "condition": c} for t, c in extra],
++        }
++    out["coverage"] = cov
++    out["missing_file_tags"] = per_tag_missing
++    out["union_covered"] = len(union & no_excl)
++    out["union_missing"] = len(no_excl - union)
++    out["union_missing_keys"] = [{"term": t, "condition": c} for t, c in sorted(no_excl - union)]
++    return out
++
++
++def candidate_overlap(model_path: str | None) -> dict:
++    """数据集层面的候选重叠体检（不动 gold，只列清单）。"""
++    ds = read_jsonl(DATASET)
++    seen: dict[tuple[str, str, str], int] = defaultdict(int)
++    for r in ds:
++        seen[(r["term"], r["cand_everyday"], r["cand_gaming"])] += 1
++    by_gaming = defaultdict(list)
++    by_everyday = defaultdict(list)
++    for (t, e, g) in seen:
++        by_gaming[g].append((t, e))
++        by_everyday[e].append((t, g))
++    same_gaming = {g: sorted(v) for g, v in by_gaming.items() if len(v) > 1}
++    everyday_collides_other_gaming = {
++        e: sorted(v) for e, v in by_everyday.items()
++        if len(v) > 1 or any(g == e for _, g in v)
++    }
++    res = {
++        "shared_gaming_candidate": same_gaming,
++        "shared_everyday_candidate": everyday_collides_other_gaming,
++    }
++    if model_path and Path(model_path).exists():
++        from transformers import AutoTokenizer
++        tok = AutoTokenizer.from_pretrained(resolve_model_path(model_path), local_files_only=True)
++        first = {}
++        for (t, e, g) in sorted(seen):
++            ei, _ = first_token_id(tok, e)
++            gi, _ = first_token_id(tok, g)
++            first[t] = {"cand_everyday": e, "cand_gaming": g,
++                        "first_everyday": ei, "first_gaming": gi}
++        # 跨术语：A 的日常首 token == B 的游戏首 token → 两边读数不独立
++        gfirst = defaultdict(list)
++        efirst = defaultdict(list)
++        for t, v in first.items():
++            gfirst[v["first_gaming"]].append(t)
++            efirst[v["first_everyday"]].append(t)
++        cross = []
++        for tokid, terms_g in sorted(gfirst.items(), key=lambda kv: str(kv[0])):
++            terms_e = efirst.get(tokid, [])
++            if terms_e and terms_g:
++                cross.append({"first_token_id": tokid,
++                              "as_gaming_candidate_of": sorted(terms_g),
++                              "as_everyday_candidate_of": sorted(terms_e),
++                              "decoded": tok.decode([tokid]) if tokid is not None else None})
++        res["cross_term_same_first_token"] = cross
++        res["tokenizer"] = str(resolve_model_path(model_path))
++        res["per_term_first_token"] = first
++    return res
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--tags", nargs="*", default=DEFAULT_TAGS)
++    ap.add_argument("--tokenizer-model", default=str(ROOT / "models" / "Qwen2.5-0.5B"),
++                    help="用于首 token 体检的本地分词器（默认 0.5B，禁下载）")
++    ap.add_argument("--json", default="")
++    args = ap.parse_args()
++
++    report = {
++        "audit_version": "dsh001-audit-v1",
++        "evaluation_version": EVALUATION_VERSION,
++        "labels": LABELS,
++        "freegen": [audit_freegen(t) for t in args.tags],
++        "dataset": dataset_expected(args.tags),
++        "candidates": candidate_overlap(args.tokenizer_model),
++    }
++
++    print("=" * 78)
++    print("1) 自由生成键覆盖（以文件内 (term, condition) 键集合为准，不看行数）")
++    print("=" * 78)
++    for f in report["freegen"]:
++        if f.get("error"):
++            print(f"  {f['tag']:<14} ❌ {f['error']}")
++            continue
++        print(f"  {f['tag']:<14} 行={f['lines']:<5} 唯一键={f['unique_keys']:<5} "
++              f"重复行={f['duplicate_lines']} literal-v2={'有' if f.get('literal_v2_lines') else '无'}"
++              f" 原始judge为旧设计={f['raw_judge_is_legacy_design']}")
++        if f.get("literal_v2_lines"):
++            print(f"       literal-v2 行={f['literal_v2_lines']} 键集与原始一致={f['literal_v2_key_set_equals_raw']} "
++                  f"gen 文本不一致={f['gen_text_mismatch_vs_raw']} 版本={f['literal_v2_versions']}")
++            print(f"       标签分布={f['literal_label_counts']}")
++    print(f"\n  数据集：单元={report['dataset']['dataset_units']} "
++          f"唯一键={report['dataset']['dataset_unique_keys']} "
++          f"非排除术语单元={report['dataset']['units_excluding_EXCLUDE_terms']}")
++    print(f"  数据集合集缺失键={report['dataset']['union_missing']}")
++
++    for tag, c in report["dataset"]["coverage"].items():
++        mark = "✅" if c["missing"] == 0 else "🟡"
++        print(f"  {mark} {tag:<14} 缺失键={c['missing']:<5} 多余键={c['extra_keys_not_in_dataset']}")
++        if c["missing"] and c["missing"] <= 12:
++            print(f"       缺：{[(m['term'], m['condition']) for m in c['missing_keys']]}")
++
++    print("\n" + "=" * 78)
++    print("2) 候选重叠（不动 gold，仅列待人工审核）")
++    print("=" * 78)
++    for g, lst in report["candidates"]["shared_gaming_candidate"].items():
++        print(f"  同一游戏候选 {g!r} 挂在：{lst}")
++    for e, lst in report["candidates"]["shared_everyday_candidate"].items():
++        print(f"  同一日常候选 {e!r} 挂在：{lst}")
++    cross = report["candidates"].get("cross_term_same_first_token", [])
++    print(f"  跨术语首 token 相同：{len(cross)} 组")
++    for c in cross:
++        print(f"    首token={c['decoded']!r}（{c['first_token_id']}）："
++              f"作为游戏候选={c['as_gaming_candidate_of']} 作为日常候选={c['as_everyday_candidate_of']}")
++
++    if args.json:
++        Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
++        print(f"\n写出 {args.json}")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- a/scripts/24_dsh_make_smoke_dataset.py	2026-09-17 15:15:56
++++ b/scripts/24_dsh_make_smoke_dataset.py	2026-09-17 15:10:28
+@@ -0,0 +1,39 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""从冻结数据集里抽一小批记录做烟测输入（只读原数据，不改写）。
++
++用法：
++    .venv/bin/python scripts/24_dsh_make_smoke_dataset.py \
++        --terms ace anchor bomb tank --out results/repair_20260917/dsh001/smoke/dataset_smoke.jsonl
++"""
++from __future__ import annotations
++
++import argparse
++import json
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++SRC = ROOT / "data" / "processed" / "dataset.jsonl"
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--terms", nargs="+", required=True)
++    ap.add_argument("--out", required=True)
++    args = ap.parse_args()
++
++    rows = [json.loads(l) for l in SRC.read_text(encoding="utf-8").splitlines() if l.strip()]
++    want = set(args.terms)
++    picked = [r for r in rows if r["term"] in want]
++    missing = want - {r["term"] for r in picked}
++    if missing:
++        raise ValueError(f"数据集中找不到这些术语：{sorted(missing)}")
++    out = Path(args.out)
++    out.parent.mkdir(parents=True, exist_ok=True)
++    out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in picked), encoding="utf-8")
++    print(f"写出 {out}（{len(picked)} 条，术语={sorted({r['term'] for r in picked})}）")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- a/scripts/25_dsh_compare_extract.py	2026-09-17 15:15:56
++++ b/scripts/25_dsh_compare_extract.py	2026-09-17 15:10:57
+@@ -0,0 +1,131 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""比较两个提取产物是否在**同设置**下给出同一读数（DSH 001 证据脚本）。
++
++用于回答两件事：
++1. `02_extract_hf.py` 与 `02_extract_big.py` 的结果差异有多大
++   （两者实现不同：前者 output_hidden_states，后者逐层 hook + 只取两个位置）；
++2. 产物字段是否自我一致（`term_end` 是否落在 prompt 内、
++   `readout_pos` 是否等于 `prompt_len - 1`、末层 lens 误差是否有限）。
++
++用法：
++    .venv/bin/python scripts/25_dsh_compare_extract.py \
++        --a results/baseline/dsh001_smoke_hf.jsonl \
++        --b results/baseline/dsh001_smoke_big.jsonl \
++        --json results/repair_20260917/dsh001/evidence/hf_vs_big.json
++"""
++from __future__ import annotations
++
++import argparse
++import json
++import math
++from pathlib import Path
++
++NUM_FIELDS = ("margin_readout", "margin_term", "margin_first_soft", "margin_seq_norm",
++              "readout_pos", "term_start", "term_end", "prompt_len")
++BOOL_FIELDS = ("decode_top1_is_everyday", "decode_top1_is_gaming", "prefix_ok_both")
++
++
++def read(path: Path) -> dict[tuple[str, str], dict]:
++    rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
++    keyed = {}
++    for r in rows:
++        key = (r["term"], r["condition"])
++        if key in keyed:
++            raise ValueError(f"{path.name} 有重复键 {key}")
++        keyed[key] = r
++    return keyed
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--a", required=True, help="基准产物（如 02_extract_hf）")
++    ap.add_argument("--b", required=True, help="对照产物（如 02_extract_big）")
++    ap.add_argument("--json", default="")
++    ap.add_argument("--label-a", default="")
++    ap.add_argument("--label-b", default="")
++    args = ap.parse_args()
++
++    pa, pb = Path(args.a), Path(args.b)
++    a, b = read(pa), read(pb)
++    la = args.label_a or pa.stem
++    lb = args.label_b or pb.stem
++    if set(a) != set(b):
++        raise ValueError(f"键集不同：仅 A 有 {sorted(set(a)-set(b))[:5]}，仅 B 有 {sorted(set(b)-set(a))[:5]}")
++
++    report = {"a": str(pa), "b": str(pb), "label_a": la, "label_b": lb,
++              "n_units": len(a), "key_set_equal": True,
++              "num_fields": {}, "bool_fields": {}, "decode_top1_diff": [],
++              "margin_by_layer_max_abs_diff": None, "self_consistency": {}}
++
++    print(f"== 同设置产物对比 ==\n  A = {la}（{pa.name}）\n  B = {lb}（{pb.name}）\n  单元={len(a)}  键集一致=是")
++    print(f"\n{'字段':<22}{'A 非空':>8}{'B 非空':>8}{'最大绝对差':>14}{'完全一致':>10}")
++    for f in NUM_FIELDS:
++        va = [r.get(f) for r in a.values()]
++        vb = [r.get(f) for r in b.values()]
++        both = [(x, y) for x, y in zip(va, vb) if isinstance(x, (int, float)) and isinstance(y, (int, float))]
++        diffs = [abs(x - y) for x, y in both]
++        mx = max(diffs) if diffs else None
++        exact = sum(1 for x, y in both if x == y)
++        report["num_fields"][f] = {"a_nonnull": sum(v is not None for v in va),
++                                   "b_nonnull": sum(v is not None for v in vb),
++                                   "n_compared": len(both), "max_abs_diff": mx,
++                                   "exact_equal": exact}
++        print(f"{f:<22}{sum(v is not None for v in va):>8}{sum(v is not None for v in vb):>8}"
++              f"{(f'{mx:.3e}' if mx is not None else '—'):>14}{exact:>7}/{len(both)}")
++
++    for f in BOOL_FIELDS:
++        agree = sum(1 for k in a if bool(a[k].get(f)) == bool(b[k].get(f)))
++        report["bool_fields"][f] = {"agree": agree, "n": len(a)}
++        print(f"{f:<22}{'':>16}{'':>14}{agree:>7}/{len(a)}")
++
++    top1_bad = [k for k in a if a[k].get("decode_top1") != b[k].get("decode_top1")]
++    report["decode_top1_diff"] = [{"term": t, "condition": c,
++                                   "a": a[(t, c)].get("decode_top1"), "b": b[(t, c)].get("decode_top1")}
++                                  for t, c in top1_bad]
++    print(f"\n  decode_top1 不同：{len(top1_bad)}/{len(a)}  {report['decode_top1_diff'][:5]}")
++
++    layer_diffs = []
++    for k in a:
++        ma, mb = a[k].get("margin_by_layer") or [], b[k].get("margin_by_layer") or []
++        if len(ma) != len(mb):
++            layer_diffs.append(float("inf"))
++            continue
++        for x, y in zip(ma, mb):
++            if isinstance(x, (int, float)) and isinstance(y, (int, float)) and math.isfinite(x) and math.isfinite(y):
++                layer_diffs.append(abs(x - y))
++    report["margin_by_layer_max_abs_diff"] = max(layer_diffs) if layer_diffs else None
++    report["margin_by_layer_n_compared"] = len(layer_diffs)
++    print(f"  margin_by_layer 最大绝对差：{report['margin_by_layer_max_abs_diff']}"
++          f"（比较 {len(layer_diffs)} 个数）")
++
++    print("\n== 产物自我一致性 ==")
++    for key, rows in ((la, a), (lb, b)):
++        bad_term = [t for t, r in rows.items()
++                    if r.get("term_end") is not None and not (0 <= r["term_end"] < r.get("prompt_len", 0))]
++        bad_readout = [t for t, r in rows.items()
++                       if r.get("readout_pos") is not None and r.get("prompt_len") is not None
++                       and r["readout_pos"] != r["prompt_len"] - 1]
++        errs = [r.get("lens_error") for r in rows.values() if isinstance(r.get("lens_error"), (int, float))]
++        report["self_consistency"][key] = {
++            "term_end_out_of_range": len(bad_term),
++            "readout_pos_not_last": len(bad_readout),
++            "lens_error_max": max(errs) if errs else None,
++            "lens_error_n": len(errs),
++            "has_term_pos_field": any("term_pos" in r for r in rows.values()),
++        }
++        sc = report["self_consistency"][key]
++        print(f"  {key}: term_end 越界={sc['term_end_out_of_range']} "
++              f"readout_pos≠末位={sc['readout_pos_not_last']} "
++              f"lens_error max={sc['lens_error_max']} (n={sc['lens_error_n']}) "
++              f"含 term_pos 字段={'是' if sc['has_term_pos_field'] else '否'}")
++
++    if args.json:
++        Path(args.json).parent.mkdir(parents=True, exist_ok=True)
++        Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
++        print(f"\n写出 {args.json}")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- a/scripts/26_dsh_smoke_verify.py	2026-09-17 15:15:56
++++ b/scripts/26_dsh_smoke_verify.py	2026-09-17 15:13:22
+@@ -0,0 +1,132 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""把 DSH 001 的烟测证据压成一份可核对的小结（只读产物，不跑模型）。
++
++输出：`results/repair_20260917/dsh001/evidence/verify_summary.json` + 终端表。
++
++用法：
++    .venv/bin/python scripts/26_dsh_smoke_verify.py
++"""
++from __future__ import annotations
++
++import json
++import math
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT / "scripts"))
++
++from _evaluation import LABELS  # noqa: E402
++
++D = ROOT / "results" / "repair_20260917" / "dsh001"
++ART = D / "artifacts"
++EVID = D / "evidence"
++
++CONTROLS = ("term_src", "term_rand_delta", "term_donor_delta")
++
++
++def read_rows(p: Path) -> list[dict]:
++    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
++
++
++def patching_check() -> dict:
++    rows = read_rows(ART / "dsh001_smoke_patch.jsonl")
++    self_rows = [r for r in rows if r["mode"] == "term_self"]
++    by = {}
++    for r in rows:
++        by.setdefault((r["term"], r["layer"]), {})[r["mode"]] = r
++    spreads = []
++    for (t, L), m in sorted(by.items()):
++        if all(k in m for k in CONTROLS):
++            d = [m[k]["interv_dist"] for k in CONTROLS]
++            spreads.append({"term": t, "layer": L, "distances": d,
++                            "abs_spread": max(d) - min(d),
++                            "rel_spread": (max(d) - min(d)) / max(1e-12, max(d))})
++    last = [r for r in rows if r["layer"] == max(x["layer"] for x in rows)]
++    return {
++        "rows": len(rows),
++        "terms": sorted({r["term"] for r in rows}),
++        "layers": sorted({r["layer"] for r in rows}),
++        "modes": sorted({r["mode"] for r in rows}),
++        "self_patch_max_abs_shift": max(abs(r["shift"]) for r in self_rows),
++        "self_patch_max_abs_margin_delta": max(abs(r["margin"] - r["base_margin"]) for r in self_rows),
++        "displacement_matched": spreads,
++        "displacement_worst_rel_spread": max(s["rel_spread"] for s in spreads),
++        "last_layer_usable_false": all(r["usable_layer"] is False for r in last),
++        "last_layer_n": len(last),
++        "other_layer_usable_true": sum(1 for r in rows if r["usable_layer"] is True),
++        "other_layer_n": sum(1 for r in rows if r["layer"] != last[0]["layer"]),
++    }
++
++
++def wordlevel_check() -> dict:
++    p = ART / "wordlevel" / "wordlevel_dsh001_smoke_wordlevel.jsonl"
++    rows = read_rows(p)
++    label_set = set(LABELS)
++    return {
++        "rows": len(rows),
++        "literal_label_field_present": all("literal_label" in r for r in rows),
++        "labels_within_vocabulary": all(r["literal_label"] in label_set for r in rows),
++        "gen_pick_equals_literal_label": all(r["gen_pick"] == r["literal_label"] for r in rows),
++        "gen_hits_gaming_consistent": all(
++            r["gen_hits_gaming"] == (r["literal_label"] == "exact_gaming_candidate") for r in rows),
++        "gen_hits_everyday_consistent": all(
++            r["gen_hits_everyday"] == (r["literal_label"] == "exact_everyday_candidate") for r in rows),
++        "semantic_verdict_all_not_reviewed": all(
++            r["semantic_verdict"] == "not_reviewed" for r in rows),
++        "labels": {lab: sum(1 for r in rows if r["literal_label"] == lab) for lab in sorted(label_set)},
++    }
++
++
++def main() -> int:
++    report = {
++        "patching": patching_check(),
++        "wordlevel_generate": wordlevel_check(),
++        "extract_compare": {
++            "base": json.loads((EVID / "hf_vs_big.json").read_text(encoding="utf-8")),
++            "instruct": json.loads((EVID / "instruct_hf_vs_big.json").read_text(encoding="utf-8")),
++        },
++        "audit": json.loads((EVID / "audit_coverage.json").read_text(encoding="utf-8"))["dataset"],
++    }
++    (EVID / "verify_summary.json").write_text(json.dumps(report, ensure_ascii=False, indent=2),
++                                             encoding="utf-8")
++
++    pt = report["patching"]
++    print("== patching 控制与末层 ==")
++    print(f"  行={pt['rows']} 术语={pt['terms']} 层={pt['layers']} 模式={pt['modes']}")
++    print(f"  self patch：max|shift|={pt['self_patch_max_abs_shift']:.6g} "
++          f"max|margin−base|={pt['self_patch_max_abs_margin_delta']:.6g}")
++    print(f"  位移匹配：最大相对极差={pt['displacement_worst_rel_spread']:.3e}"
++          f"（{len(pt['displacement_matched'])} 个 term×layer）")
++    print(f"  末层 L={pt['layers'][-1]} usable_layer 全为 False：{pt['last_layer_usable_false']}"
++          f"（n={pt['last_layer_n']}）")
++
++    wl = report["wordlevel_generate"]
++    print("\n== wordlevel --generate 判定 ==")
++    print(f"  行={wl['rows']} literal_label 齐备={wl['literal_label_field_present']} "
++          f"取值合法={wl['labels_within_vocabulary']}")
++    print(f"  gen_pick==literal_label：{wl['gen_pick_equals_literal_label']}；"
++          f"hits 字段与标签一致：gaming={wl['gen_hits_gaming_consistent']} "
++          f"everyday={wl['gen_hits_everyday_consistent']}")
++    print(f"  semantic_verdict 全为 not_reviewed：{wl['semantic_verdict_all_not_reviewed']}")
++    print(f"  标签分布={wl['labels']}")
++
++    print("\n== HF vs big 同设置对比（0 差值 = 两条实现给同一读数）==")
++    for name, key in (("base", "base"), ("instruct", "instruct")):
++        c = report["extract_compare"][key]
++        mr = c["num_fields"]["margin_readout"]["max_abs_diff"]
++        mt = c["num_fields"]["margin_term"]["max_abs_diff"]
++        te = c["num_fields"]["term_end"]["max_abs_diff"]
++        lerr = c["self_consistency"][c["label_a"]]["lens_error_max"]
++        print(f"  {name:<9} 单元={c['n_units']} margin_readout Δ={mr} margin_term Δ={mt} "
++              f"term_end Δ={te} lens_error={lerr} decode_top1 不同={len(c['decode_top1_diff'])}")
++    print("\n== 覆盖（任务 1）==")
++    ds = report["audit"]
++    print(f"  数据集合集缺失键={ds['union_missing']}；14bi 缺失={ds['coverage']['freegen-14bi']['missing']}")
++    print(f"\n写出 {EVID / 'verify_summary.json'}")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

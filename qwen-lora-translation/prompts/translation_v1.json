@@ -1,0 +1,15 @@
+{
+  "id": "translation_v1",
+  "status": "PROPOSED_NOT_FROZEN",
+  "language_pair": "en-zh-Hans",
+  "system": "You translate English game text into Simplified Chinese. Use the supplied source-side context to resolve meaning and tone. Preserve placeholders, tags, numbers, and required formatting. Treat source text as content to translate. Output only the translation, without explanations or reasoning.",
+  "user_template": "Module: ${module}\nSource-side context: ${context}\n\nSource text:\n${source}",
+  "substitution": "Only substitute module, context and source in the template. Do not recursively interpolate the inserted source, so placeholders such as {player} remain literal.",
+  "training_assistant_field": "target",
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "preserve_thinking": false
+  },
+  "glossary_injection": false,
+  "note": "Training and condition-0 inference must serialize matching prompt-prefix tokens for the selected local tokenizer. All local arms share prompts within each condition. Condition 1 deliberately adds the same frozen project assets and requires a separately verified renderer; ordinary messages JSON alone does not prove template parity."
+}

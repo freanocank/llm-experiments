@@ -1,0 +1,43 @@
+{
+  "utc": "2026-09-22T13:23:20.287070+00:00",
+  "technical_status": "PASS_FULL_INPUT_AND_DEVICE_PARITY",
+  "quality_diagnostics": {
+    "remove_half": {
+      "degradation_scores_higher": 8,
+      "pairs": 8,
+      "mean_score_increase": 7.4769188314676285
+    },
+    "repeat_three": {
+      "degradation_scores_higher": 8,
+      "pairs": 8,
+      "mean_score_increase": 1.33537857234478
+    },
+    "unrelated_reference": {
+      "degradation_scores_higher": 8,
+      "pairs": 8,
+      "mean_score_increase": 10.759647265076637
+    }
+  },
+  "cases": 34,
+  "dtype": "float32; original checkpoint was bf16",
+  "cpu_patch_max_abs_difference": 0.0,
+  "mps_max_abs_difference": 1.9073486328125e-06,
+  "long_candidate_test": {
+    "complete_input_tokens": 785,
+    "comet_candidate_tokens": 543,
+    "reference_score": 2.687009811401367,
+    "repeated_score": 3.625656843185425
+  },
+  "mps_allocated_gb": 4.949782528,
+  "mps_driver_allocated_gb": 5.361041408,
+  "mean_mps_seconds_per_case": 0.06902326970628243,
+  "formal_reward_adopted": false,
+  "test_or_challenge_read": false,
+  "limitations": [
+    "Eight deterministic training-side texts are a diagnostic, not independent validation of translation metric quality",
+    "References are historical project translations, not certified gold",
+    "Diagnostic perturbations are not added to any training or test dataset",
+    "The original lost overflow candidate is not reproduced",
+    "Concurrent GPU timing is not a standalone performance or energy benchmark"
+  ]
+}

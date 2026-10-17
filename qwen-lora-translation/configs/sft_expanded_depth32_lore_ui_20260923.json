@@ -1,0 +1,60 @@
+{
+  "version": "2026-09-23-real-sft-depth32-lore-ui-v1",
+  "status": "FROZEN_BEFORE_TRAINING_NOT_STARTED",
+  "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "dataset": "data/prepared/ek2-expanded-sft-v2-lore-ui",
+  "dataset_manifest_sha256": "c176d0593a9fa032ffc68b5cd5fc3aa0570b7082c064eb69f11ceb585147a2c7",
+  "train_count": 6928,
+  "supervised_tokens": 193092,
+  "reference": {
+    "run": "runs/2026-09-22_sft_lr5e6_01",
+    "adapter": "adapters/2026-09-22_sft_lr5e6_01/step-1006",
+    "adapter_sha256": "a1856da567a29a4fccb839e87c885ff3741e4086031fb8e9103ff6ebfb294c62"
+  },
+  "arms": {
+    "expanded_depth32_lore_ui": {
+      "rank": 8,
+      "learning_rate": 5e-06,
+      "initialization": "fresh_base"
+    }
+  },
+  "validation_steps": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000,
+    6928
+  ],
+  "checkpoint_selection": "minimum reference-token-weighted validation loss over predeclared checkpoints; earliest tie",
+  "selection_excludes_untrained_initializer": true,
+  "epochs": 1,
+  "batch_size": 1,
+  "seed": 42,
+  "last_blocks": 32,
+  "lora_direct_scale": 20,
+  "dropout": 0,
+  "optimizer": "fresh Adam in both arms",
+  "lr_schedule": "constant",
+  "gradient_clip_norm": 1.0,
+  "max_sequence_tokens": 1024,
+  "truncation": false,
+  "same_prompt_and_validation": true,
+  "new_data_are_original_project_translations": true,
+  "limitations": [
+    "Same 200 development records repeatedly used to choose next trial; final test/challenge untouched",
+    "QE and heuristic module tags are not certified human translation judgments",
+    "One epoch on more rows also increases optimizer updates; data and compute effects are confounded",
+    "No prompt or LoRA hyperparameter change relative to rank8/all32 control"
+  ],
+  "parent_protocol": "configs/sft_expanded_depth32_20260923_attempt02.json",
+  "parent_protocol_sha256": "4bd5c388177ce6f7335be315f7fc9f2f0e4f38338bd3769d931cade24ba3a3cb",
+  "experiment_question": "Does adding 465 QE-passed real lore/UI pairs excluded only by the v1 group cap improve full-200 COMET and BLEU over the selected rank8/all32 baseline?",
+  "single_changed_training_variable": "train dataset selection: v1 6463 -> v2 6928 real pairs via lore/UI group cap 100 -> 400",
+  "control_run": "runs/2026-09-23_sft_expanded_depth32_02",
+  "capacity_reference_run": "runs/2026-09-23_sft_expanded_depth32_rank16_02",
+  "candidate_run": "runs/2026-09-23_sft_expanded_depth32_lore_ui_01",
+  "runner": "scripts/run_expanded_sft_depth32_v2.py"
+}

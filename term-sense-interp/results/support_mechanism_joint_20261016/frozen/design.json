@@ -1,0 +1,73 @@
+{
+  "schema": "support-mechanism-joint-20261016-v1",
+  "frozen_utc": "2026-10-16T04:58:16.661283+00:00",
+  "authorization": "用户2026-10-16：那应该继续研究才对啊。",
+  "model": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "max_new_tokens": 8,
+  "generation_units": 62,
+  "observation_units": 2,
+  "patch_units": 60,
+  "separate_technical_prefills": 0,
+  "rationale": "完整81站点中，56个单模块均未正向翻转；24MLP逆向翻转，22–25整残差可双向改变首词。检验23/24层四模块更新量联合替换的全部组合。",
+  "sites_in_bit_order": [
+    {
+      "block": 23,
+      "component": "attn"
+    },
+    {
+      "block": 23,
+      "component": "mlp"
+    },
+    {
+      "block": 24,
+      "component": "attn"
+    },
+    {
+      "block": 24,
+      "component": "mlp"
+    }
+  ],
+  "primary_outcomes": [
+    "首token与首行",
+    "logit(辅助)-logit(支持)"
+  ],
+  "intervention": "供体为干净输入捕获的模块输出；每选定站点在prefill末尾替换一次；联合站点按自然顺序执行。",
+  "self_control": "每个站点保留当时实际输出，是整条联合干预的恒等对照。",
+  "random_control": "每个站点围绕当时实际输出，沿固定seed随机方向移动；半径匹配同mask正向干预在该站点的实际L2改动。",
+  "checks": {
+    "expected_unique_keys": 62,
+    "baseline_exact_first_batch": true,
+    "self_exact": true,
+    "each_selected_site_hook_calls": 1,
+    "random_distance_ratio": [
+      0.95,
+      1.05
+    ]
+  },
+  "source_sha256": {
+    "results/support_mechanism_20261016/code/run.py": "c0ba59a2e26520f9dcd2d6e9c6adbcdadf4ba33ed86bbe1e7329901478f6f179",
+    "results/support_mechanism_20261016/frozen/design.json": "ce589be64016a0366a563f94e03a896e2d5829914d5e1b81fc1ba6d9e681090b",
+    "results/support_mechanism_20261016/runs/qwen7b_base_plain/records.jsonl": "ea5ac906daf7f7bf02cfa2edf5f6234466186ce813705b0c3bda19b45d910cf5",
+    "results/support_mechanism_scan_20261016/frozen/design.json": "fed0fbb251fa80664c7fcd8b49fb1d014f0b5768a31978a6c16268304606a111",
+    "results/support_mechanism_scan_20261016/analysis/summary.json": "80e4e225e8fde90caf41c216ba6de4b14eb8882222f631ab1941ee9809ed2df9",
+    "results/support_mechanism_scan_20261016/evidence/independent_verification.json": "34a68e31d075bd4817585b1e6cfee536f41378aa922c550bc98c02cf94b246f7",
+    "results/support_mechanism_scan_20261016/audit/validate_analyze_v2.py": "ddfd43529681265f48b7146ac362d0e01fdb68278ade6c95862ca1448395e588"
+  },
+  "data_sha256": {
+    "patches.jsonl": "fc5255f80cb18bca64fb70e598b51884eb89a8419756a0bb0348111f2d76532a",
+    "observations.jsonl": "9b6b89c0d0ec18ae35f31cdcf196f9e0da6ada96971d16c6dc14e178e610b887"
+  },
+  "code_sha256": {
+    "verify.py": "1954447c5cc10bdfc14e672662517d4d4ca8786b334d2a8c36c0655e4cdcbff6",
+    "study.py": "c3e766039426a421f7e3c9ade918fb5a516d2a89114056299a9c0f8e150c95d2"
+  },
+  "limitations": [
+    "探索性后续，组件与范围依据前两批选择。",
+    "同一术语、同一对prompt、同一末尾位置。",
+    "联合供体更新与目标状态混合，可能偏离自然轨迹。",
+    "每组合一个随机方向，非完整随机分布。",
+    "本批62项全部报告，无论联合干预是否改变首词。"
+  ]
+}

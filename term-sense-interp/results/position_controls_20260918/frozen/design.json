@@ -1,0 +1,89 @@
+{
+  "purpose": "Test whether intervention effects depend on the term-line versus answer-preparation position across all 20 prior terms.",
+  "exploratory_followup_to": "replication_20260918",
+  "frozen_before_new_inference": true,
+  "model": {
+    "tag": "qwen7b_base_plain",
+    "model": "Qwen2.5-7B",
+    "model_path": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+    "prompt_style": "plain",
+    "block": 25,
+    "layer_count": 28,
+    "hidden_size": 3584,
+    "observations": 140,
+    "planned_patch_targets": [
+      "craft",
+      "kite",
+      "support"
+    ]
+  },
+  "terms": [
+    "ace",
+    "aggro",
+    "camp",
+    "carry",
+    "craft",
+    "creep",
+    "dive",
+    "farm",
+    "flank",
+    "grind",
+    "kite",
+    "peel",
+    "poke",
+    "root",
+    "snowball",
+    "stack",
+    "stun",
+    "support",
+    "trade",
+    "ward"
+  ],
+  "observations": 80,
+  "patches": 960,
+  "blocks": [
+    14,
+    25
+  ],
+  "layer_count": 28,
+  "positions": [
+    "term",
+    "answer"
+  ],
+  "token_position_policy": "Last token of standalone English term line versus final prompt token, never source-sentence occurrence; offsets and IDs frozen for every input.",
+  "input_policy": "Same 80 existing inputs, same eight everyday demonstrations, no new terms or sentences. Baselines are repeated measurements for new vector capture, not independent replications.",
+  "source_policy": "Original game sentence target; both s1 and s2 sources retained regardless of provisional correctness; same-daily reversal control.",
+  "cross_policy": "First two of aggro, flank, stun excluding target; donor uses same s1/s2 index as reference; normalized to same-game displacement for that layer and position.",
+  "random_policy": "Two repeats per same-game source; seed 2026091800 + alphabetical_term_index*100 + sentence_index*10 + repeat_index, same draw across compared positions/layers.",
+  "expected_self": 80,
+  "expected_same_daily": 80,
+  "expected_same_game": 160,
+  "expected_cross": 320,
+  "expected_random": 320,
+  "precision": "bfloat16",
+  "generation": "Raw greedy, native EOS, max_new_tokens=32, no logits processors; hook once during prefill, removed before decoding.",
+  "primary_measure": "Per-term mean over both same-game sources: delta D at term position minus delta D at answer position, separate blocks. D=gaming-first-token logit minus everyday-first-token logit.",
+  "statistics": "20 paired term units, 5000 seeded bootstrap resamples of terms; keep donor and control repeats nested, never count 160 patches as 160 independent words; pointwise intervals, no uncorrected significance-layer search.",
+  "sensitivity": "Report all 20 and separately exclude known overlapping labels flank/kite/stack; retain negative changes.",
+  "semantic_policy": "Full generated tokens and first line retained; candidate gain is not translation improvement. Agent preliminary review is non-independent and non-blind; existing user-reviewed Excel is pending. All reasonable context-appropriate synonyms accepted, including farm resource farming and kite kiting.",
+  "repair_eligibility": "Target judged incorrect AND source judged context-appropriate; uncertain and already-correct cases not counted as repairs. User input review does not imply output review.",
+  "technical_requirements": {
+    "single_prefill_hook": true,
+    "changed_positions_only_selected": true,
+    "self_full_tokens_and_D_exact": true,
+    "final_block_term_negative_control_exact": true,
+    "old_baselines_full_tokens_and_D_exact": true,
+    "matched_control_distance_ratio": [
+      0.95,
+      1.05
+    ]
+  },
+  "stop_rule": "Complete frozen 80 + 960 once; failures stop queue; no additional models, layers, inputs, precision changes, or rounds chosen from favorable outcomes.",
+  "interpretation_limit": "One 7B Base model, two selected blocks and two token positions. A stronger position effect does not locate stored knowledge or establish a unique semantic circuit.",
+  "source_sha256": {
+    "results/replication_20260918/frozen/qwen7b_base_plain.jsonl": "1f1fe37018cb9e0978c916cae0c550811dda3cf9173464976b57eb3aa9f0e063",
+    "results/replication_20260918/runs/qwen7b_base_plain/observations.jsonl": "3ed002fb3cd261e6ae6587845a7c7884a8898003f5474029504ebbcbac88f12c",
+    "results/replication_20260918/frozen/rubric.json": "b69db68cb00d3b464e5137ccb56a01b19a8c2fa09e28129bc1a6a9598bfeeff9",
+    "results/replication_20260918/code/run.py": "40a77c0408466daf5f46bdf1125de393068167801a950b653e99ea8e567bf593"
+  }
+}

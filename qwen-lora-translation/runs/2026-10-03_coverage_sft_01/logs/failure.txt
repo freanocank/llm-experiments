@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_coverage_dpo_20261003.py", line 232, in <module>
+    try:main(args.arm)
+        ~~~~^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_coverage_dpo_20261003.py", line 135, in main
+    probes.append(objective_probe(longest, 'objective-probe-longest.json'))
+                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_coverage_dpo_20261003.py", line 122, in objective_probe
+    assert math.isfinite(norm) and norm > 0 and max(diffs.values()) <= 1e-5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

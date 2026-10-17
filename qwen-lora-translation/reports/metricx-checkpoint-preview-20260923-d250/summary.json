@@ -1,0 +1,83 @@
+{
+  "utc": "2026-09-22T18:53:49+00:00",
+  "scope": "INTERMEDIATE_VALIDATION_PREVIEW_NOT_SELECTED_OR_FINAL_TEST",
+  "step": 250,
+  "records": 200,
+  "groups": 21,
+  "metrics": {
+    "COMET": {
+      "base": 0.8167802879214286,
+      "sft": 0.8294137664139271,
+      "deepseek": 0.8465676185488701,
+      "candidate": 0.8337656493484974
+    },
+    "BLEU": {
+      "base": 37.00481644594096,
+      "sft": 41.666115255369554,
+      "deepseek": 46.34728957175113,
+      "candidate": 43.887302200778464
+    },
+    "chrF": {
+      "base": 47.93549191556446,
+      "sft": 52.41026872985801,
+      "deepseek": 55.410353313145556,
+      "candidate": 53.71521110753945
+    }
+  },
+  "contrasts": {
+    "sft": {
+      "COMET": {
+        "delta": 0.004351882934570339,
+        "paired_group_bootstrap_95_percent": [
+          -0.0007899571656614256,
+          0.008888200015212358
+        ]
+      },
+      "BLEU": {
+        "delta": 2.2211869454089097,
+        "paired_group_bootstrap_95_percent": [
+          1.2036048334744962,
+          3.1752202042250466
+        ]
+      },
+      "chrF": {
+        "delta": 1.3049423776814422,
+        "paired_group_bootstrap_95_percent": [
+          0.7063507154800647,
+          1.9506873670853173
+        ]
+      }
+    },
+    "deepseek": {
+      "COMET": {
+        "delta": -0.012801969200372687,
+        "paired_group_bootstrap_95_percent": [
+          -0.021193199501165348,
+          -0.004925287266413968
+        ]
+      },
+      "BLEU": {
+        "delta": -2.4599873709726694,
+        "paired_group_bootstrap_95_percent": [
+          -3.447521155864605,
+          -0.8851827139056189
+        ]
+      },
+      "chrF": {
+        "delta": -1.6951422056061034,
+        "paired_group_bootstrap_95_percent": [
+          -2.6107967612966356,
+          -0.6404375665092649
+        ]
+      }
+    }
+  },
+  "input_sha256": "f6e035957f8e237bbf6467ce0046f2f4ca131bbee7e8786a9aa499c305a19067",
+  "reference_sha256": "c2242036836faf2f841646befb8402fcf6456f52a4a8ed018b428585b09207e2",
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "checkpoint_selection_unchanged": "Lowest validation MetricX after all predeclared checkpoints",
+  "bootstrap": "2000 paired leakage-group resamples, seed42, unadjusted descriptive 95% intervals"
+}

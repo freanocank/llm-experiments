@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "completed-epoch-comparison",
+      "title": "已完成的续训结果",
+      "queries": [
+        {
+          "id": "epoch-quality",
+          "source": {
+            "label": "完整200条轮数对照",
+            "files": [
+              {
+                "label": "sft-v2-rank16-epochs-20260924/summary.json"
+              },
+              {
+                "label": "sft-v2-rank16-epochs-20260924/comparison.local.json"
+              }
+            ],
+            "filters": [
+              "同一200条开发验证集",
+              "DeepSeek使用原固定单轮缓存"
+            ],
+            "caveats": [
+              "最终测试与挑战集未运行；这些结果来自单种子、重复开发探索。"
+            ]
+          },
+          "rows": [
+            {
+              "system": "epoch_1p0",
+              "COMET": 0.8456855684518814,
+              "BLEU": 45.528583732540355,
+              "chrF": 55.09614590816885
+            },
+            {
+              "system": "epoch_1p25",
+              "COMET": 0.8393494954705238,
+              "BLEU": 44.28384889812209,
+              "chrF": 54.82486835205819
+            },
+            {
+              "system": "epoch_1p5",
+              "COMET": 0.8399620160460473,
+              "BLEU": 45.086360701682864,
+              "chrF": 55.29120604288199
+            },
+            {
+              "system": "deepseek_original",
+              "COMET": 0.8465676185488701,
+              "BLEU": 46.34728957175113,
+              "chrF": 55.410353313145556
+            }
+          ],
+          "columns": [
+            "system",
+            "COMET",
+            "BLEU",
+            "chrF"
+          ],
+          "capturedAt": "2026-09-24T05:13:01.613404+00:00"
+        }
+      ]
+    },
+    {
+      "id": "current-execution",
+      "title": "本次手动检查到的执行状态",
+      "queries": [
+        {
+          "id": "live-run-state",
+          "source": {
+            "label": "实际进程与训练日志",
+            "files": [
+              {
+                "label": "runs/2026-09-24_sft_v2_rank32_01/logs/train_steps.jsonl"
+              },
+              {
+                "label": "strong-sft-grpo-queue-20260924/state.json"
+              }
+            ],
+            "caveats": [
+              "这是本次手动检查的快照，运行状态会继续变化。"
+            ]
+          },
+          "rows": [
+            {
+              "arm": "rank32",
+              "logged_updates": 6928,
+              "planned_updates": 6928
+            },
+            {
+              "arm": "G",
+              "logged_updates": 0,
+              "planned_updates": 1003
+            }
+          ],
+          "columns": [
+            "arm",
+            "logged_updates",
+            "planned_updates"
+          ],
+          "capturedAt": "2026-09-24T05:13:01.613404+00:00"
+        }
+      ]
+    }
+  ]
+}

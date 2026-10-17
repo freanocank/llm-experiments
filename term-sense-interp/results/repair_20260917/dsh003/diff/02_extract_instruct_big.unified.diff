@@ -1,0 +1,145 @@
+--- a/scripts/02_extract_instruct_big.py
++++ b/scripts/02_extract_instruct_big.py
+@@ -10,6 +10,14 @@
+ 
+ 与 base 的可比性：**只比模式，绝对数字不可相减**（模型与提示词格式都变了）。
+ 
++## 术语位偏移（DSH003 修复：不再静默假设偏移 0）
++
++`find_term_span` 返回的是 prompt 文本自己的 token 坐标，chat 序列前面还有模板前缀，
++必须整体平移。平移量由 `_chat_span` 验证：完整 prompt 的 token 序列必须在 chat 序列里
++**有且仅有一处** 匹配，再平移并校验范围。无匹配 / 重复匹配 / 越界一律 fail closed——
++默认把 `term_start/term_end/margin_term` 标成缺失并把原因写进 `term_span_reason`
++（`--strict-term-span` 时直接报错中止），**绝不退回偏移 0**。
++
+ 用法：
+     .venv/bin/python scripts/02_extract_instruct_big.py \
+         --model models/Qwen2.5-14B-Instruct --tag exp224-14b-instruct
+@@ -35,25 +43,21 @@
+ import torch  # noqa: E402
+ from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
+ 
++from _chat_span import (  # noqa: E402
++    resolve_chat_span,
++    resolve_chat_span_or_missing,
++)
++from _lens import check_lens_logits, make_lens_hf  # noqa: E402
+ from _readout import (  # noqa: E402
+     atomic_write_jsonl,
+     first_token_id,
+     load_done_keys,
+     resolve_model_path,
+ )
+-from _terms_util import find_term_span  # noqa: E402
+-
+-
+-def chat_prefix_len(tok, inner: str, full_ids: list[int]) -> int:
+-    """chat 模板在内容之前插入的 token 数（术语位要补这个偏移）。"""
+-    inner_ids = tok(inner, add_special_tokens=False)["input_ids"]
+-    for start in range(len(full_ids) - len(inner_ids) + 1):
+-        if full_ids[start:start + len(inner_ids)] == inner_ids:
+-            return start
+-    return 0
+-from _run_guard import prepare_run, finish_run
+-from prompts import instruct_prompt_from_record  # noqa: E402
++from _run_guard import finish_run, prepare_run  # noqa: E402
++from _terms_util import find_term_span, surface_forms  # noqa: E402
+ from prompts import FRAME_EVERYDAY, FRAME_GAMING  # noqa: E402
++from prompts import instruct_prompt_from_record  # noqa: E402
+ 
+ 
+ class _W:
+@@ -73,6 +77,9 @@
+     ap.add_argument("--device", default="mps")
+     ap.add_argument("--dtype", default="bfloat16", choices=["float32", "bfloat16", "float16"])
+     ap.add_argument("--limit", type=int, default=0)
++    ap.add_argument("--strict-term-span", action="store_true",
++                    help="术语位无法唯一验证时立刻报错中止；默认是把该行的 "
++                         "term_start/term_end/margin_term 标缺失并记录原因（都不猜偏移 0）")
+     args = ap.parse_args()
+ 
+     dtype = {"float32": torch.float32, "bfloat16": torch.bfloat16, "float16": torch.float16}[args.dtype]
+@@ -96,6 +103,7 @@
+         mp, dtype=dtype, low_cpu_mem_usage=True, local_files_only=True
+     ).to(args.device)
+     model.eval()
++    lens = make_lens_hf(model)
+     print(f"[{args.tag}] 加载完成 {time.time()-t0:.0f}s | n_layers={model.config.num_hidden_layers}", flush=True)
+ 
+     # 读数的层（logit lens 用）
+@@ -107,6 +115,9 @@
+         print(f"[{args.tag}] 已有 {len(rows)} 条，跳过", flush=True)
+ 
+     w = _W(tok)
++    resolver = resolve_chat_span if args.strict_term_span else resolve_chat_span_or_missing
++    status_counts: dict[str, int] = {}
++    missing_examples: list[str] = []
+     for i, rec in enumerate(records, 1):
+         if (rec["term"], rec["condition"]) in done:
+             continue
+@@ -117,12 +128,38 @@
+         ids_t = torch.tensor([ids], device=args.device)
+         readout = len(ids) - 1
+ 
++        # 术语位：文本 span 必须整体平移到 chat 序列，偏移要**唯一可验证**
++        # （_chat_span）；验证不过就标缺失+原因，绝不退回偏移 0。
+         span0 = find_term_span(w, prompt, rec["term"])
+-        _off = chat_prefix_len(tok, prompt, ids)
+-        span = (span0[0] + _off, span0[1] + _off) if span0 else None
++        cs = resolver(tok, prompt, ids, span0, expect_forms=surface_forms(rec["term"]))
++        span = cs.span
++        status_counts[cs.status] = status_counts.get(cs.status, 0) + 1
++        if not cs.ok and len(missing_examples) < 3:
++            missing_examples.append(f"{rec['term']}/{rec['condition']}={cs.status}")
+         with torch.no_grad():
+-            out = model(ids_t)
++            # ⚠️ 这里**不能**用 output_hidden_states=True：14B 会把每一层的完整
++            # (seq, d_model) 都留在显存里，直接撞 MPS 墙（本脚本存在的全部理由）。
++            # 改成只在 final norm 上挂一个 hook，且只取末位那一个向量。
++            grabbed_norm: list[torch.Tensor] = []
++
++            def _norm_hook(module, inputs, output):
++                h = output[0] if isinstance(output, tuple) else output
++                grabbed_norm.append(h[0, readout].detach())
++                return None
++
++            _h = model.model.norm.register_forward_hook(_norm_hook)
++            try:
++                out = model(ids_t)
++            finally:
++                _h.remove()
+         logits = out.logits[0].float().to("cpu")
++        # 末层重建自校验（逐单元）：model.model.norm 的输出就是喂给 lm_head 的表示，
++        # lens(already_normed=True) 必须还原真实 logits；超限抛错终止，不写坏产物。
++        if not grabbed_norm:
++            raise RuntimeError("final norm hook 没抓到表示，末层自校验无法进行。")
++        lens_error = check_lens_logits(lens(grabbed_norm[0], already_normed=True),
++                                       logits[readout], args.dtype)
++        grabbed_norm.clear()
+ 
+         e_id, e_bad = first_token_id(tok, rec["cand_everyday"])
+         g_id, g_bad = first_token_id(tok, rec["cand_gaming"])
+@@ -142,6 +179,8 @@
+             decode_top1_is_everyday=bool(cand_ok and top_id == e_id),
+             decode_top1_is_gaming=bool(cand_ok and top_id == g_id),
+             term_start=(span[0] if span else None), term_end=(span[1] if span else None),
++            term_span_status=cs.status, term_span_reason=cs.reason,
++            term_span_offset=cs.offset, lens_error=lens_error,
+             readout_pos=readout, prompt_len=len(ids),
+             instruct=True, prompt_style="instruct_chat_v2_frozen", lens_probe=[],
+         ))
+@@ -160,6 +199,14 @@
+             atomic_write_jsonl(out_path, rows)
+ 
+     atomic_write_jsonl(out_path, rows)
++    processed = sum(status_counts.values())
++    bad = {k: v for k, v in sorted(status_counts.items()) if k != "ok"}
++    if bad:
++        print(f"[{args.tag}] ⚠️ 本轮 {processed} 条里术语位未通过唯一验证 {sum(bad.values())} 条：{bad}；"
++              f"这些行的 term_start/term_end/margin_term 为 None，原因见 term_span_reason"
++              f"（示例 {missing_examples}）", flush=True)
++    else:
++        print(f"[{args.tag}] ✅ 本轮 {processed} 条术语位全部通过 chat 序列唯一匹配验证", flush=True)
+     print(f"[{args.tag}] 写出 {out_path.relative_to(ROOT)}（{len(rows)} 条）", flush=True)
+     finish_run(manifest, rows)
+     return 0

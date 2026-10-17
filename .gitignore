@@ -1,0 +1,48 @@
+# Local runtimes, caches and model weights. Raw text results and logs ARE tracked.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+.mypy_cache/
+node_modules
+models
+# Frozen model identity/configuration JSON for the fixed crossover run (no weights).
+!/repetition-mechanism/behavioral_baseline/system_prompt_crossover_20260919/frozen/models/
+*.safetensors
+*.bin
+*.gguf
+*.pth
+*.msgpack
+*.h5
+*.onnx
+*.ot
+
+# Large research artifacts stay local; see .project/artifacts/local-artifacts.json.
+*.pt
+*.npz
+*.npy
+*.zip
+*.xlsx.inspect.ndjson
+/repetition-mechanism/archive/evidence_package_unpacked_20260919/
+/repetition-mechanism/support/matplotlib/
+/qwen-lora-translation/reports/handoff-seed44-20261010/validation-libs/
+
+# Local housekeeping / configuration; these are not experiment evidence.
+/.organization/
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.toml
+*.pem
+*.key
+.DS_Store
+._*
+~$*
+.~*.xlsx
+/term-sense-interp/results/**/*.lock
+
+# Do not add blanket rules for results/, *.jsonl, *.log or *.lock.
+# Dependency lockfiles, frozen prompts, failure logs and raw output stay in Git.

@@ -1,0 +1,15 @@
+{
+  "utc": "2026-09-22T23:37:27.341781+00:00",
+  "stage": "FAILED_BEFORE_FIRST_UPDATE",
+  "run": "runs/2026-09-23_sft_expanded_depth32_01",
+  "pid": 70828,
+  "exception": "[Primitive::vjp] Not implemented for CustomKernel.",
+  "cause_from_frozen_local_code": "Imported training_mode() forces first 16 language blocks to eval; once these blocks have LoRA, gated_delta_update uses non-differentiable Metal custom kernel.",
+  "evidence": {
+    "events_sha256": "42151564fce559805cada8a373a8faad73e89804b300d9b7d6394b4e2b760c35",
+    "failure_sha256": "9dd1c1d465c82293bb04c92c5453a4bcab8c9b6279517d533aeaa9aec7b21d1e",
+    "run_manifest_sha256": "53717626830e1056ce23035b75cb9c984d355635a4300fc980e66ee03620fbff",
+    "train_steps_exists": false
+  },
+  "repair": "New runner version must put all adapted layers into train mode; do not edit this frozen failed attempt"
+}

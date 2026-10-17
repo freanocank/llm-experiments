@@ -1,0 +1,32 @@
+--- results/repair_20260917/dsh001/tests_before_dsh001/test_repair.py	2026-09-17 15:02:31
++++ tests/test_repair.py	2026-09-17 15:09:48
+@@ -113,6 +113,29 @@
+         self.assertIn('= +4.00 nats',out.getvalue())
+ 
+ 
++class GenerateLabelTests(unittest.TestCase):
++    """`16_wordlevel.py --generate` 必须与自由生成同源的保守字面判定。"""
++    def test_substring_rule_would_be_wrong(self):
++        # 旧规则 `gs in cand or cand in gs` 的两个假阳性来源；新规则只认完全相等。
++        self.assertEqual(classify_literal('不是药水','罐子','药水')['literal_label'],'needs_review')
++        self.assertEqual(classify_literal('一个水壶','水壶','药水')['literal_label'],'needs_review')
++        self.assertEqual(classify_literal('药水','罐子','药水')['literal_label'],'exact_gaming_candidate')
++    def test_wordlevel_no_longer_uses_substring_judging(self):
++        src=(S/'16_wordlevel.py').read_text(encoding='utf-8')
++        self.assertIn('classify_literal',src)
++        self.assertNotIn('gs in rec["cand_everyday"]',src)
++        self.assertNotIn('gs in rec["cand_gaming"]',src)
++        self.assertIn('不是翻译准确率',src)
++    def test_big_extractor_reports_term_end_not_term_pos(self):
++        src=(S/'02_extract_big.py').read_text(encoding='utf-8')
++        self.assertIn('term_end=(span[1]',src)
++        self.assertNotIn('term_pos=',src)
++    def test_patch_hf_has_no_unused_weight_copies(self):
++        src=(S/'04_patch_hf.py').read_text(encoding='utf-8')
++        self.assertNotIn('W_U',src)
++        self.assertNotIn('.lm_head.weight.detach().to("cpu"',src)
++
++
+ class TorchTests(unittest.TestCase):
+     def test_lens_missing_norm_fails(self):
+         import torch

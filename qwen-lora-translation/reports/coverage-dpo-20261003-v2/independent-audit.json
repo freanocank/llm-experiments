@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-03T14:26:32+00:00",
+  "training": [
+    {
+      "arm": "sft",
+      "steps": 88,
+      "chosen_tokens": 6888,
+      "optimized_rejected_tokens": 0,
+      "run_manifest": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-03_coverage_sft_02/run-manifest.json",
+        "sha256": "934ac490b2a3283be12d559902cd305a83e06c982d50af2dffd6e28272425e6b",
+        "bytes": 7737
+      }
+    },
+    {
+      "arm": "dpo",
+      "steps": 88,
+      "chosen_tokens": 6888,
+      "optimized_rejected_tokens": 6678,
+      "run_manifest": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-03_coverage_dpo_02/run-manifest.json",
+        "sha256": "591aeb9ea5e554a2ba111051205ade7d1f6af1e0fe2151e7f6e5cee1e187e981",
+        "bytes": 7737
+      }
+    }
+  ],
+  "checks": [
+    {
+      "split": "dev200",
+      "records": 200,
+      "systems": 19,
+      "full_metrics_and_all_pairwise_intervals_recomputed": true
+    },
+    {
+      "split": "regression300",
+      "records": 300,
+      "systems": 19,
+      "full_metrics_and_all_pairwise_intervals_recomputed": true
+    }
+  ],
+  "new_raw_output_links_verified": 1000,
+  "all_cached_results_unchanged": true,
+  "dev_selection_independently_recomputed_before_regression": true,
+  "summary": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/coverage-dpo-20261003-v2/summary.json",
+    "sha256": "c09f5c1c577b2e9324b324980cac696662ed7e4ad08c5a46f923ea8205e55cd8",
+    "bytes": 46539
+  }
+}

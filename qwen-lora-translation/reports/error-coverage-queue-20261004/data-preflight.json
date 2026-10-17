@@ -1,0 +1,61 @@
+{
+  "utc": "2026-10-04T15:18:22+00:00",
+  "status": "PASS",
+  "isolation": {
+    "dev200": {
+      "checks": {
+        "ids": [],
+        "groups": [],
+        "normalized_sources": []
+      },
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/canonical/valid.jsonl",
+        "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+        "bytes": 483903
+      },
+      "rows": 200
+    },
+    "exposed_regression300": {
+      "checks": {
+        "ids": [],
+        "groups": [],
+        "normalized_sources": []
+      },
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+        "sha256": "e09d7f0933ea6daf04d776ad1bb278f0e043f752c7456197d1c5cf1b613b1213",
+        "bytes": 571480
+      },
+      "rows": 300
+    },
+    "challenge_identity_only": {
+      "id_overlap": 0,
+      "group_overlap": 0,
+      "body_read": false,
+      "input": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/ids/challenge.jsonl",
+        "sha256": "39315fabb444cf7127b3edbf62426c6e45794ce06bc3e921f8cb756d19465834",
+        "bytes": 9300
+      }
+    }
+  },
+  "pairs": 58,
+  "legacy_pairs": 44,
+  "new_pairs": 14,
+  "steps": 44,
+  "examples_seen": 88,
+  "effective_batch_size": 2,
+  "chosen_tokens_total": 7557,
+  "rejected_tokens_total": 7312,
+  "chosen_tokens_per_unique_pass": 5009,
+  "rejected_tokens_per_unique_pass": 4849,
+  "max_complete_sequence": 638,
+  "exposure_origins": {
+    "legacy44": 66,
+    "new14": 22
+  },
+  "frequency_counts": {
+    "2": 30,
+    "1": 28
+  }
+}

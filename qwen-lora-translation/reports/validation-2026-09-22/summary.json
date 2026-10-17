@@ -1,0 +1,203 @@
+{
+  "scope": "VALIDATION DEVELOPMENT PREVIEW; checkpoint selected on this split",
+  "n": 200,
+  "groups": 21,
+  "group_sizes": {
+    "EK2-G-092cb77f3ccc821a438b": 10,
+    "EK2-G-1eb635d80a66e30c5946": 10,
+    "EK2-G-301f29bcf760bbd82f2b": 10,
+    "EK2-G-34eb8517fc73b5410f96": 10,
+    "EK2-G-3a0c38a039b410fe2c54": 10,
+    "EK2-G-4905822d1c63ef118c1d": 8,
+    "EK2-G-5c090a16b3938ca5ee8c": 9,
+    "EK2-G-737bd8fe4084171a35ad": 6,
+    "EK2-G-8f5708bc6d8c3c5e834f": 10,
+    "EK2-G-99743f3eaabdc85780c6": 10,
+    "EK2-G-9b786faad6658a4f26c9": 10,
+    "EK2-G-9ba04c1414af77dd1c21": 10,
+    "EK2-G-9c518d1f52df620ea40a": 9,
+    "EK2-G-a09ba1ce44a08656907d": 10,
+    "EK2-G-a0d9662c1f926b44a27c": 10,
+    "EK2-G-b8e5e9d05456476c0d6f": 10,
+    "EK2-G-c3e613d50886312890dc": 9,
+    "EK2-G-cd3b7ab8783542d13076": 10,
+    "EK2-G-dc3a881853345b82f9c8": 10,
+    "EK2-G-dcbd8c70212fe2d0439f": 10,
+    "EK2-G-f5790f302f79105b870d": 9
+  },
+  "metrics": {
+    "BLEU": {
+      "base": 37.00481644594096,
+      "sft": 41.666115255369554,
+      "deepseek": 46.34728957175113,
+      "delta_sft_minus_base": 4.661298809428594,
+      "paired_group_bootstrap_95_percent": [
+        1.9555736470041454,
+        7.5103867081105165
+      ]
+    },
+    "chrF": {
+      "base": 47.93549191556446,
+      "sft": 52.41026872985801,
+      "deepseek": 55.410353313145556,
+      "delta_sft_minus_base": 4.4747768142935485,
+      "paired_group_bootstrap_95_percent": [
+        1.8989169477530736,
+        7.032820438239756
+      ]
+    },
+    "COMET": {
+      "base": 0.8167802879214286,
+      "sft": 0.8294137664139271,
+      "deepseek": 0.8465676185488701,
+      "delta_sft_minus_base": 0.012633478492498407,
+      "paired_group_bootstrap_95_percent": [
+        0.0024826901093104926,
+        0.023579742954578313
+      ]
+    }
+  },
+  "contrasts": {
+    "sft_minus_base": {
+      "BLEU": {
+        "delta": 4.661298809428594,
+        "paired_group_bootstrap_95_percent": [
+          1.9555736470041454,
+          7.5103867081105165
+        ]
+      },
+      "chrF": {
+        "delta": 4.4747768142935485,
+        "paired_group_bootstrap_95_percent": [
+          1.8989169477530736,
+          7.032820438239756
+        ]
+      },
+      "COMET": {
+        "delta": 0.012633478492498407,
+        "paired_group_bootstrap_95_percent": [
+          0.0024826901093104926,
+          0.023579742954578313
+        ]
+      }
+    },
+    "sft_minus_deepseek": {
+      "BLEU": {
+        "delta": -4.681174316381579,
+        "paired_group_bootstrap_95_percent": [
+          -5.7744295905968075,
+          -2.6069271306407553
+        ]
+      },
+      "chrF": {
+        "delta": -3.0000845832875456,
+        "paired_group_bootstrap_95_percent": [
+          -4.0063878481651045,
+          -1.9832054382756705
+        ]
+      },
+      "COMET": {
+        "delta": -0.017153852134943026,
+        "paired_group_bootstrap_95_percent": [
+          -0.025996977841934093,
+          -0.008616502199524938
+        ]
+      }
+    }
+  },
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "bootstrap": {
+    "unit": "leakage_group_id",
+    "resamples": 2000,
+    "seed": 42,
+    "same_group_draws_for_all_arms": true,
+    "interval": "percentile 2.5/97.5; descriptive, selection bias remains"
+  },
+  "diagnostics": {
+    "base": {
+      "records": 200,
+      "exceptions": 0,
+      "empty": 0,
+      "length_cap": 0,
+      "normal_stop": 200,
+      "format_risk": 29,
+      "thinking_marker": 0,
+      "output_tokens": 7460
+    },
+    "sft": {
+      "records": 200,
+      "exceptions": 0,
+      "empty": 0,
+      "length_cap": 0,
+      "normal_stop": 200,
+      "format_risk": 10,
+      "thinking_marker": 0,
+      "output_tokens": 6672
+    },
+    "deepseek": {
+      "records": 200,
+      "exceptions": 0,
+      "empty": 0,
+      "length_cap": 0,
+      "normal_stop": 200,
+      "format_risk": 13,
+      "thinking_marker": 0,
+      "output_tokens": 7203
+    }
+  },
+  "identical_outputs": 14,
+  "COMET_change_counts": {
+    "higher": 106,
+    "lower": 80,
+    "equal_within_1e_8": 14
+  },
+  "integrity_audit": [
+    "BLEU/base: corpus and 3 resamples match public API",
+    "BLEU/sft: corpus and 3 resamples match public API",
+    "BLEU/deepseek: corpus and 3 resamples match public API",
+    "chrF/base: corpus and 3 resamples match public API",
+    "chrF/sft: corpus and 3 resamples match public API",
+    "chrF/deepseek: corpus and 3 resamples match public API"
+  ],
+  "packages": {
+    "sacrebleu": "2.6.0",
+    "unbabel-comet": "2.2.7",
+    "numpy": "1.26.4"
+  },
+  "deepseek_generation": {
+    "records": 200,
+    "ok": 200,
+    "failures": 0,
+    "length_caps": 0,
+    "nonempty_reasoning_fields": 0,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "usage": {
+      "prompt_tokens": 26211,
+      "completion_tokens": 7203,
+      "total_tokens": 33414,
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 26211
+    },
+    "requests_attempted": 200,
+    "scope": "VALIDATION DEVELOPMENT PREVIEW; no final test, no project assets",
+    "billing_note": "Usage from received successful responses; no claim that timed-out attempts were unbilled."
+  },
+  "incomplete_matrix": {
+    "C": "NOT_TRAINED",
+    "D": "NOT_TRAINED",
+    "F": "NOT_TRAINED",
+    "condition_1": "SHARED_ASSETS_NOT_FROZEN",
+    "all_final_test_cells": "NOT_RUN"
+  },
+  "interpretation": "Metric differences are not translation accuracy or independent human quality judgments. No final-test, generalization or complete-matrix claim.",
+  "sources": {
+    "generation_manifest_sha256": "dea933e2c69d5f5ba7a240348fbfd8ce1e1860beafcb8f0a24c8728f1b090745",
+    "deepseek_manifest_sha256": "ad1c4c9d8bbef7889f04577608031ca2d644f944e95886fbcba3a25fe20d0c9c",
+    "comet_manifest_sha256": "59f8c6d745d04331d2a0665ce00ece7eb79a50b8e68e715a14ba74d3f767825e"
+  }
+}

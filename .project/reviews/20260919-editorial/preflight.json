@@ -1,0 +1,376 @@
+{
+  "status": "READ_ONLY_AUDIT_BEFORE_REORGANIZATION",
+  "roots": {
+    "behavior": "/workspace/llm-translation-lab/base-instruct-shot-ablation",
+    "mechanism": "/workspace/llm-translation-lab/repetition-mechanism",
+    "articles": "/workspace/local-drafts"
+  },
+  "behavior_file_count": 978,
+  "mechanism_file_count": 303,
+  "article_file_count": 44,
+  "shared_files": [
+    {
+      "source": "archive/evidence_package_unpacked_20260919/sources/ablation/frozen/inputs.jsonl",
+      "mechanism_paths": [
+        "frozen/behavior_inputs.jsonl"
+      ],
+      "sha256": "702cfe94d29184186b15f1ecb2cc7af764f1c0ca17c88f5a5d55e8595e62a3f9"
+    },
+    {
+      "source": "archive/evidence_package_unpacked_20260919/sources/ablation/frozen/original_8shot.jsonl",
+      "mechanism_paths": [
+        "frozen/old_long_examples.jsonl"
+      ],
+      "sha256": "0a88a488fdae7b10300c93dc45a9a129e17d4c5e5e4d06f0d78d3e95ae841bc2"
+    },
+    {
+      "source": "archive/evidence_package_unpacked_20260919/sources/ablation/observations.jsonl",
+      "mechanism_paths": [
+        "frozen/behavior_observations.jsonl"
+      ],
+      "sha256": "2d3cce25e3ef4fffc3368a789b7cf018e28199397dc2f7fd3609c28b6b26d856"
+    },
+    {
+      "source": "archive/evidence_package_unpacked_20260919/sources/ablation/plan.json",
+      "mechanism_paths": [
+        "frozen/behavior_plan.json"
+      ],
+      "sha256": "49b9f5302eaec5890ce4ca340ab2619c5af3b940438d716e5f49753a549903ec"
+    },
+    {
+      "source": "archive/evidence_package_unpacked_20260919/sources/ablation/status.json",
+      "mechanism_paths": [
+        "frozen/behavior_status.json"
+      ],
+      "sha256": "4acd1877cb33a2df93aa002c6e039e7ae509f51432cb499d76342a43b265a41d"
+    },
+    {
+      "source": "archive/evidence_package_unpacked_20260919/sources/longgen/plan.json",
+      "mechanism_paths": [
+        "frozen/source_model_plan.json"
+      ],
+      "sha256": "25a6933fe11b8e7d7bf8ca01f04b9da9bd863b48c36f225a21a2224430fcd034"
+    },
+    {
+      "source": "evidence_package_20260919/sources/ablation/frozen/inputs.jsonl",
+      "mechanism_paths": [
+        "frozen/behavior_inputs.jsonl"
+      ],
+      "sha256": "702cfe94d29184186b15f1ecb2cc7af764f1c0ca17c88f5a5d55e8595e62a3f9"
+    },
+    {
+      "source": "evidence_package_20260919/sources/ablation/frozen/original_8shot.jsonl",
+      "mechanism_paths": [
+        "frozen/old_long_examples.jsonl"
+      ],
+      "sha256": "0a88a488fdae7b10300c93dc45a9a129e17d4c5e5e4d06f0d78d3e95ae841bc2"
+    },
+    {
+      "source": "evidence_package_20260919/sources/ablation/observations.jsonl",
+      "mechanism_paths": [
+        "frozen/behavior_observations.jsonl"
+      ],
+      "sha256": "2d3cce25e3ef4fffc3368a789b7cf018e28199397dc2f7fd3609c28b6b26d856"
+    },
+    {
+      "source": "evidence_package_20260919/sources/ablation/plan.json",
+      "mechanism_paths": [
+        "frozen/behavior_plan.json"
+      ],
+      "sha256": "49b9f5302eaec5890ce4ca340ab2619c5af3b940438d716e5f49753a549903ec"
+    },
+    {
+      "source": "evidence_package_20260919/sources/ablation/status.json",
+      "mechanism_paths": [
+        "frozen/behavior_status.json"
+      ],
+      "sha256": "4acd1877cb33a2df93aa002c6e039e7ae509f51432cb499d76342a43b265a41d"
+    },
+    {
+      "source": "evidence_package_20260919/sources/longgen/plan.json",
+      "mechanism_paths": [
+        "frozen/source_model_plan.json"
+      ],
+      "sha256": "25a6933fe11b8e7d7bf8ca01f04b9da9bd863b48c36f225a21a2224430fcd034"
+    },
+    {
+      "source": "experiment/INFERENCE_RELEASED.json",
+      "mechanism_paths": [
+        "frozen/behavior_INFERENCE_RELEASED.json"
+      ],
+      "sha256": "cf7ee987a34008f9a1cf1535aa8b919b759c927a51baec2f26aade7d46e7b3df"
+    },
+    {
+      "source": "experiment/frozen/inputs.jsonl",
+      "mechanism_paths": [
+        "frozen/behavior_inputs.jsonl"
+      ],
+      "sha256": "702cfe94d29184186b15f1ecb2cc7af764f1c0ca17c88f5a5d55e8595e62a3f9"
+    },
+    {
+      "source": "experiment/frozen/original_8shot.jsonl",
+      "mechanism_paths": [
+        "frozen/old_long_examples.jsonl"
+      ],
+      "sha256": "0a88a488fdae7b10300c93dc45a9a129e17d4c5e5e4d06f0d78d3e95ae841bc2"
+    },
+    {
+      "source": "experiment/observations.jsonl",
+      "mechanism_paths": [
+        "frozen/behavior_observations.jsonl"
+      ],
+      "sha256": "2d3cce25e3ef4fffc3368a789b7cf018e28199397dc2f7fd3609c28b6b26d856"
+    },
+    {
+      "source": "experiment/plan.json",
+      "mechanism_paths": [
+        "frozen/behavior_plan.json"
+      ],
+      "sha256": "49b9f5302eaec5890ce4ca340ab2619c5af3b940438d716e5f49753a549903ec"
+    },
+    {
+      "source": "experiment/status.json",
+      "mechanism_paths": [
+        "frozen/behavior_status.json"
+      ],
+      "sha256": "4acd1877cb33a2df93aa002c6e039e7ae509f51432cb499d76342a43b265a41d"
+    }
+  ],
+  "behavior_records": 24,
+  "exact_archive_duplicate": {
+    "files": 465,
+    "identical_in_current": 465,
+    "current_only_files": [
+      "提示词调整与重复生成_资料包.zip"
+    ]
+  },
+  "articles": [
+    {
+      "path": "Base与Instruct_公众号案例展开包.zip",
+      "bytes": 34897,
+      "sha256": "2edcb32efe17bbbf4c781d789c014dc76d2a11ba218e1ee414366c2b88b8b616"
+    },
+    {
+      "path": "Base与Instruct_最新修订发布包/Base与Instruct_公众号排版版_最新修订稿.html",
+      "bytes": 116819,
+      "sha256": "fe27d07f53fbaf8c669a4f67708c10e703b1248cb8c070499d25c5dd2f7eb528"
+    },
+    {
+      "path": "Base与Instruct_最新修订发布包/Base与Instruct_公众号最新修订稿.md",
+      "bytes": 36712,
+      "sha256": "5854b6470cc1db08223a2e52fc9aa48ba673506fa31f140890eb04a85c32e9b2"
+    },
+    {
+      "path": "Base与Instruct_最新修订发布包/作者留存/后续专题_移出的示例删减小节.md",
+      "bytes": 14825,
+      "sha256": "b884c47d952ef454359a44f9353126e20a79d6e8dc888f91d3994e8f9261ef9b"
+    },
+    {
+      "path": "Base与Instruct_最新修订发布包/作者留存/本地排版与复制检查.json",
+      "bytes": 3197,
+      "sha256": "dba0c23f8c1efe7dad7791865319e560efe1b94337596b2f8fe5f68b8253d9e1"
+    },
+    {
+      "path": "Base与Instruct_最新修订发布包/作者留存/稿件一致性检查.json",
+      "bytes": 1247,
+      "sha256": "35dcf0ca31a2481fe58a4d5eb75cb7437300947644751e66ea452cdda99849a6"
+    },
+    {
+      "path": "Base与Instruct_最新修订发布包/修订说明与使用方法.md",
+      "bytes": 3727,
+      "sha256": "3013367100c15f8f33a49cdcaa316b4495408121e552e622f7291403b6b51ee6"
+    },
+    {
+      "path": "Base与Instruct_最新修订发布包.zip",
+      "bytes": 37680,
+      "sha256": "3f5eea679e69d7f2486b7ad098f03b37f6c17fa7975d8a236a32f67c72b9e643"
+    },
+    {
+      "path": "Base与Instruct_第一篇选编重排稿.md",
+      "bytes": 17400,
+      "sha256": "f5ece3cb1f03e1321775c319a8e3fdbeea8ee51ddec44018006bff69bdec8e55"
+    },
+    {
+      "path": "Base与Instruct_补测整合发布包.zip",
+      "bytes": 174266,
+      "sha256": "78b41e895dbc36e42b4aee330899dbc97ebe16925e8cdaebdcec8827e3c3463c"
+    },
+    {
+      "path": "Localization × LLM：从本地化视角理解大语言模型——选题与研究地图.md",
+      "bytes": 32027,
+      "sha256": "e6d60e8ed92a69c9aa51b77c865468e70158847fa21c27339d71f52a9d670098"
+    },
+    {
+      "path": "会翻译，为什么还不一定按要求翻译——Base与Instruct初稿.md",
+      "bytes": 1242716,
+      "sha256": "ba276a15eb12bab5c14cae53126695f67b4be5114d2dd4e9996ff9b98d5e84b8"
+    },
+    {
+      "path": "附件/Base-Instruct初稿-案例核对.json",
+      "bytes": 17512,
+      "sha256": "64299dcc2aef23598b9a0c6afdd0fb140e194f5eea4ee3d607be1e3c71f7c06b"
+    },
+    {
+      "path": "附件/Base-Instruct初稿-证据说明.md",
+      "bytes": 5596,
+      "sha256": "93b4a549cce948dc96ea85d75af75bd2b1b2cac0871b750d371be4be4c38cb52"
+    },
+    {
+      "path": "附件/Base-Instruct实验资料包-20260918.zip",
+      "bytes": 7847060,
+      "sha256": "bfcc78c80c567d8556282125a88ee347fd41e3669adf654d396e206a75e8aa2e"
+    },
+    {
+      "path": "附件/Base-Instruct正文实例核对.json",
+      "bytes": 1744,
+      "sha256": "e82aab05a736943d62e76a5ebc8fc2d629fb90b274a6a68c29fb6b244190fa71"
+    },
+    {
+      "path": "附件/build_final_evidence_draft.py",
+      "bytes": 17839,
+      "sha256": "ddaf649484c532bb2244eba2a5e3ea9dc54b13c254b4532647eed3912ad64038"
+    },
+    {
+      "path": "附件/build_full_data_appendix.py",
+      "bytes": 15959,
+      "sha256": "fcf48b56042a0578277062f73bb29eeb71af5ebf1500c6835df3a22aed86e69f"
+    },
+    {
+      "path": "附件/validate_final_evidence_draft.py",
+      "bytes": 11734,
+      "sha256": "81fa19f8c727eb00ec5315de987b47564c36822b22997959c6f116ebbc628370"
+    },
+    {
+      "path": "附件/全量数据附录-冻结稿.md",
+      "bytes": 1202846,
+      "sha256": "20645d3df8e6ec6ae55efe40aa63c22e307ddaf05b88fa6084dd53ddf0d29163"
+    },
+    {
+      "path": "附件/全量资料稿-定稿核对.json",
+      "bytes": 1373,
+      "sha256": "578dd0f5980f9643bdabb088699d84d135e8e33eebcd4ecb9af84c68737891b4"
+    },
+    {
+      "path": "附件/全量资料稿-覆盖核对.json",
+      "bytes": 5059,
+      "sha256": "6adbd855bc435b420f06a532272255350d05c3077ec2c2fa847f85bb0adae938"
+    },
+    {
+      "path": "附件/历史/Base-Instruct证据说明-全量资料定稿前.md",
+      "bytes": 8897,
+      "sha256": "5a8c27e8bde522b16c21f47e1156ad148e06478008e389e0f95c00ce3cebaf49"
+    },
+    {
+      "path": "附件/历史/Base与Instruct初稿-全量资料定稿前.md",
+      "bytes": 17244,
+      "sha256": "9467a19b41b5cedeb1b381c17a64516d12fca08df445a4e54bd962f3ae028abe"
+    },
+    {
+      "path": "附件/历史/Base与Instruct初稿-补充图表前.md",
+      "bytes": 8575,
+      "sha256": "7dd54e27113a0f27a9b4f8f92dffb6d1814a8501dc6e712fbf7e26f65cf353fd"
+    },
+    {
+      "path": "附件/历史/Base与Instruct初稿-补全三组实例前.md",
+      "bytes": 13583,
+      "sha256": "f235602966b88745b573e88f8659038558dfa31d94990f53f3b134feeca8533b"
+    },
+    {
+      "path": "附件/图表/01-Base到Instruct训练路线-手机预览.png",
+      "bytes": 42886,
+      "sha256": "c8895e955ffa08119ef95e03b7e69820f26f0baa4225317a272249ba292889d4"
+    },
+    {
+      "path": "附件/图表/01-Base到Instruct训练路线.png",
+      "bytes": 125694,
+      "sha256": "ea524037d391122f473c22468b1489bfaff6e591b13f97d3238f6ee74acf5d9a"
+    },
+    {
+      "path": "附件/图表/01-Base到Instruct训练路线.svg",
+      "bytes": 67154,
+      "sha256": "b02de51a1d11a00b7172473a351831d74d62ab36c20733c5df8e512a867caa17"
+    },
+    {
+      "path": "附件/图表/02-训练步骤与损失函数-手机预览.png",
+      "bytes": 59090,
+      "sha256": "3cc1bb32e1ac54db4d96e6a48f4e8253dfe0110346e01cc50406215ba3bd0508"
+    },
+    {
+      "path": "附件/图表/02-训练步骤与损失函数.png",
+      "bytes": 183388,
+      "sha256": "bd24ba179b67c49c048c75716df2f1bc83c55374783e58e11d6e88f98297a18a"
+    },
+    {
+      "path": "附件/图表/02-训练步骤与损失函数.svg",
+      "bytes": 91805,
+      "sha256": "9f331b867d2365fcd3a981dfa075476019117d3d5665a5cf87ad27379fd56efc"
+    },
+    {
+      "path": "附件/图表/03-三种设置额外续写计数-手机预览.png",
+      "bytes": 28517,
+      "sha256": "9ee894638c849f4fa280ce5a0628dc57c3a0a17023b4e90aeab83bd137c57587"
+    },
+    {
+      "path": "附件/图表/03-三种设置额外续写计数.png",
+      "bytes": 101537,
+      "sha256": "66f8ae76db07095db273c7d1a48dbe68ef806003a2d80df456e0f79f28297c22"
+    },
+    {
+      "path": "附件/图表/03-三种设置额外续写计数.svg",
+      "bytes": 57277,
+      "sha256": "63e89b5ebb2818969e2d73dd6cff55614682d4b7877ff6dedf38b0f1b8a0ee93"
+    },
+    {
+      "path": "附件/图表/03-四种设置额外续写计数-手机预览.png",
+      "bytes": 33873,
+      "sha256": "12d7f59233809e0d18f0d9cab26d9693cc6aba27a5d9d7a83ee8c2d0af85a4ae"
+    },
+    {
+      "path": "附件/图表/03-四种设置额外续写计数.png",
+      "bytes": 120976,
+      "sha256": "362035a370737adf27027db821bc2fbf543973befd43c15690afdd46b254a9c4"
+    },
+    {
+      "path": "附件/图表/03-四种设置额外续写计数.svg",
+      "bytes": 62998,
+      "sha256": "3290aaf4165cd030e384410bb7e97af83e3e1a69cbd553f7605552a324cae71e"
+    },
+    {
+      "path": "附件/图表/03-四组续写计数数据.json",
+      "bytes": 1530,
+      "sha256": "806a5a1c1bed96be65f49149e37d54cbe86796e24594713aef68dd4b51865861"
+    },
+    {
+      "path": "附件/图表/03-续写计数数据.json",
+      "bytes": 1178,
+      "sha256": "37190fd68d82b7504198515dc7a789c3d5500324e29d870873aec14e239149dc"
+    },
+    {
+      "path": "附件/图表/build_base_instruct_figures.py",
+      "bytes": 8040,
+      "sha256": "fbffc525eea55216f5ef67bf5577567f9f5286d2b2edef7a66e9311da782abc2"
+    },
+    {
+      "path": "附件/实验资料包-文件清单.json",
+      "bytes": 197335,
+      "sha256": "2499686d6801aa07c3139864a80a683c6b776e1131a63831e3748eb5cbb27c72"
+    },
+    {
+      "path": "附件/正文长输出节选核对.json",
+      "bytes": 1821,
+      "sha256": "de93e84f0748d47ae3d88f27d6b4d07fd72306d01208089946175db7c4e83eb2"
+    },
+    {
+      "path": "首篇选题与系列编排建议.md",
+      "bytes": 12848,
+      "sha256": "e953fba50aff62c5963d8b2f3cfc00e4d399c7ec57f0c76188a4cfe3e5d1dfef"
+    }
+  ],
+  "finding": "The mechanism freezes the exact 24 behavior records and several input/plan/status files. It does not contain the complete behavior project, unique reports, scripts, figures or publication package. Preserve distinct batch identities. The archived unpacked evidence package is fully contained byte-for-byte by the current evidence package.",
+  "constraints": [
+    "User authorizes organizing manuscripts and removing or moving fully contained duplicates.",
+    "No new model inference, scientific result edits, publishing, or remote Git operations.",
+    "Preserve raw evidence and frozen hashes; current roots already use three experiment directories.",
+    "Manuscript root is outside this connected workspace; this audit provides its inventory, not permission to access other desktop files."
+  ]
+}

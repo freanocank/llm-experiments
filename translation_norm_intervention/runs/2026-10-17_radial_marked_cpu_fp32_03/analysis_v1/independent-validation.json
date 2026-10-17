@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "Independent model-free design, frozen inputs, saved first-token distributions and score arithmetic; no new inference or human semantic assessment.",
+  "records": 1782,
+  "phases": {
+    "baseline": 60,
+    "smoke": 54,
+    "technical": 12,
+    "exploration": 1512,
+    "validation": 144
+  },
+  "checks": 19609,
+  "limits": [
+    "Only first-token probabilities and KL are independently recomputed from full saved logits.",
+    "Subsequent candidate/generation probabilities remain measured model outputs, covered by bounded runtime cache checks.",
+    "Automatic accepted-form matching does not validate translation quality."
+  ],
+  "errors": [],
+  "max_first_logprob_error": 4.121147867408581e-13,
+  "max_candidate_arithmetic_error": 0.0,
+  "max_kl_error": 4.692218835700146e-13,
+  "technical_checks": 3055,
+  "tokenizer_replay_cases": 60,
+  "local_model_identity_rechecked": true,
+  "selected": [
+    {
+      "layer": 7,
+      "alpha": 0.5,
+      "mean_absolute_delta_margin": 1.5520928739034805,
+      "cases": 36
+    },
+    {
+      "layer": 3,
+      "alpha": 2.0,
+      "mean_absolute_delta_margin": 2.4472221039546778,
+      "cases": 36
+    }
+  ]
+}

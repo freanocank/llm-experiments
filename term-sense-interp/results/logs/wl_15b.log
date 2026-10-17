@@ -1,0 +1,66 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  61%|██████    | 207/338 [00:00<00:00, 1995.49it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2095.80it/s]
+[exp224] 整词口径补测 | models/Qwen2.5-1.5B | 单元=1568 | 已有=0
+    [flush] 100 条 → wordlevel_exp224.jsonl
+    已 100 单元，65s，0.65s/单元
+    [flush] 200 条 → wordlevel_exp224.jsonl
+    已 200 单元，131s，0.66s/单元
+    [flush] 300 条 → wordlevel_exp224.jsonl
+    已 300 单元，201s，0.67s/单元
+    [flush] 400 条 → wordlevel_exp224.jsonl
+    已 400 单元，271s，0.68s/单元
+    [flush] 500 条 → wordlevel_exp224.jsonl
+    已 500 单元，338s，0.68s/单元
+    [flush] 600 条 → wordlevel_exp224.jsonl
+    已 600 单元，404s，0.67s/单元
+    [flush] 700 条 → wordlevel_exp224.jsonl
+    已 700 单元，470s，0.67s/单元
+    [flush] 800 条 → wordlevel_exp224.jsonl
+    已 800 单元，535s，0.67s/单元
+    [flush] 900 条 → wordlevel_exp224.jsonl
+    已 900 单元，600s，0.67s/单元
+    [flush] 1000 条 → wordlevel_exp224.jsonl
+    已 1000 单元，665s，0.66s/单元
+    [flush] 1100 条 → wordlevel_exp224.jsonl
+    已 1100 单元，729s，0.66s/单元
+    [flush] 1200 条 → wordlevel_exp224.jsonl
+    已 1200 单元，794s，0.66s/单元
+    [flush] 1300 条 → wordlevel_exp224.jsonl
+    已 1300 单元，859s，0.66s/单元
+    [flush] 1400 条 → wordlevel_exp224.jsonl
+    已 1400 单元，924s，0.66s/单元
+    [flush] 1500 条 → wordlevel_exp224.jsonl
+    已 1500 单元，989s，0.66s/单元
+    [flush] 1568 条 → wordlevel_exp224.jsonl
+
+==============================================================================
+整词口径 vs 首 token 口径（exp224）
+==============================================================================
+条件                            n    首token:偏游戏       整词:偏游戏         整词未归一:偏游戏
+cond0_noctx                 216        14.4%         8.8%             8.8%
+cond1_default               216         8.8%         4.6%             5.1%
+cond2_gaming                216        16.7%        13.0%            13.0%
+cond3_glossary              216        68.1%        71.8%            69.0%
+cond4_frame_everyday        216        13.4%        10.6%            11.1%
+cond5_frame_gaming          216        20.8%        15.3%            14.4%
+cond6_glossary_explain      216        48.1%        54.6%            45.8%
+
+贪婪生成口径（命中率）
+条件                            n      日常义      游戏义      未命中
+cond0_noctx                 216    42.6%     3.7%    53.7%
+cond1_default               216    55.6%     1.4%    43.1%
+cond2_gaming                216    39.8%     6.0%    54.2%
+cond3_glossary              216    23.1%    52.8%    24.1%
+cond4_frame_everyday        216    44.0%     3.7%    52.3%
+cond5_frame_gaming          216    40.3%     6.0%    53.7%
+cond6_glossary_explain      216    46.3%    39.8%    13.9%
+
+【关键对照】候选含多 token 的单元（首 token 碎片伪影最重）
+  n=1407
+  偏游戏义占比：首token 26.8% → 整词(归一) 25.0% → 整词(未归一) 23.2%
+
+【对照】候选都是单 token 的单元（伪影最小）
+  n=105
+  偏游戏义占比：首token 32.4% → 整词(归一) 32.4% → 整词(未归一) 32.4%
+
+产物：/workspace/term-sense-interp/results/analysis/wordlevel_exp224.jsonl
+用时 1033s

@@ -1,0 +1,90 @@
+{
+  "utc": "2026-10-04T14:00:51.002354+00:00",
+  "status": "OBSERVED_ANALYSIS_AND_NEXT_DIRECTION_NO_NEW_TRAINING",
+  "registered_weight": 1,
+  "next_weight_selected": null,
+  "current_mixed_promoted": false,
+  "why_current_group_stops": {
+    "dev_gate": "NO_ENDPOINT_PASSES_DEV_GATE",
+    "regression_mixed_minus_pure": {
+      "COMET": {
+        "delta": -0.0009687779347102854,
+        "ci95": [
+          -0.002163861566252895,
+          -5.654490304536417e-05
+        ]
+      },
+      "BLEU": {
+        "delta": -0.2821754803829464,
+        "ci95": [
+          -0.5692901194026835,
+          0.11088744761740628
+        ]
+      },
+      "chrF": {
+        "delta": -0.1738484924221808,
+        "ci95": [
+          -0.37801912232749474,
+          0.007163517386440881
+        ]
+      }
+    },
+    "regression_mixed_minus_DeepSeek_COMET": {
+      "delta": -0.01100224110484127,
+      "ci95": [
+        -0.019249652457117922,
+        -0.003509222835271378
+      ]
+    }
+  },
+  "gradient_observations": {
+    "replay_to_DPO_raw_norm_ratio_mean": 0.38188161256194064,
+    "ratio_median": 0.26929105560853384,
+    "ratio_range": [
+      0.00037262012655488354,
+      1.3863304821962936
+    ],
+    "component_cosine_mean": -0.0042352255455046835,
+    "all_updates_clipped": true,
+    "interpretation": "Unit coefficient does not imply equal loss or gradient scales. Component norms/cosine describe this trajectory, not the cause of general translation quality."
+  },
+  "source_and_case_findings": [
+    "7 regression source-icon rows all have exactly identical pure/mixed translations. Six contain multiple icons; missing icons/untranslated skill names remain.",
+    "One fire narrative recovers flames but not all details/temporal meaning. One other narrative loses equipment identity. The pupil/teacher role comparison remains wrong.",
+    "Original6928 SFT pool has28 source-icon rows and zero multi-icon rows by the registered cue syntax; disjoint remaining pool5072 has6 single-icon rows.",
+    "Reserve-only disjoint scan finds1563 unused rows,8 icon rows,2 multi-icon rows. One tutorial has explicit original Chinese grammatical duplication and is quarantined; one60-supervised-token four-terrain list is a candidate, not a training dataset or preference pair."
+  ],
+  "next_priorities": [
+    {
+      "order": 1,
+      "direction": "Training-only source review for structure and actor/conditional relations",
+      "actual_state": "Two reserve combinations were read; one quarantined and one candidate retained. Broader semantic candidate mining not started.",
+      "actions": "Retrieve only real training/reserve records, keep source/target unchanged, verify source-reference quality and frozen evaluation isolation. Reuse existing local negatives or generate declared parent outputs only within training partition. Accept a preference only for a visible source-supported error; no fabricated negative."
+    },
+    {
+      "order": 2,
+      "direction": "Narrow controlled coverage comparison",
+      "actual_state": "PROPOSED_NOT_REGISTERED_OR_RUN",
+      "actions": "Use a new version only if enough genuinely source-supported examples exist; same original initializer/order/optimizer protocol and full200 development evaluation. Current single terrain candidate is insufficient evidence for a broad structural training claim. Freeze selection before exposed regression; independent challenge stays closed until a candidate qualifies."
+    }
+  ],
+  "not_selected": [
+    "Do not promote lambda1 replay merely because development points rise.",
+    "Do not choose a checkpoint/weight from exposed regression results.",
+    "Do not launch a broad grid of rounds/ranks/weights while known source coverage remains empty.",
+    "Do not turn the two reserve originals, assistant review or DeepSeek output into human truth."
+  ],
+  "inputs": [
+    "summary.json",
+    "review-conclusion.json",
+    "source-cue-slices.json",
+    "score-sensitivity.json",
+    "queue/next-training-coverage-inventory.json",
+    "queue/next-reserve-structure-inventory.json",
+    "queue/next-reserve-structure-review.json"
+  ],
+  "challenge_texts_or_results_used": false,
+  "new_API_calls": 0,
+  "automatic_monitoring": false,
+  "new_dataset_created_for_next_group": false
+}

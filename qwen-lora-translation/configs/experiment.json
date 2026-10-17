@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "status": "SFT_COMPLETE_FINAL_EVALUATION_PENDING",
+  "question": "Does project-specific LoRA adaptation improve held-out game translations over the same post-trained model without an adapter?",
+  "language_pair": {
+    "source": "en",
+    "target": "zh-Hans",
+    "confirmed": true
+  },
+  "model": {
+    "upstream_id": "Qwen/Qwen3.5-4B",
+    "candidate_repo_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "selection": "USER_SELECTED_QWEN3_5_4B_4BIT",
+    "observed_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "frozen_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "model_type": "qwen3_5",
+    "quantization": {
+      "bits": 4,
+      "group_size": 64,
+      "mode": "affine"
+    },
+    "local_path_source": "LOCAL_MODEL_ROOT/mlx/Qwen3.5-4B-MLX-4bit",
+    "local_availability": "DOWNLOADED_AND_HASH_VERIFIED",
+    "expected_weight_bytes": 3034300695,
+    "expected_weight_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+    "weight_hash_manifest": "resources/qwen35_4b_download_20260921.local.json",
+    "tokenizer_hash_manifest": "resources/qwen35_4b_download_20260921.local.json",
+    "text_only": true,
+    "mtp_speculative_decoding": false,
+    "note": "base means this post-trained checkpoint without an adapter; it is not a separate pretrained Base checkpoint.",
+    "metadata_manifest": "resources/qwen35_4b_metadata_20260921.json",
+    "historical_tokenizer_check_report": "resources/qwen35_4b_tokenizer_20260921_v2.local.json",
+    "active_dataset_tokenizer_check": "PASS_ALL_12427_REAL_CANDIDATES_PREFIX_AND_LENGTH_AUDIT"
+  },
+  "arms": [
+    {
+      "id": "base",
+      "label": "A",
+      "adapter": null,
+      "project_training": "none"
+    },
+    {
+      "id": "lora",
+      "label": "B",
+      "adapter": "adapters/2026-09-22_sft_01/step-1006",
+      "project_training": "sft",
+      "initialization_arm": "base"
+    },
+    {
+      "id": "grpo_no_diversity",
+      "label": "C",
+      "adapter": "VALIDATION_SELECTED_POST_SFT_D0_CHECKPOINT",
+      "project_training": "sft_then_grpo",
+      "initialization_arm": "lora"
+    },
+    {
+      "id": "grpo_diversity",
+      "label": "D",
+      "adapter": "VALIDATION_SELECTED_POST_SFT_D02_CHECKPOINT",
+      "project_training": "sft_then_grpo",
+      "initialization_arm": "lora"
+    },
+    {
+      "id": "grpo_direct",
+      "label": "F",
+      "adapter": "VALIDATION_SELECTED_DIRECT_D0_CHECKPOINT",
+      "project_training": "grpo_without_project_sft",
+      "initialization_arm": "base"
+    }
+  ],
+  "prompt": {
+    "file": "data/prepared/ek2-real-v0.1/prompt.json",
+    "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+    "status": "FROZEN_REAL_DATA_TEMPLATE_PARITY_AND_SFT_MASK_VERIFIED"
+  },
+  "generation": {
+    "profile": "greedy_non_thinking_proposal",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "seed": 42,
+    "max_new_tokens": 512,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "eos_token_ids": [
+      248046,
+      248044
+    ],
+    "other_stop_rules": [],
+    "kv_cache_quantization": null,
+    "cross_sample_cache_reuse": false,
+    "postprocessing": "trim_outer_whitespace_only; retain raw output and report reasoning/extra content/cap hits separately",
+    "verified_in_target_runtime": false,
+    "note": "Non-thinking template and a 64-token greedy probe on one training record were verified. The full 512-token final batch generation and all test metrics remain NOT_RUN; full inference controls still need a frozen runner.",
+    "scope": "Final inference for every local arm; GRPO training rollout sampling is defined separately in grpo.proposed.json."
+  },
+  "data": {
+    "selection": "USER_SELECTED_REAL_CORPUS_ONLY",
+    "real_project_config": "configs/real_project.proposed.json",
+    "raw_schema": "configs/dataset.schema.json",
+    "raw_input": "data/raw",
+    "candidate_input": "data/prepared/paratranz-5600-v0.1/prose_candidates.jsonl",
+    "candidate_pool_records": 12427,
+    "candidate_status": "AUTOMATIC_RULE_ANNOTATION_AND_SCREENING_COMPLETE; semantic correctness and historical source revision remain unverified",
+    "dataset_version": "ek2-real-v0.1",
+    "dataset_version_proposal": "ek2-real-v0.1",
+    "synthetic": false,
+    "synthetic_policy": "EXCLUDED_FROM_CURRENT_TRAIN_VALID_TEST_CHALLENGE_CONTROL_AND_PROJECT_ASSETS; historical files preserved",
+    "split_seed": 42,
+    "target_ratios": null,
+    "split_unit": "connected event/story chains and near-duplicate source families",
+    "group_field": "leakage_group_id",
+    "counts": {
+      "train": 2009,
+      "train_sft": 1006,
+      "train_grpo": 1003,
+      "valid": 200,
+      "test": 300,
+      "challenge": 100,
+      "control": 0
+    },
+    "proposed_counts_not_quotas": {
+      "train": 2000,
+      "valid": 200,
+      "test": 300,
+      "optional_challenge": 100
+    },
+    "split_manifest": "data/splits/ek2-real-v0.1/manifest.json",
+    "training_data_directory": "data/prepared/ek2-real-v0.1/training/sft",
+    "split_assignment": "FROZEN_BY_STORY_AND_SIMILARITY_GROUP; automatic integrity audit PASS",
+    "test_policy": "Do not inspect system test translations or scores for prompt, hyperparameter, checkpoint or glossary selection. Review references before evaluation and preserve corrections.",
+    "glossary_in_prompt": false,
+    "context_policy": "Only source-side context available in the intended translation workflow; no held-out target/reference content. Missing context is not fabricated.",
+    "export_shuffle_seed": 42,
+    "reference_origin": "existing Elder Kings 2 project translations; row-level authorship and independent review not verified",
+    "current_format": "canonical annotated JSONL plus separate SFT messages, GRPO prompt/reference and evaluation input/reference exports",
+    "training_format": "messages JSONL; exact project target retained",
+    "project_asset_policy": "No assets in training or condition 0; condition 1 supplies the same frozen real-project assets to all systems, as defined by comparison_arms.json.",
+    "training_stage_split": {
+      "status": "FROZEN",
+      "policy": "Disjoint SFT and GRPO leakage groups; all GRPO branches share the same GRPO IDs.",
+      "sft_id_manifest": "data/splits/ek2-real-v0.1/train_sft.ids.jsonl",
+      "grpo_id_manifest": "data/splits/ek2-real-v0.1/train_grpo.ids.jsonl",
+      "sft_count": 1006,
+      "grpo_count": 1003,
+      "same_grpo_ids_for_all_grpo_branches": true
+    },
+    "curation_report": "reports/curation-2026-09-22/README_ZH.md",
+    "curated_schema": "configs/curated_dataset.schema.json"
+  },
+  "training": {
+    "backend_candidate": "mlx-vlm",
+    "backend_version": "0.7.1",
+    "fine_tune_type": "lora_on_quantized_base",
+    "rank": 8,
+    "last_blocks": 16,
+    "resolved_target_modules": "runs/2026-09-22_sft_01/inputs/adapter_modules.json",
+    "learning_rate": 1e-05,
+    "batch_size": 1,
+    "grad_accumulation_steps": 1,
+    "grad_checkpoint": false,
+    "max_seq_length": 1024,
+    "loss_on_assistant_only": true,
+    "epochs_proposed": 1,
+    "iters": 1006,
+    "seed": 42,
+    "resume_adapter": null,
+    "selection_policy": "Prelisted complete-valid checkpoints 250,500,750,1006. Completed runner additionally evaluated step 1000; both candidate sets select 1006. See run report.",
+    "compatibility": "PASS_REAL_TRAINING_SMOKE_AND_FRESH_ADAPTER_RELOAD; see smoke_02",
+    "iters_note": "Exactly 1006 unique SFT records, one epoch, batch 1 and one optimizer update per record.",
+    "max_seq_length_candidates": [
+      512,
+      1024
+    ],
+    "length_policy": "Measure selected real train/valid prompt-plus-target token lengths; record any exclusion or segmentation and never silently truncate target text.",
+    "smoke_data_policy": "Use only a subset of the final real training split; synthetic data and held-out test/challenge are excluded.",
+    "stage": "PROJECT_SFT_ONLY; see grpo.proposed.json for subsequent or direct GRPO",
+    "backend_note": "Installed MLX-VLM loader and LoRA modules with project text-only training loop. Exact completed code/config are frozen in the run; shared environment unchanged.",
+    "runtime_config": "runs/2026-09-22_sft_01/inputs/config.json",
+    "active_run": null,
+    "status": "COMPLETE",
+    "completed_run": "runs/2026-09-22_sft_01",
+    "selected_adapter": "adapters/2026-09-22_sft_01/step-1006",
+    "selected_step": 1006,
+    "lora_scale": 20.0,
+    "lora_dropout": 0.0,
+    "optimizer": "Adam",
+    "gradient_clip_norm": 1.0
+  },
+  "evaluation_config": "configs/evaluation.json",
+  "frontier_comparison_config": "configs/comparison_arms.json",
+  "comparison_matrix_config": "configs/comparison_arms.json",
+  "grpo_config": "configs/grpo.proposed.json",
+  "arms_scope": "Local arms mirrored from comparison_arms.json, which is the canonical complete matrix including the API arm and input conditions."
+}

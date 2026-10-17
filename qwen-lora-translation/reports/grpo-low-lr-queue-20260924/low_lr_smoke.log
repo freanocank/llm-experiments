@@ -1,0 +1,18 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_metricx_grpo_v2_rank16_low_lr_20260924.py", line 399, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_metricx_grpo_v2_rank16_low_lr_20260924.py", line 374, in main
+    args = parser.parse_args();rec = Recorder(args.run_dir);client = None
+                                     ~~~~~~~~^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/sft_support.py", line 47, in __init__
+    self.manifest = json.loads(self.manifest_path.read_text())
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-24_metricx_strong_sft_low_lr_smoke_01/run-manifest.json'

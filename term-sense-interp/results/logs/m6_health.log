@@ -1,0 +1,12 @@
+用于体检的候选译法: 116 个
+
+  Qwen2.5-0.5B                 平均  1.91 token  首token碎片  0.00%  全碎片  0.00%  ✅ 首 token 口径可用
+  Qwen2.5-1.5B                 平均  1.91 token  首token碎片  0.00%  全碎片  0.00%  ✅ 首 token 口径可用
+  跳过 Qwen2.5-14B: ValueError
+  Qwen2.5-0.5B-Instruct        平均  1.91 token  首token碎片  0.00%  全碎片  0.00%  ✅ 首 token 口径可用
+  Qwen2.5-1.5B-Instruct        平均  1.91 token  首token碎片  0.00%  全碎片  0.00%  ✅ 首 token 口径可用
+  Qwen2.5-7B-Instruct          平均  1.91 token  首token碎片  0.00%  全碎片  0.00%  ✅ 首 token 口径可用
+
+写出 results/analysis/tokenizer_health.json
+
+判据：首 token 碎片率 > 5% → 该模型必须改用整串口径（margin_seq_norm）

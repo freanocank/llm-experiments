@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-10-17T10:31:25.031698+00:00",
+  "profiles": {
+    "en_bracket": "Translate the word inside square brackets into Simplified Chinese, using the sentence to choose its meaning.\nReply with the Chinese word only.\nSentence: ",
+    "zh_bracket": "结合句子语境，把方括号里的英文单词翻译成简体中文。只输出这个词的中文译文。\n句子："
+  },
+  "profile_priority": [
+    "en_bracket",
+    "zh_bracket"
+  ],
+  "minimum_accepted_of_six": 5,
+  "require_all_six_chinese": true,
+  "cases": "The first cases of bank/bat/crane, two senses each, all from existing exploration only.",
+  "reason": "Original last-word instruction yielded42/60 English-only clean outputs. This is task/prompt development, not result filtering. No existing raw output is modified.",
+  "selection": "At least5/6 standalone prelisted accepted forms and6/6 outputs containingChinese. Maxaccepted, then profile_priority. No heldout words or interventions are used.",
+  "target_markup": "[ word ] with spaces to retain single-token targets"
+}

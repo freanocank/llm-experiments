@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_expanded_sft_depth32.py", line 268, in main
+    run(args, rec)
+    ~~~^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_expanded_sft_depth32.py", line 173, in run
+    loss, grads = vg(model, x, row['prefix'])
+                  ~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx/nn/utils.py", line 35, in wrapped_value_grad_fn
+    value, grad = value_grad_fn(model.trainable_parameters(), *args, **kwargs)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: [Primitive::vjp] Not implemented for CustomKernel.

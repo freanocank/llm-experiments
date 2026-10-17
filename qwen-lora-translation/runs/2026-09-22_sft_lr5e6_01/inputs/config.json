@@ -1,0 +1,75 @@
+{
+  "version": "2026-09-22-v1",
+  "status": "FROZEN_BEFORE_ABLATION_RUNS",
+  "question": "At one matched epoch, does rank 16 or learning rate 5e-6 improve project translation over rank 8 with learning rate 1e-5?",
+  "arms": {
+    "rank16": {
+      "rank": 16,
+      "learning_rate": 1e-05
+    },
+    "lr5e6": {
+      "rank": 8,
+      "learning_rate": 5e-06
+    }
+  },
+  "reference": {
+    "run": "runs/2026-09-22_sft_01",
+    "adapter": "adapters/2026-09-22_sft_01/step-1006",
+    "adapter_sha256": "bf36514a222eae84c577200b33cf654290eb7d696a74e7c259d719ce1d68f694",
+    "rank": 8,
+    "learning_rate": 1e-05
+  },
+  "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "initialization": "Each arm starts from the same frozen base with fresh seed-42 LoRA and Adam; no continuation of epoch 1",
+  "last_blocks": 16,
+  "lora_scale": 20.0,
+  "scale_definition": "Direct multiplier on xAB; held constant when rank changes. Not a constant-alpha experiment.",
+  "lora_dropout": 0.0,
+  "batch_size": 1,
+  "gradient_accumulation": 1,
+  "optimizer": "MLX Adam",
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "epsilon": 1e-08,
+  "bias_correction": true,
+  "gradient_clip_norm": 1.0,
+  "scheduler": "constant",
+  "seed": 42,
+  "epochs": 1,
+  "steps": 1006,
+  "max_seq_length": 1024,
+  "loss": "Assistant suffix only; batch 1, no padding, packing or truncation",
+  "data": "Same 1006 real train_sft rows and exact original seed-42 order; same 200 validation rows",
+  "validation_steps": [
+    0,
+    250,
+    500,
+    750,
+    1000,
+    1006
+  ],
+  "checkpoint_selection": "Primary translation comparison uses step 1006 in every arm, regardless of intermediate losses",
+  "inference": "Same frozen nonthinking source-only prompts, greedy argmax, no penalties, 512-token cap, EOS 248044 or 248046",
+  "primary_metric": "Mean COMET rank16-minus-reference and lr5e6-minus-reference, reported separately",
+  "secondary_metrics": [
+    "corpus SacreBLEU zh",
+    "chrF",
+    "format risk flags",
+    "empty and capped outputs",
+    "validation loss"
+  ],
+  "uncertainty": "Paired leakage-group bootstrap, 2000 resamples, seed42. Descriptive 95% intervals; two exploratory contrasts, no multiplicity adjustment. No confirmed superiority claim from this single-seed development comparison.",
+  "case_selection": "Retain all 200 rows and original source-stratified 100 review IDs. Label metric-selected improvements and regressions separately; no exclusions.",
+  "execution": "Two MLX jobs may overlap on the same GPU after resource check. Log overlap and memory. Concurrent timings are not an intrinsic speed or energy comparison with historical serial rank8.",
+  "budget": "Matched examples, order, supervised tokens and optimizer updates; not matched FLOPs, wall time or energy",
+  "stop_rule": "Complete the fixed one epoch unless nonfinite gradients/loss, failed integrity/reload check or resource failure; keep failed runs. No adaptive extra epochs.",
+  "retention": "Save checkpoints and matching Adam states, all step logs, runtime/config/code hashes, all validation translations. Preserve existing workbook annotations.",
+  "scope": "Validation development only, one seed; final test/challenge ungenerated. Existing B and GRPO initializers unchanged. No extra DeepSeek calls.",
+  "arm": "lr5e6",
+  "rank": 8,
+  "learning_rate": 5e-06
+}

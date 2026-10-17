@@ -1,0 +1,130 @@
+{
+  "status": "CPU_RETRIEVAL_COMPLETE_INDEPENDENT_AUDIT_AND_SEMANTIC_REVIEW_PENDING",
+  "utc": "2026-10-09T15:37:23.221934+00:00",
+  "training_source_rows": {
+    "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl": 6928,
+    "data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl": 1003
+  },
+  "union_unique_IDs": 7931,
+  "overlap_IDs": 0,
+  "profiles": [
+    {
+      "family": "permission_prohibition",
+      "by_training_file": {
+        "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl": {
+          "matched_rows": 30,
+          "distinct_groups": 25
+        },
+        "data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl": {
+          "matched_rows": 2,
+          "distinct_groups": 2
+        }
+      },
+      "unique_union_matched": 32,
+      "eligible_before_cross_family_group_dedup": 27,
+      "selected": 6,
+      "caveat": "许可/禁止线索不保证词条确实含该关系。"
+    },
+    {
+      "family": "passive_agent",
+      "by_training_file": {
+        "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl": {
+          "matched_rows": 24,
+          "distinct_groups": 15
+        },
+        "data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl": {
+          "matched_rows": 2,
+          "distinct_groups": 2
+        }
+      },
+      "unique_union_matched": 26,
+      "eligible_before_cross_family_group_dedup": 20,
+      "selected": 6,
+      "caveat": "by也可能时间或方式，必须读全文。"
+    },
+    {
+      "family": "audience_request",
+      "by_training_file": {
+        "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl": {
+          "matched_rows": 14,
+          "distinct_groups": 7
+        },
+        "data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl": {
+          "matched_rows": 0,
+          "distinct_groups": 0
+        }
+      },
+      "unique_union_matched": 14,
+      "eligible_before_cross_family_group_dedup": 5,
+      "selected": 5,
+      "caveat": "audience也可能观众，并非全是求见。"
+    },
+    {
+      "family": "mortal_scope",
+      "by_training_file": {
+        "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl": {
+          "matched_rows": 69,
+          "distinct_groups": 33
+        },
+        "data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl": {
+          "matched_rows": 13,
+          "distinct_groups": 6
+        }
+      },
+      "unique_union_matched": 82,
+      "eligible_before_cross_family_group_dedup": 56,
+      "selected": 6,
+      "caveat": "mortal可作形容词或不同设定概念，不能自动等同凡人纠错。"
+    },
+    {
+      "family": "seal_instrument",
+      "by_training_file": {
+        "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl": {
+          "matched_rows": 5,
+          "distinct_groups": 4
+        },
+        "data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl": {
+          "matched_rows": 2,
+          "distinct_groups": 2
+        }
+      },
+      "unique_union_matched": 7,
+      "eligible_before_cross_family_group_dedup": 2,
+      "selected": 2,
+      "caveat": "seal可为动物、封印或印章，不能以命中当正确工具关系。"
+    },
+    {
+      "family": "dynamic_proposition",
+      "by_training_file": {
+        "data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl": {
+          "matched_rows": 55,
+          "distinct_groups": 37
+        },
+        "data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl": {
+          "matched_rows": 24,
+          "distinct_groups": 9
+        }
+      },
+      "unique_union_matched": 79,
+      "eligible_before_cross_family_group_dedup": 41,
+      "selected": 6,
+      "caveat": "动态字段后可能仍有谓语，需核实未知展开的边界，不能推断实际UI。"
+    }
+  ],
+  "candidate_count": 31,
+  "candidate_unique_groups": 31,
+  "semantic_reviewed": 0,
+  "protected_ID_count": 600,
+  "protected_group_count": 84,
+  "exposed_normalized_source_count": 500,
+  "prior_review_ID_count": 404,
+  "all_training_rows_isolated": true,
+  "challenge_body_read": false,
+  "plan_sha256": "032e7db2c624bb5e2a87ffec7d0704969c4ebec7d32e7d36216efb852aeac13a",
+  "model_loads": 0,
+  "GPU_calls": 0,
+  "new_translations": 0,
+  "training_updates": 0,
+  "COMET_calls": 0,
+  "API_calls": 0
+}

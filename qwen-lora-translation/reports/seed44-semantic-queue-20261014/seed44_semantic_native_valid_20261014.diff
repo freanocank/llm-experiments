@@ -1,0 +1,32 @@
+--- /workspace/llm-translation-lab/qwen-lora-translation/scripts/deployment_round2_native_valid_v2_20261008.py
++++ /workspace/llm-translation-lab/qwen-lora-translation/scripts/seed44_semantic_native_valid_20261014.py
+@@ -3,7 +3,7 @@
+ os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false',MLX_ENABLE_TF32='1')
+ import argparse
+ import gc
+-from deployment_round2_support_v2_20261008 import *
++from seed44_semantic_support_20261014 import *
+ 
+ def main(request_path,output_path):
+     check_frozen(); req=read(request_path); cfg=read(PROTOCOL)
+@@ -23,7 +23,7 @@
+     model=load()
+     native_match=None
+     if req.get('verify_parent'):
+-        historical=read(ROOT/'reports/strong-sft-grpo-low-lr-20260924/comparison.local.json')
++        historical=read(ROOT/cfg['parent_dev_cache'])
+         for row,old in zip(valid[:3],historical[:3]):
+             out=generate(model,tok,row['tokens'][:row['prefix']],512)
+             assert row['segment_id']==old['segment_id'] and out['raw_text'].strip()==old['G']
+@@ -32,9 +32,8 @@
+     if req.get('repeat'):
+         del model;gc.collect();mx.clear_cache();model=load();second,again=evaluate(model,valid)
+         assert loss==second and rows==again;difference=second-loss
+-    if req.get('verify_parent'):
+-        old=read(ROOT/cfg['arms'][req['arm']]['initial_loss_reference_run']/'outputs/valid_step_0000.json')
+-        assert loss==old['loss']
++    # No frozen full200 native CE exists for Seed44; record this first measured baseline.
++    # Initializer SHA and first3 historical full translations are checked above.
+     save(output_path,{'step':req['step'],'loss':loss,'rows':rows,'native_parent_generation_exact':native_match,
+          'MLX_ENABLE_TF32':'1','dtype':'original BF16/FP32','fresh_model_reload_loss_difference':difference,
+          'adapter':req['adapter'],'request':item(request_path),'status':'PASS'},exclusive=True)

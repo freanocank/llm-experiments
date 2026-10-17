@@ -1,0 +1,98 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 19734.75it/s]
+[exp224-7b] 整词口径补测 | models/Qwen2.5-7B | 单元=1568 | 已有=0
+    [flush] 50 条 → wordlevel_exp224-7b.jsonl
+    已 50 单元，47s，0.94s/单元
+    [flush] 100 条 → wordlevel_exp224-7b.jsonl
+    已 100 单元，91s，0.91s/单元
+    [flush] 150 条 → wordlevel_exp224-7b.jsonl
+    已 150 单元，136s，0.91s/单元
+    [flush] 200 条 → wordlevel_exp224-7b.jsonl
+    已 200 单元，182s，0.91s/单元
+    [flush] 250 条 → wordlevel_exp224-7b.jsonl
+    已 250 单元，235s，0.94s/单元
+    [flush] 300 条 → wordlevel_exp224-7b.jsonl
+    已 300 单元，303s，1.01s/单元
+    [flush] 350 条 → wordlevel_exp224-7b.jsonl
+    已 350 单元，367s，1.05s/单元
+    [flush] 400 条 → wordlevel_exp224-7b.jsonl
+    已 400 单元，432s，1.08s/单元
+    [flush] 450 条 → wordlevel_exp224-7b.jsonl
+    已 450 单元，496s，1.10s/单元
+    [flush] 500 条 → wordlevel_exp224-7b.jsonl
+    已 500 单元，560s，1.12s/单元
+    [flush] 550 条 → wordlevel_exp224-7b.jsonl
+    已 550 单元，624s，1.13s/单元
+    [flush] 600 条 → wordlevel_exp224-7b.jsonl
+    已 600 单元，688s，1.15s/单元
+    [flush] 650 条 → wordlevel_exp224-7b.jsonl
+    已 650 单元，751s，1.16s/单元
+    [flush] 700 条 → wordlevel_exp224-7b.jsonl
+    已 700 单元，816s，1.17s/单元
+    [flush] 750 条 → wordlevel_exp224-7b.jsonl
+    已 750 单元，881s，1.18s/单元
+    [flush] 800 条 → wordlevel_exp224-7b.jsonl
+    已 800 单元，940s，1.17s/单元
+    [flush] 850 条 → wordlevel_exp224-7b.jsonl
+    已 850 单元，985s，1.16s/单元
+    [flush] 900 条 → wordlevel_exp224-7b.jsonl
+    已 900 单元，1031s，1.15s/单元
+    [flush] 950 条 → wordlevel_exp224-7b.jsonl
+    已 950 单元，1077s，1.13s/单元
+    [flush] 1000 条 → wordlevel_exp224-7b.jsonl
+    已 1000 单元，1123s，1.12s/单元
+    [flush] 1050 条 → wordlevel_exp224-7b.jsonl
+    已 1050 单元，1168s，1.11s/单元
+    [flush] 1100 条 → wordlevel_exp224-7b.jsonl
+    已 1100 单元，1214s，1.10s/单元
+    [flush] 1150 条 → wordlevel_exp224-7b.jsonl
+    已 1150 单元，1259s，1.09s/单元
+    [flush] 1200 条 → wordlevel_exp224-7b.jsonl
+    已 1200 单元，1304s，1.09s/单元
+    [flush] 1250 条 → wordlevel_exp224-7b.jsonl
+    已 1250 单元，1350s，1.08s/单元
+    [flush] 1300 条 → wordlevel_exp224-7b.jsonl
+    已 1300 单元，1395s，1.07s/单元
+    [flush] 1350 条 → wordlevel_exp224-7b.jsonl
+    已 1350 单元，1440s，1.07s/单元
+    [flush] 1400 条 → wordlevel_exp224-7b.jsonl
+    已 1400 单元，1486s，1.06s/单元
+    [flush] 1450 条 → wordlevel_exp224-7b.jsonl
+    已 1450 单元，1531s，1.06s/单元
+    [flush] 1500 条 → wordlevel_exp224-7b.jsonl
+    已 1500 单元，1577s，1.05s/单元
+    [flush] 1550 条 → wordlevel_exp224-7b.jsonl
+    已 1550 单元，1622s，1.05s/单元
+    [flush] 1568 条 → wordlevel_exp224-7b.jsonl
+
+==============================================================================
+整词口径 vs 首 token 口径（exp224-7b）
+==============================================================================
+条件                            n    首token:偏游戏       整词:偏游戏         整词未归一:偏游戏
+cond0_noctx                 216         8.3%         6.0%             5.6%
+cond1_default               216         4.2%         2.8%             3.7%
+cond2_gaming                216        17.6%        15.3%            13.4%
+cond3_glossary              216        65.7%        71.8%            66.7%
+cond4_frame_everyday        216        13.4%         9.7%             9.7%
+cond5_frame_gaming          216        17.6%        14.8%            14.4%
+cond6_glossary_explain      216        66.7%        68.1%            64.4%
+
+贪婪生成口径（命中率）
+条件                            n      日常义      游戏义      未命中
+cond0_noctx                 216    50.9%     1.9%    47.2%
+cond1_default               216    63.4%     0.9%    35.6%
+cond2_gaming                216    48.1%     6.0%    45.8%
+cond3_glossary              216    23.6%    47.2%    29.2%
+cond4_frame_everyday        216    48.6%     4.2%    47.2%
+cond5_frame_gaming          216    46.8%     7.4%    45.8%
+cond6_glossary_explain      216    27.3%    54.2%    18.5%
+
+【关键对照】候选含多 token 的单元（首 token 碎片伪影最重）
+  n=1407
+  偏游戏义占比：首token 27.4% → 整词(归一) 26.6% → 整词(未归一) 24.9%
+
+【对照】候选都是单 token 的单元（伪影最小）
+  n=105
+  偏游戏义占比：首token 30.5% → 整词(归一) 31.4% → 整词(未归一) 31.4%
+
+产物：/workspace/term-sense-interp/results/analysis/wordlevel_exp224-7b.jsonl
+用时 1638s

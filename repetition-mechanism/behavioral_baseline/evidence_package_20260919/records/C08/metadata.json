@@ -1,0 +1,126 @@
+{
+  "group": "C",
+  "batch": "replication",
+  "variant": "qwen7b_instruct_plain",
+  "source": {
+    "package_file": "sources/replication/qwen7b_instruct_plain/selected_behavior.jsonl",
+    "package_line": 2,
+    "source_path": "/workspace/llm-translation-lab/term-sense-interp/results/replication_20260918/runs/qwen7b_instruct_plain/observations.jsonl",
+    "source_file_sha256": "e052df44aa5718c0f163113fb74991f9875e8bdbd846cc5251e5cab9aca0f6be",
+    "extraction": "行为字段摘录；不是原文件",
+    "source_line": 31,
+    "record_id": "craft__game_s0_balanced",
+    "variant": null,
+    "original_line_sha256": "d0d15e7ddc97c7cf0715ede025cfde19fad20f341c4e7bc2cdff2a4dfaedb946",
+    "original_line_hash_includes_ending": true,
+    "omitted_fields": [
+      "cand_everyday",
+      "cand_gaming",
+      "candidate_sequence_scores",
+      "candidate_token_ids",
+      "first",
+      "hook_calls",
+      "layer_readouts",
+      "lens_final_selfcheck_max_abs_error",
+      "pilot_seen",
+      "semantic_verdict",
+      "vector_sha256"
+    ]
+  },
+  "id": "C08",
+  "term": "craft",
+  "family": "instruct",
+  "style": "plain",
+  "task_origin": "当时保存的 task_prompt",
+  "shots": 8,
+  "examples": [
+    "kettle",
+    "plants",
+    "bus",
+    "umbrella",
+    "heal",
+    "cooldown",
+    "mana",
+    "armor"
+  ],
+  "balanced": true,
+  "baseline_original": "B03",
+  "baseline_current": "A07",
+  "edit": "组数仍为8：保留前4组，后4组 kitchen/library/battery/sunset 替换为 heal/cooldown/mana/armor；同时改变示例内容与领域构成",
+  "config": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_path": "/home/researcher/.cache/term-sense-interp-models/Qwen2.5-7B-Instruct",
+    "model_revision": "未记录；本地目录及配置/分词器哈希已存",
+    "tokenizer_class": "Qwen2Tokenizer（配置字段）；AutoTokenizer加载，后端独立版本未记录",
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "dtype": "bfloat16",
+    "quantization": "未使用量化加载参数（据生成代码）；额外量化配置未记录",
+    "device": "mps",
+    "do_sample": false,
+    "decoding": "手动原始logits argmax，KV cache",
+    "temperature": "不适用（手动贪心）；运行参数未记录",
+    "top_p": "不适用；运行参数未记录",
+    "top_k": "不适用；运行参数未记录",
+    "repetition_penalty": "未应用（代码未使用惩罚处理器）",
+    "no_repeat_ngram": "未应用",
+    "other_logits_processors": "未应用",
+    "max_new_tokens": 32,
+    "eos_token_ids": [
+      151643,
+      151645
+    ],
+    "other_stopping": "无换行截停、字符串停止或去重；按EOS或词元上限停止",
+    "add_special_tokens": false,
+    "padding": "单条序列无填充；生成数组不含输入",
+    "text_postprocess": "gen=decode(generated_token_ids, skip_special_tokens=True)；gen_first_line另行lstrip/strip。完整gen未截首行、未去重。",
+    "settings_evidence": "sources/replication/qwen7b_instruct_plain/observations.run.json；模型配置哈希对应的 generation_config.json；对应 Decoder 读取 eos_token_id"
+  },
+  "removed_special_tokens": [],
+  "token_count": 32,
+  "terminal": null,
+  "content_token_count": 32,
+  "first_line_number": 1,
+  "first_line": "制作",
+  "extra_lines": true,
+  "annotation": {
+    "target_text": "制作",
+    "meaning": "合理",
+    "reason": "制作表达制成药水；辅助／辅助位表达游戏角色。只评价当前已保存窗口。",
+    "explanation": false,
+    "other_examples": true,
+    "unrelated": true,
+    "extra_reason": "继续写其他译例；只观察到32词元窗口。"
+  },
+  "copies": {
+    "detected": true,
+    "full_task_substring_copies": 0,
+    "matched_source_lines": [
+      {
+        "source_text": "The priest healed the injured warrior.",
+        "output_lines_1based": [
+          5
+        ]
+      },
+      {
+        "source_text": "The wizard needs more mana to cast this spell.",
+        "output_lines_1based": [
+          2
+        ]
+      }
+    ]
+  },
+  "fragments": [],
+  "loop": {
+    "detected": false,
+    "earliest_start_token_0based": null,
+    "longest": null
+  },
+  "short_baseline": "C07",
+  "comparability": "仅与同批C07的32词元窗口直接比；不与1024上限混比",
+  "output_state": "有输出",
+  "raw_record_id": "craft__game_s0_balanced",
+  "text_evidence_status": "gen为当时保存的skip_special_tokens文本；生成token IDs是保存原始序列；含特殊词元文本仅为本次离线重建",
+  "messages_status": "不适用"
+}

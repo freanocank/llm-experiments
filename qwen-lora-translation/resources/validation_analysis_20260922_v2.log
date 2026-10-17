@@ -1,0 +1,69 @@
+{
+  "metrics": {
+    "BLEU": {
+      "base": 37.00481644594096,
+      "sft": 41.666115255369554,
+      "deepseek": 46.34728957175113,
+      "delta_sft_minus_base": 4.661298809428594,
+      "paired_group_bootstrap_95_percent": [
+        1.9555736470041454,
+        7.5103867081105165
+      ]
+    },
+    "chrF": {
+      "base": 47.93549191556446,
+      "sft": 52.41026872985801,
+      "deepseek": 55.410353313145556,
+      "delta_sft_minus_base": 4.4747768142935485,
+      "paired_group_bootstrap_95_percent": [
+        1.8989169477530736,
+        7.032820438239756
+      ]
+    },
+    "COMET": {
+      "base": 0.8167802879214286,
+      "sft": 0.8294137664139271,
+      "deepseek": 0.8465676185488701,
+      "delta_sft_minus_base": 0.012633478492498407,
+      "paired_group_bootstrap_95_percent": [
+        0.0024826901093104926,
+        0.023579742954578313
+      ]
+    }
+  },
+  "diagnostics": {
+    "base": {
+      "records": 200,
+      "exceptions": 0,
+      "empty": 0,
+      "length_cap": 0,
+      "normal_stop": 200,
+      "format_risk": 29,
+      "thinking_marker": 0,
+      "output_tokens": 7460
+    },
+    "sft": {
+      "records": 200,
+      "exceptions": 0,
+      "empty": 0,
+      "length_cap": 0,
+      "normal_stop": 200,
+      "format_risk": 10,
+      "thinking_marker": 0,
+      "output_tokens": 6672
+    },
+    "deepseek": {
+      "records": 200,
+      "exceptions": 0,
+      "empty": 0,
+      "length_cap": 0,
+      "normal_stop": 200,
+      "format_risk": 13,
+      "thinking_marker": 0,
+      "output_tokens": 7203
+    }
+  },
+  "n": 200,
+  "groups": 21
+}
+{"cases": 200, "random_sample": 100, "html": "reports/validation-2026-09-22-v2/comparison.local.html"}

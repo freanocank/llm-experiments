@@ -1,0 +1,154 @@
+{
+  "model": "Qwen2.5-7B Base",
+  "observation_units": 80,
+  "patch_units": 54,
+  "review_status": "provisional_agent_not_independent_or_blind",
+  "conditions": {
+    "gaming_original": {
+      "n": 20,
+      "mean_margin": -4.590625,
+      "verdict_counts": {
+        "incorrect": 12,
+        "correct": 7,
+        "uncertain": 1
+      },
+      "negative_n": 17,
+      "negative_verdict_counts": {
+        "incorrect": 12,
+        "correct": 4,
+        "uncertain": 1
+      },
+      "mean_change_from_original": 0.0,
+      "positive_changes": 0,
+      "extra_lines": 20
+    },
+    "gaming_balanced": {
+      "n": 20,
+      "mean_margin": -1.19375,
+      "verdict_counts": {
+        "incorrect": 9,
+        "correct": 9,
+        "uncertain": 2
+      },
+      "negative_n": 13,
+      "negative_verdict_counts": {
+        "incorrect": 8,
+        "correct": 4,
+        "uncertain": 1
+      },
+      "mean_change_from_original": 3.396875,
+      "positive_changes": 19,
+      "extra_lines": 20
+    },
+    "gaming_rephrased": {
+      "n": 20,
+      "mean_margin": -3.5796875,
+      "verdict_counts": {
+        "incorrect": 12,
+        "correct": 7,
+        "uncertain": 1
+      },
+      "negative_n": 15,
+      "negative_verdict_counts": {
+        "incorrect": 11,
+        "correct": 4
+      },
+      "mean_change_from_original": 1.0109375,
+      "positive_changes": 13,
+      "extra_lines": 20
+    }
+  },
+  "support_patch": [
+    {
+      "mode": "patch_self",
+      "margin": -4.875,
+      "change": 0.0,
+      "answer": "支持",
+      "verdict": "incorrect",
+      "source_line": 1
+    },
+    {
+      "mode": "patch_same_game",
+      "margin": 0.25,
+      "change": 5.125,
+      "answer": "辅助",
+      "verdict": "correct",
+      "source_line": 2
+    },
+    {
+      "mode": "patch_same_daily",
+      "margin": -13.625,
+      "change": -8.75,
+      "answer": "支持",
+      "verdict": "incorrect",
+      "source_line": 3
+    },
+    {
+      "mode": "patch_cross_game_0",
+      "margin": -4.3125,
+      "change": 0.5625,
+      "answer": "支援",
+      "verdict": "uncertain",
+      "source_line": 4
+    },
+    {
+      "mode": "patch_cross_game_1",
+      "margin": -3.8125,
+      "change": 1.0625,
+      "answer": "支持",
+      "verdict": "incorrect",
+      "source_line": 5
+    },
+    {
+      "mode": "patch_cross_game_2",
+      "margin": -2.3125,
+      "change": 2.5625,
+      "answer": "侧翼支援",
+      "verdict": "incorrect",
+      "source_line": 6
+    },
+    {
+      "mode": "patch_random_0",
+      "margin": -6.1875,
+      "change": -1.3125,
+      "answer": "支持",
+      "verdict": "incorrect",
+      "source_line": 7
+    },
+    {
+      "mode": "patch_random_1",
+      "margin": -4.5,
+      "change": 0.375,
+      "answer": "支持",
+      "verdict": "incorrect",
+      "source_line": 8
+    },
+    {
+      "mode": "patch_random_2",
+      "margin": -6.3125,
+      "change": -1.4375,
+      "answer": "支持",
+      "verdict": "incorrect",
+      "source_line": 9
+    }
+  ],
+  "damaged_correct_controls": [
+    {
+      "term": "aggro",
+      "mode": "patch_same_daily",
+      "answer": "暴怒",
+      "margin": -5.0,
+      "change": -13.375
+    },
+    {
+      "term": "kite",
+      "mode": "patch_cross_game_1",
+      "answer": "眩晕",
+      "margin": -6.0625,
+      "change": 0.6875
+    }
+  ],
+  "semantic_metrics_scope": "first_complete_answer_line_not_entire_response_compliance",
+  "independent_review_pending": true,
+  "comparison_models_not_run": true
+}

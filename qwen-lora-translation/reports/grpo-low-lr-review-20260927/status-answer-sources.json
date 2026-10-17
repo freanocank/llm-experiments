@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "complete-matched-results",
+      "title": "减半学习率后更接近DeepSeek的综合分数",
+      "queries": [
+        {
+          "id": "complete-development-readback",
+          "source": {
+            "label": "完整200条开发验证",
+            "files": [
+              {
+                "label": "strong-sft-grpo-low-lr-20260924/summary.json"
+              },
+              {
+                "label": "grpo-low-lr-review-20260927/paired-results.json"
+              },
+              {
+                "label": "rank32-deepseek-ten-round-readback.json"
+              }
+            ],
+            "filters": [
+              "同一200条开发验证",
+              "同一无额外共享资料的提示条件",
+              "保留全量译文和评分"
+            ],
+            "metricDefinitions": [
+              {
+                "name": "COMET",
+                "definition": "COMET是固定评分模型对200条译文评分的均值，越高越好。"
+              },
+              {
+                "name": "BLEU",
+                "definition": "BLEU按固定中文分词和语料级配置计算，越高越好。"
+              },
+              {
+                "name": "chrF",
+                "definition": "chrF按固定字符级配置计算，越高越好。"
+              }
+            ],
+            "caveats": [
+              "本轮为单训练种子，并反复使用同一开发验证集；独立测试尚未进行。",
+              "新组相对原固定单轮DeepSeek的三项配对95%描述区间均跨零，不能据此宣称稳定胜出。",
+              "与DeepSeek十轮均值的差值是描述比较，不能把单轮配对区间冒充针对十轮均值的检验。"
+            ]
+          },
+          "rows": [
+            {
+              "system": "较强SFT",
+              "COMET": 0.8456855684518814,
+              "BLEU": 45.528583732540355,
+              "chrF": 55.09614590816885
+            },
+            {
+              "system": "原学习率GRPO",
+              "COMET": 0.8488243353366852,
+              "BLEU": 45.287948293491134,
+              "chrF": 55.29709776399546
+            },
+            {
+              "system": "减半学习率GRPO",
+              "COMET": 0.8469294147193431,
+              "BLEU": 46.51685350971875,
+              "chrF": 55.75513715175124
+            },
+            {
+              "system": "DeepSeek十轮均值",
+              "COMET": 0.8462743439972401,
+              "BLEU": 46.52903088768951,
+              "chrF": 55.26335812341712
+            }
+          ],
+          "columns": [
+            "system",
+            "COMET",
+            "BLEU",
+            "chrF"
+          ],
+          "preview": {
+            "kind": "aggregate",
+            "note": "每个本地系统完整200条；DeepSeek为十次完整200条测量的指标均值。",
+            "totalRows": 4
+          },
+          "capturedAt": "2026-09-27T02:58:34.338645+00:00",
+          "methods": [
+            {
+              "language": "calculation",
+              "code": "新GRPO − 原GRPO：COMET = -0.0018949206173420885，BLEU = +1.2289052162276164，chrF = +0.45803938775578246。\n新GRPO − DeepSeek十轮均值：COMET = +0.0006550707221030239，BLEU = -0.01217737797075813，chrF = +0.4917790283341219。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "completed-training-and-scope",
+      "title": "1003组训练已完成；选定第750组",
+      "queries": [
+        {
+          "id": "training-and-provenance-audit",
+          "source": {
+            "label": "运行清单与独立审计",
+            "files": [
+              {
+                "label": "grpo-low-lr-review-20260927/manual-result-audit.json"
+              },
+              {
+                "label": "grpo-low-lr-review-20260927/current-readback.json"
+              },
+              {
+                "label": "grpo-low-lr-queue-20260924-v2/state.json"
+              }
+            ],
+            "filters": [
+              "预先声明的最低验证MetricX选点",
+              "250、500、750、1003四个节点"
+            ],
+            "caveats": [
+              "本新组的原始结果和完整曲线已保存并核验，主Excel尚未追加本组。",
+              "本次为手动结果查询，没有启动新训练或定时检测。"
+            ]
+          },
+          "rows": [
+            {
+              "training_groups": 1003,
+              "candidates_fully_scored": 4012,
+              "optimizer_updates": 958,
+              "selected_group": 750,
+              "evaluated_records": 200
+            }
+          ],
+          "columns": [
+            "training_groups",
+            "candidates_fully_scored",
+            "optimizer_updates",
+            "selected_group",
+            "evaluated_records"
+          ],
+          "capturedAt": "2026-09-27T02:58:34.338645+00:00",
+          "summary": "已完成原始候选全文、评分容量、来源与结果哈希、完整200条指标及选点核验，未重新调用神经评分器或API。"
+        }
+      ]
+    }
+  ]
+}

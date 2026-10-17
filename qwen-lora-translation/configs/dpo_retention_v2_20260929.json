@@ -1,0 +1,212 @@
+{
+  "created_utc": "2026-09-29T04:36:01+00:00",
+  "status": "PREREGISTERED_BEFORE_NEW_UPDATES_AND_OUTPUTS",
+  "hypothesis": "Adding chosen-original-translation mean NLL may preserve content while retaining DPO preference gains; alpha1 versus alpha0, same pairs/order/parent/updates.",
+  "scope": "POST_TEST_EXPLORATORY_DPO_CHOSEN_NLL_ABLATION",
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "initializer_selection": "Original seed42 GRPO checkpoint750, fixed before this direction; not the best exposed-test seed or a replay endpoint.",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "dropout": 0,
+  "learning_rate": 1e-06,
+  "optimizer": "fresh Adam in both arms; betas .9/.999, epsilon1e-8, bias correction",
+  "gradient_clip": 1.0,
+  "batch_size": 1,
+  "seed": 42,
+  "steps": 54,
+  "passes": 2,
+  "checkpoints": [
+    27,
+    54
+  ],
+  "DPO_beta": 0.1,
+  "DPO_label_smoothing": 0,
+  "SFT_auxiliary_loss": {
+    "dpo_control": 0.0,
+    "anchored": 1.0
+  },
+  "loss": {
+    "dpo_control": "softplus(-beta*((sum_logp_chosen-sum_logp_rejected)-(sum_ref_logp_chosen-sum_ref_logp_rejected)))",
+    "anchored": "DPO + alpha * (-sum_logp_chosen / chosen_completion_token_count), alpha=1.0; EOS/newline included, prompt masked. Not a 50:50 contribution: the two losses use different reductions."
+  },
+  "reference_cache": "Compute all27 complete chosen/rejected suffix log probabilities at immutable initializer before any optimizer update; hash and reuse constants.",
+  "technical_probe": "At fixed reference compare accumulated gradient against independently differentiated beta/2*(-chosen_logp+rejected_logp)+alpha*grad(chosen_meanCE), all496. Max absolute1e-4 AND relativeL2 1e-5 unchanged. Separate standardDPO identity max1e-5, scalar/logp checks, reversible update/reset/replay and fresh reload200. Reuse exact alpha0 replay already completed.",
+  "selection": "Fixed54 endpoint. Step27 diagnostic only. No alpha sweep. Replay alpha0 exactly, then reuse old outputs/scores. Freeze dev decision before generating regression; evaluate alpha1 regardless of gate.",
+  "training_data": "27 original authorized project targets +27 existing historical model negatives. No target rewrites, synthetic sources, new API outputs or human-gold claim.",
+  "prior_exposure": "dev200 and old test300 have been seen repeatedly; test300 is regression only, challenge100 unopened.",
+  "max_training_sequence": 1024,
+  "truncation": false,
+  "max_metal_memory_GiB": 16,
+  "inference": "Same frozen source/module/key prompt; native greedy MLX_ENABLE_TF32=1, max512, no glossary or extra context.",
+  "regression_prompts": "runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+  "generation_run": "runs/2026-09-29_dpo_retention_generation_02",
+  "evaluation": {
+    "dev_rows": 200,
+    "exposed_regression_rows": 300,
+    "quality": [
+      "full COMET",
+      "corpus BLEU zh",
+      "chrF"
+    ],
+    "primary_contrast": "alpha1 anchored minus exactly reproduced alpha0 DPO; original same-pair SFT and historical controls are secondary cached comparisons.",
+    "COMET_overflow": "Retain full text, withhold affected entire-system COMET; no truncation or subset average.",
+    "dev_gate": "Full COMET, zero caps/empty/large dynamic repetitions, COMET and BLEU points >= G_parent, syntax-review candidates <= parent. Review flags are not error accuracy.",
+    "regression_reselection": false,
+    "DeepSeek": "Reuse ten frozen rounds, no API calls."
+  },
+  "limitations": [
+    "27 assistant-reviewed real pairs, one seed and parent; not human gold or stable-superiority evidence.",
+    "Chosen original translations can be wrong. Auxiliary NLL can preserve an error; it is a hypothesis, not a fidelity guarantee.",
+    "Alpha1 and beta0.1 fixed before updates; mean NLL and summed-sequence DPO have different scales.",
+    "The same pairs and negative tokens are used in both new arms. Cached SFT has a different objective and less negative-token compute.",
+    "Dev200 repeatedly explored; old test300 is exposed regression. No regression selection and no challenge100 access.",
+    "Local MLX adaptation inspired by DPO plus chosen NLL; not a reproduction of reasoning/RLHF papers or TRL training."
+  ],
+  "references": [
+    {
+      "title": "Direct Preference Optimization",
+      "url": "https://arxiv.org/abs/2305.18290"
+    },
+    {
+      "title": "TRL v0.28.0 DPO Trainer RPO loss",
+      "url": "https://huggingface.co/docs/trl/v0.28.0/en/dpo_trainer#rpo-loss",
+      "role": "chosen SFT plus DPO, coefficient1 motivates preregistered pilot; no TRL installation"
+    },
+    {
+      "title": "Iterative Reasoning Preference Optimization",
+      "url": "https://arxiv.org/abs/2404.19733",
+      "role": "reasoning application, not game translation"
+    },
+    {
+      "title": "Provably Mitigating Overoptimization in RLHF: Your SFT Loss is Implicitly an Adversarial Regularizer",
+      "url": "https://arxiv.org/abs/2405.16436",
+      "role": "regularization motivation only, not theorem verification here"
+    }
+  ],
+  "arms": {
+    "dpo_control": {
+      "run": "runs/2026-09-29_dpo_control_replay_01",
+      "package": "data/prepared/ek2-semantic-preference-v1-20260928",
+      "initial_loss_reference_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "pairs": 27,
+      "passes": 2,
+      "steps": 54,
+      "chosen_tokens_per_pass": 1528,
+      "rejected_tokens_per_pass": 1516,
+      "chosen_tokens_total": 3056,
+      "rejected_tokens_total": 3032,
+      "max_complete_sequence": 326,
+      "categories": {
+        "terminology": 1,
+        "proper_name": 1,
+        "predicate_meaning": 2,
+        "terminology_omission": 1,
+        "terminology_and_coherence": 1,
+        "idiom_meaning": 1,
+        "semantic_relation": 2,
+        "semantic_roles": 4,
+        "untranslated_content": 1,
+        "proper_name_hallucination": 3,
+        "condition_causality": 1,
+        "quantified_condition": 1,
+        "roles_and_literal_integrity": 1,
+        "negation_exception": 1,
+        "semantic_omission": 3,
+        "meaning_reversal": 1,
+        "roles_omission": 1,
+        "semantic_scope": 1
+      },
+      "chosen_NLL_alpha": 0.0
+    },
+    "anchored": {
+      "run": "runs/2026-09-29_dpo_retention_02",
+      "package": "data/prepared/ek2-semantic-preference-v1-20260928",
+      "initial_loss_reference_run": "runs/2026-09-27_sft_replay_random_matched_01",
+      "pairs": 27,
+      "passes": 2,
+      "steps": 54,
+      "chosen_tokens_per_pass": 1528,
+      "rejected_tokens_per_pass": 1516,
+      "chosen_tokens_total": 3056,
+      "rejected_tokens_total": 3032,
+      "max_complete_sequence": 326,
+      "categories": {
+        "terminology": 1,
+        "proper_name": 1,
+        "predicate_meaning": 2,
+        "terminology_omission": 1,
+        "terminology_and_coherence": 1,
+        "idiom_meaning": 1,
+        "semantic_relation": 2,
+        "semantic_roles": 4,
+        "untranslated_content": 1,
+        "proper_name_hallucination": 3,
+        "condition_causality": 1,
+        "quantified_condition": 1,
+        "roles_and_literal_integrity": 1,
+        "negation_exception": 1,
+        "semantic_omission": 3,
+        "meaning_reversal": 1,
+        "roles_omission": 1,
+        "semantic_scope": 1
+      },
+      "chosen_NLL_alpha": 1.0
+    }
+  },
+  "frozen_data": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/canonical/train_sft.jsonl",
+      "sha256": "f75e2b0459f3a73b52704f74138c05350c88e448fc31dee855a89325fa3d7af5",
+      "bytes": 71001
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "bytes": 483903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/preference-pairs.json",
+      "sha256": "79997ba6a46f4a54dd9d46fcbf268a752f04d3fdf8a6c04400118c6c02f4d269",
+      "bytes": 189299
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "bytes": 1222
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/selection.json",
+      "sha256": "a7d07dce292ba71a3db11e08ef2cedc26f8b29bcc494319783f8f4ef0d462b92",
+      "bytes": 3700
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/training/sft/train.jsonl",
+      "sha256": "5691cd9a42a1b8e2c7c1c77153187d14ee1d75fd5a75c43b9059d318c964f53a",
+      "bytes": 27557
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/training/sft/valid.jsonl",
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad",
+      "bytes": 173375
+    }
+  ],
+  "numerical_policy": {
+    "training_floating_dtype": "float32",
+    "training_MLX_ENABLE_TF32": "0",
+    "reference_path": "same differentiable train mode as optimized model",
+    "base_quantization": "packed4bit arrays unchanged",
+    "evaluation": "separate serial process, original mixed precision, MLX_ENABLE_TF32=1",
+    "initial_loss_log2_absolute_tolerance": 1e-05,
+    "initial_gradient_identity_absolute_tolerance": 1e-05
+  },
+  "cached_control_run": "runs/2026-09-28_semantic_dpo_02",
+  "quality_arms": [
+    "anchored"
+  ],
+  "supersedes_attempt": "configs/dpo_retention_20260929.json",
+  "gradient_implementation": "Compute DPO gradient and chosen meanCE gradient separately, then add in FP32 before norm clipping/Adam. Same mathematical objective and same preregistered tolerances."
+}

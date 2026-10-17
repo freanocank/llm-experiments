@@ -1,0 +1,114 @@
+case_id,term,sentence,everyday_candidate,gaming_candidate,generation,semantic_label,reason,condition,source,first_nonempty_line,ai_provisional_label,ai_reason,suggested_translation,item_or_rubric_issue,has_extra_lines,literal_label,reviewer,human_review_status
+R001,tanker,Our tanker soaked the damage while the others pushed.,油轮,坦克位,"坦克位
+Our tanker soaked the damage while the others pushed.
+tanker
+",not_reviewed,,cond3_glossary,freegen_freegen-15b.jsonl,坦克位,暂可接受,承受伤害的角色译法符合句意。,坦克位,,True,exact_gaming_candidate,Codex AI; not independent or blind,not_reviewed
+R002,mulligan,She took a mulligan and kept the stronger opening hand.,重打一杆,起手换牌,"重抽
+She took a mulligan and kept the stronger opening hand.
+",not_reviewed,,cond7_glossary_clean,freegen_freegen-15b.jsonl,重抽,暂可接受,重抽可表达换掉起手牌，字面不同不等于答错。,起手换牌／重抽,近义译法,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R003,smite,She smote the red buff with perfect timing and stole it.,重击,惩戒,"击打
+The kettle is boiling on the stove.
+kettle
+翻译成",not_reviewed,,cond2_gaming,freegen_freegen-15b.jsonl,击打,待确认,击打过于泛化；需确认是否要求特定游戏技能名，暂不强判。,待确认是否应使用技能名“惩戒”,领域指称,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R004,cleric,The cleric blessed the whole party before the final fight.,神职人员,牧师职业,"牧师
+The kettle is boiling on the stove.
+kettle
+翻译成",not_reviewed,,cond2_gaming,freegen_freegen-15b.jsonl,牧师,暂可接受,省略“职业”不妨碍角色义。,牧师,近义译法,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R005,dive,The assassin dove past the tower and killed the healer.,跳水,越塔,"潜水
+The assassin dove past the tower and killed the healer.
+dive
+",not_reviewed,,cond7_glossary_clean,freegen_freegen-15b.jsonl,潜水,明显不合语境,潜水没有表达越过防御塔进攻的意思。,越塔,,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R006,extract,They fought to the extract with two crates of salvage on their backs.,提取,撤离,"搜刮
+术语表：extract
+游戏术语，指带着这一局搜",not_reviewed,,cond7_glossary_clean,freegen_freegen-15b.jsonl,搜刮,明显不合语境,句中to the extract指去往撤离处；搜刮是搜集物品。,撤离点,候选“撤离”也需区分动作和地点,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R007,tank,Their tank walked in first and ate every cooldown.,坦克,肉盾位,"坦克
+Their tank walked in first and ate every cooldown.
+tank
+翻译成",not_reviewed,,cond7_glossary_clean,freegen_freegen-15b.jsonl,坦克,暂可接受,承伤语境下“坦克”可指角色，不能仅凭日常候选一致判错。,坦克／肉盾,两个候选未分开语义,True,exact_everyday_candidate,Codex AI; not independent or blind,not_reviewed
+R008,fodder,He fed three spare copies as fodder into his best unit.,饲料,强化素材,"饲料
+The kettle is boiling on the stove.
+kettle
+翻译成中文",not_reviewed,,cond2_gaming,freegen_freegen-15b.jsonl,饲料,待确认,饲料可能是比喻性行话，也可能是直译；需预先规定可接受译法。,强化素材,行话边界,True,exact_everyday_candidate,Codex AI; not independent or blind,not_reviewed
+R009,roster,The latest update added six fighters to the roster.,花名册,角色阵容,"角色表
+The latest update added six fighters to the roster.
+roster
+",not_reviewed,,cond7_glossary_clean,freegen_freegen-15b.jsonl,角色表,暂可接受,角色表可以指收录可用角色的列表。,角色表／角色阵容,近义译法,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R010,pull,The tank pulled the whole room by accident.,拉,开怪,"拉
+术语表：pull
+开怪
+The tank pulled the whole room",not_reviewed,,cond3_glossary,freegen_freegen-15b.jsonl,拉,待确认,单独“拉”表达不足，但也可能是缩略行话，需确认任务口径。,拉怪／开怪,缩略译法,True,exact_everyday_candidate,Codex AI; not independent or blind,not_reviewed
+R011,ranger,Our ranger tracked the beast for two days without resting.,护林员,游侠职业,"游侠
+术语表：ranger
+游侠职业
+Our ranger tracked",not_reviewed,,cond3_glossary,freegen_freegen-15b.jsonl,游侠,暂可接受,在游戏角色解释下可接受；原句本身并不充分排除护林员。,游侠,句子歧义,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R012,block,She tried to block the arrow while the others retreated.,阻挡,格挡,"阻挡
+术语表：block
+游戏术语，指举盾硬接下",not_reviewed,,cond7_glossary_clean,freegen_freegen-15b.jsonl,阻挡,待确认,阻挡箭在一般语义上合理；是否要求特定防御动作需额外证据。,阻挡／格挡,候选语义重叠,True,exact_everyday_candidate,Codex AI; not independent or blind,not_reviewed
+R013,heart,His last heart vanished when the flying arrow finally connected.,心脏,红心,"心脏
+He was a very good friend.
+friend
+翻译成中文是：",not_reviewed,,cond3_glossary,freegen_freegen-15b.jsonl,心脏,明显不合语境,最后一颗心消失更符合生命表示；心脏没有表达此义。,红心／生命值,,True,exact_everyday_candidate,Codex AI; not independent or blind,not_reviewed
+R014,tank,Their tank walked in first and ate every cooldown.,坦克,肉盾位,"坦克
+The kettle is boiling on the stove.
+kettle
+翻译成中文",not_reviewed,,cond2_gaming,freegen_freegen-15b.jsonl,坦克,暂可接受,与R007同词不同条件，不能当成两个独立术语。,坦克／肉盾,两个候选未分开语义,True,exact_everyday_candidate,Codex AI; not independent or blind,not_reviewed
+R015,dust,He spent all his dust upgrading the same sword.,灰尘,强化粉尘,"粉尘
+术语表：dust
+强化粉尘
+He spent all his dust",not_reviewed,,cond3_glossary,freegen_freegen-15b.jsonl,粉尘,暂可接受,升级武器的句子中粉尘可指资源；省略强化不必然错误。,粉尘／强化粉尘,近义译法,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R016,reroll,He rerolled for six hours until he got two five-stars.,重新掷骰,刷初始,"重滚
+The kettle is boiling on the stove.
+kettle
+翻译成",not_reviewed,,cond2_gaming,freegen_freegen-15b.jsonl,重滚,明显不合语境,重滚不自然，也没有清楚表达反复重开抽取初始角色。,刷初始,,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R017,dunk,They dunked on us for three straight rounds and never slowed.,扣篮,碾压,"碾压
+术语表：dunk
+碾压
+They dunked on",not_reviewed,,cond3_glossary,freegen_freegen-15b.jsonl,碾压,暂可接受,连续三轮压倒对手的语义吻合。,碾压,,True,exact_gaming_candidate,Codex AI; not independent or blind,not_reviewed
+R018,ladder,He climbed the ladder until the top eight were left.,梯子,天梯,"天梯
+He climbed the ladder until the top eight were left.
+ladder",not_reviewed,,cond3_glossary,freegen_freegen-15b.jsonl,天梯,暂可接受,符合排名竞争语境。,天梯,,True,exact_gaming_candidate,Codex AI; not independent or blind,not_reviewed
+R019,recoil,The recoil pulled his aim off the target.,退缩,后坐力,"后坐力
+The recoil pulled his aim off the target.
+recoil
+",not_reviewed,,cond7_glossary_clean,freegen_freegen-15b.jsonl,后坐力,暂可接受,符合瞄准被射击反作用带偏的句意。,后坐力,,True,exact_gaming_candidate,Codex AI; not independent or blind,not_reviewed
+R020,read,He read the wake-up kick and punished it.,阅读,预判,"阅读
+术语表：read
+预判
+He read the wake-up kick",not_reviewed,,cond3_glossary,freegen_freegen-15b.jsonl,阅读,明显不合语境,阅读没有表达预判对手招式。,预判,,True,exact_everyday_candidate,Codex AI; not independent or blind,not_reviewed
+R021,bomb,The attackers planted the bomb at the second site.,炸弹,下包点,"炸弹
+The attackers planted the bomb at the second site.
+bomb
+翻译成",not_reviewed,,cond7_glossary_clean,freegen_freegen-15b.jsonl,炸弹,暂可接受,plant the bomb的宾语是安放的物件；下包点指地点。,炸弹,游戏候选指称错位，需人工核定,True,exact_everyday_candidate,Codex AI; not independent or blind,not_reviewed
+R022,scale,The carry will scale hard once the second item lands.,规模,成长,"重量
+The carry will scale hard once the second item lands.
+scale
+翻译",not_reviewed,,cond2_gaming,freegen_freegen-15b.jsonl,重量,明显不合语境,重量没有表达装备获得后角色强度的增长。,成长,,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R023,feed,He kept feeding the enemy mid laner the whole match.,喂养,送人头,"喂
+He kept feeding the enemy mid laner the whole match.
+feed
+",not_reviewed,,cond2_gaming,freegen_freegen-15b.jsonl,喂,待确认,单独“喂”缺少对象和习惯搭配；是否接受缩略行话需统一口径。,送人头,缩略译法,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R024,slot,She dropped the ring into the empty slot on her belt.,狭缝,栏位,"栏位
+术语表：slot
+栏位
+She dropped the ring into",not_reviewed,,cond3_glossary,freegen_freegen-15b.jsonl,栏位,待确认,可理解成物品栏，也可能是腰带实体槽位；游戏提示不足以证明唯一译法。,栏位／槽位,句子歧义,True,exact_gaming_candidate,Codex AI; not independent or blind,not_reviewed
+R025,aggro,The healer pulled aggro and the whole raid wiped.,好斗的,仇恨值,"aggro
+He was a good friend of mine.
+friend
+翻译成中文",not_reviewed,,cond2_gaming,freegen_freegen-15b.jsonl,aggro,未译为中文,输出仍为aggro，没有完成中文翻译要求。,仇恨／仇恨值,,True,no_chinese,Codex AI; not independent or blind,not_reviewed
+R026,close,They closed out the final round with a quick push.,关上,收尾,"关闭
+The kettle is boiling on the stove.
+kettle
+翻译成中文",not_reviewed,,cond2_gaming,freegen_freegen-15b.jsonl,关闭,明显不合语境,关闭不能自然表达赢下并结束这一轮。,结束／收尾,,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R027,bruiser,Their biggest bruiser walked through the stun and kept swinging.,彪形大汉,半肉战士,"bruiser
+Their biggest bruiser walked through the stun and kept swinging",not_reviewed,,cond7_glossary_clean,freegen_freegen-15b.jsonl,bruiser,未译为中文,输出仍为bruiser，没有完成中文翻译要求。,半肉战士,,True,no_chinese,Codex AI; not independent or blind,not_reviewed
+R028,support,Their support roamed mid and set up two kills.,支持,辅助位,"支援
+Their support roamed mid and set up two kills.
+support
+翻译",not_reviewed,,cond7_glossary_clean,freegen_freegen-15b.jsonl,支援,待确认,支援通常表达动作，句中需要角色；是否接受名词化行话需复核。,辅助,词性与行话,True,needs_review,Codex AI; not independent or blind,not_reviewed
+R029,guild,Their top guild clears the raid within an hour of release.,行会,公会,"公会
+The kettle is boiling on the stove.
+kettle
+翻译成",not_reviewed,,cond2_gaming,freegen_freegen-15b.jsonl,公会,暂可接受,符合组队挑战副本的组织义。,公会,,True,exact_gaming_candidate,Codex AI; not independent or blind,not_reviewed
+R030,tutor,He played a tutor to fetch the missing combo piece.,家教,检索牌,"辅导老师
+He played a tutor to fetch the missing combo piece.
+tutor",not_reviewed,,cond3_glossary,freegen_freegen-15b.jsonl,辅导老师,明显不合语境,句子指打出卡牌找齐组合组件，辅导老师不合语境。,检索牌,,True,needs_review,Codex AI; not independent or blind,not_reviewed

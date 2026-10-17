@@ -1,0 +1,429 @@
+{
+  "status": "EXPLORATORY_DEV_DIAGNOSTIC_NOT_TEST_OR_HUMAN_QUALITY_JUDGMENT",
+  "utc": "2026-09-22T20:53:43.646822+00:00",
+  "rows": 200,
+  "sources": {
+    "reports/metricx-grpo-d-20260923/comparison.local.json": "9f4b5db03824eb81b574d1f898e25d3ebcde9d75814da3ac3c584a636ebf56a0",
+    "reports/sft-expanded-expanded_fresh-20260923/comparison.local.json": "fe5f2d1df159064ffbc90d932e33cc11f8b4a9b79ee9d4978c7eba8e5c248b22",
+    "reports/sft-expanded-expanded_continue-20260923/comparison.local.json": "114f3d6fe9c7c984e7fbf9709e94c0a638da6278cb29d88b896ca583047742ae",
+    "data/prepared/ek2-expanded-sft-v1/canonical/train_sft.jsonl": "3b74c697c0f6d68e8a060bfd7805ec595772d0082b15ee93c376b04789288885",
+    "data/prepared/ek2-expanded-sft-v1/canonical/valid.jsonl": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234"
+  },
+  "overall": {
+    "D": {
+      "n": 200,
+      "mean_delta_comet": -0.012914385497570038,
+      "positive": 80,
+      "tie": 5,
+      "negative": 115
+    },
+    "expanded_fresh": {
+      "n": 200,
+      "mean_delta_comet": -0.010143740922212601,
+      "positive": 80,
+      "tie": 7,
+      "negative": 113
+    },
+    "expanded_continue": {
+      "n": 200,
+      "mean_delta_comet": -0.012105206400156021,
+      "positive": 80,
+      "tie": 5,
+      "negative": 115
+    }
+  },
+  "module": {
+    "D": {
+      "decision_ui": {
+        "n": 4,
+        "mean_delta_comet": 0.005495175719261169,
+        "positive": 2,
+        "tie": 0,
+        "negative": 2
+      },
+      "event_choice": {
+        "n": 51,
+        "mean_delta_comet": -0.007485653839859308,
+        "positive": 21,
+        "tie": 2,
+        "negative": 28
+      },
+      "event_narrative": {
+        "n": 22,
+        "mean_delta_comet": -0.000528330152684992,
+        "positive": 10,
+        "tie": 0,
+        "negative": 12
+      },
+      "event_other": {
+        "n": 44,
+        "mean_delta_comet": -0.012851479378613558,
+        "positive": 21,
+        "tie": 0,
+        "negative": 23
+      },
+      "event_title": {
+        "n": 3,
+        "mean_delta_comet": -0.03645946582158407,
+        "positive": 1,
+        "tie": 1,
+        "negative": 1
+      },
+      "lore_description": {
+        "n": 32,
+        "mean_delta_comet": -0.010429644957184792,
+        "positive": 9,
+        "tie": 0,
+        "negative": 23
+      },
+      "mechanics_tooltip": {
+        "n": 23,
+        "mean_delta_comet": -0.01813116280928902,
+        "positive": 11,
+        "tie": 0,
+        "negative": 12
+      },
+      "ui_misc": {
+        "n": 21,
+        "mean_delta_comet": -0.03742177713484991,
+        "positive": 5,
+        "tie": 2,
+        "negative": 14
+      }
+    },
+    "expanded_fresh": {
+      "decision_ui": {
+        "n": 4,
+        "mean_delta_comet": 0.005144760012626648,
+        "positive": 2,
+        "tie": 0,
+        "negative": 2
+      },
+      "event_choice": {
+        "n": 51,
+        "mean_delta_comet": -0.005074385918822943,
+        "positive": 23,
+        "tie": 4,
+        "negative": 24
+      },
+      "event_narrative": {
+        "n": 22,
+        "mean_delta_comet": 0.0013072788715362549,
+        "positive": 11,
+        "tie": 0,
+        "negative": 11
+      },
+      "event_other": {
+        "n": 44,
+        "mean_delta_comet": -0.010775919664989819,
+        "positive": 15,
+        "tie": 0,
+        "negative": 29
+      },
+      "event_title": {
+        "n": 3,
+        "mean_delta_comet": 0.00933372974395752,
+        "positive": 1,
+        "tie": 2,
+        "negative": 0
+      },
+      "lore_description": {
+        "n": 32,
+        "mean_delta_comet": -0.012927558273077011,
+        "positive": 10,
+        "tie": 0,
+        "negative": 22
+      },
+      "mechanics_tooltip": {
+        "n": 23,
+        "mean_delta_comet": -0.01882829873458199,
+        "positive": 11,
+        "tie": 0,
+        "negative": 12
+      },
+      "ui_misc": {
+        "n": 21,
+        "mean_delta_comet": -0.025067698387872605,
+        "positive": 7,
+        "tie": 1,
+        "negative": 13
+      }
+    },
+    "expanded_continue": {
+      "decision_ui": {
+        "n": 4,
+        "mean_delta_comet": -0.0009222328662872314,
+        "positive": 2,
+        "tie": 0,
+        "negative": 2
+      },
+      "event_choice": {
+        "n": 51,
+        "mean_delta_comet": -0.008140173028497136,
+        "positive": 20,
+        "tie": 3,
+        "negative": 28
+      },
+      "event_narrative": {
+        "n": 22,
+        "mean_delta_comet": -0.0037196224386041813,
+        "positive": 9,
+        "tie": 0,
+        "negative": 13
+      },
+      "event_other": {
+        "n": 44,
+        "mean_delta_comet": -0.0070832602002403955,
+        "positive": 18,
+        "tie": 0,
+        "negative": 26
+      },
+      "event_title": {
+        "n": 3,
+        "mean_delta_comet": 0.0005747278531392416,
+        "positive": 1,
+        "tie": 1,
+        "negative": 1
+      },
+      "lore_description": {
+        "n": 32,
+        "mean_delta_comet": -0.009487330913543701,
+        "positive": 13,
+        "tie": 0,
+        "negative": 19
+      },
+      "mechanics_tooltip": {
+        "n": 23,
+        "mean_delta_comet": -0.02296955689139988,
+        "positive": 10,
+        "tie": 0,
+        "negative": 13
+      },
+      "ui_misc": {
+        "n": 21,
+        "mean_delta_comet": -0.03707324607031686,
+        "positive": 7,
+        "tie": 1,
+        "negative": 13
+      }
+    }
+  },
+  "length_bins": {
+    "D": {
+      "01-10": {
+        "n": 106,
+        "mean_delta_comet": -0.02106775090379535,
+        "positive": 39,
+        "tie": 5,
+        "negative": 62
+      },
+      "11-25": {
+        "n": 30,
+        "mean_delta_comet": 0.0005913456281026204,
+        "positive": 15,
+        "tie": 0,
+        "negative": 15
+      },
+      "26+": {
+        "n": 64,
+        "mean_delta_comet": -0.005741185508668423,
+        "positive": 26,
+        "tie": 0,
+        "negative": 38
+      }
+    },
+    "expanded_fresh": {
+      "01-10": {
+        "n": 106,
+        "mean_delta_comet": -0.012310623841465643,
+        "positive": 44,
+        "tie": 7,
+        "negative": 55
+      },
+      "11-25": {
+        "n": 30,
+        "mean_delta_comet": -0.00802275538444519,
+        "positive": 12,
+        "tie": 0,
+        "negative": 18
+      },
+      "26+": {
+        "n": 64,
+        "mean_delta_comet": -0.007549053058028221,
+        "positive": 24,
+        "tie": 0,
+        "negative": 40
+      }
+    },
+    "expanded_continue": {
+      "01-10": {
+        "n": 106,
+        "mean_delta_comet": -0.015358216076527001,
+        "positive": 44,
+        "tie": 5,
+        "negative": 57
+      },
+      "11-25": {
+        "n": 30,
+        "mean_delta_comet": -0.014041183392206828,
+        "positive": 10,
+        "tie": 0,
+        "negative": 20
+      },
+      "26+": {
+        "n": 64,
+        "mean_delta_comet": -0.005809919908642769,
+        "positive": 26,
+        "tie": 0,
+        "negative": 38
+      }
+    }
+  },
+  "training_module_counts": {
+    "decision_description": 199,
+    "decision_ui": 201,
+    "event_choice": 1748,
+    "event_narrative": 946,
+    "event_other": 688,
+    "event_title": 123,
+    "flavor_text": 97,
+    "item_description": 567,
+    "lore_description": 416,
+    "mechanics_tooltip": 722,
+    "ui_misc": 756
+  },
+  "validation_module_counts": {
+    "decision_ui": 4,
+    "event_choice": 51,
+    "event_narrative": 22,
+    "event_other": 44,
+    "event_title": 3,
+    "lore_description": 32,
+    "mechanics_tooltip": 23,
+    "ui_misc": 21
+  },
+  "term_exact_counts": {
+    "Caer Suvio": {
+      "source_occurrences": 3,
+      "matching_training_ids": [
+        "EK2-6035c519e18b2efd8978",
+        "EK2-dc4898fedd903cd1d56d",
+        "EK2-c131937d54708dc3f46d"
+      ]
+    },
+    "Molag Bal": {
+      "source_occurrences": 7,
+      "matching_training_ids": [
+        "EK2-a71e7ea1f2372392dc6b",
+        "EK2-c82f296fcf7d4c7c4f02",
+        "EK2-4ff9a440a6c3082fa09b",
+        "EK2-e9eeb064b80b54006cd9",
+        "EK2-b67a03b9a0bfa7d35afc",
+        "EK2-37939f5455b825854460",
+        "EK2-fa20b0670c6d877ef07c"
+      ]
+    },
+    "Razor King": {
+      "source_occurrences": 0,
+      "matching_training_ids": []
+    },
+    "Falen Mar": {
+      "source_occurrences": 0,
+      "matching_training_ids": []
+    },
+    "Bal Fell": {
+      "source_occurrences": 0,
+      "matching_training_ids": []
+    },
+    "Tel Branora": {
+      "source_occurrences": 0,
+      "matching_training_ids": []
+    }
+  },
+  "worst_D_ids": [
+    {
+      "segment_id": "EK2-16d427c300d0f7536b0e",
+      "key": "ek_morrowind.0009.a",
+      "module": "event_choice",
+      "source_words": 7,
+      "D_minus_DeepSeek_COMET": -0.24294161796569824
+    },
+    {
+      "segment_id": "EK2-66034fc9ac2b16c6e888",
+      "key": "ek_morrowind.0002.a.failure.tooltip",
+      "module": "mechanics_tooltip",
+      "source_words": 9,
+      "D_minus_DeepSeek_COMET": -0.17991840839385986
+    },
+    {
+      "segment_id": "EK2-9007228f5ed2fec6f611",
+      "key": "ek_morrowind.0002.b",
+      "module": "event_choice",
+      "source_words": 8,
+      "D_minus_DeepSeek_COMET": -0.15798932313919067
+    },
+    {
+      "segment_id": "EK2-06e27b877477cf46dcdc",
+      "key": "ek_major_decisions.0010.caer_suvio",
+      "module": "event_other",
+      "source_words": 6,
+      "D_minus_DeepSeek_COMET": -0.15627527236938477
+    },
+    {
+      "segment_id": "EK2-9340d8669f3c248544af",
+      "key": "holy_order_mehrunes_unique",
+      "module": "ui_misc",
+      "source_words": 5,
+      "D_minus_DeepSeek_COMET": -0.1477285623550415
+    },
+    {
+      "segment_id": "EK2-2cab5131c54b4e124784",
+      "key": "sea_bal_fell_bay",
+      "module": "ui_misc",
+      "source_words": 5,
+      "D_minus_DeepSeek_COMET": -0.14598166942596436
+    },
+    {
+      "segment_id": "EK2-f5252d56393fbf5dab83",
+      "key": "sea_falen_mar_narrows",
+      "module": "ui_misc",
+      "source_words": 5,
+      "D_minus_DeepSeek_COMET": -0.1425306797027588
+    },
+    {
+      "segment_id": "EK2-59da3b816539b9c97036",
+      "key": "sea_tel_branora_bay",
+      "module": "ui_misc",
+      "source_words": 5,
+      "D_minus_DeepSeek_COMET": -0.1296137571334839
+    },
+    {
+      "segment_id": "EK2-ff02d214d98de70162d4",
+      "key": "ek_morrowind.0003.t",
+      "module": "event_title",
+      "source_words": 5,
+      "D_minus_DeepSeek_COMET": -0.12367171049118042
+    },
+    {
+      "segment_id": "EK2-c8d0fe70d3b3fda8f054",
+      "key": "ek_pilgrimage.1024.a",
+      "module": "event_choice",
+      "source_words": 6,
+      "D_minus_DeepSeek_COMET": -0.11747384071350098
+    },
+    {
+      "segment_id": "EK2-9eb6c59e8a637c232f07",
+      "key": "reach_religion_desc",
+      "module": "lore_description",
+      "source_words": 26,
+      "D_minus_DeepSeek_COMET": -0.10629880428314209
+    },
+    {
+      "segment_id": "EK2-bb36d6880f094879df6e",
+      "key": "ek_lifestyles.0021.a.tt_fail",
+      "module": "event_choice",
+      "source_words": 6,
+      "D_minus_DeepSeek_COMET": -0.10322660207748413
+    }
+  ]
+}

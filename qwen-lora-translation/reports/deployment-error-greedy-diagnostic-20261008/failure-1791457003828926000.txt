@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_deployment_greedy_20261008.py", line 63, in <module>
+    try:main()
+        ~~~~^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_deployment_greedy_20261008.py", line 36, in main
+    model=apply_lora_layers(load_model(plan["base"],lazy=False,strict=True,trust_remote_code=False),plan["adapter"])
+                            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/venvs/mlx-vlm/lib/python3.14/site-packages/mlx_vlm/utils.py", line 909, in load_model
+    is_offload_dir = (model_path / "offload_index.json").exists()
+                      ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for /: 'str' and 'str'

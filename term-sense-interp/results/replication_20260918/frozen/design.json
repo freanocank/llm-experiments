@@ -1,0 +1,75 @@
+{
+  "purpose": "Replicate and try to falsify four-question findings across new contexts and the three comparison axes",
+  "source_sha256": {
+    "observations.jsonl": "c01cf7ddf5a8569dc697cd73c55c1610e4d050c3430c19bc8156ca0d1a0a60dc",
+    "rubric.json": "b69db68cb00d3b464e5137ccb56a01b19a8c2fa09e28129bc1a6a9598bfeeff9"
+  },
+  "terms": [
+    "ace",
+    "aggro",
+    "camp",
+    "carry",
+    "craft",
+    "creep",
+    "dive",
+    "farm",
+    "flank",
+    "grind",
+    "kite",
+    "peel",
+    "poke",
+    "root",
+    "snowball",
+    "stack",
+    "stun",
+    "support",
+    "trade",
+    "ward"
+  ],
+  "new_sentences": 40,
+  "original_terms_not_a_new_random_sample": true,
+  "overlap_diagnostic_terms": [
+    "flank",
+    "kite",
+    "stack"
+  ],
+  "frozen_before_new_inference": true,
+  "observation_units_per_variant": 140,
+  "total_variants": 5,
+  "total_observation_units": 700,
+  "intervention_targets": [
+    "craft",
+    "kite",
+    "support"
+  ],
+  "donor_sentence_sets": [
+    "s1",
+    "s2"
+  ],
+  "cross_donor_terms": [
+    "aggro",
+    "flank",
+    "stun"
+  ],
+  "random_seed_rule": "2026091801 + anchor_index*100 + sentence_index*10 + repeat_index; 3 repeats per source",
+  "patch_units_per_variant": 48,
+  "total_patch_units": 240,
+  "patch_policy": "All predeclared anchors and sources retained regardless of output; repair claims require target incorrect and source semantically acceptable after review.",
+  "precision": "bfloat16",
+  "decoding": "greedy raw logits; max_new_tokens 32; model-native EOS; no logits processors",
+  "semantic_review": "Agent-assisted provisional, not independent human blind review",
+  "craft_candidate_diagnostics": [
+    "制作",
+    "制造",
+    "铸造",
+    "打造",
+    "锻造"
+  ],
+  "diagnostics_note": "Added after the pilot but before this inference; not all are acceptable translations in every sentence; original margin remains unchanged.",
+  "stop_rule": "Complete the frozen units once; no new rounds chosen because of desired results",
+  "external_sources": [
+    "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+    "https://huggingface.co/Qwen/Qwen2.5-14B",
+    "https://huggingface.co/01-ai/Yi-1.5-9B"
+  ]
+}

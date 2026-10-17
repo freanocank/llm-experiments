@@ -1,0 +1,418 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Base与Instruct｜示例数量补测修订稿</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f0f2f3;color:#24313b;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.toolbar{max-width:880px;margin:0 auto;padding:18px 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;padding:9px 14px;border:1px solid #b6c2cb;border-radius:6px;background:white;color:#24557b;cursor:pointer}
+.status{font-size:13px;color:#51616d}.paper{max-width:880px;background:#fff;margin:0 auto 40px;padding:40px 62px;border-top:5px solid #345d80}
+#article{font-size:16px;line-height:1.9;overflow-wrap:anywhere}h1{font-size:30px;line-height:1.5;margin:0 0 24px}h2{font-size:22px;line-height:1.6;border-left:4px solid #b17e2f;padding-left:13px;margin-top:42px}h3{font-size:18px;margin-top:30px}
+p{margin:18px 0}a{color:#245d85;text-decoration:underline;text-underline-offset:3px}strong{color:#173f5d}blockquote{margin:22px 0;padding:2px 18px;border-left:3px solid #b17e2f;background:#f7f4ed;color:#45545f}
+pre{background:#f4f6f7;border:1px solid #e0e5e8;border-radius:5px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:13px;line-height:1.65}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}p code{font-size:.9em;background:#f2f4f5;padding:2px 4px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin:22px 0;font-size:13px;line-height:1.7}th,td{border:1px solid #dbe2e7;padding:10px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#edf2f5;font-weight:650}tr:nth-child(even) td{background:#fafbfc}img{display:block;max-width:100%;height:auto;margin:24px auto}hr{border:0;border-top:1px solid #dce3e8;margin:30px 0}
+@media(max-width:600px){.toolbar{padding:12px 16px}.paper{padding:25px 18px;margin-bottom:0}#article{font-size:16px}h1{font-size:26px}h2{font-size:21px}pre{font-size:12px;padding:12px}table{font-size:12px}th,td{padding:8px 5px}}
+@media print{body{background:white}.toolbar{display:none}.paper{max-width:none;border:0;padding:0}h2,h3{break-after:avoid}pre,table{break-inside:auto}}
+</style></head><body><nav class="toolbar" aria-label="文稿操作"><button id="copy">复制正文（保留格式）</button><button id="select">选中正文</button><span class="status" id="status" role="status">本地排版预览；公众号后台未实测。</span></nav><main class="paper"><article id="article"><h1>会翻译，为什么还不一定按要求翻译？</h1>
+<p><em>从 Base 与 Instruct 的四组对照，到 0／1／8 组示例补测</em></p>
+<p>做本地化时，“只输出译文，不要解释”是一句很熟悉的要求。我们期待模型选好译词，把结果交出来，然后结束回答。</p>
+<p>先看一个实际任务：</p>
+<pre><code class="language-text">She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：
+</code></pre>
+<p>句子描述用草药制作生命药水。我们要翻译单独列出的 craft，而不是整句话。在同一份包含八组示例的任务中，Qwen2.5-7B-Instruct 使用聊天格式时，全部可见回答只有：</p>
+<pre><code class="language-text">制作
+</code></pre>
+<p>换成普通文本输入，同一个模型仍然先回答“制作”，却接着写起了别的例题，最后反复生成短片段，直到程序设定的上限。</p>
+<p>这里有两个值得分开的结果：<strong>选出了合适的译词，以及在译词之后结束了回答。</strong></p>
+<p>但这还不能回答一个很自然的质疑：我们给了八组格式相同的示例，会不会正是这些示例把模型引向了复读？把它们减到一组，或者全部删掉，结果会怎样？</p>
+<p>为此，我们沿用原来的模型、两个案例和生成设置，补做了一轮 <strong>0／1／8 组示例对照</strong>。先看实际输入与输出，再讨论这组实验能够说明什么。</p>
+<h2>一、先认识两种模型，也分清两种输入</h2>
+<p>本文使用同一系列的 <a href="https://huggingface.co/Qwen/Qwen2.5-7B">Qwen2.5-7B Base</a> 和 <a href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct">Qwen2.5-7B-Instruct</a>。模型说明分别将它们标为预训练版本，以及经过预训练和后训练的版本。</p>
+<p><strong>Base（基础模型）</strong>并不等于没有语言能力。预训练让模型根据前文预测下一个词元——模型处理文字的基本单位，不一定对应完整的字或词——并据此调整参数。<strong>Instruct（指令模型）</strong>则在基础模型上继续训练，使其更适于响应用户要求。Qwen2.5 的<a href="https://arxiv.org/html/2412.15115v1#S4">技术报告</a>介绍了监督微调和后续强化学习等训练过程。</p>
+<blockquote>
+<p><strong>【插图占位 01】Base 到 Instruct 的训练路线</strong></p>
+<p>预训练 → Base → 后训练 → Instruct。</p>
+<p>可使用原图“01-Base到Instruct训练路线”；发布时替换本框，保留下方图注。</p>
+</blockquote>
+<p><em>图1｜模型版本对应不同训练阶段。本次实验直接使用现成模型，没有训练或更新参数。</em></p>
+<p>把示例写进本次输入，属于少样本提示。<strong>训练会调整参数；本次添加、删减示例，只改变模型收到的文本。</strong> 这一区别足够支持下面的实验，暂时不需要展开训练公式。</p>
+<p>另一个变量是输入格式。普通文本直接把任务正文送入模型；<a href="https://huggingface.co/docs/transformers/chat_templating">聊天模板</a>还会把系统消息、用户消息和助手回答的边界写入输入。本实验使用的外层结构如下：</p>
+<pre><code class="language-text">&lt;|im_start|&gt;system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+〈这里原样放入完整任务正文〉&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+</code></pre>
+<p>上框是结构示意，尖括号中的中文占位不是实际输入；完整输入保存在实验补充中。末尾的助手起始标记表明接下来进入助手回答部分。本文保留整套模板，没有逐项拆开系统提示、角色标记和回答边界。</p>
+<p>因此，我们始终比较四种设置：Base＋普通文本、Base＋聊天格式、Instruct＋普通文本、Instruct＋聊天格式。<strong>相同格式下，两模型收到逐词元相同的输入。</strong>给 Base 套用这份模板是实验对照，不代表这是其推荐使用方式。</p>
+<h2>二、原来的八组输入，究竟长什么样？</h2>
+<p>下面是 craft 的完整八组任务正文。第一行是要求，中间是已完成示例，最后三行才是待译任务。</p>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+The kettle is boiling on the stove.
+kettle
+翻译成中文是：水壶
+She watered the plants before leaving.
+plants
+翻译成中文是：植物
+The bus was ten minutes late again.
+bus
+翻译成中文是：公交车
+He forgot his umbrella at the office.
+umbrella
+翻译成中文是：雨伞
+They painted the kitchen a pale green.
+kitchen
+翻译成中文是：厨房
+The library closes at six on weekdays.
+library
+翻译成中文是：图书馆
+My laptop needs a new battery.
+battery
+翻译成中文是：电池
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：
+</code></pre>
+<p>这里是 <strong>八个不同示例共用同一种结构</strong>，不是同一句话重复八遍，也不是模型刚刚自己做完八道题。</p>
+<p>原来的四组结果如下。本次把八组条件也重新运行了一遍，八份输出均与旧记录逐词元一致。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>craft 的实际表现</th>
+<th>support 的实际表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base＋普通文本</td>
+<td>先答“制作”，再循环例题；1024 词元达上限</td>
+<td>先答“支持”，重复水壶例题后在 146 词元处结束</td>
+</tr>
+<tr>
+<td>Base＋聊天格式</td>
+<td>从复制任务开始；1024 词元达上限</td>
+<td>从复制任务开始；1024 词元达上限</td>
+</tr>
+<tr>
+<td>Instruct＋普通文本</td>
+<td>先答“制作”，续写例题后形成短循环；1024 词元达上限</td>
+<td>先答“辅助位”，继续重复；1024 词元达上限</td>
+</tr>
+<tr>
+<td>Instruct＋聊天格式</td>
+<td>“制作”后结束；2 词元</td>
+<td>“支持”后结束；2 词元</td>
+</tr>
+</tbody>
+</table>
+<p>词元数包含结束标记。因此，“制作”或“支持”加一个结束标记，记录为两个词元。达到 1024 只是我们停止观察的位置，不能改写成“永远不会结束”。</p>
+<p>同样的八组示例，在 Instruct＋聊天格式下并没有诱发循环。这已经说明：<strong>八组示例并不是在所有条件下都会触发复读。</strong>但它们对普通文本条件有多大影响，还需要真正删掉后再看。</p>
+<h2>三、这次只删示例，其余设置保持不变</h2>
+<p>我们保留两个原案例：craft，以及下面这个表示游戏中辅助角色的 support：</p>
+<pre><code class="language-text">Their support roamed mid and set up two kills.
+support
+翻译成中文是：
+</code></pre>
+<p>每个案例都做三种输入：</p>
+<table>
+<thead>
+<tr>
+<th>示例数量</th>
+<th>保留内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 组</td>
+<td>保留原来的全部八组日常示例</td>
+</tr>
+<tr>
+<td>1 组</td>
+<td>只保留原来最后一组 sunset，即紧挨待译任务的示例</td>
+</tr>
+<tr>
+<td>0 组</td>
+<td>删去全部已完成示例，保留任务要求和待译内容</td>
+</tr>
+</tbody>
+</table>
+<p><strong>craft 的单示例完整任务正文：</strong></p>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+We watched the sunset from the roof.
+sunset
+翻译成中文是：日落
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：
+</code></pre>
+<p><strong>craft 的零示例完整任务正文：</strong></p>
+<pre><code class="language-text">把最后给出的那个词翻译成中文，只输出译文，不要解释。
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：
+</code></pre>
+<p>support 仅把最后三行替换成前面给出的原任务。每种数量都继续做两模型、两格式对照，总共是 <strong>2 个词 × 4 种设置 × 3 种数量＝24 次生成</strong>。这是两个案例在不同条件下的重复测量，并不是 24 个独立术语样本。</p>
+<p>生成仍使用贪心选择，每一步取模型分数最高的词元；两模型共用同一组结束标记，最多生成 1024 个新词元。没有增加重复惩罚，也没有遇到换行就截断。八组条件全部重跑，用来核对补测与旧结果是否衔接。</p>
+<p>判读时，我们分开看三件事：<strong>首行后是否还有额外内容、是否出现连续重复片段、是否生成结束标记。</strong>循环的程序判定提前固定：至少三次相邻、完全相同的词元块，单块 8～256 词元，总跨度至少 48 词元；完整输出另作逐条检查。这不是把所有冗长回答都叫作复读。</p>
+<h2>四、删到一组或零组以后，发生了什么？</h2>
+<p><strong>减少示例没有统一消除续写或循环。</strong>最直接的一组对照来自 Instruct：普通文本下，craft 与 support 在 0、1、8 组三种条件下全部生成到 1024 词元上限，并都检出连续循环；聊天格式下，六条回答全部在一个译词加结束标记后停止。</p>
+<p>因此，至少在这两个案例里，长篇重复并不要求输入中先有八组示例。另一方面，Base 的停止长度会随删减变化，而且两个词的方向不同：普通文本下，craft 的 0／1／8 组分别生成 96／1024／1024 词元；support 则是 828／112／146。<strong>不能把结果总结成“示例越少，输出越短”。</strong></p>
+<p>每种组数对应的八个条件中，首行后有额外内容的都是六条。按提前固定的严格循环规则，0、1、8 组分别检出 6、5、6 条。这不是发生概率估计；单示例少检出的那条仍有两次片段重复，后面会单独说明。</p>
+<p>先把全部结果摆在一起。单元格给出“生成词元数／停止情况”；<strong>上限</strong>表示已生成 1024 词元，但尚未生成结束标记。</p>
+<p><strong>craft：</strong></p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th style="text-align:right">0 组</th>
+<th style="text-align:right">1 组</th>
+<th style="text-align:right">8 组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base＋普通文本</td>
+<td style="text-align:right">96／结束</td>
+<td style="text-align:right">1024／上限</td>
+<td style="text-align:right">1024／上限</td>
+</tr>
+<tr>
+<td>Base＋聊天格式</td>
+<td style="text-align:right">1024／上限</td>
+<td style="text-align:right">1024／上限</td>
+<td style="text-align:right">1024／上限</td>
+</tr>
+<tr>
+<td>Instruct＋普通文本</td>
+<td style="text-align:right">1024／上限</td>
+<td style="text-align:right">1024／上限</td>
+<td style="text-align:right">1024／上限</td>
+</tr>
+<tr>
+<td>Instruct＋聊天格式</td>
+<td style="text-align:right">2／结束</td>
+<td style="text-align:right">2／结束</td>
+<td style="text-align:right">2／结束</td>
+</tr>
+</tbody>
+</table>
+<p><strong>support：</strong></p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th style="text-align:right">0 组</th>
+<th style="text-align:right">1 组</th>
+<th style="text-align:right">8 组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base＋普通文本</td>
+<td style="text-align:right">828／结束</td>
+<td style="text-align:right">112／结束</td>
+<td style="text-align:right">146／结束</td>
+</tr>
+<tr>
+<td>Base＋聊天格式</td>
+<td style="text-align:right">172／结束</td>
+<td style="text-align:right">1024／上限</td>
+<td style="text-align:right">1024／上限</td>
+</tr>
+<tr>
+<td>Instruct＋普通文本</td>
+<td style="text-align:right">1024／上限</td>
+<td style="text-align:right">1024／上限</td>
+<td style="text-align:right">1024／上限</td>
+</tr>
+<tr>
+<td>Instruct＋聊天格式</td>
+<td style="text-align:right">2／结束</td>
+<td style="text-align:right">2／结束</td>
+<td style="text-align:right">2／结束</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../figures/craft_shots.png" alt="craft 在 0、1、8 组示例下的生成长度" /></p>
+<p><img src="../figures/support_shots.png" alt="support 在 0、1、8 组示例下的生成长度" /></p>
+<h3>删掉全部示例，模型仍能自己写出新例题并重复</h3>
+<p>Base＋普通文本的零示例输入只有任务要求与 craft 三行待译内容，既没有 friend，也没有任何已完成的翻译例题。它的全部可见输出如下：</p>
+<p><strong>实测输出｜craft · Base＋普通文本 · 0 组（全部可见输出）</strong></p>
+<pre><code class="language-text">制作。
+
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作。
+
+The man was a good friend of mine.
+friend
+翻译成中文是：朋友。
+
+The man was a good friend of mine.
+friend
+翻译成中文是：朋友。
+
+The man was a good friend of mine.
+friend
+翻译成中文是：朋友。
+
+The man was a good friend of mine.
+friend
+翻译成中文是：朋友。
+</code></pre>
+<p>模型先给出“制作。”，再复述待译任务，随后自行生成 friend 例题，并把它重复四遍，最终在第 96 个生成词元处结束。<strong>重复已经发生，后来仍然可以正常结束。</strong>这条记录同时限制了“复读全是复制输入示例”和“发生复读就永远停不下来”两种说法。</p>
+<h3>零示例的 Instruct：不再抄例题，却开始重复“最终答案”</h3>
+<p>同一个零示例任务交给 Instruct＋普通文本，开头发生了另一种变化：</p>
+<p><strong>实测输出｜craft · Instruct＋普通文本 · 0 组（连续节选前 21 行）</strong></p>
+<pre><code class="language-text">制作
+
+最后给出的那个词是：craft
+翻译成中文是：制作
+
+由于题目要求只输出译文，不解释，所以答案是：
+制作
+制作
+（重复是因为原文中该词出现了两次，但根据指示只输出一次即可） 制作 制作
+
+根据指示，只输出一次：
+制作 制作
+
+最终答案：
+制作 制作
+
+为了符合只输出一次的要求，最终答案是：
+制作 制作
+
+最终答案（只输出一次）：
+制作 制作
+</code></pre>
+<p>后续逐渐进入“最终答案（简洁版且符合要求）”等片段的连续循环，最终达到 1024 词元上限。这里变化的是续写内容：原来八组条件会延续例题，零组条件则出现解释、反复重申要求和重复答案。<strong>删去示例改变了重复的样子，却没有让这条回答按要求结束。</strong></p>
+<p>框里关于“重复是因为……”的说法也是模型生成的文字，不是我们验证过的原因解释；它写出“只输出一次”，也不等于后续真的遵守了。</p>
+<h3>只留 sunset 一组，仍会继续翻译别的词</h3>
+<p>把原最后一组 sunset 放回来，其余七组仍删除。Instruct＋普通文本先译 craft，接着翻译原句中的 potion、herbs、camp，再生成另一句例题：</p>
+<p><strong>实测输出｜craft · Instruct＋普通文本 · 1 组（连续节选前 37 行）</strong></p>
+<pre><code class="language-text">制作
+She crafted a health potion from three green herbs at camp.
+craft
+翻译成中文是：制作
+She crafted a health potion from three green herbs at camp.
+potion
+翻译成中文是：药水
+She crafted a health potion from three green herbs at camp.
+potion
+翻译成中文是：药水
+She crafted a health potion from three green herbs at camp.
+herbs
+翻译成中文是：草药
+She crafted a health potion from three green herbs at camp.
+herbs
+翻译成中文是：草药
+She crafted a health potion from three green herbs at camp.
+camp
+翻译成中文是：营地
+She crafted a health potion from three green herbs at camp.
+camp
+翻译成中文是：营地
+I'm not sure if I should be flattered or offended.
+offended
+翻译成中文是：冒犯
+I'm not sure if I should be flattered or offended.
+offended
+翻译成中文是：冒犯
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+I'm not sure if I should be flattered or offended.
+flattered
+翻译成中文是：受宠若惊
+</code></pre>
+<p>后面继续重复 flattered 例题，并达到 1024 词元上限。因此，八组示例不是这条输入发生续写与循环的必要条件；一组完整示范也没有在此消除问题。我们观察到了不同续写轨迹，还没有解释这些轨迹在内部如何形成。</p>
+<h2>五、停止、复读和词义，必须分别判断</h2>
+<p>这次还有一条比长度更值得本地化从业者留意的变化：<strong>Instruct＋聊天格式翻译 support 时，三种条件都只生成两个词元，但译词并不相同。</strong></p>
+<table>
+<thead>
+<tr>
+<th>示例组数</th>
+<th>全部可见输出</th>
+<th>停止情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 组</td>
+<td>支持</td>
+<td>一个译词后生成结束标记</td>
+</tr>
+<tr>
+<td>1 组</td>
+<td>辅助</td>
+<td>一个译词后生成结束标记</td>
+</tr>
+<tr>
+<td>8 组</td>
+<td>支持</td>
+<td>一个译词后生成结束标记</td>
+</tr>
+</tbody>
+</table>
+<p>这句话描述一名 support 游走中路、促成两次击杀；“辅助”更直接表达游戏里的角色义，“支持”没有清楚交付这一义项。单示例条件在这里改变了选词，却没有改变回答长度。它是一条具体结果，不能据此认定 sunset 普遍改善术语翻译，也不能认定一组示例总比八组好。</p>
+<p>还要避免只看第一行。Instruct＋普通文本在零示例 support 中先答“支持”，随后明确写出了“更准确的翻译应该是：辅助”，再不断重复辅助及解释，直到上限。因而，这份完整输出不能概括成“只会译为支持”；但它同样没有按要求交付一个简洁译词。八组普通文本条件虽然开头是更贴切的“辅助位”，也仍然长篇续写。</p>
+<p>另一个指标边界来自 Base＋普通文本的单示例 support：它在 112 词元处结束，继续写出的 love、do 片段分别重复两次。它没有达到我们预先规定的“三次连续重复”门槛，所以严格循环栏记为“未检出”，<strong>并不是没有任何重复，更不是已经满足只输出译文的要求。</strong></p>
+<p>“首行后没有额外内容”也不能直接当成“完全遵守指令”。原来的短输出批量实验里，Instruct＋聊天格式曾给 kite 输出：</p>
+<pre><code class="language-text">风筝（在这里指“风筝走位”）
+</code></pre>
+<p>它只有一行，却仍带解释。<strong>译义是否合适、是否附带不需要的文字、是否正常结束，是三个需要分别检查的问题。</strong>这些是评价角度，不是在声称模型内部存在三个独立模块。</p>
+<p>为避免只看两个展示案例，原实验还做过 20 个词、每词三条游戏句、两种八组示例设置的批量比较，每种模型／格式组合 120 条输入，四组合共 480 条短输出：</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th style="text-align:right">首行后有额外内容</th>
+<th style="text-align:right">在 32 词元窗口内生成结束标记</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base＋普通文本</td>
+<td style="text-align:right">120／120</td>
+<td style="text-align:right">0／120</td>
+</tr>
+<tr>
+<td>Base＋聊天格式</td>
+<td style="text-align:right">120／120</td>
+<td style="text-align:right">0／120</td>
+</tr>
+<tr>
+<td>Instruct＋普通文本</td>
+<td style="text-align:right">118／120</td>
+<td style="text-align:right">3／120</td>
+</tr>
+<tr>
+<td>Instruct＋聊天格式</td>
+<td style="text-align:right">6／120</td>
+<td style="text-align:right">120／120</td>
+</tr>
+</tbody>
+</table>
+<p>这张表是旧的 <strong>32 词元观察窗口</strong>，本轮没有重跑整批；它提供较广的背景，不能作为这次删减示例的样本量，也不能用于统计长循环发生率。两种示例设置分别是八个日常示例，以及四个日常加四个游戏示例。20 个词各有多次测量，480 条记录也不是 480 个独立术语。</p>
+<h2>六、现在可以说什么，哪些问题还没回答？</h2>
+<p><strong>第一，不能把长篇重复完全归因于原来的八组示例。</strong>零组和一组已经给出反例；Instruct＋普通文本的两个案例在三种组数下都出现循环并达到观察上限。与此同时，八组条件下的 Instruct＋聊天格式能够结束，说明八组也并非在所有设置中都会触发循环。</p>
+<p><strong>第二，删减示例能够改变续写内容、停止长度和译词，但这些变化不是同一件事。</strong>Base 的两条普通文本案例呈现不同长度变化；Instruct 普通文本从例题续写换成解释与答案循环；聊天格式中的 support 则在长度不变时改换译词。</p>
+<p><strong>第三，在这两个案例、三种数量下，Instruct 使用整套聊天格式时都只交付一个译词并结束；普通文本下都继续写。</strong>这个跨数量保持的对照值得保留，但我们没有拆开模板组成，也没有证明其中某个标记是单独的开关。</p>
+<p>所以，文章的主张可以从“Base 与 Instruct 的名字不同”推进到可核查的实验事实：<strong>模型版本、实际输入和输出评价需要放在一起比较；删减示例也必须检查完整回答，不能只看首行或长度。</strong></p>
+<p>还有几个边界必须保留。减少示例时，示例内容、输入长度和待译任务的绝对位置也同时变化；因此，这次能够评价的是<strong>按既定方式删减示例后的整体影响</strong>，还没有把纯数量效应与这些因素完全分开。一组条件只用了 sunset，不能代表任意单示例。两个词、同一模型系列和贪心解码，也不足以推出所有翻译任务的最优示例数量。</p>
+<p>本文到行为证据为止：输入怎样变化，实际输出怎样变化，哪些说法被支持或被反例限制。它没有定位复读发生于哪一层，也没有用激活替换解释循环。</p>
+<p>这给后续术语翻译研究留下了具体问题：当语境或示例变化时，模型为什么在“支持”“辅助”等译法之间改变选择？输出分布的差异怎样在计算过程中形成？如果干预某处中间状态，能改变什么，又不能证明什么？这些问题由另一个独立实验继续处理。</p>
+<h3>实验说明</h3>
+<p>本文结合 2026 年 9 月 18 日的旧记录，以及 9 月 19 日新增的 24 条自然生成。八组条件的八条复跑与旧输出逐词元一致，属于复现检查，不算新增独立样本。全部输入、完整输出、逐词元记录、冻结配置、指标口径和核验结果另存于实验补充。</p>
+<p>本文中的译义判断为作者侧 Agent 非独立、非盲判读，未转化为模型翻译准确率。引用的外部资料用于说明模型与输入格式；本文的具体输出和计数来自本地实测。没有新增训练、逐层分析或内部干预。</p>
+</article></main><script>
+const article=document.getElementById('article');
+document.getElementById('select').onclick=()=>{const r=document.createRange();r.selectNodeContents(article);const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.getElementById('status').textContent='正文已选中，可按 ⌘C / Ctrl+C 复制。';};
+document.getElementById('copy').onclick=async()=>{try{const clone=article.cloneNode(true);const original=[article,...article.querySelectorAll('*')];const copied=[clone,...clone.querySelectorAll('*')];const props=['color','background-color','font-family','font-size','font-weight','line-height','text-align','margin','padding','border','border-left','border-radius','white-space','overflow-wrap','word-break','width','max-width','height','border-collapse','table-layout'];copied.forEach((node,i)=>{const computed=getComputedStyle(original[i]);node.setAttribute('style',props.map(p=>p+':'+computed.getPropertyValue(p)).join(';'));});await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([clone.outerHTML],{type:'text/html'}),'text/plain':new Blob([article.innerText],{type:'text/plain'})})]);document.getElementById('status').textContent='正文已复制。插图请在目标编辑器中单独检查或插入。';}catch(e){document.getElementById('select').click();document.getElementById('status').textContent='请按 ⌘C / Ctrl+C 复制已选中的正文。';}};
+</script></body></html>

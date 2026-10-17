@@ -1,0 +1,28 @@
+{
+  "utc": "2026-09-23T01:42:58.331788+00:00",
+  "stage": "TRAINING_RUNNING_VERIFIED",
+  "run": "runs/2026-09-23_sft_expanded_depth32_rank16_02",
+  "protocol": "configs/sft_expanded_depth32_rank16_20260923_attempt02.json",
+  "protocol_sha256": "06a41ab891520176f1b9697b44e512c081919396a246a729b8d82b15d1cbdf58",
+  "pid": 92819,
+  "command": [
+    "/home/researcher/venvs/mlx-vlm/bin/python",
+    "-u",
+    "scripts/run_expanded_sft_depth32_v2.py",
+    "--protocol",
+    "/workspace/llm-translation-lab/qwen-lora-translation/configs/sft_expanded_depth32_rank16_20260923_attempt02.json",
+    "--arm",
+    "expanded_depth32_rank16",
+    "--run-dir",
+    "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-23_sft_expanded_depth32_rank16_02"
+  ],
+  "log": "reports/sft-expanded-depth32-rank16-queue-20260923-attempt02/train.log",
+  "control_run": "runs/2026-09-23_sft_expanded_depth32_02",
+  "single_change": "rank 8 -> 16",
+  "previous_failed_attempt": "reports/sft-expanded-depth32-rank16-queue-20260923/failure.json",
+  "verified_step": 1124,
+  "baseline_loss": 1.6181399018404363,
+  "trainable_parameters": 32464896,
+  "last_verified_utc": "2026-09-23T02:00:48.032819+00:00",
+  "first_validation_loss": 1.3010750823865829
+}

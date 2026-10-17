@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/171 [00:00<?, ?it/s]Loading weights: 100%|██████████| 171/171 [00:00<00:00, 48126.28it/s]
+[xfam-internlm25-18b] 整词口径补测 | internlm/internlm2_5-1_8b | 单元=1568 | 已有=0
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+Traceback (most recent call last):
+  File "/workspace/term-sense-interp/scripts/16_wordlevel.py", line 329, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/term-sense-interp/scripts/16_wordlevel.py", line 202, in main
+    lp_e, lp_g = batch_seq_logprob(model, ids, [cand_ids["cand_everyday"],
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term-sense-interp/scripts/16_wordlevel.py", line 112, in batch_seq_logprob
+    logits = model(ids_t.to(dev), attention_mask=mask.to(dev)).logits.float().cpu()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/.cache/huggingface/modules/transformers_modules/internlm/internlm2_5_hyphen_1_8b/d5dd991c55b98edda3eda58fedd14eb34244c752/modeling_internlm2.py", line 1212, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/researcher/.cache/huggingface/modules/transformers_modules/internlm/internlm2_5_hyphen_1_8b/d5dd991c55b98edda3eda58fedd14eb34244c752/modeling_internlm2.py", line 970, in forward
+    past_key_values = DynamicCache.from_legacy_cache(past_key_values)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'DynamicCache' has no attribute 'from_legacy_cache'

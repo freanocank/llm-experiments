@@ -1,0 +1,247 @@
+{
+  "sources": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/coverage-accum-20261003/summary.json",
+      "sha256": "c176a9b5270beb71e7c591cca0610f1cb6b43ab4b0be8e4d3e498bbdc5f582bd",
+      "bytes": 54057
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/coverage-accum-20261003/independent-audit.json",
+      "sha256": "7dfe0266bbb66544c29a69089355ab430c2e11cf0d7a9be0e81ec4ddfb2cec8a",
+      "bytes": 1555
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/coverage-accum-20261003/dev200.case-candidates.json",
+      "sha256": "46ae33b62d5b1cd3077ede79e1fd11ab149846456bfb1b077e3346f972a78a94",
+      "bytes": 42477
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/coverage-accum-20261003/regression300.case-candidates.json",
+      "sha256": "40407a59bd75e5a4c59c304b2de7e21387c9722fb59ef773317a90160e7959ff",
+      "bytes": 40747
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/coverage-accum-20261003/dev200.comparison.json",
+      "sha256": "45b330c68880e8dd9025c12e39dca7e9ef097627bcd92a2e917e518f03c288fe",
+      "bytes": 2260346
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/coverage-accum-20261003/regression300.comparison.json",
+      "sha256": "ce081296ba8076747e0118a2fb53cfc3128381ec89f75e8ca91906b48443ad37",
+      "bytes": 3383633
+    }
+  ],
+  "contrasts": [
+    {
+      "split": "dev200",
+      "contrast": "dpo-minus-batch1_dpo",
+      "population": 200,
+      "full_mean_delta": 0.00016544222831726073,
+      "changed_outputs": 63,
+      "two_lowest_and_highest": [
+        {
+          "segment_id": "EK2-9e25d825519559d0d4a5",
+          "item_COMET_delta": -0.06676042079925537,
+          "contribution_to_full_mean": -0.0003338021039962769,
+          "fraction_of_net_change": -2.017635445263469
+        },
+        {
+          "segment_id": "EK2-475b921dd8a966738e7d",
+          "item_COMET_delta": -0.05316460132598877,
+          "contribution_to_full_mean": -0.0002658230066299439,
+          "fraction_of_net_change": -1.6067421802382136
+        },
+        {
+          "segment_id": "EK2-09c91e6ebaf0f5511278",
+          "item_COMET_delta": 0.0541539192199707,
+          "contribution_to_full_mean": 0.00027076959609985353,
+          "fraction_of_net_change": 1.6366413753845932
+        },
+        {
+          "segment_id": "EK2-803db55f14943d31f76b",
+          "item_COMET_delta": 0.10182923078536987,
+          "contribution_to_full_mean": 0.0005091461539268494,
+          "fraction_of_net_change": 3.077486075383873
+        }
+      ],
+      "all_records_retained": true,
+      "fraction_not_accuracy_and_can_exceed_one": true
+    },
+    {
+      "split": "dev200",
+      "contrast": "dpo-minus-sft",
+      "population": 200,
+      "full_mean_delta": 0.0014423170685768127,
+      "changed_outputs": 78,
+      "two_lowest_and_highest": [
+        {
+          "segment_id": "EK2-475b921dd8a966738e7d",
+          "item_COMET_delta": -0.10189127922058105,
+          "contribution_to_full_mean": -0.0005094563961029053,
+          "fraction_of_net_change": -0.3532208050519742
+        },
+        {
+          "segment_id": "EK2-9e25d825519559d0d4a5",
+          "item_COMET_delta": -0.09102839231491089,
+          "contribution_to_full_mean": -0.00045514196157455446,
+          "fraction_of_net_change": -0.31556304192091394
+        },
+        {
+          "segment_id": "EK2-2d8d6d3bdce508abebad",
+          "item_COMET_delta": 0.08259886503219604,
+          "contribution_to_full_mean": 0.00041299432516098025,
+          "fraction_of_net_change": 0.2863408706439957
+        },
+        {
+          "segment_id": "EK2-803db55f14943d31f76b",
+          "item_COMET_delta": 0.10182923078536987,
+          "contribution_to_full_mean": 0.0005091461539268494,
+          "fraction_of_net_change": 0.35300570520824703
+        }
+      ],
+      "all_records_retained": true,
+      "fraction_not_accuracy_and_can_exceed_one": true
+    },
+    {
+      "split": "dev200",
+      "contrast": "sft-minus-batch1_sft",
+      "population": 200,
+      "full_mean_delta": -0.0010110540688037873,
+      "changed_outputs": 57,
+      "two_lowest_and_highest": [
+        {
+          "segment_id": "EK2-803db55f14943d31f76b",
+          "item_COMET_delta": -0.10182923078536987,
+          "contribution_to_full_mean": -0.0005091461539268494,
+          "fraction_of_net_change": 0.5035795509227688
+        },
+        {
+          "segment_id": "EK2-fee37c7f1c276c9e0bf3",
+          "item_COMET_delta": -0.07128643989562988,
+          "contribution_to_full_mean": -0.0003564321994781494,
+          "fraction_of_net_change": 0.3525352505626693
+        },
+        {
+          "segment_id": "EK2-09c91e6ebaf0f5511278",
+          "item_COMET_delta": 0.02759683132171631,
+          "contribution_to_full_mean": 0.00013798415660858153,
+          "fraction_of_net_change": -0.136475546527235
+        },
+        {
+          "segment_id": "EK2-c60240e1fe1ece7fa0da",
+          "item_COMET_delta": 0.03590637445449829,
+          "contribution_to_full_mean": 0.00017953187227249146,
+          "fraction_of_net_change": -0.1775690121942754
+        }
+      ],
+      "all_records_retained": true,
+      "fraction_not_accuracy_and_can_exceed_one": true
+    },
+    {
+      "split": "regression300",
+      "contrast": "dpo-minus-batch1_dpo",
+      "population": 300,
+      "full_mean_delta": 0.0008755735556284586,
+      "changed_outputs": 89,
+      "two_lowest_and_highest": [
+        {
+          "segment_id": "EK2-ded869b9d3f20766d8fc",
+          "item_COMET_delta": -0.0985974669456482,
+          "contribution_to_full_mean": -0.00032865822315216066,
+          "fraction_of_net_change": -0.3753633501599535
+        },
+        {
+          "segment_id": "EK2-eba13e9e08dac92abcc6",
+          "item_COMET_delta": -0.04417264461517334,
+          "contribution_to_full_mean": -0.00014724214871724448,
+          "fraction_of_net_change": -0.1681665095647604
+        },
+        {
+          "segment_id": "EK2-6e7bbbb94fd32f0fcc2d",
+          "item_COMET_delta": 0.09251028299331665,
+          "contribution_to_full_mean": 0.0003083676099777222,
+          "fraction_of_net_change": 0.3521892683892055
+        },
+        {
+          "segment_id": "EK2-5f83e723f4ef96cd2742",
+          "item_COMET_delta": 0.19964063167572021,
+          "contribution_to_full_mean": 0.0006654687722524007,
+          "fraction_of_net_change": 0.7600375410775724
+        }
+      ],
+      "all_records_retained": true,
+      "fraction_not_accuracy_and_can_exceed_one": true
+    },
+    {
+      "split": "regression300",
+      "contrast": "dpo-minus-sft",
+      "population": 300,
+      "full_mean_delta": 0.0021159190932909648,
+      "changed_outputs": 100,
+      "two_lowest_and_highest": [
+        {
+          "segment_id": "EK2-607b1fd6e1b5c6f8e3a1",
+          "item_COMET_delta": -0.1131429672241211,
+          "contribution_to_full_mean": -0.0003771432240804036,
+          "fraction_of_net_change": -0.1782408530062552
+        },
+        {
+          "segment_id": "EK2-ded869b9d3f20766d8fc",
+          "item_COMET_delta": -0.1085919737815857,
+          "contribution_to_full_mean": -0.000361973245938619,
+          "fraction_of_net_change": -0.1710714020618005
+        },
+        {
+          "segment_id": "EK2-71a53471e75b355248bf",
+          "item_COMET_delta": 0.10199803113937378,
+          "contribution_to_full_mean": 0.00033999343713124594,
+          "fraction_of_net_change": 0.1606835716021835
+        },
+        {
+          "segment_id": "EK2-ce8d2e9e7d999e4b7d7c",
+          "item_COMET_delta": 0.49241766333580017,
+          "contribution_to_full_mean": 0.0016413922111193338,
+          "fraction_of_net_change": 0.7757348644963631
+        }
+      ],
+      "all_records_retained": true,
+      "fraction_not_accuracy_and_can_exceed_one": true
+    },
+    {
+      "split": "regression300",
+      "contrast": "sft-minus-batch1_sft",
+      "population": 300,
+      "full_mean_delta": -0.001912647585074107,
+      "changed_outputs": 85,
+      "two_lowest_and_highest": [
+        {
+          "segment_id": "EK2-ce8d2e9e7d999e4b7d7c",
+          "item_COMET_delta": -0.5029377043247223,
+          "contribution_to_full_mean": -0.0016764590144157409,
+          "fraction_of_net_change": 0.8765122375384096
+        },
+        {
+          "segment_id": "EK2-71a53471e75b355248bf",
+          "item_COMET_delta": -0.10199803113937378,
+          "contribution_to_full_mean": -0.00033999343713124594,
+          "fraction_of_net_change": 0.17776062866179954
+        },
+        {
+          "segment_id": "EK2-d879caaa6f670a39294d",
+          "item_COMET_delta": 0.041055262088775635,
+          "contribution_to_full_mean": 0.0001368508736292521,
+          "fraction_of_net_change": -0.07155049089921588
+        },
+        {
+          "segment_id": "EK2-ded869b9d3f20766d8fc",
+          "item_COMET_delta": 0.1085919737815857,
+          "contribution_to_full_mean": 0.000361973245938619,
+          "fraction_of_net_change": -0.18925245234060936
+        }
+      ],
+      "all_records_retained": true,
+      "fraction_not_accuracy_and_can_exceed_one": true
+    }
+  ],
+  "no_population_metrics_redefined": true
+}

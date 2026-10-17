@@ -1,0 +1,222 @@
+{
+  "status": "COMPLETE_AUDITED_AND_ARCHIVED_TRAINING_STOPPED",
+  "utc": "2026-10-12T07:06:27.205647+00:00",
+  "training_updates": 0,
+  "local_outputs": 300,
+  "DeepSeek_outputs": 1000,
+  "unique_sources": 100,
+  "groups": 40,
+  "complete_scored_outputs": 1300,
+  "all_outputs_natural_stop": true,
+  "metrics": {
+    "COMET": {
+      "base": 0.8274898642301559,
+      "sft": 0.8559762585163116,
+      "seed44": 0.8648717707395553,
+      "DS_01": 0.8469355067610741,
+      "DS_02": 0.8473380678892135,
+      "DS_03": 0.8484988117218017,
+      "DS_04": 0.8476321136951447,
+      "DS_05": 0.8475256913900375,
+      "DS_06": 0.8496622580289841,
+      "DS_07": 0.845414223074913,
+      "DS_08": 0.8486570233106613,
+      "DS_09": 0.8501504004001618,
+      "DS_10": 0.8483319461345673
+    },
+    "BLEU": {
+      "base": 47.40075464437893,
+      "sft": 57.34940086261621,
+      "seed44": 58.048699516817265,
+      "DS_01": 55.264366468848976,
+      "DS_02": 55.10644797722344,
+      "DS_03": 54.628388360900765,
+      "DS_04": 55.35972937851367,
+      "DS_05": 54.86924509547027,
+      "DS_06": 55.14234682779473,
+      "DS_07": 54.32022512338123,
+      "DS_08": 54.31707049231232,
+      "DS_09": 54.7953507280747,
+      "DS_10": 54.7889987673024
+    },
+    "chrF": {
+      "base": 63.648320085929,
+      "sft": 71.20915004838291,
+      "seed44": 72.53750875278496,
+      "DS_01": 69.41616042453279,
+      "DS_02": 69.86927582823934,
+      "DS_03": 69.4494266875543,
+      "DS_04": 69.88721504540185,
+      "DS_05": 70.34837362458349,
+      "DS_06": 70.25641061601033,
+      "DS_07": 69.28882396653776,
+      "DS_08": 69.42932427862756,
+      "DS_09": 70.18966910037352,
+      "DS_10": 69.66275608217165
+    }
+  },
+  "DeepSeek_ten_repeat_spread": {
+    "COMET": {
+      "mean": 0.848014604240656,
+      "sample_std": 0.0013660048426140875,
+      "min": 0.845414223074913,
+      "max": 0.8501504004001618,
+      "complete_repeats": 10
+    },
+    "BLEU": {
+      "mean": 54.85921692198225,
+      "sample_std": 0.3655697823214302,
+      "min": 54.31707049231232,
+      "max": 55.35972937851367,
+      "complete_repeats": 10
+    },
+    "chrF": {
+      "mean": 69.77974356540327,
+      "sample_std": 0.3882926232029825,
+      "min": 69.28882396653776,
+      "max": 70.34837362458349,
+      "complete_repeats": 10
+    }
+  },
+  "seed44_minus_DeepSeek": {
+    "COMET": {
+      "delta": 0.016857166498899345,
+      "ci95": [
+        0.007340620779275636,
+        0.02968582699469236
+      ]
+    },
+    "BLEU": {
+      "delta": 3.189482594835013,
+      "ci95": [
+        1.2776594032807973,
+        4.791429457970755
+      ]
+    },
+    "chrF": {
+      "delta": 2.7577651873816933,
+      "ci95": [
+        1.4445579843634158,
+        4.198461944616724
+      ]
+    }
+  },
+  "decision": "FIXED_SEED44_LEADS_ON_THIS_DIFFICULT100_ONLY_NO_RESELECTION_NO_TRAINING",
+  "challenge_exposed": true,
+  "universal_or_stable_superiority_established": false,
+  "prior_test300_Seed44_below_DS10": true,
+  "ten_extreme_cases_assistant_read": true,
+  "human_gold_review": "NOT_RUN",
+  "all100_semantic_review": "NOT_RUN",
+  "api": {
+    "status": "PASS",
+    "utc": "2026-10-12T06:24:58.899677+00:00",
+    "successful_requests": 1000,
+    "total_attempts": 1000,
+    "conservative_reserved_usd": 0.9661710000000007,
+    "hard_cap_usd": 5.0,
+    "successful_usage": {
+      "prompt_tokens": 204020,
+      "completion_tokens": 111973,
+      "prompt_cache_hit_tokens": 27486,
+      "prompt_cache_miss_tokens": 176534
+    },
+    "successful_usage_peak_estimate_usd": 0.19557360000000001,
+    "invoice_verified": false,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "fingerprints": [
+      "aeb56401ca74e127821c4f9126dcb669"
+    ],
+    "failed_attempt_reservations_not_refunded": true
+  },
+  "workbook": {
+    "status": "PASS",
+    "utc": "2026-10-12T07:06:27.196894+00:00",
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/workbook-2026-09-22/outputs/export-04/实验记录与译文评价.xlsx",
+    "sha256": "0a56a8ffbe3219b4df0a20e3003ccddb0381c01911c63ddef41106fe1e798a5e",
+    "full_ZIP_CRC_readback": true,
+    "sheets": 190,
+    "charts": 265,
+    "new_sheets": [
+      "挑战集结果",
+      "挑战集100对照",
+      "挑战集案例"
+    ],
+    "new_manual_blank_cells": 220,
+    "old_cells_and_styles_preserved": 1617145,
+    "old_charts_preserved": 262,
+    "all_prior_manual_reviews_preserved": true,
+    "all1300_full_translations_verified": true,
+    "frozen_sources_after_archive": "PASS"
+  },
+  "immutable_summary_status_note": "Original computation snapshot retains pending label; subsequent independent audits and this closure establish completion.",
+  "audit_receipts": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-queue-20261012/token-and-source-independent-audit.json",
+      "bytes": 4565,
+      "sha256": "8ab5157977c1a47edbe9514d0cac0700c97f9e74ef6a53f58a85cf40756582e3"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-queue-20261012/metrics-independent-audit.json",
+      "bytes": 2415,
+      "sha256": "8309f1d1fde702656fd9ac26515846367b9c289c3573dd5264380964d540cebe"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-queue-20261012/workbook-preservation-check.json",
+      "bytes": 886,
+      "sha256": "d2188c62c36b704b91f6e50d28acb87f4aaa13cdf302d4f7366ee2732cb95b91"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-queue-20261012/workbook-visual-check.json",
+      "bytes": 942,
+      "sha256": "b624ffa93d0f2943945b56b31b325e435e5c1758062c77b96ce51e52b0488d06"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-queue-20261012/workbook-postcommit-check.json",
+      "bytes": 723,
+      "sha256": "faba646c78e58687cc6388adf7282c893ff575ffbba88408cb331df78454b566"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-20261012/summary.json",
+      "bytes": 8178,
+      "sha256": "d470e76583edc32551443f9888639ac44790ab9434e265354bfbedfa9abd1953"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-20261012/comparison.local.json",
+      "bytes": 868935,
+      "sha256": "079e98a0acdd8f0a65e307d58fc8806df6366d2cb33b122da80a097a8246b5c1"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-20261012/selected-case-review.json",
+      "bytes": 78204,
+      "sha256": "df04abfdf2c44698a144a99da5838d8a1fb9a78637881bdec0fb35ee7053cd72"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-20261012/README_ZH.md",
+      "bytes": 2359,
+      "sha256": "cdf6bc14c6987016094c1024453d48edc98bce6e0aa8ef0a4778c64983d56ee8"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-20261012/challenge-metrics.png",
+      "bytes": 68927,
+      "sha256": "0d9a5d80b3db6540a4c8dd02db7cd5db3149ea677bb33b893e1094c88b45ff19"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-20261012/challenge-differences.png",
+      "bytes": 42495,
+      "sha256": "67b81fd6896a9b5c3f2560c5d33aa26a00b5c42a6f4621028774a822f48cbd68"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/challenge100-20261012/challenge100-review.csv",
+      "bytes": 254300,
+      "sha256": "6ba6ac3e39e339242200ccb313baaa365f22855b90a9eaa168e76dd8f14e4cfb"
+    }
+  ],
+  "automation_restored": false,
+  "training_resumed": false,
+  "desktop_model_package_modified": false
+}

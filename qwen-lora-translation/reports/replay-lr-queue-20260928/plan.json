@@ -1,0 +1,18 @@
+{
+  "protocol": "configs/replay_lr_20260928.json",
+  "protocol_sha256": "dae321bcafbe01472653bde7acd9ff16ad552c5c963c271f1183174d8315bdd5",
+  "finite_order": [
+    "train random_matched256",
+    "train targeted256",
+    "independent training audit",
+    "decode both dev200",
+    "score dev and lock choice",
+    "decode both regression300",
+    "score regression",
+    "independent full audit"
+  ],
+  "only_changed_training_parameter": "learning_rate2.5e-6 to1.25e-6 within each arm",
+  "no_recurring_automation": true,
+  "GPU": "serial",
+  "remaining_archive": "curves, qualitative counterexamples, full Excel preserving prior notes"
+}

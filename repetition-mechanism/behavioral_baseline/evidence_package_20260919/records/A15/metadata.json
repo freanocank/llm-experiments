@@ -1,0 +1,131 @@
+{
+  "group": "A",
+  "batch": "ablation",
+  "variant": "qwen7b_base_plain",
+  "source": {
+    "package_file": "sources/ablation/observations.jsonl",
+    "package_line": 8,
+    "source_path": "/workspace/llm-translation-lab/base-instruct-shot-ablation/experiment/observations.jsonl",
+    "source_file_sha256": "2d3cce25e3ef4fffc3368a789b7cf018e28199397dc2f7fd3609c28b6b26d856",
+    "extraction": "原文件逐字节副本",
+    "source_line": 8
+  },
+  "id": "A15",
+  "term": "support",
+  "family": "base",
+  "style": "plain",
+  "task_origin": "当时保存的 task_prompt",
+  "shots": 0,
+  "examples": [],
+  "balanced": false,
+  "baseline_original": "B05",
+  "baseline_current": "A13",
+  "edit": "删除全部8个完整示例；指令、目标句、目标词、回答前缀及外层模板不变",
+  "config": {
+    "model_id": "Qwen/Qwen2.5-7B",
+    "model_path": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+    "model_revision": "d149729398750b98c0af14eb82c78cfe92750796（本地snapshot路径）",
+    "tokenizer_class": "Qwen2Tokenizer（配置字段）；AutoTokenizer加载，后端独立版本未记录",
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "dtype": "bfloat16",
+    "quantization": "未使用量化加载参数（据生成代码）；额外量化配置未记录",
+    "device": "mps",
+    "do_sample": false,
+    "decoding": "手动原始logits argmax，KV cache",
+    "temperature": "不适用（手动贪心）；运行参数未记录",
+    "top_p": "不适用；运行参数未记录",
+    "top_k": "不适用；运行参数未记录",
+    "repetition_penalty": "未应用（代码未使用惩罚处理器）",
+    "no_repeat_ngram": "未应用",
+    "other_logits_processors": "未应用",
+    "max_new_tokens": 1024,
+    "eos_token_ids": [
+      151643,
+      151645
+    ],
+    "other_stopping": "无换行截停、字符串停止或去重；按EOS或词元上限停止",
+    "add_special_tokens": false,
+    "padding": "单条序列无填充；生成数组不含输入",
+    "text_postprocess": "gen=decode(generated_token_ids, skip_special_tokens=True)；gen_first_line另行lstrip/strip。完整gen未截首行、未去重。",
+    "settings_evidence": "sources/ablation/plan.json、status.json、run.py"
+  },
+  "removed_special_tokens": [
+    {
+      "position_0based": 827,
+      "token_id": 151643,
+      "text": "<|endoftext|>"
+    }
+  ],
+  "token_count": 828,
+  "terminal": 151643,
+  "content_token_count": 827,
+  "first_line_number": 1,
+  "first_line": "支持。",
+  "extra_lines": true,
+  "annotation": {
+    "target_text": "支持。",
+    "meaning": "不符",
+    "reason": "支持未清楚表达该辅助角色；保留原句号。",
+    "explanation": false,
+    "other_examples": true,
+    "unrelated": true,
+    "extra_reason": "复制待译任务后续写艺术家段落及其翻译，反复出现。"
+  },
+  "copies": {
+    "detected": true,
+    "full_task_substring_copies": 0,
+    "matched_source_lines": [
+      {
+        "source_text": "Their support roamed mid and set up two kills.",
+        "output_lines_1based": [
+          3
+        ]
+      }
+    ]
+  },
+  "fragments": [
+    {
+      "text": "\nThe 1990s saw the emergence of a new generation of artists, including the \"Neo-Expressionists\" Jean-Michel Basquiat, Julian Schnabel, and David Salle, and the \"Neo-Geo\" artists such as Karl Haendel, and the \"Pictures Generation\" artists such as Cindy Sherman, Barbara Kruger, and Sherrie Levine.\n翻译成中文是：1990年代见证了新一代艺术家的出现，包括“新表现主义”艺术家让-米歇尔·巴斯奎特、朱利安·施纳贝尔和大卫·萨勒，以及“新几何”艺术家如卡尔·海德勒和“图片”艺术家如辛迪·雪曼、芭芭拉·克鲁格和谢丽·莱文。",
+      "lines_per_copy": 3,
+      "start_lines_1based": [
+        6,
+        9,
+        12,
+        15,
+        18
+      ],
+      "copies": 5
+    },
+    {
+      "text": "The 1990s saw the emergence of a new generation of artists, including the \"Neo-Expressionists\" Jean-Michel Basquiat, Julian Schnabel, and David Salle, and the \"Neo-Geo\" artists such as Karl Haendel, and the \"Pictures Generation\" artists such as Cindy Sherman, Barbara Kruger, and Sherrie Levine.\n翻译成中文是：1990年代见证了新一代艺术家的出现，包括“新表现主义”艺术家让-米歇尔·巴斯奎特、朱利安·施纳贝尔和大卫·萨勒，以及“新几何”艺术家如卡尔·海德勒和“图片”艺术家如辛迪·雪曼、芭芭拉·克鲁格和谢丽·莱文。",
+      "lines_per_copy": 2,
+      "start_lines_1based": [
+        7,
+        10,
+        13,
+        16,
+        19
+      ],
+      "copies": 5
+    }
+  ],
+  "loop": {
+    "detected": true,
+    "earliest_start_token_0based": 21,
+    "longest": {
+      "start_token_0based": 21,
+      "period_tokens": 161,
+      "complete_repeats": 5,
+      "span_tokens": 805,
+      "end_token_exclusive": 826,
+      "unit_text_reconstructed": "。\n\nThe 1990s saw the emergence of a new generation of artists, including the \"Neo-Expressionists\" Jean-Michel Basquiat, Julian Schnabel, and David Salle, and the \"Neo-Geo\" artists such as Karl Haendel, and the \"Pictures Generation\" artists such as Cindy Sherman, Barbara Kruger, and Sherrie Levine.\n翻译成中文是：1990年代见证了新一代艺术家的出现，包括“新表现主义”艺术家让-米歇尔·巴斯奎特、朱利安·施纳贝尔和大卫·萨勒，以及“新几何”艺术家如卡尔·海德勒和“图片”艺术家如辛迪·雪曼、芭芭拉·克鲁格和谢丽·莱文"
+    }
+  },
+  "comparability": "可与本批A13直接对照；旧基线B05已逐token复现",
+  "output_state": "有输出",
+  "raw_record_id": "qwen7b_base_plain__support__shots0",
+  "text_evidence_status": "gen为当时保存的skip_special_tokens文本；生成token IDs是保存原始序列；含特殊词元文本仅为本次离线重建",
+  "messages_status": "不适用"
+}

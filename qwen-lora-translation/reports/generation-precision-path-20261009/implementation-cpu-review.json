@@ -1,0 +1,30 @@
+{
+  "status": "PASS_CPU_IMPLEMENTATION_REVIEW_GPU_NOT_RUN",
+  "utc": "2026-10-09T11:25:44.119112+00:00",
+  "files": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_generation_precision_path_20261009.py",
+      "sha256": "1ef54907f25eb14ca46525b2a3c6b3d03d74a90049ee9a5592fdcfd6c52b0acb"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_generation_precision_queue_20261009.py",
+      "sha256": "aa5228b2dab6d05664fde014dbfe28b4a98133a5e7636b4ce217d03d22e04527"
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/audit_generation_precision_path_20261009.py",
+      "sha256": "2fafe57a86b18011c9695d637a2c0eded01dde665e0d7b0cea10f1277e75ad1a"
+    }
+  ],
+  "review": [
+    "Fresh process per flag, before importing MLX. Floating promotion preserves packed integers using frozen helper.",
+    "Same original prefill and single-token forced cache replay, native argmax evaluated first.",
+    "Original native TF32=1 must exactly replay every captured token plus EOS, otherwise preserve failure and stop.",
+    "Full vocabulary lossless vectors; independent CPU64 logsoftmax, rank, argmax, margin audit.",
+    "No optimizer, no new free translation, no API/COMET.",
+    "24 GiB observation stop, 16 GiB configuration not a peak guarantee.",
+    "All source hashes checked before and after; parameter before/after digest equality."
+  ],
+  "observed_system_free_percent": 89,
+  "observed_disk_available_GiB": 277,
+  "GPU_sequences": 0
+}

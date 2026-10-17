@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "run_id": "2026-09-23_valid_deepseek_repeat_06",
+  "created_utc": "2026-09-23T01:58:43.784110+00:00",
+  "status": "complete",
+  "validation_status": "API_GENERATION_COMPLETE_SCORING_PENDING",
+  "question": "DeepSeek Flash exact-payload stability replicate 6/10 on frozen 200 validation records.",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies_file": null
+  },
+  "model": {
+    "id": "deepseek-flash",
+    "revision": null,
+    "tokenizer_id": null,
+    "tokenizer_revision": null,
+    "dtype": null,
+    "device": "DeepSeek official API"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "top_p": 1,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": 512,
+    "eos_token_ids": null,
+    "other_stop_rules": null,
+    "postprocessing": "strip outer whitespace only; retain complete raw provider response"
+  },
+  "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 scripts/run_deepseek_valid.py --run-dir /workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-23_valid_deepseek_repeat_06",
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_valid_deepseek_repeat_06/inputs/config.json",
+      "bytes": 1117,
+      "sha256": "e1f7be2f09ea6dbe7a97819066fadd8b0768ff6f2fbc2cb5c8e15ef11ff4a212"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_valid_deepseek_repeat_06/inputs/payloads.local.json",
+      "bytes": 194100,
+      "sha256": "2a8be425c15615be9a07a447b3cfa4264c1c65911c24da6acf5d34076001b286"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_valid_deepseek_repeat_06/inputs/run_deepseek_valid.py",
+      "bytes": 7676,
+      "sha256": "545f9c5365121abdc6e24d501a44390a252984bb8fb3e82239e78cbaaf40ab0f"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_valid_deepseek_repeat_06/inputs/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_valid_deepseek_repeat_06/outputs/deepseek.local.jsonl",
+      "bytes": 156769,
+      "sha256": "cf0e89e3264c9c16aa26e11a887ba89f96063e9110511b18871a9db5b21d0f82"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_valid_deepseek_repeat_06/outputs/provider_responses.local.jsonl",
+      "bytes": 289116,
+      "sha256": "7e74c3a72bdac0cdf5fbcb9ff85a245710cb9df0272d2b097d0389b144455bd1"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_valid_deepseek_repeat_06/outputs/summary.json",
+      "bytes": 551,
+      "sha256": "10281a8618171310e3953744dc3831f44267a2e886fd4e9540b05b6b93d64393"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-23_valid_deepseek_repeat_06/logs/events.jsonl",
+      "bytes": 2905,
+      "sha256": "b575dc92a6786a668c0f75556bce3365c93c4bda26d6610ea0dfee1b4c689604"
+    }
+  ],
+  "notes": [
+    "null 表示尚未记录；不要用框架默认值补填。创建模板不表示已经运行。文件清单项使用仓库相对 path、bytes、sha256。"
+  ],
+  "started_utc": "2026-09-23T01:58:43+00:00",
+  "finished_utc": "2026-09-23T02:00:17+00:00"
+}

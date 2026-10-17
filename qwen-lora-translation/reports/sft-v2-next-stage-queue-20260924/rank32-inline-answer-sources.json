@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "rank32-complete-scores",
+      "title": "rank32未改善COMET和BLEU均值",
+      "queries": [
+        {
+          "id": "rank32-full-scores",
+          "source": {
+            "label": "容量对照的完整评分",
+            "files": [
+              {
+                "label": "sft-v2-rank32-vs-rank16-20260924/summary.json"
+              },
+              {
+                "label": "strong-sft-grpo-recovery-20260924/independent-compute-audit.json"
+              }
+            ],
+            "filters": [
+              "同一200条开发验证、21个泄漏分组",
+              "同一prompt及贪心解码",
+              "DeepSeek使用原冻结单轮译文缓存"
+            ],
+            "caveats": [
+              "rank32减rank16的COMET差为-0.0036386，组自举95%区间[-0.0090560,0.0014663]；BLEU差为-0.02409，区间[-1.44031,1.31129]，均跨零。",
+              "开发集经过重复探索，区间未校正多重比较，尚未进行最终独立测试。"
+            ],
+            "metricDefinitions": [
+              {
+                "id": "comet",
+                "label": "COMET",
+                "definition": "COMET为全部200条语义质量分数的均值。"
+              },
+              {
+                "id": "bleu",
+                "label": "BLEU",
+                "definition": "BLEU使用全部200条译文，按中文分词计算语料级分数。"
+              }
+            ],
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "原始结果复核",
+                "detail": "本轮重新执行CPU审计，核对原始译文、完整评分、来源哈希、词面指标及6928步和193092监督token。未重新调用神经评分或API。"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "system": "SFT rank16",
+              "COMET": 0.8456855684518814,
+              "BLEU": 45.528583732540355,
+              "chrF": 55.09614590816885
+            },
+            {
+              "system": "SFT rank32",
+              "COMET": 0.8420469541847706,
+              "BLEU": 45.50449407586126,
+              "chrF": 55.35360903493059
+            },
+            {
+              "system": "DeepSeek 原单轮",
+              "COMET": 0.8465676185488701,
+              "BLEU": 46.34728957175113,
+              "chrF": 55.410353313145556
+            }
+          ],
+          "columns": [
+            "system",
+            "COMET",
+            "BLEU",
+            "chrF"
+          ],
+          "capturedAt": "2026-09-24T05:48:13.929788+00:00"
+        },
+        {
+          "id": "deepseek-ten-round-mean",
+          "source": {
+            "label": "DeepSeek十轮缓存评分",
+            "files": [
+              {
+                "label": "deepseek-repeat-scores-20260923/summary.json"
+              },
+              {
+                "label": "sft-v2-next-stage-queue-20260924/rank32-deepseek-ten-round-readback.json"
+              }
+            ],
+            "filters": [
+              "同一200条开发验证",
+              "10次完整API翻译的各轮语料分数取算术平均"
+            ],
+            "caveats": [
+              "10轮使用同一验证集，并非10个独立测试集。原固定单轮结果仍在原实验矩阵中单独保留。"
+            ]
+          },
+          "rows": [
+            {
+              "system": "DeepSeek十轮均值",
+              "COMET": 0.8462743439972401,
+              "BLEU": 46.52903088768951,
+              "chrF": 55.26335812341712
+            }
+          ],
+          "columns": [
+            "system",
+            "COMET",
+            "BLEU",
+            "chrF"
+          ],
+          "capturedAt": "2026-09-24T05:54:33.271776+00:00"
+        }
+      ]
+    },
+    {
+      "id": "g-recovery",
+      "title": "G组短测完成并进入正式训练",
+      "queries": [
+        {
+          "id": "g-smoke-audit",
+          "summary": "原短测在12组后进程退出，原因未明；新短测完成50组、200个候选，并从声明SFT起点另行启动正式GRPO。",
+          "source": {
+            "label": "G组恢复记录",
+            "files": [
+              {
+                "label": "strong-sft-grpo-recovery-20260924/interrupted-attempt-evidence.json"
+              },
+              {
+                "label": "strong-sft-grpo-recovery-20260924/smoke-recovery-independent-audit.json"
+              }
+            ],
+            "caveats": [
+              "短测仅验证执行正确性，不能代表GRPO的最终翻译质量。未设置定时检测。"
+            ]
+          },
+          "rows": [
+            {
+              "groups": 50,
+              "candidates": 200,
+              "updates": 49,
+              "zero_variance_groups": 1,
+              "reload_loss_difference": 0,
+              "max_logp_difference": 0.000125885009765625
+            }
+          ],
+          "columns": [
+            "groups",
+            "candidates",
+            "updates",
+            "zero_variance_groups",
+            "reload_loss_difference",
+            "max_logp_difference"
+          ],
+          "capturedAt": "2026-09-24T05:43:00+00:00"
+        },
+        {
+          "id": "g-formal-progress",
+          "source": {
+            "label": "G组正式训练的实际进程与日志",
+            "files": [
+              {
+                "label": "strong-sft-grpo-recovery-20260924/manual-observation-after-rank32-archive.json"
+              }
+            ],
+            "caveats": [
+              "这是本次手动检查时的进度，不是定时监控。G的最终200条质量评分尚未产生。"
+            ]
+          },
+          "rows": [
+            {
+              "completed_groups": 140,
+              "total_groups": 1003,
+              "optimizer_updates": 137
+            }
+          ],
+          "columns": [
+            "completed_groups",
+            "total_groups",
+            "optimizer_updates"
+          ],
+          "capturedAt": "2026-09-24T05:57:43+00:00"
+        }
+      ]
+    }
+  ]
+}

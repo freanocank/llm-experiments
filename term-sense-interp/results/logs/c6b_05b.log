@@ -1,0 +1,11 @@
+[exp224-05b] 原生 transformers 提取 | device=mps dtype=bfloat16 | 单元数=1568
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7815.04it/s]
+[exp224-05b] 加载完成 3s | n_layers=24 d_model=896
+Traceback (most recent call last):
+  File "/workspace/term-sense-interp/scripts/02_extract_hf.py", line 287, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/term-sense-interp/scripts/02_extract_hf.py", line 134, in main
+    rows, done_keys = load_done_keys(out_path)
+                                     ^^^^^^^^
+UnboundLocalError: cannot access local variable 'out_path' where it is not associated with a value

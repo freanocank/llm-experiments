@@ -1,0 +1,126 @@
+{
+  "created_utc": "2026-10-09T15:55:05.674225+00:00",
+  "status": "PREREGISTERED_FINAL_SINGLE_ROUND_BEFORE_GPU",
+  "scope": "FINAL_REAL_RELATION14_ONE_PASS_SFT_FROM_FROZEN_G750",
+  "hypothesis": "One pass of diverse unchanged relation examples may transfer beyond isolated mined failures; no promised improvement. Different data and much smaller exposure budget than prior53SFT, not a pure coverage causal comparison.",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "dropout": 0,
+  "learning_rate": 1e-06,
+  "gradient_clip": 1.0,
+  "batch_size": 2,
+  "gradient_accumulation": 2,
+  "seed": 42,
+  "steps": 7,
+  "passes": 1,
+  "checkpoints": [
+    7
+  ],
+  "max_metal_memory_GiB": 16,
+  "observed_stop_GiB": 32,
+  "loss": "mean of two per-example completion-token mean NLL; average unclipped gradients then clip once",
+  "package": "data/prepared/ek2-final-relation-sft-20261009",
+  "run": "runs/2026-10-09_final_relation_sft_01",
+  "generation_run": "runs/2026-10-09_final_relation_generation_01",
+  "result_key": "relation14_sft",
+  "regression_prompts": "runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+  "initial_loss_reference": "runs/2026-10-08_deployment_sft_01/outputs/valid_step_0000.json",
+  "chosen_tokens_total": 484,
+  "complete_tokens_total": 2414,
+  "max_complete_sequence": 282,
+  "training_order_sha256": "73cd05c181798b088134fd70519dd0fcfb77f4e7987a9552533d9f98546395c5",
+  "generated_arms": [
+    "sft"
+  ],
+  "arms": {
+    "sft": {
+      "run": "runs/2026-10-09_final_relation_sft_01",
+      "package": "data/prepared/ek2-final-relation-sft-20261009",
+      "pairs": 14
+    }
+  },
+  "evaluation": {
+    "dev_rows": 200,
+    "exposed_regression_rows": 300,
+    "dev_gate": "same frozen G750 gate: full COMET; COMET and BLEU >= G750; no cap/empty/large dynamic repetition; syntax flag count <= G750",
+    "regression_reselection": false,
+    "DeepSeek": "reuse ten caches; no API"
+  },
+  "technical_gate": {
+    "single_grad_probes": 2,
+    "accumulation_probes": 2,
+    "abs_gradient": 1e-05,
+    "relative_L2": 1e-05,
+    "loss": 0.0001,
+    "first_step_exact_replay": true,
+    "save_reload_reset": true,
+    "initial_full200_native_loss_exact": true
+  },
+  "final_round": true,
+  "automatic_followup": false,
+  "further_experiments_after_this": false,
+  "challenge_body_open": false,
+  "assistant_references_not_gold": true,
+  "selection": "fixed7 endpoint, not best step",
+  "frozen_data": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-final-relation-sft-20261009/canonical/train_sft.jsonl",
+      "sha256": "9f8e4db19744f57b4ac4a819d5bd47f1e434e02d66846456da5584cc9ebd194d",
+      "bytes": 35910
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-final-relation-sft-20261009/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "bytes": 483903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-final-relation-sft-20261009/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "bytes": 1222
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-final-relation-sft-20261009/tokens.json",
+      "sha256": "a906c10596579ac4fee8e251f17f3e00faa30a3b3fb1f9bc1b663f0388bc16cb",
+      "bytes": 31262
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-final-relation-sft-20261009/training/sft/train.jsonl",
+      "sha256": "35bed1908765395c279a5f37597686f22144b4c5c8aba325181302d955ad89de",
+      "bytes": 12122
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-final-relation-sft-20261009/training/sft/valid.jsonl",
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad",
+      "bytes": 173375
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-final-relation-sft-20261009/training-order.json",
+      "sha256": "73cd05c181798b088134fd70519dd0fcfb77f4e7987a9552533d9f98546395c5",
+      "bytes": 1093
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750/adapters.safetensors",
+      "sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+      "bytes": 129922531
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+      "bytes": 14482
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/relation-family-coverage-20261009/semantic-review.json",
+      "sha256": "83877e81971f21cf8188b26293f15e2c4fe65f18c243b4e45016b9372af8a34f",
+      "bytes": 142527
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/relation-family-coverage-20261009/plan.json",
+      "sha256": "032e7db2c624bb5e2a87ffec7d0704969c4ebec7d32e7d36216efb852aeac13a",
+      "bytes": 7931
+    }
+  ]
+}

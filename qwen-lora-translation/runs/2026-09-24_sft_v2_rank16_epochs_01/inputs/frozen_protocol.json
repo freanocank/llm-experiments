@@ -1,0 +1,102 @@
+{
+  "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "dataset": "data/prepared/ek2-expanded-sft-v2-lore-ui",
+  "dataset_manifest_sha256": "c176d0593a9fa032ffc68b5cd5fc3aa0570b7082c064eb69f11ceb585147a2c7",
+  "seed": 42,
+  "rank": 16,
+  "last_blocks": 32,
+  "learning_rate": 5e-06,
+  "lora_direct_scale": 20,
+  "dropout": 0,
+  "batch_size": 1,
+  "lr_schedule": "constant",
+  "gradient_clip_norm": 1.0,
+  "max_sequence_tokens": 1024,
+  "truncation": false,
+  "version": "2026-09-24-v2-rank16-1.0-1.25-1.5-epochs-v1",
+  "status": "FROZEN_BEFORE_START",
+  "parent_run": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01",
+  "parent_manifest_sha256": "f08a83b2ceb406ffa85911132afe607ae941cbb879242a15b909adac27cdc233",
+  "initial_adapter": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928",
+  "initial_step": 6928,
+  "train_count": 6928,
+  "first_epoch_supervised_tokens": 193092,
+  "additional_steps": 3464,
+  "validation_steps": [
+    8660,
+    10392
+  ],
+  "comparison_steps": [
+    6928,
+    8660,
+    10392
+  ],
+  "checkpoint_selection": "minimum reference-token-weighted validation loss among 6928/8660/10392; earliest tie; report all three regardless of selection",
+  "optimizer": "restore parent Adam moments and step; betas=.9/.999 eps=1e-8 bias correction true",
+  "sample_order": "numpy.default_rng(42); consume first permutation and verify exact parent order; use first 3464 IDs of second permutation",
+  "order_file": "reports/sft-v2-next-stage-queue-20260924/rank16-epoch-orders.json",
+  "runtime_helpers": [
+    "run_expanded_sft_depth32_v2.py",
+    "run_valid_comparison.py",
+    "corpus_rules.py"
+  ],
+  "technical_probe": "one reversible first update; restore parent, repeat, require exact adapter and Adam tensor equality; count only formal update",
+  "recovery_every_new_steps": 500,
+  "unique_training_variable": "additional exposure to the same frozen training pairs along one continuous optimizer trajectory",
+  "hypothesis": "The rank16 endpoint still had declining validation loss; bounded extra exposure may improve full-200 COMET and BLEU, or reveal overfitting.",
+  "reference_report": "reports/sft-v2-rank16-resumed-20260924",
+  "new_supervised_tokens": 96841,
+  "test_challenge": "NOT_USED",
+  "no_new_api_calls": true,
+  "frozen_sources": [
+    {
+      "path": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/run-manifest.json",
+      "sha256": "f08a83b2ceb406ffa85911132afe607ae941cbb879242a15b909adac27cdc233"
+    },
+    {
+      "path": "runs/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/outputs/result.json",
+      "sha256": "14ee3fa4b0ed1f4b92e2beb3696eac304b821da0668459deea549cff41c5ba96"
+    },
+    {
+      "path": "reports/sft-v2-rank16-resumed-20260924/analysis-manifest.json",
+      "sha256": "df496baf2a197eb2128419909f76e168dd287d7df5b73c08523aca6655512a07"
+    },
+    {
+      "path": "reports/sft-v2-next-stage-queue-20260924/rank16-epoch-orders.json",
+      "sha256": "125c0cc9a8566ed48eb037febf5dc1357ad664a357c498b0881d164b498e9e63"
+    },
+    {
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapters.safetensors",
+      "sha256": "4c70830084ad5615bcc683334b4072daff1f5630d75640f5b01624edb9a6dd19"
+    },
+    {
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/optimizer.safetensors",
+      "sha256": "8ff9092981ef936829c70f1fca974791cd683025cef3218e81d611eebecf997b"
+    },
+    {
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505"
+    },
+    {
+      "path": "scripts/run_expanded_sft_depth32_v2.py",
+      "sha256": "c078192fdc70af6949161c424c2cf9de8e4bd4fbc5273b79f759fe26bc8904a1"
+    },
+    {
+      "path": "scripts/run_valid_comparison.py",
+      "sha256": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822"
+    },
+    {
+      "path": "scripts/corpus_rules.py",
+      "sha256": "2171fe84c67f5c2c7d233b71c332151d4bfef402e7d857e88d67b86f8a666a3b"
+    },
+    {
+      "path": "scripts/run_ek2_sft.py",
+      "sha256": "f4113dff143b1393df63b0eaffed8ebb79809da23741d9283092c916527f0d3c"
+    },
+    {
+      "path": "scripts/sft_support.py",
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    }
+  ]
+}

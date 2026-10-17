@@ -1,0 +1,77 @@
+{
+  "created_utc": "2026-09-27T09:44:26.455233+00:00",
+  "status": "CANDIDATE_HASHES_VERIFIED_TEST_NOT_STARTED",
+  "execution_protocol_status": "PROPOSED_NEEDS_FINAL_SCORER_CAPACITY_AND_API_SCOPE_FREEZE",
+  "candidates": [
+    {
+      "system": "SFT_S",
+      "selected_step": 6928,
+      "adapter": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapters.safetensors",
+      "sha256": "4c70830084ad5615bcc683334b4072daff1f5630d75640f5b01624edb9a6dd19"
+    },
+    {
+      "system": "G_seed42",
+      "seed": 42,
+      "selected_step": 750,
+      "selection": "lowest validation MetricX among original four checkpoints; unchanged",
+      "adapter": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750/adapters.safetensors",
+      "sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+      "report_manifest_sha256": "7bc85175e6cc506e4bb333cb5eb60f65516f58afd1d5b7e2c01eeba87a9d2247"
+    },
+    {
+      "system": "G_seed43",
+      "seed": 43,
+      "selected_step": 750,
+      "selection": "lowest validation MetricX among original four checkpoints; unchanged",
+      "adapter": "adapters/2026-09-27_metricx_half_lr_seed43_train_01/step-0750/adapters.safetensors",
+      "sha256": "6874c495e7d00197d5b459c9beacf4ced03befd5f8113b85fc1e31b3a81b628a",
+      "report_manifest_sha256": "2292988bd532daa6f89171f2711f89cbf57e173ea2faaec541056ac7c9185aa9"
+    },
+    {
+      "system": "G_seed44",
+      "seed": 44,
+      "selected_step": 500,
+      "selection": "lowest validation MetricX among original four checkpoints; unchanged",
+      "adapter": "adapters/2026-09-27_metricx_half_lr_seed44_train_01/step-0500/adapters.safetensors",
+      "sha256": "9681ee56b379ac2f8073186e86bd52cfe85f36fd1db75a51bba9031c52116426",
+      "report_manifest_sha256": "db06ba1276af64b71becf92559a7221f2765616c91fd823f793c4384093069ac"
+    }
+  ],
+  "test_population": 300,
+  "challenge_population": 100,
+  "proposed_DeepSeek_test_repeats": 10,
+  "new_API_calls_this_turn": 0,
+  "new_training_runs_this_turn": 0,
+  "holdout_files": [
+    {
+      "path": "data/prepared/ek2-real-v0.1/evaluation/challenge.inputs.jsonl",
+      "sha256": "a5db5c945edd9c8006e97f3c14fc9df417ff98b38ba0aedad5decd2b767c39fc",
+      "access": "BINARY_HASH_ONLY_NO_TEXT_INSPECTION"
+    },
+    {
+      "path": "data/prepared/ek2-real-v0.1/evaluation/challenge.references.jsonl",
+      "sha256": "1a3e302200f4dfe77d3f9baaaf47eb95e9cbaa046431893ae0f034a6111c3567",
+      "access": "BINARY_HASH_ONLY_NO_TEXT_INSPECTION"
+    },
+    {
+      "path": "data/prepared/ek2-real-v0.1/evaluation/test.inputs.jsonl",
+      "sha256": "82dd49bfd53ffc7f13440d8e70696c201c81e5fdd1b87a79c9da4fd17edd9d5a",
+      "access": "BINARY_HASH_ONLY_NO_TEXT_INSPECTION"
+    },
+    {
+      "path": "data/prepared/ek2-real-v0.1/evaluation/test.references.jsonl",
+      "sha256": "d0de04ec3f4e8c782469ff8ab3814bf73f17b79f53d6cebb7ab32ba75f4a8fb8",
+      "access": "BINARY_HASH_ONLY_NO_TEXT_INSPECTION"
+    },
+    {
+      "path": "data/prepared/ek2-real-v0.1/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "access": "BINARY_HASH_ONLY_NO_TEXT_INSPECTION"
+    }
+  ],
+  "no_best_seed_reselection_after_test": true,
+  "interpretation": "All three conditional GRPO runs reported; seed44 not substituted for the method mean",
+  "test_text_accessed": false,
+  "challenge_text_accessed": false,
+  "next_document": "docs/18-三种子结果与独立确认方案-20260927.md"
+}

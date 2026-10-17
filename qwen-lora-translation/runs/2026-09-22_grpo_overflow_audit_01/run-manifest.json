@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "run_id": "2026-09-22_grpo_overflow_audit_01",
+  "created_utc": "2026-09-22T11:50:53.522184+00:00",
+  "status": "complete",
+  "validation_status": "COMET_BOUNDARY_AND_CLEANUP_CHECKS_PASS",
+  "question": "COMET output overflow: explicit unscorable penalty, preserved scoreable rewards, no truncation, and failed-worker cleanup",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies_file": null
+  },
+  "model": {
+    "id": null,
+    "revision": null,
+    "tokenizer_id": null,
+    "tokenizer_revision": null,
+    "dtype": null,
+    "device": null
+  },
+  "generation": {
+    "do_sample": null,
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": null,
+    "eos_token_ids": null,
+    "other_stop_rules": null,
+    "postprocessing": null
+  },
+  "command": null,
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_overflow_audit_01/inputs/check_grpo_overflow.py",
+      "bytes": 4018,
+      "sha256": "75f7541da42736586a7bf494c8e3eafe1921ddf4173f370205fb1cff67de6e3c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_overflow_audit_01/inputs/grpo_client.py",
+      "bytes": 1988,
+      "sha256": "c662e30d7a76b30c308cdbb0bb4a18406e3d1f663a603aae46db94a92b100324"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_overflow_audit_01/inputs/grpo_reward_worker.py",
+      "bytes": 5903,
+      "sha256": "2c0806c10ec94b039423c6abd8050c30e5fac32b719bcd9f7e792d04cbb87b58"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_overflow_audit_01/inputs/grpo_rewards.py",
+      "bytes": 3071,
+      "sha256": "9d53556b9c473eefe12cc8d7339a0648e8bd8b88b58daa5efbee7c6468fa9f22"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_overflow_audit_01/inputs/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_overflow_audit_01/inputs/source_group.local.json",
+      "bytes": 5662,
+      "sha256": "f8a3f9903d3db62832e2eebfc07dc0f90e6cf37937cbcafb43cab82d277c8e7a"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_overflow_audit_01/outputs/result.json",
+      "bytes": 4743,
+      "sha256": "ed9f59f77ed5dd58d84bf38376c104da931df5b49a633dcd0692ebb4aacdd9fb"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_overflow_audit_01/logs/events.jsonl",
+      "bytes": 140,
+      "sha256": "50c87ae454588df4f6b4f1bb814e5da3da217ec25c8194c24e2dbe1bc0a166ef"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_overflow_audit_01/logs/reward_worker.log",
+      "bytes": 916,
+      "sha256": "526c3148da434fb58d382f72deb45a58ae2ec5ab2018f2028b3742cf6bdfa454"
+    }
+  ],
+  "notes": [
+    "null 表示尚未记录；不要用框架默认值补填。创建模板不表示已经运行。文件清单项使用仓库相对 path、bytes、sha256。"
+  ],
+  "started_utc": "2026-09-22T11:50:53+00:00",
+  "finished_utc": "2026-09-22T11:51:03+00:00"
+}

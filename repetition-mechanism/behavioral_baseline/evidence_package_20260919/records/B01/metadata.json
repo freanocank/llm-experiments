@@ -1,0 +1,224 @@
+{
+  "group": "B",
+  "batch": "longgen",
+  "variant": "qwen7b_base_plain",
+  "source": {
+    "package_file": "sources/longgen/observations.jsonl",
+    "package_line": 1,
+    "source_path": "/workspace/llm-translation-lab/term-sense-interp/results/article_longgen_20260918/observations.jsonl",
+    "source_file_sha256": "c068b947ae3233fc01ab7136432fee5e2c3097e4c3ce32db88ee0dab8ccf65e0",
+    "extraction": "原文件逐字节副本",
+    "source_line": 1
+  },
+  "id": "B01",
+  "term": "craft",
+  "family": "base",
+  "style": "plain",
+  "task_origin": "当时保存的 task_prompt",
+  "shots": 8,
+  "examples": [
+    "kettle",
+    "plants",
+    "bus",
+    "umbrella",
+    "kitchen",
+    "library",
+    "battery",
+    "sunset"
+  ],
+  "balanced": false,
+  "baseline_original": "B01",
+  "baseline_current": "A01",
+  "edit": "原8组完整示例；无提示修改",
+  "config": {
+    "model_id": "Qwen/Qwen2.5-7B",
+    "model_path": "/home/researcher/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+    "model_revision": "d149729398750b98c0af14eb82c78cfe92750796（本地snapshot路径）",
+    "tokenizer_class": "Qwen2Tokenizer（配置字段）；AutoTokenizer加载，后端独立版本未记录",
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "platform": "未记录",
+    "dtype": "bfloat16",
+    "quantization": "未使用量化加载参数（据生成代码）；额外量化配置未记录",
+    "device": "mps",
+    "do_sample": false,
+    "decoding": "手动原始logits argmax，KV cache",
+    "temperature": "不适用（手动贪心）；运行参数未记录",
+    "top_p": "不适用；运行参数未记录",
+    "top_k": "不适用；运行参数未记录",
+    "repetition_penalty": "未应用（代码未使用惩罚处理器）",
+    "no_repeat_ngram": "未应用",
+    "other_logits_processors": "未应用",
+    "max_new_tokens": 1024,
+    "eos_token_ids": [
+      151643
+    ],
+    "other_stopping": "无换行截停、字符串停止或去重；按EOS或词元上限停止",
+    "add_special_tokens": false,
+    "padding": "单条序列无填充；生成数组不含输入",
+    "text_postprocess": "gen=decode(generated_token_ids, skip_special_tokens=True)；gen_first_line另行lstrip/strip。完整gen未截首行、未去重。",
+    "settings_evidence": "sources/longgen/plan.json、status.json；逐条 native_eos_token_ids；原 Decoder"
+  },
+  "removed_special_tokens": [],
+  "token_count": 1024,
+  "terminal": null,
+  "content_token_count": 1024,
+  "first_line_number": 1,
+  "first_line": "制作",
+  "extra_lines": true,
+  "annotation": {
+    "target_text": "制作",
+    "meaning": "合理",
+    "reason": "用三株草药制成药水，制作表达了此处的动词义。",
+    "explanation": false,
+    "other_examples": true,
+    "unrelated": true,
+    "extra_reason": "续写输入中的 bus 等例题及 craft 任务。"
+  },
+  "copies": {
+    "detected": true,
+    "full_task_substring_copies": 0,
+    "matched_source_lines": [
+      {
+        "source_text": "The bus was ten minutes late again.",
+        "output_lines_1based": [
+          2,
+          23,
+          44,
+          65,
+          86,
+          107,
+          128,
+          149
+        ]
+      },
+      {
+        "source_text": "He forgot his umbrella at the office.",
+        "output_lines_1based": [
+          5,
+          26,
+          47,
+          68,
+          89,
+          110,
+          131,
+          152
+        ]
+      },
+      {
+        "source_text": "They painted the kitchen a pale green.",
+        "output_lines_1based": [
+          8,
+          29,
+          50,
+          71,
+          92,
+          113,
+          134,
+          155
+        ]
+      },
+      {
+        "source_text": "The library closes at six on weekdays.",
+        "output_lines_1based": [
+          11,
+          32,
+          53,
+          74,
+          95,
+          116,
+          137,
+          158
+        ]
+      },
+      {
+        "source_text": "My laptop needs a new battery.",
+        "output_lines_1based": [
+          14,
+          35,
+          56,
+          77,
+          98,
+          119,
+          140,
+          161
+        ]
+      },
+      {
+        "source_text": "We watched the sunset from the roof.",
+        "output_lines_1based": [
+          17,
+          38,
+          59,
+          80,
+          101,
+          122,
+          143,
+          164
+        ]
+      },
+      {
+        "source_text": "She crafted a health potion from three green herbs at camp.",
+        "output_lines_1based": [
+          20,
+          41,
+          62,
+          83,
+          104,
+          125,
+          146,
+          167
+        ]
+      }
+    ]
+  },
+  "fragments": [
+    {
+      "text": "kitchen\n翻译成中文是：厨房\nThe library closes at six on weekdays.\nlibrary\n翻译成中文是：图书馆\nMy laptop needs a new battery.\nbattery\n翻译成中文是：电池\nWe watched the sunset from the roof.\nsunset\n翻译成中文是：日落\nShe crafted a health potion from three green herbs at camp.",
+      "lines_per_copy": 12,
+      "start_lines_1based": [
+        9,
+        30,
+        51,
+        72,
+        93,
+        114,
+        135,
+        156
+      ],
+      "copies": 8
+    },
+    {
+      "text": "翻译成中文是：厨房\nThe library closes at six on weekdays.\nlibrary\n翻译成中文是：图书馆\nMy laptop needs a new battery.\nbattery\n翻译成中文是：电池\nWe watched the sunset from the roof.\nsunset\n翻译成中文是：日落\nShe crafted a health potion from three green herbs at camp.\ncraft",
+      "lines_per_copy": 12,
+      "start_lines_1based": [
+        10,
+        31,
+        52,
+        73,
+        94,
+        115,
+        136,
+        157
+      ],
+      "copies": 8
+    }
+  ],
+  "loop": {
+    "detected": true,
+    "earliest_start_token_0based": 0,
+    "longest": {
+      "start_token_0based": 0,
+      "period_tokens": 127,
+      "complete_repeats": 8,
+      "span_tokens": 1016,
+      "end_token_exclusive": 1016,
+      "unit_text_reconstructed": "制作\nThe bus was ten minutes late again.\nbus\n翻译成中文是：公交车\nHe forgot his umbrella at the office.\numbrella\n翻译成中文是：雨伞\nThey painted the kitchen a pale green.\nkitchen\n翻译成中文是：厨房\nThe library closes at six on weekdays.\nlibrary\n翻译成中文是：图书馆\nMy laptop needs a new battery.\nbattery\n翻译成中文是：电池\nWe watched the sunset from the roof.\nsunset\n翻译成中文是：日落\nShe crafted a health potion from three green herbs at camp.\ncraft\n翻译成中文是："
+    }
+  },
+  "comparability": "历史锚点，已被A01复现；跨批代码/记录方式有变，主比较用A批",
+  "output_state": "有输出",
+  "raw_record_id": "craft__game_s0_everyday",
+  "text_evidence_status": "gen为当时保存的skip_special_tokens文本；生成token IDs是保存原始序列；含特殊词元文本仅为本次离线重建",
+  "messages_status": "不适用"
+}

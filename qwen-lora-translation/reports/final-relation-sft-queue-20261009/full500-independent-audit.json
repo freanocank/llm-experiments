@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "certified_scope": "Training accounting, all500 full outputs and score links, dev200 COMET, full500 BLEU/chrF. Regression native COMET is UNAVAILABLE, not repaired or certified complete.",
+  "utc": "2026-10-09T16:19:18+00:00",
+  "training": {
+    "status": "PASS",
+    "steps": 7,
+    "examples": 14,
+    "supervised_tokens": 484,
+    "technical_gates": "ALL_PASS",
+    "initializer_full200_native_loss_exact": true,
+    "final_full200_reload_exact": true,
+    "run": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-09_final_relation_sft_01/run-manifest.json",
+      "sha256": "b42360543a880aad382140003f473aeda6ddae156748a040369a0557e624edad",
+      "bytes": 6787
+    }
+  },
+  "splits": [
+    {
+      "split": "dev200",
+      "rows": 200,
+      "metrics": {
+        "COMET": 0.8474008223414421,
+        "BLEU": 46.53075351049912,
+        "chrF": 55.84648415281445
+      },
+      "all_original_tokens_and_score_links": true,
+      "all_historical_texts_scores_and_nulls_unchanged": true,
+      "caps": 0,
+      "empty": 0,
+      "overflow": [],
+      "retained_capped_outputs": []
+    },
+    {
+      "split": "regression300",
+      "rows": 300,
+      "metrics": {
+        "COMET": null,
+        "BLEU": 46.715979883760745,
+        "chrF": 57.475988139978575
+      },
+      "all_original_tokens_and_score_links": true,
+      "all_historical_texts_scores_and_nulls_unchanged": true,
+      "caps": 1,
+      "empty": 0,
+      "overflow": [
+        {
+          "segment_id": "EK2-ce8d2e9e7d999e4b7d7c",
+          "lengths": {
+            "src": 143,
+            "ref": 107,
+            "mt": 881
+          }
+        }
+      ],
+      "retained_capped_outputs": [
+        {
+          "segment_id": "EK2-ce8d2e9e7d999e4b7d7c",
+          "raw_output_tokens": 512,
+          "stop_reason": "max_tokens",
+          "identical_to_G750": true,
+          "full_output_sha256": "0fdf0b53c270e3fdadcbe037a14a81190be472daf718c2cc1f8d48dee2737a4b"
+        }
+      ]
+    }
+  ],
+  "total": 500,
+  "challenge_body_opened": false,
+  "new_API_calls": 0,
+  "new_training_in_recovery": 0,
+  "independent_confirmation": false,
+  "final_round": true
+}

@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "arm": "expanded_depth32_lore_ui_rank16",
+  "rank": 16,
+  "learning_rate": 5e-06,
+  "steps": 6928,
+  "initialization": "fresh_base",
+  "dataset": "data/prepared/ek2-expanded-sft-v2-lore-ui",
+  "supervised_tokens_seen": 193092,
+  "changed_adapter_tensors": 496,
+  "trainable_parameters": 32464896,
+  "training_token_weighted_loss": 1.1733261418117782,
+  "baseline_valid_loss": 1.6181399018404363,
+  "endpoint_valid_loss": 1.219385681971712,
+  "selected_step": 6928,
+  "selected_valid_loss": 1.219385681971712,
+  "selection": "minimum reference-token-weighted validation loss over predeclared checkpoints; earliest tie",
+  "selected_adapter": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928",
+  "checkpoints": [
+    {
+      "step": 1000,
+      "loss": 1.3026258497524157,
+      "path": "adapters/2026-09-23_sft_expanded_depth32_lore_ui_rank16_01/step-1000",
+      "sha256": "31f7d176c7a65813733a07a83a0c57024370d65fe6ac168e2e81589880fd01a6",
+      "optimizer_sha256": "bdfb862a82651e03a51aced5f370bf8b9be11766199a2a44c5aeb8fde336f62f"
+    },
+    {
+      "step": 2000,
+      "loss": 1.2729227138856183,
+      "path": "adapters/2026-09-23_sft_expanded_depth32_lore_ui_rank16_01/step-2000",
+      "sha256": "1f6bd65caa22c96cd84b26f8b46435219651e718e7a560d324a8abf3fa10a144",
+      "optimizer_sha256": "51884945ccba506fad4fb6530ea8d35521278518ce095da1dae23237d4f32831"
+    },
+    {
+      "step": 3000,
+      "loss": 1.256970754346819,
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-3000",
+      "sha256": "9b85d1b125f70d9dec065fbf1c6cadf6f82b75521f2d0d6da979a0bb2541e493",
+      "optimizer_sha256": "99bf632097eb919713847d18d629f7dab69544545eaddb05ed5f7c9f1d32a672"
+    },
+    {
+      "step": 4000,
+      "loss": 1.2368220157402368,
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-4000",
+      "sha256": "3ea992250a1b39d6a34a5b8d943c9081bf98efd782f35baa0462c6a0766874e6",
+      "optimizer_sha256": "6ba88a53ef6d83f346affe38a24fa8c3707bd891ccfdd257a6efaf89981651ba"
+    },
+    {
+      "step": 5000,
+      "loss": 1.2357366478496379,
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-5000",
+      "sha256": "d46d1a2e1c41bea7e6795db463f9972df2a6fc2b0cd764247bd266698167fae6",
+      "optimizer_sha256": "b0b3fa417dee73cc99110f6e719a6d480b9e6d0c93b250105b300d2e39ff9912"
+    },
+    {
+      "step": 6000,
+      "loss": 1.220951183163651,
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6000",
+      "sha256": "e933c8fd38ebabbbe2510238318fee44328334ddd2770c79dcacff026b72a2cc",
+      "optimizer_sha256": "2f740fd51cc1f167c1796623901fd3cc585ef1e061b54130ee7d5e7b4c790595"
+    },
+    {
+      "step": 6928,
+      "loss": 1.219385681971712,
+      "path": "adapters/2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928",
+      "sha256": "4c70830084ad5615bcc683334b4072daff1f5630d75640f5b01624edb9a6dd19",
+      "optimizer_sha256": "8ff9092981ef936829c70f1fca974791cd683025cef3218e81d611eebecf997b"
+    }
+  ],
+  "training_update_seconds": 5974.119333085837,
+  "training_validation_wall_seconds": 4111.8414227500325,
+  "peak_training_metal_gb": 19.455533556,
+  "process_max_rss_bytes": 4223893504,
+  "reload_loss_difference": 0.0,
+  "reload_greedy_equal": true,
+  "base_weight_unchanged": true,
+  "original_base_probe_tokens": [
+    96181,
+    96347,
+    3709,
+    58,
+    23141,
+    10136,
+    2162,
+    45658,
+    402,
+    1034,
+    452,
+    467,
+    8547,
+    27045,
+    60,
+    3709,
+    96220,
+    97872,
+    96606,
+    117671,
+    135400,
+    6115
+  ],
+  "translations": 200,
+  "caps": 0,
+  "empty": 0,
+  "format_risk_records": 6,
+  "COMET_BLEU": "PENDING_SEPARATE_SCORING",
+  "test_generation": "NOT_RUN",
+  "resume_parent_run": "runs/2026-09-23_sft_expanded_depth32_lore_ui_rank16_01",
+  "resume_checkpoint_step": 2000,
+  "resume_overlap_audited_updates": 321,
+  "timing_scope": "Update seconds include inherited committed steps1-2000 and new2001-6928; wall seconds cover this resumed attempt only; no isolated energy claim"
+}

@@ -1,0 +1,296 @@
+{
+  "status": "COMPUTED_PENDING_INDEPENDENT_AUDIT",
+  "utc": "2026-10-12T06:42:04.454468+00:00",
+  "population": "Originally sealed deliberately difficult challenge100",
+  "records": 100,
+  "groups": 40,
+  "systems": [
+    "base",
+    "sft",
+    "seed44",
+    "DS_01",
+    "DS_02",
+    "DS_03",
+    "DS_04",
+    "DS_05",
+    "DS_06",
+    "DS_07",
+    "DS_08",
+    "DS_09",
+    "DS_10"
+  ],
+  "metrics": {
+    "COMET": {
+      "base": 0.8274898642301559,
+      "sft": 0.8559762585163116,
+      "seed44": 0.8648717707395553,
+      "DS_01": 0.8469355067610741,
+      "DS_02": 0.8473380678892135,
+      "DS_03": 0.8484988117218017,
+      "DS_04": 0.8476321136951447,
+      "DS_05": 0.8475256913900375,
+      "DS_06": 0.8496622580289841,
+      "DS_07": 0.845414223074913,
+      "DS_08": 0.8486570233106613,
+      "DS_09": 0.8501504004001618,
+      "DS_10": 0.8483319461345673
+    },
+    "BLEU": {
+      "base": 47.40075464437893,
+      "sft": 57.34940086261621,
+      "seed44": 58.048699516817265,
+      "DS_01": 55.264366468848976,
+      "DS_02": 55.10644797722344,
+      "DS_03": 54.628388360900765,
+      "DS_04": 55.35972937851367,
+      "DS_05": 54.86924509547027,
+      "DS_06": 55.14234682779473,
+      "DS_07": 54.32022512338123,
+      "DS_08": 54.31707049231232,
+      "DS_09": 54.7953507280747,
+      "DS_10": 54.7889987673024
+    },
+    "chrF": {
+      "base": 63.648320085929,
+      "sft": 71.20915004838291,
+      "seed44": 72.53750875278496,
+      "DS_01": 69.41616042453279,
+      "DS_02": 69.86927582823934,
+      "DS_03": 69.4494266875543,
+      "DS_04": 69.88721504540185,
+      "DS_05": 70.34837362458349,
+      "DS_06": 70.25641061601033,
+      "DS_07": 69.28882396653776,
+      "DS_08": 69.42932427862756,
+      "DS_09": 70.18966910037352,
+      "DS_10": 69.66275608217165
+    }
+  },
+  "DeepSeek_ten_repeat_spread": {
+    "COMET": {
+      "mean": 0.848014604240656,
+      "sample_std": 0.0013660048426140875,
+      "min": 0.845414223074913,
+      "max": 0.8501504004001618,
+      "complete_repeats": 10
+    },
+    "BLEU": {
+      "mean": 54.85921692198225,
+      "sample_std": 0.3655697823214302,
+      "min": 54.31707049231232,
+      "max": 55.35972937851367,
+      "complete_repeats": 10
+    },
+    "chrF": {
+      "mean": 69.77974356540327,
+      "sample_std": 0.3882926232029825,
+      "min": 69.28882396653776,
+      "max": 70.34837362458349,
+      "complete_repeats": 10
+    }
+  },
+  "seed44_minus_comparators": {
+    "COMET": {
+      "base": {
+        "delta": 0.03738190650939943,
+        "ci95": [
+          0.024705639782344326,
+          0.05021678545914195
+        ]
+      },
+      "sft": {
+        "delta": 0.008895512223243696,
+        "ci95": [
+          0.003549978790842698,
+          0.016316195577383032
+        ]
+      },
+      "DeepSeek_mean": {
+        "delta": 0.016857166498899345,
+        "ci95": [
+          0.007340620779275636,
+          0.02968582699469236
+        ]
+      }
+    },
+    "BLEU": {
+      "base": {
+        "delta": 10.647944872438337,
+        "ci95": [
+          7.924498173688256,
+          13.132450520303697
+        ]
+      },
+      "sft": {
+        "delta": 0.6992986542010584,
+        "ci95": [
+          -0.14140464941826225,
+          1.606543928307961
+        ]
+      },
+      "DeepSeek_mean": {
+        "delta": 3.189482594835013,
+        "ci95": [
+          1.2776594032807973,
+          4.791429457970755
+        ]
+      }
+    },
+    "chrF": {
+      "base": {
+        "delta": 8.889188666855958,
+        "ci95": [
+          5.800294202104851,
+          12.251757198328633
+        ]
+      },
+      "sft": {
+        "delta": 1.3283587044020493,
+        "ci95": [
+          0.15636926032226803,
+          2.818259921910717
+        ]
+      },
+      "DeepSeek_mean": {
+        "delta": 2.7577651873816933,
+        "ci95": [
+          1.4445579843634158,
+          4.198461944616724
+        ]
+      }
+    }
+  },
+  "diagnostics": {
+    "base": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 48,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "sft": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 12,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "seed44": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 5,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "DS_01": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 24,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "DS_02": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 29,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "DS_03": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 29,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "DS_04": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 25,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "DS_05": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 26,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "DS_06": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 24,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "DS_07": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 32,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "DS_08": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 28,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "DS_09": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 27,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    },
+    "DS_10": {
+      "records": 100,
+      "caps": 0,
+      "empty": 0,
+      "format_review_candidates": 28,
+      "label": "Rule flags are review candidates, not confirmed errors or human pass rates"
+    }
+  },
+  "signatures": {
+    "BLEU": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0",
+    "chrF": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+  },
+  "inference_updates": 0,
+  "checkpoint_reselection": false,
+  "training_stays_stopped": true,
+  "challenge_exposed_after_this_evaluation": true,
+  "human_review": "NOT_RUN",
+  "limitations": [
+    "100 unique sources in40 leakage groups, not1300 independent sources",
+    "Deliberately difficult set; not a random production sample",
+    "Project references retained, not certified human gold",
+    "Bootstrap is descriptive and conditional on this fixed chosen checkpoint",
+    "Cannot establish stable superiority across training seeds or all game text",
+    "Unused early draft contains3 overlaps; actual selected-model training ancestry and all other prepared canonical training sets have zero overlaps"
+  ],
+  "api_run": {
+    "status": "PASS",
+    "utc": "2026-10-12T06:24:58.899677+00:00",
+    "successful_requests": 1000,
+    "total_attempts": 1000,
+    "conservative_reserved_usd": 0.9661710000000007,
+    "hard_cap_usd": 5.0,
+    "successful_usage": {
+      "prompt_tokens": 204020,
+      "completion_tokens": 111973,
+      "prompt_cache_hit_tokens": 27486,
+      "prompt_cache_miss_tokens": 176534
+    },
+    "successful_usage_peak_estimate_usd": 0.19557360000000001,
+    "invoice_verified": false,
+    "returned_models": [
+      "deepseek-flash"
+    ],
+    "fingerprints": [
+      "aeb56401ca74e127821c4f9126dcb669"
+    ],
+    "failed_attempt_reservations_not_refunded": true
+  }
+}

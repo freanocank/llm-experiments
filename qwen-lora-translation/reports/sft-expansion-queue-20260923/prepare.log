@@ -1,0 +1,156 @@
+{
+  "created_utc": "2026-09-22T16:32:13+00:00",
+  "status": "REAL_RESERVE_QE_SCREENED_NOT_HUMAN_CERTIFIED",
+  "old_train_retained": 1006,
+  "new_reserve_selected": 5457,
+  "train_total": 6463,
+  "threshold": 5.131432294845581,
+  "threshold_rule": "min(8, reserve MetricX QE 75th percentile)",
+  "group_cap": 100,
+  "reserve_rows_scored": 9255,
+  "exclusion_reasons_nonexclusive": {
+    "qe_suspected_error_tail": 2314,
+    "group_cap_100": 1476,
+    "repeated_passage_review": 8,
+    "agent_spotcheck_trip_mistranslation_suspected": 1
+  },
+  "old_train_profile": {
+    "rows": 1006,
+    "groups": 15,
+    "text_types": {
+      "event_narrative": 229,
+      "lore_description": 148,
+      "mechanics_tooltip": 85,
+      "ui_misc": 161,
+      "event_other": 159,
+      "event_choice": 178,
+      "event_title": 35,
+      "decision_description": 7,
+      "decision_ui": 4
+    },
+    "strata": {
+      "narrative_dialogue": 601,
+      "lore_culture_religion": 148,
+      "mechanics_decisions_ui": 257
+    },
+    "complexity": {
+      "medium": 428,
+      "low": 469,
+      "high": 109
+    },
+    "complete_tokens": {
+      "min": 101,
+      "p50": 152,
+      "p90": 308,
+      "p95": 350,
+      "p99": 447,
+      "max": 504
+    },
+    "supervised_tokens": {
+      "min": 4,
+      "p50": 24,
+      "p90": 96,
+      "p95": 118,
+      "p99": 161,
+      "max": 210
+    }
+  },
+  "new_profile": {
+    "rows": 5457,
+    "groups": 982,
+    "text_types": {
+      "ui_misc": 595,
+      "event_other": 529,
+      "mechanics_tooltip": 637,
+      "event_title": 88,
+      "item_description": 567,
+      "event_narrative": 717,
+      "lore_description": 268,
+      "event_choice": 1570,
+      "flavor_text": 97,
+      "decision_description": 192,
+      "decision_ui": 197
+    },
+    "strata": {
+      "mechanics_decisions_ui": 2188,
+      "narrative_dialogue": 3001,
+      "lore_culture_religion": 268
+    },
+    "complexity": {
+      "low": 3272,
+      "medium": 1972,
+      "high": 213
+    },
+    "complete_tokens": {
+      "min": 97,
+      "p50": 133,
+      "p90": 228,
+      "p95": 282,
+      "p99": 368,
+      "max": 662
+    },
+    "supervised_tokens": {
+      "min": 4,
+      "p50": 15,
+      "p90": 61,
+      "p95": 83,
+      "p99": 125,
+      "max": 261
+    }
+  },
+  "combined_profile": {
+    "rows": 6463,
+    "groups": 997,
+    "text_types": {
+      "event_narrative": 946,
+      "lore_description": 416,
+      "mechanics_tooltip": 722,
+      "ui_misc": 756,
+      "event_other": 688,
+      "event_choice": 1748,
+      "event_title": 123,
+      "decision_description": 199,
+      "decision_ui": 201,
+      "item_description": 567,
+      "flavor_text": 97
+    },
+    "strata": {
+      "narrative_dialogue": 3602,
+      "lore_culture_religion": 416,
+      "mechanics_decisions_ui": 2445
+    },
+    "complexity": {
+      "medium": 2400,
+      "low": 3741,
+      "high": 322
+    },
+    "complete_tokens": {
+      "min": 97,
+      "p50": 134,
+      "p90": 246,
+      "p95": 299,
+      "p99": 391,
+      "max": 662
+    },
+    "supervised_tokens": {
+      "min": 4,
+      "p50": 16,
+      "p90": 68,
+      "p95": 91,
+      "p99": 134,
+      "max": 261
+    }
+  },
+  "forbidden_group_overlap": 0,
+  "original_references_retained": true,
+  "heldout_text_used_for_selection": false,
+  "qe_manifest_sha256": "ac1a46aa3d1a489984abf0c30a88eec6d3fb57a376344b820987e69d9fd0bcf2",
+  "original_manifest_sha256": "398a91b7372d9c0b505b8e2dd88b4df87e31463c73c913361202e8d0cd20999b",
+  "limitations": [
+    "QE is a noisy triage model, not human quality certification",
+    "QE repetition diagnostic succeeded on only 3 of 8 cases; separate repeated-passage screening added",
+    "Automatic roles and historical source-version equality remain uncertain",
+    "Per-group cap and QE filtering change the training distribution; report strata and all failed experiments"
+  ]
+}
+

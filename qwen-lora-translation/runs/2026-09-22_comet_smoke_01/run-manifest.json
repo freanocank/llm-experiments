@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "run_id": "2026-09-22_comet_smoke_01",
+  "created_utc": "2026-09-22T05:09:53.314856+00:00",
+  "status": "failed",
+  "validation_status": "IMPORT_FAILED_BEFORE_RECORDER",
+  "question": "Verify offline pinned COMET, strict parameter loading, CPU public-API parity and optional MPS numerical parity on three validation records.",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies_file": null
+  },
+  "model": {
+    "id": null,
+    "revision": null,
+    "tokenizer_id": null,
+    "tokenizer_revision": null,
+    "dtype": null,
+    "device": null
+  },
+  "generation": {
+    "do_sample": null,
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": null,
+    "eos_token_ids": null,
+    "other_stop_rules": null,
+    "postprocessing": null
+  },
+  "command": ".venv-eval/bin/python -u scripts/score_valid_comet.py --run-dir runs/2026-09-22_comet_smoke_01 --mode smoke --device cpu --batch-size 3",
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_01/inputs/score_valid_comet.py",
+      "bytes": 10088,
+      "sha256": "bc643aeb3e5b444abcae2cdddd997e91bbcd156f410c3f38e3cbab8597da6193"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_comet_smoke_01/logs/console.log",
+      "bytes": 4024,
+      "sha256": "b7214903996d9a42e3c5c2b655ba4434622deeee8110720d66876a26658148ee"
+    }
+  ],
+  "notes": [
+    "null 表示尚未记录；不要用框架默认值补填。创建模板不表示已经运行。文件清单项使用仓库相对 path、bytes、sha256。",
+    "Reconciled after exit 1: importing COMET failed because torchmetrics 0.10.3 imports pkg_resources, removed from installed setuptools 84.0.0. No model loaded and no scores produced. Runner copied after failure before any edits. Console timestamps retain original evidence. Isolated eval env subsequently pinned setuptools 80.9.0; retry uses a new run ID."
+  ],
+  "finished_utc": "2026-09-22T05:17:48.389499+00:00"
+}

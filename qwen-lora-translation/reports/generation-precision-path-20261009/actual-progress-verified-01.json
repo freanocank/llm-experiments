@@ -1,0 +1,50 @@
+{
+  "utc": "2026-10-09T11:30:37.147832+00:00",
+  "state_snapshot": {
+    "status": "RUNNING_CACHE_REPLAY",
+    "utc": "2026-10-09T11:30:16.025767+00:00",
+    "pid": 519,
+    "child_pid": 1247,
+    "condition": "fp32_tf32_1",
+    "completed_conditions": 3,
+    "optimizer_updates": 0,
+    "new_translations": 0
+  },
+  "actual_ps": "",
+  "conditions": [
+    {
+      "condition": "native_tf32_1",
+      "status": "COMPUTE_COMPLETE_AUDIT_PENDING",
+      "sequences": 8,
+      "vectors": 874,
+      "argmax_disagreements": 0,
+      "peak_GiB": 3.952945923432708
+    },
+    {
+      "condition": "native_tf32_0",
+      "status": "COMPUTE_COMPLETE_AUDIT_PENDING",
+      "sequences": 8,
+      "vectors": 874,
+      "argmax_disagreements": 11,
+      "peak_GiB": 3.974827026948333
+    },
+    {
+      "condition": "fp32_tf32_0",
+      "status": "COMPUTE_COMPLETE_AUDIT_PENDING",
+      "sequences": 8,
+      "vectors": 874,
+      "argmax_disagreements": 12,
+      "peak_GiB": 5.1752637922763824
+    },
+    {
+      "status": "RUNNING",
+      "utc": "2026-10-09T11:30:32.281772+00:00",
+      "pid": 1247,
+      "completed_sequences": 2,
+      "condition": "fp32_tf32_1",
+      "peak_metal_GiB": 5.1478590071201324
+    }
+  ],
+  "all32_independent_audit": "NOT_COMPLETE",
+  "source_plan_sha256": "1fdc819175ed726acf7a0043097f91ed105735a52677b1b49b4e0d54166c1aa7"
+}

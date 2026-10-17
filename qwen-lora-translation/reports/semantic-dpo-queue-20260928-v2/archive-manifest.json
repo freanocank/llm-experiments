@@ -1,0 +1,1080 @@
+{
+  "status": "COMPLETE_AUDITED_ARCHIVED",
+  "utc": "2026-09-28T11:44:50+00:00",
+  "training_arms": 2,
+  "steps_per_arm": 54,
+  "chosen_tokens_per_arm": 3056,
+  "DPO_rejected_tokens": 3032,
+  "new_outputs": 1000,
+  "new_COMET_scores": 1000,
+  "model_reviewed_examples": 33,
+  "human_review": "NOT_RUN",
+  "challenge_opened": false,
+  "recurring_monitoring": false,
+  "new_API_calls": 0,
+  "next_training": "NOT_STARTED",
+  "goal_achieved": false,
+  "workbook": {
+    "status": "PASS",
+    "utc": "2026-09-28T11:43:46+00:00",
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/workbook-2026-09-22/outputs/export-04/实验记录与译文评价.xlsx",
+    "sha256": "10d95bd950e28e0be0fe0563226c2ecd582d2ca6cc42788420ba8336498f65b3",
+    "sheets": 85,
+    "charts": 160,
+    "backup": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/workbook-2026-09-22/outputs/export-04/.backups/semantic-dpo-2026-09-28T11-41-53.166Z.xlsx.bak",
+      "sha256": "5005222496157d78428819cea04275582e02ebd783c88d78bb9c3e739b3e4645",
+      "bytes": 15545828
+    },
+    "all_prior_manual_notes_preserved": true,
+    "old_cells_and_styles_preserved": 1368544,
+    "old_charts_preserved": 154,
+    "new_model_translations": 1000,
+    "new_training_pairs": 27,
+    "new_manual_cells": 1054,
+    "zip_crc": "PASS",
+    "all_chart_xml": "PASS",
+    "independent_preservation_check": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-preservation-check.json",
+      "sha256": "ac1f30161dbd8321abfd24b3620351fad73cc6ccbe9e6a43305d67bf3d71e166",
+      "bytes": 1496
+    },
+    "visual_check": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-visual-check.json",
+      "sha256": "6531da5001bb0b59e8326d6729ce76224915a2d99ed4e89d46917b91040592df",
+      "bytes": 4071
+    }
+  },
+  "frozen_sources": {
+    "status": "PASS",
+    "utc": "2026-09-28T11:31:05+00:00",
+    "unique_frozen_files_verified": 145,
+    "current_freeze": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/freeze.json",
+      "sha256": "b30be250a409f12adeda4cec9cd25cbe4d8a9d8c1763201dec727abb9a233d7a",
+      "bytes": 34963
+    },
+    "inherited_freeze": {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/replay-pilot-queue-20260927/freeze.json",
+      "sha256": "51fb9001f6479efb991d8ce23782a72e2d6e0963ea0e1ce6f1120c469828d841",
+      "bytes": 15920
+    }
+  },
+  "files": [
+    {
+      "path": "/home/researcher/.codex/visualizations/2026/09/21/export-04/semantic-dpo-completed-20260928.json",
+      "sha256": "8d61c9ac0c18da8eae0cf89cc178cd169da30f532977dbeaf5496cf3f2f471aa",
+      "bytes": 4929
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/semantic_dpo_v2_20260928.json",
+      "sha256": "de463cff924e3601920832a20a9d35476c396f2ac226f0e2c4ffd5fc6f1f0d4e",
+      "bytes": 9720
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/docs/13-持续训练与筛选记录.md",
+      "sha256": "4a9800e582ede9d96bb5106bcf37b238e19afce14b7d83ed2de487c8efead351",
+      "bytes": 157579
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/docs/24-语义偏好DPO试验.md",
+      "sha256": "03bbe436c6ddbb8c4cdb1e681697c76be3ef4d9716690598666fad373e04f485",
+      "bytes": 8958
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/README_ZH.md",
+      "sha256": "808696cf201dcd430f3cb59510b204103612f70db21194f414510e878466ba54",
+      "bytes": 2163
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/dev-selection.json",
+      "sha256": "5cbb7df3fb1517733583f0d7c6ea300c43a5592f93e93face860de69959e7bd1",
+      "bytes": 1335
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/dev200.analysis-manifest.json",
+      "sha256": "6020498a616ad835c7e1024d725603d61ce57cdf8e0a880ea49d1533a95a7a9d",
+      "bytes": 2046
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/dev200.bootstrap.npz",
+      "sha256": "0e42a947ea09c63f9d4d6033e0a78fc716ede550bb7ed2a93e0abe4b76fcb446",
+      "bytes": 694623
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/dev200.capacity.json",
+      "sha256": "fa8636c5981d79f0e26df9e6ac7575c9b02a6997659d016f98501fe8dbac5616",
+      "bytes": 33104
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/dev200.case-candidates.json",
+      "sha256": "41a9e790b62921409fac2e787b2b6daf87bcc1ca649c7fa5cb2ec654130c18ee",
+      "bytes": 37483
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/dev200.case-review.json",
+      "sha256": "687754882233c479084c97304e23ae94436f1eee85ae364a2b1a0c770b155789",
+      "bytes": 43263
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/dev200.comparison.json",
+      "sha256": "c7d784db3069e9ba4d2eb5b7f27001972e53a10bf2f5a5d7823564a250072179",
+      "bytes": 1723462
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/dev200.scorer-parity.json",
+      "sha256": "a2956edf8c6555d80313b88376adeb88deec4f46b07f1625fc29fa215a37d287",
+      "bytes": 75
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/dev200.summary.json",
+      "sha256": "15f0467a33470e63acea87bc8a6e6c87519fd862a86722f0c2d9499f421a5a98",
+      "bytes": 14694
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/dev200__dpo.scores.json",
+      "sha256": "e71bd61d914a5290920873d5b9a4e3683f05e54da2fec99025839b16554cdc9e",
+      "bytes": 17374
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/dev200__sft.scores.json",
+      "sha256": "5c772e9209a4204b9458391ad1d7a6cc7d76868999bbd8b144f4750a8e5074d9",
+      "bytes": 17375
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/figure-source.json",
+      "sha256": "3b6d90b518379d6447fb06a326143731641f4131933189785af557716c4a1f6e",
+      "bytes": 4418
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/independent-audit.json",
+      "sha256": "026dcbff34883ea2e527195fdf9be101d093184ee8c308889fb1426769ff0051",
+      "bytes": 1544
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/qualitative-influence-diagnostic.json",
+      "sha256": "5d13641dba5104e503e919ca2e9838e9408619adda0cd0568000144c67a5cc39",
+      "bytes": 363
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/regression300.analysis-manifest.json",
+      "sha256": "7c56d3fdbab7734b3179251244becc73ad37b18d4380e2659e001f7bc971e8a7",
+      "bytes": 1857
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/regression300.bootstrap.npz",
+      "sha256": "5b6ce2dcd14dbfafb315743040a7b441db4f8770b7ebf3bec42bd6e09ad8acf4",
+      "bytes": 688196
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/regression300.capacity.json",
+      "sha256": "53d36761e7d2eed2038de3466069db0ddb0e7dc8899c043ab7954c59e4cbdc95",
+      "bytes": 49618
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/regression300.case-candidates.json",
+      "sha256": "c2cabe4e5b9235a2285004f265986d252962ca5d363c1d634542da9c8ba4f5ce",
+      "bytes": 37133
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/regression300.case-review.json",
+      "sha256": "33cb279dcac61c031bdcf538b04f2a9068b60d30941313c57a93320250d74dbd",
+      "bytes": 43908
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/regression300.comparison.json",
+      "sha256": "a40f306627f0a6085cbc0a90b9c615fb901642cf795e741d5ea9bcbd6a714cca",
+      "bytes": 2579153
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/regression300.scorer-parity.json",
+      "sha256": "a2956edf8c6555d80313b88376adeb88deec4f46b07f1625fc29fa215a37d287",
+      "bytes": 75
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/regression300.summary.json",
+      "sha256": "46080d176c5cdf67ac43d8c77919f3556a1d0d4bfba7217b54d783736019cd78",
+      "bytes": 14469
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/regression300__dpo.scores.json",
+      "sha256": "6e50b188bc2d6ce06d9249bd782be5c7df6cb5b681ad4d9c208114d4b7e65880",
+      "bytes": 26056
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/regression300__sft.scores.json",
+      "sha256": "63c79fe913c2e8f7eb5fa7772adacc302b3f8a2c118ed82caf504a0b91b386c4",
+      "bytes": 26058
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/review-conclusion.json",
+      "sha256": "7e293fdddecb1af89883294464df7a53ccb7ac4a6bca1b7f7c483f4554d56a14",
+      "bytes": 2473
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/semantic-dpo-intervals.png",
+      "sha256": "1d30a64c1069900f4d59fe8edf3f7fbe3ef87df1fe6f58c01fb3ee88244bdaed",
+      "bytes": 128957
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/semantic-dpo-intervals.svg",
+      "sha256": "036a425fb1cc9c7ce9000b10150f9bb36de6ccca442e5210acd8291e8671c5c8",
+      "bytes": 106012
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/semantic-dpo-scores.png",
+      "sha256": "ebaf42b2f0c3a38826168da0a796c72110640da5b78a51407abda66507c0c821",
+      "bytes": 200711
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/semantic-dpo-scores.svg",
+      "sha256": "b1cc6e940561f8c994eaf82884ee8d3791df196e39b73d1a44285dfb9145339c",
+      "bytes": 137739
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/semantic-dpo-training.png",
+      "sha256": "760d569238a8d72c4c1e7d4eeae465630c34a17a5adbcfba3ed0e7501f469688",
+      "bytes": 397352
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/semantic-dpo-training.svg",
+      "sha256": "7a9721ce220a427e2ec447ade8fd48a8a47de7b35753546acd07f4ce49e6b263",
+      "bytes": 169267
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/structural-review-cases.json",
+      "sha256": "904ac29f877f47c618363daf82450c41964aec085785dce4750130f28799b289",
+      "bytes": 142391
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/summary.json",
+      "sha256": "e86fef3da089b14a282dfd0090e371860c35a78bc8e888904ce894175bb55818",
+      "bytes": 35163
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-20260928-v2/training-fit-and-resources.json",
+      "sha256": "610c0d86a4e0fdd723e3de58053fb2dcea6546757a2f03c80b6ee078a1b3cce6",
+      "bytes": 1009
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/README_ZH.md",
+      "sha256": "b9a7fe1b927f4b067b82937db2c95c44d8e17f6b7fea1c2d34a5c77f75785fa2",
+      "bytes": 4528
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/analyze_dev200.log",
+      "sha256": "4616538f2bcfca47e0cbdaa41a4a442b460e59dc048cc8428290d20d55549337",
+      "bytes": 2201
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/analyze_regression300.log",
+      "sha256": "c6829cbd6a2d1bef202a21715f006cc35153d203a6fd4f9141aa82cf61c1ad22",
+      "bytes": 3258
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/before-review.png",
+      "sha256": "d5e39980c7b929e92d393700aba6de0d7273edc4d5e7becfcbc8bc80fc5e5c98",
+      "bytes": 50225
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/before-summary.png",
+      "sha256": "0765f95a2322b21be2a740a02e66b2753b012b33d7ca9399482642463076f462",
+      "bytes": 81874
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/case-review-execution-dev.json",
+      "sha256": "e7b2d12da47b613889a89472438454ab591fc63fd826739ae56967378b404340",
+      "bytes": 608
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/case-review-execution-regression.json",
+      "sha256": "73e0ae523a96db9fd8c0ba74bad874e7346e089eaf78e1c5f72fe6aaadc75070",
+      "bytes": 305
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/case-review-plan.json",
+      "sha256": "f1c5425afd68676489967ef8433984ba816d3b126fbd2e4ee72c314ab319f8d8",
+      "bytes": 308
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/caveats.png",
+      "sha256": "d6f1a24fc1aabd3c98fe920e962e2e3efeee22478956808000c2153b8021c052",
+      "bytes": 165588
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/completion-process-check-earlier.json",
+      "sha256": "aa43ef27a369515ac59e1c2a0494d48df4b32872c0d67bec5dd09a8de8ecdcc4",
+      "bytes": 423
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/completion-process-check.json",
+      "sha256": "2a4ed4e68f7e0c527aaaffa5a7e23cce4d50ef8f3c4f9e11632f8fd23bf710f6",
+      "bytes": 483
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/data-preflight.json",
+      "sha256": "b4aeda20fead73be7207b639bd33daffe1a0ace74b283b50019fc5cc6212fbab",
+      "bytes": 1738
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/decode_dev200_dpo.log",
+      "sha256": "f8e72ef74886edf86721abd83632d1b435b591842272e265c6bd361933feaf81",
+      "bytes": 583
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/decode_dev200_sft.log",
+      "sha256": "c34fc8b51718de75b8ffa97a088c9d08654b265cb613fe9266b5a7ccb025af2f",
+      "bytes": 583
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/decode_regression300_dpo.log",
+      "sha256": "f6d87d61f9855542ac81f560f01d4a14dd8532644e32f3ef2a4d4f46b2b46231",
+      "bytes": 917
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/decode_regression300_sft.log",
+      "sha256": "8a119116db77159fd6de5258bde90e99c6c7665a5dbbcab183de45fcc82a7b6f",
+      "bytes": 917
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/dev-results.png",
+      "sha256": "a60e8903c4c7388d607f47cae14eba2a66c17c52d30bf200e1ac92cfc7576916",
+      "bytes": 82575
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/dev.png",
+      "sha256": "ef182c956746487433e5a75307e62a15f0e6ac357323653653e53b920096dee6",
+      "bytes": 117188
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/dpo-loss.png",
+      "sha256": "90e47b2dc9fa9afdcb594132085b524646f3e547b8a240542c483d34b61aa9e4",
+      "bytes": 51781
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/final-source-check.json",
+      "sha256": "c7b6cee934c6e740371edccd0e04d91dd245c1074e5536194288cdae7666276b",
+      "bytes": 591
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/final_audit.log",
+      "sha256": "892ae31b192f285ae4cd9ee2a980f37771adc1fc0c898ee05774ea4395610dd2",
+      "bytes": 29
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/freeze.json",
+      "sha256": "b30be250a409f12adeda4cec9cd25cbe4d8a9d8c1763201dec727abb9a233d7a",
+      "bytes": 34963
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/gradient.png",
+      "sha256": "0f8447b1c116ca662c3359f0cc40916598f9d46fd1b6d74ac7ddff427145efab",
+      "bytes": 56369
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/intervals.png",
+      "sha256": "86c4fc5ae519d45e9937d9c7d71dee7802136ff56ea7c1d507b7d3e03c5fd700",
+      "bytes": 146159
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/latest-process-check.json",
+      "sha256": "7a06f63729126805fcf77a8546394e3c5144d0bdbc98bd65b370b434a409174a",
+      "bytes": 807
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/long-dev.png",
+      "sha256": "d96548a32f48ae20ae62662e3c18570c0a164ff4a1e78e15c35318c073068598",
+      "bytes": 165652
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/long-new-regression.png",
+      "sha256": "ce4768b11d002a69c146ae0794a597442c40112856857996aeb032d70b3b048a",
+      "bytes": 153245
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/long-parent-regression.png",
+      "sha256": "3bb5369191694c40db82d036c506ce1f3ea00dba94c951030e2bb78435984f68",
+      "bytes": 278796
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/margin.png",
+      "sha256": "97cc087bb8ff57f1d632b4fe684327ca8d124e6e96fa015da2d05a54f0150f0c",
+      "bytes": 56996
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/memory.png",
+      "sha256": "aff4fd2784d9aa2adc0518c252a42252b9cc238c1a1c2aa4d4b85b2d72969a9f",
+      "bytes": 39170
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/notes.png",
+      "sha256": "e2c25b44a7aeba95b9509cf59e79a0e3e498b7c960b90c9d5d985b60fbd8f0f9",
+      "bytes": 51019
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/plan.json",
+      "sha256": "96dc82e58aad7c1eeee4b505282d1e1ac1b946063e03718c0793606c0e1444de",
+      "bytes": 731
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/preflight.json",
+      "sha256": "8eb3d52bbd5e64a426880f45f9d63196f00fb941d875f1aa70e8f1079eaf2f31",
+      "bytes": 166
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/previous-failure.json",
+      "sha256": "f7d4bb06b3bf4d9f9a17d7cd582f3cb30242b0e503960d8a7e76d2f9bc34662c",
+      "bytes": 1371
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/protocol-doc-before-final-archive.json",
+      "sha256": "da1071db263250609a06347a499e00e722c2ddee358c7f753099cd3d61fc5b47",
+      "bytes": 4810
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/queue.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/reg-results.png",
+      "sha256": "09e7023f07f4faffd057ff24ed5b0003ca8da063033e75e075593cfa4b340581",
+      "bytes": 105705
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/regression.png",
+      "sha256": "98a35139965371ff42ba20eb314fa10bc9eb6b29222d798279d655d244254b73",
+      "bytes": 63202
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/saved-dpo-loss.png",
+      "sha256": "90e47b2dc9fa9afdcb594132085b524646f3e547b8a240542c483d34b61aa9e4",
+      "bytes": 51781
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/saved-gradient.png",
+      "sha256": "0f8447b1c116ca662c3359f0cc40916598f9d46fd1b6d74ac7ddff427145efab",
+      "bytes": 56369
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/saved-margin.png",
+      "sha256": "97cc087bb8ff57f1d632b4fe684327ca8d124e6e96fa015da2d05a54f0150f0c",
+      "bytes": 56996
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/saved-memory.png",
+      "sha256": "aff4fd2784d9aa2adc0518c252a42252b9cc238c1a1c2aa4d4b85b2d72969a9f",
+      "bytes": 39170
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/saved-sft-loss.png",
+      "sha256": "7b8e687b5a6390c53ea09ad776ae9182fe626b31628dea111cccfe3ee6d1fc55",
+      "bytes": 51951
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/saved-valid-loss.png",
+      "sha256": "dff691edf1f7f5ec8fc5962f3e3864fd7e39f3ca46aecacecf7bb14e38febb79",
+      "bytes": 30135
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/sft-loss.png",
+      "sha256": "7b8e687b5a6390c53ea09ad776ae9182fe626b31628dea111cccfe3ee6d1fc55",
+      "bytes": 51951
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/state.json",
+      "sha256": "490be809ddc5c410e906f345cb60b131acd8b00c030051fc8dab040838ef5283",
+      "bytes": 233
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/status-before-final-archive.json",
+      "sha256": "9fa5cdf5beb7f3add2fd0524323282254ac8691a9fa317fdeeabac7c43a7c1ab",
+      "bytes": 71131
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/train_dpo.log",
+      "sha256": "b049467560383818fd5a93a239b1ac302c013d39c1139b1714eac0dc2f342a09",
+      "bytes": 4873
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/train_sft.log",
+      "sha256": "572d868e6301302f44e3a1d6c3be15385389b29fd73fb0ae89f8daf42b87717c",
+      "bytes": 4871
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/training-audit.json",
+      "sha256": "39c3dacf2d3b375cb91a63e36a58b2bdc7adf54aa3652f67cee67911366d9aba",
+      "bytes": 840
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/training-pair-notes.png",
+      "sha256": "d71d7d4da216b53320eefa5ad75f9f0b52e341b0701c5a51372e156d7ce66162",
+      "bytes": 57165
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/training-pairs.png",
+      "sha256": "c9242b71d469a9b4d6a76358439d5eee540a34f6a1ee90211516694b61bc66c4",
+      "bytes": 194567
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/training-table.png",
+      "sha256": "c20d5056712cd1b6a7703ec4fd0cb2a7a50cdd4f8a0c06111e83619d6b6ba73e",
+      "bytes": 78531
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/training_audit.log",
+      "sha256": "2f40a9307ee3e00bf5aeb9e5b6dbfd56d3440b54e3d703648ed8bbf5d2a5cf7d",
+      "bytes": 20
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/valid-loss.png",
+      "sha256": "dff691edf1f7f5ec8fc5962f3e3864fd7e39f3ca46aecacecf7bb14e38febb79",
+      "bytes": 30135
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/verify_workbook.py",
+      "sha256": "498ca48ffc7cdb024d373abf14259a5dbdba482aaac56f97c55ecbf82022ac0f",
+      "bytes": 14193
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-before.json",
+      "sha256": "edfcdbe62a3e1649dc146689a637bf4417b4c1c2620f8f9e7738870161be3c37",
+      "bytes": 2205
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-formula-scan.ndjson",
+      "sha256": "acc0111e19cf44d2753fc9ecd164bf1b27fbd65597463a25cf48bd1c65e90146",
+      "bytes": 60
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-inspection.ndjson",
+      "sha256": "ca0738d144bdc721b9bec9e9ad1fd68bd712214eaabd995e3109012457aa8a66",
+      "bytes": 1779
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-postcommit-check.json",
+      "sha256": "3e369625aec89105ca211c07fdddd97ab1c582fa9cfdaf1cde358c8d981c010e",
+      "bytes": 1462
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-preservation-check.json",
+      "sha256": "ac1f30161dbd8321abfd24b3620351fad73cc6ccbe9e6a43305d67bf3d71e166",
+      "bytes": 1496
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-qa-first-stage/issue.json",
+      "sha256": "5eaa62c6eb18ddb6fd80b9fd7714ef17dec1eb4ca4c713e33cae02e6928c0c5f",
+      "bytes": 354
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-qa-first-stage/long-parent-regression.png",
+      "sha256": "6004af7f0e0d42c32f6c3efbc81c3af85201a30621b546bb5a6ee12f772d8eb7",
+      "bytes": 268800
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-qa-first-stage/staged.xlsx",
+      "sha256": "86856154980ccfeab44e8b20da5a67f5f839a9a0dac5884da60c3aec71cb892a",
+      "bytes": 15835563
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-qa-first-stage/workbook-preservation-check.json",
+      "sha256": "a8e3c78fbcc15d0281fdfb3418f04c0f0d654d6618da20c1318af6d4e8ed2ab1",
+      "bytes": 1496
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-qa-first-stage/workbook-saved-render-check.json",
+      "sha256": "56e9902fafc8a870ecff82acac707b9fcf5194e2b88c8e520d5d493562157e81",
+      "bytes": 197
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-qa-first-stage/workbook-update-receipt.json",
+      "sha256": "680b2ea4b4c2aa0864ac7deabcdf927630baf58f450e65c073b8f18d53c4cccf",
+      "bytes": 569
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-qa-first-stage/workbook.mjs",
+      "sha256": "8614976a9844dad1b8b45b28b3774a8fe0c8bccd546a175d94d15ee888ecc5d7",
+      "bytes": 19954
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-saved-render-check.json",
+      "sha256": "d53186a3bb9ef863ed4ce7451d53bc861efa06b5ade32c6eb80f38322f3d3920",
+      "bytes": 197
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-update-receipt.json",
+      "sha256": "ec90cdcc861f7368ced02cb49fdb1e3a235552af30fa500bca0a9870e9d60d01",
+      "bytes": 903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook-visual-check.json",
+      "sha256": "6531da5001bb0b59e8326d6729ce76224915a2d99ed4e89d46917b91040592df",
+      "bytes": 4071
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook.mjs",
+      "sha256": "d3f78ed1ec4486ef1bea58c9ddafdfe63cf8a2d996d244598915833580ff546b",
+      "bytes": 20176
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/semantic-dpo-queue-20260928-v2/workbook_long_text_qa.mjs",
+      "sha256": "256c1584824e9a72cbfddf125cbe8ce42fa38e6c3bfd5e07ccdee89782230217",
+      "bytes": 851
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/inputs/environment.json",
+      "sha256": "2885c5efbf7a178cfb8dd254f996c750f684774bc2d43c8aaa3cd48d0d940ab6",
+      "bytes": 336
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/inputs/freeze.json",
+      "sha256": "b30be250a409f12adeda4cec9cd25cbe4d8a9d8c1763201dec727abb9a233d7a",
+      "bytes": 34963
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/inputs/precision-policy.json",
+      "sha256": "539f9ba67df6e4ecaca65f9de588a776a801025a9e2b036bbc798386831760ea",
+      "bytes": 534
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/inputs/protocol.json",
+      "sha256": "de463cff924e3601920832a20a9d35476c396f2ac226f0e2c4ffd5fc6f1f0d4e",
+      "bytes": 9720
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/inputs/reference-logps.json",
+      "sha256": "71df841ee17099a7f105fa9226211a1c561fcf44227efa23e8fe7dc55088bc31",
+      "bytes": 6038
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/inputs/reload_valid_step_0054.json",
+      "sha256": "8ec86194b90f70604db06d811b83f3ee556217a77239cee11be73a9fcdd054eb",
+      "bytes": 603
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/inputs/training_order.json",
+      "sha256": "bdc62341818c2d3d28ca54ce1b33510fd575f068890955aac7b2ea999585baef",
+      "bytes": 1853
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/inputs/valid_step_0000.json",
+      "sha256": "cab36c999467c93a0f4f60a643c267e676c36e58ef3d5a3d6f1494416ad31768",
+      "bytes": 615
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/inputs/valid_step_0027.json",
+      "sha256": "b712c108df9e2ae619d937ed6781c9f804c58bb751ca61c89a691ad36ff85a39",
+      "bytes": 604
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/inputs/valid_step_0054.json",
+      "sha256": "2d14fe0c87b582039feca7bd79d6eba31195ae6c068660819ecbdcb27dff2a5b",
+      "bytes": 604
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/logs/events.jsonl",
+      "sha256": "b049467560383818fd5a93a239b1ac302c013d39c1139b1714eac0dc2f342a09",
+      "bytes": 4873
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/logs/reload_valid_step_0054.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/logs/train_steps.jsonl",
+      "sha256": "b67c42d5ce9d51a4355c4a0c426a63a545d51ca170afa39a8c41e81c4228cae9",
+      "bytes": 28199
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/logs/valid_step_0000.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/logs/valid_step_0027.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/logs/valid_step_0054.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/objective-probe.json",
+      "sha256": "63f227cfe41b96a1e93f52dba39b5b49f55f65675baccab5b75f9a056179ac4a",
+      "bytes": 43271
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/reload-check.json",
+      "sha256": "23f9dbb911fff7be9ea32caba14be405d5ec84e68d0f07afd6fabfd5bbf96966",
+      "bytes": 91
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/reload_valid_step_0054.json",
+      "sha256": "739e8ef09131f23136ab546c34c375a4ab895f66687af19e91802a60aa1b9a9a",
+      "bytes": 24881
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/result.json",
+      "sha256": "c27377fbb8556325644ebfb8c9793cd5d4172bd9835bbc1e8cb20ffbae4aeeba",
+      "bytes": 2677
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/technical-probe-audit.json",
+      "sha256": "1ef91d7bfddaabdde4cc8821ef472fbbfa179f9dc56d1c464188a83e744125cc",
+      "bytes": 197
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/technical_probe/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+      "bytes": 14482
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/technical_probe/adapters.safetensors",
+      "sha256": "38e37461ae483f502a91d4e180ffd85dc103c47d310b4acc4793c9cf92d9a10b",
+      "bytes": 129922531
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/technical_probe/optimizer.safetensors",
+      "sha256": "a27476f12b2022921dcd39e539201ffb48c49a69b7a2e05bd423eebe0c02d552",
+      "bytes": 259848068
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/training-pair-fit.json",
+      "sha256": "e41dd222e35303a989ea8470b2a9304038050ce0a2e0af065f5c64af5928f320",
+      "bytes": 10156
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/valid_step_0000.json",
+      "sha256": "6869354ad45e39cd815fdec4b1d1739ca58fce4aaf8b37a8e1d1251da3b71648",
+      "bytes": 24890
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/valid_step_0027.json",
+      "sha256": "18e79029d62f50623e9600e4c60b59df8d1f2aa2b4fb467a0d19522f66aee7a9",
+      "bytes": 24878
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/outputs/valid_step_0054.json",
+      "sha256": "3097735c593332589a644ea0e7c75b19fbe03248238d62b247a6cd3c70641090",
+      "bytes": 24875
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_02/run-manifest.json",
+      "sha256": "3584324444e6efc565f56f87a6d21968dd2a6155101537e0b591a590edb764f3",
+      "bytes": 7229
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/inputs/dev200__dpo_054.json",
+      "sha256": "0a04ed34b2e04c6a7d7ae19b87a2a7df1bae5380b64cbabaf4f5c338d3b331ad",
+      "bytes": 839
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/inputs/dev200__sft_054.json",
+      "sha256": "ab8cef70b56c7ae9b3ee32c6fc55129b382013c9237cbb38f3c42c9e04b8c023",
+      "bytes": 839
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/inputs/regression300__dpo_054.json",
+      "sha256": "22a0ccce1ff4e6eecc75c6d84ac0661c6b78d80dc65a1f67ff40990d8923a73c",
+      "bytes": 846
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/inputs/regression300__sft_054.json",
+      "sha256": "c11cb623be00b22006fb90e342a6b973e402ff03e1fab41ba27e8b9797afc966",
+      "bytes": 846
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/logs/events.jsonl",
+      "sha256": "5cfbd35d6dd27c292c45a2ce317285a193315ade1a7f4dd125d34df67dbf09b2",
+      "bytes": 3000
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/outputs/dev200__dpo_054.complete.json",
+      "sha256": "8257ba246c4927eeee878987c0811b2350efcbffc721750ff76e014dd0a76994",
+      "bytes": 620
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/outputs/dev200__dpo_054.jsonl",
+      "sha256": "ce12e6d05b3aba9e9b72e2c06633334ea423d41e71723759ec71f8e9ed05c708",
+      "bytes": 129172
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/outputs/dev200__sft_054.complete.json",
+      "sha256": "14c93ea7d68d750f467073502a125fdf2c75ef925cff8d829e294b0dde5b1997",
+      "bytes": 620
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/outputs/dev200__sft_054.jsonl",
+      "sha256": "092b077bc9e16b1d96af94834da8d9ed15683861ba79763c4abba97512ba68cc",
+      "bytes": 128842
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/outputs/regression300__dpo_054.complete.json",
+      "sha256": "9afac9bf8dcf32f2b339e17518dcd1ccb493c684ca6d7e2c4662589925c39106",
+      "bytes": 634
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/outputs/regression300__dpo_054.jsonl",
+      "sha256": "c79fb5b63a2fa6b890c4b8af51daa3168fe5ae795392a8708c1ac396350e81b1",
+      "bytes": 192764
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/outputs/regression300__sft_054.complete.json",
+      "sha256": "5770ada89bd07bd53fa9dea2f047e0c0fb461689948cd4929830d410cbcfbfe1",
+      "bytes": 634
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_dpo_generation_02/outputs/regression300__sft_054.jsonl",
+      "sha256": "17b3e7e6f0996eba1cb207a306340d98e13fe6aa5726ea580eee8cb5462bd4f7",
+      "bytes": 192508
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/inputs/environment.json",
+      "sha256": "f2c0867bd07e52b6e59b4076e8624b7436c5acf85e2ac4888200e3e240222291",
+      "bytes": 336
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/inputs/freeze.json",
+      "sha256": "b30be250a409f12adeda4cec9cd25cbe4d8a9d8c1763201dec727abb9a233d7a",
+      "bytes": 34963
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/inputs/precision-policy.json",
+      "sha256": "539f9ba67df6e4ecaca65f9de588a776a801025a9e2b036bbc798386831760ea",
+      "bytes": 534
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/inputs/protocol.json",
+      "sha256": "de463cff924e3601920832a20a9d35476c396f2ac226f0e2c4ffd5fc6f1f0d4e",
+      "bytes": 9720
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/inputs/reference-logps.json",
+      "sha256": "71df841ee17099a7f105fa9226211a1c561fcf44227efa23e8fe7dc55088bc31",
+      "bytes": 6038
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/inputs/reload_valid_step_0054.json",
+      "sha256": "465734c920442e2153be35bf68cb7fef59dd840783dbdb29cba0306e9025a731",
+      "bytes": 603
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/inputs/training_order.json",
+      "sha256": "bdc62341818c2d3d28ca54ce1b33510fd575f068890955aac7b2ea999585baef",
+      "bytes": 1853
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/inputs/valid_step_0000.json",
+      "sha256": "4c5ffce55e557244f6b72271ed68b316ae33d028844f9d7c734c1b86e0bca8bd",
+      "bytes": 615
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/inputs/valid_step_0027.json",
+      "sha256": "83886f13ca88cb07586dae55321288b67852b9926b769507bd034d6ab4526567",
+      "bytes": 604
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/inputs/valid_step_0054.json",
+      "sha256": "42b6766f0d16df162344b8607e5269ca48d25a99738c6f893cd69572bf12f5f2",
+      "bytes": 604
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/logs/events.jsonl",
+      "sha256": "572d868e6301302f44e3a1d6c3be15385389b29fd73fb0ae89f8daf42b87717c",
+      "bytes": 4871
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/logs/reload_valid_step_0054.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/logs/train_steps.jsonl",
+      "sha256": "a3601a28dc7670b43973598f8546f5be479d82aeec03f677379e3a7e5bd40c13",
+      "bytes": 28109
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/logs/valid_step_0000.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/logs/valid_step_0027.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/logs/valid_step_0054.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/objective-probe.json",
+      "sha256": "63f227cfe41b96a1e93f52dba39b5b49f55f65675baccab5b75f9a056179ac4a",
+      "bytes": 43271
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/reload-check.json",
+      "sha256": "23f9dbb911fff7be9ea32caba14be405d5ec84e68d0f07afd6fabfd5bbf96966",
+      "bytes": 91
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/reload_valid_step_0054.json",
+      "sha256": "b6bf3769709fcee44e4f621f8ec82a3fb0a9859d00d57cd324e763ad557d13f3",
+      "bytes": 24888
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/result.json",
+      "sha256": "b6e1d0c4aba3c3af4960b48551ef9a24d475f2084801d00c2e127da46725a585",
+      "bytes": 2672
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/technical-probe-audit.json",
+      "sha256": "1ef91d7bfddaabdde4cc8821ef472fbbfa179f9dc56d1c464188a83e744125cc",
+      "bytes": 197
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/technical_probe/adapter_config.json",
+      "sha256": "3755241099a07341c349fb1a0c1a1c84ad633683d18f76e5b97fd2681220a505",
+      "bytes": 14482
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/technical_probe/adapters.safetensors",
+      "sha256": "a3d1a5056adb72317bcbc0b5dd9cd186fd1925a3fc0da52caa1befdd23cf8ff4",
+      "bytes": 129922531
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/technical_probe/optimizer.safetensors",
+      "sha256": "c716fdeebdc4a08b909affef343d86ef173b2ddee0a218c4bbcab60da16a61ef",
+      "bytes": 259848068
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/training-pair-fit.json",
+      "sha256": "a85c244e16ed330b78fbdd4d7115c87837c66a52b2c2958620c1c6119be55f40",
+      "bytes": 10173
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/valid_step_0000.json",
+      "sha256": "354274e51fd5fde75c78c73b9916ac6f8b86022b81569efde9c7c313ad6c1fcc",
+      "bytes": 24890
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/valid_step_0027.json",
+      "sha256": "70b1b5a8546aacfd44add0d915c7fec7a293cc903c2a37cea4f69e555e727108",
+      "bytes": 24878
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/outputs/valid_step_0054.json",
+      "sha256": "5e2562ed8307633cdc4200b1fd42f2862c5a93593521e594ecba9da5e61d3ee6",
+      "bytes": 24882
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-28_semantic_sft_02/run-manifest.json",
+      "sha256": "5ae9b7691232e222995e609e5589d83850f5a5f07f11c35f2713eef3e2bb5c5e",
+      "bytes": 7229
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/analyze_semantic_dpo_20260928.py",
+      "sha256": "24129158c9c09d6ac880dc3f3d75e9eab39489ed18e7d6d5fe54738f8bc1a251",
+      "bytes": 9815
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/analyze_semantic_dpo_v2_20260928.py",
+      "sha256": "ccb96340f94af1066444d2a3e54289594603bb18c1ec9e7aafd1fd00e0ad20eb",
+      "bytes": 9818
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/archive_semantic_dpo_20260928.py",
+      "sha256": "08bdb96688f91a44c640341834a91e5669f3bd585ab5816d364f676e686c381a",
+      "bytes": 11895
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/decode_semantic_dpo_20260928.py",
+      "sha256": "c2031c2ff02e5a09ea7a6b5ca44b850237103d2dbdc9663caeb1bca2ab8afb1a",
+      "bytes": 3356
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/decode_semantic_dpo_v2_20260928.py",
+      "sha256": "0ef05eb7f1e2b6e5488d3f45e58b36fd4df3017c2bd6de4b651153e69736ed10",
+      "bytes": 3359
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_semantic_dpo_fp32_20260928.py",
+      "sha256": "f3d23dfb4eb819db5edc1bd43e842b0a1d3474faf6f2ab4ce639b7dd0bb019dd",
+      "bytes": 3502
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/diagnose_semantic_dpo_probe_20260928.py",
+      "sha256": "83a982b99b55692fa9645ee231b7b6ce15f342eb69fe32726f4cd4e7c966794c",
+      "bytes": 3174
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/plot_semantic_dpo_20260928.py",
+      "sha256": "2f14cbe29de2f458aa685ba0cd5504455c2261d041fdbadff0f5db403b4f4943",
+      "bytes": 5906
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/prepare_semantic_dpo_20260928.py",
+      "sha256": "8a0eaafc227facafd2814043fae08e6b885e395079e5eac53b8cc6ba42a6b45c",
+      "bytes": 12664
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/review_semantic_dpo_cases_20260928.py",
+      "sha256": "13e929a71614404f9534b1f9811623a8ef0875040a8c74eee8f59799bc9b069d",
+      "bytes": 2436
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_semantic_dpo_20260928.py",
+      "sha256": "599b8297e4f437dd7bf025bc5472066539dbf893998af032f309dbec5f177e6f",
+      "bytes": 16024
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_semantic_dpo_queue_20260928.py",
+      "sha256": "c4f2f99c2af5bd3f2f7a460b004242e8e6e498aaf20047c1b7cca8a7f583a271",
+      "bytes": 2077
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_semantic_dpo_queue_v2_20260928.py",
+      "sha256": "c21e2d3c7e02056dc22bd922227fa9a494bffde8efede56084448511b93a60c3",
+      "bytes": 2095
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/run_semantic_dpo_v2_20260928.py",
+      "sha256": "f2a52782230c1994ea8e9b2e2268224720a5e4c39f41edeb9d12a3647243de1c",
+      "bytes": 16769
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/semantic_dpo_native_valid_20260928.py",
+      "sha256": "4bc8e76f554f456808aa66c46a4382a4ad09bd173501f41895d221cf8a0a596b",
+      "bytes": 2515
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/semantic_dpo_support_20260928.py",
+      "sha256": "5e9ef03ed1216f18b701c6b172e39e1adffb2c22c85c3600914589e5559d1697",
+      "bytes": 986
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/semantic_dpo_support_v2_20260928.py",
+      "sha256": "db060b8925735551167ed65ce11dd2d493c5b52e477c06584c7d77bb783cdde1",
+      "bytes": 995
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/verify_semantic_dpo_20260928.py",
+      "sha256": "44c1de0637deb18dbd07a2249866e413f3e4afd536838e2ef4b8918d167b80e1",
+      "bytes": 11719
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/scripts/verify_semantic_dpo_v2_20260928.py",
+      "sha256": "800f43c89d71ac178a21f9ceb7262e81f553a6085700b5352fd9661057b025e1",
+      "bytes": 11722
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/status.json",
+      "sha256": "b75f086d7e75d4bc17d25111b311fd6178eacc65c93b1c61e8dd3b7d0b0bd7f3",
+      "bytes": 73385
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+--- /workspace/llm-translation-lab/qwen-lora-translation/scripts/run_deployment_round2_dpo_v2_20261008.py
++++ /workspace/llm-translation-lab/qwen-lora-translation/scripts/run_seed44_semantic_20261014.py
+@@ -1,4 +1,4 @@
+-"""Fixed44-update,61-real-pair deployment-greedy DPO experiment with unchanged historical control."""
++"""Same61 pairs and44 updates, frozen Seed44 initializer with all-new matched references."""
+ import os
+ os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', TOKENIZERS_PARALLELISM='false', MLX_ENABLE_TF32='0')
+ import argparse
+@@ -10,7 +10,7 @@
+ import traceback
+ from importlib import metadata
+ 
+-from deployment_round2_support_v2_20261008 import *
++from seed44_semantic_support_20261014 import *
+ 
+ def main(arm):
+     check_frozen(); cfg = read(PROTOCOL); spec = cfg['arms'][arm]; run = ROOT / spec['run']
+@@ -55,7 +55,7 @@
+             'package_valid':item(package/'canonical/valid.jsonl'),'repeat':repeat,'verify_parent':verify_parent},exclusive=True)
+         gc.collect();mx.clear_cache()
+         with (run/'logs'/f'{tag}.log').open('x') as log:
+-            subprocess.run([os.sys.executable,str(ROOT/'scripts/deployment_round2_native_valid_v2_20261008.py'),
++            subprocess.run([os.sys.executable,str(ROOT/'scripts/seed44_semantic_native_valid_20261014.py'),
+                 '--request',str(request),'--output',str(output)],env={**os.environ,'MLX_ENABLE_TF32':'1'},
+                 stdout=log,stderr=subprocess.STDOUT,check=True,cwd=ROOT)
+         result=read(output);assert result['status']=='PASS' and len(result['rows'])==200 and result['MLX_ENABLE_TF32']=='1'
+@@ -96,41 +96,30 @@
+         return mx.logaddexp(mx.array(0.,dtype=mx.float32),-margin),cp,rp
+ 
+     refpath = run/'inputs/reference-logps.json'
+-    reference_source=ROOT/cfg['reference_cache_source']
+-    assert sha(reference_source)==cfg['reference_cache_sha256']
+-    cached=read(reference_source);verify([cached['parent'],cached['pairs']])
+-    assert cached['parent']['sha256']==cfg['initializer_sha256']
+-    legacy_pairs={p['segment_id']:p for p in read(Path(cached['pairs']['path']))}
+-    legacy_reference={r['segment_id']:r for r in cached['rows']}
+-    assert len(legacy_pairs)==len(legacy_reference)==53
++    # Every reference is recomputed at Seed44, in the same differentiable DPO graph.
++    # Old G750 reference probabilities must never be reused with this initializer.
++    legacy_pairs={}
+     reference=[];new_cache_probes=[]
+     for pair in pairs:
+-        identifier=pair['segment_id']
+-        if identifier in legacy_pairs:
+-            for field in ['chosen_tokens','rejected_tokens','prefix','chosen_target_tokens','rejected_target_tokens']:
+-                assert pair[field]==legacy_pairs[identifier][field],(identifier,field)
+-            row=legacy_reference[identifier]
+-            assert row['chosen_tokens']==pair['chosen_target_tokens'] and row['rejected_tokens']==pair['rejected_target_tokens']
+-            reference.append(row)
+-        else:
+-            model.train()
+-            (cache_loss,cp,rp),discarded_gradient=nn.value_and_grad(model,dpo_loss)(
+-                model,tensor(pair['chosen_tokens']),tensor(pair['rejected_tokens']),pair['prefix'],
+-                mx.array(0.,dtype=mx.float32),mx.array(0.,dtype=mx.float32))
+-            mx.eval(cache_loss,cp,rp,discarded_gradient)
+-            values=float(cp.item()),float(rp.item())
+-            finite=all(math.isfinite(v) for v in values) and all(bool(mx.all(mx.isfinite(v)).item()) for _,v in tree_flatten(discarded_gradient))
+-            assert finite, 'Nonfinite new reference graph; no parameter update'
+-            row={'segment_id':identifier,'chosen_logp':values[0],'rejected_logp':values[1],
+-                 'chosen_tokens':pair['chosen_target_tokens'],'rejected_tokens':pair['rejected_target_tokens']}
+-            reference.append(row);new_cache_probes.append({'segment_id':identifier,'full_chosen_sequence':len(pair['chosen_tokens']),
+-                 'full_rejected_sequence':len(pair['rejected_tokens']),'finite_gradient':True,'formal_updates':0})
+-            event(run,'new_reference_cached',done=len(new_cache_probes),total=spec['new_pairs'],segment_id=identifier)
+-            del cache_loss,cp,rp,discarded_gradient;gc.collect();mx.clear_cache()
+-    assert len(new_cache_probes)==spec['new_pairs'] and [r['segment_id'] for r in reference]==[p['segment_id'] for p in pairs]
+-    save(refpath,{'status':'PASS','parent':cached['parent'],'pairs':item(package/'preference-pairs.json'),'rows':reference,
+-         'sequence_reduction':'summed completion tokens including EOS','reference_forward':'same DPO value_and_grad auxiliary outputs, no updates',
+-         'legacy53_source':item(reference_source),'new_cache_probes':new_cache_probes,'formal_updates':0},exclusive=True)
++        model.train()
++        (cache_loss,cp,rp),discarded_gradient=nn.value_and_grad(model,dpo_loss)(
++            model,tensor(pair['chosen_tokens']),tensor(pair['rejected_tokens']),pair['prefix'],
++            mx.array(0.,dtype=mx.float32),mx.array(0.,dtype=mx.float32))
++        mx.eval(cache_loss,cp,rp,discarded_gradient)
++        values=float(cp.item()),float(rp.item())
++        finite=all(math.isfinite(v) for v in values) and all(bool(mx.all(mx.isfinite(v)).item()) for _,v in tree_flatten(discarded_gradient))
++        assert finite, 'Nonfinite matched Seed44 reference; no update'
++        reference.append({'segment_id':pair['segment_id'],'chosen_logp':values[0],'rejected_logp':values[1],
++            'chosen_tokens':pair['chosen_target_tokens'],'rejected_tokens':pair['rejected_target_tokens']})
++        new_cache_probes.append({'segment_id':pair['segment_id'],'full_chosen_sequence':len(pair['chosen_tokens']),
++            'full_rejected_sequence':len(pair['rejected_tokens']),'finite_gradient':True,'formal_updates':0})
++        event(run,'new_reference_cached',done=len(new_cache_probes),total=spec['pairs'],segment_id=pair['segment_id'])
++        del cache_loss,cp,rp,discarded_gradient;gc.collect();mx.clear_cache()
++    assert len(reference)==len(new_cache_probes)==spec['pairs']
++    save(refpath,{'status':'PASS','parent':item(initial/'adapters.safetensors'),'pairs':item(package/'preference-pairs.json'),
++        'rows':reference,'sequence_reduction':'summed completion tokens including EOS',
++        'reference_forward':'all61 fresh Seed44 same DPO value_and_grad auxiliary outputs, no updates',
++        'new_cache_probes':new_cache_probes,'formal_updates':0},exclusive=True)
+     refhash=sha(refpath);ref={r['segment_id']:r for r in reference}
+     beta = cfg['DPO_beta']
+ 
+@@ -167,7 +156,7 @@
+         return item(run/'outputs'/probe_file)
+     probes=[objective_probe(pairs[0], 'objective-probe.json')]
+     new_pairs=[p for p in pairs if p['segment_id'] not in legacy_pairs]
+-    assert len(new_pairs)==spec['new_pairs']
++    assert len(new_pairs)==spec['pairs']
+     for name,p in [('new-short',min(new_pairs,key=lambda p:max(len(p['chosen_tokens']),len(p['rejected_tokens'])))),('new-long',max(new_pairs,key=lambda p:max(len(p['chosen_tokens']),len(p['rejected_tokens']))))]:
+         probes.append(objective_probe(p,'objective-probe-'+name+'.json'))
+     longest=max(pairs,key=lambda p:max(len(p['chosen_tokens']),len(p['rejected_tokens'])))
+@@ -265,7 +254,7 @@
+         'initial_valid_loss':initial_loss,'final_valid_loss':after,'checkpoints':checkpoints,'selected_step':cfg['steps'],
+         'selection':'fixed final, not minimum-validation or regression choice','update_seconds':elapsed,
+         'peak_metal_gb':mx.get_peak_memory()/1e9,'parent_sha256':cfg['initializer_sha256'],'reference_cache_sha256':refhash,
+-        'new_API_calls':0,'challenge_opened':False,'human_gold':False,'test_use':'exposed regression only'}
++        'new_API_calls':0,'challenge_body_read_in_this_attempt':False,'challenge_previously_exposed':True,'human_gold':False,'test_use':'exposed regression only'}
+     save(run/'outputs/result.json',result); event(run,'complete',arm=arm,steps=last,validation_loss=after)
+     state.update(status='complete',finished_utc=utc(),training_updates=last,
+                  files=[item(f) for d in ['inputs','outputs','logs'] for f in sorted((run/d).rglob('*')) if f.is_file()])

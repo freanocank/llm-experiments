@@ -1,0 +1,325 @@
+[
+  {
+    "name": "14bi-missing1353-v1",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u"
+    ],
+    "output": "results/analysis/freegen_completion-14bi-missing1353-v1.jsonl",
+    "expected_keys": 1353,
+    "state": "running",
+    "log": "results/completion/logs/14bi-missing1353-v1.log",
+    "pid": 871,
+    "external_process": true
+  },
+  {
+    "name": "completion-14bi-fields-v1",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "scripts/02_extract_instruct_big.py",
+      "--model",
+      "models/Qwen2.5-14B-Instruct",
+      "--tag",
+      "completion-14bi-fields-v1",
+      "--dataset",
+      "results/completion/frozen/all1717.jsonl",
+      "--dtype",
+      "bfloat16",
+      "--strict-term-span"
+    ],
+    "output": "results/baseline/completion-14bi-fields-v1.jsonl",
+    "expected_keys": 1717,
+    "state": "pending",
+    "log": "results/completion/logs/completion-14bi-fields-v1.log"
+  },
+  {
+    "name": "score-smoke-reference",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "scripts/16_wordlevel.py",
+      "--model",
+      "models/Qwen2.5-0.5B",
+      "--tag",
+      "completion-score-smoke-reference",
+      "--dataset",
+      "results/completion/frozen/regular1568.jsonl",
+      "--dtype",
+      "float32",
+      "--limit",
+      "2",
+      "--out-dir",
+      "results/completion"
+    ],
+    "output": "results/completion/wordlevel_completion-score-smoke-reference.jsonl",
+    "expected_keys": 2,
+    "state": "pending",
+    "log": "results/completion/logs/score-smoke-reference.log"
+  },
+  {
+    "name": "score-smoke-candidate",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "results/completion/code/score_candidates.py",
+      "--model",
+      "models/Qwen2.5-0.5B",
+      "--tag",
+      "score-smoke-candidate",
+      "--dataset",
+      "results/completion/frozen/regular1568.jsonl",
+      "--dtype",
+      "float32",
+      "--limit",
+      "2"
+    ],
+    "output": "results/completion/score-smoke-candidate.jsonl",
+    "expected_keys": 2,
+    "state": "pending",
+    "log": "results/completion/logs/score-smoke-candidate.log"
+  },
+  {
+    "name": "score-05b-v1",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "results/completion/code/score_candidates.py",
+      "--model",
+      "models/Qwen2.5-0.5B",
+      "--tag",
+      "score-05b-v1",
+      "--dataset",
+      "results/completion/frozen/regular1568.jsonl",
+      "--dtype",
+      "bfloat16"
+    ],
+    "output": "results/completion/score-05b-v1.jsonl",
+    "expected_keys": 1568,
+    "state": "pending",
+    "log": "results/completion/logs/score-05b-v1.log",
+    "requires_score_check": true
+  },
+  {
+    "name": "completion-05bi-fields-v1",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "scripts/02_extract_instruct.py",
+      "--model",
+      "models/Qwen2.5-0.5B-Instruct",
+      "--tag",
+      "completion-05bi-fields-v1",
+      "--dataset",
+      "results/completion/frozen/regular1568.jsonl",
+      "--dtype",
+      "bfloat16",
+      "--strict-term-span"
+    ],
+    "output": "results/baseline/completion-05bi-fields-v1.jsonl",
+    "expected_keys": 1568,
+    "state": "pending",
+    "log": "results/completion/logs/completion-05bi-fields-v1.log"
+  },
+  {
+    "name": "score-15b-v1",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "results/completion/code/score_candidates.py",
+      "--model",
+      "models/Qwen2.5-1.5B",
+      "--tag",
+      "score-15b-v1",
+      "--dataset",
+      "results/completion/frozen/all1717.jsonl",
+      "--dtype",
+      "bfloat16"
+    ],
+    "output": "results/completion/score-15b-v1.jsonl",
+    "expected_keys": 1717,
+    "state": "pending",
+    "log": "results/completion/logs/score-15b-v1.log",
+    "requires_score_check": true
+  },
+  {
+    "name": "completion-15bi-fields-v1",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "scripts/02_extract_instruct.py",
+      "--model",
+      "models/Qwen2.5-1.5B-Instruct",
+      "--tag",
+      "completion-15bi-fields-v1",
+      "--dataset",
+      "results/completion/frozen/all1717.jsonl",
+      "--dtype",
+      "bfloat16",
+      "--strict-term-span"
+    ],
+    "output": "results/baseline/completion-15bi-fields-v1.jsonl",
+    "expected_keys": 1717,
+    "state": "pending",
+    "log": "results/completion/logs/completion-15bi-fields-v1.log"
+  },
+  {
+    "name": "completion-15b-patch-v2",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "scripts/04_patch_hf.py",
+      "--model",
+      "models/Qwen2.5-1.5B",
+      "--tag",
+      "completion-15b-patch-v2",
+      "--dataset",
+      "results/completion/frozen/all1717.jsonl",
+      "--dtype",
+      "bfloat16",
+      "--layers",
+      "0,4,8,12,16,20,24,27"
+    ],
+    "output": "results/patching/completion-15b-patch-v2.jsonl",
+    "expected_keys": 8800,
+    "state": "pending",
+    "log": "results/completion/logs/completion-15b-patch-v2.log",
+    "batches": "results/patching/batches_completion-15b-patch-v2",
+    "key_fields": [
+      "term",
+      "layer",
+      "mode"
+    ]
+  },
+  {
+    "name": "score-7b-v1",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "results/completion/code/score_candidates.py",
+      "--model",
+      "models/Qwen2.5-7B",
+      "--tag",
+      "score-7b-v1",
+      "--dataset",
+      "results/completion/frozen/all1717.jsonl",
+      "--dtype",
+      "bfloat16"
+    ],
+    "output": "results/completion/score-7b-v1.jsonl",
+    "expected_keys": 1717,
+    "state": "pending",
+    "log": "results/completion/logs/score-7b-v1.log",
+    "requires_score_check": true
+  },
+  {
+    "name": "completion-7b-lens-v1",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "scripts/02_extract_big.py",
+      "--model",
+      "models/Qwen2.5-7B",
+      "--tag",
+      "completion-7b-lens-v1",
+      "--dataset",
+      "results/completion/frozen/all1717.jsonl",
+      "--dtype",
+      "bfloat16"
+    ],
+    "output": "results/baseline/completion-7b-lens-v1.jsonl",
+    "expected_keys": 1717,
+    "state": "pending",
+    "log": "results/completion/logs/completion-7b-lens-v1.log"
+  },
+  {
+    "name": "completion-7bi-fields-v1",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "scripts/02_extract_instruct.py",
+      "--model",
+      "models/Qwen2.5-7B-Instruct",
+      "--tag",
+      "completion-7bi-fields-v1",
+      "--dataset",
+      "results/completion/frozen/all1717.jsonl",
+      "--dtype",
+      "bfloat16",
+      "--strict-term-span"
+    ],
+    "output": "results/baseline/completion-7bi-fields-v1.jsonl",
+    "expected_keys": 1717,
+    "state": "pending",
+    "log": "results/completion/logs/completion-7bi-fields-v1.log"
+  },
+  {
+    "name": "completion-7b-patch-v2",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "scripts/04_patch_hf.py",
+      "--model",
+      "models/Qwen2.5-7B",
+      "--tag",
+      "completion-7b-patch-v2",
+      "--dataset",
+      "results/completion/frozen/all1717.jsonl",
+      "--dtype",
+      "bfloat16",
+      "--layers",
+      "0,4,8,12,16,20,24,27"
+    ],
+    "output": "results/patching/completion-7b-patch-v2.jsonl",
+    "expected_keys": 8800,
+    "state": "pending",
+    "log": "results/completion/logs/completion-7b-patch-v2.log",
+    "batches": "results/patching/batches_completion-7b-patch-v2",
+    "key_fields": [
+      "term",
+      "layer",
+      "mode"
+    ]
+  },
+  {
+    "name": "score-14b-v1",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "results/completion/code/score_candidates.py",
+      "--model",
+      "models/Qwen2.5-14B",
+      "--tag",
+      "score-14b-v1",
+      "--dataset",
+      "results/completion/frozen/regular1568.jsonl",
+      "--dtype",
+      "bfloat16"
+    ],
+    "output": "results/completion/score-14b-v1.jsonl",
+    "expected_keys": 1568,
+    "state": "pending",
+    "log": "results/completion/logs/score-14b-v1.log",
+    "requires_score_check": true
+  },
+  {
+    "name": "completion-14b-lens-v1",
+    "command": [
+      "/workspace/term-sense-interp/.venv/bin/python",
+      "-u",
+      "scripts/02_extract_big.py",
+      "--model",
+      "models/Qwen2.5-14B",
+      "--tag",
+      "completion-14b-lens-v1",
+      "--dataset",
+      "results/completion/frozen/all1717.jsonl",
+      "--dtype",
+      "bfloat16"
+    ],
+    "output": "results/baseline/completion-14b-lens-v1.jsonl",
+    "expected_keys": 1717,
+    "state": "pending",
+    "log": "results/completion/logs/completion-14b-lens-v1.log"
+  }
+]

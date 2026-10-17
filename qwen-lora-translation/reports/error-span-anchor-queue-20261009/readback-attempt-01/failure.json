@@ -1,0 +1,8 @@
+{
+  "error": "AssertionError: expected155sheets235charts, observed155and0",
+  "read_only": true,
+  "check": "[p for p in z.namelist() if p.startswith(\"xl/charts/chart\") and p.endswith(\".xml\")]",
+  "actual": "xl/drawings/charts/chart1.xml .. chart235.xml",
+  "workbook_sha_unchanged": "830e926892969c7bd09af212cdd0a9babfec0f5231de16969e7dcd3d9c5b8c62",
+  "fix": "Change locator only, verify235 actual chartSpace roots, preserve old science and workbook."
+}

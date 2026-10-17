@@ -1,0 +1,169 @@
+{
+  "dataset_id": "LANTERN_REACH_SYNTH_V01",
+  "version": "0.1",
+  "created_utc": "2026-09-21T11:15:51.724255+00:00",
+  "state": "PREPARED_NOT_TRAINED",
+  "split_assignment": "Author-designated independent scene/task families before any baseline calls; export order shuffled with seed 42.",
+  "record_counts": {
+    "train": 240,
+    "valid": 40,
+    "test": 60,
+    "control": 30
+  },
+  "group_counts": {
+    "train": 30,
+    "valid": 8,
+    "test": 12,
+    "control": 6
+  },
+  "test_strata": {
+    "routine": 30,
+    "challenge": 30
+  },
+  "module_counts": {
+    "train": {
+      "quest": 32,
+      "item": 32,
+      "combat": 40,
+      "lore": 32,
+      "ui": 32,
+      "dialogue": 48,
+      "tutorial": 24
+    },
+    "valid": {
+      "combat": 5,
+      "item": 5,
+      "dialogue": 10,
+      "ui": 10,
+      "lore": 5,
+      "quest": 5
+    },
+    "test": {
+      "combat": 10,
+      "ui": 15,
+      "tutorial": 5,
+      "dialogue": 10,
+      "quest": 5,
+      "lore": 10,
+      "item": 5
+    },
+    "control": {
+      "control_office": 5,
+      "control_service": 5,
+      "control_daily": 5,
+      "control_travel": 5,
+      "control_science": 5,
+      "control_craft": 5
+    }
+  },
+  "synthetic": true,
+  "independent_human_gold": false,
+  "selection_on_baseline_errors": false,
+  "model_generation_calls": 0,
+  "scope": "Pilot of learning synthetic project conventions, new-scene transfer and ordinary-sense retention; not evidence about real-client quality.",
+  "runtime_limit": "MLX messages are exported, but the trainer must enforce non-thinking template arguments and assistant-only masking; generic ChatDataset defaults are not certified.",
+  "source_files": [
+    {
+      "path": "data/synthetic/v0.1/authoring/control.txt",
+      "bytes": 4030,
+      "sha256": "d58784214040683819ac54fcbc1d2f83cd39ef4c144c69ee2f79df0fb06ec9a9"
+    },
+    {
+      "path": "data/synthetic/v0.1/authoring/test.txt",
+      "bytes": 11113,
+      "sha256": "af6c4e9b25572fb44abe6929dd1113ecf574c4cdcff9dfc877936816404c1575"
+    },
+    {
+      "path": "data/synthetic/v0.1/authoring/train.txt",
+      "bytes": 31157,
+      "sha256": "d4ffa66cd2df171a3693c041f99707e77a77d341d13086bb595eb179e65fdfde"
+    },
+    {
+      "path": "data/synthetic/v0.1/authoring/valid.txt",
+      "bytes": 5570,
+      "sha256": "800488ec88a3c078cde2ec2e74236fc161e385b9014eecab3b7b8ac0bf665ad3"
+    },
+    {
+      "path": "data/synthetic/v0.1/glossary.json",
+      "bytes": 2307,
+      "sha256": "24754ca38279b336f367907cfafa0c3fbd52ecb08409448d746aeb481766a810"
+    },
+    {
+      "path": "data/synthetic/v0.1/project_brief.md",
+      "bytes": 2312,
+      "sha256": "47fe46fa8028f17a1e21b95e7753b8b2651a41af47493c4e9df02df95a3263cd"
+    },
+    {
+      "path": "prompts/translation_v1.json",
+      "bytes": 1020,
+      "sha256": "e55a183d5a41f2c796ef84ee7f2d2c0a90847738937bc2ace70208949a9bbf96"
+    },
+    {
+      "path": "scripts/build_synthetic_dataset.py",
+      "bytes": 10701,
+      "sha256": "70b4dca90c50bd58029c235544e06ba960f62901621b5fd7c8947519b66b4a26"
+    }
+  ],
+  "files": [
+    {
+      "path": "annotations.jsonl",
+      "bytes": 90211,
+      "sha256": "0b07d3ae1dc0ece1ce8ee69a748a381016f720fbbc8e7c1e39d20b92d99a8708"
+    },
+    {
+      "path": "canonical/control.jsonl",
+      "bytes": 23241,
+      "sha256": "55629e5964df90ce58cdbaee6d692de393264f151a98933b503e9d8c88d7a424"
+    },
+    {
+      "path": "canonical/test.jsonl",
+      "bytes": 48289,
+      "sha256": "a6649b439355d8576fb3b9a4eddf41e8d4090d487140b0d9a2e0c93429e918eb"
+    },
+    {
+      "path": "canonical/train.jsonl",
+      "bytes": 187559,
+      "sha256": "ebd3c027468c631eea6444d7a6ce7429499541882f7178470cf17985b334cf74"
+    },
+    {
+      "path": "canonical/valid.jsonl",
+      "bytes": 30850,
+      "sha256": "e20871aeecde23b3cbd3f991c5cd9f03504ef28468b8645a4cc0a06b0c7c306e"
+    },
+    {
+      "path": "comparison.template.jsonl",
+      "bytes": 20340,
+      "sha256": "1ce7338ea2debae6cbb4ca568c8341a5faab7e6ab04089eedaa449be501cca51"
+    },
+    {
+      "path": "eval_gold/control.jsonl",
+      "bytes": 4718,
+      "sha256": "7b1907f297b03f1e494dc526656df380f9d5bb98a2f4a6d008e77e004e6f52ce"
+    },
+    {
+      "path": "eval_gold/test.jsonl",
+      "bytes": 10631,
+      "sha256": "4f664330e77143de0e84d40e5d5f5eae037138aa1cf7834fd23a79f441847cd4"
+    },
+    {
+      "path": "eval_inputs/control.jsonl",
+      "bytes": 8263,
+      "sha256": "e344a7ca338faf4bdd97403916e21eff9c4bc9d2ed41e14b7ace02ae5cb45084"
+    },
+    {
+      "path": "eval_inputs/test.jsonl",
+      "bytes": 16778,
+      "sha256": "0e0d9f0578a7e4ffc1b1a0cba8c971a3c6e72750c10ae2debcd80c37adb303fe"
+    },
+    {
+      "path": "mlx/train.jsonl",
+      "bytes": 155151,
+      "sha256": "4d98c70e7fe942e779e6443f822a940fcfbb441d1b06f2b7a82b4e62aaa4e468"
+    },
+    {
+      "path": "mlx/valid.jsonl",
+      "bytes": 25425,
+      "sha256": "2cba375b17c0eaeacd7af8bcebc42393ed6ae579afd4649d5b5a9d79e9e23c1e"
+    }
+  ]
+}

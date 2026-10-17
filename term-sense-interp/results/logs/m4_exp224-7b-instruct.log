@@ -1,0 +1,20 @@
+[exp224-7b-instruct] instruct 提取 | models/Qwen2.5-7B-Instruct | 单元=1568
+Traceback (most recent call last):
+  File "/workspace/term-sense-interp/scripts/02_extract_instruct.py", line 184, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/term-sense-interp/scripts/02_extract_instruct.py", line 92, in main
+    tok = AutoTokenizer.from_pretrained(mp, local_files_only=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 971, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1736, in from_pretrained
+    return cls._from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1932, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term-sense-interp/.venv/lib/python3.12/site-packages/transformers/models/qwen2/tokenization_qwen2.py", line 62, in __init__
+    BPE(
+ValueError: `vocab` and `merges` must be both be from memory or both filenames

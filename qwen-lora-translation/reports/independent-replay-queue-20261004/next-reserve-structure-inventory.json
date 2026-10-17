@@ -1,0 +1,80 @@
+{
+  "utc": "2026-10-04T10:55:46+00:00",
+  "status": "RESERVE_ONLY_INVENTORY_NOT_DATASET_OR_TRAINING",
+  "inputs": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/annotations.jsonl",
+      "sha256": "528249cf6ed57a2d7eaf66d74d4c5d44c441ae935dd51647382de38d5223472e",
+      "bytes": 29997755
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+      "sha256": "4957f1a525bd2afa6d230f1f63e3b583ba962dfdfc822185c818a095ca0cd3f3",
+      "bytes": 17064563
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/ids/valid.jsonl",
+      "sha256": "f04f7195889a0708592bc0b036816a70082857eeb1c773b5044e2e5660546474",
+      "bytes": 18600
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/ids/test.jsonl",
+      "sha256": "511a75db201e0b42ba3328fbe56ccf0e98b07694409dee1fa061fc1bfdd4a74b",
+      "bytes": 27900
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-real-v0.1/ids/challenge.jsonl",
+      "sha256": "39315fabb444cf7127b3edbf62426c6e45794ce06bc3e921f8cb756d19465834",
+      "bytes": 9300
+    }
+  ],
+  "counts": {
+    "reserve_not_current_pool_and_evaluation_disjoint": 1563,
+    "any_icon": 8,
+    "multiple_icon_occurrences": 2,
+    "different_icon_combinations": 2,
+    "automatically_screened_capacity_and_icon_counter_match": 2
+  },
+  "combination_candidates": [
+    {
+      "segment_id": "EK2-137fca32f47b022910ee",
+      "group_id": "EK2-G-a4933ca0fb1b0b586d38",
+      "module": "lore_description",
+      "source_icons": [
+        "@ambitious_icon!",
+        "@compassionate_icon!",
+        "@vengeful_icon!",
+        "@sign_thief_icon!"
+      ],
+      "icon_counters_match": true,
+      "existing_selection_status": "eligible_auto_screened",
+      "existing_selection_reasons": [],
+      "complete_tokens": 742,
+      "candidate_only": true,
+      "semantic_review": "NOT_RUN"
+    },
+    {
+      "segment_id": "EK2-49261bc916334d7e69cd",
+      "group_id": "EK2-G-7b593009009359740a24",
+      "module": "decision_ui",
+      "source_icons": [
+        "@wetlands!",
+        "@oasis!",
+        "@floodplains!",
+        "@black_marsh!"
+      ],
+      "icon_counters_match": true,
+      "existing_selection_status": "eligible_auto_screened",
+      "existing_selection_reasons": [],
+      "complete_tokens": 210,
+      "candidate_only": true,
+      "semantic_review": "NOT_RUN"
+    }
+  ],
+  "limitations": [
+    "Only reserve records were decoded; non-reserve records were skipped using split/ID metadata.",
+    "Challenge identities/groups were read to forbid their use, not their texts or outputs.",
+    "Heuristic screening and icon counter matching are not reference-version or semantic confirmation.",
+    "No new dataset, preference label, translation, optimizer update or API call was produced."
+  ]
+}

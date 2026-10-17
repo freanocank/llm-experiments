@@ -1,0 +1,19 @@
+[exp224-14b-instruct] instruct+省内存 提取 | models/Qwen2.5-14B-Instruct | 单元=1717
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights: 100%|██████████| 579/579 [00:00<00:00, 10408.95it/s]
+[exp224-14b-instruct] 加载完成 11s | n_layers=48
+[exp224-14b-instruct] 已有 1568 条，跳过
+[exp224-14b-instruct] 90/1717  15s  (0.2s/单元)
+[exp224-14b-instruct] 160/1717  17s  (0.1s/单元)
+[exp224-14b-instruct] 390/1717  22s  (0.1s/单元)
+[exp224-14b-instruct] 430/1717  23s  (0.1s/单元)
+[exp224-14b-instruct] 530/1717  26s  (0.0s/单元)
+[exp224-14b-instruct] 690/1717  29s  (0.0s/单元)
+[exp224-14b-instruct] 730/1717  30s  (0.0s/单元)
+Traceback (most recent call last):
+  File "/workspace/term-sense-interp/scripts/02_extract_instruct_big.py", line 183, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/term-sense-interp/scripts/02_extract_instruct_big.py", line 149, in main
+    logits = out.logits[0].float().to("cpu")
+             ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 27.99 GiB, other allocations: 704.00 KiB, max allowed: 28.08 GiB). Tried to allocate 94.00 MiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).

@@ -1,0 +1,34 @@
+{"download": "README.md", "bytes": 4963, "revision": "febb720e29a059df2e8af3ffd71dcdc9e0a24910"}
+{"download": "config.json", "bytes": 864, "revision": "febb720e29a059df2e8af3ffd71dcdc9e0a24910"}
+{"download": "pytorch_model.bin", "bytes": 2459348101, "revision": "febb720e29a059df2e8af3ffd71dcdc9e0a24910"}
+Cancellation requested; stopping current tasks.
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 633, in xet_get
+    download_files(
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/prepare_metricx.py", line 73, in <module>
+    main()
+  File "/workspace/llm-translation-lab/qwen-lora-translation/scripts/prepare_metricx.py", line 51, in main
+    p = Path(hf_hub_download(repo, item.rfilename, revision=revision, local_dir=model_root / folder, token=False))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 994, in hf_hub_download
+    return _hf_hub_download_to_local_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1304, in _hf_hub_download_to_local_dir
+    _download_to_tmp_and_move(
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1727, in _download_to_tmp_and_move
+    xet_get(
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 628, in xet_get
+    with progress_cm as progress:
+         ^^^^^^^^^^^
+  File "/workspace/llm-translation-lab/qwen-lora-translation/.venv-eval/lib/python3.12/site-packages/tqdm/std.py", line 1144, in __exit__
+    def __exit__(self, exc_type, exc_value, traceback):
+
+KeyboardInterrupt

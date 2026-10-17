@@ -1,0 +1,182 @@
+{
+  "created_utc": "2026-10-08T11:24:22+00:00",
+  "status": "PREREGISTERED_BEFORE_NEW_SFT_GPU_ACTIVITY",
+  "hypothesis": "After53DPO all53 teacher-forced margins positive but3of9 mined errors stillgreedy, test purecompletionSFT on same53chosen/order/exposure fromG750. No assumed gain; previous44SFT negative retained.",
+  "scope": "POST_TEST_EXPLORATORY_SAME53_CHOSEN_OBJECTIVE_COMPARISON",
+  "initializer": "adapters/2026-09-24_metricx_strong_sft_low_lr_01/step-0750",
+  "initializer_sha256": "96b05222bea2d577e211b06e808f040935ff59968b64eb6e692d19e74a85f1cc",
+  "initializer_selection": "Frozen original seed42 G750, never reselected using exposed regression.",
+  "base_model": "/home/researcher/Models/mlx/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "rank": 16,
+  "layers": 32,
+  "scale": 20,
+  "dropout": 0,
+  "learning_rate": 1e-06,
+  "optimizer": "Fresh Adam in both arms; betas.9/.999,epsilon1e-8,bias correction",
+  "gradient_clip": 1.0,
+  "batch_size": 2,
+  "seed": 42,
+  "steps": 44,
+  "passes": 2,
+  "checkpoints": [
+    22,
+    44
+  ],
+  "DPO_beta": 0.1,
+  "DPO_label_smoothing": 0,
+  "SFT_auxiliary_loss": 0,
+  "loss": {
+    "sft": "arithmetic mean of two per-example completion-token mean NLL values",
+    "dpo": "arithmetic mean of two standard DPO losses, summed completion logp inside each"
+  },
+  "reference_cache": "Copy exact audited same53G750 differentiable-graph constants for diagnostics; no reference optimizer. SFT objective has no reference-policy or negative term.",
+  "technical_probe": "Existing parentDPO identity first/longest plus independent direct-logsoftmax completionSFT gradient short/long;two raw-gradient mean checks;finite496gradients;save/reload/reset exactfirstAdamstep replay;full200native validation0/22/44/reload.",
+  "selection": "Fixed44 endpoint;22 is diagnostic, no checkpoint choice using dev or exposed regression.",
+  "training_data": "Exact frozen53project original chosen strings/tokens; no target or negative rewrite, no new sources, same88order as53DPO.",
+  "max_training_sequence": 1024,
+  "truncation": false,
+  "max_metal_memory_GiB": 16,
+  "inference": "Same frozen source/module/key prompt, native greedy TF32=1,max512; no glossary/extra context.",
+  "regression_prompts": "runs/2026-09-27_independent_test300_01/inputs/prompts.jsonl",
+  "generation_run": "runs/2026-10-08_deployment_sft_generation_01",
+  "evaluation": {
+    "dev_rows": 200,
+    "exposed_regression_rows": 300,
+    "quality": [
+      "full COMET",
+      "corpus BLEU zh",
+      "chrF"
+    ],
+    "primary_contrast": "deployment53_sft minus frozen deployment53_dpo; samechosen data/order/updates/initializer. SFT completiontoken mean objective versus summed-logp DPO with negatives; not equalcompute.",
+    "COMET_overflow": "Keep whole raw text and all candidates. Stop new scoring/queue on any new over-capacity candidate; repair scoring ability in a separately versioned attempt before making a full COMET claim. Do not truncate, omit or invent scores.",
+    "dev_gate": "Full COMET;zero caps/empty/large dynamic repetitions;COMET and BLEU points >= G_parent;syntax-review candidates <= parent. Candidate flags are not human error accuracy.",
+    "regression_reselection": false,
+    "DeepSeek": "Reuse ten frozen rounds with uncertainty; no API calls."
+  },
+  "numerical_policy": {
+    "training_floating_dtype": "float32",
+    "training_MLX_ENABLE_TF32": "0",
+    "reference_path": "Exact same differentiable shared DPO value_and_grad graph, auxiliary chosen/rejected logps; no forward-only cache.",
+    "base_quantization": "packed4bit unchanged",
+    "evaluation": "separate serial native precision TF32=1",
+    "initial_loss_log2_absolute_tolerance": 1e-05,
+    "initial_gradient_identity_absolute_tolerance": 1e-05
+  },
+  "limitations": [
+    "Assistant review/project references not human gold.",
+    "Dev and300regression repeatedly exposed,challengebodysealed.",
+    "Same53chosen/raw tokens/order/updates, but objective length normalization, negative training and compute differ.",
+    "Prior44SFT repetition failure is retained; no assurance newSFT willimprove.",
+    "30rowgreedy diagnostic is posthoctraining-side, not independent confirmation."
+  ],
+  "references": [
+    {
+      "title": "Direct Preference Optimization",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "role": "Reuse previously verified standard DPO formulation; local MLX adaptation."
+    },
+    {
+      "title": "MLX value_and_grad auxiliary outputs",
+      "url": "https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.value_and_grad.html",
+      "role": "Matched reference and optimized forward path; local exact-gradient diagnostic retained."
+    }
+  ],
+  "arms": {
+    "sft": {
+      "run": "runs/2026-10-08_deployment_sft_01",
+      "package": "data/prepared/ek2-deployment-errors-v1-20261008",
+      "initial_loss_reference_run": "runs/2026-10-08_deployment_error_dpo_01",
+      "pairs": 53,
+      "legacy_pairs": 44,
+      "new_pairs": 9,
+      "training_groups": 24,
+      "steps": 44,
+      "examples_seen": 88,
+      "effective_batch_size": 2,
+      "chosen_tokens_total": 7731,
+      "rejected_tokens_total": 7533,
+      "chosen_tokens_per_unique_pass": 4631,
+      "rejected_tokens_per_unique_pass": 4503,
+      "max_complete_sequence": 638,
+      "exposure_origins": {
+        "legacy44": 73,
+        "deployment_greedy9": 15
+      },
+      "frequency_counts": {
+        "2": 35,
+        "1": 18
+      },
+      "effective_exposure_passes": 1.6603773584905661,
+      "optimized_rejected_tokens_total": 0
+    }
+  },
+  "frozen_data": [
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/canonical/train_sft.jsonl",
+      "sha256": "8bae9230e724f4c197ece85b5a3df47b713a3cbf39480afd0cc833aaae56472e",
+      "bytes": 154851
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/canonical/valid.jsonl",
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "bytes": 483903
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/preference-pairs.json",
+      "sha256": "86a249272708b85ba16e7347e7bf5ad393c8d0eade079a549497e2949cdccd0a",
+      "bytes": 539998
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/prompt.json",
+      "sha256": "93355c89f3b7a9c1bef6022547ad844b9f83d4023988d094833547fbc8802d18",
+      "bytes": 1222
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/selection.json",
+      "sha256": "7b1152415314592f469fd00173d9ad5979a0be78759e88b434b52d923c5ecf66",
+      "bytes": 3451
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/training/sft/train.jsonl",
+      "sha256": "6068e04fb3de059db46218c1e4e9adc0b8d2baf8c93aecfe433f2fc61a24b5a4",
+      "bytes": 68973
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/training/sft/valid.jsonl",
+      "sha256": "4fc91e6eaa9dbbdcb4275054f483876ad25a8e1e7e54b08e414c3f84b55164ad",
+      "bytes": 173375
+    },
+    {
+      "path": "/workspace/llm-translation-lab/qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/training-order.json",
+      "sha256": "879b0497ac228169360e4e8220aea950f0025c846f053a73e6017c756d670604",
+      "bytes": 8944
+    }
+  ],
+  "micro_batch_size": 1,
+  "gradient_accumulation": 2,
+  "reference_cache_source": "runs/2026-10-08_deployment_error_dpo_01/inputs/reference-logps.json",
+  "reference_cache_sha256": "cfa8c7ff1d86f91156b761389b52e7a83e655a9dc714aa58c5da8389427aca60",
+  "gradient_accumulation_probe": {
+    "groups": "first two pairs; first pair plus longest complete sequence",
+    "max_absolute_difference": 1e-05,
+    "max_relative_L2": 1e-05,
+    "max_loss_difference": 0.0001,
+    "formal_updates_before_pass": 0,
+    "failure_policy": "retain full inputs and all raw/direct tensors; stop; do not relax tolerance"
+  },
+  "exposure_budget": 88,
+  "paired_control": {
+    "report": "reports/deployment-error-dpo-20261008",
+    "arm": "deployment53_dpo",
+    "run": "runs/2026-10-08_deployment_error_dpo_01",
+    "evidence": "Actual500audited53DPO caches; exactsame53chosen/data/order/parent/7731chosen exposuretokens44updates88examples. SFT does not optimize7533rejected tokens; not compute-matched."
+  },
+  "generated_arms": [
+    "sft"
+  ],
+  "result_key": "deployment53_sft",
+  "expected_single_probe_count": 2,
+  "expected_accumulation_probe_count": 2,
+  "expected_sft_gradient_probe_count": 2
+}

@@ -1,0 +1,66 @@
+{
+  "version": "2026-09-23-luna-selection-only-sft-frozen-v1",
+  "status": "FROZEN_BEFORE_TRAINING",
+  "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+  "base_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "dataset": "data/prepared/ek2-sft-v4-luna-selection-pilot-attempt02-20260923",
+  "dataset_manifest_sha256": "49fba5f29444a24db7c09b48dcad7ae6abf4e0b1d4ffaba41e82925c74fa3f0b",
+  "train_count": 6928,
+  "supervised_tokens": 193114,
+  "reference": {
+    "run": "runs/2026-09-22_sft_lr5e6_01",
+    "adapter": "adapters/2026-09-22_sft_lr5e6_01/step-1006",
+    "adapter_sha256": "a1856da567a29a4fccb839e87c885ff3741e4086031fb8e9103ff6ebfb294c62"
+  },
+  "arms": {
+    "luna_selection_only": {
+      "rank": 8,
+      "learning_rate": 5e-06,
+      "initialization": "fresh_base"
+    }
+  },
+  "validation_steps": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000,
+    6928
+  ],
+  "checkpoint_selection": "minimum reference-token-weighted validation loss over predeclared checkpoints; earliest tie",
+  "selection_excludes_untrained_initializer": true,
+  "epochs": 1,
+  "batch_size": 1,
+  "seed": 42,
+  "last_blocks": 32,
+  "lora_direct_scale": 20,
+  "dropout": 0,
+  "optimizer": "fresh Adam",
+  "lr_schedule": "constant",
+  "gradient_clip_norm": 1.0,
+  "max_sequence_tokens": 1024,
+  "truncation": false,
+  "same_prompt_and_validation": true,
+  "new_data_are_original_project_translations": true,
+  "model_generated_rewrite_count": 0,
+  "experiment_question": "Does a same-size, model-guided selection of 20 original project pairs improve full-200 development COMET and BLEU versus the existing v2 rank8/all32 SFT?",
+  "single_changed_training_variable": "training dataset selection: 20 matched-module original-project pairs swapped at fixed 6928 steps",
+  "control_run": "runs/2026-09-23_sft_expanded_depth32_lore_ui_01",
+  "candidate_run": "runs/2026-09-23_sft_luna_selection_only_01",
+  "parent_protocol": "configs/sft_expanded_depth32_lore_ui_20260923.json",
+  "parent_protocol_sha256": "781d3fe16b14b9162df31dd6085cc1b8b5922d030b600a48d5c845cfb92be1e9",
+  "runner": "scripts/run_expanded_sft_depth32_v2.py",
+  "limitations": [
+    "Teacher selection and replacement content/group coverage change together; not a human-certified correction study",
+    "Model rewrites are excluded, so this does not test direct response distillation",
+    "The same 200 development records have been repeatedly used to choose trials; final test/challenge remain untouched",
+    "Single local seed; validation bootstrap intervals are descriptive and do not correct for repeated selection"
+  ],
+  "frozen_from_proposal_sha256": "fff81b2f8ca2e0c48870402197323b83574f0affa61102ef3229dcf43e7e5cdc",
+  "test_challenge": "NOT_USED_FOR_SELECTION",
+  "arm": "luna_selection_only",
+  "rank": 8,
+  "learning_rate": 5e-06,
+  "initialization": "fresh_base"
+}

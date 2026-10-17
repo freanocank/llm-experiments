@@ -1,0 +1,41 @@
+{
+  "intake": {
+    "archive_hash": "PASS",
+    "zip_crc": "PASS",
+    "independent_yml_row_count": 123233,
+    "yml_files": 585,
+    "source_pairs_in_target_archive": false
+  },
+  "alignment": {
+    "unique_target_ids": 118554,
+    "candidate_pairs_read_back_against_both_archives": 12427,
+    "candidate_file_hashes": "PASS",
+    "final_splits_created": false,
+    "independent_human_reference_review": "NOT_RUN"
+  },
+  "preservation": {
+    "synthetic_files_matching_original_manifest": 20,
+    "training": "NOT_RUN",
+    "model_generation": "NOT_RUN"
+  },
+  "script_sha256": {
+    "scripts/inspect_paratranz_archive.py": "c93cc50b26e8719e72af49c96bc85299defd3a85bbae9df34edc360dfc9a3ba3",
+    "scripts/align_ek2_localization.py": "bdd201a156c56a30b4c4b93e90a63edfe2a6e59b95f170c83699b1a4756cb6df"
+  },
+  "repository_check": {
+    "checked_utc": "2026-09-21T12:15:38.082356+00:00",
+    "status": "FAIL_UNRELATED_ROOT_LAYOUT",
+    "python_syntax_files": 258,
+    "frozen_files_checked": 719,
+    "navigation_documents_checked": 262,
+    "errors": [
+      "Extra visible root entry: repetition-mechanism.zip",
+      "Extra visible root entry: translation_norm_intervention.zip"
+    ],
+    "note": "Both ZIPs are outside this task scope and were left unchanged; repetition-mechanism.zip was newly observed during concurrent workspace work."
+  },
+  "maintenance_unit_tests": {
+    "passed": 6,
+    "failed": 0
+  }
+}

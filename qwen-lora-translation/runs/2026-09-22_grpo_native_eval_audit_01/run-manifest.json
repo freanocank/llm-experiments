@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qwen-lora-translation",
+  "run_id": "2026-09-22_grpo_native_eval_audit_01",
+  "created_utc": "2026-09-22T11:05:31.768942+00:00",
+  "status": "complete",
+  "validation_status": "ALL_200_HISTORICAL_SFT_OUTPUTS_EXACTLY_REPRODUCED",
+  "question": "Recorded gate stage in the full-FP32 GRPO queue",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependencies_file": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/environment.lock.txt"
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": null,
+    "tokenizer_id": null,
+    "tokenizer_revision": null,
+    "dtype": "native BF16/FP32 and packed 4-bit",
+    "device": "Apple Metal GPU"
+  },
+  "generation": {
+    "do_sample": null,
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": null,
+    "eos_token_ids": null,
+    "other_stop_rules": null,
+    "postprocessing": null
+  },
+  "command": "/home/researcher/venvs/mlx-vlm/bin/python scripts/check_grpo_native_evaluation.py --run-dir /workspace/llm-translation-lab/qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01",
+  "inputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/check_grpo_native_evaluation.py",
+      "bytes": 3889,
+      "sha256": "ecd30273b8315baf9073dbe9716dab28ac28eec1229eb5fe15346671114528bf"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/config.json",
+      "bytes": 197,
+      "sha256": "57e2ec85b2c38b495ccf492726da797a9a7905521541f094f621122bd74ff616"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/environment.lock.txt",
+      "bytes": 1215,
+      "sha256": "73c646842eaa969872ef7d7d899ff5563a1db941a25e6a72d902758f4e2e3b82"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/grpo_native_eval.py",
+      "bytes": 3590,
+      "sha256": "e3438abd12a3f3510f335456144dc59964a9eabf3fcb092a2d77048054cb5e4d"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/machine.local.json",
+      "bytes": 226,
+      "sha256": "2e4fb74044752e4e1fed7c89c1b186daa65e9eaa69a4e8aeb1cad86b9af4c2bc"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/mlx_vlm_source.zip",
+      "bytes": 2820075,
+      "sha256": "9aade3368eca805b7a43bdf47a93b4371d29d230b93afb353c5a52cdaaf8c7a9"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/request.local.json",
+      "bytes": 925765,
+      "sha256": "b3e1db35aa823ff5c47fb5440033f6887960bb82b3cd963c783ef5027937306a"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/run_ek2_sft.py",
+      "bytes": 15445,
+      "sha256": "f4113dff143b1393df63b0eaffed8ebb79809da23741d9283092c916527f0d3c"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/run_valid_comparison.py",
+      "bytes": 8333,
+      "sha256": "f26764c4bc8798326ca489c7bfc0ad12d88877159b1d2cb496efcd2aac3db822"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/runtime_source_manifest.json",
+      "bytes": 188372,
+      "sha256": "c62228d2316616481053fa41002a2e6bc743a563ecec735d09c0b1796aa75986"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/inputs/sft_support.py",
+      "bytes": 5603,
+      "sha256": "76b2c52200aefbb20854574d6503d448db2a05ab91395c90cfd023feefa21843"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/outputs/native.local.json",
+      "bytes": 187250,
+      "sha256": "15d685b5973705ed5bf614d65fb9953a2efb415a397ecedeb2cafdb823e51801"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/outputs/result.json",
+      "bytes": 235,
+      "sha256": "c1ad886c38e73c3def84cb597bb7d73ca2b9a8cedea7b8224d2ad7c977802482"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/logs/events.jsonl",
+      "bytes": 101,
+      "sha256": "fb977d075db9c2f89414976da4fa97d7abf9fd8ff317bea1c95d2eb0f829eace"
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-09-22_grpo_native_eval_audit_01/logs/native.log",
+      "bytes": 175,
+      "sha256": "7f16515da7c898452486a95b608a6997330df26d5a9bba8b40cb11e42e819ad4"
+    }
+  ],
+  "notes": [
+    "null 表示尚未记录；不要用框架默认值补填。创建模板不表示已经运行。文件清单项使用仓库相对 path、bytes、sha256。",
+    "Repository has no HEAD at run start. Exact runner/config bytes and installed MLX-VLM source are snapshotted; no shared package or model file is modified."
+  ],
+  "started_utc": "2026-09-22T11:05:32+00:00",
+  "finished_utc": "2026-09-22T11:12:08+00:00"
+}

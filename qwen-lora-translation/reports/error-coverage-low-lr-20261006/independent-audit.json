@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-06T05:10:07+00:00",
+  "training": [
+    {
+      "arm": "lower_lr58_dpo",
+      "steps": 44,
+      "pairs": 58,
+      "examples_seen": 88,
+      "budget": {
+        "chosen": 7557,
+        "rejected": 7312
+      },
+      "legacy44_references_and_pair_fields_exact": true,
+      "new14_reference_cache_finite": true,
+      "same_update_exposure_budget_not_token_or_repeat_matched": true,
+      "run_manifest": {
+        "path": "/workspace/llm-translation-lab/qwen-lora-translation/runs/2026-10-06_error_coverage_low_lr_dpo_01/run-manifest.json",
+        "sha256": "d89bc597905e010129a2a01645910e32d507fd81690f547d171247946d8790a3",
+        "bytes": 10008
+      }
+    }
+  ],
+  "checks": [
+    {
+      "split": "dev200",
+      "records": 200,
+      "systems": 23,
+      "all_full_corpus_metrics_and_pairwise_intervals_recomputed_three_bootstrap_draws_cross_checked": true
+    },
+    {
+      "split": "regression300",
+      "records": 300,
+      "systems": 23,
+      "all_full_corpus_metrics_and_pairwise_intervals_recomputed_three_bootstrap_draws_cross_checked": true
+    }
+  ],
+  "new_raw_output_links_verified": 500,
+  "all_cached_results_unchanged": true,
+  "dev_selection_independently_recomputed_before_regression": true,
+  "summary": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/reports/error-coverage-low-lr-20261006/summary.json",
+    "sha256": "a37a15fc76925f68a78ccd555a3818a971fbf11435cdd73f1230fb780ede2a1b",
+    "bytes": 47202
+  }
+}

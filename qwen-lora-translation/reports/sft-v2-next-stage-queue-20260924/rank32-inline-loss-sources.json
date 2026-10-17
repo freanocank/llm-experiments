@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "rank32-validation",
+      "title": "固定训练预算下的验证loss",
+      "queries": [
+        {
+          "id": "rank32-final-validation-nodes",
+          "source": {
+            "label": "相同训练预算的容量对照",
+            "files": [
+              {
+                "label": "sft-v2-rank16-resumed-20260924/summary.json"
+              },
+              {
+                "label": "sft-v2-rank32-20260924/summary.json"
+              }
+            ],
+            "filters": [
+              "同一6928条真实训练语料",
+              "同一200条开发验证语料",
+              "全32层 LoRA、学习率5e-6、一轮"
+            ],
+            "caveats": [
+              "每组只有一个训练种子。验证loss衡量参考译文预测误差，与COMET或BLEU不是同一个指标。",
+              "最终测试和挑战集未用于本次比较。"
+            ],
+            "metricDefinitions": [
+              {
+                "id": "validation-loss",
+                "label": "验证loss",
+                "definition": "验证loss按参考译文的监督token加权，数值越低表示对这些参考译文的预测误差越小。"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "step": 1000,
+              "validation_loss": 1.3026258497524157,
+              "rank": "rank16"
+            },
+            {
+              "step": 2000,
+              "validation_loss": 1.2729227138856183,
+              "rank": "rank16"
+            },
+            {
+              "step": 3000,
+              "validation_loss": 1.256970754346819,
+              "rank": "rank16"
+            },
+            {
+              "step": 4000,
+              "validation_loss": 1.2368220157402368,
+              "rank": "rank16"
+            },
+            {
+              "step": 5000,
+              "validation_loss": 1.2357366478496379,
+              "rank": "rank16"
+            },
+            {
+              "step": 6000,
+              "validation_loss": 1.220951183163651,
+              "rank": "rank16"
+            },
+            {
+              "step": 6928,
+              "validation_loss": 1.219385681971712,
+              "rank": "rank16"
+            },
+            {
+              "step": 1000,
+              "validation_loss": 1.2971777981337655,
+              "rank": "rank32"
+            },
+            {
+              "step": 2000,
+              "validation_loss": 1.2687198186371498,
+              "rank": "rank32"
+            },
+            {
+              "step": 3000,
+              "validation_loss": 1.2563761597393197,
+              "rank": "rank32"
+            },
+            {
+              "step": 4000,
+              "validation_loss": 1.2344688357693447,
+              "rank": "rank32"
+            },
+            {
+              "step": 5000,
+              "validation_loss": 1.239937810879368,
+              "rank": "rank32"
+            },
+            {
+              "step": 6000,
+              "validation_loss": 1.2358511710056037,
+              "rank": "rank32"
+            },
+            {
+              "step": 6928,
+              "validation_loss": 1.225505014228948,
+              "rank": "rank32"
+            }
+          ],
+          "columns": [
+            "step",
+            "validation_loss",
+            "rank"
+          ],
+          "capturedAt": "2026-09-24T05:48:13.929788+00:00"
+        }
+      ]
+    }
+  ]
+}

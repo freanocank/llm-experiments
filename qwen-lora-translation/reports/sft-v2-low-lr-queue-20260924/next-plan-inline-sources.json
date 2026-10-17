@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "next-experiment-plan",
+      "title": "G之后执行匹配的低学习率SFT",
+      "queries": [
+        {
+          "id": "registered-low-lr-protocol",
+          "summary": "新增一组常数学习率1e-6续训；其他训练设置与已完成的5e-6续训对照保持一致，两个新端点均完整评分。",
+          "source": {
+            "label": "低学习率协议与后续计划",
+            "files": [
+              {
+                "label": "configs/sft_v2_low_lr_20260924.json"
+              },
+              {
+                "label": "docs/15-后续实验计划-20260924.md"
+              },
+              {
+                "label": "sft-v2-low-lr-queue-20260924/cpu-preflight.json"
+              }
+            ],
+            "filters": [
+              "使用冻结的6928条真实训练数据",
+              "两个端点评测使用同一200条开发验证"
+            ],
+            "caveats": [
+              "更小的更新幅度能否改善质量仍待实验，CPU前检不代表GPU训练已经开始或质量已提高。",
+              "种子复验与针对性数据复查仅是条件规划，尚未加入执行队列。",
+              "最终test/challenge未用于调参。"
+            ],
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "恢复与对照前检",
+                "detail": "CPU实际核验115项来源文件，复核训练顺序和96841监督token。真实Adam除learning_rate外的993个状态张量完全相同；错误父学习率被拒绝。"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "arm": "旧续训对照",
+              "learning_rate": 5e-06,
+              "new_steps": 3464,
+              "train_records": 6928,
+              "state": "已完成"
+            },
+            {
+              "arm": "新低学习率续训",
+              "learning_rate": 1e-06,
+              "new_steps": 3464,
+              "train_records": 6928,
+              "state": "前检通过，等待G退出"
+            }
+          ],
+          "columns": [
+            {
+              "field": "arm",
+              "label": "实验组"
+            },
+            {
+              "field": "learning_rate",
+              "label": "学习率"
+            },
+            {
+              "field": "new_steps",
+              "label": "新增更新次数"
+            },
+            {
+              "field": "train_records",
+              "label": "训练词条数"
+            },
+            {
+              "field": "state",
+              "label": "状态"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finite-queue-status",
+      "title": "当前仅G组占用训练GPU",
+      "queries": [
+        {
+          "id": "live-launch-readback",
+          "source": {
+            "label": "实际进程与启动核查",
+            "files": [
+              {
+                "label": "sft-v2-low-lr-queue-20260924/launch-independent-readback.json"
+              },
+              {
+                "label": "sft-v2-low-lr-queue-20260924/plan.json"
+              },
+              {
+                "label": "sft-v2-low-lr-queue-20260924/G-train-prefix-at-launch.jsonl"
+              }
+            ],
+            "caveats": [
+              "运行数字是核查时快照，最终G分数尚未产生。新队列等待一次进程退出事件，未设置周期性自动检测。"
+            ],
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "真实运行核查",
+                "detail": "进程列表确认G训练与父队列存活，新队列处于等待退出事件状态。已保存370条完成步骤的日志前缀，并核对字节哈希一致。"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "experiment": "G",
+              "state": "运行中",
+              "completed_groups": 370,
+              "target_groups": 1003
+            },
+            {
+              "experiment": "低学习率SFT",
+              "state": "等待G；尚无训练更新",
+              "completed_groups": null,
+              "target_groups": null
+            }
+          ],
+          "columns": [
+            "experiment",
+            "state",
+            "completed_groups",
+            "target_groups"
+          ],
+          "capturedAt": "2026-09-24T06:29:33+00:00"
+        }
+      ]
+    }
+  ]
+}

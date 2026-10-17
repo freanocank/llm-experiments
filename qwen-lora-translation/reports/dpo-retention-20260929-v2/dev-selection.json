@@ -1,0 +1,28 @@
+{
+  "status": "FROZEN_BEFORE_NEW_REGRESSION_OUTPUTS",
+  "utc": "2026-09-29T04:48:00+00:00",
+  "protocol": {
+    "path": "/workspace/llm-translation-lab/qwen-lora-translation/configs/dpo_retention_v2_20260929.json",
+    "sha256": "6c4f93f4ce343f58c640f930923de8a63e9389d6f53791752d7b212d523403c1",
+    "bytes": 10188
+  },
+  "eligibility": {
+    "anchored": {
+      "gates": {
+        "full_COMET": true,
+        "no_caps": true,
+        "no_empty": true,
+        "no_large_dynamic_repetition": true,
+        "COMET_point_not_below_parent": true,
+        "BLEU_point_not_below_parent": false,
+        "raw_syntax_review_count_not_above_parent": true
+      },
+      "eligible": false
+    }
+  },
+  "provisional_candidate": null,
+  "eligible_order": [],
+  "decision": "NO_ENDPOINT_PASSES_DEV_GATE",
+  "interpretation": "point-value exploration, not statistical noninferiority or human quality certification",
+  "regression_policy": "evaluate the fixed alpha1 endpoint; cached alpha0 scores only after exact control replay; no regression reselection"
+}
