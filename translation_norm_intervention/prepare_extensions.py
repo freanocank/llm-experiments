@@ -74,6 +74,8 @@ def main():
                     final_readout_control='Six original exploratory starter cases, both conditions, four modes; architectural positive control.',
                     restoration_geometry={'maximum_norm_relative_error':1e-6,'minimum_cosine':.999999})
     identity_path=args.identity or args.source_run/'frozen/model-identity.json'
+    for key in ['smoke_layers','smoke_scales','exploration_layers','exploration_scales']:
+        protocol.pop(key,None)
     identity=json.loads(identity_path.read_text())
     if args.identity: protocol['upstream_revision']=identity.get('upstream_revision')
     frozen=run/'frozen';(frozen/'code').mkdir(parents=True)
@@ -88,6 +90,8 @@ def main():
     for name in names:shutil.copy2(Path(__file__).with_name(name),frozen/'code'/name)
     write_json(run/'status.json',{'status':'prepared','model_runs':0,'expected_records':protocol['expected_records']})
     prepare_manifest(run,repository,protocol)
+    (run/'README.md').write_text('English | [中文](README_ZH.md)\n\n# '+question+'\n\nThis is a separately frozen '+args.kind+' batch. Read [protocol](frozen/protocol.json), [status](status.json) and [run manifest](run-manifest.json). Previously exposed synthetic cases are reused; no independent human certification or general quality-gain claim. See the owning experiment guide for context.\n')
+    (run/'README_ZH.md').write_text('[English](README.md) | 中文\n\n# 残差干预扩展：'+args.kind+'\n\n本批单独冻结。查看[方案](frozen/protocol.json)、[状态](status.json)和[运行清单](run-manifest.json)。沿用已暴露的合成样本，不作为新的独立测试集；未做独立人工语义认证，不预设质量提升。\n')
     print(json.dumps({'prepared':str(run),'kind':args.kind,'cases':len(cases),'expected_records':protocol['expected_records']}))
 
 
