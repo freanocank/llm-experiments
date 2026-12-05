@@ -4,6 +4,8 @@ English | [中文](README_ZH.md)
 
 # Run records
 
+- [2026-11-17 terminology fine-tuning mixture audit](2026-11-17_terminology_mix_audit_01/README.md) — Corpus screening complete. Model comparison planned.
+
 - [sft_smoke_01](2026-09-22_sft_smoke_01/README.md): technical checks passed; archival finalization failed, preserved.
 - [sft_smoke_02](2026-09-22_sft_smoke_02/README.md): corrected archival path; complete technical pass.
 - [sft_01](2026-09-22_sft_01/README.md): complete, 1,006 real SFT updates.

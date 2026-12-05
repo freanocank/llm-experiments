@@ -1,0 +1,457 @@
+{
+  "audit_utc": "2026-11-17T05:47:43.347210+00:00",
+  "scope": "Metadata and visible-text screening; no model execution or new human ratings",
+  "term_regex": "\\bclaims?\\b",
+  "training_snapshot": {
+    "file": {
+      "path": "qwen-lora-translation/data/prepared/ek2-sft-v3-curated-pilot-20260923/canonical/train_sft.jsonl",
+      "bytes": 17064679,
+      "sha256": "5e546ed00d07f36aa183729d41b4b4276bcad3f57264c32d2f5a9dedbb550a52",
+      "rows": 6928
+    },
+    "literal_hits": 61,
+    "independent_human_reviewed_rows": 0
+  },
+  "search_corpus": {
+    "path": "qwen-lora-translation/data/prepared/ek2-real-v0.1/annotations.jsonl",
+    "bytes": 29997755,
+    "sha256": "528249cf6ed57a2d7eaf66d74d4c5d44c441ae935dd51647382de38d5223472e",
+    "rows": 12427
+  },
+  "corpus_rules": {
+    "path": "qwen-lora-translation/data/prepared/ek2-real-v0.1/frozen_code/corpus_rules.py",
+    "bytes": 13566,
+    "sha256": "2171fe84c67f5c2c7d233b71c332151d4bfef402e7d857e88d67b86f8a666a3b"
+  },
+  "corpus_literal_hits": 140,
+  "corpus_visible_hits": 133,
+  "independent_human_reviewed_visible_hits": 0,
+  "overlap_method": "Match segment ID, source file and key together, or whitespace-normalized case-folded source. Expand matches to the search corpus's existing leakage groups.",
+  "training_files": [
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/canonical/train_sft.jsonl",
+      "bytes": 124763,
+      "sha256": "1601af97f783727b7d3d57fa906e26ecf97d08ad5f46f05fd9d42c21d1666c3e",
+      "rows": 44
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft01/canonical/train_grpo.jsonl",
+      "bytes": 2237411,
+      "sha256": "060125b9904062c072f195d85394278b73e2fba212f303446ac9f08a4108c3a1",
+      "rows": 1000
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft01/canonical/train_sft.jsonl",
+      "bytes": 2176815,
+      "sha256": "81214098287d0fae6370344ee020423cf24e788f8eba55915474e390b243f5fe",
+      "rows": 1013
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft02/canonical/train_grpo.jsonl",
+      "bytes": 2426975,
+      "sha256": "505e207326eb4c0fc36b054ca5ad36883799b21f49cd290a2c2c3cb81f533d65",
+      "rows": 1000
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft02/canonical/train_sft.jsonl",
+      "bytes": 2462185,
+      "sha256": "55aa9323a969abd5e863f96dc5ac005734770cee34bdb0c91d1ca8ffc3b1ba90",
+      "rows": 1000
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft03/canonical/train_grpo.jsonl",
+      "bytes": 2443554,
+      "sha256": "071e0f7a6e181b884f14c5ab926eb031a03af809917f43886dfff81f17205015",
+      "rows": 1003
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft03/canonical/train_sft.jsonl",
+      "bytes": 2477468,
+      "sha256": "79cfc4dc0f5d124f4c58389eb42b05f5ee924a224fc39c9266710e2f0d4f40f7",
+      "rows": 1006
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft04/canonical/train_grpo.jsonl",
+      "bytes": 2443554,
+      "sha256": "071e0f7a6e181b884f14c5ab926eb031a03af809917f43886dfff81f17205015",
+      "rows": 1003
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft04/canonical/train_sft.jsonl",
+      "bytes": 2477468,
+      "sha256": "79cfc4dc0f5d124f4c58389eb42b05f5ee924a224fc39c9266710e2f0d4f40f7",
+      "rows": 1006
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/canonical/train_sft.jsonl",
+      "bytes": 180851,
+      "sha256": "7cf73c1cc6b32ad99328bfc08cbcc4578a9ea9666c6e69089b5f8f49751d5b45",
+      "rows": 61
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/canonical/train_sft.jsonl",
+      "bytes": 154851,
+      "sha256": "8bae9230e724f4c197ece85b5a3df47b713a3cbf39480afd0cc833aaae56472e",
+      "rows": 53
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-deployment-priority-20261009/canonical/train_sft.jsonl",
+      "bytes": 180851,
+      "sha256": "7cf73c1cc6b32ad99328bfc08cbcc4578a9ea9666c6e69089b5f8f49751d5b45",
+      "rows": 61
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-error-coverage-v3-20261004/canonical/train_sft.jsonl",
+      "bytes": 169704,
+      "sha256": "0fd996399dfd953e0be753cfa30b5c5701e4c1f45be922bd450af1b1ab73a844",
+      "rows": 58
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-expanded-sft-v1/canonical/train_sft.jsonl",
+      "bytes": 15896547,
+      "sha256": "3b74c697c0f6d68e8a060bfd7805ec595772d0082b15ee93c376b04789288885",
+      "rows": 6463
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/train_sft.jsonl",
+      "bytes": 17064563,
+      "sha256": "4957f1a525bd2afa6d230f1f63e3b583ba962dfdfc822185c818a095ca0cd3f3",
+      "rows": 6928
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-final-relation-sft-20261009/canonical/train_sft.jsonl",
+      "bytes": 35910,
+      "sha256": "9f8e4db19744f57b4ac4a819d5bd47f1e434e02d66846456da5584cc9ebd194d",
+      "rows": 14
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-independent-replay-20261004/canonical/train_sft.jsonl",
+      "bytes": 112474,
+      "sha256": "cf7eca786ae01c3e31e03d868069d89e4ee5d461de60ffb923b1ca9244740627",
+      "rows": 44
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-literal-weight-v1-20260928/canonical/train_sft.jsonl",
+      "bytes": 641756,
+      "sha256": "d1b21c1243868aa6adc75cb86b577b83fcdc624df1867c54bd669cc71abb6e2c",
+      "rows": 256
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-literal-weight-v2-20260928/canonical/train_sft.jsonl",
+      "bytes": 641756,
+      "sha256": "d1b21c1243868aa6adc75cb86b577b83fcdc624df1867c54bd669cc71abb6e2c",
+      "rows": 256
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-negative-refresh-v1-20261008/canonical/train_sft.jsonl",
+      "bytes": 154851,
+      "sha256": "8bae9230e724f4c197ece85b5a3df47b713a3cbf39480afd0cc833aaae56472e",
+      "rows": 53
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-negative-refresh-v2-20261008/canonical/train_sft.jsonl",
+      "bytes": 154851,
+      "sha256": "8bae9230e724f4c197ece85b5a3df47b713a3cbf39480afd0cc833aaae56472e",
+      "rows": 53
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/train_grpo.jsonl",
+      "bytes": 2443554,
+      "sha256": "071e0f7a6e181b884f14c5ab926eb031a03af809917f43886dfff81f17205015",
+      "rows": 1003
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/train_sft.jsonl",
+      "bytes": 2477468,
+      "sha256": "79cfc4dc0f5d124f4c58389eb42b05f5ee924a224fc39c9266710e2f0d4f40f7",
+      "rows": 1006
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-replay-paired-v1-20260927/random_matched/canonical/train_sft.jsonl",
+      "bytes": 693175,
+      "sha256": "75367ef6274de50f1306b913d26cf62ffa0278774a9846c7cb742843169aa6b4",
+      "rows": 256
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-replay-paired-v1-20260927/targeted/canonical/train_sft.jsonl",
+      "bytes": 683142,
+      "sha256": "0e345cc6b9eca97d3e0fc6d524dbad28ff15cafc8d32a541f6f708cae1e28ee2",
+      "rows": 256
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/canonical/train_sft.jsonl",
+      "bytes": 71001,
+      "sha256": "f75e2b0459f3a73b52704f74138c05350c88e448fc31dee855a89325fa3d7af5",
+      "rows": 27
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-sft-v3-curated-pilot-20260923/canonical/train_sft.jsonl",
+      "bytes": 17064679,
+      "sha256": "5e546ed00d07f36aa183729d41b4b4276bcad3f57264c32d2f5a9dedbb550a52",
+      "rows": 6928
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-sft-v4-luna-selection-pilot-20260923/canonical/train_sft.jsonl",
+      "bytes": 17067748,
+      "sha256": "25063b58b048fe671e6e52c4da457f84505c6514924948ca58dbe678c018e92a",
+      "rows": 6928
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-sft-v4-luna-selection-pilot-attempt02-20260923/canonical/train_sft.jsonl",
+      "bytes": 17067599,
+      "sha256": "1291b34259a9385c4e096e17c79590308ec43e2ad129aa389761589f53c4a061",
+      "rows": 6928
+    }
+  ],
+  "evaluation_files": [
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-coverage-preference-v2-20261003/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft01/canonical/challenge.jsonl",
+      "bytes": 277985,
+      "sha256": "cd907d37debac0e3dcb304c2d424149da67148adf51cfa36d13e04239559b09b",
+      "rows": 100
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft01/canonical/test.jsonl",
+      "bytes": 613431,
+      "sha256": "d022e276c8d073f02599b6a345fd695413e83cea628cd66d1c49713a3a13eef0",
+      "rows": 300
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft01/canonical/valid.jsonl",
+      "bytes": 409893,
+      "sha256": "c41be1d5f14d365419a21fa7478e27e7a6f6de02dc729fe1c50b7030692c75b4",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft02/canonical/challenge.jsonl",
+      "bytes": 300711,
+      "sha256": "84655fa75e76e9c34cb297a3821a420984404bf44fd27e04e24472dbc40974e4",
+      "rows": 100
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft02/canonical/test.jsonl",
+      "bytes": 733779,
+      "sha256": "4417181444d5b984dc09bc287ce04ef2042098d133394cc6a52655e48e182858",
+      "rows": 300
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft02/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft03/canonical/challenge.jsonl",
+      "bytes": 301016,
+      "sha256": "1a2b5573b1edca1f0489d6b7c7f56d6ca0e066bf24ae638e7532d47bf3b662ed",
+      "rows": 100
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft03/canonical/test.jsonl",
+      "bytes": 732550,
+      "sha256": "490b56bf9fba7e5725e045d30aae458913553bd6c4539e504193ca0c49c7f5c9",
+      "rows": 300
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft03/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft04/canonical/challenge.jsonl",
+      "bytes": 301016,
+      "sha256": "1a2b5573b1edca1f0489d6b7c7f56d6ca0e066bf24ae638e7532d47bf3b662ed",
+      "rows": 100
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft04/canonical/test.jsonl",
+      "bytes": 732550,
+      "sha256": "490b56bf9fba7e5725e045d30aae458913553bd6c4539e504193ca0c49c7f5c9",
+      "rows": 300
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-curation-20260922-draft04/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-deployment-errors-round2-v2-20261008/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-deployment-errors-v1-20261008/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-deployment-priority-20261009/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-error-coverage-v3-20261004/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-expanded-sft-v1/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-expanded-sft-v2-lore-ui/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-final-relation-sft-20261009/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-independent-replay-20261004/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-literal-weight-v1-20260928/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-literal-weight-v2-20260928/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-negative-refresh-v1-20261008/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-negative-refresh-v2-20261008/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/challenge.jsonl",
+      "bytes": 301016,
+      "sha256": "1a2b5573b1edca1f0489d6b7c7f56d6ca0e066bf24ae638e7532d47bf3b662ed",
+      "rows": 100
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/test.jsonl",
+      "bytes": 732550,
+      "sha256": "490b56bf9fba7e5725e045d30aae458913553bd6c4539e504193ca0c49c7f5c9",
+      "rows": 300
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-real-v0.1/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-replay-paired-v1-20260927/random_matched/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-replay-paired-v1-20260927/targeted/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-semantic-preference-v1-20260928/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-sft-v3-curated-pilot-20260923/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-sft-v4-luna-selection-pilot-20260923/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/data/prepared/ek2-sft-v4-luna-selection-pilot-attempt02-20260923/canonical/valid.jsonl",
+      "bytes": 483903,
+      "sha256": "9f13c32b8bc2e869291a525741278736e3c38b0935b39795b8334462ac582234",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-10-12_challenge100_01/inputs/scoring_rows.jsonl",
+      "bytes": 112928,
+      "sha256": "5f8343d35795633861366ae47aa3e4e6206d42f88e3699eed759260106d8b555",
+      "rows": 100
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-10-14_seed44_semantic_generation_01/inputs/dev200.prompts.json",
+      "bytes": 354220,
+      "sha256": "006b883b6c0dcaeaa9b1476fef8a07623c1f91a0be6c154f812e7e4966804750",
+      "rows": 200
+    },
+    {
+      "path": "qwen-lora-translation/runs/2026-10-14_seed44_semantic_generation_01/inputs/regression300.prompts.json",
+      "bytes": 859225,
+      "sha256": "7b29a48963bec52a6dc02ecb73580bc79a51f325e98a2f8f2f60367b257ed47e",
+      "rows": 300
+    }
+  ],
+  "visible_hits_in_training_groups": 124,
+  "visible_hits_in_evaluation_groups": 19,
+  "visible_hits_in_both": 12,
+  "visible_hits_outside_screened_groups": 2,
+  "survivor_groups": 2,
+  "survivors_by_module": {
+    "decision_description": 2
+  },
+  "survivors_by_corpus_screen_status": {
+    "eligible_auto_screened": 1,
+    "hold": 1
+  },
+  "excluded_reasons": {
+    "escaped_newline_count_difference": 1
+  },
+  "term_review_queue_rows": 1,
+  "term_review_queue_reviewed_rows": 0,
+  "local_shortlist": {
+    "path": "qwen-lora-translation/runs/2026-11-17_terminology_mix_audit_01/inputs/claim-review.local.jsonl",
+    "bytes": 1677,
+    "sha256": "79154ab559445f6b12782c15a6f9f8e4ad93740b3f66bac20a7f8444aff694ab"
+  },
+  "limits": [
+    "Split membership and group overlap are conservative screening criteria for the listed local files.",
+    "Earlier outputs and model pretraining are outside the audit scope.",
+    "The lexical match does not establish the land-right sense or validate the project reference."
+  ]
+}

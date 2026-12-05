@@ -6,6 +6,8 @@ Latest: [SFT parameter results](sft-ablation-2026-09-22/README.md). Both rank16 
 
 <!-- directory-readme: v1 -->
 
+- [Structural review of the frozen replay outputs](replay-structure-review-20261117/README.md) — Paired reanalysis of 500 development and exposed regression segments for the article.
+
 Data preparation, SFT and the 200-row three-system validation preview are documented. Final-test conclusions remain pending; the design is under docs/.
 
 - [intake-2026-09-21/](intake-2026-09-21/README.md) — Supplied ParaTranz Chinese archive inventory and proposed splits

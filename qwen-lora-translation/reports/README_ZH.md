@@ -6,6 +6,8 @@
 
 <!-- directory-readme: v1 -->
 
+- [变量回放译文的分组复算](replay-structure-review-20261117/README_ZH.md) — 公众号用分析，对 500 条既有开发及回归译文逐句配对重算。
+
 已保存数据处理、真实SFT以及200条三组验证集对照。当前自动指标结论仅限开发预览，实验设计在docs/。
 
 - [intake-2026-09-21/](intake-2026-09-21/README_ZH.md) — ParaTranz 中文成品包内容盘点与分集方案

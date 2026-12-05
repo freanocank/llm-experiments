@@ -4,6 +4,8 @@
 
 # 运行记录
 
+- [2026-11-17 术语微调数据配比预查](2026-11-17_terminology_mix_audit_01/README_ZH.md) — 语料预查已完成，模型对照待开展。
+
 - [sft_smoke_01](2026-09-22_sft_smoke_01/README_ZH.md)：技术验证通过，末尾归档失败，保留原始记录。
 - [sft_smoke_02](2026-09-22_sft_smoke_02/README_ZH.md)：修正归档路径后全流程通过。
 - [sft_01](2026-09-22_sft_01/README_ZH.md)：已完成1,006次真实语料更新。

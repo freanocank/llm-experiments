@@ -1,0 +1,377 @@
+{
+  "scope": "Retrospective analysis of archived outputs",
+  "methods": {
+    "unit": "Same English segment translated by both replay arms",
+    "complexity": "At least four bracket expressions or one bracket expression containing a function call as defined by the original replay",
+    "flag": "One or more syntax_review_flags in the original structural screen",
+    "human_semantic_review": "NOT_RUN",
+    "model_execution": "NOT_RUN"
+  },
+  "training": {
+    "updates_per_arm": 256,
+    "arms": {
+      "random_matched": {
+        "rows": 256,
+        "complex_rows": 93,
+        "supervised_tokens": 13616
+      },
+      "targeted": {
+        "rows": 256,
+        "complex_rows": 256,
+        "supervised_tokens": 13616
+      }
+    }
+  },
+  "splits": {
+    "dev200": {
+      "total": {
+        "pairs": 200,
+        "random_matched_flagged": 3,
+        "targeted_flagged": 3,
+        "both_flagged": 2,
+        "only_random_matched": 1,
+        "only_targeted": 1,
+        "neither_flagged": 196
+      },
+      "by_source_complexity": {
+        "complex": {
+          "pairs": 19,
+          "random_matched_flagged": 2,
+          "targeted_flagged": 3,
+          "both_flagged": 2,
+          "only_random_matched": 0,
+          "only_targeted": 1,
+          "neither_flagged": 16
+        },
+        "other": {
+          "pairs": 181,
+          "random_matched_flagged": 1,
+          "targeted_flagged": 0,
+          "both_flagged": 0,
+          "only_random_matched": 1,
+          "only_targeted": 0,
+          "neither_flagged": 180
+        }
+      },
+      "stop_reasons": {
+        "random_matched": {
+          "eos": 200
+        },
+        "targeted": {
+          "eos": 200
+        }
+      },
+      "cases": [
+        {
+          "segment_id": "EK2-0d250dfdc5751b0937db",
+          "module": "mechanics_tooltip",
+          "source_complexity": "complex",
+          "replay": {
+            "random_matched": {
+              "flags": [
+                "brackets_mismatch"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 72,
+              "stop_reason": "eos"
+            },
+            "targeted": {
+              "flags": [
+                "brackets_mismatch"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 64,
+              "stop_reason": "eos"
+            }
+          }
+        },
+        {
+          "segment_id": "EK2-2a6d37081c7c484bf5c4",
+          "module": "mechanics_tooltip",
+          "source_complexity": "complex",
+          "replay": {
+            "random_matched": {
+              "flags": [
+                "brackets_mismatch"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 97,
+              "stop_reason": "eos"
+            },
+            "targeted": {
+              "flags": [
+                "brackets_mismatch"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 97,
+              "stop_reason": "eos"
+            }
+          }
+        },
+        {
+          "segment_id": "EK2-70412aad0503e08d3154",
+          "module": "event_narrative",
+          "source_complexity": "complex",
+          "replay": {
+            "random_matched": {
+              "flags": [],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 170,
+              "stop_reason": "eos"
+            },
+            "targeted": {
+              "flags": [
+                "brackets_mismatch"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 166,
+              "stop_reason": "eos"
+            }
+          }
+        },
+        {
+          "segment_id": "EK2-85831da1187ddffaf642",
+          "module": "event_narrative",
+          "source_complexity": "other",
+          "replay": {
+            "random_matched": {
+              "flags": [
+                "escaped_newline_count_difference"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 185,
+              "stop_reason": "eos"
+            },
+            "targeted": {
+              "flags": [],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 181,
+              "stop_reason": "eos"
+            }
+          }
+        }
+      ]
+    },
+    "regression300": {
+      "total": {
+        "pairs": 300,
+        "random_matched_flagged": 3,
+        "targeted_flagged": 3,
+        "both_flagged": 2,
+        "only_random_matched": 1,
+        "only_targeted": 1,
+        "neither_flagged": 296
+      },
+      "by_source_complexity": {
+        "complex": {
+          "pairs": 44,
+          "random_matched_flagged": 1,
+          "targeted_flagged": 2,
+          "both_flagged": 1,
+          "only_random_matched": 0,
+          "only_targeted": 1,
+          "neither_flagged": 42
+        },
+        "other": {
+          "pairs": 256,
+          "random_matched_flagged": 2,
+          "targeted_flagged": 1,
+          "both_flagged": 1,
+          "only_random_matched": 1,
+          "only_targeted": 0,
+          "neither_flagged": 254
+        }
+      },
+      "stop_reasons": {
+        "random_matched": {
+          "eos": 300
+        },
+        "targeted": {
+          "eos": 300
+        }
+      },
+      "cases": [
+        {
+          "segment_id": "EK2-3ceff07581c8992d0204",
+          "module": "mechanics_tooltip",
+          "source_complexity": "other",
+          "replay": {
+            "random_matched": {
+              "flags": [
+                "icons_mismatch"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 17,
+              "stop_reason": "eos"
+            },
+            "targeted": {
+              "flags": [],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 31,
+              "stop_reason": "eos"
+            }
+          }
+        },
+        {
+          "segment_id": "EK2-ce8d2e9e7d999e4b7d7c",
+          "module": "decision_description",
+          "source_complexity": "complex",
+          "replay": {
+            "random_matched": {
+              "flags": [],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 100,
+              "stop_reason": "eos"
+            },
+            "targeted": {
+              "flags": [],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 97,
+              "stop_reason": "eos"
+            }
+          },
+          "parent_large_dynamic_repetition": true
+        },
+        {
+          "segment_id": "EK2-ff02ede9e66e6b2c89cb",
+          "module": "event_narrative",
+          "source_complexity": "complex",
+          "replay": {
+            "random_matched": {
+              "flags": [
+                "brackets_mismatch"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 154,
+              "stop_reason": "eos"
+            },
+            "targeted": {
+              "flags": [
+                "brackets_mismatch"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 156,
+              "stop_reason": "eos"
+            }
+          }
+        },
+        {
+          "segment_id": "EK2-172fe21d9171e41a5f70",
+          "module": "ui_misc",
+          "source_complexity": "other",
+          "replay": {
+            "random_matched": {
+              "flags": [
+                "visible_number_difference"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 37,
+              "stop_reason": "eos"
+            },
+            "targeted": {
+              "flags": [
+                "visible_number_difference"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 37,
+              "stop_reason": "eos"
+            }
+          }
+        },
+        {
+          "segment_id": "EK2-3a4dc2f7285f2ce4dfa3",
+          "module": "ui_misc",
+          "source_complexity": "complex",
+          "replay": {
+            "random_matched": {
+              "flags": [],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 85,
+              "stop_reason": "eos"
+            },
+            "targeted": {
+              "flags": [
+                "brackets_mismatch",
+                "references_mismatch"
+              ],
+              "repeated_dynamic_variables": false,
+              "output_tokens": 84,
+              "stop_reason": "eos"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "pooled_descriptive": {
+    "pairs": 500,
+    "random_matched_flagged": 6,
+    "targeted_flagged": 6,
+    "both_flagged": 4,
+    "only_random_matched": 2,
+    "only_targeted": 2,
+    "neither_flagged": 492
+  },
+  "inputs": [
+    {
+      "path": "configs/replay_pilot_20260927.json",
+      "bytes": 6867,
+      "sha256": "bdfccb3e44399f4e5da5daa7aefef079d85dca451b9f40ef631d47de48b998b2"
+    },
+    {
+      "path": "reports/replay-pilot-20260927/summary.json",
+      "bytes": 20578,
+      "sha256": "ad1371e406132eb5884e2154d6e69fd1c5e812733a772201cbb5ca8391129743"
+    },
+    {
+      "path": "reports/replay-pilot-20260927/independent-audit.json",
+      "bytes": 1087,
+      "sha256": "3320c294808f3e968093190f4019052f16fc4eb981635f293853cea62224e3db"
+    },
+    {
+      "path": "reports/replay-pilot-20260927/output-link-audit.json",
+      "bytes": 4737,
+      "sha256": "d8d799f3c38b874bfb3c24cfd5fcb1f105d1b89700fcb918007d68a2ae8bc07f"
+    },
+    {
+      "path": "scripts/diagnose_replay_data_20260927.py",
+      "bytes": 8621,
+      "sha256": "19d11e713ac5b4eeea4622abe1bf1c561caa3d7fb30f7889ff023b8016897861"
+    },
+    {
+      "path": "scripts/corpus_rules.py",
+      "bytes": 13566,
+      "sha256": "2171fe84c67f5c2c7d233b71c332151d4bfef402e7d857e88d67b86f8a666a3b"
+    },
+    {
+      "path": "reports/replay-pilot-20260927/dev200.comparison.json",
+      "bytes": 1383010,
+      "sha256": "96d0a85a404f1709c7c8cd0524e1bb552521317f2c0257a0d3c0842f1805e5c3"
+    },
+    {
+      "path": "runs/2026-09-27_sft_replay_random_matched_01/outputs/dev200.jsonl",
+      "bytes": 129458,
+      "sha256": "acb7407706396f1964e52e125df81a882a39752f85cae56ed32e3fed44d4f652"
+    },
+    {
+      "path": "runs/2026-09-27_sft_replay_targeted_01/outputs/dev200.jsonl",
+      "bytes": 128674,
+      "sha256": "2117a024392d1fc4b6bb157f7d995d34ce0595c5c57f6a921d0d0c0b20b123a5"
+    },
+    {
+      "path": "reports/replay-pilot-20260927/regression300.comparison.json",
+      "bytes": 2068391,
+      "sha256": "03ce92a0a885e832c03c3769f665dc6cbdd44872b4f90e15bbd4892126eee61a"
+    },
+    {
+      "path": "runs/2026-09-27_sft_replay_random_matched_01/outputs/regression300.jsonl",
+      "bytes": 193214,
+      "sha256": "4543bfc076812c1b62857862f64c89027c148c8b421a10a9d3b1fda606b7d723"
+    },
+    {
+      "path": "runs/2026-09-27_sft_replay_targeted_01/outputs/regression300.jsonl",
+      "bytes": 191893,
+      "sha256": "908e836bd32d4b299358175042641a675cfbd099df6c633e5b95c54de6c2b368"
+    }
+  ]
+}
