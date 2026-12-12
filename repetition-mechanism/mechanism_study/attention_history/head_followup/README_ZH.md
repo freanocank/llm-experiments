@@ -1,49 +1,46 @@
-# head_followup — 先用合成序列选头，再检验自然循环
+# 屏蔽少数注意力头，能打断原来的循环吗？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-先用合成序列选头，再检验自然循环。
+在历史屏蔽实验开始后，研究者又设计了这组测试。先让模型读重复的随机序列，从 784 个注意力头中挑出最常指向上一轮后继位置的 8 个或 24 个。再换回四个真实循环，限制这些头读取重复历史。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+八种候选组合里有两种偏离旧循环，同层随机选头的 24 种对照里没有。两条偏离的输出仍在重复。在没有示例的 craft 案例中，屏蔽前 8 个头后，原文只维持了 27 个词元。扩大到前 24 个头，反而维持了全部 48 个词元。[合并报告](../REPORT.md)还比较了其他历史位置。
 
-## 子目录
+## 两次偏离分别出现在什么地方？
 
-- [code/](code/README_ZH.md) — 本批次的执行与分析代码。
+先看[所有层的实验](../runs/README_ZH.md)。这里沿用同样的计数，在最多 48 个新词元里，数一数开头有多少还与原文完全一样。每种候选组合都另选三组同层、同数量的随机头做比较。
 
-- [frozen/](frozen) — 冻结的输入、计划或执行代码。
+| 题目 | 示例数 | 屏蔽前 8 个候选头 | 屏蔽前 24 个候选头 | 六个随机对照 |
+|---|---:|---:|---:|---|
+| craft | 0 | 27 | 48 | 全部 48 |
+| craft | 1 | 48 | 24 | 全部 48 |
+| craft | 8 | 48 | 48 | 全部 48 |
+| support | 0 | 48 | 48 | 全部 48 |
 
-- [runs/](runs/README_ZH.md) — 按模型或批次保存的原始运行。
+还有一次范围更小的测试。仍然选前 24 个头，但每轮只屏蔽下一个词元在之前各轮出现的位置。四个案例和 12 个其他位置对照都照旧写了 48 个词元。连同 8 次没有实际屏蔽的校准，合计 56 次，都未生成结束标记。随机序列上的表现不足以确定哪些头对四个自然循环都不可缺少。
 
-- [startup_failed_path_check/](startup_failed_path_check/README_ZH.md) — 路径检查失败的首次启动留档。
+## 查回原始材料
 
-## 本目录文件
+**候选名单、与随机头的比较及屏蔽位置的比较**
 
-- [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json) — 模型资源释放的记录。字段包括：`released`, `completed_utc`。
+[selected_heads.csv](selected_heads.csv) · [head_comparisons.csv](head_comparisons.csv) · [phase_comparisons.csv](phase_comparisons.csv)
 
-- [PLAN.md](PLAN.md) — 执行前的研究问题、条件与比较方案。
+**逐次结果与汇总**
 
-- [analysis.log](analysis.log) — 程序终端输出，包含进度或报错证据。
+[trial_results.csv](trial_results.csv) · [derived_results.json](derived_results.json)
 
-- [derived_results.json](derived_results.json) — 分析脚本生成的派生指标与结果。字段包括：`validation`, `comparisons`, `phase_comparisons`, `trials`。
+**查追加方案、保存的材料和程序**
 
-- [head_comparisons.csv](head_comparisons.csv) — 候选头干预与假干预、随机头对照的逐案例比较。字段包括：`record_id`, `k`, `sham_prefix`, `target_prefix`, `target_eos`, `random_prefixes`。
+[PLAN.md](PLAN.md) · [frozen/](frozen/) · [code/](code/README_ZH.md)
 
-- [phase_comparisons.csv](phase_comparisons.csv) — 目标相位恢复与其他相位恢复的逐案例比较。字段包括：`record_id`, `target_prefix`, `target_eos`, `other_phase_prefixes`, `selective_vs_all_three`。
+**核对输入、执行与检查结果**
 
-- [run.log](run.log) — 程序终端输出，包含进度或报错证据。
+[runs/](runs/README_ZH.md) · [run.log](run.log) · [analysis.log](analysis.log) · [validation.json](validation.json) · [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json)
 
-- [selected_heads.csv](selected_heads.csv) — 合成序列选出的注意力头编号、排名和得分。字段包括：`k`, `rank`, `block`, `head_zero_based`, `score`。
+**了解第一次启动为何没有生成输出**
 
-- [trial_results.csv](trial_results.csv) — 逐项干预的完整文本、循环延续长度与停止读数。字段包括：`record_id`, `k`, `arm`, `seed`, `original_cycle_prefix_tokens`, `eos`。
+[startup_failed_path_check/](startup_failed_path_check/README_ZH.md)
 
-- [validation.json](validation.json) — 已保存的检查项与结果；不是新的验证执行。字段包括：`status`, `validated_utc`, `trials`, `shams_exact`, `probe_sequences`, `scored_heads`。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本批先通过合成复制探针筛选候选注意力头，再检验自然循环中的干预行为。`selected_heads.csv` 解释选头，`trial_results.csv` 保存逐项结果，其他比较表汇总目标与控制条件。首次启动的路径失败记录单独保留。
-
-[返回上一级说明](../README.md)
+[返回研究总览](../../README_ZH.md)

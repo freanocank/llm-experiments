@@ -1,14 +1,15 @@
-# 2026-09-22_grpo_precision_audit_01
+# Probability differences with first check
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Recorded state: `complete`. The manifest and logs are authoritative for live progress.
+Across four candidates the maximum absolute difference in probability scores was about 0.009428, below the 0.05 limit. This check passed. No model updates were made.
 
-- [run-manifest.json](run-manifest.json) — Commands, state, evidence hashes.
-- `inputs/` — Frozen configuration, code and environment.
-- `outputs/` — Recorded outputs or diagnostic results.
-- `logs/` — Step logs, events and failures.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Results and checks](outputs/result.json)
+- [Run logs](logs/)
 
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

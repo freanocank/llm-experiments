@@ -1,7 +1,16 @@
-# 2026-09-22_metricx_smoke_c_01
+# C 组用 MetricX 做了 50 组短测试
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-MetricX 完整输入 GRPO 独立批次；状态见 [run-manifest.json](run-manifest.json)，进度见 `logs/`，完整输入输出分别在 `inputs/` 与 `outputs/`。短测不作为正式初始化。
+沿用监督微调的参数，不给候选之间的差异加分。每组针对同一条原文生成四个候选译文，再用各自的分数决定更新方向。第 50 组保存了参数。这次只验证训练流程，不能用它评价翻译质量。
+
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [本次输出](outputs/)
+- [结果与检查项](outputs/result.json)
+- [原始运行日志](logs/)
+- [保存了哪一步的参数](../../adapters/2026-09-22_metricx_smoke_c_01/README_ZH.md)
+
+[返回上一级](../README_ZH.md)

@@ -1,9 +1,11 @@
-# Expanded real SFT corpus
+# From translation pairs to model inputs
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-6463 original project pairs: 1006 retained + 5457 screened reserve. QE is not human certification. Frozen content hashes are in the root manifest.
+This version prepared 6,463 supervised examples. The next guide distinguishes training and validation inputs.
 
-- [sft/](sft/README.md)
+- [Training and validation inputs](sft/README.md)
+
+[Back to the parent guide](../README.md)

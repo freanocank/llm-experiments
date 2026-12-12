@@ -1,47 +1,39 @@
-# experiment — Original ablation run, frozen inputs and validation
+# From a table row to the complete answer
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Original ablation run, frozen inputs and validation.
+Choose a model, word, format and example count in the table, then find the matching generation in observations.jsonl. The limit of 1,024 applies to new tokens.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+## How do the older handoff paths map to the current files?
 
-## Subdirectories
+The handoff preserves earlier working paths. Here is how to follow one answer today.
 
-- [frozen/](frozen) — Frozen inputs, plans or execution code.
+1. The [archive of all 52 records](../evidence_package_20260919/全部记录_完整输入输出.md) numbers the example-count study A01–A24, earlier long generations B01–B08 and short prefixes C01–C20. The later system-message study uses A and B for input formats instead.
+2. Instruct answering *craft* in plain text with eight examples is [A07](../evidence_package_20260919/records/A07/完整证据.md). It matches the earlier [B03](../evidence_package_20260919/records/B03/完整证据.md) token for token. Its chat counterpart is [A10](../evidence_package_20260919/records/A10/完整证据.md).
+3. Match model, format, word and example count to the [internal measurements](../../mechanism_study/analysis/README.md). The original records show what was generated. Internal states were computed separately later.
 
-## Files in this directory
+## Source files
 
-- [HANDOFF_TO_MECHANISM.md](HANDOFF_TO_MECHANISM.md) — Handoff notes and task boundaries.
+**Compare the 24 responses and check the counts**
 
-- [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json) — Record that inference resources were released. Fields include: `released`, `status`, `completed`, `released_utc`.
+[results_table.md](results_table.md) · [observations.jsonl](observations.jsonl) · [metrics.json](metrics.json)
 
-- [analyze.py](analyze.py) — Recompute metrics and checks for its owning batch.
+**Compare the plan with the preserved inputs**
 
-- [metrics.json](metrics.json) — Behavior metrics by example count, repetition criterion and source hashes. Fields include: `metrics`, `by_shots`, `loop_rule`, `source_sha256`, `analysis_sha256`.
+[plan.json](plan.json) · [frozen/](frozen/)
 
-- [observations.jsonl](observations.jsonl) — Per-case observations; actual fields and measurements depend on the owning batch. Fields include: `record_id`, `original_record_id`, `variant`, `family`, `prompt_style`, `term`.
+**Inspect input preparation, generation and analysis**
 
-- [plan.json](plan.json) — Run configuration, conditions and input sources. Fields include: `created_utc`, `expected`, `research_question`, `counts`, `terms`, `models`.
+[prepare.py](prepare.py) · [run.py](run.py) · [analyze.py](analyze.py)
 
-- [prepare.py](prepare.py) — Prepare/freeze run inputs and plan; do not overwrite historical batches.
+**Check execution, validation and model release**
 
-- [results_table.md](results_table.md) — Saved per-condition results table.
+[status.json](status.json) · [validation.json](validation.json) · [run.log](run.log) · [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json)
 
-- [run.log](run.log) — Terminal output containing progress or failure evidence.
+**See how the mechanism study reused these answers**
 
-- [run.py](run.py) — Execute the model experiment for its owning batch.
+[HANDOFF_TO_MECHANISM.md](HANDOFF_TO_MECHANISM.md)
 
-- [status.json](status.json) — Progress/status snapshot for its owning batch. Fields include: `pid`, `expected`, `completed`, `started_utc`, `plan_sha256`, `torch`.
-
-- [validation.json](validation.json) — Saved validation checks/results, not a newly executed validation. Fields include: `status`, `records`, `unique_inputs`, `original_8shot_full_token_matches`, `matched_model_input_pairs`, `all_token_text_roundtrips`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-This is the original 0/1/8-example run. Read the conditions and settings in `plan.json`, then consult `observations.jsonl`, `status.json` and `validation.json`. `prepare.py` and `run.py` may write data or load models; reading the records does not require executing them.
-
-[Return to the parent guide](../README.md)
+[Back to the parent guide](../README.md)

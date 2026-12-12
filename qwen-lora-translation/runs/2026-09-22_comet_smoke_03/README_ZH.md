@@ -1,16 +1,14 @@
-# 2026-09-22_comet_smoke_03
+# 第三次卡在预测接口
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-失败：COMET公开predict在macOS使用零worker与fork冲突，后续改用1 worker。
+在 macOS 上，评分接口同时用了零个工作进程和 fork 设置，程序因此报错。下一次改用一个工作进程。
 
-Status: `failed`; validation: `NOT_PASSED`.
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [原始运行日志](logs/)
+- [中断或报错位置](logs/failure.txt)
 
-- [run-manifest.json](run-manifest.json): exact status, command and file hashes.
-- `inputs/`: frozen configuration, code and available environment/resources.
-- `outputs/`: raw outputs or technical results, depending on run status.
-- [logs/console.log](logs/console.log): original stdout/stderr; events and failure details remain alongside it.
-
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

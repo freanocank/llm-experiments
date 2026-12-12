@@ -1,14 +1,15 @@
-# 2026-09-22_grpo_precision_audit_01
+# 同一批候选的概率差异有多大？首次检查
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-本次整理时状态：`complete`. 实时进度以清单及日志为准。
+用四条候选比较两种计算路径。概率分数的最大绝对差约为 0.009428，低于 0.05 的上限。这次检查通过。没有更新模型。
 
-- [run-manifest.json](run-manifest.json) — 运行命令、状态与证据哈希。
-- `inputs/` — 冻结配置、代码、环境。
-- `outputs/` — 原始输出或诊断结果。
-- `logs/` — 逐步日志、事件及失败。
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [本次输出](outputs/)
+- [结果与检查项](outputs/result.json)
+- [原始运行日志](logs/)
 
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

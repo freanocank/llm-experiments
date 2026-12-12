@@ -1,71 +1,39 @@
-# interpretability — Sub-batch or supporting material for the owning experiment; see its local file descriptions
+# What does “100% recovery” mean for ace?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Sub-batch or supporting material for the owning experiment; see its local file descriptions.
+Qwen2.5-7B gave the gaming candidate’s first token a lower score than the everyday candidate’s. Subtracting the latter from the former gave −9.03125 in the everyday sentence and −4.125 in the game sentence. Researchers kept the everyday prompt and copied in the game sentence’s state after block 25, at the point just before the answer.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+The [recorded result](ace_walkthrough.stdout.txt) was exactly −4.125. The change of +4.90625 covered the entire gap between contexts, yet the score was still negative. This tells us how far the score moved. We still need the generated answer to judge its translation.
 
-## Subdirectories
+## Does the same effect appear across words?
 
-- [document_before/](document_before/README.md) — Sub-batch or supporting material for the owning experiment; see its local file descriptions.
+There were 220 terms with replacement data. Excluding four to use the same 216 terms as the layer analysis, the team compared equally large changes using another term or a random direction. At block 25 in 7B, the same term moved the score by +5.121 on average, another term by +3.690 and a random direction by +0.485. The same term beat the other term in 146 of 216 comparisons. The other term also had a substantial effect, so these numbers cannot isolate knowledge unique to the word.
 
-- [figures/](figures/README.md) — Figures and editable figure sources.
+The [full report](研究目的与机制证据.md) also checks an apparent clue to hidden knowledge. In 7B, a gaming lead at an intermediate layer followed by an everyday lead at the end occurred for 161 of 216 terms in game contexts and 186 of 216 in everyday contexts. This pattern does not uniquely identify unused game knowledge.
 
-## Files in this directory
+### Recheck ace
 
-- [ace_case.csv](ace_case.csv) — Per-case or aggregate table for the batch; column names are in its first row. Fields include: `model`, `term`, `condition`, `completed_blocks`, `margin`, `final_output_margin`.
+[ace_case.csv](ace_case.csv) · [ace_walkthrough.py](ace_walkthrough.py) · [ace_walkthrough.stdout.txt](ace_walkthrough.stdout.txt)
 
-- [ace_walkthrough.py](ace_walkthrough.py) — Script; purpose quoted from its module description above..
+### Read the report and figures
 
-- [ace_walkthrough.stdout.txt](ace_walkthrough.stdout.txt) — Saved standard output.
+[figures](figures/README.md) · [研究目的与机制证据.md](研究目的与机制证据.md)
 
-- [analyze.py](analyze.py) — Recompute metrics and checks for its owning batch.
+### Compare layers before an intervention
 
-- [analyze.stdout.txt](analyze.stdout.txt) — Saved standard output.
+[early_late_signs.csv](early_late_signs.csv) · [final_output_contrasts.csv](final_output_contrasts.csv) · [lens_conditions.csv](lens_conditions.csv) · [lens_contrasts.csv](lens_contrasts.csv) · [lens_per_term.csv](lens_per_term.csv)
 
-- [build_report.py](build_report.py) — Build the batch report from saved analysis results.
+### Compare controls for the same terms
 
-- [document_changes.json](document_changes.json) — Structured configuration/support record; field meanings are not guessed from the name.
+[patch_contrasts.csv](patch_contrasts.csv) · [patch_modes.csv](patch_modes.csv) · [patch_per_term.csv](patch_per_term.csv) · [sensitivity.csv](sensitivity.csv)
 
-- [early_late_signs.csv](early_late_signs.csv) — Per-case or aggregate table for the batch; column names are in its first row. Fields include: `model`, `condition`, `threshold`, `n`, `final_negative`, `earlier_positive_final_negative`.
+### Analysis and plotting
 
-- [figures_manifest.json](figures_manifest.json) — Identity/provenance manifest for the run, sources or delivery.
+[analyze.py](analyze.py) · [analyze.stdout.txt](analyze.stdout.txt) · [build_report.py](build_report.py) · [plot.py](plot.py) · [plot.stderr.txt](plot.stderr.txt) · [plot.stdout.txt](plot.stdout.txt)
 
-- [final_output_contrasts.csv](final_output_contrasts.csv) — Per-case or aggregate table for the batch; column names are in its first row. Fields include: `model`, `comparison`, `n`, `mean`, `median`, `sd`.
+### Verification and earlier document copies
 
-- [final_validation.json](final_validation.json) — Saved validation checks/results, not a newly executed validation. Fields include: `independent_key_claim_checks`, `source_and_manifest_hashes_unchanged`, `figure_table_bindings_verified`, `local_links_valid`, `plot_stderr_empty`, `model_inference_run_this_analysis`.
-
-- [lens_conditions.csv](lens_conditions.csv) — Per-case or aggregate table for the batch; column names are in its first row. Fields include: `model`, `condition`, `completed_blocks`, `n`, `mean`, `median`.
-
-- [lens_contrasts.csv](lens_contrasts.csv) — Per-case or aggregate table for the batch; column names are in its first row. Fields include: `model`, `comparison`, `completed_blocks`, `n`, `mean`, `median`.
-
-- [lens_per_term.csv](lens_per_term.csv) — Per-case or aggregate table for the batch; column names are in its first row. Fields include: `model`, `term`, `condition`, `completed_blocks`, `margin`.
-
-- [patch_contrasts.csv](patch_contrasts.csv) — Per-case or aggregate table for the batch; column names are in its first row. Fields include: `model`, `completed_blocks`, `comparison`, `n`, `mean`, `median`.
-
-- [patch_modes.csv](patch_modes.csv) — Per-case or aggregate table for the batch; column names are in its first row. Fields include: `model`, `completed_blocks`, `raw_layer`, `mode`, `n`, `mean`.
-
-- [patch_per_term.csv](patch_per_term.csv) — Per-case or aggregate table for the batch; column names are in its first row. Fields include: `model`, `term`, `completed_blocks`, `mode`, `donor_term`, `shift`.
-
-- [plot.py](plot.py) — Create static research figures from saved results.
-
-- [plot.stderr.txt](plot.stderr.txt) — Saved error/diagnostic output.
-
-- [plot.stdout.txt](plot.stdout.txt) — Saved standard output.
-
-- [sensitivity.csv](sensitivity.csv) — Per-case or aggregate table for the batch; column names are in its first row. Fields include: `model`, `completed_blocks`, `scope`, `comparison`, `n`, `mean`.
-
-- [verification.json](verification.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `checked_at`, `checks`, `sources`, `protected_files_unchanged`, `dataset_sha256`, `analysis_script_sha256`.
-
-- [研究目的与机制证据.md](%E7%A0%94%E7%A9%B6%E7%9B%AE%E7%9A%84%E4%B8%8E%E6%9C%BA%E5%88%B6%E8%AF%81%E6%8D%AE.md) — Explanatory, analytical or historical document; consult its directory and text.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[document_before](document_before/README.md) · [document_changes.json](document_changes.json) · [figures_manifest.json](figures_manifest.json) · [final_validation.json](final_validation.json) · [verification.json](verification.json)

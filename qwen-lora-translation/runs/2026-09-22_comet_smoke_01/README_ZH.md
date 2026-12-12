@@ -1,16 +1,13 @@
-# 2026-09-22_comet_smoke_01
+# COMET 第一次在导入时停止
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-失败：导入缺pkg_resources，尚未加载模型；保留控制台并人工核对状态。
+评分程序所需的 `pkg_resources` 没有安装。程序停在加载模型之前，没有产生译文分数。
 
-Status: `failed`; validation: `IMPORT_FAILED_BEFORE_RECORDER`.
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [原始运行日志](logs/)
 
-- [run-manifest.json](run-manifest.json): exact status, command and file hashes.
-- `inputs/`: frozen configuration, code and available environment/resources.
-- `outputs/`: raw outputs or technical results, depending on run status.
-- [logs/console.log](logs/console.log): original stdout/stderr; events and failure details remain alongside it.
-
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

@@ -1,16 +1,22 @@
-# 固定样例模块与KV记录
+# 标出 bank 后再看第 15 层
 
-[English](README.md) | 中文
+[English](README.md) | [中文](README_ZH.md)
 
-bank_finance_01的三次新CPU FP32前向：干净基线与L15 alpha0.5／2。完整首token logits与主批对应向量逐值一致；所有因果前缀模块／KV检查通过。本页只是一条固定技术样例，不增加独立语义样本。
+<!-- directory-readme: v1 -->
 
-| alpha | Source input-norm ratio | Residual-after-attention cosine | L15 source K max delta | L16 source K max delta |
+送入注意力计算的向量归一化后几乎与原来等长。缩放过的残差仍会加回去。第 16 层的注意力键比第 15 层偏离原值更多。
+
+对 `bank_finance_01` 只做三次计算，分别不改向量、缩小一半、放大一倍。表中长度比越接近 1，长度越接近原值。方向余弦为 1 表示方向相同。K 是注意力缓存里的键向量，末两列是它与原值相比最大的分量差。
+
+| 倍数 | 归一化后的注意力输入长度比 | 加回注意力结果后的方向余弦 | 第 15 层 K 最大差 | 第 16 层 K 最大差 |
 |---|---:|---:|---:|---:|
 | 0.5 | 0.999999421 | 0.989244017 | 1.33514e-05 | 1.71422 |
 | 2.0 | 1.000000201 | 0.996664115 | 7.62939e-06 | 0.939776 |
 
-紧接的归一化近似抵消缩放，注意力后的残差方向仍会改变，后续源词KV差异明显扩大。L15仍有很小的非零差异，不能声称精确尺度不变。
+在这两种设置下，加回注意力输出后的残差长度分别为基线的 0.5404 和 1.9372 倍。三次计算的首词元分数都与主批对应结果一致。这个例子只能说明一种可能的变化过程。完整向量及缓存保存在本地 `vectors/`。
 
-- [冻结计划](frozen-plan.json)与[记录代码](frozen-capture.py)。
-- [汇总](summary.json)、[模块几何](module-comparisons.json)、[逐层KV差异](cache-comparisons.json)。
-- `vectors/alpha_1.0.npz`、`alpha_0.5.npz`、`alpha_2.0.npz`：源词／前一位置／读出位置完整hidden向量及全部位置KV。本地附件已登记哈希，普通Git克隆不含这些数组。
+[结果](summary.json) · [事前方案](frozen-plan.json) · [记录代码](frozen-capture.py) · [各层向量](module-comparisons.json)
+
+[各层注意力缓存](cache-comparisons.json)
+
+[返回排查记录](../README_ZH.md)

@@ -1,9 +1,16 @@
-# 2026-09-23_sft_expanded_lr2p5e6_01
+# Halving the learning rate on 6,463 pairs
 
 English | [中文](README_ZH.md)
 
-Status: training in progress. The frozen protocol changes only the learning rate from 5e-6 to 2.5e-6 relative to expanded fresh. The run manifest and log establish progress; no validation translations or final-test claims yet.
+<!-- directory-readme: v1 -->
 
-- [run-manifest.json](run-manifest.json)
-- [frozen protocol](../../configs/sft_expanded_lr2p5e6_20260923.json)
-- [launch record](../../reports/sft-expanded-lr2p5e6-queue-20260923/README.md)
+The learning rate changed from 5 × 10⁻⁶ to 2.5 × 10⁻⁶. Training finished. Checkpoints were saved every 1,000 steps and at the selected final step, 6,463. The run covered generation for 200 validation items. A later run used 6,928 pairs.
+
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Results and checks](outputs/result.json)
+- [Run logs](logs/)
+- [Validation results and comparisons](../../reports/sft-expanded-expanded_lr2p5e6-20260923/README.md)
+
+[Back to the parent guide](../README.md)

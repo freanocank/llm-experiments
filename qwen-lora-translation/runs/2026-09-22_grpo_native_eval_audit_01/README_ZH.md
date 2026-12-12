@@ -1,14 +1,15 @@
-# 2026-09-22_grpo_native_eval_audit_01
+# 能重新生成那 200 条译文吗？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-本次整理时状态：`complete`. 实时进度以清单及日志为准。
+按原有监督微调条件重新生成验证译文，200 条都与早先输出相同。这次核对的是可重复性，译文对错仍需另评。
 
-- [run-manifest.json](run-manifest.json) — 运行命令、状态与证据哈希。
-- `inputs/` — 冻结配置、代码、环境。
-- `outputs/` — 原始输出或诊断结果。
-- `logs/` — 逐步日志、事件及失败。
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [本次输出](outputs/)
+- [结果与检查项](outputs/result.json)
+- [原始运行日志](logs/)
 
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

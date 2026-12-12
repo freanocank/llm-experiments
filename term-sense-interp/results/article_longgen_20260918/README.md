@@ -1,33 +1,21 @@
-# article_longgen_20260918 — Earlier article cases with longer generation windows
+# What happened after token 32?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Earlier article cases with longer generation windows.
+The limit was raised to 1,024 tokens on six earlier craft and support examples. At each step the model took the highest-scoring token. It could still stop by emitting its own end marker.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+For support, Qwen7B Base with plain text stopped after 146 tokens. For craft it hit the limit. With the Instruct chat template both answers stopped at two tokens including the end marker. Compare the [recorded lengths](../article_factorial_20260918/REPORT.md) with the actual text below. The six selected examples cannot estimate how often this happens.
 
-## Subdirectories
+### Read the six answers
 
-- [code/](code/README.md) — Execution and analysis code for this batch.
+[observations.jsonl](observations.jsonl)
 
-- [frozen/](frozen) — Frozen inputs, plans or execution code.
+### Input selection and decoding
 
-## Files in this directory
+[code](code/README.md) · [frozen](frozen) · [plan.json](plan.json)
 
-- [observations.jsonl](observations.jsonl) — Per-case observations; actual fields and measurements depend on the owning batch. Fields include: `record_id`, `term`, `condition`, `sentence`, `prompt`, `prompt_token_ids`.
+### Run progress
 
-- [plan.json](plan.json) — Run configuration, conditions and input sources. Fields include: `purpose`, `max_new_tokens`, `decoding`, `dtype`, `device`, `variants`.
-
-- [run.log](run.log) — Terminal output containing progress or failure evidence.
-
-- [status.json](status.json) — Progress/status snapshot for its owning batch. Fields include: `status`, `pid`, `completed`, `expected`, `max_new_tokens`, `torch`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[run.log](run.log) · [status.json](status.json)

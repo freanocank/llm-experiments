@@ -1,27 +1,17 @@
-# void — Invalidated runs and reasons, retained for traceability
+# Why the old exp219 results were excluded
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Invalidated runs and reasons, retained for traceability.
+The examples paired English sentences with whole Chinese sentences. Asked to translate a single term, the model could instead start with the subject of the sentence. That first token answers a different question. The measurement position also changed in the revised intervention.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+See the [exclusion note](VOID.md) for the replacement files in [baseline](../baseline/README.md). Keep these three files separate from the revised measurements.
 
-## Files in this directory
+### Reason and replacement list
 
-- [VOID.md](VOID.md) — Explanatory, analytical or historical document; consult its directory and text.
+[VOID.md](VOID.md)
 
-- [exp219-05b_oldfewshot.jsonl](exp219-05b_oldfewshot.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `shift_type`, `genre`, `zh_first_char_distinct`, `cand_everyday`.
+### Excluded answers
 
-- [exp219-7b_oldfewshot.jsonl](exp219-7b_oldfewshot.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `shift_type`, `genre`, `zh_first_char_distinct`, `cand_everyday`.
-
-- [exp219_oldfewshot.jsonl](exp219_oldfewshot.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `shift_type`, `genre`, `zh_first_char_distinct`, `cand_everyday`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[exp219-05b_oldfewshot.jsonl](exp219-05b_oldfewshot.jsonl) · [exp219-7b_oldfewshot.jsonl](exp219-7b_oldfewshot.jsonl) · [exp219_oldfewshot.jsonl](exp219_oldfewshot.jsonl)

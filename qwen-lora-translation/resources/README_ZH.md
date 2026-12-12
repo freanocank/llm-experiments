@@ -1,29 +1,60 @@
-# 资源盘点
+# 模型版本、项目用语与安装记录
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-此处不存权重。机器专用盘点使用被 Git 忽略的 *.local.json 文件。
+核对翻译模型时，先看 [Qwen3.5-4B 的版本和文件指纹](qwen35_4b_metadata_20260921.json)，再与[训练配置](../configs/grpo_half_lr_seed44_20260927.json)比对。这里保留元数据和安装日志，权重、机器专用的 `*.local.json` 下载收据留在本机。
 
-- [remote_metadata.json](remote_metadata.json) — 已核实的远端文件尺寸、版本与元数据读取记录
-- [scaffold_check.json](scaffold_check.json) — 静态骨架检查与已有仓库限制
-- [delivery_check.json](delivery_check.json) — 完整准备材料及370条数据的最终静态核查
-- [corpus_research_2026-09-21.json](corpus_research_2026-09-21.json) — ParaTranz 公开项目／文件统计、访问结果及两个固定版本的开放游戏文本候选
-- [qwen35_4b_metadata_20260921.json](qwen35_4b_metadata_20260921.json) — 已选 Qwen3.5-4B MLX 4-bit 的固定版本、远端文件尺寸与哈希；本地验证另记
+- [语料来源调查](corpus_research_2026-09-21.json)记录中文项目和当时考虑过的其他语料。[实际配对](../reports/alignment-2026-09-21/README_ZH.md)只涉及《上古之王 2》。
+- [共享项目资料](shared-project-assets-20260922/README_ZH.md)说明 17 项用语和 3 条风格约定如何从训练集整理出来。
+- [论文作者的代码快照](grpo-author-20260922/source-manifest.json)用于核对原方法。项目自己的实现和奖励改动见[脚本说明](../scripts/README_ZH.md)。
+- 下载成功只说明文件到位。核查完整译文能否评分，另看 [COMET 长度检查](grpo_comet_length_audit_20260922.json)和 [MetricX 预检](../reports/metricx-preflight-20260922/)。
 
-本轮COMET下载收据、torch本机复制核验和检查点检查分别保存在`comet_download_20260922.local.json`、`eval_torch_reuse_20260922.local.json`、`comet_checkpoint_inspection_20260922.local.json`；均为本机记录。安装／下载／v2分析日志同目录保存。
+## 按用途查找
 
-- [experiment_delivery_20260922.json](experiment_delivery_20260922.json) — 训练与开发对照交付检查。
-- [run_integrity_20260922.json](run_integrity_20260922.json) — 121项运行文件哈希及凭据隔离核验。
-- [validation_report_qa_20260922.json](validation_report_qa_20260922.json) — 图表和浏览器筛选／排序检查。
-- [repository_check_20260922.json](repository_check_20260922.json) — 仓库检查只剩已有根目录ZIP布局项，1,237项附件已核对。
+<details>
+<summary>评分环境、下载记录和长度检查 (9)</summary>
 
-[上一级](../README_ZH.md)
+- [comet_download_20260922.log](comet_download_20260922.log)
+- [eval_environment_install_20260922.log](eval_environment_install_20260922.log)
+- [eval_environment_install_20260922_retry02.log](eval_environment_install_20260922_retry02.log)
+- [grpo_comet_length_audit_20260922.json](grpo_comet_length_audit_20260922.json)
+- [metricx-coverage-20260922.log](metricx-coverage-20260922.log)
+- [metricx-runtime-20260922.log](metricx-runtime-20260922.log)
+- [metricx-tokenizer-download-20260922.log](metricx-tokenizer-download-20260922.log)
+- [metricx-weights-download-20260922.log](metricx-weights-download-20260922.log)
+- [metricx-weights-download-http-20260922.log](metricx-weights-download-http-20260922.log)
 
-- [grpo-author-20260922/](grpo-author-20260922/README_ZH.md) — 固定作者代码与配置参考快照，不执行。
-- [grpo_author_code_tree_20260922.json](grpo_author_code_tree_20260922.json) — 作者仓库commit与文件清单。
+</details>
 
-- [shared-project-assets-20260922/](shared-project-assets-20260922/README_ZH.md) — 冻结的训练集归纳资料。
+<details>
+<summary>早期训练和交付检查 (11)</summary>
 
-MetricX下载收据为 `metricx_tokenizer_20260922.local.json` 和 `metricx_weights_20260922.local.json`，中断的Xet与成功的HTTP续传日志均保留。完整输入评分证据见MetricX预检报告。没有下载mT5初始模型权重，也没有新增付费API调用。
+- [delivery_check.json](delivery_check.json)
+- [experiment_delivery_20260922.json](experiment_delivery_20260922.json)
+- [repository_check_20260922.json](repository_check_20260922.json)
+- [run_integrity_20260922.json](run_integrity_20260922.json)
+- [scaffold_check.json](scaffold_check.json)
+- [sft-factorial-scoring-20260922.log](sft-factorial-scoring-20260922.log)
+- [sft-factorial-summary-20260922.log](sft-factorial-summary-20260922.log)
+- [sft-factorial-workbook-20260922.log](sft-factorial-workbook-20260922.log)
+- [sft-factorial-workbook-format-20260922.log](sft-factorial-workbook-format-20260922.log)
+- [validation_analysis_20260922_v2.log](validation_analysis_20260922_v2.log)
+- [validation_report_qa_20260922.json](validation_report_qa_20260922.json)
+
+</details>
+
+<details>
+<summary>项目资料、模型版本与代码来源 (6)</summary>
+
+- [corpus_research_2026-09-21.json](corpus_research_2026-09-21.json)
+- [grpo-author-20260922](grpo-author-20260922/README_ZH.md)
+- [grpo_author_code_tree_20260922.json](grpo_author_code_tree_20260922.json)
+- [qwen35_4b_metadata_20260921.json](qwen35_4b_metadata_20260921.json)
+- [remote_metadata.json](remote_metadata.json)
+- [shared-project-assets-20260922](shared-project-assets-20260922/README_ZH.md)
+
+</details>
+
+[返回项目首页](../README_ZH.md)

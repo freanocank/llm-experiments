@@ -1,14 +1,16 @@
+# The second ten-step training check passed
+
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-# 2026-09-22_sft_smoke_02
+The update and saving checks passed on retry. The ten-step result is a technical check. The full run used 1,006 examples.
 
-Status at navigation update: complete. See outputs/result.json for technical checks; no final-test quality claim.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Results and checks](outputs/result.json)
+- [Run logs](logs/)
+- [Saved checkpoints](../../adapters/2026-09-22_sft_smoke_02/README.md)
 
-- [run-manifest.json](run-manifest.json): authoritative status, commands and hashes.
-- inputs/: frozen configuration, IDs, code and dependency/source snapshots; local-only sentence inputs where applicable.
-- outputs/: validation values, adapter checks or generated text; sentence data stays local.
-- logs/: raw events, progress, durations, resource measurements and any failures.
-
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

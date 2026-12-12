@@ -1,17 +1,27 @@
-# Evaluation materials
+# Interpreting automatic scores and human review
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Metric settings live in [evaluation.json](../configs/evaluation.json). The 200-row original/SFT/DeepSeek development preview is complete; see the [report](../reports/validation-2026-09-22-v2/README.md). Final test and independent human judgments remain pending.
+A source line can have several valid translations. For example, a reference might use 诺德人 where a candidate uses 诺德. This changes text overlap. Deciding whether it is an error requires context. Both variants appear in the [project guidance](../resources/shared-project-assets-20260922/prompt_suffix.txt).
 
-**COMET and BLEU are required for every cell in the [six-system × two-condition matrix](../configs/comparison_arms.json):** original Qwen, SFT, SFT+GRPO without/with diversity, direct GRPO and DeepSeek V4.1 Flash, each without/with shared project assets. BLEU uses [SacreBLEU](https://github.com/mjpost/sacrebleu) with the Chinese `zh` tokenizer; freeze its installed version and settings before evaluation and save the scoring signature. Compute corpus BLEU rather than averaging sentence BLEU. Each system uses the same frozen test IDs, reference texts and output-processing rules; routine and predeclared challenge tests are reported separately.
+## Read each metric separately
 
-BLEU measures overlap with the reference and is not a translation accuracy percentage. Report it alongside COMET, chrF, terminology, placeholder/tag checks and blinded human review; do not merge their raw scores into a single index. Paired uncertainty for BLEU requires recomputing corpus BLEU on each group resample. Dependencies are proposed in [requirements-eval.in](../env/requirements-eval.in); the isolated scoring environment and runners have completed actual validation scoring.
+| Metric | What it measures | Reading the score |
+|---|---|---|
+| COMET | A model estimates quality from source, translation and reference | A score of 0.86 does not mean 86% of lines are correct. If any complete output exceeds capacity, the system mean is withheld. |
+| BLEU | Overlap of consecutive tokens with the reference | SacreBLEU uses `zh` tokenization. Compute corpus BLEU anew for each group resample. Averaging sentence scores gives a different quantity. |
+| chrF | Overlap of consecutive characters with the reference | Word choice also changes character overlap. Reference errors can affect all three metrics. |
 
-The GRPO design specifies COMET and BLEU rewards; GRPO has not yet run. These remain mandatory final metrics, but held-out score gains alone cannot establish overall translation-quality improvement. Apply the same blinded human and project correctness review to every system; chrF or another related learned metric does not replace that evidence. Final reporting keeps raw COMET and corpus BLEU separate. Primary/secondary contrasts come from the matrix. Blinded A/B review labels are not the matrix system labels.
+The [original evaluation settings](../configs/evaluation.json) and [six-system, two-condition design](../configs/comparison_arms.json) record early requirements. [Seed44 training](../configs/grpo_half_lr_seed44_20260927.json) used MetricX for the quality reward. BLEU influenced both training and evaluation. Check which models, items and rounds actually ran before comparing stages.
 
-- [human_review.schema.json](human_review.schema.json) — Schema for one completed blinded human-review record
+## Check the denominator
 
-[Parent](../README.md)
+- [200 validation items](../reports/validation-2026-09-22-v2/README.md) informed checkpoint selection. Their scores describe development performance.
+- [300 regular items](../reports/independent-test300-20260927/summary.json) span 23 groups. Seeds 42 and 43 repeated text on the same source. The [capacity check](../reports/independent-test300-20260927/full-text-capacity.json) explains the missing means.
+- [100 challenge items](../reports/challenge100-20261012/summary.json) span 40 groups. Three local systems translated each once and DeepSeek ten times, yielding 1,300 translations of the same 100 sources. Intervals for differences account for text groups and repeated rounds.
+
+The [blind review schema](human_review.schema.json) keeps model names hidden. Reviewers can choose A, B, a tie or unjudgeable, then record error types and severity. A and B are anonymous display positions. The schema and sampling records exist. Independent blinded review remains incomplete.
+
+[Back to the translation study](../README.md)

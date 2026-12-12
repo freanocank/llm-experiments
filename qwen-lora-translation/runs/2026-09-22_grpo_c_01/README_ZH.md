@@ -1,14 +1,16 @@
-# 2026-09-22_grpo_c_01
+# C 组首次训练因概率不一致停止
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-本次整理时状态：`failed`. 实时进度以清单及日志为准。
+在准备更新参数时，程序发现生成和训练两次计算的概率不一致，终止了这次训练。后续精度检查重放了这批记录中的候选。
 
-- [run-manifest.json](run-manifest.json) — 运行命令、状态与证据哈希。
-- `inputs/` — 冻结配置、代码、环境。
-- `outputs/` — 原始输出或诊断结果。
-- `logs/` — 逐步日志、事件及失败。
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [本次输出](outputs/)
+- [原始运行日志](logs/)
+- [中断或报错位置](logs/failure.txt)
+- [查看候选重放](../2026-09-22_grpo_precision_audit_02/README_ZH.md)
 
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

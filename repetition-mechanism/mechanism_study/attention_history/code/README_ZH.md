@@ -1,29 +1,17 @@
-# code — 本批次的执行与分析代码
+# 屏蔽的是哪一段历史？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-本批次的执行与分析代码。
+屏蔽时，原文和位置编号保持不变。程序只限制注意力可以读取的历史位置，再从同一个起点继续生成。只改部分注意力头的代码在[后续实验](../head_followup/code/README_ZH.md)。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+**核对位置选择及其测试**
 
-## 本目录文件
+[routing.py](routing.py) · [test_routing.py](test_routing.py)
 
-- [analyze.py](analyze.py) — 复算所属批次的指标与检查项。
+**从运行到分析和报告**
 
-- [build_report.py](build_report.py) — 从已有分析结果构建本批次报告。
+[run.py](run.py) · [analyze.py](analyze.py) · [build_report.py](build_report.py)
 
-- [routing.py](routing.py) — 控制注意力读取哪些历史位置。
-
-- [run.py](run.py) — 执行所属批次的模型实验。
-
-- [test_routing.py](test_routing.py) — 无需模型的历史位置屏蔽边界与数量检查。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-先按文件用途区分输入准备、模型运行、离线分析与报告制作。直接执行旧脚本可能加载模型或写入原批次；需要复跑时使用新的运行目录。
-
-[返回上一级说明](../README.md)
+[返回研究总览](../../README_ZH.md)

@@ -1,4 +1,13 @@
-# Smaller-model BF16 numerical diagnostic
+# 1.5B under BF16
 
-English | [中文](README_ZH.md)
-Single fixed starter case; clean, L15 alpha0.5 and alpha2.0 under identical canonical prefixes. Maximum cached/full-recompute logit error: 0.421875; the original 0.25 gate fails. No semantic result or precision-wide quality claim. The full study continues on CPU FP32.
+[English](README.md) | [中文](README_ZH.md)
+
+<!-- directory-readme: v1 -->
+
+The largest error was 0.421875, still above the 0.25 limit. The smaller model also showed a discrepancy.
+
+The test used one financial sense of bank. It held the continuation prefix fixed and compared cached scores with a fresh calculation.
+
+[Plan](protocol.json) · [Records](results.jsonl) · [Summary](summary.json)
+
+[All diagnostics](../README.md)

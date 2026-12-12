@@ -1,14 +1,14 @@
-# 合成语料源稿
+# 手写的 370 条虚构游戏文本
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-在任何基线运行前按组撰写的助手原创源稿。本目录包含测试答案以便审计；调prompt或选checkpoint时不要读取测试源稿。
+这些文本及参考译文由同一助手编写。训练、验证、测试和项目外对照分别保存。
 
-- [train.txt](train.txt) — 30组、每组8条训练数据
-- [valid.txt](valid.txt) — 8组、每组5条验证数据
-- [test.txt](test.txt) — 常规与挑战各6组、每组5条
-- [control.txt](control.txt) — 6组项目外对照、每组5条
+- [项目外对照](control.txt)
+- [测试](test.txt)
+- [训练](train.txt)
+- [验证](valid.txt)
 
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

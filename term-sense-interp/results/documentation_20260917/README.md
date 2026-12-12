@@ -1,41 +1,17 @@
-# documentation_20260917 — Saved teaching demonstrations and document migration checks
+# Where in the prompt did we read the score?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Saved teaching demonstrations and document migration checks.
+Take the [full ace prompt](ace_full_prompt.txt) and compare the [saved output](hidden_state_demo.stdout.txt). The 0.5B tokenizer split this input into 178 tokens, numbered from zero. The term on its own line is at 171. Position 177 is the colon at the end of the prompt. The scores there predict what starts the answer.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+After each of the 24 blocks, each position has 896 numbers. The demo prints the first six from selected blocks. The highest-scoring next token was 射. A single token cannot tell us how the whole translation ended. This example uses a smaller model than the 7B and 14B comparisons.
 
-## Files in this directory
+### Input, state and output scores
 
-- [ace_full_prompt.txt](ace_full_prompt.txt) — Text notes, templates or execution material.
+[ace_full_prompt.txt](ace_full_prompt.txt) · [hidden_state_demo.json](hidden_state_demo.json) · [hidden_state_demo.stderr.txt](hidden_state_demo.stderr.txt) · [hidden_state_demo.stdout.txt](hidden_state_demo.stdout.txt) · [token_scores_20260918.json](token_scores_20260918.json)
 
-- `before_documents.zip` — Packaged archive kept locally.
+### How the walkthrough was prepared
 
-- [build_guide.py](build_guide.py) — Script; purpose quoted from its module description above..
-
-- [final_validation.json](final_validation.json) — Saved validation checks/results, not a newly executed validation. Fields include: `verified_at`, `moved_files`, `entry_snapshots`, `original_document_archive_verified`, `protected_existing_files_unchanged`, `learning_programs`.
-
-- [hidden_state_demo.json](hidden_state_demo.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `kind`, `captured_at`, `term`, `condition`, `prompt`, `prompt_token_count`.
-
-- [hidden_state_demo.stderr.txt](hidden_state_demo.stderr.txt) — Saved error/diagnostic output.
-
-- [hidden_state_demo.stdout.txt](hidden_state_demo.stdout.txt) — Saved standard output.
-
-- [migration.json](migration.json) — Pre/post-move paths, file counts and byte-integrity records. Fields include: `executed_at`, `records`, `link_updated_files`, `protected_file_count`, `protected_files_unchanged`, `original_bytes_archive`.
-
-- [organize.py](organize.py) — Script; purpose quoted from its module description above..
-
-- [protected_before.json](protected_before.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `scripts/demo_layers.py`, `scripts/terms_clean.py`, `scripts/terms.py`, `scripts/archive_04_patch_v1.py`, `scripts/22_freegen_summary.py`, `scripts/_run_guard.py`.
-
-- [token_scores_20260918.json](token_scores_20260918.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `kind`, `captured_at`, `source_record`, `source_record_sha256`, `term`, `condition`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[build_guide.py](build_guide.py) · [final_validation.json](final_validation.json) · [migration.json](migration.json) · [organize.py](organize.py) · [protected_before.json](protected_before.json)

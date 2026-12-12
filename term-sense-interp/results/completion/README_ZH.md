@@ -1,91 +1,35 @@
-# completion — 缺失测量补齐、重新验证与机制分析
+# 9 月补测补了什么，还留下什么问题？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-缺失测量补齐、重新验证与机制分析。
+14B Instruct 早期只保存了 300 条回答，运行信息不足，无法核实当时的配置。后来另行生成了缺失的 1,353 条。下方合并表为每一行注明来源，两组不能合算成一个准确率。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+[验收报告](FINAL_REPORT.md)核对了 13 项正式计算和 2 项候选计分检查。报告里的 35,680 个单元含同一批词的多种测量。读一个数字时，先确认它回答哪个问题。
 
-## 子目录
+| 要回答的问题 | 查什么 |
+|---|---|
+| 模型更偏好哪个候选？ | [配对比较](analysis/README_ZH.md)给完整候选计分，用每个词元的平均对数概率减轻长度差异。 |
+| 模型真正写了什么？ | [字面匹配统计](summaries/freegen_literal_v2.json)看首行是否和候选一致。其他译法要结合原句另看。 |
+| 换掉内部状态后怎样了？ | [ace 案例](interpretability/README_ZH.md)展示了为什么分差恢复了 100%，日常候选仍可能领先。 |
 
-- [analysis/](analysis/README_ZH.md) — 结果分析、派生指标与汇总表。
+### 报告、设计和执行进度
 
-- [code/](code/README_ZH.md) — 本批次的执行与分析代码。
+[FINAL_REPORT.md](FINAL_REPORT.md) · [REPORT.md](REPORT.md) · [frozen](frozen) · [plan.json](plan.json) · [status.json](status.json)
 
-- [evidence/](evidence/README_ZH.md) — 已封存文件的完整性清单。
+### 汇总、重算与校验依据
 
-- [frozen/](frozen) — 冻结的输入、计划或执行代码。
+[analysis](analysis/README_ZH.md) · [evidence](evidence/README_ZH.md) · [interpretability](interpretability/README_ZH.md) · [saved_wordlevel_rejudged](saved_wordlevel_rejudged/README_ZH.md) · [summaries](summaries/README_ZH.md)
 
-- [interpretability/](interpretability/README_ZH.md) — 所属实验的子批次或辅助材料；具体内容见本目录文件说明。
+### 标注来源的 14B Instruct 回答
 
-- [logs/](logs/README_ZH.md) — 所属实验的子批次或辅助材料；具体内容见本目录文件说明。
+[freegen_14bi_combined_view.literal-v2.jsonl](freegen_14bi_combined_view.literal-v2.jsonl)
 
-- [saved_wordlevel_rejudged/](saved_wordlevel_rejudged/README_ZH.md) — 所属实验的子批次或辅助材料；具体内容见本目录文件说明。
+### 各模型候选分数与少量输入上的对照
 
-- [summaries/](summaries/README_ZH.md) — 所属实验的子批次或辅助材料；具体内容见本目录文件说明。
+[score-05b-v1.jsonl](score-05b-v1.jsonl) · [score-05b-v1.run.json](score-05b-v1.run.json) · [score-14b-v1.jsonl](score-14b-v1.jsonl) · [score-14b-v1.run.json](score-14b-v1.run.json) · [score-15b-v1.jsonl](score-15b-v1.jsonl) · [score-15b-v1.run.json](score-15b-v1.run.json) · [score-7b-v1.jsonl](score-7b-v1.jsonl) · [score-7b-v1.run.json](score-7b-v1.run.json) · [score-smoke-candidate.jsonl](score-smoke-candidate.jsonl) · [score-smoke-candidate.run.json](score-smoke-candidate.run.json) · [wordlevel_completion-score-smoke-reference.jsonl](wordlevel_completion-score-smoke-reference.jsonl) · [wordlevel_completion-score-smoke-reference.run.json](wordlevel_completion-score-smoke-reference.run.json)
 
-## 本目录文件
+### 生成、核验程序及运行日志
 
-- [FINAL_REPORT.md](FINAL_REPORT.md) — 所属批次的报告；范围和限制以正文为准。
-
-- [REPORT.md](REPORT.md) — 所属批次的报告；范围和限制以正文为准。
-
-- [finalize.py](finalize.py) — Python 工具；具体职责需结合代码确认。
-
-- [freegen_14bi_combined_view.literal-v2.jsonl](freegen_14bi_combined_view.literal-v2.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `cand_everyday`, `cand_gaming`, `gen`。
-
-- [plan.json](plan.json) — 运行配置、条件和输入来源。
-
-- [rejudge_saved_wordlevel.py](rejudge_saved_wordlevel.py) — Python 工具；具体职责需结合代码确认。
-
-- [score-05b-v1.jsonl](score-05b-v1.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `cand_everyday`, `cand_gaming`, `everyday_logprobs`, `everyday_token_ids`。
-
-- `score-05b-v1.lock` — 运行互斥锁；不是实验结果。
-
-- [score-05b-v1.run.json](score-05b-v1.run.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`。
-
-- [score-14b-v1.jsonl](score-14b-v1.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `cand_everyday`, `cand_gaming`, `everyday_logprobs`, `everyday_token_ids`。
-
-- `score-14b-v1.lock` — 运行互斥锁；不是实验结果。
-
-- [score-14b-v1.run.json](score-14b-v1.run.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`。
-
-- [score-15b-v1.jsonl](score-15b-v1.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `cand_everyday`, `cand_gaming`, `everyday_logprobs`, `everyday_token_ids`。
-
-- `score-15b-v1.lock` — 运行互斥锁；不是实验结果。
-
-- [score-15b-v1.run.json](score-15b-v1.run.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`。
-
-- [score-7b-v1.jsonl](score-7b-v1.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `cand_everyday`, `cand_gaming`, `everyday_logprobs`, `everyday_token_ids`。
-
-- `score-7b-v1.lock` — 运行互斥锁；不是实验结果。
-
-- [score-7b-v1.run.json](score-7b-v1.run.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`。
-
-- [score-smoke-candidate.jsonl](score-smoke-candidate.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `cand_everyday`, `cand_gaming`, `everyday_logprobs`, `everyday_token_ids`。
-
-- `score-smoke-candidate.lock` — 运行互斥锁；不是实验结果。
-
-- [score-smoke-candidate.run.json](score-smoke-candidate.run.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`。
-
-- [status.json](status.json) — 所属批次的进度或状态快照。字段包括：`state`, `supervisor_pid`, `started_at`, `jobs`, `model_serial`, `no_dsh`。
-
-- `supervisor.lock` — 运行互斥锁；不是实验结果。
-
-- [verify_results.py](verify_results.py) — 脚本；作者说明：Independent, read-only result checks and derived tables, outside run-bound code.。
-
-- [wordlevel_completion-score-smoke-reference.jsonl](wordlevel_completion-score-smoke-reference.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `prompt_len`, `term_end`, `cand_everyday`。
-
-- `wordlevel_completion-score-smoke-reference.lock` — 运行互斥锁；不是实验结果。
-
-- [wordlevel_completion-score-smoke-reference.run.json](wordlevel_completion-score-smoke-reference.run.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README_ZH.md)
+[code](code/README_ZH.md) · [finalize.py](finalize.py) · [logs](logs/README_ZH.md) · [rejudge_saved_wordlevel.py](rejudge_saved_wordlevel.py) · [verify_results.py](verify_results.py)

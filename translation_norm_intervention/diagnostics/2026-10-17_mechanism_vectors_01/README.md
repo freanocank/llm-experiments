@@ -1,16 +1,22 @@
-# Fixed-case module and KV capture
+# Tracing bank in the original prompt
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-Three fresh CPU FP32 forwards on bank_finance_01: clean and L15 alpha0.5/2. The full first-token logits exactly match the corresponding primary-run arrays. All causal-prefix module/KV checks pass. This is one fixed technical example, not additional independent semantic evidence.
+<!-- directory-readme: v1 -->
 
-| alpha | Source input-norm ratio | Residual-after-attention cosine | L15 source K max delta | L16 source K max delta |
+At layer 15 the normalized attention input had nearly its original length. Adding the attention output to the scaled residual changed its direction.
+
+We used `bank_finance_01` unchanged, halved the vector, then doubled it relative to baseline. A ratio near 1 means similar length. A cosine of 1 means the same direction. The last columns give the largest component change in the attention key K.
+
+| Scale | Normalized attention input length ratio | Cosine after attention addition | Max K change at layer 15 | Max K change at layer 16 |
 |---|---:|---:|---:|---:|
 | 0.5 | 0.999999415 | 0.990522209 | 1.14441e-05 | 2.2676 |
 | 2.0 | 1.000000095 | 0.997244679 | 3.8147e-06 | 0.990933 |
 
-Immediate normalization approximately cancels scaling; the attention residual changes direction and later source KV differences become much larger. Small nonzero L15 differences remain, so no exact scale-invariance claim is made.
+First-token scores matched the main run in all three cases. This is one example. Full vectors and caches remain local under `vectors/`.
 
-- [Frozen plan](frozen-plan.json) and [capture code](frozen-capture.py).
-- [Summary](summary.json), [module geometry](module-comparisons.json), [layerwise KV changes](cache-comparisons.json).
-- `vectors/alpha_1.0.npz`, `alpha_0.5.npz`, `alpha_2.0.npz`: local full hidden vectors at source/previous/readout and all-position KV arrays. They are indexed local attachments, absent from normal Git clones.
+[Summary](summary.json) · [Plan](frozen-plan.json) · [Capture script](frozen-capture.py) · [Layer comparisons](module-comparisons.json)
+
+[Attention caches](cache-comparisons.json)
+
+[All diagnostics](../README.md)

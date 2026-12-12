@@ -1,45 +1,33 @@
-# results — Results and evidence for each batch
+# Checking candidate lists by test case
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Results and evidence for each batch.
+In each filename, shots is the example count in the held-out case and k is the number of selected units. Match both values to the loop trials and chat checks.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+**Review original answers and discovery data**
 
-## Files in this directory
+[baselines.jsonl](baselines.jsonl) · [discovery.jsonl](discovery.jsonl)
 
-- [baselines.jsonl](baselines.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `kind`, `record_id`, `generated_token_ids`, `gen`, `trace`, `stop_reason`.
+**Compare loop and chat outcomes**
 
-- [chat_trials.jsonl](chat_trials.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `heldout`, `selection_id`, `k`, `arm`, `mode`, `seed`.
+[loop_trials.jsonl](loop_trials.jsonl) · [chat_trials.jsonl](chat_trials.jsonl)
 
-- [discovery.jsonl](discovery.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `record_id`, `onset`, `cycle`, `pre_window`, `post_window`, `vector_file`.
+**Inspect settings and execution**
 
-- [loop_trials.jsonl](loop_trials.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `heldout`, `selection_id`, `k`, `arm`, `mode`, `seed`.
+[run_manifest.json](run_manifest.json) · [status.json](status.json) · [run.log](run.log)
 
-- [qwen7b_instruct_plain__craft__shots0__k1024__selection.json](qwen7b_instruct_plain__craft__shots0__k1024__selection.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `heldout`, `training_records`, `k`, `candidate_definition`, `candidates`, `layer_counts`.
+**Held-out case with 0 examples**
 
-- [qwen7b_instruct_plain__craft__shots0__k128__selection.json](qwen7b_instruct_plain__craft__shots0__k128__selection.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `heldout`, `training_records`, `k`, `candidate_definition`, `candidates`, `layer_counts`.
+[qwen7b_instruct_plain__craft__shots0__k128__selection.json](qwen7b_instruct_plain__craft__shots0__k128__selection.json) · [qwen7b_instruct_plain__craft__shots0__k1024__selection.json](qwen7b_instruct_plain__craft__shots0__k1024__selection.json)
 
-- [qwen7b_instruct_plain__craft__shots1__k1024__selection.json](qwen7b_instruct_plain__craft__shots1__k1024__selection.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `heldout`, `training_records`, `k`, `candidate_definition`, `candidates`, `layer_counts`.
+**Held-out case with 1 example**
 
-- [qwen7b_instruct_plain__craft__shots1__k128__selection.json](qwen7b_instruct_plain__craft__shots1__k128__selection.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `heldout`, `training_records`, `k`, `candidate_definition`, `candidates`, `layer_counts`.
+[qwen7b_instruct_plain__craft__shots1__k128__selection.json](qwen7b_instruct_plain__craft__shots1__k128__selection.json) · [qwen7b_instruct_plain__craft__shots1__k1024__selection.json](qwen7b_instruct_plain__craft__shots1__k1024__selection.json)
 
-- [qwen7b_instruct_plain__craft__shots8__k1024__selection.json](qwen7b_instruct_plain__craft__shots8__k1024__selection.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `heldout`, `training_records`, `k`, `candidate_definition`, `candidates`, `layer_counts`.
+**Held-out case with 8 examples**
 
-- [qwen7b_instruct_plain__craft__shots8__k128__selection.json](qwen7b_instruct_plain__craft__shots8__k128__selection.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `heldout`, `training_records`, `k`, `candidate_definition`, `candidates`, `layer_counts`.
+[qwen7b_instruct_plain__craft__shots8__k128__selection.json](qwen7b_instruct_plain__craft__shots8__k128__selection.json) · [qwen7b_instruct_plain__craft__shots8__k1024__selection.json](qwen7b_instruct_plain__craft__shots8__k1024__selection.json)
 
-- [run.log](run.log) — Terminal output containing progress or failure evidence.
-
-- [run_manifest.json](run_manifest.json) — Identity/provenance manifest for the run, sources or delivery. Fields include: `created_utc`, `release`, `model_path`, `identity`, `torch`, `transformers`.
-
-- [status.json](status.json) — Progress/status snapshot for its owning batch. Fields include: `status`, `completed_utc`, `elapsed_seconds`, `output_sha256`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-These files retain data or process records from their own runs. Check filenames together with model, condition and batch identity. Preserve raw inputs/outputs and create a separate directory for a new run.
-
-[Return to the parent guide](../README.md)
+[Back to the parent guide](../README.md)

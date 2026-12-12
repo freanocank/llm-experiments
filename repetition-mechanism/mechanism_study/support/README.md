@@ -1,31 +1,21 @@
-# support — Supporting build, audit and recomputation materials
+# Checks behind the first analysis
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Supporting build, audit and recomputation materials.
+To investigate differences in prefix computation, start with the comparison log and then the [table of differences](../analysis/cached_vs_prefill.csv).
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+**Trace earlier input sources**
 
-## Subdirectories
+[legacy/](legacy/README.md)
 
-- [legacy/](legacy/README.md) — Archived material from earlier batches.
+**Check computation, plotting and delivery logs**
 
-- `matplotlib/` — Local font cache produced during plotting.
+[cache_comparison.log](cache_comparison.log) · [plot.log](plot.log) · [delivery_checks.json](delivery_checks.json)
 
-## Files in this directory
+**Supporting files for plotting**
 
-- [cache_comparison.log](cache_comparison.log) — Terminal output containing progress or failure evidence.
+[matplotlib/](matplotlib/)
 
-- [delivery_checks.json](delivery_checks.json) — Saved program-check results. Fields include: `checked_utc`, `reviewer`, `rendered_pngs`, `findings`, `local_report_links_checked`, `missing_links`.
-
-- [plot.log](plot.log) — Terminal output containing progress or failure evidence.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[Back to the parent guide](../README.md)

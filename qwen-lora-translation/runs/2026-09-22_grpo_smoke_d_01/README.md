@@ -1,14 +1,16 @@
-# 2026-09-22_grpo_smoke_d_01
+# D run with COMET over 10 groups
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Recorded state: `complete`. The manifest and logs are authoritative for live progress.
+D starts from supervised weights with a diversity reward weight of 0.2. Each group contains four translations of the same source. Their scores guide an update. The run saved parameters at group 10. This short run tested the training procedure. It cannot establish a translation gain.
 
-- [run-manifest.json](run-manifest.json) — Commands, state, evidence hashes.
-- `inputs/` — Frozen configuration, code and environment.
-- `outputs/` — Recorded outputs or diagnostic results.
-- `logs/` — Step logs, events and failures.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Results and checks](outputs/result.json)
+- [Run logs](logs/)
+- [Saved checkpoints](../../adapters/2026-09-22_grpo_smoke_d_01/README.md)
 
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

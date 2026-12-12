@@ -1,29 +1,17 @@
-# startup_failed_path_check — 路径检查失败的首次启动留档
+# 首次启动为何中断？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-路径检查失败的首次启动留档。
+程序把符号链接解析后的路径与原配置路径比较，核对失败，模型还没加载。这里没有生成结果。[后一次运行](../runs/README_ZH.md)保留了实际干预记录。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+**查原因和日志**
 
-## 子目录
+[NOTE.md](NOTE.md) · [run.log](run.log)
 
-- [frozen/](frozen) — 冻结的输入、计划或执行代码。
+**核对当时的输入与状态**
 
-- [runs/](runs/README_ZH.md) — 按模型或批次保存的原始运行。
+[frozen/](frozen/) · [runs/](runs/README_ZH.md)
 
-## 本目录文件
-
-- [NOTE.md](NOTE.md) — 说明、分析或历史文档；按所属目录和正文区分。
-
-- [run.log](run.log) — 程序终端输出，包含进度或报错证据。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README_ZH.md)
+[返回上一级](../README_ZH.md)

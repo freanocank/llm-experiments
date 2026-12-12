@@ -1,5 +1,13 @@
-# 2026-10-17_prompt_taskability_01
+# Why add spaces inside brackets?
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-A bounded engineering/task diagnostic. Read the original [failure.json](failure.json) for its outcome and limits; this folder does not certify translation quality.
+<!-- directory-readme: v1 -->
+
+Tight brackets removed the leading space and split some words into several tokens. The design required one position, so preparation stopped before inference.
+
+The [next test](../2026-10-17_prompt_taskability_02/README.md) added spaces inside the brackets.
+
+[Reason for stopping](failure.json) · [Plan](frozen-plan.json) · [Original script](frozen-code.py)
+
+[All diagnostics](../README.md)

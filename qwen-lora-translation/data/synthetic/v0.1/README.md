@@ -1,10 +1,10 @@
-# The Lantern Reach synthetic pilot v0.1
+# The 370 synthetic examples in The Lantern Reach
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-240 train / 40 valid / 60 test / 30 controls. Same-assistant synthetic references, not independent human gold. No baseline or training run.
+The design assigned 240 items to training, 40 to validation, 30 to regular testing, 30 to the challenge and 30 to external controls. One assistant wrote both languages. The pilot stopped before baseline evaluation or training. The [real project study](../../../README.md) excluded these examples.
 
 - [质量预览.md](质量预览.md) — Twelve training examples for quality review
 - [project_brief.md](project_brief.md) — Fictional setting and style conventions
@@ -13,4 +13,4 @@ English | [中文](README_ZH.md)
 - [pack/](pack/README.md) — Exported canonical, MLX and isolated evaluation files
 - [qa/](qa/README.md) — Structural audit, tokenizer check and notebook
 
-[Parent](../README.md)
+[Back to the synthetic pilot](../README.md)

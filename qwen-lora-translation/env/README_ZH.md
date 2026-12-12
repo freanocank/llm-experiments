@@ -1,17 +1,16 @@
-# 训练与评测环境
+# 训练和评分分别用了哪些环境？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-SFT使用现有MLX-VLM 0.7.1／MLX 0.32.2环境，未修改共享环境。各批次保存准确依赖及源码。评测另建本项目`.venv-eval`，Python 3.12.13；COMET 2.2.7、SacreBLEU 2.6.0、PyTorch 2.14.0。PyTorch从本机另一个Python 3.12环境复制已验证的发行包文件，其余依赖在隔离环境安装。setuptools固定80.9.0以兼容torchmetrics 0.10.3的pkg_resources导入。
+先确定是哪一次运行。首轮监督微调用 MLX-VLM 0.7.1 和 MLX 0.32.2，确切版本见[首轮依赖快照](../runs/2026-09-22_sft_01/inputs/environment.lock.txt)。`requirements-train.in` 记录的是当时考虑过的 MLX-LM 方案，直接按它安装无法还原这次运行。
 
-- [requirements-train.in](requirements-train.in)：历史MLX-LM备选方案，不是实际训练环境。
-- [requirements-eval.in](requirements-eval.in)：本轮评测直接依赖。
-- [evaluation-20260922.lock.txt](evaluation-20260922.lock.txt)：实际完整版本清单；每次评分也单独快照。
+COMET 在单独的 Python 3.12.13 环境运行，使用 PyTorch 2.14.0、COMET 2.2.7 和 SacreBLEU 2.6.0。为兼容 torchmetrics 0.10.3 的 `pkg_resources` 导入，setuptools 固定为 80.9.0。MetricX 另建环境，通过 `.pth` 复用部分评分依赖。以下清单记录软件版本，模型文件另见[资源说明](../resources/README_ZH.md)。
 
-COMET权重、配置及分词器留在本机Models/metrics，资源哈希见[resources](../resources/README_ZH.md)。从已完成批次复现时优先使用其inputs内的代码和环境快照。[上一级](../README_ZH.md)
+- [requirements-train.in](requirements-train.in) — 早期训练环境备选方案
+- [requirements-eval.in](requirements-eval.in) — 评分程序的直接依赖
+- [evaluation-20260922.lock.txt](evaluation-20260922.lock.txt) — COMET 和文本指标的已安装版本
+- [metricx-20260922.lock.txt](metricx-20260922.lock.txt) — MetricX 评分环境版本
 
-MetricX使用独立.venv-metricx覆盖环境，通过.pth只读复用.venv-eval依赖，不修改原评分环境。目前为Torch2.14.0、Transformers4.57.6、SentencePiece0.2.2；下载版本与哈希另留收据，下载完成与评分验证分别记录。
-
-- [metricx-20260922.lock.txt](metricx-20260922.lock.txt)
+[返回项目首页](../README_ZH.md)

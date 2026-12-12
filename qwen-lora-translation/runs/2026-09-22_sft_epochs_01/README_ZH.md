@@ -1,13 +1,17 @@
-# 2026-09-22_sft_epochs_01
+# 反复看同一批译例有帮助吗？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-四轮训练与200条逐轮验证已完成。第1轮重放的248个adapter张量与原B完全相同，文件哈希相同。按冻结的轮末valid loss规则选第1轮；新模型重载后loss差0、greedy一致，基座哈希未变。实际输入、输出和日志逐项哈希见run-manifest.json。
+同一批 1,006 条译例训练四轮，每轮结束时做验证。第一轮的验证损失最低，选中第 1,006 步。它与早先第一轮的 248 个适配器张量逐一相同。
 
-- inputs/：配置、顺序、代码与环境快照。
-- outputs/：四轮结果、200条逐轮译文、各节点valid loss和技术验证。
-- logs/：4,024步更新、事件、评分日志。
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [本次输出](outputs/)
+- [结果与检查项](outputs/result.json)
+- [原始运行日志](logs/)
+- [保存了哪一步的参数](../../adapters/2026-09-22_sft_epochs_01/README_ZH.md)
+- [查看验证结果与对照](../../reports/sft-epochs-2026-09-22/README_ZH.md)
 
-[结果](../../reports/sft-epochs-2026-09-22/README_ZH.md)
+[返回上一级](../README_ZH.md)

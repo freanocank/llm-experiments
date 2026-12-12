@@ -1,25 +1,19 @@
-# code — Execution and analysis code for this batch
+# How the missing measurements were filled in
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Execution and analysis code for this batch.
+Use the scoring program to trace how the two supplied translations were evaluated. The supervisor controls execution and the report program summarizes saved records. For the later verification, see the [parent directory](../README.md).
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+### Candidate scoring
 
-## Files in this directory
+[score_candidates.py](score_candidates.py)
 
-- [report.py](report.py) — Python utility; inspect the code to establish its specific role.
+### Job coordination
 
-- [score_candidates.py](score_candidates.py) — Script; purpose quoted from its module description above..
+[supervise.py](supervise.py)
 
-- [supervise.py](supervise.py) — Script; purpose quoted from its module description above..
+### Report generation
 
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Distinguish input preparation, model execution, offline analysis and report building by file role. Running historical scripts may load models or write into an old batch; use a new run directory for reruns.
-
-[Return to the parent guide](../README.md)
+[report.py](report.py)

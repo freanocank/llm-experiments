@@ -1,12 +1,14 @@
-# canonical
+# Bilingual records by intended use
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Canonical bilingual rows by split. Never feed test/control targets to a trainer.
+There are 240 training, 40 validation and 60 test examples, plus 30 controls outside the fictional project.
 
-- [control.jsonl](control.jsonl)
-- [test.jsonl](test.jsonl)
-- [train.jsonl](train.jsonl)
-- [valid.jsonl](valid.jsonl)
+- [Controls](control.jsonl)
+- [Test](test.jsonl)
+- [Training](train.jsonl)
+- [Validation](valid.jsonl)
+
+[Back to the parent guide](../README.md)

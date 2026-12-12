@@ -1,14 +1,16 @@
+# Which step was selected after the first supervised run?
+
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-# 2026-09-22_sft_01
+One pass over 1,006 English–Chinese pairs produced five checkpoints. Step 1,006 was selected. Validation loss fell from 1.6181 to 1.3442. Loss reflects probabilities assigned to reference translations. Generated text requires separate review.
 
-Status at navigation update: complete. See outputs/result.json for technical checks; no final-test quality claim.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Results and checks](outputs/result.json)
+- [Run logs](logs/)
+- [Saved checkpoints](../../adapters/2026-09-22_sft_01/README.md)
 
-- [run-manifest.json](run-manifest.json): authoritative status, commands and hashes.
-- inputs/: frozen configuration, IDs, code and dependency/source snapshots; local-only sentence inputs where applicable.
-- outputs/: validation values, adapter checks or generated text; sentence data stays local.
-- logs/: raw events, progress, durations, resource measurements and any failures.
-
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

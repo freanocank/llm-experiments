@@ -1,71 +1,39 @@
-# interpretability — 所属实验的子批次或辅助材料；具体内容见本目录文件说明
+# ace 的分差恢复了 100%，为什么日常译法还领先？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-所属实验的子批次或辅助材料；具体内容见本目录文件说明。
+给 Qwen2.5-7B 看 *ace* 的两种用法。把游戏候选的首个译文词元分数减去日常候选的，日常句得到 −9.03125，游戏句得到 −4.125。保留日常句提示，在第 25 层计算完、准备回答的位置，换入模型读游戏句时算出的那组数值。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+[记录显示](ace_walkthrough.stdout.txt)，替换后的分差恰好是 −4.125。它向上移动了 4.90625，走完了两种语境之间的全部差距，所以叫「恢复 100%」。数值仍为负，日常候选仍领先。要判断译得对不对，还得看真正生成的回答。
 
-## 子目录
+## 换成其他词，效果也一样吗？
 
-- [document_before/](document_before/README.md) — 所属实验的子批次或辅助材料；具体内容见本目录文件说明。
+替换记录原有 220 个词。为与逐层分析比较，按相同规则再去掉 4 个，剩 216 个。在 7B 的第 25 层，把改动幅度控制在相近范围内，同词游戏状态使分差平均上升 5.121，换成另一个词的方向上升 3.690，随机方向上升 0.485。216 个词里，有 146 个词的同词效果更大。其他词也能造成明显变化，所以这组数字还分不开通用游戏语境与单个术语知识。
 
-- [figures/](figures/README_ZH.md) — 图表及可编辑图源。
+[完整报告](研究目的与机制证据.md)还核对了一种容易误读的现象。7B 在中间某层偏向游戏候选、到最后又偏向日常候选，这个现象在游戏句里有 161/216，在日常句里反而有 186/216。光看到这样的曲线，还不能说模型掌握了游戏义却没用上。
 
-## 本目录文件
+### 复核 ace 的算式
 
-- [ace_case.csv](ace_case.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`model`, `term`, `condition`, `completed_blocks`, `margin`, `final_output_margin`。
+[ace_case.csv](ace_case.csv) · [ace_walkthrough.py](ace_walkthrough.py) · [ace_walkthrough.stdout.txt](ace_walkthrough.stdout.txt)
 
-- [ace_walkthrough.py](ace_walkthrough.py) — 脚本；作者说明：读现有7B干预结果，演示恢复比例为什么不等于答对；无需加载模型。。
+### 报告与图表
 
-- [ace_walkthrough.stdout.txt](ace_walkthrough.stdout.txt) — 已保存的标准输出。
+[figures](figures/README_ZH.md) · [研究目的与机制证据.md](研究目的与机制证据.md)
 
-- [analyze.py](analyze.py) — 复算所属批次的指标与检查项。
+### 未替换时，逐层读到了什么
 
-- [analyze.stdout.txt](analyze.stdout.txt) — 已保存的标准输出。
+[early_late_signs.csv](early_late_signs.csv) · [final_output_contrasts.csv](final_output_contrasts.csv) · [lens_conditions.csv](lens_conditions.csv) · [lens_contrasts.csv](lens_contrasts.csv) · [lens_per_term.csv](lens_per_term.csv)
 
-- [build_report.py](build_report.py) — 从已有分析结果构建本批次报告。
+### 同一个词在不同对照下的变化
 
-- [document_changes.json](document_changes.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。
+[patch_contrasts.csv](patch_contrasts.csv) · [patch_modes.csv](patch_modes.csv) · [patch_per_term.csv](patch_per_term.csv) · [sensitivity.csv](sensitivity.csv)
 
-- [early_late_signs.csv](early_late_signs.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`model`, `condition`, `threshold`, `n`, `final_negative`, `earlier_positive_final_negative`。
+### 分析程序、绘图程序与输出
 
-- [figures_manifest.json](figures_manifest.json) — 所属运行、来源或交付内容的身份与追溯信息。
+[analyze.py](analyze.py) · [analyze.stdout.txt](analyze.stdout.txt) · [build_report.py](build_report.py) · [plot.py](plot.py) · [plot.stderr.txt](plot.stderr.txt) · [plot.stdout.txt](plot.stdout.txt)
 
-- [final_output_contrasts.csv](final_output_contrasts.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`model`, `comparison`, `n`, `mean`, `median`, `sd`。
+### 核验记录和旧稿
 
-- [final_validation.json](final_validation.json) — 已保存的检查项与结果；不是新的验证执行。字段包括：`independent_key_claim_checks`, `source_and_manifest_hashes_unchanged`, `figure_table_bindings_verified`, `local_links_valid`, `plot_stderr_empty`, `model_inference_run_this_analysis`。
-
-- [lens_conditions.csv](lens_conditions.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`model`, `condition`, `completed_blocks`, `n`, `mean`, `median`。
-
-- [lens_contrasts.csv](lens_contrasts.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`model`, `comparison`, `completed_blocks`, `n`, `mean`, `median`。
-
-- [lens_per_term.csv](lens_per_term.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`model`, `term`, `condition`, `completed_blocks`, `margin`。
-
-- [patch_contrasts.csv](patch_contrasts.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`model`, `completed_blocks`, `comparison`, `n`, `mean`, `median`。
-
-- [patch_modes.csv](patch_modes.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`model`, `completed_blocks`, `raw_layer`, `mode`, `n`, `mean`。
-
-- [patch_per_term.csv](patch_per_term.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`model`, `term`, `completed_blocks`, `mode`, `donor_term`, `shift`。
-
-- [plot.py](plot.py) — 从保存结果制作静态研究图。
-
-- [plot.stderr.txt](plot.stderr.txt) — 已保存的错误／诊断输出。
-
-- [plot.stdout.txt](plot.stdout.txt) — 已保存的标准输出。
-
-- [sensitivity.csv](sensitivity.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`model`, `completed_blocks`, `scope`, `comparison`, `n`, `mean`。
-
-- [verification.json](verification.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`checked_at`, `checks`, `sources`, `protected_files_unchanged`, `dataset_sha256`, `analysis_script_sha256`。
-
-- [研究目的与机制证据.md](%E7%A0%94%E7%A9%B6%E7%9B%AE%E7%9A%84%E4%B8%8E%E6%9C%BA%E5%88%B6%E8%AF%81%E6%8D%AE.md) — 说明、分析或历史文档；按所属目录和正文区分。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README_ZH.md)
+[document_before](document_before/README.md) · [document_changes.json](document_changes.json) · [figures_manifest.json](figures_manifest.json) · [final_validation.json](final_validation.json) · [verification.json](verification.json)

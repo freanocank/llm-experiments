@@ -1,10 +1,11 @@
-# Original project inputs
+# Original language files
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Original project inputs are ignored by Git. Two local archives are preserved: the user-supplied `2026_09_21_18_01_28_684a40.zip` unchanged, and `ek2-0.20.0.0-english-2026-09-21.zip`, a text-only snapshot of the installed mod. The Chinese ZIP alone is not a bilingual TM. See the [latest alignment report](../../reports/alignment-2026-09-21/README.md) for versions, hashes and missing review fields. Archives are not redistributed through repository navigation.
+The Chinese input was a monolingual export from ParaTranz project 5600. The English input was a text snapshot of an installed copy of the Elder Kings 2 mod. A pair required matching file paths and entry keys. Even an exact key match leaves open whether the English text had changed since translation.
 
+Both source archives remain local. Check the [alignment report](../../reports/alignment-2026-09-21/README.md) for versions, file hashes, match counts and missing review information.
 
-[Parent](../README.md)
+[Back to the data guide](../README.md)

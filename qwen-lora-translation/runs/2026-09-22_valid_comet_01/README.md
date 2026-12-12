@@ -1,16 +1,15 @@
-# 2026-09-22_valid_comet_01
+# COMET scores for three sets of translations
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Completed COMET scoring of all 600 A/B/E outputs, without truncation or nonfinite scores.
+Original Qwen, the first supervised model and DeepSeek each supplied 200 translations. All 600 scores were finite with no truncation. The later 300-item test used a separate set.
 
-Status: `complete`; validation: `VALIDATION_COMET_SCORED_NOT_FINAL_TEST`.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Summary](outputs/summary.json)
+- [Run logs](logs/)
 
-- [run-manifest.json](run-manifest.json): exact status, command and file hashes.
-- `inputs/`: frozen configuration, code and available environment/resources.
-- `outputs/`: raw outputs or technical results, depending on run status.
-- [logs/console.log](logs/console.log): original stdout/stderr; events and failure details remain alongside it.
-
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

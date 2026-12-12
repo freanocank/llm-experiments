@@ -1,11 +1,11 @@
-# Shared prompt preflight
+# Did the full project glossary fit in the prompt?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Tokenization and template checks passed for all 200 validation sources. Prompt lengths are 400–621 local tokens, at most 1133 including the 512-token completion budget. Original user messages are identical; only the system suffix changes. No inference or test access. This does not establish translation improvement.
+Across 200 validation sources, the local tokenizer counted 400 to 621 prompt tokens after adding project guidance. The longest prompt plus the 512-token output allowance totaled 1,133 tokens. Only the system instruction gained the shared suffix. User messages stayed the same.
 
-- [result.json](result.json) — Checks and frozen hashes.
+The [input check](result.json) records the template and hashes. It ran no translation model. See the [six-system comparison in Chinese](../shared-assets-valid-20260924-presentation/README_ZH.md) for measured translation effects.
 
-[Parent](../README.md)
+[Back to reports](../README.md)

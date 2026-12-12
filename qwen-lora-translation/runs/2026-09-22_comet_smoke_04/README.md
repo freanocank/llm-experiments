@@ -1,16 +1,14 @@
-# 2026-09-22_comet_smoke_04
+# Did COMET produce consistent scores?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Passed: 423 state entries strictly loaded; reconstructed position_ids equal checkpoint; public CPU scores identical, MPS difference ≤2.38e-7.
+All 423 weight entries passed the loading check. The two calls agreed on CPU and differed by at most 2.38 × 10⁻⁷ on MPS. This test evaluated the scoring program.
 
-Status: `complete`; validation: `TECHNICAL_SMOKE_PASS`.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Run logs](logs/)
 
-- [run-manifest.json](run-manifest.json): exact status, command and file hashes.
-- `inputs/`: frozen configuration, code and available environment/resources.
-- `outputs/`: raw outputs or technical results, depending on run status.
-- [logs/console.log](logs/console.log): original stdout/stderr; events and failure details remain alongside it.
-
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

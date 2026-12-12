@@ -1,35 +1,21 @@
-# figures — Generation-length charts and training-stage illustration for the behavioral study
+# Example count and response length
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Generation-length charts and training-stage illustration for the behavioral study.
+Each word has its own chart comparing models and formats. A capped response tells us when generation was cut off. Its natural stopping point is unknown.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+**Craft in a potion recipe, with vector version and source data**
 
-## Files in this directory
+[craft_shots.png](craft_shots.png) · [craft_shots.svg](craft_shots.svg) · [craft_shots.data.json](craft_shots.data.json)
 
-- [01-Base到Instruct训练路线.png](01-Base%E5%88%B0Instruct%E8%AE%AD%E7%BB%83%E8%B7%AF%E7%BA%BF.png) — Raster figure for reading or publication.
+**The same comparison for support as a game role**
 
-- [01-Base到Instruct训练路线.svg](01-Base%E5%88%B0Instruct%E8%AE%AD%E7%BB%83%E8%B7%AF%E7%BA%BF.svg) — Scalable vector figure.
+[support_shots.png](support_shots.png) · [support_shots.svg](support_shots.svg) · [support_shots.data.json](support_shots.data.json)
 
-- [craft_shots.data.json](craft_shots.data.json) — Numerical data used by a figure.
+**Background illustration of how the models are related**
 
-- [craft_shots.png](craft_shots.png) — Raster figure for reading or publication.
+[01-Base到Instruct训练路线.png](01-Base到Instruct训练路线.png) · [01-Base到Instruct训练路线.svg](01-Base到Instruct训练路线.svg)
 
-- [craft_shots.svg](craft_shots.svg) — Scalable vector figure.
-
-- [support_shots.data.json](support_shots.data.json) — Numerical data used by a figure.
-
-- [support_shots.png](support_shots.png) — Raster figure for reading or publication.
-
-- [support_shots.svg](support_shots.svg) — Scalable vector figure.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[Back to the parent guide](../README.md)

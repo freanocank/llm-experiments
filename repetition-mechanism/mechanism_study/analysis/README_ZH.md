@@ -1,39 +1,74 @@
-# analysis — 首轮停止选择、循环历史及状态替换的派生分析
+# 从译词后的预测查到干预结果
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-首轮停止选择、循环历史及状态替换的派生分析。
+若要核对「制作」的例子，先看固定译词后的预测，再按输入格式和计算块编号查状态替换。原始输出中的译词可能不同，不能直接把自然输出的差异全归给格式。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+## 同样写到「制作」，下一步有多大可能停？
 
-## 本目录文件
+先固定指令版的回答开头，再把两个结束标记的概率加起来。表中每个百分数都是一个位置的预测。它不表示做了许多次翻译后有多少次成功。
 
-- [activation_differences.csv](activation_differences.csv) — 示例数量条件之间各层状态的距离、夹角余弦与范数。字段包括：`family`, `style`, `term`, `shots_a`, `shots_b`, `block`。
+| 已经写出的词 | 输入格式 | 无示例 | 一个示例 | 八个示例 |
+|---|---|---:|---:|---:|
+| 制作 | 普通文本 | 0.1917% | 0.0316% | 0.0871% |
+| 制作 | 聊天 | 99.9979% | 99.9992% | 99.9987% |
+| 支持 | 普通文本 | 0.0749% | 0.1146% | 0.0944% |
+| 支持 | 聊天 | 75.5165% | 84.4448% | 42.1059% |
 
-- [cached_vs_prefill.csv](cached_vs_prefill.csv) — 相同历史下缓存解码与整段重算的逐案例比较。字段包括：`probe_id`, `record_id`, `copies`, `prefix_tokens`, `cached_next_id`, `cached_next_text`。
+*support* 有两处必须小心。原来一个示例的聊天回答是「辅助」，八个示例的普通文本回答是「辅助位」。指定「支持」后，问的是假如它已经这样开头，接下来会怎样。最后一格虽低于 50%，一个结束标记仍能胜过其他每个单独的候选。
 
-- [cached_vs_prefill.json](cached_vs_prefill.json) — 缓存解码与整段重算的差异汇总及比较限制。字段包括：`created_utc`, `source`, `identical_history_comparisons`, `next_token_disagreements`, `complete_next_cycles_comparable`, `natural_trace_nonmonotonic_cases`。
+## 是不是随便换一个状态就能让它停？
 
-- [derived_results.json](derived_results.json) — 分析脚本生成的派生指标与结果。
+以八个示例的 *craft* 为例。把聊天格式下第 25 个计算块之后的状态换给普通文本，下一步结束概率从 0.0871% 升到 99.2854%。再做三种比较。
 
-- [fixed_answer_readouts.csv](fixed_answer_readouts.csv) — 固定译词之后的停止概率与候选词元读数。字段包括：`record_id`, `family`, `style`, `term`, `shots`, `fixed_answer`。
+| 操作 | 下一步结束概率 | 实际下一步 |
+|---|---:|---|
+| 换回自己的状态 | 0.0871% | 换行 |
+| 换入另一个同样会继续写的条件的状态 | 0.0371% | 换行 |
+| 和跨格式替换移动相同的距离，随机选三个方向 | 0.1836%–0.3780% | 三次都继续写 |
 
-- [loop_activation_differences.csv](loop_activation_differences.csv) — 不同循环历史长度之间的逐层状态差异。字段包括：`record_id`, `block`, `l2_distance`, `cosine`, `norm_1`, `norm_8`。
+聊天原本用 `<|im_end|>` 结束，替换后普通文本用的是 `<|endoftext|>`。两者都算停下，生成的具体标记不同。反过来，聊天格式换入普通文本的状态，只多写了两行就停。对 *support* 做同位置的反向替换，聊天回答只多了一个「位」。[各位置的原始续写](../runs/instruct/patches.jsonl)保留了这些差别。
 
-- [loop_history_results.csv](loop_history_results.csv) — 循环历史长度及对照条件下的概率和续写结果。字段包括：`record_id`, `variant`, `term`, `shots`, `copies`, `history_control`。
+## 重复得越多，下一轮就越容易接上吗？
 
-- [loop_probability_increases.csv](loop_probability_increases.csv) — 增加历史副本后循环词元概率升高的占比。字段包括：`record_id`, `from_copies`, `to_copies`, `fraction_tokens_probability_increased`。
+下表固定循环开始前的内容，再接上同一片段的 1、2、4、8 份。每格是模型给下一轮每个目标词元的概率取算术平均值。左侧「示例数」指题目里的示范，表头「份」指后来接上的重复片段。
 
-- [natural_readouts.csv](natural_readouts.csv) — 自然生成位置的首行、结束概率与最高分词元。字段包括：`record_id`, `kind`, `first_line`, `eos_probability`, `top_token`, `top_is_eos`。
+| 模型 | 题目 | 示例数 | 1 份 | 2 份 | 4 份 | 8 份 |
+|---|---|---:|---:|---:|---:|---:|
+| Base | craft | 0 | 98.70% | 80.96% | 93.73% | 97.36% |
+| Base | craft | 1 | 96.41% | 80.52% | 87.10% | 98.40% |
+| Base | support | 8 | 94.33% | 87.51% | 96.30% | 96.95% |
+| Instruct | craft | 0 | 93.09% | 98.77% | 99.60% | 99.70% |
+| Instruct | craft | 1 | 99.99% | 91.20% | 94.55% | 97.64% |
+| Instruct | craft | 8 | 98.29% | 95.66% | 99.66% | 99.83% |
+| Instruct | support | 0 | 94.15% | 99.54% | 99.85% | 99.90% |
 
-- [patch_results.csv](patch_results.csv) — 内部状态替换各条件的读数、生成和停止结果。字段包括：`patch_id`, `pair_id`, `target`, `source`, `block`, `arm`。
+七行里有五行从一份增加到两份时反而下降。又在指令版的三条 *craft* 循环之间比较一份和八份的状态。两个方向、四个位置，共 24 次替换，48 个词元内都没有偏离旧循环。两种状态本来都见过这个循环，所以交换它们和完全屏蔽历史会有不同的结果。后者见[历史屏蔽实验](../attention_history/runs/README_ZH.md)。
 
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
+**计算方式也有影响。** 逐词元生成时，模型可以复用此前的计算。一次读入整个前缀时，它会重算。26 处内容完全相同的前缀中有一处得到不同的下一步。基础版回答 *craft*、一个示例、四份循环时，前者选了换行，后者选了结束。没有更高精度的对照，原因仍未知。
 
-## 阅读与使用
+## 查回原始材料
 
-这里只保存首轮停止选择、循环历史和状态替换的派生分析。图表与 REPORT.md 使用这些结果，FFN 与注意力批次的分析在各自目录。
+**比较自然输出与指定译词后的逐层预测**
 
-[返回上一级说明](../README_ZH.md)
+[natural_readouts.csv](natural_readouts.csv) · [fixed_answer_readouts.csv](fixed_answer_readouts.csv)
+
+**查内部状态差异，再核对实际替换结果**
+
+[activation_differences.csv](activation_differences.csv) · [patch_results.csv](patch_results.csv)
+
+**查循环长度、下一轮词元概率和内部状态**
+
+[loop_history_results.csv](loop_history_results.csv) · [loop_probability_increases.csv](loop_probability_increases.csv) · [loop_activation_differences.csv](loop_activation_differences.csv)
+
+**核对逐步生成与一次读入整个前缀的计算差异**
+
+[cached_vs_prefill.csv](cached_vs_prefill.csv) · [cached_vs_prefill.json](cached_vs_prefill.json)
+
+**查汇总数值**
+
+[derived_results.json](derived_results.json)
+
+[返回上一级](../README_ZH.md)

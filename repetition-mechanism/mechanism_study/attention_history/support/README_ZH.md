@@ -1,23 +1,13 @@
-# support — 制作、核查和复算辅助材料
+# 历史屏蔽实验的绘图环境
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-制作、核查和复算辅助材料。
+这里保存绘图辅助文件。读者可以直接看[两张结果图](../figures/README_ZH.md)或[干预记录](../runs/README_ZH.md)。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+**查看绘图程序的本地文件**
 
-## 子目录
+[matplotlib/](matplotlib/)
 
-- `matplotlib/` — 绘图时产生的本机字体缓存。
-
-## 本目录文件
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README.md)
+[返回研究总览](../../README_ZH.md)

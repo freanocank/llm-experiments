@@ -1,23 +1,15 @@
-# technical_v1 — 早期技术验证副本
+# 程序能改到指定位置吗？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README.md)
 
 <!-- directory-readme: v1 -->
 
-早期技术验证副本。
+第一次检查 *support* 时，模型仍回答「支持」，候选分差为 −4.875。两个位置各测两层，共保存四组向量。看 changed_positions 可以核查程序究竟改动了哪里。正式 20 词比较见[报告](../FINAL_REPORT.md)。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+### 模型与计算精度
 
-## 本目录文件
+[identity.json](identity.json)
 
-- [checks.json](checks.json) — 程序检查的保存结果。字段包括：`status`, `checks`, `reference_margin_error`, `elapsed_seconds`, `finished_utc`。
+### 原始回答与实际改动位置
 
-- [identity.json](identity.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`started_utc`, `pid`, `model_path`, `precision`, `device`, `technical_only`。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README.md)
+[checks.json](checks.json)

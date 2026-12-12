@@ -1,115 +1,39 @@
-# analysis — 已有测量的汇总与自然生成记录
+# 哪些旧数字最容易读错？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-已有测量的汇总与自然生成记录。
+**字面命中。** 1.5B 基础模型的 1,653 条回答重新计数后，650 条命中日常候选，249 条命中游戏候选，690 条需要复核，64 条没有中文。同义译法也可能落在待复核组。[核算记录](../repair_20260917/dsh002/evidence/claim_recheck.json)保留了各项数字。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+**平均数多除了一次。** 79 个共有词的分析已经求过均值，程序却又除以 2。纠正后，合并均值从 1.8909 变成 3.7818，相应的波动比从 1.3414 降至 0.6707。可对照[复算输出](../../docs/附件/04_复算平均数.stdout.txt)。
 
-## 本目录文件
+**术语解释的写法。** 条件 6 和 7 同时改了措辞、长度和信息量。条件 7 虽然删掉完整候选，仍可能出现首个译文词元。两组差值无法单独说明模型照抄了多少。引用前看[原比较开头的更正](cond7_final.md)。
 
-- [by_type_exp166-7b.json](by_type_exp166-7b.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`narrowing`, `metaphor`, `metonymy`, `loan_shift`, `broadening`。
+### 自由生成回答与运行信息
 
-- [by_type_exp166.json](by_type_exp166.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`narrowing`, `metaphor`, `metonymy`, `loan_shift`, `broadening`。
+[freegen_completion-14bi-missing1353-v1.jsonl](freegen_completion-14bi-missing1353-v1.jsonl) · [freegen_completion-14bi-missing1353-v1.run.json](freegen_completion-14bi-missing1353-v1.run.json) · [freegen_completion-14bi-smoke-v1.jsonl](freegen_completion-14bi-smoke-v1.jsonl) · [freegen_completion-14bi-smoke-v1.run.json](freegen_completion-14bi-smoke-v1.run.json) · [freegen_freegen-05b.jsonl](freegen_freegen-05b.jsonl) · [freegen_freegen-05bi.jsonl](freegen_freegen-05bi.jsonl) · [freegen_freegen-14b.jsonl](freegen_freegen-14b.jsonl) · [freegen_freegen-14bi.jsonl](freegen_freegen-14bi.jsonl) · [freegen_freegen-15b.jsonl](freegen_freegen-15b.jsonl) · [freegen_freegen-15bi.jsonl](freegen_freegen-15bi.jsonl)
 
-- [by_type_exp219.json](by_type_exp219.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`narrowing`, `metaphor`, `metonymy`, `loan_shift`, `broadening`。
+### 均值与波动
 
-- [by_type_exp224.json](by_type_exp224.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`narrowing`, `metaphor`, `metonymy`, `loan_shift`, `broadening`。
+[item_variance_audit.md](item_variance_audit.md) · [itemvar_itemvar-15b.jsonl](itemvar_itemvar-15b.jsonl)
 
-- [cond7_14b.json](cond7_14b.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`tag`, `main_tag`, `n_subset`, `gains`。
+### 不同解释写法的对照
 
-- [cond7_14bi.json](cond7_14bi.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`tag`, `main_tag`, `n_subset`, `gains`。
+[cond7_14b.json](cond7_14b.json) · [cond7_14bi.json](cond7_14bi.json) · [cond7_15b.json](cond7_15b.json) · [cond7_15bi.json](cond7_15bi.json) · [cond7_7b.json](cond7_7b.json) · [cond7_7bi.json](cond7_7bi.json) · [cond7_final.md](cond7_final.md)
 
-- [cond7_15b.json](cond7_15b.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`tag`, `main_tag`, `n_subset`, `gains`。
+### 覆盖情况和未命中项
 
-- [cond7_15bi.json](cond7_15bi.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`tag`, `main_tag`, `n_subset`, `gains`。
+[coverage_miss_exp219.tsv](coverage_miss_exp219.tsv) · [coverage_miss_exp224.tsv](coverage_miss_exp224.tsv) · [miss_507_audit.md](miss_507_audit.md) · [miss_audit_exp224.tsv](miss_audit_exp224.tsv) · [tokenizer_health.json](tokenizer_health.json)
 
-- [cond7_7b.json](cond7_7b.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`tag`, `main_tag`, `n_subset`, `gains`。
+### 此文件标有起始词元问题，单独留查
 
-- [cond7_7bi.json](cond7_7bi.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`tag`, `main_tag`, `n_subset`, `gains`。
+[wordlevel_xfam-yi15-9b.BOSBUG.jsonl](wordlevel_xfam-yi15-9b.BOSBUG.jsonl)
 
-- [cond7_final.md](cond7_final.md) — 说明、分析或历史文档；按所属目录和正文区分。
+### 完整候选的比较
 
-- [coverage_miss_exp219.tsv](coverage_miss_exp219.tsv) — 以制表符分隔的结果表。
+[wordlevel_2scale.tsv](wordlevel_2scale.tsv) · [wordlevel_3scale.txt](wordlevel_3scale.txt) · [wordlevel_exp224-14b.jsonl](wordlevel_exp224-14b.jsonl) · [wordlevel_exp224-7b.jsonl](wordlevel_exp224-7b.jsonl) · [wordlevel_exp224.jsonl](wordlevel_exp224.jsonl) · [wordlevel_xfam-llama32-1b.jsonl](wordlevel_xfam-llama32-1b.jsonl) · [wordlevel_xfam-yi15-9b.jsonl](wordlevel_xfam-yi15-9b.jsonl) · [wordlevel_xfam.txt](wordlevel_xfam.txt)
 
-- [coverage_miss_exp224.tsv](coverage_miss_exp224.tsv) — 以制表符分隔的结果表。
+### 分类、不同模型和统计表
 
-- [freegen_completion-14bi-missing1353-v1.jsonl](freegen_completion-14bi-missing1353-v1.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `cand_everyday`, `cand_gaming`, `gen`。
-
-- `freegen_completion-14bi-missing1353-v1.lock` — 运行互斥锁；不是实验结果。
-
-- [freegen_completion-14bi-missing1353-v1.run.json](freegen_completion-14bi-missing1353-v1.run.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`。
-
-- [freegen_completion-14bi-smoke-v1.jsonl](freegen_completion-14bi-smoke-v1.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `cand_everyday`, `cand_gaming`, `gen`。
-
-- `freegen_completion-14bi-smoke-v1.lock` — 运行互斥锁；不是实验结果。
-
-- [freegen_completion-14bi-smoke-v1.run.json](freegen_completion-14bi-smoke-v1.run.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`。
-
-- [freegen_freegen-05b.jsonl](freegen_freegen-05b.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `cand_everyday`, `cand_gaming`, `gen`。
-
-- [freegen_freegen-05bi.jsonl](freegen_freegen-05bi.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `cand_everyday`, `cand_gaming`, `gen`。
-
-- [freegen_freegen-14b.jsonl](freegen_freegen-14b.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `cand_everyday`, `cand_gaming`, `gen`。
-
-- [freegen_freegen-14bi.jsonl](freegen_freegen-14bi.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `cand_everyday`, `cand_gaming`, `gen`。
-
-- `freegen_freegen-14bi.lock` — 运行互斥锁；不是实验结果。
-
-- [freegen_freegen-15b.jsonl](freegen_freegen-15b.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `cand_everyday`, `cand_gaming`, `gen`。
-
-- [freegen_freegen-15bi.jsonl](freegen_freegen-15bi.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `cand_everyday`, `cand_gaming`, `gen`。
-
-- [item_variance_audit.md](item_variance_audit.md) — 说明、分析或历史文档；按所属目录和正文区分。
-
-- [itemvar_itemvar-15b.jsonl](itemvar_itemvar-15b.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `shift_type`, `src`, `condition`, `sentence`, `margin_readout`。
-
-- [miss_507_audit.md](miss_507_audit.md) — 说明、分析或历史文档；按所属目录和正文区分。
-
-- [miss_audit_exp224.tsv](miss_audit_exp224.tsv) — 以制表符分隔的结果表。
-
-- [ms_7b_vs_instruct.txt](ms_7b_vs_instruct.txt) — 文本说明、模板或运行材料。
-
-- [multiscale_4.txt](multiscale_4.txt) — 文本说明、模板或运行材料。
-
-- [repr_behav_qwen2.5-1.5b-v4.csv](repr_behav_qwen2.5-1.5b-v4.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`term`, `shift_type`, `behav_gap`, `cos_L0`, `l2_L0`, `cos_L1`。
-
-- [repr_behav_qwen2.5-1.5b-v4_summary.json](repr_behav_qwen2.5-1.5b-v4_summary.json) — 从已有记录整理的汇总。字段包括：`tag`, `n`, `best_layer`, `pearson_1mcos`, `spearman_l2`。
-
-- [repr_behav_qwen2.5-7b.csv](repr_behav_qwen2.5-7b.csv) — 该批次的逐项或汇总结果表；列名保存在文件首行。字段包括：`term`, `shift_type`, `behav_gap`, `cos_L0`, `l2_L0`, `cos_L1`。
-
-- [repr_behav_qwen2.5-7b_summary.json](repr_behav_qwen2.5-7b_summary.json) — 从已有记录整理的汇总。字段包括：`tag`, `n`, `best_layer`, `pearson_1mcos`, `spearman_l2`。
-
-- [stats_4scale.txt](stats_4scale.txt) — 文本说明、模板或运行材料。
-
-- [stats_instruct.txt](stats_instruct.txt) — 文本说明、模板或运行材料。
-
-- [tokenizer_health.json](tokenizer_health.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。
-
-- [wordlevel_2scale.tsv](wordlevel_2scale.tsv) — 以制表符分隔的结果表。
-
-- [wordlevel_3scale.txt](wordlevel_3scale.txt) — 文本说明、模板或运行材料。
-
-- [wordlevel_exp224-14b.jsonl](wordlevel_exp224-14b.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `prompt_len`, `term_end`, `cand_everyday`。
-
-- [wordlevel_exp224-7b.jsonl](wordlevel_exp224-7b.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `prompt_len`, `term_end`, `cand_everyday`。
-
-- [wordlevel_exp224.jsonl](wordlevel_exp224.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `prompt_len`, `term_end`, `n_tok_everyday`。
-
-- [wordlevel_xfam-llama32-1b.jsonl](wordlevel_xfam-llama32-1b.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `prompt_len`, `term_end`, `cand_everyday`。
-
-- [wordlevel_xfam-yi15-9b.BOSBUG.jsonl](wordlevel_xfam-yi15-9b.BOSBUG.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `prompt_len`, `term_end`, `cand_everyday`。
-
-- [wordlevel_xfam-yi15-9b.jsonl](wordlevel_xfam-yi15-9b.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `shift_type`, `prompt_len`, `term_end`, `cand_everyday`。
-
-- [wordlevel_xfam.txt](wordlevel_xfam.txt) — 文本说明、模板或运行材料。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README_ZH.md)
+[by_type_exp166-7b.json](by_type_exp166-7b.json) · [by_type_exp166.json](by_type_exp166.json) · [by_type_exp219.json](by_type_exp219.json) · [by_type_exp224.json](by_type_exp224.json) · [ms_7b_vs_instruct.txt](ms_7b_vs_instruct.txt) · [multiscale_4.txt](multiscale_4.txt) · [repr_behav_qwen2.5-1.5b-v4.csv](repr_behav_qwen2.5-1.5b-v4.csv) · [repr_behav_qwen2.5-1.5b-v4_summary.json](repr_behav_qwen2.5-1.5b-v4_summary.json) · [repr_behav_qwen2.5-7b.csv](repr_behav_qwen2.5-7b.csv) · [repr_behav_qwen2.5-7b_summary.json](repr_behav_qwen2.5-7b_summary.json) · [stats_4scale.txt](stats_4scale.txt) · [stats_instruct.txt](stats_instruct.txt)

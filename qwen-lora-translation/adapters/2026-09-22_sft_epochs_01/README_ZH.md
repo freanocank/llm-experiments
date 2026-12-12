@@ -1,9 +1,18 @@
-# 2026-09-22_sft_epochs_01
+# 参数记录 · 反复看同一批译例有帮助吗？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-四轮纯SFT已全部完成。每个epoch子目录保存`adapters.safetensors`、`adapter_config.json`与对应的`optimizer.safetensors`：第1轮1006步、第2轮2012步、第3轮3018步、第4轮4024步。
+同一批 1,006 条译例训练四轮，每轮结束时做验证。第一轮的验证损失最低，选中第 1,006 步。它与早先第一轮的 248 个适配器张量逐一相同。
 
-`selection.json`按事前“轮末valid loss最低”规则选中`epoch-01-step-1006`。第1轮adapter与原B逐张量及文件哈希相同，并额外保留对应Adam状态；新模型重载和基座完整性检查通过。四份checkpoint全部保留，包括验证表现下降的轮次。详见[结果报告](../../reports/sft-epochs-2026-09-22/README_ZH.md)。
+公开目录列出保存点及配置。权重文件仅存本地，单靠配置无法加载这次训练的模型。
+
+- [查看训练过程和运行状态](../../runs/2026-09-22_sft_epochs_01/README_ZH.md)
+- [保存与选用记录](selection.json)
+- [epoch-01-step-1006](epoch-01-step-1006/)
+- [epoch-02-step-2012](epoch-02-step-2012/)
+- [epoch-03-step-3018](epoch-03-step-3018/)
+- [epoch-04-step-4024](epoch-04-step-4024/)
+
+[返回上一级](../README_ZH.md)

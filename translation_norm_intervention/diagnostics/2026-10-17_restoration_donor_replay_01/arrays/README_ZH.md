@@ -1,5 +1,7 @@
-# 干净重放数组
+# 60 句未干预时的模型记录
 
-[English](README.md) | 中文
+[English](README.md) | [中文](README_ZH.md)
 
-60个`.npz`保存干净首logits与既定供体向量，见[运行清单](../run-manifest.json)和[附件索引](../../../../.project/artifacts/local-artifacts.json)。原始数组只在本地，未发布下载地址。
+<!-- directory-readme: v1 -->
+
+每句一个 .npz 文件，存放生成前的词表分数和恢复实验所需的原向量。数组只保存在本地。可以查看[文件校验值](../run-manifest.json)、[附件索引](../../../../.project/artifacts/local-artifacts.json)和[比对结果](../summary.json)。

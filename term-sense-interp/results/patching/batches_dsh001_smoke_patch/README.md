@@ -1,21 +1,13 @@
-# batches_dsh001_smoke_patch — Original shards for this run; file indices support resumption and provenance
+# dsh001_smoke_patch · Find a term in the original files
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Original shards for this run; file indices support resumption and provenance.
+2 distinct terms × 3 layer indices × 5 operations = 30 rows. [Combined file](../dsh001_smoke_patch.jsonl).
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+This is a two-term check of the intervention code. Exclude it from effect estimates.
 
-## Files in this directory
-
-- [batch_000.jsonl](batch_000.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `design_version`, `source_pos`, `donor_pos`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-These files retain data or process records from their own runs. Check filenames together with model, condition and batch identity. Preserve raw inputs/outputs and create a separate directory for a new run.
-
-[Return to the parent guide](../README.md)
+| File number | Terms in file order | Rows |
+|---|---|---:|
+| [000](batch_000.jsonl) | ace, anchor | 30 |

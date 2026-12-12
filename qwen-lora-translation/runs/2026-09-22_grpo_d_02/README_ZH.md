@@ -1,16 +1,16 @@
-# 2026-09-22_grpo_d_02
+# D 组第二次训练为何停止？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-本次整理时状态：`running`. 实时进度以清单及日志为准。
+COMET 无法完整读取一条输入。只给开头打分会遗漏后文，所以评分程序报错并停止。这次没有选出可供比较的最终模型。
 
-- [run-manifest.json](run-manifest.json) — 运行命令、状态与证据哈希。
-- `inputs/` — 冻结配置、代码、环境。
-- `outputs/` — 原始输出或诊断结果。
-- `logs/` — 逐步日志、事件及失败。
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [原始运行日志](logs/)
+- [中断或报错位置](logs/failure.txt)
+- [事后排查](logs/postmortem.json)
+- [输入长度检查](../2026-09-22_grpo_overflow_audit_01/README_ZH.md)
 
-[上一级](../README_ZH.md)
-
-核实状态：failed。 v4超长惩罚方案已撤回，没有v4正式训练。
+[返回上一级](../README_ZH.md)

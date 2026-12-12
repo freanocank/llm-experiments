@@ -1,23 +1,17 @@
-# MetricX容量与评分器验证
+# 换用 MetricX 能读完长译文吗？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-2026-09-22执行结果：用户已同意新增下载。MetricX权重2,459,348,101字节及配套文件已按固定revision下载并核对哈希；Xet中途停滞后使用进程级HTTP续传，未改全局网络。34项运行检查完成：原官方CPU代码与仅修正decoder输入设备的版本分数完全相同，CPU／MPS最大差1.907e-6。实际使用下载的BF16权重转FP32计算，MPS驱动分配约5.36GB。构造的完整重复译文为543个COMET token，MetricX输入含EOS为786个token，全部送入评分，未截断。8组真实训练文本的删半、重复三遍、无关译文诊断各8／8得分更差；这仅是功能诊断，不能证明全面的语义可靠性，也没有复现原来丢失的失败候选。正式GRPO奖励尚未替换、没有重启正式GRPO训练。
+2026 年 9 月 22 日。为检查超长输入，我们构造了一份重复译文。单是译文就有 543 个 COMET 词元。换用 MetricX 的分词器，原文、译文、参考和结束标记合计 786 个词元，评分器完整读入。两种分词方法不同，不能直接拿长度相减。
 
-- `__pycache__`
-- `check_metricx_coverage.py`
-- `check_metricx_runtime.py`
-- `coverage-details.json`
-- `coverage.json`
-- `device-parity.json`
-- `device_patch.json`
-- `diagnostic-cases.local.json`
-- `diagnostic-scores.local.jsonl`
-- `metricx_models_device.py`
-- `metricx_models_official.py`
-- `runtime-result.json`
-- `runtime-started.json`
+[运行结果](runtime-result.json)保留 34 项检查。在 8 组训练文本上，删掉一半、重复三遍、换成无关译文三类改动各有 8/8 的评分变差。原始 CPU 代码和修正解码器输入设备的版本得分相同，CPU 和 MPS 的最大差值为 0.000001907。BF16 权重转为 FP32 计算，MPS 驱动分配约 5.36 GB。
 
-[Parent](../README_ZH.md)
+这能检验明显错误以及输入是否被截短。之前丢失的超长候选无法还原，也不能由此保证所有语义错误都能识别。下一步做了[奖励计算检查](../metricx-reward-gate-20260922/README_ZH.md)。逐条诊断文本和分数只存本机。
+
+## 相关文件
+
+[check_metricx_coverage.py](check_metricx_coverage.py) · [check_metricx_runtime.py](check_metricx_runtime.py) · [coverage.json](coverage.json) · [device-parity.json](device-parity.json) · [device_patch.json](device_patch.json) · [metricx_models_device.py](metricx_models_device.py) · [metricx_models_official.py](metricx_models_official.py) · [runtime-started.json](runtime-started.json) · [verification-manifest.json](verification-manifest.json)
+
+[返回报告索引](../README_ZH.md)

@@ -1,75 +1,40 @@
-# batches_exp224 — Original shards for this run; file indices support resumption and provenance
+# exp224 · Find a term in the original files
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Original shards for this run; file indices support resumption and provenance.
+220 distinct terms × 8 layer indices × 4 operations = 7,040 rows. [Combined file](../exp224.jsonl).
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+This earlier design used four operations. Check the [exclusion note](../../void/VOID.md) before quoting it. The later design added a self-replacement control.
 
-## Files in this directory
-
-- [batch_000.jsonl](batch_000.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_001.jsonl](batch_001.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_002.jsonl](batch_002.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_003.jsonl](batch_003.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_004.jsonl](batch_004.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_005.jsonl](batch_005.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_006.jsonl](batch_006.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_007.jsonl](batch_007.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_008.jsonl](batch_008.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_009.jsonl](batch_009.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_010.jsonl](batch_010.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_011.jsonl](batch_011.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_012.jsonl](batch_012.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_013.jsonl](batch_013.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_014.jsonl](batch_014.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_015.jsonl](batch_015.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_016.jsonl](batch_016.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_017.jsonl](batch_017.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_018.jsonl](batch_018.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_019.jsonl](batch_019.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_020.jsonl](batch_020.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_021.jsonl](batch_021.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_022.jsonl](batch_022.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_023.jsonl](batch_023.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_024.jsonl](batch_024.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_025.jsonl](batch_025.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_026.jsonl](batch_026.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_027.jsonl](batch_027.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-These files retain data or process records from their own runs. Check filenames together with model, condition and batch identity. Preserve raw inputs/outputs and create a separate directory for a new run.
-
-[Return to the parent guide](../README.md)
+| File number | Terms in file order | Rows |
+|---|---|---:|
+| [000](batch_000.jsonl) | ace, aggro, anchor, aura, avatar, backdoor, bait, bank | 256 |
+| [001](batch_001.jsonl) | banner, blink, blitz, block, bomb, boost, bootcamp, box | 256 |
+| [002](batch_002.jsonl) | bracket, brick, bruiser, build, burn, burst, camp, camper | 256 |
+| [003](batch_003.jsonl) | carry, cast, champion, checkpoint, cheese, choke, chug, class | 256 |
+| [004](batch_004.jsonl) | clean, cleanup, cleric, climb, clip, close, clutch, combo | 256 |
+| [005](batch_005.jsonl) | cook, cooldown, cover, cracked, craft, creep, dash, dealer | 256 |
+| [006](batch_006.jsonl) | deck, dice, dive, dodge, draft, draw, dunk, dust | 256 |
+| [007](batch_007.jsonl) | enchant, exploit, extract, farm, farmer, feed, fill, flame | 256 |
+| [008](batch_008.jsonl) | flank, flask, flex, fodder, fog, fold, fountain, frame | 256 |
+| [009](batch_009.jsonl) | freeze, funnel, gauge, glass, glitch, grief, grind, grunt | 256 |
+| [010](batch_010.jsonl) | guild, harass, headshot, heal, healer, heart, hero, hold | 256 |
+| [011](batch_011.jsonl) | host, initiator, instance, juggle, jungle, kit, kite, lab | 256 |
+| [012](batch_012.jsonl) | ladder, lag, lane, leash, legend, lobby, lock, loot | 256 |
+| [013](batch_013.jsonl) | mark, medic, melt, mill, minion, mix-up, mob, monk | 256 |
+| [014](batch_014.jsonl) | mount, mule, mulligan, nuke, operator, orb, parry, patch | 256 |
+| [015](batch_015.jsonl) | peek, peel, perk, pet, ping, pity, pixel, plant | 256 |
+| [016](batch_016.jsonl) | pocket, poise, poke, pool, portal, pot, pressure, pull | 256 |
+| [017](batch_017.jsonl) | punish, push, quest, rage, raid, ramp, ranger, read | 256 |
+| [018](batch_018.jsonl) | recoil, reroll, reset, revive, roam, rogue, roll, root | 256 |
+| [019](batch_019.jsonl) | roster, rotate, route, rune, rush, salty, sandbag, save | 256 |
+| [020](batch_020.jsonl) | scale, scope, screen, scuffed, season, shield, shred, sink | 256 |
+| [021](batch_021.jsonl) | skin, slot, smite, smoke, smurf, snipe, snowball, socket | 256 |
+| [022](batch_022.jsonl) | space, spam, spawn, spell, spike, sponge, spray, squishy | 256 |
+| [023](batch_023.jsonl) | stack, stagger, stealth, stream, stun, summon, support, swarm | 256 |
+| [024](batch_024.jsonl) | sweat, sweep, tag, tank, tanker, taunt, tempo, thorns | 256 |
+| [025](batch_025.jsonl) | threat, throw, tick, tier, tilt, token, toxic, trade | 256 |
+| [026](batch_026.jsonl) | trash, troll, turtle, tutor, value, wake-up, ward, warp | 256 |
+| [027](batch_027.jsonl) | waste, wave, whale, wipe | 128 |

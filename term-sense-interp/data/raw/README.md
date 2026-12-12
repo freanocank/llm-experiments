@@ -1,21 +1,9 @@
-# raw — Raw terminology or source data
+# How a term acquired two candidate translations
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Raw terminology or source data.
+The first of 78 entries in the [early list](gaming_polysemy_terms.json) is *snowball*. In everyday speech it can mean 雪球, a ball of snow. In a game it can mean 滚雪球式扩大优势, turning a small lead into a larger one. The note describes that connection.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
-
-## Files in this directory
-
-- [gaming_polysemy_terms.json](gaming_polysemy_terms.json) — Structured configuration/support record; field meanings are not guessed from the name.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-These files retain data or process records from their own runs. Check filenames together with model, condition and batch identity. Preserve raw inputs/outputs and create a separate directory for a new run.
-
-[Return to the parent guide](../README.md)
+The two Chinese strings illustrate a contrast. Other translations may fit a particular sentence. Check the [actual input](../processed/README.md) before judging an answer.

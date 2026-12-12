@@ -1,5 +1,13 @@
-# 2026-10-17_cache_precision_fp32_cpu_vocab_01
+# Moving vocabulary computation to CPU
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-A bounded engineering/task diagnostic. Read the original [failure.json](failure.json) for its outcome and limits; this folder does not certify translation quality.
+<!-- directory-readme: v1 -->
+
+The process waited during a device transfer and was stopped. The results file contains no scored rows, so we cannot assess precision.
+
+The test used one financial sense of bank. It held the continuation prefix fixed and compared cached scores with a fresh calculation.
+
+[Plan](protocol.json) · [Records](results.jsonl) · [Reason for stopping](failure.json)
+
+[All diagnostics](../README.md)

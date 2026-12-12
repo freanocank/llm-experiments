@@ -1,91 +1,35 @@
-# completion — Completed missing measurements, verification and mechanism analyses
+# What the September rerun fixed
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Completed missing measurements, verification and mechanism analyses.
+A 14B Instruct run had saved 300 answers but lacked enough information to verify how they were produced. The team generated the missing 1,353 answers separately. The combined file below records where each row came from. Keep the groups separate if estimating performance.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+The [final report](FINAL_REPORT.md) counts 13 full tasks and two scoring checks. Its 35,680 units cover different measurements of the same terms. To interpret a number, identify which of the following questions it addresses.
 
-## Subdirectories
+| Question | How to read it |
+|---|---|
+| Which candidate fits the context better? | In [paired comparisons](analysis/README.md), both candidates are scored over their full length. The mean log probability per token reduces the effect of length. |
+| What did the model actually write? | The [literal labels](summaries/freegen_literal_v2.json) count first-line matches. Other translations need review. |
+| What changed after replacing the internal state? | [The ace example](interpretability/README.md) shows how a full recovery of a score can leave the everyday candidate ahead. |
 
-- [analysis/](analysis/README.md) — Derived metrics, analyses and summary tables.
+### Reports, design and progress
 
-- [code/](code/README.md) — Execution and analysis code for this batch.
+[FINAL_REPORT.md](FINAL_REPORT.md) · [REPORT.md](REPORT.md) · [frozen](frozen) · [plan.json](plan.json) · [status.json](status.json)
 
-- [evidence/](evidence/README.md) — Integrity inventory of sealed files.
+### Summaries, reanalysis and checks
 
-- [frozen/](frozen) — Frozen inputs, plans or execution code.
+[analysis](analysis/README.md) · [evidence](evidence/README.md) · [interpretability](interpretability/README.md) · [saved_wordlevel_rejudged](saved_wordlevel_rejudged/README.md) · [summaries](summaries/README.md)
 
-- [interpretability/](interpretability/README.md) — Sub-batch or supporting material for the owning experiment; see its local file descriptions.
+### 14B Instruct answers with source labels
 
-- [logs/](logs/README.md) — Sub-batch or supporting material for the owning experiment; see its local file descriptions.
+[freegen_14bi_combined_view.literal-v2.jsonl](freegen_14bi_combined_view.literal-v2.jsonl)
 
-- [saved_wordlevel_rejudged/](saved_wordlevel_rejudged/README.md) — Sub-batch or supporting material for the owning experiment; see its local file descriptions.
+### Candidate scores by model and checks on small inputs
 
-- [summaries/](summaries/README.md) — Sub-batch or supporting material for the owning experiment; see its local file descriptions.
+[score-05b-v1.jsonl](score-05b-v1.jsonl) · [score-05b-v1.run.json](score-05b-v1.run.json) · [score-14b-v1.jsonl](score-14b-v1.jsonl) · [score-14b-v1.run.json](score-14b-v1.run.json) · [score-15b-v1.jsonl](score-15b-v1.jsonl) · [score-15b-v1.run.json](score-15b-v1.run.json) · [score-7b-v1.jsonl](score-7b-v1.jsonl) · [score-7b-v1.run.json](score-7b-v1.run.json) · [score-smoke-candidate.jsonl](score-smoke-candidate.jsonl) · [score-smoke-candidate.run.json](score-smoke-candidate.run.json) · [wordlevel_completion-score-smoke-reference.jsonl](wordlevel_completion-score-smoke-reference.jsonl) · [wordlevel_completion-score-smoke-reference.run.json](wordlevel_completion-score-smoke-reference.run.json)
 
-## Files in this directory
+### How the records were produced and checked
 
-- [FINAL_REPORT.md](FINAL_REPORT.md) — Report for the owning batch; scope and limitations are stated in its text.
-
-- [REPORT.md](REPORT.md) — Report for the owning batch; scope and limitations are stated in its text.
-
-- [finalize.py](finalize.py) — Python utility; inspect the code to establish its specific role.
-
-- [freegen_14bi_combined_view.literal-v2.jsonl](freegen_14bi_combined_view.literal-v2.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `shift_type`, `cand_everyday`, `cand_gaming`, `gen`.
-
-- [plan.json](plan.json) — Run configuration, conditions and input sources.
-
-- [rejudge_saved_wordlevel.py](rejudge_saved_wordlevel.py) — Python utility; inspect the code to establish its specific role.
-
-- [score-05b-v1.jsonl](score-05b-v1.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `cand_everyday`, `cand_gaming`, `everyday_logprobs`, `everyday_token_ids`.
-
-- `score-05b-v1.lock` — Runtime lock, not an experiment result.
-
-- [score-05b-v1.run.json](score-05b-v1.run.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`.
-
-- [score-14b-v1.jsonl](score-14b-v1.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `cand_everyday`, `cand_gaming`, `everyday_logprobs`, `everyday_token_ids`.
-
-- `score-14b-v1.lock` — Runtime lock, not an experiment result.
-
-- [score-14b-v1.run.json](score-14b-v1.run.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`.
-
-- [score-15b-v1.jsonl](score-15b-v1.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `cand_everyday`, `cand_gaming`, `everyday_logprobs`, `everyday_token_ids`.
-
-- `score-15b-v1.lock` — Runtime lock, not an experiment result.
-
-- [score-15b-v1.run.json](score-15b-v1.run.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`.
-
-- [score-7b-v1.jsonl](score-7b-v1.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `cand_everyday`, `cand_gaming`, `everyday_logprobs`, `everyday_token_ids`.
-
-- `score-7b-v1.lock` — Runtime lock, not an experiment result.
-
-- [score-7b-v1.run.json](score-7b-v1.run.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`.
-
-- [score-smoke-candidate.jsonl](score-smoke-candidate.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `cand_everyday`, `cand_gaming`, `everyday_logprobs`, `everyday_token_ids`.
-
-- `score-smoke-candidate.lock` — Runtime lock, not an experiment result.
-
-- [score-smoke-candidate.run.json](score-smoke-candidate.run.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`.
-
-- [status.json](status.json) — Progress/status snapshot for its owning batch. Fields include: `state`, `supervisor_pid`, `started_at`, `jobs`, `model_serial`, `no_dsh`.
-
-- `supervisor.lock` — Runtime lock, not an experiment result.
-
-- [verify_results.py](verify_results.py) — Script; purpose quoted from its module description above..
-
-- [wordlevel_completion-score-smoke-reference.jsonl](wordlevel_completion-score-smoke-reference.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `shift_type`, `prompt_len`, `term_end`, `cand_everyday`.
-
-- `wordlevel_completion-score-smoke-reference.lock` — Runtime lock, not an experiment result.
-
-- [wordlevel_completion-score-smoke-reference.run.json](wordlevel_completion-score-smoke-reference.run.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[code](code/README.md) · [finalize.py](finalize.py) · [logs](logs/README.md) · [rejudge_saved_wordlevel.py](rejudge_saved_wordlevel.py) · [verify_results.py](verify_results.py)

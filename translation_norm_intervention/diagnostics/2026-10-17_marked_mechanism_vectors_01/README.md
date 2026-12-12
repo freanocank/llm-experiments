@@ -1,16 +1,22 @@
-# Fixed-case module and KV capture
+# Tracing the marked word bank
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-Three fresh CPU FP32 forwards on bank_finance_01: clean and L15 alpha0.5/2. The full first-token logits exactly match the corresponding primary-run arrays. All causal-prefix module/KV checks pass. This is one fixed technical example, not additional independent semantic evidence.
+<!-- directory-readme: v1 -->
 
-| alpha | Source input-norm ratio | Residual-after-attention cosine | L15 source K max delta | L16 source K max delta |
+The normalized attention input nearly regained its original length. The scaled residual was still added back. In both settings the attention keys differed more at layer 16 than at layer 15.
+
+We used `bank_finance_01` unchanged, halved the vector, then doubled it relative to baseline. A ratio near 1 means similar length. A cosine of 1 means the same direction. The last columns give the largest component change in the attention key K.
+
+| Scale | Normalized attention input length ratio | Cosine after attention addition | Max K change at layer 15 | Max K change at layer 16 |
 |---|---:|---:|---:|---:|
 | 0.5 | 0.999999421 | 0.989244017 | 1.33514e-05 | 1.71422 |
 | 2.0 | 1.000000201 | 0.996664115 | 7.62939e-06 | 0.939776 |
 
-Immediate normalization approximately cancels scaling; the attention residual changes direction and later source KV differences become much larger. Small nonzero L15 differences remain, so no exact scale-invariance claim is made.
+After attention addition, residual lengths were 0.5404 and 1.9372 times baseline, respectively. First-token scores matched the main run in all three cases. This is one example. Full vectors and caches remain local under `vectors/`.
 
-- [Frozen plan](frozen-plan.json) and [capture code](frozen-capture.py).
-- [Summary](summary.json), [module geometry](module-comparisons.json), [layerwise KV changes](cache-comparisons.json).
-- `vectors/alpha_1.0.npz`, `alpha_0.5.npz`, `alpha_2.0.npz`: local full hidden vectors at source/previous/readout and all-position KV arrays. They are indexed local attachments, absent from normal Git clones.
+[Summary](summary.json) · [Plan](frozen-plan.json) · [Capture script](frozen-capture.py) · [Layer comparisons](module-comparisons.json)
+
+[Attention caches](cache-comparisons.json)
+
+[All diagnostics](../README.md)

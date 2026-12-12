@@ -1,29 +1,17 @@
-# code — Execution and analysis code for this batch
+# Which history was hidden?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Execution and analysis code for this batch.
+Masking kept the input and position IDs fixed. It changed which past positions attention could read before continuing from the same starting point. The [follow-up](../head_followup/code/README.md) targets individual heads.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+**Check position selection and tests**
 
-## Files in this directory
+[routing.py](routing.py) · [test_routing.py](test_routing.py)
 
-- [analyze.py](analyze.py) — Recompute metrics and checks for its owning batch.
+**Trace execution, analysis and reporting**
 
-- [build_report.py](build_report.py) — Build the batch report from saved analysis results.
+[run.py](run.py) · [analyze.py](analyze.py) · [build_report.py](build_report.py)
 
-- [routing.py](routing.py) — Control which historical positions attention can read.
-
-- [run.py](run.py) — Execute the model experiment for its owning batch.
-
-- [test_routing.py](test_routing.py) — Model-free boundary and count checks for history-position masking.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Distinguish input preparation, model execution, offline analysis and report building by file role. Running historical scripts may load models or write into an old batch; use a new run directory for reruns.
-
-[Return to the parent guide](../README.md)
+[Back to the mechanism study](../../README.md)

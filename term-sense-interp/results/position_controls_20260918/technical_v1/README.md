@@ -1,23 +1,15 @@
-# technical_v1 — Earlier technical validation snapshot
+# Could the program target the intended position?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Earlier technical validation snapshot.
+The initial support check reproduced 支持 with a candidate gap of −4.875. The run saved four vectors for two positions at two layers. Inspect changed_positions to see what actually moved. The full 20-term comparison is in [the report](../FINAL_REPORT.md).
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+### Model and precision
 
-## Files in this directory
+[identity.json](identity.json)
 
-- [checks.json](checks.json) — Saved program-check results. Fields include: `status`, `checks`, `reference_margin_error`, `elapsed_seconds`, `finished_utc`.
+### Output and changed positions
 
-- [identity.json](identity.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `started_utc`, `pid`, `model_path`, `precision`, `device`, `technical_only`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[checks.json](checks.json)

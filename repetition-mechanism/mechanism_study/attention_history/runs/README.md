@@ -1,35 +1,40 @@
-# runs — Raw runs organized by model or batch
+# History masking in four naturally occurring loops
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Raw runs organized by model or batch.
+Instruct produced short loops for craft with 0, 1 and 8 examples and support with none. Each trial resumed after four cycles and continued for at most 48 tokens. None of the 116 trials produced an end token.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+## What if the model cannot look back at repeated text?
 
-## Files in this directory
+With no intervention all four cases followed the original pattern for 48 more tokens. We kept the inputs fixed and prevented attention in selected layers from reading history from the start of the loop. The current position and first token stayed available. The table counts **tokens matching the original cycle before the first difference**. Zero means an immediate change and 48 means no change before observation ended.
 
-- [calibrations.jsonl](calibrations.jsonl) — Per-case calibration and original-path consistency checks. Fields include: `record_id`, `mode`, `onset`, `loop_start`, `period`, `max_abs_logit_error`.
+| Word | Examples | Layers 1–7 | 8–14 | 15–21 | 22–28 | All 28 |
+|---|---:|---:|---:|---:|---:|---:|
+| craft | 0 | 8 | 48 | 12 | 15 | 1 |
+| craft | 1 | 9 | 14 | 48 | 22 | 0 |
+| craft | 8 | 3 | 48 | 1 | 48 | 1 |
+| support | 0 | 4 | 48 | 4 | 5 | 0 |
 
-- `qwen7b_instruct_plain__craft__shots0__attention.pt` — Tensor/internal-state attachment kept locally; shape is not inferred from the filename.
+**Location mattered.** Each cell had four controls that hid the same number of earlier positions. Fifteen of the twenty cells departed from the original pattern. In thirteen of those, all four controls kept the pattern. Three of the 80 earlier-position controls also changed, all for *craft* with one example. Earlier positions are more distant, so repetition and distance are still entangled. [Compare groups](../history_comparisons.csv)
 
-- `qwen7b_instruct_plain__craft__shots1__attention.pt` — Tensor/internal-state attachment kept locally; shape is not inferred from the filename.
+**New repetitions appeared.** With all layers masked, each answer preserved at most one token of the original cycle before changing to another short loop. Restoring access to the position of the expected next token in each copy failed to bring back the original 48 tokens in all four cases. Those positions alone were insufficient. See the [restoration tests](../position_restoration.csv) and [full continuations](../trial_results.csv).
 
-- `qwen7b_instruct_plain__craft__shots8__attention.pt` — Tensor/internal-state attachment kept locally; shape is not inferred from the filename.
+## What makes up the 116 trials?
 
-- `qwen7b_instruct_plain__support__shots0__attention.pt` — Tensor/internal-state attachment kept locally; shape is not inferred from the filename.
+There were 20 region masks, 80 controls on earlier positions, four targeted restorations and 12 restorations of other positions. A separate 12 calibration checks all reproduced the original sequence with no effective mask. A [startup check](../startup_provenance_failure.log) stopped before model loading because older files had moved.
 
-- [run_manifest.json](run_manifest.json) — Identity/provenance manifest for the run, sources or delivery. Fields include: `created_utc`, `model_path`, `identity`, `parent_delivery_sha256`, `required_parent_sources_sha256`, `parent_layout_note`.
+[Plan](../PLAN.md) · [Code](../code/README.md) · [Figures](../figures/README.md) · [Saved checks](../validation.json) · [Follow-up on selected heads](../head_followup/README.md)
 
-- [status.json](status.json) — Progress/status snapshot for its owning batch. Fields include: `status`, `completed_utc`, `elapsed_seconds`, `output_sha256`.
+## Source files
 
-- [trials.jsonl](trials.jsonl) — Raw results for individual control/intervention trials. Fields include: `trial_id`, `record_id`, `term`, `shots`, `group`, `mode`.
+**Separate calibration records from actual interventions**
 
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
+[calibrations.jsonl](calibrations.jsonl) · [trials.jsonl](trials.jsonl)
 
-## Reading and use
+**Check settings and completion**
 
-These files retain data or process records from their own runs. Check filenames together with model, condition and batch identity. Preserve raw inputs/outputs and create a separate directory for a new run.
+[run_manifest.json](run_manifest.json) · [status.json](status.json)
 
-[Return to the parent guide](../README.md)
+[Back to the mechanism study](../../README.md)

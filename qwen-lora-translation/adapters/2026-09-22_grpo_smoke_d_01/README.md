@@ -1,10 +1,15 @@
-# 2026-09-22_grpo_smoke_d_01
+# Checkpoints · D run with COMET over 10 groups
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Recorded GRPO attempt. The matching run manifest determines completion; this directory alone does not indicate usable weights.
+D starts from supervised weights with a diversity reward weight of 0.2. Each group contains four translations of the same source. Their scores guide an update. The run saved parameters at group 10. This short run tested the training procedure. It cannot establish a translation gain.
 
-- [selection.json](selection.json)
+The public directories list checkpoints and configurations. Weights remain local. A configuration alone cannot load this model.
+
+- [Check training and run status](../../runs/2026-09-22_grpo_smoke_d_01/README.md)
+- [Checkpoint selection](selection.json)
 - [step-0010](step-0010/)
+
+[Back to the parent guide](../README.md)

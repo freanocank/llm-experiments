@@ -8,7 +8,7 @@ This catalog expands project-owned files, including repeated record folders and 
 Git internals, virtual environments, installed dependencies, caches, model weights and maintenance backups are represented in the README but their contents are not enumerated here.
 Git 内部文件、虚拟环境、已安装依赖、缓存、模型权重和维护备份只在 README 解释整类用途，不展开其内部文件。忽略规则中的附件仍可能列于下方，克隆后不一定存在。
 
-Inventory: **12263 files**, **1659 directories with files**. / 本次列出 **12263 个文件**、**1659 个含文件目录**。
+Inventory: **12264 files**, **1659 directories with files**. / 本次列出 **12264 个文件**、**1659 个含文件目录**。
 
 Regenerate from the repository root / 从仓库根目录更新：
 
@@ -60,6 +60,7 @@ GitHub 自动检查工作流 / GitHub automated-check workflows
 
 - `file-catalog.md` — 逐目录、逐文件的完整用途清单 / Complete per-directory and per-file purpose catalog
 - `file-roles.json` — 中英文文件与目录用途规则 / Chinese/English descriptions of file and directory roles
+- `reading-guide.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
 - `公开范围.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
 - `实验索引.md` — 三个实验的范围、状态及主要报告索引 / Experiment scopes, statuses and primary report index
 - `环境与模型.md` — 本机环境快照、依赖限制与模型存储位置 / Local environment snapshot, dependency limits and model locations

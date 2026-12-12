@@ -1,12 +1,23 @@
-# Residual-norm intervention: three completed extensions
+# What comes back when we restore the original vector?
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-2026-10-17. All three batches completed and passed their numerical/design audits. **The fixed 7B conditions changed few validation answers; sentence translation showed both wording changes and semantic errors; the effect of restoring norm or direction depended on the restoration site.** No consistent translation-quality gain or general norm/confidence versus direction/meaning separation was established.
+<!-- directory-readme: v1 -->
 
-## Scope
+17 October 2026 · [Project](../../README.md) · [Examples](selected-case-review.csv)
 
-The same 60 synthetic sentences are reused: 36 originally exploratory and 24 originally validation cases. All are now exposed; these are historical group labels, not a fresh independent test. Layer indices start at zero. **L7 × 0.5 and L3 × 2** were selected in the earlier 1.5B exploration and frozen before these runs. No new layer/scale selection used extension outcomes.
+The word *date* referred to a sweet brown fruit. Doubling its vector at layer 3 in Qwen2.5-1.5B-Instruct produced two different stories.
+
+| Task | Original | After scaling | After restoring the full source vector |
+|---|---|---|---|
+| Translate *date* | grape | calendar date | grape |
+| Translate the sentence | date fruit | apple | Unmeasured |
+
+A restored answer can still be wrong. We tested what changed with a larger model, what changed in a whole sentence and when restoring one vector brought back the original answer.
+
+## Why 60 sentences produced 1,620 records
+
+The same 60 synthetic sentences are reused: 36 originally exploratory and 24 originally validation cases. The labels refer to the first study. The follow-ups contain no fresh test sentences. Layer indices start at zero. **L7 × 0.5 and L3 × 2** were selected in the earlier 1.5B exploration and frozen before these runs. No new layer/scale selection used extension outcomes.
 
 | Batch | Completed design records | Independent numerical/design checks |
 |---|---:|---:|
@@ -16,9 +27,9 @@ The same 60 synthetic sentences are reused: 36 originally exploratory and 24 ori
 
 The 1,620 records are condition observations on 60 sentences, not independent samples. **7B did not run a full layer × scale grid**; earlier failed attempts remain archived. The sentence task uses a new unmarked whole-sentence prompt, realigned source tokens and at most 96 greedy new tokens. Word-only candidates are not scored as sentence prefixes.
 
-Before intervention, 32/36 exploratory 7B baselines passed the frozen Chinese short-answer form proxy; both 1.5B extension batches passed 36/36. All 60 cases remain included. Form qualification does not select semantically correct answers.
+The [format check](../../run_extensions.py) required 30 of 36 examples to pass. Word answers had to contain only one to eight Chinese characters after trimming specified punctuation and whitespace. Full sentences needed at least four Chinese characters and a natural end token. The 7B run passed 32/36 cases and both 1.5B runs passed 36/36. All 60 cases remain included. The format rule does not check the meaning of the translation.
 
-## Fixed 7B conditions
+## What changed for 7B?
 
 | Target intervention | Changed exploratory outputs | Changed historical validation outputs |
 |---|---:|---:|
@@ -31,14 +42,14 @@ Mean validation changes in total candidate-log-probability margins were −1.160
 
 ![7B comparison](../../runs/2026-10-17_7b_fixed_transfer_01/analysis_v1/comparison.png)
 
-## Sentence translation
+## What changed in full sentences?
 
 | Target intervention | Changed exploratory outputs | Changed historical validation outputs | Validation mean first-token KL |
 |---|---:|---:|---:|
 | L7 × 0.5 | 14/36 | 14/24 | 0.009943 |
 | L3 × 2 | 14/36 | 11/24 | 0.014278 |
 
-Any decoded-text difference counts as a change. Longer answers offer more opportunities to differ, and the task/prompt changed; higher counts alone do not establish greater fragility. First-token KL measures next-token distribution displacement, not translation quality.
+Any decoded-text difference counts as a change. Longer answers offer more opportunities to differ, and the task/prompt changed; higher counts alone do not establish greater fragility. First-token KL divergence compares probabilities across the vocabulary before the first output token. A value near zero means the distributions are similar. A later translation error can still occur.
 
 Selected examples illustrate the distinction, without estimating quality frequencies. “把现金存入了银行→把钱存进了银行” is wording; “决赛赛→决赛” removes a repeated character. For “At the building site, the concrete slab hung from a crane.”, L7 × 0.5 changed the mechanical object from “吊车” to “吊篮”. For the explicitly sweet brown date fruit, L3 × 2 changed “枣” to “苹果”. The coconut/palm baseline already used the incorrect classifier “一棵椰子”; shrinking produced “椰子树在棕榈树的顶部长出”, introducing a tree/fruit relation error. The baseline is not a correctness standard.
 
@@ -71,15 +82,15 @@ At the **final readout after block 27**, the six-case architectural control gave
 
 Returning to baseline is not correcting a translation. In the date-fruit word task, clean `date_fruit_01` incorrectly generated “葡萄”. L3 × 2 generated “日期”; norm or full restoration returned to the still-wrong “葡萄”. Under L7 × 0.5, norm restoration generated the English string ` dates`. These counterexamples remain alongside the average KL improvement.
 
-## Numerical evidence and conclusion boundary
+## How we checked the calculations
 
-Large weights retained original BF16 storage and were cast to FP32 for each linear operation; activations and computation used FP32, without quantization or training updates. **1.5B** ordinary FP32 versus streamed FP32 loading matched full records and first-logit arrays exactly for three cases × three conditions. **7B** did not have a direct full-resident conventional-loader comparison. It separately passed the frozen numerical and cached/full-recomputation gates: maximum first-logit error 9.37×10⁻⁵ and candidate log-probability error 3.32×10⁻⁵, with the original 0.25 threshold unchanged.
+The sentence and restoration runs used conventional FP32. For the 7B run, large weights retained original BF16 storage and were cast to FP32 for each linear operation; activations and computation used FP32, without quantization or training updates. **1.5B** ordinary FP32 versus streamed FP32 loading matched full records and first-logit arrays exactly for three cases × three conditions. **7B** did not have a direct full-resident conventional-loader comparison. It separately passed the frozen numerical and cached/full-recomputation gates: maximum first-logit error 9.37×10⁻⁵ and candidate log-probability error 3.32×10⁻⁵, with the original 0.25 threshold unchanged.
 
-The [fresh clean-donor replay](../../diagnostics/2026-10-17_restoration_donor_replay_01/README.md) completed 60 prefills, generated zero tokens and passed 5,917 checks. Every saved clean donor matched its fresh replay; clean first logits matched both restoration baselines and the earlier primary 1.5B baselines. The [supplementary audit](supplementary-validation.json) passed 7,247 metadata/numerical checks, including token sequences, cache argmax, binary array parity and post-run weight/configuration identities for both models. No new weight downloads, paid API calls or training occurred.
+The [independent recomputation of the original vectors](../../diagnostics/2026-10-17_restoration_donor_replay_01/README.md) completed 60 prefills, generated zero tokens and passed 5,917 checks. Every saved clean donor matched its fresh replay; clean first logits matched both restoration baselines and the earlier primary 1.5B baselines. The [supplementary audit](supplementary-validation.json) passed 7,247 metadata/numerical checks, including token sequences, cache argmax, binary array parity and post-run weight/configuration identities for both models. No new weight downloads, paid API calls or training occurred.
 
-Supported: scaling one residual vector can affect downstream computation and some outputs; reversal depends on the restoration site; norm restoration was closer on average at these source sites, while final-readout direction restoration behaved as expected from normalization. A general quality gain, universal model law or complete causal path is not established. Independent human blind review was not performed; it limits claims and is not a prerequisite for a descriptive article about these completed extensions.
+The best way to reverse a change depended on where we intervened. Restoring length brought first-token scores closer on average at the source positions. Restoring direction had a similar effect at the final readout, as expected from normalization. We did not conduct independent blind human review. These results cannot establish a general quality gain or a unique causal pathway.
 
-## Direct files and reproducibility
+## Files and reproducibility
 
 | File | Contents |
 |---|---|

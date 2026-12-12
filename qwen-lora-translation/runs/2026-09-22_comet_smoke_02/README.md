@@ -1,16 +1,14 @@
-# 2026-09-22_comet_smoke_02
+# The second COMET attempt stopped at initialization
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Failed: constructor received class_identifier dispatch metadata; corrected in a later run.
+The loader passed `class_identifier` to a constructor that did not accept it. The failure preceded scoring.
 
-Status: `failed`; validation: `NOT_PASSED`.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Run logs](logs/)
+- [Where execution stopped](logs/failure.txt)
 
-- [run-manifest.json](run-manifest.json): exact status, command and file hashes.
-- `inputs/`: frozen configuration, code and available environment/resources.
-- `outputs/`: raw outputs or technical results, depending on run status.
-- [logs/console.log](logs/console.log): original stdout/stderr; events and failure details remain alongside it.
-
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

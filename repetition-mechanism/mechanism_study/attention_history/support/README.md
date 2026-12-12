@@ -1,23 +1,13 @@
-# support — Supporting build, audit and recomputation materials
+# Plotting environment for the history experiment
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Supporting build, audit and recomputation materials.
+These files support plotting. For results, see the [two figures](../figures/README.md) or the [trial records](../runs/README.md).
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+**Inspect plotting support files**
 
-## Subdirectories
+[matplotlib/](matplotlib/)
 
-- `matplotlib/` — Local font cache produced during plotting.
-
-## Files in this directory
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[Back to the mechanism study](../../README.md)

@@ -1,23 +1,15 @@
-# code — 本批次的执行与分析代码
+# 四组回答从哪里来？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-本批次的执行与分析代码。
+运行程序只生成缺少的基础模型聊天组。分析程序读入另外三组，核对题目正文是否一致。比较[报告](../REPORT.md)里的结束次数时，可先查分析程序如何识别结束标记。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+### 生成新增一组
 
-## 本目录文件
+[run_base_chat.py](run_base_chat.py)
 
-- [analyze_factorial.py](analyze_factorial.py) — 脚本；作者说明：Validate the completed 2x2 design and derive short counts and long examples.。
+### 合并比较
 
-- [run_base_chat.py](run_base_chat.py) — 脚本；作者说明：Complete the missing Base/chat cell with shared token-level stopping rules.。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-先按文件用途区分输入准备、模型运行、离线分析与报告制作。直接执行旧脚本可能加载模型或写入原批次；需要复跑时使用新的运行目录。
-
-[返回上一级说明](../README_ZH.md)
+[analyze_factorial.py](analyze_factorial.py)

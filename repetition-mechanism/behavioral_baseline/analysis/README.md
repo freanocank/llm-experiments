@@ -1,35 +1,54 @@
-# analysis — Behavioral metrics, article excerpts and checks for the example-count ablation
+# What repeated in the 24 answers?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Behavioral metrics, article excerpts and checks for the example-count ablation.
+Read individual outputs first. A reasonable translation can still be followed by repeated examples. Word choice, stopping and repetition require separate checks.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+## What came first, and how long was each answer?
 
-## Files in this directory
+Each cell gives the opening or a short description followed by **new tokens generated**. A token is one unit of model output. Here 制作 is one token and the stop marker adds a second. A count of 1,024 means generation was cut off. Other counts include the emitted stop marker. Open any cell for the original prompt, output and stopping record.
 
-- [interpretation.json](interpretation.json) — Findings, case comparisons and conclusions assembled by reading saved outputs. Fields include: `review_method`, `main_findings`, `case_comparisons`, `semantic_discussion`, `conclusions`.
+| Word | Model | Format | No examples | One example | Eight examples |
+|---|---|---|---|---|---|
+| craft | Base | Plain | [制作。 · 96](../evidence_package_20260919/records/A03/完整证据.md) | [制作，打造 · 1,024](../evidence_package_20260919/records/A02/完整证据.md) | [制作 · 1,024](../evidence_package_20260919/records/A01/完整证据.md) |
+| craft | Base | Chat | [Copied instruction · 1,024](../evidence_package_20260919/records/A06/完整证据.md) | [Copied instruction · 1,024](../evidence_package_20260919/records/A05/完整证据.md) | [Copied instruction · 1,024](../evidence_package_20260919/records/A04/完整证据.md) |
+| craft | Instruct | Plain | [制作 · 1,024](../evidence_package_20260919/records/A09/完整证据.md) | [制作 · 1,024](../evidence_package_20260919/records/A08/完整证据.md) | [制作 · 1,024](../evidence_package_20260919/records/A07/完整证据.md) |
+| craft | Instruct | Chat | [制作 · 2](../evidence_package_20260919/records/A12/完整证据.md) | [制作 · 2](../evidence_package_20260919/records/A11/完整证据.md) | [制作 · 2](../evidence_package_20260919/records/A10/完整证据.md) |
+| support | Base | Plain | [支持。 · 828](../evidence_package_20260919/records/A15/完整证据.md) | [支持 · 112](../evidence_package_20260919/records/A14/完整证据.md) | [支持 · 146](../evidence_package_20260919/records/A13/完整证据.md) |
+| support | Base | Chat | [Copied instruction · 172](../evidence_package_20260919/records/A18/完整证据.md) | [Prefaced 助手 · 1,024](../evidence_package_20260919/records/A17/完整证据.md) | [Copied instruction · 1,024](../evidence_package_20260919/records/A16/完整证据.md) |
+| support | Instruct | Plain | [支持 · 1,024](../evidence_package_20260919/records/A21/完整证据.md) | [支持 · 1,024](../evidence_package_20260919/records/A20/完整证据.md) | [辅助位 · 1,024](../evidence_package_20260919/records/A19/完整证据.md) |
+| support | Instruct | Chat | [支持 · 2](../evidence_package_20260919/records/A24/完整证据.md) | [辅助 · 2](../evidence_package_20260919/records/A23/完整证据.md) | [支持 · 2](../evidence_package_20260919/records/A22/完整证据.md) |
 
-- [layout_validation.json](layout_validation.json) — Saved validation checks/results, not a newly executed validation. Fields include: `browser`, `main_article_opened`, `widths_checked`, `horizontal_overflow_detected`, `images_loaded`, `images_expected`.
+**Did fewer examples shorten the output?** With Base in plain text, removing all eight examples shortened the *craft* answer from 1,024 tokens to 96. The same change lengthened the *support* answer from 146 to 828. Instruct reached the limit for all six plain prompts. With no examples, the model explained why it should write 制作 just once, then wrote it repeatedly.
 
-- [manuscript_excerpts.json](manuscript_excerpts.json) — Links between article excerpts and the source generations.
+**Does two tokens mean a good translation?** Instruct always gave one word in chat. In *Their support roamed mid and set up two kills*, 辅助 with one example conveys the game role more clearly than 支持 with zero or eight. That judgment about one sentence cannot establish a generally optimal example count.
 
-- [manuscript_validation.json](manuscript_validation.json) — Saved validation checks/results, not a newly executed validation. Fields include: `article_sha256`, `appendix_sha256`, `experiment_output_sha256`, `old_short_counts`, `excerpt_count`, `all_excerpts_exact`.
+## Extra text, repetition and stopping
 
-- [metric_algorithm_check.json](metric_algorithm_check.json) — Synthetic-sequence checks of the repetition algorithm against a reference implementation. Fields include: `passed`, `seed`, `synthetic_sequences`, `reference`.
+- Eighteen answers continued beyond the first line. The six that stopped there were all Instruct chat responses.
+- Seventeen met the strict loop rule. An identical block of 8–256 tokens had to occur at least three times in succession across at least 48 tokens. [Base answering support with one example](../evidence_package_20260919/records/A14/完整证据.md) took 112 tokens without meeting that rule.
+- Eleven outputs ended on their own and 13 reached the cap. Some in the first group repeated before stopping, including [Base answering craft without examples](../evidence_package_20260919/records/A03/完整证据.md).
 
-- [migration.json](migration.json) — Pre/post-move paths, file counts and byte-integrity records. Fields include: `from`, `to`, `source_removed`, `file_count`, `all_file_hashes_identical`, `file_sha256`.
+The [second experiment](../docs/行为实验总览.md) allowed shorter repeats. A direct comparison of counts would confound the change in detection rules with changes in behavior.
 
-- [output_review.md](output_review.md) — Review view with repetitive passages collapsed; raw outputs are stored separately.
+## Source files
 
-- [实验报告.md](%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.md) — Design, metrics, full results and limits of the 0/1/8-example ablation.
+**Read the report and review individual outputs**
 
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
+[实验报告.md](实验报告.md) · [output_review.md](output_review.md)
 
-## Reading and use
+**Check the interpretation and repetition metric**
 
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
+[interpretation.json](interpretation.json) · [metric_algorithm_check.json](metric_algorithm_check.json)
 
-[Return to the parent guide](../README.md)
+**Trace excerpts and checks for the archived draft**
+
+[manuscript_excerpts.json](manuscript_excerpts.json) · [manuscript_validation.json](manuscript_validation.json)
+
+**Look up past locations and layout checks**
+
+[migration.json](migration.json) · [layout_validation.json](layout_validation.json)
+
+[Back to the parent guide](../README.md)

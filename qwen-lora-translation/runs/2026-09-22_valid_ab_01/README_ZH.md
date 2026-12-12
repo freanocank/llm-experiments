@@ -1,16 +1,15 @@
-# 2026-09-22_valid_ab_01
+# 千问原版和第一次微调各译了哪 200 条？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-完成原版和所选SFT各200条验证集翻译，均无异常／截断。
+两版模型各翻译同一组 200 条验证文本，没有异常或截断。这里记录生成过程，评分在另一次运行完成。
 
-Status: `complete`; validation: `GENERATION_COMPLETE_SCORING_PENDING`.
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [本次输出](outputs/)
+- [原始运行日志](logs/)
+- [查看配对评分](../2026-09-22_valid_comet_01/README_ZH.md)
 
-- [run-manifest.json](run-manifest.json): exact status, command and file hashes.
-- `inputs/`: frozen configuration, code and available environment/resources.
-- `outputs/`: raw outputs or technical results, depending on run status.
-- [logs/console.log](logs/console.log): original stdout/stderr; events and failure details remain alongside it.
-
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

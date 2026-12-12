@@ -1,57 +1,36 @@
-# 停止与循环：机制研究
+# 写完「制作」之后，模型为什么还要往下写？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-首轮研究译词后停止、状态替换及循环历史；FFN 候选抑制和注意力追查分别保留在自己的子目录，独立报告条件与限制。
+[行为实验](../behavioral_baseline/README_ZH.md)保存了两道翻译题的 24 条回答。这里沿用这批输入和输出，分别追问两个问题。模型刚写完译词时，能不能让它改选结束标记？等它已经开始重复，能不能打断原来的循环？后来复验系统提示得到的 16 条回答没有参加这批干预。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+## 第一步，停在译词末尾
 
-## 子目录
+把译词固定为「制作」或「支持」，再看下一个词元。为了区分相关性和因果作用，研究者先读出各层的预测，再把一个输入条件下的内部状态换到另一个条件中。每次只换最后一个位置，分别试了第 7、14、21、25 个计算块之后的状态。
 
-- [analysis/](analysis/README_ZH.md) — 首轮停止选择、循环历史及状态替换的派生分析。
+在指令版、*craft*、八个示例的条件下，第 25 个计算块之后的替换产生了双向变化。
 
-- [attention_history/](attention_history/README.md) — 重复历史屏蔽与位置恢复的第二轮研究。
+| 接收状态的输入 | 换入哪种状态 | 下一步结束的概率 | 实际续写 |
+|---|---|---|---|
+| 普通文本 | 聊天格式 | 0.0871% → 99.2854% | 立即结束 |
+| 聊天格式 | 普通文本 | 99.9987% → 0.0070% | 另起两行写「或」和「手工制作」才停 |
 
-- [code/](code/README_ZH.md) — 本批次的执行与分析代码。
+这是一个具体位置上的结果。*support* 没有出现相同的双向变化。立即停下、稍后停下、陷入重复，三者要分开看。[首轮报告](REPORT.md)给出其他位置和对照，[逐次替换表](analysis/patch_results.csv)保留了 288 次测试，包括 48 次自身替换和 144 次随机对照。看[两种译词的逐项比较](analysis/README_ZH.md)，可以查到效果没有出现的条件。
 
-- [docs/](docs/README_ZH.md) — 项目说明、方法与学习资料。
+## 第二步，循环已经开始了
 
-- [figures/](figures/README_ZH.md) — 首轮机制研究的图表与矢量图源。
+| 怎么试 | 实际观察 | 继续看 |
+|---|---|---|
+| 在七个短循环里改变可见的重复次数 | 五个案例中，下一轮各词元的平均概率至少有一次随重复次数增加而下降 | [历史长度与逐次概率](analysis/README_ZH.md) |
+| 暂时抑制前馈网络里选出的部分神经元 | 六个候选干预条件里，一次偏离旧循环，零次生成结束标记。部分随机对照的强度失配 | [神经元实验与精度复查](neuron_pilot/README_ZH.md) |
+| 在所有层阻止模型回看之前的重复片段 | 四个案例都很快偏离旧循环，随后又开始新的重复 | [逐层屏蔽的结果](attention_history/runs/README_ZH.md) · [本批目录](attention_history/README.md) · [报告](attention_history/REPORT.md) · [只屏蔽部分注意力头](attention_history/head_followup/README_ZH.md) |
 
-- [frozen/](frozen) — 运行前冻结的来源、计划与执行代码。
+## 怎样复核首轮实验
 
-- [neuron_pilot/](neuron_pilot/README_ZH.md) — FFN 候选抑制补测，含控制失配审计。
+- 从[事先写下的方案](PLAN.md)和[方法说明](docs/README_ZH.md)开始。查[参考笔记](references/README_ZH.md)、[原始回答核查](behavior_audit.jsonl)和[来源清单](source_manifest.json)可了解样本如何选出。
+- [运行前保存的文件](frozen/)保留当时用的版本。[代码说明](code/README_ZH.md)解释程序分工。整理目录时调整过 `code/common.py` 的读取路径。
+- 从[逐次运行](runs/README_ZH.md)查到[分析表](analysis/README_ZH.md)和[图](figures/README_ZH.md)。[辅助检查](support/README_ZH.md)、[校验记录](validation.json)、[交付清单](delivery_manifest.json)和[完成记录](COMPLETION.json)描述首轮。两项后续实验各有独立记录。
 
-- [references/](references/README_ZH.md) — 参考论文或用户提供的材料。
-
-- [runs/](runs/README_ZH.md) — 首轮 Base／Instruct 原始运行记录。
-
-- [support/](support/README_ZH.md) — 制作、核查和复算辅助材料。
-
-## 本目录文件
-
-- [COMPLETION.json](COMPLETION.json) — 该批次记录的完成范围与未解决限制。字段包括：`status`, `completed_utc`, `entry_point`, `all_planned_model_runs`, `mps_released`, `primary_validation`。
-
-- [PLAN.md](PLAN.md) — 执行前的研究问题、条件与比较方案。
-
-- [REPORT.md](REPORT.md) — 所属批次的报告；范围和限制以正文为准。
-
-- [behavior_audit.jsonl](behavior_audit.jsonl) — 来源输出的首行、长度、停止与循环判据审读记录。字段包括：`source_id`, `variant`, `term`, `shots`, `first_line`, `output_tokens`。
-
-- [delivery_manifest.json](delivery_manifest.json) — 所属运行、来源或交付内容的身份与追溯信息。字段包括：`created_utc`, `files`。
-
-- [source_manifest.json](source_manifest.json) — 所属运行、来源或交付内容的身份与追溯信息。字段包括：`created_utc`, `source_dir`, `release`, `files`, `checks`, `probes_sha256`。
-
-- [validation.json](validation.json) — 已保存的检查项与结果；不是新的验证执行。字段包括：`validated_utc`, `status`, `behavior_rows`, `observation_specs`, `observations_run`, `observation_skips`。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-首轮按照 PLAN.md → frozen/ → runs/ → analysis/ → REPORT.md 阅读。neuron_pilot/ 是 FFN 补测，attention_history/ 是后续历史屏蔽与注意力头研究；后续批次不由首轮 COMPLETION.json 统一验收。code/common.py 的当前来源路径已随目录维护调整，冻结代码与历史哈希保持不变。
-
-新行为交叉对照从[行为研究入口](../behavioral_baseline/README_ZH.md)阅读。它的 16 条主生成与 4 项实现核对，和本目录 frozen/ 中引用的历史行为批次分开，不算新增内部干预样本。
-
-[返回上一级说明](../README_ZH.md)
+[返回上一级](../README_ZH.md)

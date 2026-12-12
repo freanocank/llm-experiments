@@ -1,16 +1,17 @@
-[中文](README_ZH.md)
+# Does using less memory change scores?
 
-# FP32 loader equivalence
+[English](README.md) | [中文](README_ZH.md)
 
-[Summary / 结果](summary.json): all9paired conditions match exactly across full records and first-logit arrays. Three exploratory cases, clean/L7×0.5/L3×2. This is an implementation control on1.5B, not a translation-quality test. Reference and streamed model processes ran separately. Original raw files and frozen code are retained.
+<!-- directory-readme: v1 -->
 
+Three 1.5B examples with three settings each gave nine matching pairs. All records and every first-token score agreed. This direct comparison did not run on 7B.
 
-| File / folder | Evidence |
-|---|---|
-| [frozen/](frozen/protocol.json) | Frozen code, protocol, cases and model identity |
-| [reference.jsonl](reference.jsonl), [streamed.jsonl](streamed.jsonl) | Nine full condition records per loader |
-| [reference-runtime.json](reference-runtime.json), [streamed-runtime.json](streamed-runtime.json) | Separate model processes |
-| [reference.log](reference.log), [streamed.log](streamed.log) | Closed execution logs |
-| [summary.json](summary.json) | Exact parity receipt |
-| [run-manifest.json](run-manifest.json) | Input/output identities |
-| reference.npz / streamed.npz | Local full-logit arrays; [attachment index](../../../.project/artifacts/local-artifacts.json) |
+Separate processes converted weights to FP32 either up front or as needed. Both tested the baseline, layer 7 × 0.5 and layer 3 × 2. The [artifact register](../../../.project/artifacts/local-artifacts.json) lists both local score arrays.
+
+[Summary](summary.json) · [Protocol](frozen/protocol.json) · [Standard loader](reference.jsonl) · [On-demand conversion](streamed.jsonl)
+
+[Reference runtime](reference-runtime.json) · [Streaming runtime](streamed-runtime.json) · [Reference log](reference.log) · [Streaming log](streamed.log)
+
+[Status](status.json) · [Manifest](run-manifest.json)
+
+[All diagnostics](../README.md)

@@ -1,45 +1,36 @@
-# 实验矩阵与 GRPO 方案
+# 六个翻译系统、两种输入，各自在比较什么？
 
-记录日期：2026-09-21；执行状态更新：2026-09-22。**B组SFT已完成，选中第1,006步；A0／B0／E0的200条验证集开发对照已完成，见[结果](../reports/validation-2026-09-22-v2/README_ZH.md)。GRPO、正式test生成和评分仍为 NOT_RUN。** [SFT结果](../reports/sft-2026-09-22-v2/README_ZH.md)与[简短训练记录](08-训练记录.md)另存。 本文是当前矩阵入口，取代此前仅列“原版／LoRA／DeepSeek”的完整组数说明。机器可读矩阵见 [comparison_arms.json](../configs/comparison_arms.json)，奖励提案见 [grpo.proposed.json](../configs/grpo.proposed.json)。
+2026 年 9 月 21 日提出设计，9 月 22 至 24 日陆续补充执行记录。我们想分清两件事。第一，把项目原译用于训练，模型能学到什么？第二，翻译时直接附上项目用语表，又能带来多少帮助？
 
-## 方法来源与本实验的改动
+**读表只要记住两个符号。** 字母表示系统，数字表示有没有附加项目资料。比如 B0 和 B1 使用同一份微调权重。B1 多看到一份项目用语和风格说明。比较 B0 和 B1 可以检查这份资料的作用，比较 A0 和 B0 则考察监督微调。
 
-**本实验的翻译 GRPO 方案及多项奖励设计，参考以下 EAMT 2026 论文：**
+## 六个系统如何得到？
 
-Zeynep Yirmibeşoğlu Balal and Tunga Güngör. 2026. *Diversity-Aware Literary Machine Translation with Multi-Reward Policy Optimization*. Proceedings of the 26th Annual Conference of the European Association for Machine Translation (Volume 1), pp. 231–244.
+所有本地组都使用 `mlx-community/Qwen3.5-4B-MLX-4bit`。这里把已经接受过后训练、尚未做本次项目微调的版本称为“原版”。SFT 让模型学习项目参考译文，GRPO 则先让模型生成多份候选，再根据这些候选的相对得分调整模型。
 
-- [论文主页与正式引用](https://aclanthology.org/2026.eamt-1.17/)
-- [论文 PDF](https://aclanthology.org/2026.eamt-1.17.pdf)
-- [作者代码仓库](https://github.com/zeynepyirmibes/mt_multi_objective_optimization_unsloth)
-
-借鉴的是“先 SFT，再用 GRPO 结合翻译质量、参考重合、多样性和长度约束优化”的路线，以及保持其他系数不变的多样性消融思路。原论文使用 Qwen3-14B 和文学翻译任务；我们改为 Qwen3.5-4B 的英中游戏项目翻译，并增加直接 GRPO、共享项目资料和 DeepSeek API 对照。**这是面向新任务的改编实验，不是原论文的完整复现。**
-
-GRPO 算法本身来自 [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://arxiv.org/abs/2402.03300)，不是这篇 EAMT 论文首创，也不是 COMET＋BLEU 的特定集合。它负责利用同一输入下多份候选答案的相对奖励更新生成策略；奖励函数负责定义什么答案更好。数学任务可以奖励答案正确，编程任务可以奖励测试通过，翻译任务可以采用下文的质量信号。LoRA 则决定主要更新哪些参数，与使用 SFT 还是 GRPO 是不同的选择。
-
-## 六个系统、两种输入条件
-
-这里的“原模型”是已选定的后训练模型 `mlx-community/Qwen3.5-4B-MLX-4bit`，并不是未经指令训练的预训练 Base 模型。所有本地组共享同一份冻结的 4-bit 基座。
-
-| 组 | 系统 | 项目训练路线 | 条件 0：基本 prompt | 条件 1：基本 prompt＋共享资料 |
+| 组 | 系统 | 项目训练路线 | 0 · 基础指令 | 1 · 增加共享资料 |
 |---|---|---|---|---|
 | A | Qwen 原版 | 不做项目训练 | A0 | A1 |
 | B | Qwen＋SFT LoRA | 原版 → 项目 SFT | B0 | B1 |
-| C | Qwen＋SFT＋GRPO，无多样性奖励 | 同一个 B checkpoint → GRPO，λ=0 | C0 | C1 |
-| D | Qwen＋SFT＋GRPO，有多样性奖励 | 同一个 B checkpoint → GRPO；直接采用论文 λ=0.2 | D0 | D1 |
+| C | Qwen＋SFT＋GRPO，无多样性奖励 | 同一版 B → GRPO，λ=0 | C0 | C1 |
+| D | Qwen＋SFT＋GRPO，有多样性奖励 | 同一版 B → GRPO，采用论文 λ=0.2 | D0 | D1 |
 | E | DeepSeek V4.1 Flash API | 外部对照，不做本项目训练 | E0 | E1 |
 | F | Qwen＋直接 GRPO LoRA | 原版 → 项目 GRPO，λ=0 | F0 | F1 |
 
-这是 **12 个评测条件，不是 12 次训练**。每个本地 checkpoint 在两种输入条件下复用，不为条件 1 重训。计划训练一个 B，再从 B 独立训练 C（λ=0）和 D（λ=0.2），另从原版训练一个 F：共四次正式训练作业，另计开发 smoke。按用户决定直接复用论文权重，取消 λ=0.1 分支及权重搜索；valid 仍用于 checkpoint 与其余待定执行设置的选择。
+六个系统各用两种输入条件，共 12 个评测条件。附加资料时复用已有模型。B 先训练一次，C 和 D 分别从 B 的同一个保存点开始，F 直接从原版起步，共四项正式训练，短测试单独计算。C 和 F 学相同的 GRPO 数据，但 C 还多学了一轮原译，因此二者总训练成本不同。
 
-**F 回答“跳过项目 SFT，直接 GRPO 是否也能改善翻译”。** 之前的路线跟随论文先 SFT，再做 GRPO；这不是算法对所有任务的强制要求。F 是我们新增的对照，不写成原论文已有结果。C 与 F 使用相同的 GRPO 训练 ID、奖励、可训练模块、采样和优化预算；主要区别是是否先接受项目 SFT。C 的总训练量多出 SFT，因此这个比较不能宣称双方总计算量或总数据暴露完全相同。
+- **条件 0** 给出任务、模块、英文原文、可用的源文上下文和格式要求。项目训练也采用这种输入。
+- **条件 1** 多给一份[固定资料](../resources/shared-project-assets-20260922/prompt_suffix.txt)，包括 17 项候选用语和 3 条风格约定。资料只从首批 1,006 条训练样本中整理，六组看到的内容和顺序一致，没有整句示例。
 
-条件 0 使用固定翻译指令、源文、可获得的源侧语境和格式保留要求，不注入项目术语表、风格指南或示例。所有项目 SFT／GRPO 训练也采用条件 0 的输入形式。
+## 在哪里能看到已经完成的比较？
 
-条件 1 为所有系统提供**同一份冻结的资料包**：项目说明、术语和风格规则；若加入 few-shot，只能从 train 取例并提前固定数量与选择规则。已有独立项目资料可作为资产；不得从 valid／test 答案制作资料或检索示例。资料准备后冻结内容、顺序、长度、检索规则及哈希；不能对不同系统临时删减或补充。它是已规划的第二条件，目前资料和渲染模板尚未准备完成。
+[12 个条件的实际结果](../reports/shared-assets-valid-20260924-presentation/README_ZH.md)来自同一批 200 条开发题。举例来说，加入资料后，千问原版的 COMET 从 0.81678 升到 0.82589，第一轮监督微调版从 0.82941 变为 0.82987。DeepSeek 在这次配对比较中 BLEU 提高了 1.375，COMET 则降低了 0.00343。换一个指标，对同一项改动的判断就可能不同。
 
-## 保持四轮研究问题
+后来的 [300 条常规测试和 100 条挑战测试](../README_ZH.md)使用扩充后的监督微调模型以及后续 GRPO 模型。不要把这两套成绩填回早期表格里的 B、C 或 D。
 
-“四轮”是四类比较，不是每看完一轮 test 再调整下一轮。开发全部使用 train／valid；冻结所有选择后，每个条件生成一次最终 test 输出，供多项比较复用。
+## 原设计要回答四个问题
+
+设计里所说的“四轮”是四类比较，主比较是 A0 与 B0。其余各项分别报告，不根据结果挑一个最高分当作整个实验的结论。
 
 | 轮次 | 主要比较 | 回答的问题 | 解释边界 |
 |---|---|---|---|
@@ -48,9 +39,37 @@ GRPO 算法本身来自 [DeepSeekMath: Pushing the Limits of Mathematical Reason
 | 3 | C0 → D0 | 增加多样性奖励是否有用，是否牺牲准确性或术语一致性？ | 其余奖励系数与训练设置保持一致 |
 | 4 | 每组 X0 → X1；同条件下 B／C／D／F 与 E 比较 | 共享项目资料有何收益？适配小模型与旗舰 API 的差距是多少？ | 不将不同训练知识、不同模型和 API 后端混成单一因果变量 |
 
-主检验预先指定 A0→B0；其余为预先声明的次级／探索比较，报告全部结果，不从多组中挑最高分当唯一结论。不能看完 test 才挑一个“获胜小模型”与 DeepSeek 比较。每种资料条件的 DeepSeek 输出只需取得并保存一次，不因四轮重复调用；如需重复采样，在 valid 阶段先定次数，不能 best-of-N 挑答案。
+## 四份候选译文怎样参与训练？
 
-## 复用论文权重与控制变量
+同一条英文生成四份中文。程序按译文质量、参考重合度、候选之间的多样性和长度分别打分，先合成奖励，再比较每份译文在组内的相对位置。比同组平均表现更好的候选会得到更高的相对奖励。这样做改变了生成时倾向选哪些词，LoRA 则限定可以改动的参数。
+
+| 奖励项 | D 组系数 | 早期提案和后来的实际做法 |
+|---|---:|---|
+| 译文质量 | 0.4 | 最初计划用 COMET。长译文超出容量后，v5 改为 `1 − MetricX / 25`。 |
+| 参考重合 | 0.3 | 训练用单句 BLEU，最后评测按整套语料计算 BLEU。 |
+| 候选多样性 | 0.2 | 比较同一句的多种译法。C、F 把这一项设为零，其他三项的系数不变。 |
+| 长度 | 0.1 | 根据候选译文和参考译文的长度差作调整。 |
+
+最初借用论文的系数，没有搜索其他权重，也没有训练多样性系数为 0.1 的组。质量项改用另一种评分器后，分数分布会改变，即使系数一样，各项的实际影响也可能不同。详见[长度故障](12-COMET长度限制与停止记录.md)和 [v5 配置](../configs/grpo_20260922_v5_metricx.json)。
+
+## 方法从哪里来？
+
+Zeynep Yirmibeşoğlu Balal and Tunga Güngör. 2026. *Diversity-Aware Literary Machine Translation with Multi-Reward Policy Optimization*. Proceedings of the 26th Annual Conference of the European Association for Machine Translation (Volume 1), pp. 231–244.
+
+- [论文主页与正式引用](https://aclanthology.org/2026.eamt-1.17/)
+- [论文 PDF](https://aclanthology.org/2026.eamt-1.17.pdf)
+- [作者代码仓库](https://github.com/zeynepyirmibes/mt_multi_objective_optimization_unsloth)
+
+论文在文学翻译中使用 Qwen3-14B。我们改用 Qwen3.5-4B 做英译简中的游戏文本翻译，另外加入直接 GRPO、共享资料和 DeepSeek 对照。GRPO 算法本身见 [DeepSeekMath](https://arxiv.org/abs/2402.03300)。这次改编验证的是这套做法在本项目中的表现。
+
+## 为什么还要人工评审？
+
+BLEU 参与了训练。分数提高可能是模型更接近项目的习惯译法，但并不能排除它遗漏人物关系、数字或游戏变量。计划中把术语、格式和语义偏好分开记录。独立盲评仍未完成，见[评分方法](../evaluation/README_ZH.md)。
+
+[首轮训练统计](../reports/sft-2026-09-22-v2/README_ZH.md) · [三组验证结果](../reports/validation-2026-09-22-v2/README_ZH.md) · [原始配置](../configs/comparison_arms.json) · [奖励草案](../configs/grpo.proposed.json) · [开发集配对设置](../configs/matrix_completion_20260924.json) · [首轮训练](08-训练记录.md)
+
+<details>
+<summary>最初的 COMET 奖励公式、取值范围和候选采样约定（后由 v5 修订）</summary>
 
 完整 GRPO 组 D 直接采用论文 Table 1 的权重，不进行权重搜索：
 
@@ -78,7 +97,10 @@ C、D 分别复制同一个已选择的 B checkpoint 后独立训练、重置优
 
 训练时可以先加权合成奖励，再在同一输入的候选组内计算相对优势；“先分别归一化各项，再加权”是不同算法设置，不能混用。最终报告仍分别列 COMET、corpus BLEU、chrF、术语、格式、人工评审与成本，**不把训练奖励当作综合质量结论**。优化过的自动指标尤其需要独立人工检查来排除迎合评分器的行为。
 
-## 用过 COMET／BLEU 训练，最后还能用它们评测吗？
+</details>
+
+<details>
+<summary>原定评测和人工抽样要求</summary>
 
 **可以，且所有系统仍用同一套最终标准。** 在未用于训练和选择的 test 上报告 COMET／BLEU，能够说明优化是否延伸到了新的文本。问题是模型已针对这些信号学习，因此它们上涨不能单独证明人实际感受到的翻译质量改善。留出测试集可以控制本次项目数据泄漏，但不能消除迎合指标的风险；把逐句 BLEU 改成 corpus BLEU，也不会让它成为完全独立的质量证据。
 
@@ -92,7 +114,10 @@ C、D 分别复制同一个已选择的 B checkpoint 后独立训练、重置优
 
 沿用约 100 条的预先分层人工抽样目标，实际数量和比较分配在运行前登记。准确性、风格偏好和格式回退分别报告，不因措辞更多样就自动判断更好。若尚无人审，只能说“保留集上的自动指标提高”，整体翻译质量是否提升继续标为待验证；不得将“奖励分更高”直接写成“GRPO 更会翻译”。
 
-## 数据与执行约束
+</details>
+
+<details>
+<summary>9 月 22 日至 24 日的执行记录，进度按当时的时间保留</summary>
 
 2026-09-22 已完成 12,427 条真实候选的规则标注与筛选，并冻结 `ek2-real-v0.1`：SFT 1,006条、GRPO 1,003条、valid 200条、普通 test 300条、challenge 100条。SFT 与 GRPO 按 `leakage_group_id` 互不重叠；C、D 和 F 使用同一 GRPO 子集，valid／test 始终不作梯度或奖励更新数据。见[处理报告](../reports/curation-2026-09-22/README_ZH.md)及[分集清单](../data/splits/ek2-real-v0.1/manifest.json)。这是自动分类和保守筛选，不是语义正确性认证；原文译文原样保留。所有原始和派生文本继续遵循已有来源与许可说明。
 
@@ -113,3 +138,7 @@ C/D/F的已完成结果为MetricX奖励改编版（非原COMET奖励复现），
 ### 2026-09-24 后续矩阵扩展
 
 共享资料、v2容量和轮数对照已分别留档；当前继续独立G，并新增仅降低学习率的匹配SFT续训。最新优先级、固定变量、选点规则和条件分支见[后续实验计划](15-后续实验计划-20260924.md)。原A/B/C/D/E/F定义和冻结产物不变；后续种子与数据方案仅规划，尚未启动。
+
+</details>
+
+[按问题查其他研究记录](README_ZH.md)

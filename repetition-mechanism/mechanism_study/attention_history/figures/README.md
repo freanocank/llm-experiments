@@ -1,23 +1,17 @@
-# figures — Figures and editable figure sources
+# Did leaving a loop restore a normal answer?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Figures and editable figure sources.
+The values count consecutive matching tokens before the first change. Zero means the first token differed. At 48 the original pattern still held when observation ended. Check [actual continuations](../REPORT.md) for new repetitions.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+**Compare masking loop history with masking other positions**
 
-## Files in this directory
+[history_mask.png](history_mask.png)
 
-- [candidate_heads.png](candidate_heads.png) — Raster figure for reading or publication.
+**Compare selected heads with random ones**
 
-- [history_mask.png](history_mask.png) — Raster figure for reading or publication.
+[candidate_heads.png](candidate_heads.png)
 
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[Back to the mechanism study](../../README.md)

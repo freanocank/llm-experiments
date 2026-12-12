@@ -1,11 +1,32 @@
-English | [中文](README_ZH.md)
+# 24 paired comparisons · Does restoring the vector bring back the word?
 
-# restoration extension
+[English](README.md) | [中文](README_ZH.md)
 
-Completed 60 synthetic cases, 1068 design records and 24020 independent numerical/design checks.
+<!-- directory-readme: v1 -->
 
-![Comparison](comparison.png)
+These are the original 24 validation sentences. Each row compares against the same model without intervention. **Text changed** counts any difference in the answer. **KL divergence** compares the probability distributions for the first generated token. Values closer to zero mean more similar distributions. Neither measure grades translations.
 
-Reused exposed cases, not a new independent holdout. No independent human semantic certification. Output changes, first-token KL and candidate margins are not accuracy. Full-sentence output does not use word-candidate scores at the sentence start. Final-readout restoration controls the first readout, not all KV history.
+The parent page counts all 60 sentences. Restricting the table to 24 changes the counts.
 
-[All outputs / blank human columns](all-output-review.csv) · [Conditions](condition-summary.csv) · [Per lemma](per-lemma.csv) · [Changed outputs](changed-outputs.json) · [Audit](../independent-audit.json)
+| Scaling | Restoration site and mode | Text changed | Mean KL |
+| --- | --- | --- | --- |
+| L3 × 2.0 | Prompt end L15 / direction only | 7/24 | 0.488083 |
+| L7 × 0.5 | Prompt end L15 / direction only | 8/24 | 0.136212 |
+| L3 × 2.0 | Prompt end L15 / full vector | 7/24 | 0.488567 |
+| L7 × 0.5 | Prompt end L15 / full vector | 8/24 | 0.136134 |
+| L3 × 2.0 | Prompt end L15 / no restoration | 7/24 | 0.500618 |
+| L7 × 0.5 | Prompt end L15 / no restoration | 8/24 | 0.14175 |
+| L3 × 2.0 | Prompt end L15 / length only | 7/24 | 0.500991 |
+| L7 × 0.5 | Prompt end L15 / length only | 8/24 | 0.141664 |
+| L3 × 2.0 | Source L3 / direction only | 6/24 | 0.506867 |
+| L3 × 2.0 | Source L3 / full vector | 0/24 | 6.87767e-12 |
+| L3 × 2.0 | Source L3 / no restoration | 7/24 | 0.500618 |
+| L3 × 2.0 | Source L3 / length only | 2/24 | 0.00569773 |
+| L7 × 0.5 | Source L7 / direction only | 6/24 | 0.107547 |
+| L7 × 0.5 | Source L7 / full vector | 0/24 | 8.93172e-12 |
+| L7 × 0.5 | Source L7 / no restoration | 8/24 | 0.14175 |
+| L7 × 0.5 | Source L7 / length only | 4/24 | 0.0470134 |
+
+![Comparison by condition](comparison.png)
+
+[All outputs](all-output-review.csv) · [Conditions](condition-summary.csv) · [By word](per-lemma.csv) · [Changed answers](changed-outputs.json) · [Audit](../independent-audit.json) · [Run](../README.md)

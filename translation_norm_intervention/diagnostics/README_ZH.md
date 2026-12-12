@@ -1,22 +1,38 @@
-# 工程诊断与机制补充
+# 为什么换提示、换模型，又改回 CPU？
 
-[English](README.md) | 中文
+[English](README.md) | [中文](README_ZH.md)
 
-| Batch | Evidence |
-|---|---|
-| 2026-10-17_restoration_donor_replay_01 | [60条干净供体重放，5,917项核查PASS](2026-10-17_restoration_donor_replay_01/README_ZH.md) |
-| 2026-10-17_loader_equivalence_01 | [常规与省内存FP32加载的9组条件逐项一致](2026-10-17_loader_equivalence_01/README_ZH.md) |
-| 2026-10-17_cache_precision_01 | [summary.json](2026-10-17_cache_precision_01/summary.json) |
-| 2026-10-17_cache_precision_cpu_fp32_01 | [failure.json](2026-10-17_cache_precision_cpu_fp32_01/failure.json) |
-| 2026-10-17_cache_precision_fp32_01 | [failure.json](2026-10-17_cache_precision_fp32_01/failure.json) |
-| 2026-10-17_cache_precision_fp32_cpu_vocab_01 | [failure.json](2026-10-17_cache_precision_fp32_cpu_vocab_01/failure.json) |
-| 2026-10-17_cache_precision_qwen15b_bf16_01 | [summary.json](2026-10-17_cache_precision_qwen15b_bf16_01/summary.json) |
-| 2026-10-17_cache_precision_qwen15b_mps_fp32_01 | [failure.json](2026-10-17_cache_precision_qwen15b_mps_fp32_01/failure.json) |
-| 2026-10-17_marked_mechanism_vectors_01 | [frozen-plan.json](2026-10-17_marked_mechanism_vectors_01/frozen-plan.json) |
-| 2026-10-17_mechanism_vectors_01 | [summary.json](2026-10-17_mechanism_vectors_01/summary.json) |
-| 2026-10-17_prompt_taskability_01 | [failure.json](2026-10-17_prompt_taskability_01/failure.json) |
-| 2026-10-17_prompt_taskability_02 | [summary.json](2026-10-17_prompt_taskability_02/summary.json) |
+<!-- directory-readme: v1 -->
 
-[Official pinned model identity verification](upstream-identity-20261017.json). Prompt development is not independent semantic validation.
+[最早的 7B 实验](../runs/2026-10-17_radial_v1_01/failure.json)在同一句话上得到了两套分数。模型可以沿用之前算过的内容，也可以从头再算一遍。两者应当接近。这次误差超过 0.25，需要找出哪些计算设置可以继续用。
 
-[7B固定官方版本核对](upstream-identity-7b-20261017.json)：11个使用文件匹配；未下载新权重。
+## 六次计算检查
+
+MPS 使用 Mac 的图形处理器。FP32、BF16 和 FP16 指保存数字的精度。加载中断时还没有得到分数，不能用那次尝试评价模型。
+
+| 排查记录 | 结果 |
+| --- | --- |
+| [7B 降低精度时，缓存和重算相差多少？](2026-10-17_cache_precision_01/README_ZH.md) | BF16 的最大误差为 0.640625。FP16 出现了无法表示的数值（NaN）。两种设置都没有通过原定检查。 |
+| [7B 在 MPS 上用 FP32 加载](2026-10-17_cache_precision_fp32_01/README_ZH.md) | 加载模型时，进程以代码 139 退出。没有可比较的分数，日志无法确定原因。 |
+| [把词表计算移到 CPU](2026-10-17_cache_precision_fp32_cpu_vocab_01/README_ZH.md) | 进程在设备间复制数据时等待，随后被终止。保留的结果文件没有评分记录，无法判断精度。 |
+| [7B 全部改用 CPU 和 FP32](2026-10-17_cache_precision_cpu_fp32_01/README_ZH.md) | 加载模型时中断，没有评分。记录当时可用内存为 8.77 GiB，交换空间已用 16.53 GiB。随后按原方案换用 1.5B。 |
+| [1.5B 在 BF16 下的误差](2026-10-17_cache_precision_qwen15b_bf16_01/README_ZH.md) | 最大误差为 0.421875，仍超过预设限制 0.25。换小模型没有消除两种算法之间的差异。 |
+| [1.5B 在 MPS 上用 FP32 加载](2026-10-17_cache_precision_qwen15b_mps_fp32_01/README_ZH.md) | 加载时进程以代码 139 退出，没有评分记录。日志不足以解释原因。随后改用 CPU。 |
+
+## 模型到底按要求回答了吗？
+
+| 排查记录 | 结果 |
+| --- | --- |
+| [方括号为什么要留空格？](2026-10-17_prompt_taskability_01/README_ZH.md) | 括号紧贴单词时，原来位于词前的空格消失，部分目标词被拆成多个词元。实验要求只改一个位置，于是在调用模型前停止。 |
+| [中文提示和英文提示各试六句](2026-10-17_prompt_taskability_02/README_ZH.md) | 中文提示的 6 条回答都是中文，但只有 4 条命中词表。英文提示有 3 条回答是中文。原规则没有选出合格提示。 |
+
+## 从一个例句到 60 句复核
+
+| 排查记录 | 结果 |
+| --- | --- |
+| [旧提示下追踪 bank](2026-10-17_mechanism_vectors_01/README_ZH.md) | 第 15 层送入注意力计算的向量经过归一化，长度接近原值。与原先缩放过的残差相加后，向量方向仍会变化。 |
+| [标出 bank 后再看第 15 层](2026-10-17_marked_mechanism_vectors_01/README_ZH.md) | 送入注意力计算的向量归一化后几乎与原来等长。缩放过的残差仍会加回去。第 16 层的注意力键比第 15 层偏离原值更多。 |
+| [省内存的加载方法会改变分数吗？](2026-10-17_loader_equivalence_01/README_ZH.md) | 1.5B 的三个例句各试三次。两种加载方法得到的 9 组记录和首个词元的全部分数逐项相同。7B 没做这组直接对照。 |
+| [恢复时用的向量取对了吗？](2026-10-17_restoration_donor_replay_01/README_ZH.md) | 重新计算 60 句未受干预的向量，全部与恢复时使用的值一致。只处理输入，没有生成新译文。 |
+
+[模型版本与文件](upstream-identity-20261017.json) · [7B 的 11 个文件](upstream-identity-7b-20261017.json) · [返回七次运行](../runs/README_ZH.md)

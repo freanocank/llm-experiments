@@ -1,17 +1,17 @@
-# 标记词残差模长实验——已完成
+# 把要翻译的词标出来以后，模型选了什么？
 
-[English](README.md) | 中文
+[English](README.md) | [中文](README_ZH.md)
 
-固定 Qwen2.5-1.5B-Instruct，未量化 CPU FP32：60条合成样本、1,782条设计记录、5,243次前向。全部60条干净输出符合中文短答形式代理，但形式达标不认证译义；模型仍有错误，全部保留。
+<!-- directory-readme: v1 -->
 
-先读[结果解读](analysis_v2/INTERPRETATION_ZH.md)，再看[统计与图表](analysis_v2/README_ZH.md)。缩放会改变候选偏好和部分译词；这两个留出条件没有给出稳定改善译义的证据。词形匹配不是准确率。
+Qwen2.5-1.5B-Instruct 的 60 条原始回答都符合中文短答要求，但它也会把水果 *date* 译成「葡萄」。这次要问的是，保持句子不变，缩放源词所在位置的向量后，模型还会给出原来的答案吗？
 
-36条探索基线在任何干预前通过冻结的形式门槛。选条件只用探索集，随后才生成 mouse/palm/date/club 四个新词目的24条验证句。身份条件复用已标明；六例数值短测、因果前缀、缓存与重算、身份和末层对照均通过。没有训练或新权重下载。7B失败及旧“最后一词”提示的任务失败批次单独保留。
+先在 36 句中选择两种缩放方式，再用包含 *mouse*、*palm*、*date*、*club* 的另外 24 句检验。第 7 层乘 0.5 后有 **8/24** 条回答变化，第 3 层乘 2 后有 **7/24** 条变化。预设词形的命中数从 17 分别变为 20 和 15。近义表达也可能只命中其中一种写法。没有独立人工评分。
 
-- [冻结协议](frozen/protocol.json)、[对齐样本](frozen/cases.jsonl)、[提示开发过程](frozen/prompt-development-decision.json)。
-- [原始记录](results.jsonl)、[选择冻结记录](selection.json)、[任务形式准入](taskability.json)、[运行环境](runtime.json)。
-- [独立数值／设计核查](independent-validation-v1.json)：PASS，19,609项检查，不是独立人工语义审核。
-- [固定样例完整向量与逐层KV](../../diagnostics/2026-10-17_marked_mechanism_vectors_01/README_ZH.md)。
-- [运行清单与字节哈希](run-manifest.json)。完整logit数组为已登记的本地附件。
+[逐句译文](analysis_v2/all-output-review.csv) · [四个例子的解读](analysis_v2/INTERPRETATION_ZH.md) · [统计与图表](analysis_v2/README_ZH.md) · [旧版图表](analysis_v1/README_ZH.md)
 
-保留analysis_v1；analysis_v2修正配色一致性并补充原始样例解读，统计量不变。准备提交属于本地审计历史；公开复核使用随批次保存的冻结代码与输入哈希。
+## 怎么核对这些数字
+
+- [规则](frozen/protocol.json)、[例句与位置](frozen/cases.jsonl)和[提示修改记录](frozen/prompt-development-decision.json)说明样本怎样准备。[格式检查](taskability.json)只看回答形式，所有句子都保留。
+- [选择记录](selection.json)给出两个条件。[原始输出](results.jsonl)有 1,782 条，包括 252 条明确复用基线的记录。模型共计算 5,243 次，使用 [CPU 上的 FP32 精度](runtime.json)。
+- [19,609 项独立检查](independent-validation-v1.json)核对设计和数值。[银行例句](../../diagnostics/2026-10-17_marked_mechanism_vectors_01/README_ZH.md)展示各层的计算变化。[清单](run-manifest.json)保存文件校验值。第二版补充例句、统一图表配色，统计量沿用第一版。

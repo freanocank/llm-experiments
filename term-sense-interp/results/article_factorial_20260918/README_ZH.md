@@ -1,43 +1,38 @@
-# article_factorial_20260918 — 早期 Base／Instruct × 输入格式文章实验
+# 翻完一个词，模型会停下来吗？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-早期 Base／Instruct × 输入格式文章实验。
+同样的 20 个词，每词配三句游戏句，每句给两套示例。四种组合各看相同的 120 道题。分别让基础模型和指令模型读普通文本与聊天格式，只数前 32 个生成词元。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+| 模型与输入 | 生成结束标记 | 多写了其他行 |
+|---|---:|---:|
+| 基础模型，普通文本 | 0/120 | 120/120 |
+| 基础模型，聊天格式 | 0/120 | 120/120 |
+| 指令模型，普通文本 | 3/120 | 118/120 |
+| 指令模型，聊天格式 | 120/120 | 6/120 |
 
-## 子目录
+指令模型配聊天格式时，120 次都主动结束了回答，但其中 6 次仍多写了内容。「能停下来」和「只答一行」要分开看，译得对不对还需要看语境。
 
-- [code/](code/README_ZH.md) — 本批次的执行与分析代码。
+这批新增 120 条基础模型读聊天格式的回答，其他三组沿用已有记录。从长回答截出前 32 个词元，仍然只能算一次回答。[六个延长示例](../article_longgen_20260918/README_ZH.md)加上本批两条基础模型聊天示例，正好是报告第二张表的八行。
 
-- [frozen/](frozen) — 冻结的输入、计划或执行代码。
+### 报告与计数
 
-## 本目录文件
+[REPORT.md](REPORT.md) · [summary.json](summary.json)
 
-- [REPORT.md](REPORT.md) — 所属批次的报告；范围和限制以正文为准。
+### 短回答比较与长回答示例
 
-- [analysis.log](analysis.log) — 程序终端输出，包含进度或报错证据。
+[long_examples.jsonl](long_examples.jsonl) · [short_comparison.jsonl](short_comparison.jsonl)
 
-- [base_chat_observations.jsonl](base_chat_observations.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`record_id`, `term`, `condition`, `sentence`, `prompt`, `prompt_token_ids`。
+### 这批新增的回答
 
-- [long_examples.jsonl](long_examples.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`record_id`, `term`, `condition`, `sentence`, `prompt`, `prompt_token_ids`。
+[base_chat_observations.jsonl](base_chat_observations.jsonl)
 
-- [plan.json](plan.json) — 运行配置、条件和输入来源。字段包括：`design`, `common_eos_token_ids`, `decoder`, `long_examples_max_new_tokens`, `aggregate_max_new_tokens`, `aggregate_scope`。
+### 输入与设计
 
-- [run.log](run.log) — 程序终端输出，包含进度或报错证据。
+[frozen](frozen) · [plan.json](plan.json)
 
-- [short_comparison.jsonl](short_comparison.jsonl) — 早期短窗口对照的生成文本、词元编号和停止记录。字段包括：`variant`, `record_id`, `term`, `generated_token_ids`, `gen`, `stop_reason`。
+### 程序与执行记录
 
-- [status.json](status.json) — 所属批次的进度或状态快照。字段包括：`status`, `pid`, `updated_utc`, `completed`, `expected`, `output_sha256`。
-
-- [summary.json](summary.json) — 从已有记录整理的汇总。字段包括：`status`, `design`, `common_eos_token_ids`, `short_max_new_tokens`, `long_max_new_tokens`, `short_total`。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README_ZH.md)
+[analysis.log](analysis.log) · [code](code/README_ZH.md) · [run.log](run.log) · [status.json](status.json)

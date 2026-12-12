@@ -1,10 +1,10 @@
-# 扩大的真实 SFT 语料
+# 扩充后的双语原文
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-6,463条原项目双语：保留1,006条＋备用筛查5,457条。QE不等于人工认证。冻结内容哈希在根目录manifest。
+先保留原来的 1,006 条，再从备用文本中筛出 5,457 条。训练用的 6,463 对英中译文在本地 `train_sft.jsonl`，验证译例另存为 `valid.jsonl`。
 
-- `train_sft.jsonl` (local corpus metadata or text)
-- `valid.jsonl` (local corpus metadata or text)
+
+[返回上一级](../README_ZH.md)

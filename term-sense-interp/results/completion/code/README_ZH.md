@@ -1,25 +1,19 @@
-# code — 本批次的执行与分析代码
+# 缺失的测量是怎么补上的？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-本批次的执行与分析代码。
+要知道两种给定译法怎么算分，读计分程序。任务调度决定运行顺序，汇总程序读取已有记录生成报告。后续独立检查见[上一级](../README_ZH.md)。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+### 候选计分
 
-## 本目录文件
+[score_candidates.py](score_candidates.py)
 
-- [report.py](report.py) — Python 工具；具体职责需结合代码确认。
+### 任务调度
 
-- [score_candidates.py](score_candidates.py) — 脚本；作者说明：Recompute exact continuation scores without inserted spaces, no quantization.。
+[supervise.py](supervise.py)
 
-- [supervise.py](supervise.py) — 脚本；作者说明：Local serial experiment supervisor. No remote service, spending or downloads.。
+### 生成报告
 
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-先按文件用途区分输入准备、模型运行、离线分析与报告制作。直接执行旧脚本可能加载模型或写入原批次；需要复跑时使用新的运行目录。
-
-[返回上一级说明](../README_ZH.md)
+[report.py](report.py)

@@ -1,13 +1,26 @@
-# 执行批次
+# 七次运行里，哪些能用来讨论选词？
 
-[English](README.md) | 中文
+[English](README.md) | [中文](README_ZH.md)
 
-| Batch | Execution / interpretation |
-|---|---|
-| [2026-10-17_7b_fixed_transfer_01](2026-10-17_7b_fixed_transfer_01/README_ZH.md) | 完成276条；5,468项数值／设计核查PASS |
-| [2026-10-17_sentence_transfer_01](2026-10-17_sentence_transfer_01/README_ZH.md) | 完成276条；3,044项数值／设计核查PASS |
-| [2026-10-17_geometry_restoration_01](2026-10-17_geometry_restoration_01/README_ZH.md) | 完成1,068条；24,020项数值／设计核查PASS |
-| [2026-10-17_radial_marked_cpu_fp32_03](2026-10-17_radial_marked_cpu_fp32_03/README_ZH.md) | complete；数值／设计PASS，未做独立人工语义审核 |
-| [2026-10-17_radial_qwen15b_cpu_fp32_02](2026-10-17_radial_qwen15b_cpu_fp32_02/README_ZH.md) | complete; task form inadequate, no generated word-sense conclusion |
-| [2026-10-17_radial_qwen15b_fp32_01](2026-10-17_radial_qwen15b_fp32_01/README_ZH.md) | interrupted |
-| [2026-10-17_radial_v1_01](2026-10-17_radial_v1_01/README_ZH.md) | failed |
+<!-- directory-readme: v1 -->
+
+先看标记词实验。每个句子都要在不同设置下重复运行，一条记录对应一个设置。检查次数统计程序核对了多少项，不能当成句子数。
+
+## 一次主实验和三项后续实验
+
+| 运行 | 实际发生了什么 |
+| --- | --- |
+| [1.5B 只翻标出的词](2026-10-17_radial_marked_cpu_fp32_03/README_ZH.md) | 60 个基线回答都符合中文短答要求。用 36 句选条件，另用 24 句检验。 |
+| [7B 复测](2026-10-17_7b_fixed_transfer_01/README_ZH.md) | 276 条记录，5,468 项检查。只测先前选定的两组条件。 |
+| [1.5B 翻整句](2026-10-17_sentence_transfer_01/README_ZH.md) | 276 条记录，3,044 项检查。重新定位句中的源词，比较整句输出。 |
+| [1.5B 恢复向量](2026-10-17_geometry_restoration_01/README_ZH.md) | 1,068 条记录，24,020 项检查。比较恢复长度、方向和完整向量。 |
+
+## 为什么先前的三次尝试没有用于比较译词？
+
+| 运行 | 实际发生了什么 |
+| --- | --- |
+| [7B 首次尝试](2026-10-17_radial_v1_01/README_ZH.md) | 同一前缀下，缓存和重算结果相差 0.546875，超过 0.25 的限制。[失败记录](2026-10-17_radial_v1_01/failure.json)比准备时写的说明更新。 |
+| [1.5B 中断](2026-10-17_radial_qwen15b_fp32_01/README_ZH.md) | 只写入 22 条，后来在新批次从头执行。 |
+| [1.5B 旧提示](2026-10-17_radial_qwen15b_cpu_fp32_02/README_ZH.md) | 计算完成，但 60 个基线回答里有 42 个没有中文。不能用它评价中文选词。 |
+
+[具体排查记录](../diagnostics/README_ZH.md) · [项目首页](../README_ZH.md)

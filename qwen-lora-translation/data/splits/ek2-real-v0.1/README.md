@@ -1,17 +1,17 @@
-# EK2 real-corpus split identities
+# How were the first training and test sets separated?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Frozen IDs and metadata only; original game text lives in the ignored local prepared package. Whole eligible groups are assigned once. See the [curation report](../../../reports/curation-2026-09-22/README.md).
+Related texts stayed together. The 300 regular test items span 23 groups and the 100 challenge items span 40 groups. These original ID lists exclude later additions to training. The full text stays local.
 
-- [manifest.json](manifest.json): Counts, group counts and hashes.
-- [train_sft.ids.jsonl](train_sft.ids.jsonl): 1,006 SFT training rows.
-- [train_grpo.ids.jsonl](train_grpo.ids.jsonl): 1,003 GRPO rows shared by C/D/F.
-- [valid.ids.jsonl](valid.ids.jsonl): 200 validation rows.
-- [test.ids.jsonl](test.ids.jsonl): 300 routine test rows.
-- [challenge.ids.jsonl](challenge.ids.jsonl): 100 additional challenge rows.
-- [README_ZH.md](README_ZH.md): Chinese navigation.
+- [Supervised training with 1,006 items in 15 text groups](train_sft.ids.jsonl)
+- [GRPO training with 1,003 items in 25 text groups](train_grpo.ids.jsonl)
+- [Validation and selection with 200 items in 21 text groups](valid.ids.jsonl)
+- [Regular test with 300 items in 23 text groups](test.ids.jsonl)
+- [Challenge set with 100 items in 40 text groups](challenge.ids.jsonl)
+- [Counts and checksums](manifest.json)
+- [Grouping and selection](../../../reports/curation-2026-09-22/README.md)
 
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

@@ -1,16 +1,16 @@
-# 2026-09-22_grpo_d_02
+# Why did the second D run stop?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Recorded state: `running`. The manifest and logs are authoritative for live progress.
+An input exceeded the COMET limit. Scoring only the prefix would have omitted part of the text, so the run stopped. It produced no final model for comparison.
 
-- [run-manifest.json](run-manifest.json) — Commands, state, evidence hashes.
-- `inputs/` — Frozen configuration, code and environment.
-- `outputs/` — Recorded outputs or diagnostic results.
-- `logs/` — Step logs, events and failures.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Run logs](logs/)
+- [Where execution stopped](logs/failure.txt)
+- [Follow-up diagnosis](logs/postmortem.json)
+- [Length checks](../2026-09-22_grpo_overflow_audit_01/README.md)
 
-[Parent](../README.md)
-
-Observed status: failed。 The v4 overflow reward was rejected; no v4 formal training.
+[Back to the parent guide](../README.md)

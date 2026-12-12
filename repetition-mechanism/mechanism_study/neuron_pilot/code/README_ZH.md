@@ -1,31 +1,21 @@
-# code — 本批次的执行与分析代码
+# 神经元是怎么挑选的？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-本批次的执行与分析代码。
+先查候选筛选与干预的实现，再查随机对照怎样校准强度。精度检查在干预后比较实际改变量。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+**定位筛选、干预和运行步骤**
 
-## 本目录文件
+[components.py](components.py) · [run.py](run.py)
 
-- [analyze.py](analyze.py) — 复算所属批次的指标与检查项。
+**复查对照与数值精度**
 
-- [audit_energy_precision.py](audit_energy_precision.py) — 审计幅度匹配控制的数值精度问题。
+[test_controls.py](test_controls.py) · [audit_energy_precision.py](audit_energy_precision.py)
 
-- [build_report.py](build_report.py) — 从已有分析结果构建本批次报告。
+**查统计与报告的生成方式**
 
-- [components.py](components.py) — FFN 候选发现与干预控制组件。
+[analyze.py](analyze.py) · [build_report.py](build_report.py)
 
-- [run.py](run.py) — 执行所属批次的模型实验。
-
-- [test_controls.py](test_controls.py) — 脚本；作者说明：Small CPU check of hook isolation, zeroing, and representable norm matching.。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-先按文件用途区分输入准备、模型运行、离线分析与报告制作。直接执行旧脚本可能加载模型或写入原批次；需要复跑时使用新的运行目录。
-
-[返回上一级说明](../README_ZH.md)
+[返回上一级](../README_ZH.md)

@@ -1,10 +1,12 @@
-# eval_gold
+# References for comparison
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Synthetic references for the evaluator only. These are not independent human gold translations.
+These authored reference answers are kept separate from the inputs and can be matched by ID.
 
-- [control.jsonl](control.jsonl)
-- [test.jsonl](test.jsonl)
+- [Controls](control.jsonl)
+- [Test](test.jsonl)
+
+[Back to the parent guide](../README.md)

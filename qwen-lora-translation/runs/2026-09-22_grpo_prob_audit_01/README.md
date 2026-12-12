@@ -1,7 +1,13 @@
-# 2026-09-22_grpo_prob_audit_01
+# Why could the same candidate receive different probabilities?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Status: complete, diagnostic only, zero updates. Compared cached sampling, full-sequence evaluation and differentiable training likelihoods. Differences occur between both path pairs; this is not a successful GRPO training or quality result.
+The candidates stayed fixed while the program compared cached generation with full-sequence evaluation and training. No parameters were updated.
+
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Run logs](logs/)
+
+[Back to the parent guide](../README.md)

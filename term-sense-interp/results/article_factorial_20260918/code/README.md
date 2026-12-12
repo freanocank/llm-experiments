@@ -1,23 +1,15 @@
-# code — Execution and analysis code for this batch
+# How the four groups were assembled
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Execution and analysis code for this batch.
+The runner generates only the missing Base/chat group. The analysis program brings in the other three and checks that the task text is shared. Look at its end-marker logic before comparing the counts in the [report](../REPORT.md).
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+### New group
 
-## Files in this directory
+[run_base_chat.py](run_base_chat.py)
 
-- [analyze_factorial.py](analyze_factorial.py) — Script; purpose quoted from its module description above..
+### Four-way comparison
 
-- [run_base_chat.py](run_base_chat.py) — Script; purpose quoted from its module description above..
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Distinguish input preparation, model execution, offline analysis and report building by file role. Running historical scripts may load models or write into an old batch; use a new run directory for reruns.
-
-[Return to the parent guide](../README.md)
+[analyze_factorial.py](analyze_factorial.py)

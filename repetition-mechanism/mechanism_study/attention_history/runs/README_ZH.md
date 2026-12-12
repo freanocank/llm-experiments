@@ -1,35 +1,40 @@
-# runs — 按模型或批次保存的原始运行
+# 四个自然循环的历史屏蔽记录
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-按模型或批次保存的原始运行。
+指令版在 craft 的 0、1、8 个示例条件和 support 的 0 个示例条件下都出现了短循环。每次从已经重复四轮的地方继续，最多再写 48 个词元。116 次测试中没有一次生成结束标记。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+## 不让模型回看已经重复过的内容，会怎样？
 
-## 本目录文件
+不做干预时，四个案例各自继续原文 48 个词元。现在保留相同的输入，限制某些层的注意力，让它读不到循环起点之后的历史。模型仍能看到当前位置和开头的第一个词元。下表数的是**第一次写出不同内容之前，有多少个词元还和原循环一样**。0 表示第一步就变了，48 表示看到最后仍然相同。
 
-- [calibrations.jsonl](calibrations.jsonl) — 校准和原路径一致性检查的逐条记录。字段包括：`record_id`, `mode`, `onset`, `loop_start`, `period`, `max_abs_logit_error`。
+| 题目 | 示例数 | 第 1–7 层 | 第 8–14 层 | 第 15–21 层 | 第 22–28 层 | 全部 28 层 |
+|---|---:|---:|---:|---:|---:|---:|
+| craft | 0 | 8 | 48 | 12 | 15 | 1 |
+| craft | 1 | 9 | 14 | 48 | 22 | 0 |
+| craft | 8 | 3 | 48 | 1 | 48 | 1 |
+| support | 0 | 4 | 48 | 4 | 5 | 0 |
 
-- `qwen7b_instruct_plain__craft__shots0__attention.pt` — 张量／内部状态附件；本地保留，不由文件名推断具体形状。
+**屏蔽哪里很重要。** 同样屏蔽一批位置，也可以选择循环开始之前的文字。每个格子配了四次这种对照。在 20 个格子里，15 次偏离原文，其中 13 次对应的四个对照全都没有偏离。80 次较早位置的对照仍有 3 次偏离，都发生在一个示例的 *craft*。较早位置和循环位置离当前词元的距离也不同，不能把差异全算在「重复」上。[查逐组比较](../history_comparisons.csv)
 
-- `qwen7b_instruct_plain__craft__shots1__attention.pt` — 张量／内部状态附件；本地保留，不由文件名推断具体形状。
+**偏离之后仍在重复。** 屏蔽所有层后，四条输出至多照旧写了一个词元，随后出现别的短循环。试着重新开放每一轮本该接着写的词元所在的位置，四次都没有恢复原来的 48 个词元。这些位置单独开放还不够。[看恢复试验](../position_restoration.csv)和[完整续写](../trial_results.csv)
 
-- `qwen7b_instruct_plain__craft__shots8__attention.pt` — 张量／内部状态附件；本地保留，不由文件名推断具体形状。
+## 116 次测试怎么数？
 
-- `qwen7b_instruct_plain__support__shots0__attention.pt` — 张量／内部状态附件；本地保留，不由文件名推断具体形状。
+20 次按区域屏蔽，加上 80 次较早位置对照，再加 4 次恢复指定位置和 12 次恢复其他位置。另有 12 次校准，用来检查程序不实际屏蔽时能否复现原文。这 12 次都复现了。首次[启动检查](../startup_provenance_failure.log)因旧文件位置变化中断，模型尚未加载。
 
-- [run_manifest.json](run_manifest.json) — 所属运行、来源或交付内容的身份与追溯信息。字段包括：`created_utc`, `model_path`, `identity`, `parent_delivery_sha256`, `required_parent_sources_sha256`, `parent_layout_note`。
+[实验方案](../PLAN.md) · [代码](../code/README_ZH.md) · [图](../figures/README_ZH.md) · [当时的检查](../validation.json) · [接下来只改部分注意力头](../head_followup/README_ZH.md)
 
-- [status.json](status.json) — 所属批次的进度或状态快照。字段包括：`status`, `completed_utc`, `elapsed_seconds`, `output_sha256`。
+## 查回原始材料
 
-- [trials.jsonl](trials.jsonl) — 逐项对照或干预的原始试验结果。字段包括：`trial_id`, `record_id`, `term`, `shots`, `group`, `mode`。
+**分开查校准和实际干预**
 
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
+[calibrations.jsonl](calibrations.jsonl) · [trials.jsonl](trials.jsonl)
 
-## 阅读与使用
+**核对设置和完成情况**
 
-这些文件保留所属运行的数据或过程。文件名、模型、条件和批次需要一起核对；原始输入输出保持不变，新的运行另建目录。
+[run_manifest.json](run_manifest.json) · [status.json](status.json)
 
-[返回上一级说明](../README.md)
+[返回研究总览](../../README_ZH.md)

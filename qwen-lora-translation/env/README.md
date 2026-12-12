@@ -1,17 +1,16 @@
-# Training and evaluation environments
+# Which environments trained and scored the model?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-SFT used the existing MLX-VLM 0.7.1 / MLX 0.32.2 environment without modifying it. Each run freezes exact dependencies and source. Evaluation uses this project's isolated `.venv-eval`, Python 3.12.13, COMET 2.2.7, SacreBLEU 2.6.0 and PyTorch 2.14.0. Verified PyTorch distribution files were copied from another local Python 3.12 environment; remaining dependencies were installed separately. Setuptools is pinned to 80.9.0 for torchmetrics 0.10.3's pkg_resources import.
+Identify the run first. The initial supervised run used MLX-VLM 0.7.1 and MLX 0.32.2. Its [environment snapshot](../runs/2026-09-22_sft_01/inputs/environment.lock.txt) records the installed versions. The earlier MLX-LM proposal in `requirements-train.in` cannot reconstruct that run.
 
-- [requirements-train.in](requirements-train.in): historical MLX-LM alternative, not the actual training environment.
-- [requirements-eval.in](requirements-eval.in): direct evaluation dependencies.
-- [evaluation-20260922.lock.txt](evaluation-20260922.lock.txt): complete installed versions, also snapshotted per scoring run.
+COMET used a separate Python 3.12.13 environment with PyTorch 2.14.0, COMET 2.2.7 and SacreBLEU 2.6.0. The setuptools pin at 80.9.0 supported the `pkg_resources` import in torchmetrics 0.10.3. MetricX ran separately and reused some evaluation dependencies via `.pth`. See the [resource guide](../resources/README.md) for model files.
 
-COMET and encoder configuration/tokenizer remain under local Models/metrics; checksums are in [resources](../resources/README.md). Prefer the frozen code and environment within a completed run for reproduction. [Parent](../README.md)
+- [requirements-train.in](requirements-train.in) — Early training environment proposal
+- [requirements-eval.in](requirements-eval.in) — Direct evaluation dependencies
+- [evaluation-20260922.lock.txt](evaluation-20260922.lock.txt) — Installed versions for COMET and text metrics
+- [metricx-20260922.lock.txt](metricx-20260922.lock.txt) — MetricX environment versions
 
-MetricX uses a separate .venv-metricx overlay which reuses .venv-eval packages read-only via a .pth file. No shared package is changed. The current packages include Torch2.14.0, Transformers4.57.6 and SentencePiece0.2.2; runtime checks are recorded separately.
-
-- [metricx-20260922.lock.txt](metricx-20260922.lock.txt)
+[Back to the translation study](../README.md)

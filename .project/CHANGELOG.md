@@ -1,5 +1,11 @@
 # Changelog / 更新记录
 
+## 2026-12-13 · Reading the experiments / 实验记录与阅读顺序
+
+[从文章或问题找记录](docs/实验索引.md)。五个项目按问题介绍实际输入、改动和输出。标明共用的句子、重复测量、失败尝试和未做的人工评审。封存的证据与代码路径保持不变。
+
+The [reading guide](docs/reading-guide.md) connects published articles to individual comparisons. Project notes now distinguish attempts, reused examples, execution checks and human review. This documentation update adds no new runs.
+
 ## 2026-12-12 · LLM Experiments
 
 The repository now groups studies by research question. English–Chinese game localization is the current test case. The existing experiment directories, frozen evidence and public fingerprints are unchanged.

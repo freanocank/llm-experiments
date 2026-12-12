@@ -1,12 +1,11 @@
-# Synthetic examples
+# Reading the fields in three examples
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-These records illustrate schemas and leakage groups. They are excluded from real training and reported quality metrics.
+The first two [translation examples](demo_pairs.jsonl) belong to the same text family. Compare their fields to see why related lines should stay together when splitting data. The [term examples](demo_terms.jsonl) show which translations are acceptable in a given context.
 
-- [demo_pairs.jsonl](demo_pairs.jsonl) — Three handwritten translation examples; first two share one family
-- [demo_terms.jsonl](demo_terms.jsonl) — Example terminology applicability and accepted targets
+These hand-written examples demonstrate the format. The Elder Kings 2 training and evaluation sets exclude them.
 
-[Parent](../README.md)
+[Back to the data guide](../README.md)

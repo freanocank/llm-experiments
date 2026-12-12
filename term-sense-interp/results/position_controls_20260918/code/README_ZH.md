@@ -1,27 +1,15 @@
-# code — 本批次的执行与分析代码
+# 两种替换位置如何比较？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README.md)
 
 <!-- directory-readme: v1 -->
 
-本批次的执行与分析代码。
+先从准备程序和小规模检查中找出术语行的最后一个词元、完整提示的最后一个词元。再读单次执行程序，查看怎样保存和替换状态。批量程序负责把比较扩展到 20 个词。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+### 准备输入与检查位置
 
-## 本目录文件
+[prepare.py](prepare.py) · [smoke.py](smoke.py)
 
-- [prepare.py](prepare.py) — 构造并冻结运行输入与计划；不要覆盖历史批次。
+### 单次和批量运行
 
-- [run.py](run.py) — 执行所属批次的模型实验。
-
-- [run_series.py](run_series.py) — Python 工具；具体职责需结合代码确认。
-
-- [smoke.py](smoke.py) — Python 工具；具体职责需结合代码确认。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-先按文件用途区分输入准备、模型运行、离线分析与报告制作。直接执行旧脚本可能加载模型或写入原批次；需要复跑时使用新的运行目录。
-
-[返回上一级说明](../README.md)
+[run.py](run.py) · [run_series.py](run_series.py)

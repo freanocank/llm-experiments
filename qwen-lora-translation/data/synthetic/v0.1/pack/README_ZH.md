@@ -1,15 +1,17 @@
-# pack
+# 同一批例句如何用于训练和评测？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-分版本保存的合成预实验数据。comparison.template.jsonl 中为 null 占位，尚无模型结果。
+同一组 370 条自编例句按不同用途导出。对比表里的空值留给未来填写，没有运行模型。
 
-- [annotations.jsonl](annotations.jsonl)
-- [comparison.template.jsonl](comparison.template.jsonl)
-- [manifest.json](manifest.json)
-- [canonical/](canonical/README_ZH.md)
-- [eval_gold/](eval_gold/README_ZH.md)
-- [eval_inputs/](eval_inputs/README_ZH.md)
-- [mlx/](mlx/README_ZH.md)
+- [样本注释](annotations.jsonl)
+- [双语记录](canonical/README_ZH.md)
+- [空白对比表](comparison.template.jsonl)
+- [参考译文](eval_gold/README_ZH.md)
+- [评测输入](eval_inputs/README_ZH.md)
+- [文件清单](manifest.json)
+- [MLX 消息](mlx/README_ZH.md)
+
+[返回上一级](../README_ZH.md)

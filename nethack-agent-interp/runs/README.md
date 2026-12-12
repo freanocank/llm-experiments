@@ -1,37 +1,42 @@
-# Run records
+# Twelve NetHack studies
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-**[Studies 10–12 · Evidence overview](../reports/2026-12-12_studies_10_12.md)**　[Fixed shifts](2026-12-12_nle_causal_10/README.md) · [Two-step arrival](2026-12-12_nle_arrival_11/README.md) · [Paired readout](2026-12-12_nle_readout_12/README.md) · [Coordinate bindings](2026-12-12_nle_readout_12/outputs/coord_check.md)　48 new starts and 384 two-step trials. Paired readout improved first moves offline. The fixed residual shift did not restore arrival.
+Open a study for its protocol and data. The numbers below belong to the engine studies. Earlier pilots have their own numbering.
 
-**[Study 09 · Goal-sensitive scores and incorrect actions](2026-12-12_nle_confirm_09/README.md)**　[New starts](2026-12-12_nle_confirm_09/outputs/results.md) · [Within-room label reversal](2026-12-12_nle_confirm_09/outputs/swap.md)　In 24 new rooms the 4B model switched on 47/48 equivalent legend edits and 5/48 target changes. Both planned tests passed. In the additional label reversal, only 2/96 actions were correct.
+## 01–04 · Targets and routes
 
-**[Study 08 · Changing the target or a direction word](2026-12-12_nle_decisions_08/README.md)**　[Evidence tables](2026-12-12_nle_decisions_08/outputs/observations.md) · [Primary tests](2026-12-12_nle_decisions_08/outputs/primary.md) · [Matched inputs](2026-12-12_nle_decisions_08/outputs/matched.md)　Across 96 new starts, neither planned loss test met its threshold. In the exploratory A/B task the 4B model switched for 5/48 target edits and 46/48 irrelevant direction edits.
+| Question | Observation | Evidence |
+|---|---|---|
+| [01 · Do better first moves translate into arrivals?](2026-12-12_nle_causal_01/README.md) | 17 first moves were corrected. The one extra arrival depended on how ties were broken. | [Draft](2026-12-12_nle_causal_01/outputs/paper.pdf) |
+| [02 · What if the goal can be in any direction?](2026-12-12_nle_factorial_02/README.md) | With four targets per start, external correction raised two-step arrivals from 78/192 to 116/192. | [Draft](2026-12-12_nle_factorial_02/outputs/paper.pdf) · [Cases](2026-12-12_nle_factorial_02/outputs/review.html) |
+| [03 · Will the agent take a detour?](2026-12-12_nle_detour_03/README.md) | Detours improved from 44/128 to 91/128. Straight routes fell from 16/64 to 0/64. | [Draft](2026-12-12_nle_detour_03/outputs/paper.pdf) · [Cases](2026-12-12_nle_detour_03/outputs/review.html) |
+| [04 · Does moving the map matter?](2026-12-12_nle_transfer_04/README.md) | The same intervention scored 91/128 on old cases, 64/128 on centered new maps and 54/128 after translation. | [Draft](2026-12-12_nle_transfer_04/outputs/paper.pdf) · [Cases](2026-12-12_nle_transfer_04/outputs/review.html) |
 
-**[Study 07 · When does a coordinate convention change the first move?](2026-12-12_nle_context_07/README.md)**　[Paper](2026-12-12_nle_context_07/outputs/paper.pdf) · [Decision viewer](2026-12-12_nle_context_07/outputs/review.html) · [Related work](2026-12-12_nle_context_07/outputs/related.md)　48 new starts. Neither intermediate field count exceeded both endpoints. Equivalent wording shifted 35/36 vertical-goal choices. With reversed clause order, a single-word edit changed 6/30 choices in follow-up, all losing feasibility, four involving ties.
+## 05–08 · History, budget and prompts
 
-**[Study 06 · Same junction, different time budget](2026-12-12_nle_budget_06/README.md)**　[Revised paper](2026-12-12_nle_budget_06/outputs/paper.pdf) · [Interactive decisions](2026-12-12_nle_budget_06/outputs/review.html) · [Study 05 reanalysis](2026-12-12_nle_budget_06/outputs/paired05.md)　A digit change never switched the 4B model between returning and exploring in 96 starts. An irrelevant axis convention shifted 16/16 vertical-goal choices west in each of two subsets. Includes a 7B replication and fixed-policy continuations.
+| Question | Observation | Evidence |
+|---|---|---|
+| [05 · Can it recover from a loop?](2026-12-12_nle_recovery_05/README.md) | A hint led to an unseen tile in all 26 eligible states. Eight-step arrivals rose from 4/32 to 5/32. | [Draft](2026-12-12_nle_recovery_05/outputs/paper.pdf) · [Moves](2026-12-12_nle_recovery_05/outputs/cases.md) |
+| [06 · Does the remaining budget matter?](2026-12-12_nle_budget_06/README.md) | The 4B model never switched between backtracking and exploration in 96 budget comparisons. | [Draft](2026-12-12_nle_budget_06/outputs/paper.pdf) · [Cases](2026-12-12_nle_budget_06/outputs/review.html) |
+| [07 · Does sentence order matter?](2026-12-12_nle_context_07/README.md) | Equivalent text changed 35/36 decisions on the north–south axis. Lost routes were counted separately. | [Draft](2026-12-12_nle_context_07/outputs/paper.pdf) · [Cases](2026-12-12_nle_context_07/outputs/review.html) |
+| [08 · What changes a move?](2026-12-12_nle_decisions_08/README.md) | Both planned tests failed. A separate two-target task motivated Study 09. | [Tests](2026-12-12_nle_decisions_08/outputs/observations.md) |
 
-**[Study 05 · Can an agent recover from a revisit?](2026-12-12_nle_recovery_05/README.md)**　[Working paper](2026-12-12_nle_recovery_05/outputs/paper.pdf) · [32 paired starts](2026-12-12_nle_recovery_05/outputs/cases.md) · [Protocol](2026-12-12_nle_recovery_05/inputs/plan.md)　Directional cues led to 26/26 available new cells. Arrivals rose from 4/32 to 5/32 with one cue and 6/32 with repeated cues. Layer-24 swaps rescued 10 choices without additional arrivals.
+## 09–12 · Scores, choices and arrival
 
-**[Study 04 · Can an Agent detour on a new map?](2026-12-12_nle_transfer_04/README.md)**　[15 questions](2026-12-12_nle_transfer_04/outputs/guide.md) · [Working paper](2026-12-12_nle_transfer_04/outputs/paper.pdf) · [Cases and trajectories](2026-12-12_nle_transfer_04/outputs/review.html)　The controller reproduced 91/128 on earlier detours and scored 64/128 on new centered maps, 54/128 after translation. Includes order, loop, search, natural-room and reward controls.
+| Question | Observation | Evidence |
+|---|---|---|
+| [09 · Does it repeat in fresh rooms?](2026-12-12_nle_confirm_09/README.md) | Equivalent edits changed 47/48 moves and target changes affected 5/48. Swapping labels tested letter bias. | [Results](2026-12-12_nle_confirm_09/outputs/results.md) · [Swaps](2026-12-12_nle_confirm_09/outputs/swap.md) |
+| [10 · Can a fixed shift help?](2026-12-12_nle_causal_10/README.md) | The cue lost some of its score advantage. The test for better target choices failed. | [Results](2026-12-12_nle_causal_10/outputs/results.md) · [Free generation](2026-12-12_nle_causal_10/outputs/free.md) |
+| [11 · Does the agent arrive?](2026-12-12_nle_arrival_11/README.md) | On Study 10 maps, the layer 24 shift and its permutation each reached 0/48 targets. | [Arrivals](2026-12-12_nle_arrival_11/outputs/outcomes.md) |
+| [12 · What transfers to right-angle layouts?](2026-12-12_nle_readout_12/README.md) | Raw choices scored 106/384. Offline subtraction scored 194/384. Another 144 trials ran in the engine. | [Offline](2026-12-12_nle_readout_12/outputs/readout.md) · [Tables](2026-12-12_nle_readout_12/outputs/coord_check.md) |
 
-**[Study 03 · Same target, different first step](2026-12-12_nle_detour_03/README.md)**　[Working paper](2026-12-12_nle_detour_03/outputs/paper.pdf) · [Paired maps and trajectories](2026-12-12_nle_detour_03/outputs/review.html)　Supervised steering improved 4B detour choices from 44 to 91 of 128, failed all straight controls, and yielded no descents on eight two-floor tasks. Three models, causal controls and matched states.
+## Earlier pilots and failed checks
 
-**[Study 02 · Why choose south when the target is north?](2026-12-12_nle_factorial_02/README.md)**　[Case viewer](2026-12-12_nle_factorial_02/outputs/review.html) · [Working paper](2026-12-12_nle_factorial_02/outputs/paper.pdf)　48 starts, four goals per start. Logit centering improved two-key arrivals from 78/192 to 116/192. A separate dual-marker check contrasts decodability and action selection.
+[Mirrors](2026-12-12_qwen35_4b_mirror_01/README.md) → [Valid and conflicting cues](2026-12-12_qwen35_4b_cues_01/README.md) → [Trap case](2026-12-12_agent_trap/README.md) → [Activation replacement](2026-12-12_qwen35_4b_patch_01/README.md) → [Wall feedback](2026-12-12_qwen35_4b_feedback_01/README.md)
 
-**[Seeded NLE study](2026-12-12_nle_causal_01/README.md)** · [Working paper](2026-12-12_nle_causal_01/outputs/paper.pdf)　A residual swap corrected 17 of 64 first actions. The only additional five-key arrival depended on a tie. A separate target-relocation study used 64 new starts.
+The earlier trap test has [0.5B scores](2026-12-12_qwen25_0p5b_trap/README.md) and a [failed 1.5B numerical check](2026-12-12_qwen25_1p5b_trap/README.md). These records cannot support a model ranking.
 
-Each directory preserves a distinct batch. Use a new dated ID for a rerun and preserve failed attempts.
-
-- [Agent](2026-12-12_agent_trap/README.md) · Eight action proposals.
-- [Qwen2.5-0.5B](2026-12-12_qwen25_0p5b_trap/README.md) · 128 scored variants.
-- [Qwen2.5-1.5B](2026-12-12_qwen25_1p5b_trap/README.md) · Failed numerical check.
-
-- **[First pilot](../runs/2026-12-12_qwen35_4b_mirror_01/README.md)**　8 valid calls, 5 correct choices, 1/4 complete pairs. The handoff tests were skipped.
-
-- [02–03 · Cues and conflicts](../runs/2026-12-12_qwen35_4b_cues_01/README.md)
-- [05 · Activation patching](../runs/2026-12-12_qwen35_4b_patch_01/README.md)
-- [06 · Tool feedback](../runs/2026-12-12_qwen35_4b_feedback_01/README.md)
+[Six questions and their evidence](../reports/README.md) · [Project guide](../README.md)

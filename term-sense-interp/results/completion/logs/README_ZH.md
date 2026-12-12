@@ -1,59 +1,23 @@
-# logs — 所属实验的子批次或辅助材料；具体内容见本目录文件说明
+# 追查某项补测的运行过程
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-所属实验的子批次或辅助材料；具体内容见本目录文件说明。
+用[验收报告](../FINAL_REPORT.md)中的任务名找同名日志。14bi 的 smoke 试跑只检查了两个输入。要查缺失的 1,353 条回答如何补齐，读 missing1353。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+### 14B Instruct 试跑与正式补测
 
-## 本目录文件
+[14bi-missing1353-v1.log](14bi-missing1353-v1.log) · [14bi-smoke-v1.log](14bi-smoke-v1.log)
 
-- [14bi-missing1353-v1.log](14bi-missing1353-v1.log) — 程序终端输出，包含进度或报错证据。
+### 各模型的读数和内部替换
 
-- [14bi-smoke-v1.log](14bi-smoke-v1.log) — 程序终端输出，包含进度或报错证据。
+[completion-05bi-fields-v1.log](completion-05bi-fields-v1.log) · [completion-14b-lens-v1.log](completion-14b-lens-v1.log) · [completion-14bi-fields-v1.log](completion-14bi-fields-v1.log) · [completion-15b-patch-v2.log](completion-15b-patch-v2.log) · [completion-15bi-fields-v1.log](completion-15bi-fields-v1.log) · [completion-7b-lens-v1.log](completion-7b-lens-v1.log) · [completion-7b-patch-v2.log](completion-7b-patch-v2.log) · [completion-7bi-fields-v1.log](completion-7bi-fields-v1.log)
 
-- [completion-05bi-fields-v1.log](completion-05bi-fields-v1.log) — 程序终端输出，包含进度或报错证据。
+### 候选计分
 
-- [completion-14b-lens-v1.log](completion-14b-lens-v1.log) — 程序终端输出，包含进度或报错证据。
+[score-05b-v1.log](score-05b-v1.log) · [score-14b-v1.log](score-14b-v1.log) · [score-15b-v1.log](score-15b-v1.log) · [score-7b-v1.log](score-7b-v1.log) · [score-smoke-candidate.log](score-smoke-candidate.log) · [score-smoke-reference.log](score-smoke-reference.log)
 
-- [completion-14bi-fields-v1.log](completion-14bi-fields-v1.log) — 程序终端输出，包含进度或报错证据。
+### 调度与验收
 
-- [completion-15b-patch-v2.log](completion-15b-patch-v2.log) — 程序终端输出，包含进度或报错证据。
-
-- [completion-15bi-fields-v1.log](completion-15bi-fields-v1.log) — 程序终端输出，包含进度或报错证据。
-
-- [completion-7b-lens-v1.log](completion-7b-lens-v1.log) — 程序终端输出，包含进度或报错证据。
-
-- [completion-7b-patch-v2.log](completion-7b-patch-v2.log) — 程序终端输出，包含进度或报错证据。
-
-- [completion-7bi-fields-v1.log](completion-7bi-fields-v1.log) — 程序终端输出，包含进度或报错证据。
-
-- [finalize.log](finalize.log) — 程序终端输出，包含进度或报错证据。
-
-- [report.log](report.log) — 程序终端输出，包含进度或报错证据。
-
-- [score-05b-v1.log](score-05b-v1.log) — 程序终端输出，包含进度或报错证据。
-
-- [score-14b-v1.log](score-14b-v1.log) — 程序终端输出，包含进度或报错证据。
-
-- [score-15b-v1.log](score-15b-v1.log) — 程序终端输出，包含进度或报错证据。
-
-- [score-7b-v1.log](score-7b-v1.log) — 程序终端输出，包含进度或报错证据。
-
-- [score-smoke-candidate.log](score-smoke-candidate.log) — 程序终端输出，包含进度或报错证据。
-
-- [score-smoke-reference.log](score-smoke-reference.log) — 程序终端输出，包含进度或报错证据。
-
-- [supervisor.log](supervisor.log) — 程序终端输出，包含进度或报错证据。
-
-- [tests.log](tests.log) — 程序终端输出，包含进度或报错证据。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-这些文件保留所属运行的数据或过程。文件名、模型、条件和批次需要一起核对；原始输入输出保持不变，新的运行另建目录。
-
-[返回上一级说明](../README_ZH.md)
+[finalize.log](finalize.log) · [report.log](report.log) · [supervisor.log](supervisor.log) · [tests.log](tests.log)

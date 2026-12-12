@@ -1,7 +1,19 @@
-# 2026-09-22_sft_lr5e6_01
+# Checkpoints · Supervised run with rank 8 and learning rate 5 × 10⁻⁶
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Matched one-epoch parameter trial. Each step-0250/0500/0750/1000/1006 directory retains adapter weights, adapter_config.json and matching Adam optimizer tensors. The predeclared translation endpoint is step-1006. selection.json is written only after reload and all 200 validation generations pass. Original B and GRPO initialization are unchanged.
+Rank controls the size of the LoRA matrices. The learning rate sets the scale of updates. One pass used the same 1,006 pairs and selected step 1,006. Compare settings on the same validation examples.
+
+The public directories list checkpoints and configurations. Weights remain local. A configuration alone cannot load this model.
+
+- [Check training and run status](../../runs/2026-09-22_sft_lr5e6_01/README.md)
+- [Checkpoint selection](selection.json)
+- [step-0250](step-0250/)
+- [step-0500](step-0500/)
+- [step-0750](step-0750/)
+- [step-1000](step-1000/)
+- [step-1006](step-1006/)
+
+[Back to the parent guide](../README.md)

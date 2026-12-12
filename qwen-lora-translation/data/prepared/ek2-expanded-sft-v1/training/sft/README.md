@@ -1,10 +1,10 @@
-# Expanded real SFT corpus
+# Training and validation inputs
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-6463 original project pairs: 1006 retained + 5457 screened reserve. QE is not human certification. Frozen content hashes are in the root manifest.
+The local `train.jsonl` supplies training pairs and `valid.jsonl` compares checkpoints. These files reformat existing pairs and add no new examples.
 
-- `train.jsonl` (local corpus metadata or text)
-- `valid.jsonl` (local corpus metadata or text)
+
+[Back to the parent guide](../README.md)

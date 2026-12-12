@@ -1,41 +1,17 @@
-# documentation_20260917 — 教学演示的真实输出及文档迁移检查
+# 读分数时，模型正在看哪一个位置？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-教学演示的真实输出及文档迁移检查。
+把 [ace 的完整提示](ace_full_prompt.txt)和[实际打印的词元](hidden_state_demo.stdout.txt)放在一起看。0.5B 模型把输入拆成 178 个词元，从 0 开始编号。单列的 ace 在第 171 号位置，最后一个冒号在第 177 号位置。要看模型接下来准备写什么，读冒号位置的输出分数。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+模型有 24 层，每层都为每个位置算出 896 个数。演示挑几层，各打印前 6 个数。下一个词元得分最高的是「射」。只看到这一个词元，还不知道模型会把整个词译成什么。这个演示使用的模型也比正式比较中的 7B 和 14B 小。
 
-## 本目录文件
+### 原始提示、内部状态和候选分数
 
-- [ace_full_prompt.txt](ace_full_prompt.txt) — 文本说明、模板或运行材料。
+[ace_full_prompt.txt](ace_full_prompt.txt) · [hidden_state_demo.json](hidden_state_demo.json) · [hidden_state_demo.stderr.txt](hidden_state_demo.stderr.txt) · [hidden_state_demo.stdout.txt](hidden_state_demo.stdout.txt) · [token_scores_20260918.json](token_scores_20260918.json)
 
-- `before_documents.zip` — 已打包的归档附件；本地保留。
+### 导读如何整理和核对
 
-- [build_guide.py](build_guide.py) — 脚本；作者说明：生成当前唯一实验导读；以真实输入、教学观测与冻结研究结果为来源。。
-
-- [final_validation.json](final_validation.json) — 已保存的检查项与结果；不是新的验证执行。字段包括：`verified_at`, `moved_files`, `entry_snapshots`, `original_document_archive_verified`, `protected_existing_files_unchanged`, `learning_programs`。
-
-- [hidden_state_demo.json](hidden_state_demo.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`kind`, `captured_at`, `term`, `condition`, `prompt`, `prompt_token_count`。
-
-- [hidden_state_demo.stderr.txt](hidden_state_demo.stderr.txt) — 已保存的错误／诊断输出。
-
-- [hidden_state_demo.stdout.txt](hidden_state_demo.stdout.txt) — 已保存的标准输出。
-
-- [migration.json](migration.json) — 搬迁前后路径、文件数量与字节一致性记录。字段包括：`executed_at`, `records`, `link_updated_files`, `protected_file_count`, `protected_files_unchanged`, `original_bytes_archive`。
-
-- [organize.py](organize.py) — 脚本；作者说明：本次文档重组的执行记录。不是日常运行入口；禁止重复执行。。
-
-- [protected_before.json](protected_before.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`scripts/demo_layers.py`, `scripts/terms_clean.py`, `scripts/terms.py`, `scripts/archive_04_patch_v1.py`, `scripts/22_freegen_summary.py`, `scripts/_run_guard.py`。
-
-- [token_scores_20260918.json](token_scores_20260918.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。字段包括：`kind`, `captured_at`, `source_record`, `source_record_sha256`, `term`, `condition`。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README_ZH.md)
+[build_guide.py](build_guide.py) · [final_validation.json](final_validation.json) · [migration.json](migration.json) · [organize.py](organize.py) · [protected_before.json](protected_before.json)

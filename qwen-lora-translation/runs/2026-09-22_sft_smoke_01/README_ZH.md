@@ -1,14 +1,17 @@
+# 十步训练完成，归档为什么失败？
+
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-# 2026-09-22_sft_smoke_01
+参数更新和技术检查通过，随后归档出错。因此选点文件里能看到通过记录，整个批次仍在运行清单里标为失败。
 
-导航更新时状态：failed。真实更新和重载通过；归档路径故障保留。
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [本次输出](outputs/)
+- [结果与检查项](outputs/result.json)
+- [原始运行日志](logs/)
+- [中断或报错位置](logs/failure.txt)
+- [保存了哪一步的参数](../../adapters/2026-09-22_sft_smoke_01/README_ZH.md)
 
-- [run-manifest.json](run-manifest.json)：实际状态、命令与文件哈希。
-- inputs/：冻结的配置、ID、代码、依赖／源码快照；涉及正文的输入仅本地保留。
-- outputs/：验证分数、重载核查或生成译文，语料正文仅本地保留。
-- logs/：原始事件、进度、耗时、资源和失败记录。
-
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

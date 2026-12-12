@@ -1,10 +1,15 @@
-# 2026-09-22_grpo_smoke_c_03
+# 参数记录 · C 组用 COMET 做了 50 组短测试
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-GRPO尝试的保存位置；是否完成以对应run-manifest为准。目录存在不代表已有可用模型。
+沿用监督微调的参数，不给候选之间的差异加分。每组针对同一条原文生成四个候选译文，再用各自的分数决定更新方向。第 50 组保存了参数。这次只验证训练流程，不能用它评价翻译质量。
 
-- [selection.json](selection.json)
+公开目录列出保存点及配置。权重文件仅存本地，单靠配置无法加载这次训练的模型。
+
+- [查看训练过程和运行状态](../../runs/2026-09-22_grpo_smoke_c_03/README_ZH.md)
+- [保存与选用记录](selection.json)
 - [step-0050](step-0050/)
+
+[返回上一级](../README_ZH.md)

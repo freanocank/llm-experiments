@@ -1,23 +1,9 @@
-# tests — 程序检查；部分实验测试会加载模型
+# 测试能查出哪些问题？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-程序检查；部分实验测试会加载模型。
+[聊天输入定位测试](test_chat_position.py)检查加上聊天模板后能否找到原来的术语。找不到或出现多处匹配时，程序应该报错。缺少本地 0.5B 分词器时，相关用例会跳过。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
-
-## 本目录文件
-
-- [test_chat_position.py](test_chat_position.py) — 聊天模板术语词元位置的回归检查，异常时拒绝继续。
-
-- [test_repair.py](test_repair.py) — 检查文本判定、词元边界、运行保护及历史修复的回归测试。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README_ZH.md)
+[修复回归测试](test_repair.py)覆盖评分、词元处理、运行记录和统计分析。程序能查出计数错误，判断同义词是否合乎原句还要[单独审读译文](../results/replication_20260918/review/判读说明.md)。

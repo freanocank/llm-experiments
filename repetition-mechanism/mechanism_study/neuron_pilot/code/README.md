@@ -1,31 +1,21 @@
-# code — Execution and analysis code for this batch
+# How were the units selected?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Execution and analysis code for this batch.
+Trace selection and suppression, then check how random controls were scaled. The precision audit measures the change actually achieved.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+**Find selection, suppression and execution**
 
-## Files in this directory
+[components.py](components.py) · [run.py](run.py)
 
-- [analyze.py](analyze.py) — Recompute metrics and checks for its owning batch.
+**Inspect control tests and numerical precision**
 
-- [audit_energy_precision.py](audit_energy_precision.py) — Audit numerical precision of magnitude-matching controls.
+[test_controls.py](test_controls.py) · [audit_energy_precision.py](audit_energy_precision.py)
 
-- [build_report.py](build_report.py) — Build the batch report from saved analysis results.
+**Trace summary calculations and report generation**
 
-- [components.py](components.py) — FFN candidate-discovery and intervention-control components.
+[analyze.py](analyze.py) · [build_report.py](build_report.py)
 
-- [run.py](run.py) — Execute the model experiment for its owning batch.
-
-- [test_controls.py](test_controls.py) — Script; purpose quoted from its module description above..
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Distinguish input preparation, model execution, offline analysis and report building by file role. Running historical scripts may load models or write into an old batch; use a new run directory for reruns.
-
-[Return to the parent guide](../README.md)
+[Back to the parent guide](../README.md)

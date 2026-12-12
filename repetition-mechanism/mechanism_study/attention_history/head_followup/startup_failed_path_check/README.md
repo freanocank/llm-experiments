@@ -1,29 +1,17 @@
-# startup_failed_path_check — Preserved startup attempt that failed path checks
+# Why did the first launch stop?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Preserved startup attempt that failed path checks.
+A check compared a resolved symbolic link with the configured path and stopped before loading the model. The [later run](../runs/README.md) contains the actual trials.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+**Read the explanation and log**
 
-## Subdirectories
+[NOTE.md](NOTE.md) · [run.log](run.log)
 
-- [frozen/](frozen) — Frozen inputs, plans or execution code.
+**Inspect the preserved files and launch status**
 
-- [runs/](runs/README.md) — Raw runs organized by model or batch.
+[frozen/](frozen/) · [runs/](runs/README.md)
 
-## Files in this directory
-
-- [NOTE.md](NOTE.md) — Explanatory, analytical or historical document; consult its directory and text.
-
-- [run.log](run.log) — Terminal output containing progress or failure evidence.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[Back to the parent guide](../README.md)

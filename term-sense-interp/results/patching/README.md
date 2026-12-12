@@ -1,79 +1,25 @@
-# patching — Activation-patching results and shards
+# What changed after an internal state was replaced?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Activation-patching results and shards.
+Start with the two completion runs. At each layer, compare the same term with the same input. Subtract the original candidate gap (base_margin) from the gap after replacement (margin) to get shift. A positive shift favors the gaming candidate relative to the everyday one. Another word may still win.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+The [paired comparison](../completion/interpretability/README.md) explains why matching the size of a change matters. Each row below links the complete file and a term index for its parts. Counting both would duplicate observations.
 
-## Subdirectories
+| Run | Unique terms | Rows | Find a term | Execution record |
+|---|---:|---:|---|---|
+| [completion-15b-patch-v2](completion-15b-patch-v2.jsonl) | 220 | 8,800 | [Index](batches_completion-15b-patch-v2/README.md) | [Record](completion-15b-patch-v2.run.json) |
+| [completion-7b-patch-v2](completion-7b-patch-v2.jsonl) | 220 | 8,800 | [Index](batches_completion-7b-patch-v2/README.md) | [Record](completion-7b-patch-v2.run.json) |
+| [dsh001_smoke_patch](dsh001_smoke_patch.jsonl) | 2 | 30 | [Index](batches_dsh001_smoke_patch/README.md) | [Record](dsh001_smoke_patch.run.json) |
+| [exp166-7b](exp166-7b.jsonl) | 216 | 6,912 | [Index](batches_exp166-7b/README.md) | — |
+| [exp166](exp166.jsonl) | 216 | 6,912 | [Index](batches_exp166/README.md) | — |
+| [exp219-7b](exp219-7b.jsonl) | 221 | 7,072 | [Index](batches_exp219-7b/README.md) | — |
+| [exp219](exp219.jsonl) | 221 | 7,072 | [Index](batches_exp219/README.md) | — |
+| [exp224-7b](exp224-7b.jsonl) | 220 | 7,040 | [Index](batches_exp224-7b/README.md) | — |
+| [exp224](exp224.jsonl) | 220 | 7,040 | [Index](batches_exp224/README.md) | — |
+| [qwen2.5-1.5b](qwen2.5-1.5b.jsonl) | 46 | 1,472 | [Index](batches_qwen2.5-1.5b/README.md) | — |
+| [qwen2.5-7b](qwen2.5-7b.jsonl) | 46 | 1,472 | [Index](batches_qwen2.5-7b/README.md) | — |
 
-- [batches_completion-15b-patch-v2/](batches_completion-15b-patch-v2/README.md) — Original shards for this run; file indices support resumption and provenance.
-
-- [batches_completion-7b-patch-v2/](batches_completion-7b-patch-v2/README.md) — Original shards for this run; file indices support resumption and provenance.
-
-- [batches_dsh001_smoke_patch/](batches_dsh001_smoke_patch/README.md) — Original shards for this run; file indices support resumption and provenance.
-
-- [batches_exp166/](batches_exp166/README.md) — Original shards for this run; file indices support resumption and provenance.
-
-- [batches_exp166-7b/](batches_exp166-7b/README.md) — Original shards for this run; file indices support resumption and provenance.
-
-- [batches_exp219/](batches_exp219/README.md) — Original shards for this run; file indices support resumption and provenance.
-
-- [batches_exp219-7b/](batches_exp219-7b/README.md) — Original shards for this run; file indices support resumption and provenance.
-
-- [batches_exp224/](batches_exp224/README.md) — Original shards for this run; file indices support resumption and provenance.
-
-- [batches_exp224-7b/](batches_exp224-7b/README.md) — Original shards for this run; file indices support resumption and provenance.
-
-- [batches_qwen2.5-1.5b/](batches_qwen2.5-1.5b/README.md) — Original shards for this run; file indices support resumption and provenance.
-
-- [batches_qwen2.5-7b/](batches_qwen2.5-7b/README.md) — Original shards for this run; file indices support resumption and provenance.
-
-## Files in this directory
-
-- [completion-15b-patch-v2.jsonl](completion-15b-patch-v2.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `layer`, `mode`, `design_version`, `source_pos`, `donor_pos`.
-
-- `completion-15b-patch-v2.lock` — Runtime lock, not an experiment result.
-
-- [completion-15b-patch-v2.run.json](completion-15b-patch-v2.run.json) — Structured configuration/support record; field meanings are not guessed from the name.
-
-- [completion-7b-patch-v2.jsonl](completion-7b-patch-v2.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `layer`, `mode`, `design_version`, `source_pos`, `donor_pos`.
-
-- `completion-7b-patch-v2.lock` — Runtime lock, not an experiment result.
-
-- [completion-7b-patch-v2.run.json](completion-7b-patch-v2.run.json) — Structured configuration/support record; field meanings are not guessed from the name.
-
-- [dsh001_smoke_patch.jsonl](dsh001_smoke_patch.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `layer`, `mode`, `design_version`, `source_pos`, `donor_pos`.
-
-- `dsh001_smoke_patch.lock` — Runtime lock, not an experiment result.
-
-- [dsh001_smoke_patch.run.json](dsh001_smoke_patch.run.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `signature`, `identity`, `status`, `started_or_resumed_utc`, `completed_units`, `expected_units`.
-
-- [exp166-7b.jsonl](exp166-7b.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [exp166.jsonl](exp166.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [exp219-7b.jsonl](exp219-7b.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [exp219.jsonl](exp219.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [exp224-7b.jsonl](exp224-7b.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [exp224.jsonl](exp224.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [qwen2.5-1.5b.jsonl](qwen2.5-1.5b.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [qwen2.5-7b.jsonl](qwen2.5-7b.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [summary.json](summary.json) — Summary derived from existing records. Fields include: `exp224`, `exp224-7b`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-These files retain data or process records from their own runs. Check filenames together with model, condition and batch identity. Preserve raw inputs/outputs and create a separate directory for a new run.
-
-[Return to the parent guide](../README.md)
+Some older names no longer match the number of terms. For exp166 the files contain 216, and for exp224 they contain 220. See the [old summary](summary.json) and [excluded measurements](../void/VOID.md).

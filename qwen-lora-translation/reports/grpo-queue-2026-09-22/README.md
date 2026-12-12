@@ -1,13 +1,15 @@
-# GRPO execution queue
+# Why did the first GRPO queue stop?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Two GPU jobs at most. All technical gates precede formal C/D/F runs. Failures stop the queue. Final test is excluded.
+22 September 2026. The [last event](events.jsonl) shows that run `2026-09-22_grpo_c_02` exited with code 1. The phrase `manifest running` in the [result](result.json) describes a stale manifest at failure. The run ended.
 
-- [plan.json](plan.json) — Frozen source hashes and scope.
-- [state.json](state.json) — Live job state.
-- [events.jsonl](events.jsonl) — Launch and completion events.
+The [plan](plan.json) allowed two concurrent GPU tasks, with short checks before formal C, D and F training. This folder preserves the failed attempt. The Chinese notes explain [numerical consistency](../../docs/11-GRPO执行与数值记录.md) and [scoring limits](../../docs/12-COMET长度限制与停止记录.md). See [MetricX training](../metricx-queue-20260922/README.md) for the later completed runs.
 
-[Parent](../README.md)
+## Supporting files
+
+[failure.txt](failure.txt) · [power-control.json](power-control.json) · [state.json](state.json)
+
+[Back to reports](../README.md)

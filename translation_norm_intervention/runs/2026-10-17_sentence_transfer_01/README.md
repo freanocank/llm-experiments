@@ -1,23 +1,23 @@
-# 1.5B sentence translation
+# What changed in full sentences?
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-Completed 276 condition records; 3,044 independent numerical/design checks passed. The same 60 exposed synthetic sentences are reused, not a fresh holdout. No independent human blind review or consistent quality-gain claim.
+<!-- directory-readme: v1 -->
 
-[Joint interpretation](../../extension_reports/2026-10-17/README.md)
+14 of 24 sentences changed at layer 7 × 0.5 and 11 at layer 3 × 2. Rephrasing a description of palm leaves and changing a date into an apple each counted once. Only the latter example replaced the fruit.
 
-| Direct child | Contents |
-|---|---|
-| [frozen/](frozen/protocol.json) | Pre-inference protocol, code, cases, model identity and positions |
-| [results.jsonl](results.jsonl) | Raw outputs, scores and hook records |
-| [status.json](status.json) | Actual completion counts and time |
-| [runtime.json](runtime.json) | Runtime, decoding and FP32-computation receipt |
-| [taskability.json](taskability.json) | Exploratory task-form gate; no correctness filtering |
-| [technical-checks.json / .jsonl](technical-checks.json) | In-run numerical gates and cache checks |
-| [independent-audit.json](independent-audit.json) | Independent design, tokenizer, first-logit and restoration checks |
-| [analysis_v1/](analysis_v1/README.md) | Sealed descriptive tables, complete output-review export and PNG/SVG plots |
-| [arrays/](arrays/README.md) | Local logits/restoration vectors, excluded from Git |
-| [technical-arrays/](technical-arrays/README.md) | Local cached/full-recomputation arrays |
-| [run.log](run.log) | Complete execution log |
-| [audit.log](audit.log) | Independent audit log |
-| [run-manifest.json](run-manifest.json) | Frozen-input and final-output sizes/SHA-256 |
+We relocated the source word after removing brackets and allowed up to 96 output tokens. The 276 records cover 60 baselines, 120 target interventions and 96 position controls. There were 3,044 checks.
+
+The study reused 60 sentences without independent blind ratings. [Compare the follow-ups](../../extension_reports/2026-10-17/README.md).
+
+| Purpose | Files |
+| --- | --- |
+| Translations and figures | [analysis_v1](analysis_v1/README.md) |
+| Original methods and inputs | [frozen/protocol.json](frozen/protocol.json) |
+| Individual answers, scores and intervention sites | [results.jsonl](results.jsonl) |
+| Answer format checks on 36 sentences | [taskability.json](taskability.json) |
+| Counts and runtime environment | [status.json](status.json) · [runtime.json](runtime.json) |
+| Numerical and cache checks, summary and details | [technical-checks.json](technical-checks.json) · [technical-checks.jsonl](technical-checks.jsonl) |
+| Independent programmatic checks of design and arithmetic | [independent-audit.json](independent-audit.json) |
+| Two sets of arrays held locally | [arrays](arrays/README.md) · [technical-arrays](technical-arrays/README.md) |
+| Execution log, audit log and file hashes | [run.log](run.log) · [audit.log](audit.log) · [run-manifest.json](run-manifest.json) |

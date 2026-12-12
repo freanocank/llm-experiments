@@ -1,31 +1,17 @@
-# runs — Raw runs organized by model or batch
+# Follow the same 20 terms across five settings
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Raw runs organized by model or batch.
+For each setting, 20 terms × (one everyday sentence + three game sentences with two example sets each) = 140 observations. Only craft, kite and support were selected for the 48 replacements. Across all five settings that gives 700 observations and 240 replacements.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+Compare the two Instruct runs to isolate input format. Compare Qwen7B Base and Instruct on plain text to keep format fixed. The [report](../FINAL_REPORT.md) compares changes within each model. Raw scores are on different scales.
 
-## Subdirectories
+### Plain text
 
-- [qwen14b_base_plain/](qwen14b_base_plain/README.md) — Sub-batch or supporting material for the owning experiment; see its local file descriptions.
+[qwen14b_base_plain](qwen14b_base_plain/README.md) · [qwen7b_base_plain](qwen7b_base_plain/README.md) · [qwen7b_instruct_plain](qwen7b_instruct_plain/README.md) · [yi9b_base_plain](yi9b_base_plain/README.md)
 
-- [qwen7b_base_plain/](qwen7b_base_plain/README.md) — Sub-batch or supporting material for the owning experiment; see its local file descriptions.
+### Chat template
 
-- [qwen7b_instruct_chat/](qwen7b_instruct_chat/README.md) — Sub-batch or supporting material for the owning experiment; see its local file descriptions.
-
-- [qwen7b_instruct_plain/](qwen7b_instruct_plain/README.md) — Sub-batch or supporting material for the owning experiment; see its local file descriptions.
-
-- [yi9b_base_plain/](yi9b_base_plain/README.md) — Sub-batch or supporting material for the owning experiment; see its local file descriptions.
-
-## Files in this directory
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-These files retain data or process records from their own runs. Check filenames together with model, condition and batch identity. Preserve raw inputs/outputs and create a separate directory for a new run.
-
-[Return to the parent guide](../README.md)
+[qwen7b_instruct_chat](qwen7b_instruct_chat/README.md)

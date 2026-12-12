@@ -1,10 +1,10 @@
-# 扩大的真实 SFT 语料
+# 交给模型的两份输入
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-6,463条原项目双语：保留1,006条＋备用筛查5,457条。QE不等于人工认证。冻结内容哈希在根目录manifest。
+本地 `train.jsonl` 用来更新参数，`valid.jsonl` 用来比较不同保存点。它们由同批双语记录转换而来，不能和原记录相加计算样本量。
 
-- `train.jsonl` (local corpus metadata or text)
-- `valid.jsonl` (local corpus metadata or text)
+
+[返回上一级](../README_ZH.md)

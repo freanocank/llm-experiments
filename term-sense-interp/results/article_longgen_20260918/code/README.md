@@ -1,21 +1,11 @@
-# code — Execution and analysis code for this batch
+# How generation stopped
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Execution and analysis code for this batch.
+The runner keeps the chosen examples and decoding rule while increasing the length limit. Read the [observations](../observations.jsonl) alongside it to distinguish an emitted end marker from reaching the cap.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+### Generation program
 
-## Files in this directory
-
-- [run_longgen.py](run_longgen.py) — Script; purpose quoted from its module description above..
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Distinguish input preparation, model execution, offline analysis and report building by file role. Running historical scripts may load models or write into an old batch; use a new run directory for reruns.
-
-[Return to the parent guide](../README.md)
+[run_longgen.py](run_longgen.py)

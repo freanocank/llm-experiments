@@ -1,29 +1,15 @@
-# versions — 所属实验的子批次或辅助材料；具体内容见本目录文件说明
+# 当时用的是哪版输入？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-所属实验的子批次或辅助材料；具体内容见本目录文件说明。
+五个文件都含 224 个词。三个版本同为 1,344 行，核对时还要看文件名末尾的编号。[当前汇总](../dataset_summary.json)对应 ab56462afb23。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
-
-## 本目录文件
-
-- [dataset_1344units_5ed582adac37.jsonl](dataset_1344units_5ed582adac37.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `sentence`, `prompt`, `cand_everyday`, `cand_gaming`。
-
-- [dataset_1344units_79b17647dccf.jsonl](dataset_1344units_79b17647dccf.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `sentence`, `prompt`, `cand_everyday`, `cand_gaming`。
-
-- [dataset_1344units_926e2d89eedf.jsonl](dataset_1344units_926e2d89eedf.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `sentence`, `prompt`, `cand_everyday`, `cand_gaming`。
-
-- [dataset_1568units_b56b10d8af7c.jsonl](dataset_1568units_b56b10d8af7c.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `sentence`, `prompt`, `cand_everyday`, `cand_gaming`。
-
-- [dataset_1717units_ab56462afb23.jsonl](dataset_1717units_ab56462afb23.jsonl) — 一行一条的结构化记录；按所属批次说明解释。字段包括：`term`, `condition`, `sentence`, `prompt`, `cand_everyday`, `cand_gaming`。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README_ZH.md)
+| 版本 | 行数 | 条件数 |
+|---|---:|---:|
+| [5ed582adac37](dataset_1344units_5ed582adac37.jsonl) | 1,344 | 6 |
+| [79b17647dccf](dataset_1344units_79b17647dccf.jsonl) | 1,344 | 6 |
+| [926e2d89eedf](dataset_1344units_926e2d89eedf.jsonl) | 1,344 | 6 |
+| [b56b10d8af7c](dataset_1568units_b56b10d8af7c.jsonl) | 1,568 | 7 |
+| [ab56462afb23](dataset_1717units_ab56462afb23.jsonl) | 1,717 | 8 |

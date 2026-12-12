@@ -1,23 +1,15 @@
-# code — 本批次的执行与分析代码
+# 从首轮 20 个词查到 craft 的译文
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README.md)
 
 <!-- directory-readme: v1 -->
 
-本批次的执行与分析代码。
+先在准备程序里查给 *craft* 指定了哪些译法，再分别跟踪计分和生成。给定的候选是「合成」和「手艺」，模型实际生成了第三个词「制作」。[案例记录](../negative_correct_cases.json)保留了当时的分数和第一行回答。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+### 构造输入
 
-## 本目录文件
+[prepare_inputs.py](prepare_inputs.py)
 
-- [prepare_inputs.py](prepare_inputs.py) — Python 工具；具体职责需结合代码确认。
+### 计分与生成
 
-- [run.py](run.py) — 执行所属批次的模型实验。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-先按文件用途区分输入准备、模型运行、离线分析与报告制作。直接执行旧脚本可能加载模型或写入原批次；需要复跑时使用新的运行目录。
-
-[返回上一级说明](../README.md)
+[run.py](run.py)

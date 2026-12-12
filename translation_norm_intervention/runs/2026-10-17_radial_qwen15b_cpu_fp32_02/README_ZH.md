@@ -1,7 +1,13 @@
-# 原提示 CPU 批次：任务形式不足
+# 程序跑完了，为什么还要重做？
 
-[English](README.md) | 中文
+[English](README.md) | [中文](README_ZH.md)
 
-推理与独立数值核查完成：1,782条设计记录、19,602项检查。但60条干净输出中42条没有中文，预设正确词形匹配为12/60，旧验证集为4/24；本批不足以验证生成译义效果。保留完整原始结果、最初描述分析与几何/缓存测量。见[任务复核](task-review-v2.json)、[数值核查](independent-validation-v1.json)和[初始分析](analysis_v1/README_ZH.md)。[新标记词批次](../2026-10-17_radial_marked_cpu_fp32_03/README_ZH.md)采用新验证词，不作为原提示的直接复验。
+<!-- directory-readme: v1 -->
 
-Revised descriptive analysis / 修订分析：[analysis_v2](analysis_v2/README_ZH.md). It adds task-form diagnostics and repairs figure labels; original statistics and analysis_v1remain unchanged.
+旧提示要求翻译「最后一个词」。在没有做任何干预时，60 条回答中有 **42 条连一个汉字都没有**。自动比对时，只有 12/60 条命中预设中文词形，其中验证组为 4/24。单靠这批回答，难以判断缩放向量会不会改变中文选词。
+
+这批 1,782 条记录通过了 [19,602 项数值与设计检查](independent-validation-v1.json)。它们仍可用来检查计算过程，例如复用缓存和从头计算是否一致。检查程序没有评判翻译。
+
+- [看原始输出](results.jsonl)和[任务复核](task-review-v2.json)，了解模型实际用了什么语言。
+- [最初分析](analysis_v1/README_ZH.md)保留当时的统计。[第二版](analysis_v2/README_ZH.md)添加语言检查，修正图中文字，沿用原统计。
+- [下一次实验](../2026-10-17_radial_marked_cpu_fp32_03/README_ZH.md)改用括号标出源词，也更换了验证词。因此不能把两次的差异全部归给提示。

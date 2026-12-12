@@ -1,16 +1,14 @@
-# 2026-09-22_comet_smoke_02
+# 第二次没有建成评分模型
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-失败：构造器收到class_identifier分派字段，已在后续批次修正。
+加载程序把识别模型类型的 `class_identifier` 传给了不接受这个参数的构造函数。错误发生在评分之前。
 
-Status: `failed`; validation: `NOT_PASSED`.
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [原始运行日志](logs/)
+- [中断或报错位置](logs/failure.txt)
 
-- [run-manifest.json](run-manifest.json): exact status, command and file hashes.
-- `inputs/`: frozen configuration, code and available environment/resources.
-- `outputs/`: raw outputs or technical results, depending on run status.
-- [logs/console.log](logs/console.log): original stdout/stderr; events and failure details remain alongside it.
-
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

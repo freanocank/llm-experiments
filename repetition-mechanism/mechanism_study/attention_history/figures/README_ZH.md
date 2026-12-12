@@ -1,23 +1,17 @@
-# figures — 图表及可编辑图源
+# 偏离旧循环之后，回答正常了吗？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-图表及可编辑图源。
+图中数字是偏离前连续吻合的词元数。0 表示第一个就变了，48 表示观察结束时仍在重复原文。要判断是否出现新重复，还需看[实际输出](../REPORT.md)。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+**所有层一起屏蔽时，循环历史和其他位置有什么区别？**
 
-## 本目录文件
+[history_mask.png](history_mask.png)
 
-- [candidate_heads.png](candidate_heads.png) — 供阅读或正文使用的栅格图。
+**只动候选注意力头时，与随机选择相差多少？**
 
-- [history_mask.png](history_mask.png) — 供阅读或正文使用的栅格图。
+[candidate_heads.png](candidate_heads.png)
 
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README.md)
+[返回研究总览](../../README_ZH.md)

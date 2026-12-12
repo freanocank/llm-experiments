@@ -1,12 +1,13 @@
-# comet-capacity-20260922
+# COMET 实际能读多少词元？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-容量核查或已停止队列的证据；未运行最终测试。GRPO因无法完整评分而停止。
+2026 年 9 月 22 日。模型的位置索引最多支持 512 个词元，但当时的预处理最多保留 **510 个，包含特殊标记**。旧代码只在超过 512 时拦截，长度为 511 或 512 的译文有可能被截短。
 
-[Current state](../../docs/12-COMET长度限制与停止记录.md)
+[核查结果](result.json)显示，已有 1,600 份验证译文及对应原文和参考译文都在 510 以内。训练中触发故障的那组候选在保存前就已报错，无法用这份核查还原。
 
-- [check_comet_capacity.py](check_comet_capacity.py)
-- [result.json](result.json)
+[检查程序](check_comet_capacity.py) · [训练停止的原因和后续处理](../../docs/12-COMET长度限制与停止记录.md)
+
+[返回报告索引](../README_ZH.md)

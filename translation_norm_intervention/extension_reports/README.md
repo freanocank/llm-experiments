@@ -1,9 +1,10 @@
-# Residual-intervention extension reports
+# What carries over to another task?
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-| Direct child | Contents |
-|---|---|
-| [2026-10-17](2026-10-17/README.md) | Joint interpretation, numerical checks and selected examples for the fixed-condition 7B replication, sentence task and norm/direction restoration |
+<!-- directory-readme: v1 -->
 
-Model batches remain separately archived in [runs](../runs/README.md). Records from different tasks are not new independent samples.
+The [three comparisons from 17 October 2026](2026-10-17/README.md) reuse 60 sentences. We tried 7B on marked words, then 1.5B on full sentences. Finally we restored vectors in 1.5B and checked whether the original answers came back.
+
+- Compare the [source sentences and translations](2026-10-17/selected-case-review.csv) to see the date become an apple.
+- For counts, see the [breakdown by setting](2026-10-17/descriptive-summary.json) and [individual runs](../runs/README.md). Each sentence appears under several settings.

@@ -1,47 +1,39 @@
-# experiment — 该补测的原始运行、冻结输入与验证
+# 从一行结果查到完整生成
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-该补测的原始运行、冻结输入与验证。
+先用结果表选定模型、词、格式和示例数，再到 observations.jsonl 找同一条件的原始输出。表里的 1,024 指新增词元的上限。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+## 旧交接记录里提到的文件现在在哪里？
 
-## 子目录
+早期交接说明保留了当时的工作路径。现在可以按以下顺序追到同一条回答。
 
-- [frozen/](frozen) — 冻结的输入、计划或执行代码。
+1. 当时的资料包列了 52 条记录。A01–A24 是这次的示例数量补测，B01–B08 是更早的长回答，C01–C20 只观察了很短的开头。看[全部原文](../evidence_package_20260919/全部记录_完整输入输出.md)时先认清编号。第二批复验另用 A、B 表示不同输入格式。
+2. 例如，八个示例下指令版对 *craft* 的普通文本回答是 [A07](../evidence_package_20260919/records/A07/完整证据.md)。它和早期的 [B03](../evidence_package_20260919/records/B03/完整证据.md) 逐词元相同。聊天版本是 [A10](../evidence_package_20260919/records/A10/完整证据.md)。
+3. 继续查[内部状态](../../mechanism_study/analysis/README_ZH.md)时，按模型、格式、题目和示例数匹配。原始回答只能告诉我们写了什么。内部状态是后来按这些条件另外计算的。
 
-## 本目录文件
+## 查回原始材料
 
-- [HANDOFF_TO_MECHANISM.md](HANDOFF_TO_MECHANISM.md) — 接手说明与任务边界。
+**比较 24 次回答，核对统计值**
 
-- [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json) — 模型资源释放的记录。字段包括：`released`, `status`, `completed`, `released_utc`。
+[results_table.md](results_table.md) · [observations.jsonl](observations.jsonl) · [metrics.json](metrics.json)
 
-- [analyze.py](analyze.py) — 复算所属批次的指标与检查项。
+**对照计划与当时使用的输入**
 
-- [metrics.json](metrics.json) — 按示例数量汇总的行为指标、循环判据与来源指纹。字段包括：`metrics`, `by_shots`, `loop_rule`, `source_sha256`, `analysis_sha256`。
+[plan.json](plan.json) · [frozen/](frozen/)
 
-- [observations.jsonl](observations.jsonl) — 逐条观测结果；实际字段和测量范围取决于所属批次。字段包括：`record_id`, `original_record_id`, `variant`, `family`, `prompt_style`, `term`。
+**查看准备、生成、分析三步如何实现**
 
-- [plan.json](plan.json) — 运行配置、条件和输入来源。字段包括：`created_utc`, `expected`, `research_question`, `counts`, `terms`, `models`。
+[prepare.py](prepare.py) · [run.py](run.py) · [analyze.py](analyze.py)
 
-- [prepare.py](prepare.py) — 构造并冻结运行输入与计划；不要覆盖历史批次。
+**判断运行是否完成，核对检查项和模型释放记录**
 
-- [results_table.md](results_table.md) — 保存的逐条件结果表。
+[status.json](status.json) · [validation.json](validation.json) · [run.log](run.log) · [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json)
 
-- [run.log](run.log) — 程序终端输出，包含进度或报错证据。
+**了解机制研究如何沿用这批回答**
 
-- [run.py](run.py) — 执行所属批次的模型实验。
+[HANDOFF_TO_MECHANISM.md](HANDOFF_TO_MECHANISM.md)
 
-- [status.json](status.json) — 所属批次的进度或状态快照。字段包括：`pid`, `expected`, `completed`, `started_utc`, `plan_sha256`, `torch`。
-
-- [validation.json](validation.json) — 已保存的检查项与结果；不是新的验证执行。字段包括：`status`, `records`, `unique_inputs`, `original_8shot_full_token_matches`, `matched_model_input_pairs`, `all_token_text_roundtrips`。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-这是前序 0／1／8 组示例实验的原始运行目录。先读 `plan.json` 的条件与设置，再对照 `observations.jsonl`、`status.json` 和 `validation.json`。`prepare.py`、`run.py` 可能写入数据或加载模型；阅读记录不需要运行它们。
-
-[返回上一级说明](../README_ZH.md)
+[返回上一级](../README_ZH.md)

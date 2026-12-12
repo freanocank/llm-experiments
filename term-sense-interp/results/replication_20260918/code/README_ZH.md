@@ -1,25 +1,19 @@
-# code — 本批次的执行与分析代码
+# 五种设置怎样保持题目可比？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README.md)
 
 <!-- directory-readme: v1 -->
 
-本批次的执行与分析代码。
+准备程序把同一批词配上游戏句和日常句。单次运行记录模型真正收到的词元和回答第一行。批量程序给出模型与格式的组合顺序，可以对照[已保存的回答](../runs/README_ZH.md)核查。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+### 准备句子
 
-## 本目录文件
+[prepare.py](prepare.py)
 
-- [prepare.py](prepare.py) — 构造并冻结运行输入与计划；不要覆盖历史批次。
+### 执行一种设置
 
-- [run.py](run.py) — 执行所属批次的模型实验。
+[run.py](run.py)
 
-- [run_series.py](run_series.py) — Python 工具；具体职责需结合代码确认。
+### 遍历组合
 
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-先按文件用途区分输入准备、模型运行、离线分析与报告制作。直接执行旧脚本可能加载模型或写入原批次；需要复跑时使用新的运行目录。
-
-[返回上一级说明](../README.md)
+[run_series.py](run_series.py)

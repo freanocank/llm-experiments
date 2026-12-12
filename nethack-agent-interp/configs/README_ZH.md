@@ -1,10 +1,12 @@
-# 单模型预试
+# 方向预试为什么停在八题？
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-**[第一轮结果](../runs/2026-12-12_qwen35_4b_mirror_01/README_ZH.md)**　8 次合法，5 次方向正确，1/4 对全对，未进入交接测试。
+预试先检查工具能不能正常提交方向，再看方向对不对。8 次提交都合规，5 次选对方向，但只有一对镜像图两边都对。按原计划停在这里，没有继续做交接题。[查看回答](../runs/2026-12-12_qwen35_4b_mirror_01/README_ZH.md)
+
+## 当时的设置和停止规则
 
 [pilot.json](pilot.json) 保留运行前的设计。本轮已用 dsh 原生模块跑通独立 Agent，使用本地进程管道，无需启动端口或修改默认配置。以下是预试时制定的规则。只用本机已有的 [Qwen3.5-4B MLX 4-bit](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit/tree/main)。权重从 `LOCAL_MODEL_ROOT`（默认 `~/Models`）下按相对路径解析。用隔离的 dsh Agent，只走本机通信，禁止云端回退。运行前核对服务实际加载的版本、聊天模板、关闭思考的设置及工具解析，无法确认就停止。
 

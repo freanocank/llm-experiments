@@ -1,9 +1,12 @@
-# step-0750
+# Rank 16 with a lower learning rate at step 750
 
 English | [中文](README_ZH.md)
 
-- `adapter_config.json`
-- `adapters.safetensors`
-- `optimizer.safetensors`
+<!-- directory-readme: v1 -->
 
-[Parent](../README.md)
+This was an intermediate checkpoint. Step 1,006 was selected. The public configuration describes the adapter. Weights remain local.
+
+- [Adapter settings](adapter_config.json)
+- [Check selection](../selection.json)
+
+[Back to the parent guide](../README.md)

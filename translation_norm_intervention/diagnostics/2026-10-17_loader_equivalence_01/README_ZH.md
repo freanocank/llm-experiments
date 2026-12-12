@@ -1,16 +1,17 @@
-[English](README.md)
+# 省内存的加载方法会改变分数吗？
 
-# FP32 加载方式等价对照
+[English](README.md) | [中文](README_ZH.md)
 
-[Summary / 结果](summary.json): all9paired conditions match exactly across full records and first-logit arrays. Three exploratory cases, clean/L7×0.5/L3×2. This is an implementation control on1.5B, not a translation-quality test. Reference and streamed model processes ran separately. Original raw files and frozen code are retained.
+<!-- directory-readme: v1 -->
 
+1.5B 的三个例句各试三次。两种加载方法得到的 9 组记录和首个词元的全部分数逐项相同。7B 没做这组直接对照。
 
-| File / folder | Evidence |
-|---|---|
-| [frozen/](frozen/protocol.json) | Frozen code, protocol, cases and model identity |
-| [reference.jsonl](reference.jsonl), [streamed.jsonl](streamed.jsonl) | Nine full condition records per loader |
-| [reference-runtime.json](reference-runtime.json), [streamed-runtime.json](streamed-runtime.json) | Separate model processes |
-| [reference.log](reference.log), [streamed.log](streamed.log) | Closed execution logs |
-| [summary.json](summary.json) | Exact parity receipt |
-| [run-manifest.json](run-manifest.json) | Input/output identities |
-| reference.npz / streamed.npz | Local full-logit arrays; [attachment index](../../../.project/artifacts/local-artifacts.json) |
+一组进程把权重全部转成 FP32，另一组只在计算时转换。两组都测原回答、第 7 层乘 0.5 和第 3 层乘 2。[附件索引](../../../.project/artifacts/local-artifacts.json)登记了两份本地分数数组。
+
+[结果](summary.json) · [实验方案](frozen/protocol.json) · [常规加载](reference.jsonl) · [按需转换](streamed.jsonl)
+
+[常规环境](reference-runtime.json) · [按需转换环境](streamed-runtime.json) · [常规日志](reference.log) · [按需转换日志](streamed.log)
+
+[状态](status.json) · [文件清单](run-manifest.json)
+
+[返回排查记录](../README_ZH.md)

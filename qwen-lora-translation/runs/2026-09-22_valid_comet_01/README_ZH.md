@@ -1,16 +1,15 @@
-# 2026-09-22_valid_comet_01
+# 三组验证译文的 COMET 评分
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-完成A／B／E共600份译文COMET评分；无截断，所有分数有限。
+千问原版、首轮监督微调和 DeepSeek 各提供 200 条译文。600 个分数均为有限值，没有截断。这是早期验证集，后来的常规测试另有 300 条。
 
-Status: `complete`; validation: `VALIDATION_COMET_SCORED_NOT_FINAL_TEST`.
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [本次输出](outputs/)
+- [汇总结果](outputs/summary.json)
+- [原始运行日志](logs/)
 
-- [run-manifest.json](run-manifest.json): exact status, command and file hashes.
-- `inputs/`: frozen configuration, code and available environment/resources.
-- `outputs/`: raw outputs or technical results, depending on run status.
-- [logs/console.log](logs/console.log): original stdout/stderr; events and failure details remain alongside it.
-
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

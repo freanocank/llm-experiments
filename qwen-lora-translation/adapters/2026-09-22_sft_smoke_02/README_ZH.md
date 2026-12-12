@@ -1,12 +1,15 @@
+# 参数记录 · 第二次十步训练通过检查
+
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-# 2026-09-22_sft_smoke_02
+重新测试参数更新和保存过程。第十步的记录供程序核对，正式训练另用完整的 1,006 条译例。
 
-- step-0010/：LoRA权重与adapter_config.json。
-- [selection.json](selection.json)：选择结果和技术核查。
+公开目录列出保存点及配置。权重文件仅存本地，单靠配置无法加载这次训练的模型。
 
-权重仅本地保留，不入Git；原基座仍在外部模型目录。
+- [查看训练过程和运行状态](../../runs/2026-09-22_sft_smoke_02/README_ZH.md)
+- [保存与选用记录](selection.json)
+- [step-0010](step-0010/)
 
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

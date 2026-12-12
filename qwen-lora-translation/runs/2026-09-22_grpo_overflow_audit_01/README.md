@@ -1,9 +1,15 @@
-# 2026-09-22_grpo_overflow_audit_01
+# What happens when a candidate is too long?
 
-状态：planned；尚未运行。
+English | [中文](README_ZH.md)
 
-先补齐 run-manifest.json 的问题、模型、版本、生成设置及运行命令。
-本工具仅建立记录目录；不会替旧脚本改写输出位置或调用模型。
-执行前确认脚本实际输出到本批次；完成后记录文件哈希和验证状态。
+<!-- directory-readme: v1 -->
 
-Observed status: complete。 The v4 overflow reward was rejected; no v4 formal training.
+Two earlier runs exceeded the COMET input limit. This audit checked length handling and cleanup. Both passed. A proposed length penalty was withdrawn before full training.
+
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Results and checks](outputs/result.json)
+- [Run logs](logs/)
+
+[Back to the parent guide](../README.md)

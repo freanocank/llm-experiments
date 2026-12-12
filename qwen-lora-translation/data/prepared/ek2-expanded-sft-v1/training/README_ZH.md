@@ -1,9 +1,11 @@
-# 扩大的真实 SFT 语料
+# 从双语译例到模型输入
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-6,463条原项目双语：保留1,006条＋备用筛查5,457条。QE不等于人工认证。冻结内容哈希在根目录manifest。
+这一版准备了 6,463 条监督微调样本。下一级说明哪些文件用于训练，哪些用于验证。
 
-- [sft/](sft/README_ZH.md)
+- [训练和验证输入](sft/README_ZH.md)
+
+[返回上一级](../README_ZH.md)

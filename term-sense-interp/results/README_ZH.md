@@ -1,63 +1,48 @@
-# results — 各批次结果及其证据
+# 从研究问题找实验记录
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-2026 年 12 月 12 日的四批实验从示例如何影响选义出发，先在旧题和新词上检验预测方法，再看第一、二名的分差能否预示下一次翻译的首词元变化。
+想看分数为什么可能误导人，先读 [craft 案例](four_questions_20260918/REPORT.md)。模型生成了「制作」，预先指定的两个候选里没有这个词。想看实际译词怎样改变，先读 [support 案例](support_mechanism_joint_20261016/REPORT.md)。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+## 能从前几次回答预测下一次变化吗？（12 月）
 
-## 子目录
+- [paired_senses_20261212](paired_senses_20261212/README_ZH.md) 30 个名词构成 60 对语境。对照两句话的译法，先看哪些命中了对应词表，再查有没有漏掉同义词。
+- [alert_shift_20261212](alert_shift_20261212/README_ZH.md) 960 次新生成里，6 次命中另一义词表，全部来自 3 句话。重复命中会夸大覆盖面。
+- [alert_transfer_20261212](alert_transfer_20261212/README_ZH.md) 换 60 个新词再测。筛出的 740 次游戏提示输出中，只有 1 次命中另一义词表。
+- [runner_up_20261212](runner_up_20261212/README_ZH.md) 再换 96 个新词，按首个译文词元排名前两位的分差排序。可用 7,680 次生成复算。判断是否换了词义，仍要看完整译文。
 
-- [runner_up_20261212/](runner_up_20261212/README_ZH.md) — 96 个新词、384 个句子和两款模型的 7,680 次生成，附逐句复核页和离线复算脚本。
 
-- [alert_transfer_20261212/](alert_transfer_20261212/README_ZH.md) — 60 个新目标词的预测迁移检验，含早期分数和留出测试。
+## 什么让 support 从「支持」变成了「辅助」？（10 月）
 
-- [alert_shift_20261212/](alert_shift_20261212/README_ZH.md) — 四次译词相同后更换示例，含 960 条新生成和可筛选对照。
+- [support_mechanism_20261016](support_mechanism_20261016/README.md) 在 Qwen2.5-7B 基础模型里固定原句，换掉示例。先比较没有替换内部状态时的两个回答。
+- [support_mechanism_scan_20261016](support_mechanism_scan_20261016/README.md) 再测 74 个替换位置。298 条记录中包含两条重复测量的基线。
+- [support_mechanism_joint_20261016](support_mechanism_joint_20261016/README.md) 同时替换多个位置。报告汇总前三批共 412 次生成，已经包含上面两批。
+- [support_input_paths_20261016](support_input_paths_20261016/README.md) 用 245 次生成比较提示中不同部分的作用。
+- [support_sentence_mediation_20261016](support_sentence_mediation_20261016/README.md) 把替换范围缩到原句，查看 191 次生成。
+- [support_cue_mediation_20261016](support_cue_mediation_20261016/README.md) 进一步把语境词拆成几组比较，记录 219 次生成。
+- [support_natural_cue_20261016](support_natural_cue_20261016/README.md) 后四批共 855 次生成，含本批 200 次。替换 roamed、mid、kills 对应位置的状态，只在一个方向上改变了译词。四批用的是同一个案例。
 
-- [paired_senses_20261212/](paired_senses_20261212/README_ZH.md) — 30 个名词、60 对语境的选义实验和自动分析。
 
-- [analysis/](analysis/README_ZH.md) — 已有测量的汇总与自然生成记录。
+## 分数变了，回答也变了吗？（9 月）
 
-- [archive/](archive) — 更早版本的结果快照。
+- [four_questions_20260918](four_questions_20260918/README.md) 20 词初试。把两个指定候选的分数与模型实际生成的第一行放在一起看。
+- [replication_20260918](replication_20260918/README.md) 五种模型与提示组合，700 条观察、240 次替换。新增了句子，沿用原来的词。
+- [position_controls_20260918](position_controls_20260918/README.md) 在第 14、25 层比较两个位置，共 960 次替换。80 条基线重新测了已有输入。
+- [article_factorial_20260918](article_factorial_20260918/README_ZH.md) 交叉比较两种模型版本和两种输入格式，看模型能否及时结束回答。
+- [article_longgen_20260918](article_longgen_20260918/README_ZH.md) 挑六个例子，把上限从 32 个词元放宽到 1,024 个，查看后续内容。不能用这六例估计发生率。
 
-- [article_factorial_20260918/](article_factorial_20260918/README_ZH.md) — 早期 Base／Instruct × 输入格式文章实验。
 
-- [article_longgen_20260918/](article_longgen_20260918/README_ZH.md) — 早期长生成窗口的文章案例。
+## 怎样核查早期结果？
 
-- [baseline/](baseline/README_ZH.md) — 逐层读数及候选分数的历史基线。
-
-- [completion/](completion/README_ZH.md) — 缺失测量补齐、重新验证与机制分析。
-
-- [documentation_20260917/](documentation_20260917/README_ZH.md) — 教学演示的真实输出及文档迁移检查。
-
-- [four_questions_20260918/](four_questions_20260918/README.md) — 候选分数、实际输出与替换的四问补测。
-
-- [logit_lens/](logit_lens/README_ZH.md) — 早期词表读数目录；当前为空。
-
-- [logs/](logs/README_ZH.md) — 运行、下载与报错的原始终端日志。
-
-- [patching/](patching/README_ZH.md) — 内部状态替换结果及其分片。
-
-- [position_controls_20260918/](position_controls_20260918/README.md) — 术语位置与回答位置的替换对照。
-
-- [repair_20260917/](repair_20260917) — 历史修复、修改前副本与检查证据。
-
-- [replication_20260918/](replication_20260918/README.md) — 多语境、跨模型的复验批次。
-
-- `resid/` — 残差状态的本地张量附件。
-
-- [smoke/](smoke/README_ZH.md) — 小规模技术试跑记录。
-
-- [void/](void/README_ZH.md) — 作废批次与原因说明，留作追溯。
-
-## 本目录文件
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-每个批次的计划、报告和状态各自对应，保留修复前后及作废记录以便追溯。`position_controls_20260918/`、`replication_20260918/` 和 `four_questions_20260918/` 是不同问题的补测；不要按目录名中的 final、complete 或单个 PASS 推断整个项目已验证。
-
-[返回上一级说明](../README_ZH.md)
+- [completion](completion/README_ZH.md) 先读修订后的报告，再查配对比较和对照条件。
+- [baseline](baseline/README_ZH.md) 查没有替换内部状态时，两个候选各得多少分。
+- [patching](patching/README_ZH.md) 查某次替换发生在哪一层、数值取自哪条输入、用什么做对照。
+- [analysis](analysis/README_ZH.md) 将保存的生成结果与分析表对照。
+- [documentation_20260917](documentation_20260917/README_ZH.md) 核对实验导读中演示程序的输出。
+- [smoke](smoke/README_ZH.md) 用少量样本检查程序能否运行。
+- [logs](logs/README_ZH.md) 查运行中断或报错的原因。
+- [repair_20260917](repair_20260917) 按修订记录追查旧版代码和测量问题。
+- [archive](archive) 回查早期 1.5B 测量，单独核对版本。
+- [void](void/README_ZH.md) 查批次作废原因。这里的数值不能并入正式结果。

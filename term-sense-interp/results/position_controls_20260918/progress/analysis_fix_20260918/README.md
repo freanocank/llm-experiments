@@ -1,25 +1,17 @@
-# analysis_fix_20260918 — Sub-batch or supporting material for the owning experiment; see its local file descriptions
+# Why only 12 of 18 overlapping records matched at first
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Sub-batch or supporting material for the owning experiment; see its local file descriptions.
+Six old records used the source itself as donor and left the donor ID blank. The comparison treated a blank and an explicit source ID as different. This kept 12 cross-term checks and missed six same-term checks.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+Using the source ID in those cases restores all 18 matches. The [final report](../../FINAL_REPORT.md) keeps them separate from new evidence. The analyzer below preserves the earlier version.
 
-## Files in this directory
+### Correction note
 
-- [analyze.py](analyze.py) — Recompute metrics and checks for its owning batch.
+[reason.json](reason.json)
 
-- [reason.json](reason.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `issue`, `repair`, `old_analyzer_sha256`.
+### Earlier program and check
 
-- [validation.json](validation.json) — Saved validation checks/results, not a newly executed validation. Fields include: `complete`, `passed`, `errors`, `observations`, `patches`, `vectors`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[analyze.py](analyze.py) · [validation.json](validation.json)

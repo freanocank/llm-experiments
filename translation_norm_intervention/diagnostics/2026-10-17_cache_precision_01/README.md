@@ -1,4 +1,13 @@
-# Cache precision diagnostic
+# How far apart were the two 7B calculations?
 
-English | [中文](README_ZH.md)
-BF16 cached/full-recompute maximum logit difference was 0.640625. FP16 produced nonfinite logits. Neither precision passed the original engineering gate. This is a numerical diagnostic, not a translation-quality comparison. Original raw outputs, including nonfinite values, are retained. Code revision: ecbaad2.
+[English](README.md) | [中文](README_ZH.md)
+
+<!-- directory-readme: v1 -->
+
+The largest BF16 error was 0.640625. FP16 produced a nonnumeric result (NaN). Both failed the original check.
+
+The test used one financial sense of bank. It held the continuation prefix fixed and compared cached scores with a fresh calculation.
+
+[Plan](protocol.json) · [Records](results.jsonl) · [Summary](summary.json)
+
+[All diagnostics](../README.md)

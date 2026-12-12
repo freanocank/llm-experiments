@@ -1,23 +1,13 @@
-# runs — Raw runs organized by model or batch
+# Which position did the experiment change?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Raw runs organized by model or batch.
+The 80 baseline runs repeated earlier prompts for 20 terms to save vectors. The 960 interventions compared blocks 14 and 25 at two positions. One ends the separate line naming the term. The other ends the entire prompt, just before the first translation token. Occurrences inside the sentence stayed untouched.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+For same-term replacements at block 25, the average change in the candidate gap was −0.005 at the term line and +1.541 at the answer position. The [report](../FINAL_REPORT.md) compares other-term controls too. On average, the same-term donor had no consistent advantage over those controls.
 
-## Subdirectories
+### Plain text
 
-- [qwen7b_base_plain/](qwen7b_base_plain/README.md) — Sub-batch or supporting material for the owning experiment; see its local file descriptions.
-
-## Files in this directory
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-These files retain data or process records from their own runs. Check filenames together with model, condition and batch identity. Preserve raw inputs/outputs and create a separate directory for a new run.
-
-[Return to the parent guide](../README.md)
+[qwen7b_base_plain](qwen7b_base_plain/README.md)

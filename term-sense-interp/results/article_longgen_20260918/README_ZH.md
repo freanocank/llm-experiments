@@ -1,33 +1,21 @@
-# article_longgen_20260918 — 早期长生成窗口的文章案例
+# 如果允许继续写，第 32 个词元之后会发生什么？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-早期长生成窗口的文章案例。
+从早期 *craft* 和 *support* 案例中挑六条，把生成上限放宽到 1,024 个词元。模型每步选得分最高的一项，遇到自身的结束标记可以提前停下。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+在普通文本下，Qwen7B 基础模型翻译 *support* 生成到第 146 个词元才结束，翻译 *craft* 时则写满上限。指令模型配聊天格式时，两次都在第 2 个词元就结束了，结束标记也算一个。可把[长度对照](../article_factorial_20260918/REPORT.md)和下面的实际回答一起看。这六例是挑出来的，无法用来估计发生率。
 
-## 子目录
+### 读六条完整回答
 
-- [code/](code/README_ZH.md) — 本批次的执行与分析代码。
+[observations.jsonl](observations.jsonl)
 
-- [frozen/](frozen) — 冻结的输入、计划或执行代码。
+### 选例与生成设置
 
-## 本目录文件
+[code](code/README_ZH.md) · [frozen](frozen) · [plan.json](plan.json)
 
-- [observations.jsonl](observations.jsonl) — 逐条观测结果；实际字段和测量范围取决于所属批次。字段包括：`record_id`, `term`, `condition`, `sentence`, `prompt`, `prompt_token_ids`。
+### 运行进度
 
-- [plan.json](plan.json) — 运行配置、条件和输入来源。字段包括：`purpose`, `max_new_tokens`, `decoding`, `dtype`, `device`, `variants`。
-
-- [run.log](run.log) — 程序终端输出，包含进度或报错证据。
-
-- [status.json](status.json) — 所属批次的进度或状态快照。字段包括：`status`, `pid`, `completed`, `expected`, `max_new_tokens`, `torch`。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-本目录材料需要结合所属实验的计划、来源与报告阅读。此 README 是后补的目录说明，不是重新运行或验证结果的记录。
-
-[返回上一级说明](../README_ZH.md)
+[run.log](run.log) · [status.json](status.json)

@@ -1,9 +1,16 @@
+# C run with MetricX over 50 groups
+
 English | [中文](README_ZH.md)
 
-# 2026-09-22_metricx_smoke_c_01
+<!-- directory-readme: v1 -->
 
-状态：planned；尚未运行。
+C starts from supervised weights without a diversity reward. Each group contains four translations of the same source. Their scores guide an update. The run saved parameters at group 50. This short run tested the training procedure. It cannot establish a translation gain.
 
-先补齐 run-manifest.json 的问题、模型、版本、生成设置及运行命令。
-本工具仅建立记录目录；不会替旧脚本改写输出位置或调用模型。
-执行前确认脚本实际输出到本批次；完成后记录文件哈希和验证状态。
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Results and checks](outputs/result.json)
+- [Run logs](logs/)
+- [Saved checkpoints](../../adapters/2026-09-22_metricx_smoke_c_01/README.md)
+
+[Back to the parent guide](../README.md)

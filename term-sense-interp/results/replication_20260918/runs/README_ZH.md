@@ -1,31 +1,17 @@
-# runs — 按模型或批次保存的原始运行
+# 五种设置下，同一批 20 个词怎样变化？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README.md)
 
 <!-- directory-readme: v1 -->
 
-按模型或批次保存的原始运行。
+每种设置用 20 个词。每词一句日常句，另有三句游戏句，每句游戏句配两套示例。合计 20 × (1 + 3 × 2) = 140 条观察。内部替换只选了 craft、kite、support，每种设置做 48 次。五种设置合计 700 条观察和 240 次替换。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+只看格式影响时，对照两组 Instruct。只看模型版本时，让 Qwen7B Base 和 Instruct 都读普通文本。[报告](../FINAL_REPORT.md)比较每种模型自身的变化。不同模型的原始分数不能直接用来排能力高低。
 
-## 子目录
+### 普通文本
 
-- [qwen14b_base_plain/](qwen14b_base_plain/README_ZH.md) — 所属实验的子批次或辅助材料；具体内容见本目录文件说明。
+[qwen14b_base_plain](qwen14b_base_plain/README_ZH.md) · [qwen7b_base_plain](qwen7b_base_plain/README_ZH.md) · [qwen7b_instruct_plain](qwen7b_instruct_plain/README_ZH.md) · [yi9b_base_plain](yi9b_base_plain/README_ZH.md)
 
-- [qwen7b_base_plain/](qwen7b_base_plain/README_ZH.md) — 所属实验的子批次或辅助材料；具体内容见本目录文件说明。
+### 聊天模板
 
-- [qwen7b_instruct_chat/](qwen7b_instruct_chat/README_ZH.md) — 所属实验的子批次或辅助材料；具体内容见本目录文件说明。
-
-- [qwen7b_instruct_plain/](qwen7b_instruct_plain/README_ZH.md) — 所属实验的子批次或辅助材料；具体内容见本目录文件说明。
-
-- [yi9b_base_plain/](yi9b_base_plain/README_ZH.md) — 所属实验的子批次或辅助材料；具体内容见本目录文件说明。
-
-## 本目录文件
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-这些文件保留所属运行的数据或过程。文件名、模型、条件和批次需要一起核对；原始输入输出保持不变，新的运行另建目录。
-
-[返回上一级说明](../README.md)
+[qwen7b_instruct_chat](qwen7b_instruct_chat/README_ZH.md)

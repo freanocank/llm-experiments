@@ -1,14 +1,16 @@
-# 2026-09-22_grpo_c_01
+# The first C run stopped on a probability mismatch
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Recorded state: `failed`. The manifest and logs are authoritative for live progress.
+A mismatch between generation and training probabilities stopped the run before the pending update. Later precision checks replayed candidates from this run.
 
-- [run-manifest.json](run-manifest.json) — Commands, state, evidence hashes.
-- `inputs/` — Frozen configuration, code and environment.
-- `outputs/` — Recorded outputs or diagnostic results.
-- `logs/` — Step logs, events and failures.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Run logs](logs/)
+- [Where execution stopped](logs/failure.txt)
+- [Candidate replay](../2026-09-22_grpo_precision_audit_02/README.md)
 
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

@@ -1,5 +1,13 @@
-# 2026-10-17_cache_precision_fp32_01
+# 7B with FP32 on MPS
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-A bounded engineering/task diagnostic. Read the original [failure.json](failure.json) for its outcome and limits; this folder does not certify translation quality.
+<!-- directory-readme: v1 -->
+
+The process exited with code 139 while loading the model. It produced no scores, and the log does not establish why.
+
+The test used one financial sense of bank. It held the continuation prefix fixed and compared cached scores with a fresh calculation.
+
+[Plan](protocol.json) · [Reason for stopping](failure.json)
+
+[All diagnostics](../README.md)

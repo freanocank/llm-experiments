@@ -1,7 +1,15 @@
-# 2026-09-22_grpo_smoke_01
+# Why did the first short GRPO test stop?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Status: failed before any updates. Four rollouts on the longest training prompt exceeded the prespecified token likelihood parity gate. Maximum absolute log-probability difference 0.35412. Candidate mean maximum 0.002444. Inputs, outputs and failure evidence are retained.
+The same input produced four candidates. Token scores during generation and training differed by more than 0.05, so the run stopped before its first update.
+
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Run logs](logs/)
+- [Where execution stopped](logs/failure.txt)
+
+[Back to the parent guide](../README.md)

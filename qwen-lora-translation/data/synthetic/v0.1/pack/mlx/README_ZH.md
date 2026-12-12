@@ -1,10 +1,12 @@
-# mlx
+# 适合 MLX 读取的训练和验证消息
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-仅包含 train 和 valid 的聊天格式。模板与 loss 遮罩仍需训练后端核实。
+训练和验证两组例句转换成消息格式。这里没有运行训练。
 
-- [train.jsonl](train.jsonl)
-- [valid.jsonl](valid.jsonl)
+- [训练](train.jsonl)
+- [验证](valid.jsonl)
+
+[返回上一级](../README_ZH.md)

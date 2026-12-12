@@ -1,11 +1,17 @@
-# 2026-09-22_sft_lr5e6_01
+# 监督微调对照，秩为 8，学习率为 5 × 10⁻⁶
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-已完成一轮SFT参数对照：rank8 / lr5e-6。1,006次更新、39,688个监督token、200条验证译文均已留档，随后完成COMET／BLEU／chrF评分。第1,006步为事前固定比较节点。248个adapter张量更新，新模型重载loss差0、greedy一致，基座哈希未变。
+秩决定 LoRA 小矩阵的大小，学习率控制每次更新的幅度。这组用同样的 1,006 条译例训练一轮，选中第 1,006 步。比较不同设置时要看同一批验证句。
 
-inputs/封存配置、数据顺序和运行环境；outputs/为原始验证损失、译文及完成时结果；logs/为逐步更新记录。原始结果中的待评分标记保留完成时状态，后续分数见独立报告。两任务在同一GPU并发，耗时不是串行性能基准。最终test未运行。
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [本次输出](outputs/)
+- [结果与检查项](outputs/result.json)
+- [原始运行日志](logs/)
+- [保存了哪一步的参数](../../adapters/2026-09-22_sft_lr5e6_01/README_ZH.md)
+- [查看验证结果与对照](../../reports/sft-ablation-2026-09-22/README_ZH.md)
 
-[评分与对照报告](../../reports/sft-ablation-2026-09-22/README_ZH.md)
+[返回上一级](../README_ZH.md)

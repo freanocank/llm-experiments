@@ -1,5 +1,9 @@
-# Local numerical arrays
+# Model output arrays
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-Each `.npz` contains per-record first logits/restoration vectors or a cached/full numerical comparison. Paths, sizes and SHA-256 are in the [attachment index](../../../../.project/artifacts/local-artifacts.json). Arrays remain local with no published download URL; an ordinary GitHub clone contains only this guide. See the [run manifest](../run-manifest.json) for individual identities.
+<!-- directory-readme: v1 -->
+
+Each .npz file stores vocabulary scores before the first generated token.
+
+The arrays stay local. The [manifest](../run-manifest.json) and [artifact register](../../../../.project/artifacts/local-artifacts.json) list paths, sizes and SHA-256 hashes. The [translation table](../analysis_v1/all-output-review.csv) is public.

@@ -1,43 +1,28 @@
-# Game-Term Senses and Contexts
+# How does a model choose the meaning of a game term?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Repository home](../README.md)
 
 <!-- directory-readme: v1 -->
 
-[Will the first token change after four identical translations?](results/runner_up_20261212/README.md) · [Results for 96 new words](results/runner_up_20261212/outcomes.csv)
+> Their **support** roamed mid and set up two kills.
 
-[Forecasts for 60 new words](results/alert_transfer_20261212/README.md) · [The monitor example and report (Chinese)](results/alert_transfer_20261212/研究报告.md) · [Item-level data](results/alert_transfer_20261212/outcomes.csv)
+Asked to translate just *support*, Qwen2.5-7B Base gave **支持** (help) with one set of examples and **辅助** (a player role) with another. The sentence stayed the same. In a separate test, researchers kept the entire prompt fixed and replaced part of the model’s internal state. The generated word changed in some conditions.
 
-Studies sense selection for English game terms across contexts, retaining dataset construction, model scoring and generation, interventions, historical replications and notes on human review.
+## Choose a question
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+| Question | Where to look | What to check |
+|---|---|---|
+| Can a model give a good translation even when its score looks bad? | [Five model and prompt configurations](results/replication_20260918/FINAL_REPORT.md) · Chinese | For *craft*, the score compares 合成 and 手艺. A third translation, 制作, can win. |
+| Which part of the input affects *support*? | [Position comparison](results/position_controls_20260918/FINAL_REPORT.md) · [Context words](results/support_natural_cue_20261016/REPORT.md) · Chinese | The last token on the term line and the position just before the answer behave differently. Results on one sentence do not locate a general store of game knowledge. |
+| Can examples help a model pick the right sense? | [30 nouns in paired contexts](results/paired_senses_20261212/README.md) | Check both sentences in a pair. Counting matches to a word list leaves synonyms and human judgment unresolved. |
+| Will four identical answers stay the same? | [96 new nouns](results/runner_up_20261212/README.md) · [Sentence results](results/runner_up_20261212/outcomes.csv) | For Qwen2.5-7B, reviewing 85 of 339 initially stable sentences caught 13 of 14 first-token switches under three new sets of game examples. |
 
-## Subdirectories
+**Two different score gaps.** Earlier studies compare two translations chosen by the researchers. The 96-word study compares the two highest scores in the whole vocabulary at the first translation token. A change in that token measures stability. Assessing quality requires the full answer in context.
 
-- `.venv/` — Local Python environment; installed packages not expanded.
+[Published article on replacing internal states (Chinese)](https://mp.weixin.qq.com/s/AVt4BvhKmAWiXCQspMEFkA) · [60-word warning test and the *monitor* example](results/alert_transfer_20261212/README.md)
 
-- [data/](data/README.md) — Raw terminology, contexts and constructed experiment inputs.
+## Trace a result
 
-- [docs/](docs/README.md) — Learning materials, methods and historical documentation.
+Start with the [experiment results](results/README.md) for reports and original responses, or the [reading guide](docs/README.md) for a worked example. [Study notes](HANDOFF.md) record changes in methods and the limits of human review.
 
-- [outputs/](outputs/README.md) — Availability of review materials.
-
-- [results/](results/README.md) — Results and evidence for each batch.
-
-- [scripts/](scripts/README.md) — Terminology experiment runners, scoring, analysis, downloads and historical repair tools.
-
-- [tests/](tests/README.md) — Program checks; some experiment tests load models.
-
-## Files in this directory
-
-- [.gitignore](.gitignore) — Git rules retaining text evidence while excluding local assets.
-
-- [HANDOFF.md](HANDOFF.md) — Handoff notes and task boundaries.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Use `docs/` to understand the questions and metrics. `data/` holds inputs, `scripts/` holds preparation, execution and analysis code, `results/` keeps batch-specific outputs and evidence, and `outputs/` holds human-review workbooks. Script numbers do not define a run-all pipeline. Candidate scores, free generations and human semantic reviews are different outcomes.
-
-[Return to the parent guide](../README.md)
+The [data](data/README.md) cover the early vocabulary and prompts. Later studies store their own inputs with the results. [Scripts](scripts/README.md) and [tests](tests/README.md) include model-dependent tools. The [review materials](outputs/README.md) page explains what remains private. [Git exclusions](.gitignore) cover local files.

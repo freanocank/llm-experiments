@@ -1,16 +1,15 @@
-# 2026-09-22_valid_ab_01
+# How were the original and tuned Qwen answers paired?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Completed 200 validation translations each for original and selected SFT; no exceptions or caps.
+Both models translated the same 200 validation items without errors or truncation. Scoring took place in a separate run.
 
-Status: `complete`; validation: `GENERATION_COMPLETE_SCORING_PENDING`.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Run logs](logs/)
+- [Paired scoring](../2026-09-22_valid_comet_01/README.md)
 
-- [run-manifest.json](run-manifest.json): exact status, command and file hashes.
-- `inputs/`: frozen configuration, code and available environment/resources.
-- `outputs/`: raw outputs or technical results, depending on run status.
-- [logs/console.log](logs/console.log): original stdout/stderr; events and failure details remain alongside it.
-
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

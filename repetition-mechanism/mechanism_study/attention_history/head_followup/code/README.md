@@ -1,25 +1,17 @@
-# code — Execution and analysis code for this batch
+# From head selection to intervention
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Execution and analysis code for this batch.
+Selection used random sequences. Testing used the model’s own loops. Look for the distinction between hiding a whole region and hiding selected positions.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+**Inspect selection and masking**
 
-## Files in this directory
+[head_router.py](head_router.py) · [run_heads.py](run_heads.py)
 
-- [analyze_heads.py](analyze_heads.py) — Audit selected heads, mask positions and per-trial comparisons.
+**Check comparisons between controls and candidates**
 
-- [head_router.py](head_router.py) — Synthetic-sequence probes and selected-head masking.
+[analyze_heads.py](analyze_heads.py)
 
-- [run_heads.py](run_heads.py) — Run head-level candidate ranking and interventions.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Distinguish input preparation, model execution, offline analysis and report building by file role. Running historical scripts may load models or write into an old batch; use a new run directory for reruns.
-
-[Return to the parent guide](../README.md)
+[Back to the parent guide](../README.md)

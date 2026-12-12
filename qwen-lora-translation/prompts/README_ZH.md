@@ -1,13 +1,16 @@
-# 提示词
+# 模型翻译时能看到什么？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-只在验证集上调提示词，随后冻结文本与分词结果。当前模板用于训练及输入条件 0；条件 1 为所有系统加入相同的冻结项目资料，其渲染模板尚未准备。见[矩阵](../configs/comparison_arms.json)。
+用户消息依次给出模块、源文上下文和英文原文。系统指令要求只输出简体中文译文，并保留数字、标签和占位符。例如原文中的 `{player}` 要按原样交给模型，填好模板后不再展开一遍。
 
-- [translation_v1.json](translation_v1.json) — 翻译消息提案与 chat template 开关
+| 对照条件 | 额外信息 | 在哪里核对 |
+|---|---|---|
+| 直接翻译 | 不附项目用语表 | [基础模板草案](translation_v1.json)展示字段和思考模式开关。实际批次的冻结版本以输入记录为准。 |
+| 共享项目资料 | 在同一指令后加 17 项候选用语和 3 条风格约定，不放整句示例 | [冻结模板](translation_shared_v1.json)和[附加原文](../resources/shared-project-assets-20260922/prompt_suffix.txt) |
 
-[上一级](../README_ZH.md)
+共享资料仅根据第一批 1,006 条监督微调样本整理，保留了不同译法，未经项目组逐项审核。训练没有用这份附加指令。想确认某次评测实际给了什么，查[批次输入](../runs/README_ZH.md)。[对照设计](../configs/comparison_arms.json)列出了计划中的条件。
 
-- [translation_shared_v1.json](translation_shared_v1.json) — 冻结的条件1渲染约定与统一system指令。
+[返回项目首页](../README_ZH.md)

@@ -1,14 +1,14 @@
-# 2026-09-22_grpo_d_01
+# D group first training run interrupted
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Recorded state: `interrupted`. The manifest and logs are authoritative for live progress.
+The log ends with an interruption. The partial progress record cannot establish a completed training or validation result.
 
-- [run-manifest.json](run-manifest.json) — Commands, state, evidence hashes.
-- `inputs/` — Frozen configuration, code and environment.
-- `outputs/` — Recorded outputs or diagnostic results.
-- `logs/` — Step logs, events and failures.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Run logs](logs/)
+- [Where execution stopped](logs/failure.txt)
 
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

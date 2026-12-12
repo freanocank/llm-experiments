@@ -1,10 +1,12 @@
-# eval_inputs
+# Prompts for evaluation
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Source-side test/control inputs with no reference translations or scoring labels.
+Test and control inputs omit the answers. IDs link them to separately stored references.
 
-- [control.jsonl](control.jsonl)
-- [test.jsonl](test.jsonl)
+- [Controls](control.jsonl)
+- [Test](test.jsonl)
+
+[Back to the parent guide](../README.md)

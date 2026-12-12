@@ -1,9 +1,15 @@
-# Exploration-only prompt pilot
+# Six examples in two prompt languages
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-Twelve clean generations: six existing exploration cases under English and Chinese bracket instructions. English yielded3/6Chinese outputs; Chinese yielded6/6. The original automatic rule returned NO_QUALIFIED_PROFILE: only4/6Chinese-profile outputs matched its prelisted accepted forms. That failed rule and all outputs remain unchanged.
+<!-- directory-readme: v1 -->
 
-Subsequent assistant review identified two unlisted contextual forms, 堤岸 and 棒. The Chinese profile was chosen for task development by its short Chinese outputs; this is not a claim that the original automatic gate passed, nor independent semantic validation. The revised formal run freezes a form-only gate before interventions and uses fresh held-out lemmas.
+All six responses to the Chinese prompt were Chinese, but only four matched listed forms. Three English-prompt responses were Chinese. Neither prompt passed the original rule.
 
-See [frozen plan](frozen-plan.json), [raw outputs](results.jsonl), [original rule outcome](summary.json), and [development decision](profile-decision.json). No held-out generation, intervention or training occurred in this pilot.
+The list missed 堤岸 and 棒. For further development we used the Chinese prompt and separated the response format from word sense. The recorded result remains `NO_QUALIFIED_PROFILE`. Only six exploratory examples were used.
+
+[Records](results.jsonl) · [Summary](summary.json) · [Plan](frozen-plan.json) · [Original script](frozen-code.py)
+
+[Alignment code](frozen-alignment.py) · [Examples](frozen-cases.jsonl) · [Decision](profile-decision.json)
+
+[All diagnostics](../README.md)

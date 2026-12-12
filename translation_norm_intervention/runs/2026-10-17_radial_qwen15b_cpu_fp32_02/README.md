@@ -1,7 +1,13 @@
-# Original-prompt CPU run: task form inadequate
+# Why repeat a run that finished?
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-Execution and the independent numerical audit completed:1,782design records,19,602checks. But42/60clean outputs contain no Chinese characters; only12/60match prelisted accepted forms, and4/24in the old held-out set. This batch cannot establish a generated word-sense effect. Full raw data, initial descriptive analysis and geometry/cache measurements are retained. See[task review](task-review-v2.json),[numerical audit](independent-validation-v1.json) and[initial analysis](analysis_v1/README.md). The[new marked-word run](../2026-10-17_radial_marked_cpu_fp32_03/README.md) uses fresh held-out lemmas; it is not a direct replication of this prompt.
+<!-- directory-readme: v1 -->
 
-Revised descriptive analysis / 修订分析：[analysis_v2](analysis_v2/README_ZH.md). It adds task-form diagnostics and repairs figure labels; original statistics and analysis_v1remain unchanged.
+The prompt asked for the “last word.” Before any intervention, **42 of 60 responses contained no Chinese characters**. Only 12/60 matched a listed Chinese form, including 4/24 validation responses. The run tells us little about how scaling changes the choice between Chinese words.
+
+The 1,782 records passed [19,602 design and numerical checks](independent-validation-v1.json). They still help check whether cached computations agree with a fresh calculation. The checks do not grade translations.
+
+- Compare the [outputs](results.jsonl) with the [language review](task-review-v2.json).
+- [Version 1](analysis_v1/README.md) contains the initial statistics. [Version 2](analysis_v2/README.md) adds language checks and fixes figure labels while keeping those statistics.
+- The [next experiment](../2026-10-17_radial_marked_cpu_fp32_03/README.md) marked the word with brackets and changed the validation words. Both changes could affect the outcome.

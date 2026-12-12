@@ -1,23 +1,23 @@
-# 1.5B整句翻译
+# 翻整句时，哪些字变了？
 
-[English](README.md) | 中文
+[English](README.md) | [中文](README_ZH.md)
 
-完成276条条件记录；3,044项独立数值／设计核查通过。沿用60条已暴露合成句，不是新的独立留出集。独立人工盲评未做，未声称稳定质量提升。
+<!-- directory-readme: v1 -->
 
-[合并结果解读](../../extension_reports/2026-10-17/README_ZH.md)
+第 7 层乘 0.5 时，24 句中有 14 句变了。第 3 层乘 2 时，有 11 句变了。「棕榈树，叶片很大」改成「棕榈树，叶子很大」和「枣」改成「苹果」各算一次。第一种大意保留，第二种换了水果。
 
-| 直接子项 | 内容 |
-|---|---|
-| [frozen/](frozen/protocol.json) | 推理前冻结的方案、代码、样本、模型身份与位置表 |
-| [results.jsonl](results.jsonl) | 逐条原始输出、概率与hook记录 |
-| [status.json](status.json) | 实际完成数量与时间 |
-| [runtime.json](runtime.json) | 实际环境、生成配置和FP32计算记录 |
-| [taskability.json](taskability.json) | 探索基线形式准入；不按正确义项筛选 |
-| [technical-checks.json / .jsonl](technical-checks.json) | 执行中数值门槛与缓存检查 |
-| [independent-audit.json](independent-audit.json) | 独立设计、分词、首logits与恢复几何核查 |
-| [analysis_v1/](analysis_v1/README_ZH.md) | 封存的描述性汇总、全部输出复核表和PNG/SVG图 |
-| [arrays/](arrays/README_ZH.md) | 本地首logits与恢复向量，不随Git上传 |
-| [technical-arrays/](technical-arrays/README_ZH.md) | 本地缓存与完整重算对照数组 |
-| [run.log](run.log) | 完整执行日志 |
-| [audit.log](audit.log) | 独立核查日志 |
-| [run-manifest.json](run-manifest.json) | 冻结输入和最终输出的大小／SHA-256 |
+去掉方括号后重新定位源词，最多生成 96 个词元。60 条原始回答、120 条目标词干预和 96 条位置对照，共 276 条记录、3,044 项检查。
+
+复用先前的 60 句，没有新增独立样本或人工盲评。[比较三项实验](../../extension_reports/2026-10-17/README_ZH.md)
+
+| 用途 | 文件 |
+| --- | --- |
+| 逐句输出与图表 | [analysis_v1](analysis_v1/README_ZH.md) |
+| 原定方法和输入文件 | [frozen/protocol.json](frozen/protocol.json) |
+| 逐条回答、分数及实际改动的位置 | [results.jsonl](results.jsonl) |
+| 在 36 句上检查回答格式 | [taskability.json](taskability.json) |
+| 实际执行次数和运行环境 | [status.json](status.json) · [runtime.json](runtime.json) |
+| 数值和缓存检查的汇总与明细 | [technical-checks.json](technical-checks.json) · [technical-checks.jsonl](technical-checks.jsonl) |
+| 另用程序核对设计和计算结果 | [independent-audit.json](independent-audit.json) |
+| 仅保存在本地的两类数组 | [arrays](arrays/README_ZH.md) · [technical-arrays](technical-arrays/README_ZH.md) |
+| 运行日志、检查日志与文件校验值 | [run.log](run.log) · [audit.log](audit.log) · [run-manifest.json](run-manifest.json) |

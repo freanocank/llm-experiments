@@ -1,10 +1,12 @@
-# One-model pilot
+# Why the pilot stopped after eight questions
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-**[First pilot](../runs/2026-12-12_qwen35_4b_mirror_01/README.md)**　8 valid calls, 5 correct choices, 1/4 complete pairs. The handoff tests were skipped.
+All eight tool requests were valid. Five answers were correct, but only one mirror pair was completely correct. The pilot stopped before the handoff questions under the original rule. [See the replies](../runs/2026-12-12_qwen35_4b_mirror_01/README.md).
+
+## Original settings and stopping rules
 
 [pilot.json](pilot.json) preserves the original proposal. Execution used native dsh modules and local stdio without changing user settings. Resolve the pinned [Qwen3.5-4B MLX weights](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit/tree/main) below `LOCAL_MODEL_ROOT` (default `~/Models`). Use an isolated local-only dsh Agent and verify the served revision, chat template, tool parsing and disabled thinking before scoring. Stop if any are unverified. No remote fallback or live commands.
 

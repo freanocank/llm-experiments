@@ -1,11 +1,11 @@
-# 共享资料prompt预检
+# 加上项目用语表后，提示词还能完整放下吗？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-200条valid源文的分词与模板检查通过：prompt长400–621个本地token，连同512个输出token预算最多1133。原user消息完全不变，只追加统一system资料。没有调用推理或读取test，不能据此声称翻译提高。
+在 200 条验证原文上，附加项目资料后，本地分词器得到的提示词长 400 至 621 个词元。最长一条再加预留的 512 个输出词元，共 1,133 个。程序只在系统指令后追加相同资料，用户消息保持不变。
 
-- [result.json](result.json) — 检查结果及冻结哈希。
+[输入检查](result.json)记录了模板和文件指纹。这里没有调用翻译模型。要看资料对译文的影响，请查[六个系统的实际分数](../shared-assets-valid-20260924-presentation/README_ZH.md)。
 
-[上一级](../README_ZH.md)
+[返回报告索引](../README_ZH.md)

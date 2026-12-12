@@ -1,35 +1,20 @@
-# batches_qwen2.5-1.5b — Original shards for this run; file indices support resumption and provenance
+# qwen2.5-1.5b · Find a term in the original files
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Original shards for this run; file indices support resumption and provenance.
+46 distinct terms × 8 layer indices × 4 operations = 1,472 rows. [Combined file](../qwen2.5-1.5b.jsonl).
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+This earlier design used four operations. Check the [exclusion note](../../void/VOID.md) before quoting it. The later design added a self-replacement control.
 
-## Files in this directory
-
-- [batch_000.jsonl](batch_000.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_001.jsonl](batch_001.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_002.jsonl](batch_002.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_003.jsonl](batch_003.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_004.jsonl](batch_004.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_005.jsonl](batch_005.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_006.jsonl](batch_006.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- [batch_007.jsonl](batch_007.jsonl) — A shard of raw results; reconcile with sibling shards for the batch. Fields include: `term`, `layer`, `mode`, `margin`, `base_margin`, `shift`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-These files retain data or process records from their own runs. Check filenames together with model, condition and batch identity. Preserve raw inputs/outputs and create a separate directory for a new run.
-
-[Return to the parent guide](../README.md)
+| File number | Terms in file order | Rows |
+|---|---|---:|
+| [000](batch_000.jsonl) | ace, aggro, backdoor, banner, burst, camp | 192 |
+| [001](batch_001.jsonl) | carry, clutch, combo, farm, feed, frame | 192 |
+| [002](batch_002.jsonl) | grind, jungle, kite, lag, lane, loot | 192 |
+| [003](batch_003.jsonl) | mill, peek, pity, poke, pull, push | 192 |
+| [004](batch_004.jsonl) | raid, read, recoil, reroll, roll, route | 192 |
+| [005](batch_005.jsonl) | rush, salty, smoke, snowball, spam, spawn | 192 |
+| [006](batch_006.jsonl) | spray, stun, support, tank, throw, tilt | 192 |
+| [007](batch_007.jsonl) | token, trash, whale, wipe | 128 |

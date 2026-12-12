@@ -4,6 +4,8 @@ English | [中文](.project/README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
+[Find an experiment by article or question](.project/docs/reading-guide.md) · [File catalog](.project/docs/file-catalog.md)
+
 **What makes a language model change its answer?** We vary prompts, intervene on internal activations and compare fine-tuned checkpoints. We track how changes in token scores translate into words, actions and task outcomes.
 
 ## Two experiments to start with

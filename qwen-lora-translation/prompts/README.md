@@ -1,13 +1,16 @@
-# Prompts
+# What does the translator see?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Freeze the final prompt and its tokenization after validation-only development. The existing template is for training and input condition 0. Condition 1 adds the same frozen project assets to every system; its renderer is not yet prepared. See the [matrix](../configs/comparison_arms.json).
+The user message supplies a module, source-side context and English source text. The system asks for Simplified Chinese only, preserving numbers, tags and placeholders. For example, a literal `{player}` in the inserted source must survive template substitution unchanged.
 
-- [translation_v1.json](translation_v1.json) — Proposed translation messages and chat-template switches
+| Condition | Additional information | How to check |
+|---|---|---|
+| Direct translation | No project glossary | The [base proposal](translation_v1.json) shows fields and thinking settings. Check frozen run inputs for the actual version. |
+| Shared project guidance | The same instruction plus 17 candidate terms and three style conventions, with no full-sentence examples | [Frozen template](translation_shared_v1.json) and [exact suffix](../resources/shared-project-assets-20260922/prompt_suffix.txt) |
 
-[Parent](../README.md)
+The guidance came only from the first 1,006 supervised examples. It retains variants and lacks project-team approval. Training excluded this suffix. Use the [run inputs](../runs/README.md) to identify what a system actually received and the [comparison design](../configs/comparison_arms.json) to see what was planned.
 
-- [translation_shared_v1.json](translation_shared_v1.json) — Frozen condition-1 renderer and identical shared system instruction.
+[Back to the translation study](../README.md)

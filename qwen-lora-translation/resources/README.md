@@ -1,29 +1,60 @@
-# Resource inventory
+# Model revisions, project guidance and setup records
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-No weights are stored here. Machine-specific inventories use ignored *.local.json files.
+To identify the translation model, compare the [Qwen3.5-4B revision and file hashes](qwen35_4b_metadata_20260921.json) with the [training settings](../configs/grpo_half_lr_seed44_20260927.json). This folder contains metadata and setup logs. Weights and machine-specific `*.local.json` receipts remain local.
 
-- [remote_metadata.json](remote_metadata.json) — Verified remote file sizes, revisions and metadata-only retrieval notes
-- [scaffold_check.json](scaffold_check.json) — Static scaffold checks and pre-existing repository limitation
-- [delivery_check.json](delivery_check.json) — Final static validation of preparation files and 370 synthetic pairs
-- [corpus_research_2026-09-21.json](corpus_research_2026-09-21.json) — Public ParaTranz project/file statistics, access results and two pinned open-game text candidates
-- [qwen35_4b_metadata_20260921.json](qwen35_4b_metadata_20260921.json) — Selected Qwen3.5-4B MLX 4-bit revision, remote file sizes and digests; local verification is recorded separately
+- The [corpus survey](corpus_research_2026-09-21.json) lists the Chinese project and alternatives considered. [Actual alignment](../reports/alignment-2026-09-21/README.md) used Elder Kings 2.
+- [Shared project guidance](shared-project-assets-20260922/README.md) explains how 17 terms and three style conventions came from training data.
+- The [paper authors’ code snapshot](grpo-author-20260922/source-manifest.json) documents the original method. See [scripts](../scripts/README.md) for this study’s implementation and reward changes.
+- Download logs show file transfers. For full-text scoring, check the [COMET capacity audit](grpo_comet_length_audit_20260922.json) and [MetricX preflight](../reports/metricx-preflight-20260922/).
 
-Local COMET download, verified Torch reuse and checkpoint inspection receipts are `comet_download_20260922.local.json`, `eval_torch_reuse_20260922.local.json` and `comet_checkpoint_inspection_20260922.local.json`. Installation/download and v2 analysis logs are retained here.
+## Browse by purpose
 
-- [experiment_delivery_20260922.json](experiment_delivery_20260922.json) — SFT and development-preview delivery checks.
-- [run_integrity_20260922.json](run_integrity_20260922.json) — 121 run artifact hashes and credential isolation checks.
-- [validation_report_qa_20260922.json](validation_report_qa_20260922.json) — Figure and browser filtering/sorting checks.
-- [repository_check_20260922.json](repository_check_20260922.json) — Only the pre-existing root ZIP layout issue remains; 1,237 local artifacts checked.
+<details>
+<summary>Scoring environments, download logs and input limits (9)</summary>
 
-[Parent](../README.md)
+- [comet_download_20260922.log](comet_download_20260922.log)
+- [eval_environment_install_20260922.log](eval_environment_install_20260922.log)
+- [eval_environment_install_20260922_retry02.log](eval_environment_install_20260922_retry02.log)
+- [grpo_comet_length_audit_20260922.json](grpo_comet_length_audit_20260922.json)
+- [metricx-coverage-20260922.log](metricx-coverage-20260922.log)
+- [metricx-runtime-20260922.log](metricx-runtime-20260922.log)
+- [metricx-tokenizer-download-20260922.log](metricx-tokenizer-download-20260922.log)
+- [metricx-weights-download-20260922.log](metricx-weights-download-20260922.log)
+- [metricx-weights-download-http-20260922.log](metricx-weights-download-http-20260922.log)
 
-- [grpo-author-20260922/](grpo-author-20260922/README.md) — Pinned author code/configuration reference, not executed.
-- [grpo_author_code_tree_20260922.json](grpo_author_code_tree_20260922.json) — Pinned upstream tree.
+</details>
 
-- [shared-project-assets-20260922/](shared-project-assets-20260922/README.md) — Frozen train-derived shared conventions.
+<details>
+<summary>Early training and verification (11)</summary>
 
-MetricX download receipts are `metricx_tokenizer_20260922.local.json` and `metricx_weights_20260922.local.json`; the interrupted Xet and resumed HTTP logs are retained. Full-input runtime evidence is in the MetricX preflight report. No mt5 initial model weights or paid API calls were needed.
+- [delivery_check.json](delivery_check.json)
+- [experiment_delivery_20260922.json](experiment_delivery_20260922.json)
+- [repository_check_20260922.json](repository_check_20260922.json)
+- [run_integrity_20260922.json](run_integrity_20260922.json)
+- [scaffold_check.json](scaffold_check.json)
+- [sft-factorial-scoring-20260922.log](sft-factorial-scoring-20260922.log)
+- [sft-factorial-summary-20260922.log](sft-factorial-summary-20260922.log)
+- [sft-factorial-workbook-20260922.log](sft-factorial-workbook-20260922.log)
+- [sft-factorial-workbook-format-20260922.log](sft-factorial-workbook-format-20260922.log)
+- [validation_analysis_20260922_v2.log](validation_analysis_20260922_v2.log)
+- [validation_report_qa_20260922.json](validation_report_qa_20260922.json)
+
+</details>
+
+<details>
+<summary>Project materials, model versions and code sources (6)</summary>
+
+- [corpus_research_2026-09-21.json](corpus_research_2026-09-21.json)
+- [grpo-author-20260922](grpo-author-20260922/README.md)
+- [grpo_author_code_tree_20260922.json](grpo_author_code_tree_20260922.json)
+- [qwen35_4b_metadata_20260921.json](qwen35_4b_metadata_20260921.json)
+- [remote_metadata.json](remote_metadata.json)
+- [shared-project-assets-20260922](shared-project-assets-20260922/README.md)
+
+</details>
+
+[Back to the translation study](../README.md)

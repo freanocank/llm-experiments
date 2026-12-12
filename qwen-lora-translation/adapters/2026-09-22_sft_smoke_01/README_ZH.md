@@ -1,12 +1,15 @@
+# 参数记录 · 十步训练完成，归档为什么失败？
+
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-# 2026-09-22_sft_smoke_01
+参数更新和技术检查通过，随后归档出错。因此选点文件里能看到通过记录，整个批次仍在运行清单里标为失败。
 
-- step-0010/：LoRA权重与adapter_config.json。
-- [selection.json](selection.json)：选择结果和技术核查。
+公开目录列出保存点及配置。权重文件仅存本地，单靠配置无法加载这次训练的模型。
 
-权重仅本地保留，不入Git；原基座仍在外部模型目录。
+- [查看训练过程和运行状态](../../runs/2026-09-22_sft_smoke_01/README_ZH.md)
+- [保存与选用记录](selection.json)
+- [step-0010](step-0010/)
 
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

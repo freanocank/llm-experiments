@@ -1,9 +1,10 @@
-# Expanded real SFT corpus
+# IDs for the expanded training set
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-6463 original project pairs: 1006 retained + 5457 screened reserve. QE is not human certification. Frozen content hashes are in the root manifest.
+The local `train_sft.jsonl` identifies the 6,463 selected training items. The corresponding texts are stored separately in canonical.
 
-- `train_sft.jsonl` (local corpus metadata or text)
+
+[Back to the parent guide](../README.md)

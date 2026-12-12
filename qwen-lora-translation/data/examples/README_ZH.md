@@ -1,12 +1,11 @@
-# 合成格式示例
+# 三条样例教你读字段
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-这些条目只说明字段与防泄漏分组，不能用于正式训练或计入质量指标。
+[翻译样例](demo_pairs.jsonl)里前两条属于同一文本家族。对照它们的字段，可以理解为什么拆分数据时要把相关句子放在一起。[术语样例](demo_terms.jsonl)展示同一个词在何种语境下可以接受哪些译法。
 
-- [demo_pairs.jsonl](demo_pairs.jsonl) — 三条人工编写的翻译示例；前两条属于同一文本家族
-- [demo_terms.jsonl](demo_terms.jsonl) — 术语适用范围与可接受译法的示例
+这些自编样例只讲格式，不计入《上古之王 2》的训练和评测。
 
-[上一级](../README_ZH.md)
+[返回数据说明](../README_ZH.md)

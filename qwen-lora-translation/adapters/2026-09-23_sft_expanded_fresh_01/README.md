@@ -1,16 +1,21 @@
-# Expanded real-data fresh SFT checkpoints
+# Checkpoints · Starting with a new adapter on 6,463 pairs
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Weights and optimizer states are saved and indexed as local artifacts, excluded from Git and unpublished. Selection and hashes are recorded in the [run manifest](../../runs/2026-09-23_sft_expanded_fresh_01/run-manifest.json).
+Training finished. Checkpoints were saved every 1,000 steps and at the selected final step, 6,463. The run covered generation for 200 validation items. A later run used 6,928 pairs.
 
-- [selection.json](selection.json): Original selection and run result.
-- [step-1000/](step-1000/): Adapter config, weights and optimizer state.
-- [step-2000/](step-2000/): Adapter config, weights and optimizer state.
-- [step-3000/](step-3000/): Adapter config, weights and optimizer state.
-- [step-4000/](step-4000/): Adapter config, weights and optimizer state.
-- [step-5000/](step-5000/): Adapter config, weights and optimizer state.
-- [step-6000/](step-6000/): Adapter config, weights and optimizer state.
-- [step-6463/](step-6463/): Adapter config, weights and optimizer state.
+The public directories list checkpoints and configurations. Weights remain local. A configuration alone cannot load this model.
+
+- [Check training and run status](../../runs/2026-09-23_sft_expanded_fresh_01/README.md)
+- [Checkpoint selection](selection.json)
+- [step-1000](step-1000/)
+- [step-2000](step-2000/)
+- [step-3000](step-3000/)
+- [step-4000](step-4000/)
+- [step-5000](step-5000/)
+- [step-6000](step-6000/)
+- [step-6463](step-6463/)
+
+[Back to the parent guide](../README.md)

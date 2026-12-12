@@ -1,10 +1,12 @@
-# mlx
+# Training and validation messages for MLX
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Only train and valid chat messages. Token-template and masking compatibility still require runtime verification.
+The training and validation examples were converted to message format. No training was performed.
 
-- [train.jsonl](train.jsonl)
-- [valid.jsonl](valid.jsonl)
+- [Training](train.jsonl)
+- [Validation](valid.jsonl)
+
+[Back to the parent guide](../README.md)

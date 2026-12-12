@@ -1,16 +1,19 @@
+# Checkpoints · Which step was selected after the first supervised run?
+
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-# 2026-09-22_sft_01
+One pass over 1,006 English–Chinese pairs produced five checkpoints. Step 1,006 was selected. Validation loss fell from 1.6181 to 1.3442. Loss reflects probabilities assigned to reference translations. Generated text requires separate review.
 
-- step-0250/: adapters.safetensors and adapter_config.json.
-- step-0500/: adapters.safetensors and adapter_config.json.
-- step-0750/: adapters.safetensors and adapter_config.json.
-- step-1000/: adapters.safetensors and adapter_config.json.
-- step-1006/: adapters.safetensors and adapter_config.json.
-- [selection.json](selection.json): selected checkpoint and technical verification.
+The public directories list checkpoints and configurations. Weights remain local. A configuration alone cannot load this model.
 
-Weights remain local and are excluded from Git. Original base weights stay external.
+- [Check training and run status](../../runs/2026-09-22_sft_01/README.md)
+- [Checkpoint selection](selection.json)
+- [step-0250](step-0250/)
+- [step-0500](step-0500/)
+- [step-0750](step-0750/)
+- [step-1000](step-1000/)
+- [step-1006](step-1006/)
 
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

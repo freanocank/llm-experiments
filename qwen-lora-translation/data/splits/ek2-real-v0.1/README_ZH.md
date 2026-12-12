@@ -1,17 +1,17 @@
-# EK2 真实语料分集标识
+# 第一版的训练和测试编号如何分开？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-这里只保存冻结的 ID 与统计，不复制游戏正文。完整文本在本地 prepared 包中；每个合格组只分配到一个集合。详见[处理报告](../../../reports/curation-2026-09-22/README_ZH.md)。
+相关文本按组分配。300 条常规测试题来自 23 组，100 条挑战题来自 40 组。这里能查编号和分组，完整游戏文本保存在本地。后续增加的训练样本不在这份初版名单里。
 
-- [manifest.json](manifest.json)：条数、分组数、文件指纹。
-- [train_sft.ids.jsonl](train_sft.ids.jsonl)：1,006 条 SFT 训练数据。
-- [train_grpo.ids.jsonl](train_grpo.ids.jsonl)：1,003 条 GRPO 数据，C／D／F 共用。
-- [valid.ids.jsonl](valid.ids.jsonl)：200 条验证数据。
-- [test.ids.jsonl](test.ids.jsonl)：300 条普通测试数据。
-- [challenge.ids.jsonl](challenge.ids.jsonl)：100 条额外挑战数据。
-- [README.md](README.md)：英文导航。
+- [监督微调，1,006 条、15 个文本组](train_sft.ids.jsonl)
+- [候选译文的分组训练，1,003 条、25 个文本组](train_grpo.ids.jsonl)
+- [验证和选择模型，200 条、21 个文本组](valid.ids.jsonl)
+- [常规测试，300 条、23 个文本组](test.ids.jsonl)
+- [挑战题，100 条、40 个文本组](challenge.ids.jsonl)
+- [各集合条数、组数及文件校验值](manifest.json)
+- [分组和筛选依据](../../../reports/curation-2026-09-22/README_ZH.md)
 
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

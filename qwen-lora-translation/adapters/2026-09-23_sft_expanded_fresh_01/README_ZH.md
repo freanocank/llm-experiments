@@ -1,16 +1,21 @@
-# 扩大真实SFT fresh检查点
+# 参数记录 · 扩充到 6,463 条后，重新初始化适配器
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-全部权重及优化器状态已保存并登记到仓库本地附件索引；不在Git内，不代表已经发布。选择规则与SHA见[原运行清单](../../runs/2026-09-23_sft_expanded_fresh_01/run-manifest.json)。
+训练已完成。每 1,000 步保存一次，最后还保存了第 6,463 步并选用这一版。运行记录包含 200 条验证题的生成过程。后来扩到 6,928 条的是另一批。
 
-- [selection.json](selection.json)：原始选点及运行结果。
-- [step-1000/](step-1000/)：adapter配置、权重与对应优化器。
-- [step-2000/](step-2000/)：adapter配置、权重与对应优化器。
-- [step-3000/](step-3000/)：adapter配置、权重与对应优化器。
-- [step-4000/](step-4000/)：adapter配置、权重与对应优化器。
-- [step-5000/](step-5000/)：adapter配置、权重与对应优化器。
-- [step-6000/](step-6000/)：adapter配置、权重与对应优化器。
-- [step-6463/](step-6463/)：adapter配置、权重与对应优化器。
+公开目录列出保存点及配置。权重文件仅存本地，单靠配置无法加载这次训练的模型。
+
+- [查看训练过程和运行状态](../../runs/2026-09-23_sft_expanded_fresh_01/README_ZH.md)
+- [保存与选用记录](selection.json)
+- [step-1000](step-1000/)
+- [step-2000](step-2000/)
+- [step-3000](step-3000/)
+- [step-4000](step-4000/)
+- [step-5000](step-5000/)
+- [step-6000](step-6000/)
+- [step-6463](step-6463/)
+
+[返回上一级](../README_ZH.md)

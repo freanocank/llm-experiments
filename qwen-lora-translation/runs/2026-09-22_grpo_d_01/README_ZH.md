@@ -1,14 +1,14 @@
-# 2026-09-22_grpo_d_01
+# D 组首次训练中断
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-本次整理时状态：`interrupted`. 实时进度以清单及日志为准。
+日志最后记下中断信号。保存下来的进度只能说明程序运行到了哪一步，没有完整的训练或验证结论。
 
-- [run-manifest.json](run-manifest.json) — 运行命令、状态与证据哈希。
-- `inputs/` — 冻结配置、代码、环境。
-- `outputs/` — 原始输出或诊断结果。
-- `logs/` — 逐步日志、事件及失败。
+- [核对运行状态和文件清单](run-manifest.json)
+- [输入与程序配置](inputs/)
+- [原始运行日志](logs/)
+- [中断或报错位置](logs/failure.txt)
 
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

@@ -1,57 +1,36 @@
-# Stopping and Repetition: Mechanism Study
+# Why did the model keep writing after 制作?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The first round studies post-translation stopping, state patching and loop history. FFN suppression and attention follow-ups retain their own subdirectories, conditions and limitations.
+The [behavioral study](../behavioral_baseline/README.md) saved 24 answers to two translation questions. We used those cases to ask whether we could change the next token after a translation and whether we could break a loop once it had started. The later 16 system-message comparisons were separate.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+## At the end of the translation
 
-## Subdirectories
+Fix the answer prefix to 制作 or 支持 and inspect the next token. Reading out predictions at successive layers shows where the two formats differ. To test whether a difference can change the output, we also transferred the internal state at the last position from one format to the other, separately after blocks 7, 14, 21 and 25.
 
-- [analysis/](analysis/README.md) — Derived first-round analyses of stopping, loop history and state patching.
+For Instruct with *craft* and eight examples, swapping the state after block 25 changed the decision in both directions.
 
-- [attention_history/](attention_history/README.md) — Second round: repeated-history masking and position restoration.
+| Receiving input | State from | Probability of ending next | What happened |
+|---|---|---|---|
+| Plain text | Chat | 0.0871% → 99.2854% | Stopped immediately |
+| Chat | Plain text | 99.9987% → 0.0070% | Added 或 and 手工制作 on separate lines, then stopped |
 
-- [code/](code/README.md) — Execution and analysis code for this batch.
+The reverse swap delayed stopping by a few tokens. It did not induce a loop. The same two-way change was absent for *support*. The [first report](REPORT.md) discusses the other sites. The [table of 288 trials](analysis/patch_results.csv) includes 48 self-swaps and 144 random controls. The [comparison across words](analysis/README.md) also shows where the effect failed to appear.
 
-- [docs/](docs/README.md) — Project documentation, methods and learning material.
+## Once a loop has started
 
-- [figures/](figures/README.md) — First-round mechanism figures and vector sources.
+| Test | Observation | Details |
+|---|---|---|
+| Vary the number of previous repetitions in seven short loops | In five cases, the mean token probability for the next cycle fell at least once as the count rose | [History and probabilities](analysis/README.md) |
+| Suppress selected units in the feed-forward network | One of six candidate interventions broke the old pattern. None produced an end token. Some random controls were poorly matched in strength | [Unit selection and precision audit](neuron_pilot/README.md) |
+| Block attention to repeated history at every layer | All four cases soon left the old pattern and developed new repetitions | [Layer groups](attention_history/runs/README.md) · [Archive](attention_history/README.md) · [Report](attention_history/REPORT.md) · [Selected heads only](attention_history/head_followup/README.md) |
 
-- [frozen/](frozen) — Source, plan and execution-code snapshots frozen for the run.
+## Check the first study
 
-- [neuron_pilot/](neuron_pilot/README.md) — FFN suppression pilot, including a control-mismatch audit.
+- Start with the [plan](PLAN.md) and [methods](docs/README.md). See the [reading notes](references/README.md), [review of original outputs](behavior_audit.jsonl) and [source manifest](source_manifest.json) for background and case selection.
+- [Frozen files](frozen/) retain the versions used at the time. The [code guide](code/README.md) explains each step. The input path in `code/common.py` was adjusted when the directories moved.
+- Trace [individual runs](runs/README.md) to [tables](analysis/README.md) and [figures](figures/README.md). The [supporting checks](support/README.md), [validation](validation.json), [delivery manifest](delivery_manifest.json) and [completion record](COMPLETION.json) cover the first study. Each follow-up has its own records.
 
-- [references/](references/README.md) — Reference literature and user-provided notes.
-
-- [runs/](runs/README.md) — Raw first-round Base/Instruct execution records.
-
-- [support/](support/README.md) — Supporting build, audit and recomputation materials.
-
-## Files in this directory
-
-- [COMPLETION.json](COMPLETION.json) — Recorded completion scope and outstanding limitations of that batch. Fields include: `status`, `completed_utc`, `entry_point`, `all_planned_model_runs`, `mps_released`, `primary_validation`.
-
-- [PLAN.md](PLAN.md) — Pre-run research question, conditions and comparison plan.
-
-- [REPORT.md](REPORT.md) — Report for the owning batch; scope and limitations are stated in its text.
-
-- [behavior_audit.jsonl](behavior_audit.jsonl) — Audit of source outputs: first lines, lengths, stopping and repetition criteria. Fields include: `source_id`, `variant`, `term`, `shots`, `first_line`, `output_tokens`.
-
-- [delivery_manifest.json](delivery_manifest.json) — Identity/provenance manifest for the run, sources or delivery. Fields include: `created_utc`, `files`.
-
-- [source_manifest.json](source_manifest.json) — Identity/provenance manifest for the run, sources or delivery. Fields include: `created_utc`, `source_dir`, `release`, `files`, `checks`, `probes_sha256`.
-
-- [validation.json](validation.json) — Saved validation checks/results, not a newly executed validation. Fields include: `validated_utc`, `status`, `behavior_rows`, `observation_specs`, `observations_run`, `observation_skips`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read the first round through PLAN.md → frozen/ → runs/ → analysis/ → REPORT.md. neuron_pilot/ contains the FFN pilot; attention_history/ contains history-masking and attention-head follow-ups. The first-round COMPLETION.json does not certify later batches. Current source paths in code/common.py follow the new layout; frozen code and historical hashes remain unchanged.
-
-The new behavioral crossover is documented in [the behavioral study guide](../behavioral_baseline/README.md). Its 16 main records and four implementation checks are separate from the historical behavior copied into this study’s frozen/ directory; they are not additional mechanism-intervention samples.
-
-[Return to the parent guide](../README.md)
+[Back to the parent guide](../README.md)

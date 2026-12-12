@@ -1,15 +1,17 @@
-# pack
+# How the examples were prepared for training and evaluation
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Versioned synthetic pilot. comparison.template.jsonl contains null placeholders, not experiment results.
+These are different views of the same 370 synthetic examples. Empty comparison fields were reserved for future results. No models ran.
 
-- [annotations.jsonl](annotations.jsonl)
-- [comparison.template.jsonl](comparison.template.jsonl)
-- [manifest.json](manifest.json)
-- [canonical/](canonical/README.md)
-- [eval_gold/](eval_gold/README.md)
-- [eval_inputs/](eval_inputs/README.md)
-- [mlx/](mlx/README.md)
+- [Annotations](annotations.jsonl)
+- [Bilingual records](canonical/README.md)
+- [Comparison template](comparison.template.jsonl)
+- [References](eval_gold/README.md)
+- [Evaluation inputs](eval_inputs/README.md)
+- [Manifest](manifest.json)
+- [MLX messages](mlx/README.md)
+
+[Back to the parent guide](../README.md)

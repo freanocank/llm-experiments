@@ -1,61 +1,49 @@
-# neuron_pilot — FFN 候选抑制补测，含控制失配审计
+# 抑制一批神经元，重复会停止吗？
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-FFN 候选抑制补测，含控制失配审计。
+在指令版的三条 craft 循环里，每次用两条挑选前馈网络（FFN）的神经元，留一条做测试。选 128 个或 1,024 个，合计六种候选干预。在 96 个词元内，一次偏离旧循环，零次生成结束标记。36 次对应的聊天检查中有 26 次原样保留回答。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+随机对照在部分层的实际干预强度没有匹配。要判断候选神经元有没有特殊作用，必须先读精度复查。
 
-## 子目录
+## 那一次偏离，到底写了什么？
 
-- [code/](code/README_ZH.md) — 本批次的执行与分析代码。
+留出没有示例的 *craft*，用其余两条记录筛选 1,024 个神经元。把这些神经元的输出设为零，模型继续原文 14 个词元后开始改变措辞。它先后写了「最终答案（简洁且符合要求）」和「最终答案（最简洁且符合要求）」，每次又写「制作 制作」。精确循环检测已不再命中，人读起来仍在重复。[完整输出](REPORT.md)
 
-- [frozen/](frozen) — 冻结的输入、计划或执行代码。
+| 留作测试的示例数 | 抑制 128 个后仍与原循环一致的词元 | 抑制 1,024 个后 | 两种规模下分别原样保留的聊天回答 |
+|---|---:|---:|---|
+| 0 | 96 | 14 | 5/6、4/6 |
+| 1 | 96 | 96 | 5/6、4/6 |
+| 8 | 96 | 96 | 4/6、4/6 |
 
-- [precision_audit/](precision_audit/README_ZH.md) — 随机幅度匹配控制的事后数值审计。
+96 表示观察结束时仍没有偏离。另用六个聊天输入检查普通回答有没有受影响，每次都重新让模型作答。有些「支持」变成了「支持位」或「支持英雄」。保留率衡量的是完整的词元序列能否复现，没有判断译文变好还是变差。
 
-- [results/](results/README_ZH.md) — 各批次结果及其证据。
+## 随机对照暴露了什么问题？
 
-- `vectors/` — 本地张量附件，不随普通 Git 克隆。
+同层随机挑选同样多的神经元，把输出置零，18 次都没有偏离旧循环。另一组随机改变神经元的数值，力求让改变量和候选组一样大。18 次中有 8 次偏离，可是 17 次至少有一层、一个位置的相对误差超过 2%。对应的 108 次聊天检查也全部超过这一门槛。[精度复查](precision_audit/README_ZH.md)展示了一次具体的舍入误差。不能用这组数值断定哪种同等强度的干预更好。
 
-## 本目录文件
+## 查回原始材料
 
-- [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json) — 模型资源释放的记录。字段包括：`released`, `completed_utc`。
+**先看结果、解释和纳入总报告的段落**
 
-- [PLAN.md](PLAN.md) — 执行前的研究问题、条件与比较方案。
+[REPORT.md](REPORT.md) · [interpretation.md](interpretation.md) · [report_section.md](report_section.md)
 
-- [REPORT.md](REPORT.md) — 所属批次的报告；范围和限制以正文为准。
+**核查数值失配和精度复查**
 
-- [aggregate_results.csv](aggregate_results.csv) — FFN 各抑制条件及聊天保持检查的汇总。字段包括：`shots`, `k`, `mode`, `trials`, `prefix_min`, `prefix_max`。
+[validation.json](validation.json) · [energy_control_failures.json](energy_control_failures.json) · [precision_audit/](precision_audit/README_ZH.md) · [precision_audit.log](precision_audit.log)
 
-- [analysis.log](analysis.log) — 程序终端输出，包含进度或报错证据。
+**对照计划、保存的输入和代码**
 
-- [analysis_initial_failure.log](analysis_initial_failure.log) — 程序终端输出，包含进度或报错证据。
+[PLAN.md](PLAN.md) · [frozen/](frozen/) · [code/](code/README_ZH.md)
 
-- [chat_preservation.csv](chat_preservation.csv) — 干预后聊天输出首行、全文与结束行为的保持情况。字段包括：`heldout_shots`, `k`, `arm`, `chat_record`, `original`, `first_line`。
+**查含对照的 48 次循环干预和 288 次聊天检查**
 
-- [control_test.log](control_test.log) — 程序终端输出，包含进度或报错证据。
+[results/](results/README_ZH.md) · [loop_results.csv](loop_results.csv) · [chat_preservation.csv](chat_preservation.csv) · [aggregate_results.csv](aggregate_results.csv) · [derived_results.json](derived_results.json)
 
-- [derived_results.json](derived_results.json) — 分析脚本生成的派生指标与结果。字段包括：`validation`, `aggregates`, `target_trials`, `target_chat_changes`。
+**追溯分析报错、后续运行和资源释放**
 
-- [energy_control_failures.json](energy_control_failures.json) — 随机幅度匹配控制未达到数值要求的逐项记录。
+[analysis_initial_failure.log](analysis_initial_failure.log) · [analysis.log](analysis.log) · [control_test.log](control_test.log) · [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json)
 
-- [interpretation.md](interpretation.md) — FFN 补测的观察解释与控制限制。
-
-- [loop_results.csv](loop_results.csv) — FFN 各干预条件下的循环、停止与完整输出。字段包括：`heldout_shots`, `k`, `arm`, `original_cycle_prefix_tokens`, `deviated`, `eos`。
-
-- [precision_audit.log](precision_audit.log) — 程序终端输出，包含进度或报错证据。
-
-- [report_section.md](report_section.md) — 嵌入上级综合报告的 FFN 补测段落。
-
-- [validation.json](validation.json) — 已保存的检查项与结果；不是新的验证执行。字段包括：`status`, `core_checks`, `energy_match_checks`, `energy_failed_loop_trials`, `energy_failed_chat_trials`, `validated_utc`。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-FFN 候选抑制补测及其数值审计。先读 `PLAN.md` 和 `REPORT.md`；控制匹配失败记录与 `precision_audit/` 必须随结果一起阅读。原始试验保存在 `results/`，张量在本地 `vectors/`。
-
-[返回上一级说明](../README_ZH.md)
+[返回上一级](../README_ZH.md)

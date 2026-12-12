@@ -1,23 +1,15 @@
-# code — Execution and analysis code for this batch
+# From the first 20 terms to the craft example
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Execution and analysis code for this batch.
+Check which two candidates were supplied in the input, then follow the scoring and generation steps separately. For craft the model generated 制作, outside the supplied pair 合成 and 手艺. The [case file](../negative_correct_cases.json) keeps the original scores and first line.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+### Build prompts
 
-## Files in this directory
+[prepare_inputs.py](prepare_inputs.py)
 
-- [prepare_inputs.py](prepare_inputs.py) — Python utility; inspect the code to establish its specific role.
+### Score and generate
 
-- [run.py](run.py) — Execute the model experiment for its owning batch.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Distinguish input preparation, model execution, offline analysis and report building by file role. Running historical scripts may load models or write into an old batch; use a new run directory for reruns.
-
-[Return to the parent guide](../README.md)
+[run.py](run.py)

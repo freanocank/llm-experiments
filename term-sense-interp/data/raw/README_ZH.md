@@ -1,21 +1,9 @@
-# raw — 原始术语或来源数据
+# 一个词为什么有两个候选译法？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-原始术语或来源数据。
+[早期词表](gaming_polysemy_terms.json)共 78 条。第一条 *snowball* 在日常场景中可以指「雪球」，在游戏里可以指「滚雪球式扩大优势」。每条记录的 note 解释这两种用法的关系。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
-
-## 本目录文件
-
-- [gaming_polysemy_terms.json](gaming_polysemy_terms.json) — 结构化配置或辅助记录；未凭文件名推断字段含义。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-这些文件保留所属运行的数据或过程。文件名、模型、条件和批次需要一起核对；原始输入输出保持不变，新的运行另建目录。
-
-[返回上一级说明](../README_ZH.md)
+这两个译法用来举例区分含义。其他说法也可能合适，判断译文前先确认[实际输入](../processed/README_ZH.md)。

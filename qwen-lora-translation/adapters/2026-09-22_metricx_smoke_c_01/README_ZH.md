@@ -1,10 +1,15 @@
-# MetricX C 短测权重
+# 参数记录 · C 组用 MetricX 做了 50 组短测试
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-已完成 50 组技术短测。正式 C 重新从原 B 起跑，不沿用短测权重。
+沿用监督微调的参数，不给候选之间的差异加分。每组针对同一条原文生成四个候选译文，再用各自的分数决定更新方向。第 50 组保存了参数。这次只验证训练流程，不能用它评价翻译质量。
 
-- [selection.json](selection.json)
-- `step-0050/`
+公开目录列出保存点及配置。权重文件仅存本地，单靠配置无法加载这次训练的模型。
+
+- [查看训练过程和运行状态](../../runs/2026-09-22_metricx_smoke_c_01/README_ZH.md)
+- [保存与选用记录](selection.json)
+- [step-0050](step-0050/)
+
+[返回上一级](../README_ZH.md)

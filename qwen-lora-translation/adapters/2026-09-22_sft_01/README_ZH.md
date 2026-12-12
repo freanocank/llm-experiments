@@ -1,16 +1,19 @@
+# 参数记录 · 第一轮监督微调选中了哪一步？
+
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-# 2026-09-22_sft_01
+用 1,006 条英中译例训练一轮。五个保存点里选中第 1,006 步，验证损失由训练前的 1.6181 降到 1.3442。损失衡量模型给参考译文的概率，实际生成的译文还需另看。
 
-- step-0250/：LoRA权重与adapter_config.json。
-- step-0500/：LoRA权重与adapter_config.json。
-- step-0750/：LoRA权重与adapter_config.json。
-- step-1000/：LoRA权重与adapter_config.json。
-- step-1006/：LoRA权重与adapter_config.json。
-- [selection.json](selection.json)：选择结果和技术核查。
+公开目录列出保存点及配置。权重文件仅存本地，单靠配置无法加载这次训练的模型。
 
-权重仅本地保留，不入Git；原基座仍在外部模型目录。
+- [查看训练过程和运行状态](../../runs/2026-09-22_sft_01/README_ZH.md)
+- [保存与选用记录](selection.json)
+- [step-0250](step-0250/)
+- [step-0500](step-0500/)
+- [step-0750](step-0750/)
+- [step-1000](step-1000/)
+- [step-1006](step-1006/)
 
-[上一级](../README_ZH.md)
+[返回上一级](../README_ZH.md)

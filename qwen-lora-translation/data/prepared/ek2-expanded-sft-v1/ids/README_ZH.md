@@ -1,9 +1,10 @@
-# 扩大的真实 SFT 语料
+# 扩充训练集的样本编号
 
 [English](README.md) | 中文
 
 <!-- directory-readme: v1 -->
 
-6,463条原项目双语：保留1,006条＋备用筛查5,457条。QE不等于人工认证。冻结内容哈希在根目录manifest。
+本地 `train_sft.jsonl` 用编号标明哪些文本入选了这版 6,463 条训练集。完整译例在同批的 canonical 目录单独保存。
 
-- `train_sft.jsonl` (local corpus metadata or text)
+
+[返回上一级](../README_ZH.md)

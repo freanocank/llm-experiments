@@ -1,14 +1,15 @@
-# 2026-09-22_grpo_native_eval_audit_01
+# Could the 200 earlier translations be reproduced?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Recorded state: `complete`. The manifest and logs are authoritative for live progress.
+All 200 validation translations matched the earlier supervised model outputs. Reproducibility leaves translation quality an open question.
 
-- [run-manifest.json](run-manifest.json) — Commands, state, evidence hashes.
-- `inputs/` — Frozen configuration, code and environment.
-- `outputs/` — Recorded outputs or diagnostic results.
-- `logs/` — Step logs, events and failures.
+- [Check run status and file identities](run-manifest.json)
+- [Inputs and settings](inputs/)
+- [Saved outputs](outputs/)
+- [Results and checks](outputs/result.json)
+- [Run logs](logs/)
 
-[Parent](../README.md)
+[Back to the parent guide](../README.md)

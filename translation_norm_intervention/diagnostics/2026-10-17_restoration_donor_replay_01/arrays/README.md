@@ -1,5 +1,7 @@
-# Clean replay arrays
+# Stored values for 60 unmodified inputs
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-The 60 `.npz` files retain clean first logits and fixed donor vectors; see the [manifest](../run-manifest.json) and [attachment index](../../../../.project/artifacts/local-artifacts.json). Arrays remain local without a published download URL.
+<!-- directory-readme: v1 -->
+
+One local .npz file per sentence holds the first-token vocabulary scores and original vectors for the restoration test. See [file hashes](../run-manifest.json), the [artifact register](../../../../.project/artifacts/local-artifacts.json) and [results](../summary.json).

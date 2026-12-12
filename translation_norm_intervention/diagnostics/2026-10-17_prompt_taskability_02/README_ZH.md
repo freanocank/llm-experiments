@@ -1,9 +1,15 @@
-# 只用探索样例的提示预跑
+# 中文提示和英文提示各试六句
 
-[English](README.md) | 中文
+[English](README.md) | [中文](README_ZH.md)
 
-六个既有探索样例，英／中文方括号提示各生成一次，共12条干净输出。英文提示有3/6条中文输出，中文提示为6/6；原自动规则仍是NO_QUALIFIED_PROFILE，因为中文提示只有4/6匹配预设词形。失败规则和全部输出保留不变。
+<!-- directory-readme: v1 -->
 
-随后Agent复核指出“堤岸”“棒”两种合法语境说法未被词表覆盖，按短中文输出形式选择中文提示继续开发；没有把原规则改写成通过，也不声称这是独立语义验证。新正式批次在干预前冻结形式代理门槛，采用新的留出词目。
+中文提示的 6 条回答都是中文，但只有 4 条命中词表。英文提示有 3 条回答是中文。原规则没有选出合格提示。
 
-见[冻结计划](frozen-plan.json)、[原始输出](results.jsonl)、[原规则结果](summary.json)和[开发决定](profile-decision.json)。此预跑未生成留出词，未做干预或训练。
+“堤岸”和“棒”这两种说法都没列在词表里。后续开发采用中文提示，把是否符合短答格式和词义是否正确分开检查。原来的失败结果仍记为 `NO_QUALIFIED_PROFILE`。这里只用探索组的六句，没看验证组。
+
+[逐条记录](results.jsonl) · [结果](summary.json) · [事前方案](frozen-plan.json) · [当时的代码](frozen-code.py)
+
+[定位代码](frozen-alignment.py) · [例句](frozen-cases.jsonl) · [选择依据](profile-decision.json)
+
+[返回排查记录](../README_ZH.md)

@@ -1,61 +1,49 @@
-# neuron_pilot — FFN suppression pilot, including a control-mismatch audit
+# Does suppressing a group of units stop repetition?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-FFN suppression pilot, including a control-mismatch audit.
+Two of three Instruct craft loops were used to select feed-forward network (FFN) units and the third to test them. Rotating the test case and choosing 128 or 1,024 units gave six candidate interventions. Within 96 tokens, one left the old loop and none ended. The original chat answer survived 26 of 36 corresponding checks.
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+Some random controls failed to match the intervention strength within layers. Read the precision audit before drawing conclusions about the selected units.
 
-## Subdirectories
+## What did the one changed output say?
 
-- [code/](code/README.md) — Execution and analysis code for this batch.
+With *craft* and no examples held out, 1,024 units were selected using the other two cases. Setting their outputs to zero preserved the original first 14 tokens. Then the model varied the wording of “final answer” while still repeating 制作 制作. The exact-loop detector no longer fired, though a reader could see the repetition. [Full text](REPORT.md)
 
-- [frozen/](frozen) — Frozen inputs, plans or execution code.
+| Held-out example count | Tokens still matching with 128 units suppressed | With 1,024 | Unchanged chat answers at each size |
+|---|---:|---:|---|
+| 0 | 96 | 14 | 5/6 and 4/6 |
+| 1 | 96 | 96 | 5/6 and 4/6 |
+| 8 | 96 | 96 | 4/6 and 4/6 |
 
-- [precision_audit/](precision_audit/README.md) — Post-run numerical audit of magnitude-matched random controls.
+A count of 96 means no departure during observation. Six separate chat inputs tested whether the model still produced its original answers. Some instances of 支持 became 支持位 or 支持英雄. Preservation measures exact token agreement. It cannot tell whether a translation improved.
 
-- [results/](results/README.md) — Results and evidence for each batch.
+## What went wrong with the random controls?
 
-- `vectors/` — Local tensor attachments omitted from normal Git clones.
+Zeroing the same number of randomly selected units in each layer left the original pattern intact in all 18 trials. A second control randomly perturbed units to try to match the magnitude of the candidate intervention. Eight of 18 trials departed, but 17 exceeded 2% relative error at one or more layer positions. All 108 corresponding chat checks exceeded the threshold too. The [precision audit](precision_audit/README.md) illustrates one rounding error. These comparisons cannot establish which intervention works better at equal strength.
 
-## Files in this directory
+## Source files
 
-- [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json) — Record that inference resources were released. Fields include: `released`, `completed_utc`.
+**Read the findings, interpretation and report excerpt**
 
-- [PLAN.md](PLAN.md) — Pre-run research question, conditions and comparison plan.
+[REPORT.md](REPORT.md) · [interpretation.md](interpretation.md) · [report_section.md](report_section.md)
 
-- [REPORT.md](REPORT.md) — Report for the owning batch; scope and limitations are stated in its text.
+**Investigate control mismatches and numerical precision**
 
-- [aggregate_results.csv](aggregate_results.csv) — Aggregated FFN suppression and chat-preservation results. Fields include: `shots`, `k`, `mode`, `trials`, `prefix_min`, `prefix_max`.
+[validation.json](validation.json) · [energy_control_failures.json](energy_control_failures.json) · [precision_audit/](precision_audit/README.md) · [precision_audit.log](precision_audit.log)
 
-- [analysis.log](analysis.log) — Terminal output containing progress or failure evidence.
+**Compare the plan, preserved inputs and code**
 
-- [analysis_initial_failure.log](analysis_initial_failure.log) — Terminal output containing progress or failure evidence.
+[PLAN.md](PLAN.md) · [frozen/](frozen/) · [code/](code/README.md)
 
-- [chat_preservation.csv](chat_preservation.csv) — Preservation of chat first lines, full outputs and stopping under intervention. Fields include: `heldout_shots`, `k`, `arm`, `chat_record`, `original`, `first_line`.
+**Inspect all 48 loop trials and 288 chat checks including controls**
 
-- [control_test.log](control_test.log) — Terminal output containing progress or failure evidence.
+[results/](results/README.md) · [loop_results.csv](loop_results.csv) · [chat_preservation.csv](chat_preservation.csv) · [aggregate_results.csv](aggregate_results.csv) · [derived_results.json](derived_results.json)
 
-- [derived_results.json](derived_results.json) — Derived metrics/results written by analysis code. Fields include: `validation`, `aggregates`, `target_trials`, `target_chat_changes`.
+**Trace the analysis error, later checks and resource release**
 
-- [energy_control_failures.json](energy_control_failures.json) — Cases where random magnitude-matched controls failed numerical requirements.
+[analysis_initial_failure.log](analysis_initial_failure.log) · [analysis.log](analysis.log) · [control_test.log](control_test.log) · [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json)
 
-- [interpretation.md](interpretation.md) — Interpretation of the FFN pilot and its control limitations.
-
-- [loop_results.csv](loop_results.csv) — Looping, stopping and full outputs for the FFN intervention conditions. Fields include: `heldout_shots`, `k`, `arm`, `original_cycle_prefix_tokens`, `deviated`, `eos`.
-
-- [precision_audit.log](precision_audit.log) — Terminal output containing progress or failure evidence.
-
-- [report_section.md](report_section.md) — FFN pilot section incorporated into the parent report.
-
-- [validation.json](validation.json) — Saved validation checks/results, not a newly executed validation. Fields include: `status`, `core_checks`, `energy_match_checks`, `energy_failed_loop_trials`, `energy_failed_chat_trials`, `validated_utc`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-FFN suppression pilot and numerical audit. Start with `PLAN.md` and `REPORT.md`, and read control-matching failures together with `precision_audit/`. Original trials live in `results/`; tensors are local in `vectors/`.
-
-[Return to the parent guide](../README.md)
+[Back to the parent guide](../README.md)

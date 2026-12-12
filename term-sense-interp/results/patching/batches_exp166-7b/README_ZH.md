@@ -1,73 +1,39 @@
-# batches_exp166-7b — 该运行的原始分片；文件编号用于断点续跑与溯源
+# exp166-7b · 按词查原始替换记录
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-该运行的原始分片；文件编号用于断点续跑与溯源。
+共 216 个词，每词记录 8 个层编号、4 种操作，共 6,912 行。[查看合并文件](../exp166-7b.jsonl)。
 
-本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
+早期设计只含四种操作。引用前先核对[作废说明](../../void/VOID.md)。后来的设计增加了将原状态放回原处的对照。
 
-## 本目录文件
-
-- [batch_000.jsonl](batch_000.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_001.jsonl](batch_001.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_002.jsonl](batch_002.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_003.jsonl](batch_003.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_004.jsonl](batch_004.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_005.jsonl](batch_005.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_006.jsonl](batch_006.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_007.jsonl](batch_007.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_008.jsonl](batch_008.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_009.jsonl](batch_009.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_010.jsonl](batch_010.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_011.jsonl](batch_011.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_012.jsonl](batch_012.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_013.jsonl](batch_013.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_014.jsonl](batch_014.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_015.jsonl](batch_015.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_016.jsonl](batch_016.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_017.jsonl](batch_017.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_018.jsonl](batch_018.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_019.jsonl](batch_019.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_020.jsonl](batch_020.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_021.jsonl](batch_021.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_022.jsonl](batch_022.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_023.jsonl](batch_023.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_024.jsonl](batch_024.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_025.jsonl](batch_025.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- [batch_026.jsonl](batch_026.jsonl) — 原始结果的一个分片；与其他分片按批次合并核查。字段包括：`term`, `layer`, `mode`, `margin`, `base_margin`, `shift`。
-
-- `README.md` / `README_ZH.md` — 本目录的英文与中文说明，顶部可切换。
-
-## 阅读与使用
-
-这些文件保留所属运行的数据或过程。文件名、模型、条件和批次需要一起核对；原始输入输出保持不变，新的运行另建目录。
-
-[返回上一级说明](../README_ZH.md)
+| 文件编号 | 所含术语（按文件顺序） | 行数 |
+|---|---|---:|
+| [000](batch_000.jsonl) | ace, aggro, anchor, aura, avatar, backdoor, bait, bank | 256 |
+| [001](batch_001.jsonl) | banner, blink, blitz, block, bomb, boost, bootcamp, box | 256 |
+| [002](batch_002.jsonl) | bracket, brick, bruiser, build, burn, burst, camp, camper | 256 |
+| [003](batch_003.jsonl) | carry, cast, champion, checkpoint, cheese, choke, chug, class | 256 |
+| [004](batch_004.jsonl) | clean, cleanup, cleric, climb, clip, close, clutch, combo | 256 |
+| [005](batch_005.jsonl) | cook, cover, cracked, craft, creep, dash, dealer, deck | 256 |
+| [006](batch_006.jsonl) | dice, dive, dodge, draft, draw, dunk, dust, enchant | 256 |
+| [007](batch_007.jsonl) | exploit, farm, farmer, feed, fill, flame, flank, flask | 256 |
+| [008](batch_008.jsonl) | flex, fog, fold, fountain, frame, freeze, funnel, gauge | 256 |
+| [009](batch_009.jsonl) | glass, glitch, grief, grind, grunt, guild, harass, headshot | 256 |
+| [010](batch_010.jsonl) | heal, healer, heart, hero, hold, host, initiator, instance | 256 |
+| [011](batch_011.jsonl) | juggle, jungle, kit, kite, lab, ladder, lag, lane | 256 |
+| [012](batch_012.jsonl) | legend, life, lobby, lock, loot, mark, medic, melt | 256 |
+| [013](batch_013.jsonl) | mill, minion, mix-up, mob, monk, mount, mule, nuke | 256 |
+| [014](batch_014.jsonl) | operator, orb, parry, patch, peek, peel, perk, pet | 256 |
+| [015](batch_015.jsonl) | ping, pity, pixel, plant, pocket, poise, poke, pool | 256 |
+| [016](batch_016.jsonl) | portal, pot, pressure, pull, punish, push, quest, rage | 256 |
+| [017](batch_017.jsonl) | raid, ramp, ranger, read, recoil, reroll, reset, revive | 256 |
+| [018](batch_018.jsonl) | roam, rogue, roll, root, roster, rotate, route, rune | 256 |
+| [019](batch_019.jsonl) | rush, salty, sandbag, save, scale, scope, screen, scuffed | 256 |
+| [020](batch_020.jsonl) | season, shield, shred, sink, skin, slot, smite, smoke | 256 |
+| [021](batch_021.jsonl) | smurf, snipe, snowball, socket, space, spam, spawn, spell | 256 |
+| [022](batch_022.jsonl) | spike, sponge, spray, squishy, stack, stagger, stealth, stream | 256 |
+| [023](batch_023.jsonl) | stun, summon, support, swarm, sweat, sweep, tag, tank | 256 |
+| [024](batch_024.jsonl) | tanker, taunt, tempo, thorns, threat, throw, tick, tier | 256 |
+| [025](batch_025.jsonl) | tilt, token, toxic, trade, trash, troll, turtle, tutor | 256 |
+| [026](batch_026.jsonl) | value, wake-up, ward, warp, waste, wave, whale, wipe | 256 |

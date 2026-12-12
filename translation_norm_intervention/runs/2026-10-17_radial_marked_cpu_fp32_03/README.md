@@ -1,17 +1,17 @@
-# Marked-word residual-norm study — complete
+# Which word did the model choose once the target was marked?
 
-English | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md)
 
-Completed on pinned Qwen2.5-1.5B-Instruct, unquantized CPU FP32: 60 synthetic cases, 1,782 design records and 5,243 forward calls. All 60 clean outputs meet the Chinese-short-answer form proxy; this does not certify meaning. The model remains imperfect, and all baseline errors are retained.
+<!-- directory-readme: v1 -->
 
-Start with the [interpreted results](analysis_v2/INTERPRETATION.md), then [statistics and figures](analysis_v2/README.md). Scaling changes candidate preferences and some words; these two held-out conditions do not establish consistent improvement. Accepted-form matching is not accuracy.
+All 60 baseline answers from Qwen2.5-1.5B-Instruct met the short Chinese answer rule. Yet the model called the fruit *date* a grape (葡萄). Would scaling one vector at that word change the response to the same sentence?
 
-The 36 exploratory baselines passed the frozen form gate before any intervention. Selection used only exploration; 24 fresh held-out sentences in mouse/palm/date/club followed the frozen selection. Alpha=1 reuse is explicit. Six numerical smoke cases, causal-prefix checks, cache/recompute comparisons, identity and terminal controls pass. No training or weight download occurred. The original 7B failures and the task-inadequate last-word-prompt run remain separately retained.
+We selected two settings on 36 sentences and tested 24 others containing *mouse*, *palm*, *date* and *club*. **8/24** responses changed at layer 7 × 0.5 and **7/24** at layer 3 × 2. Matches against listed forms went from 17 to 20 and 15 respectively. Two synonyms can differ in whether they match. There were no independent human ratings.
 
-- [Frozen protocol](frozen/protocol.json), [aligned cases](frozen/cases.jsonl), [prompt development](frozen/prompt-development-decision.json).
-- [Raw records](results.jsonl), [selection receipt](selection.json), [task qualification](taskability.json), [runtime](runtime.json).
-- [Independent numerical/design audit](independent-validation-v1.json): PASS, 19,609 checks; not independent human semantic assessment.
-- [Fixed-case full vectors and layerwise KV](../../diagnostics/2026-10-17_marked_mechanism_vectors_01/README.md).
-- [Run manifest and byte hashes](run-manifest.json). Large full-logit arrays are indexed local attachments.
+[Translations](analysis_v2/all-output-review.csv) · [Four examples](analysis_v2/INTERPRETATION.md) · [Results and plots](analysis_v2/README.md) · [Earlier figures](analysis_v1/README.md)
 
-analysis_v1 is retained; analysis_v2 fixes color consistency and adds raw-example interpretation without changing statistics. Preparation commits live in local audit history; frozen code and input hashes provide the public execution snapshot.
+## How to check the counts
+
+- See the [protocol](frozen/protocol.json), [examples and positions](frozen/cases.jsonl) and [prompt decisions](frozen/prompt-development-decision.json). The [format check](taskability.json) kept every sentence.
+- The [selection record](selection.json) identifies the settings. The 1,782 [raw records](results.jsonl) include 252 explicit baseline reuses. There were 5,243 forward passes using [CPU FP32](runtime.json).
+- [19,609 independent checks](independent-validation-v1.json) cover design and arithmetic. Follow [one bank example](../../diagnostics/2026-10-17_marked_mechanism_vectors_01/README.md) through the layers. The [manifest](run-manifest.json) records file hashes. Version 2 added examples and standardized plot colors without changing the statistics.

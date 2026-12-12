@@ -1,31 +1,19 @@
-# smoke — Small technical smoke-run records
+# Which small run does a record belong to?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Small technical smoke-run records.
+Match each JSONL file to the metadata file with the same stem. There are two separate 7B runs. These were small checks of the code. For the later comparison use the [rerun results](../completion/README.md).
 
-This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
+### 1.5B
 
-## Files in this directory
+[smoke15b.jsonl](smoke15b.jsonl) · [smoke15b_meta.json](smoke15b_meta.json)
 
-- [smoke15b.jsonl](smoke15b.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `shift_type`, `genre`, `zh_first_char_distinct`, `cand_everyday`.
+### First 7B run
 
-- [smoke15b_meta.json](smoke15b_meta.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `model`, `device`, `dtype`, `n_layers`, `units`, `lens_selfcheck_max_abs_diff`.
+[smoke7b.jsonl](smoke7b.jsonl) · [smoke7b_meta.json](smoke7b_meta.json)
 
-- [smoke7b.jsonl](smoke7b.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `shift_type`, `genre`, `zh_first_char_distinct`, `cand_everyday`.
+### Second 7B run
 
-- [smoke7b2.jsonl](smoke7b2.jsonl) — Line-delimited records; interpret using the owning batch documentation. Fields include: `term`, `condition`, `shift_type`, `genre`, `zh_first_char_distinct`, `cand_everyday`.
-
-- [smoke7b2_meta.json](smoke7b2_meta.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `model`, `device`, `dtype`, `n_layers`, `units`, `loader`.
-
-- [smoke7b_meta.json](smoke7b_meta.json) — Structured configuration/support record; field meanings are not guessed from the name. Fields include: `model`, `device`, `dtype`, `n_layers`, `units`, `loader`.
-
-- `README.md` / `README_ZH.md` — English and Chinese guides for this directory; switch using the links at the top.
-
-## Reading and use
-
-Read these materials with the owning experiment's plan, sources and report. This README is later-added directory documentation, not a record of rerunning or validating results.
-
-[Return to the parent guide](../README.md)
+[smoke7b2.jsonl](smoke7b2.jsonl) · [smoke7b2_meta.json](smoke7b2_meta.json)
