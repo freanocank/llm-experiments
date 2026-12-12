@@ -4,9 +4,9 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-PNG and SVG show the same data. Use PNG for a quick view or enlarge the SVG to read the axes. The score measures the relative preference for the two preselected first translation tokens.
+The vertical axis in the first plot compares the scores of the two proposed opening tokens. The PNG and SVG files show the same data. Enlarge the SVG to inspect the axes.
 
-For the controls in figure 2, setting the vector to zero changes its size more drastically. Figure 3 is the fairer comparison because the alternatives change the vector by similar distances. Figure 4 gives the numbers behind one example.
+In figure 2, setting a vector to zero can make a much larger change than copying a state from another sentence. Figure 3 compares changes of similar size for the same terms. Figure 4 traces one of those terms, *ace*, back to the individual scores.
 
 ### 1 · Where the two contexts diverge
 

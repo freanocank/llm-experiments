@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-Compare the three rows for layer 7 × 0.5. All 24 answers stayed the same at the function word. One changed at the target word and two at the end of the prompt. Any difference in wording counts.
+Where we halved the vector at layer 7 mattered. At a function word, like an article or a preposition, all 24 answers stayed the same. At the target word, one answer changed. At the last token of the prompt, two changed.
 
-Each row compares 24 responses with the same model before intervention. Text changes count differences anywhere in the response. Mean KL divergence compares only the first-token probability distributions. Values near zero indicate similar probabilities.
+Each row compares the same 24 validation sentences with and without the intervention. **Text changed** counts any difference in the response. **Mean KL** measures how much the probabilities for the first token changed, averaged over those sentences. A value near zero means the distributions were similar.
 
 | Scaling | Position | Text changed | Mean KL |
 | --- | --- | --- | --- |

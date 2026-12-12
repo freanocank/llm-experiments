@@ -1,10 +1,9 @@
-# Expanded bilingual records
+# Bilingual text for the first expansion
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The original 1,006 pairs plus 5,457 screened additions make 6,463 pairs in the local `train_sft.jsonl`. Validation examples stay in `valid.jsonl`.
+The local file `train_sft.jsonl` contains 6,463 English–Chinese pairs, including the original 1,006 and another 5,457 that passed screening. We kept the validation examples in `valid.jsonl`.
 
-
-[Back to the parent guide](../README.md)
+[Back to the expanded corpus](../README.md)

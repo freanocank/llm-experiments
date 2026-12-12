@@ -1,14 +1,14 @@
-# Where the D run stopped
+# Trial D ended after 21 groups
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The run was interrupted before the next step finished. The last complete record covers group 21, after 21 parameter updates.
+The last completed group was number 21. Each group contributed one parameter update before the trial was interrupted. The proposed penalty for long outputs never took effect in these groups.
 
-- [Check run status and file identities](run-manifest.json)
+- [Run manifest and file hashes](run-manifest.json)
 - [Inputs and settings](inputs/)
 - [Run logs](logs/)
-- [Where execution stopped](logs/failure.txt)
+- [Failure log](logs/failure.txt)
 
-[Back to the parent guide](../README.md)
+[All runs](../README.md)

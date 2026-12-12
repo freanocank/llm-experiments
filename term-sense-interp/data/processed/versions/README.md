@@ -4,7 +4,7 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-All five files contain 224 terms. Use the identifier at the end of the filename to distinguish the three equal-sized files. The [current summary](../dataset_summary.json) lists ab56462afb23.
+All five files contain 224 terms. Three versions have the same number of rows. Use the identifier at the end of the filename to tell them apart. The [current summary](../dataset_summary.json) lists ab56462afb23.
 
 | File | Rows | Conditions |
 |---|---:|---:|

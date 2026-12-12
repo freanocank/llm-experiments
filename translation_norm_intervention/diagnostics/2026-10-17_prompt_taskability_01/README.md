@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-Tight brackets removed the leading space and split some words into several tokens. The design required one position, so preparation stopped before inference.
+We wanted to change the vector for one word at a single token position. Putting a bracket immediately before the word removed its leading space. The tokenizer then split some target words into several tokens. We caught the mismatch before running the model.
 
-The [next test](../2026-10-17_prompt_taskability_02/README.md) added spaces inside the brackets.
+The [next test](../2026-10-17_prompt_taskability_02/README.md) kept a space inside each bracket.
 
 [Reason for stopping](failure.json) · [Plan](frozen-plan.json) · [Original script](frozen-code.py)
 

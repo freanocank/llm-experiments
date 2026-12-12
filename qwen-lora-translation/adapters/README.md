@@ -1,18 +1,18 @@
-# Tracing a checkpoint to its training run
+# Which Qwen checkpoint produced these translations?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-LoRA stores small additional matrices learned during fine-tuning. Reproducing a translation requires the matching Qwen base, matrix weights and run inputs. Many public folders contain only `adapter_config.json`. It describes how the matrices attach to the model. The weights are separate.
+A LoRA adapter contains the small matrices learned during fine-tuning. To reproduce a translation, you need the adapter weights, the matching Qwen model and the original inputs. Many folders in this checkout contain only `adapter_config.json`, which specifies how the adapter connects to the model.
 
-## Three checkpoints that serve different purposes
+## Three checkpoints used in the study
 
 - [Initial SFT](2026-09-22_sft_01/README.md) made one pass over 1,006 items and selected step 1,006 for early validation.
-- [Expanded SFT](2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapter_config.json) selected step 6,928. This is the supervised-only comparator on both later tests.
-- [Seed44](2026-09-27_metricx_half_lr_seed44_train_01/step-0500/adapter_config.json) started from step 6,928. Four translations of one source formed a group for one update. Validation selected group 500 from four checkpoints. Compare the [selection rule](../configs/grpo_half_lr_seed44_20260927.json) with the [recorded result](../reports/grpo-half-lr-seed44-20260927/summary.json).
+- [Expanded SFT](2026-09-24_sft_expanded_depth32_lore_ui_rank16_resume_01/step-6928/adapter_config.json) selected step 6,928. This was the supervised baseline for both the regular and challenge tests.
+- [Seed44](2026-09-27_metricx_half_lr_seed44_train_01/step-0500/adapter_config.json) started from step 6,928. Each group comprised four translations of one source. Of the four checkpoints, the one saved after group 500 had the lowest mean MetricX score on the validation set. Compare the [selection rule](../configs/grpo_half_lr_seed44_20260927.json) with the [recorded result](../reports/grpo-half-lr-seed44-20260927/summary.json).
 
-Folders marked `smoke` are short trials of steps such as updates and model reloads. The [test configurations](../configs/README.md) identify the checkpoints actually evaluated.
+Folders marked `smoke` document short tests of operations such as updating and reloading weights. The [test configurations](../configs/README.md) identify the checkpoints actually evaluated.
 
 ## Browse by purpose
 

@@ -4,9 +4,11 @@
 
 <!-- directory-readme: v1 -->
 
-All six responses to the Chinese prompt were Chinese, but only four matched listed forms. Three English-prompt responses were Chinese. Neither prompt passed the original rule.
+We gave the same six examples to the model twice. Instructions in English produced three Chinese answers. Instructions in Chinese produced six, but only four matched the reference list.
 
-The list missed 堤岸 and 棒. For further development we used the Chinese prompt and separated the response format from word sense. The recorded result remains `NO_QUALIFIED_PROFILE`. Only six exploratory examples were used.
+The other two were 堤岸 (*riverbank*) and 棒 (*bat*). Neither appeared on the list. This was enough to rule out both prompts under the original selection rule, recorded as `NO_QUALIFIED_PROFILE`.
+
+For the next round we used the Chinese instructions and checked the answer format separately from the meaning of the word.
 
 [Records](results.jsonl) · [Summary](summary.json) · [Plan](frozen-plan.json) · [Original script](frozen-code.py)
 

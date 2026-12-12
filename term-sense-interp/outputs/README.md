@@ -1,7 +1,10 @@
-# Review materials
+# What did the reviewer check?
+
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Review workbooks, screenshots and identity mappings are kept locally. The [results index](../results/README.md) links to model outputs and automatic analyses. Input review, generated answers and lexical matches are separate evidence.
+The reviewer checked the words and example sentences used as inputs. A missing translation on the reference list can make a reasonable answer look like a mismatch. The workbooks, screenshots and records linking reviewers to their identities remain private.
+
+To see what a model actually wrote, start with the [results by experiment](../results/README.md). Compare the generated text with the words on the reference list before interpreting an automatic match or a miss.

@@ -1,25 +1,33 @@
-# What changes when the same task is formatted as chat?
+# When does the model stop after one word?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Two tasks ask for *craft* in a potion-making sentence and *support* in a team role. Both studies compare Qwen2.5-7B Base with Instruct. They preserve complete outputs including extra examples and stop tokens. See the [comparison of both studies (Chinese)](docs/行为实验总览.md).
+We compared Qwen2.5-7B Base and Instruct on the same two requests. Each asked for just one Chinese translation, with no explanation.
 
-## 1. Vary the number of examples
+| Sentence | Word to translate |
+|---|---|
+| She crafted a health potion from three green herbs at camp. | *craft* |
+| Their support roamed mid and set up two kills. | *support* |
 
-Two words × two models × two formats × three example counts (0, 1, 8) produced 24 outputs. Instruct reached the 1,024-token limit on all six plain prompts. It gave a single translation and stopped on all six chat prompts. Base behaved differently.
+## Does the model need examples to start repeating?
 
-- [Inputs and generated outputs](experiment/README.md) · [All 24 outcomes](experiment/results_table.md) · [Evidence package](evidence_package_20260919/README.md)
-- [Output analysis](analysis/README.md) · [Length by word](figures/README.md) · [Run and verification scripts](scripts/README.md)
-- [Original comparisons and old drafts](source/README.md) · [Delivery record](DELIVERY_MANIFEST.json)
+We gave each model zero, one or eight demonstrations, using both plain text and chat. That gave us 24 answers. Instruct reached the 1,024-token limit on all six plain prompts, even without demonstrations. It gave one translation and stopped on all six chat prompts. Base sometimes copied the instruction itself in chat.
 
-## 2. Separate system text from the chat format
+[Compare the 24 answers](analysis/README.md) or open the [length charts](figures/README.md). Each answer links to its prompt, continuation and stopping record.
 
-Keep the eight examples fixed. Add the assistant introduction to the plain prompt or clear it from the chat prompt. On both tasks Instruct still continued in plain text and stopped in chat. Clearing the text left the system message itself in place.
+## Could one sentence in the chat template explain the difference?
 
-The [replication report (Chinese)](system_prompt_crossover_20260919/主四组复验与交叉对照_报告.md) covers 16 outputs including 8 repeats of older conditions. Four short prefix checks tested the implementation separately. Use the [batch directory](system_prompt_crossover_20260919/README.md) for records and the [interpretation guide](docs/README.md) for caveats.
+The template introduces the model as a helpful assistant. We kept the eight examples and added that introduction to the plain prompt. Instruct still continued. We then cleared the text of the system message in chat, leaving the message itself in place. Instruct still stopped on both questions.
 
-See the [internal interventions](../mechanism_study/README.md) for the next-token decision after 制作 (make).
+The [16-response comparison](docs/README.md) shows exactly what each model saw. Eight runs repeated earlier conditions. Four additional short checks tested the decoding software. The [original report in Chinese](system_prompt_crossover_20260919/主四组复验与交叉对照_报告.md) and [run directory](system_prompt_crossover_20260919/README.md) contain the detailed records.
 
-[Back to the parent guide](../README.md)
+## Records from the first experiment
+
+- [Run files](experiment/README.md) · [Results table in Chinese](experiment/results_table.md) · [Evidence archive](evidence_package_20260919/README.md)
+- [Analysis scripts](scripts/README.md) · [Early comparisons and drafts](source/README.md) · [Delivery manifest](DELIVERY_MANIFEST.json)
+
+The [mechanism study](../mechanism_study/README.md) picks up at the moment the model finishes writing 制作 (“make”).
+
+[Original 24-response report in Chinese](docs/行为实验总览.md) · [Why the model kept writing](../README.md)

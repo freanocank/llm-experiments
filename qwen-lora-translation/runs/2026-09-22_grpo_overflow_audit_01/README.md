@@ -1,15 +1,15 @@
-# What happens when a candidate is too long?
+# Checking how the scorer handles long translations
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Two earlier runs exceeded the COMET input limit. This audit checked length handling and cleanup. Both passed. A proposed length penalty was withdrawn before full training.
+After two runs exceeded COMET’s input limit, we tested both the length check and the cleanup procedure. Both passed. We withdrew the proposed penalty for overlong outputs before full training began.
 
-- [Check run status and file identities](run-manifest.json)
+- [Run manifest and file hashes](run-manifest.json)
 - [Inputs and settings](inputs/)
 - [Saved outputs](outputs/)
 - [Results and checks](outputs/result.json)
 - [Run logs](logs/)
 
-[Back to the parent guide](../README.md)
+[All runs](../README.md)

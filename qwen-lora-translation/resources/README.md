@@ -4,12 +4,12 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-To identify the translation model, compare the [Qwen3.5-4B revision and file hashes](qwen35_4b_metadata_20260921.json) with the [training settings](../configs/grpo_half_lr_seed44_20260927.json). This folder contains metadata and setup logs. Weights and machine-specific `*.local.json` receipts remain local.
+To identify the translation model, compare the [Qwen3.5-4B revision and file hashes](qwen35_4b_metadata_20260921.json) with the [training settings](../configs/grpo_half_lr_seed44_20260927.json). The setup logs show which files were downloaded. The weights and machine-specific `*.local.json` records stay on the original machine.
 
-- The [corpus survey](corpus_research_2026-09-21.json) lists the Chinese project and alternatives considered. [Actual alignment](../reports/alignment-2026-09-21/README.md) used Elder Kings 2.
+- The [corpus survey](corpus_research_2026-09-21.json) lists the translation projects we considered. The [alignment report](../reports/alignment-2026-09-21/README.md) shows how we paired English and Chinese passages from Elder Kings 2.
 - [Shared project guidance](shared-project-assets-20260922/README.md) explains how 17 terms and three style conventions came from training data.
 - The [paper authors’ code snapshot](grpo-author-20260922/source-manifest.json) documents the original method. See [scripts](../scripts/README.md) for this study’s implementation and reward changes.
-- Download logs show file transfers. For full-text scoring, check the [COMET capacity audit](grpo_comet_length_audit_20260922.json) and [MetricX preflight](../reports/metricx-preflight-20260922/).
+- To see whether the scoring tools could read a translation all the way to the end, check the [COMET capacity audit](grpo_comet_length_audit_20260922.json) and [MetricX test](../reports/metricx-preflight-20260922/).
 
 ## Browse by purpose
 

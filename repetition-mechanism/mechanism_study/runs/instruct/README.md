@@ -1,25 +1,19 @@
-# Instruct predictions and state transfers
+# Finding the transfer that made Instruct stop
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Match inputs to measurements by response ID. The shots field counts translation examples. Prior loop copies are counted separately. The vector manifest lists file metadata.
+In [patches.jsonl](patches.jsonl), look up `format_craft_8` with the plain-text run as `target`, `block` 25 and `arm` set to `source`. The model ended immediately. Reverse the source and target and it wrote two more lines. See the [results in context](../../analysis/README.md).
 
-**Inspect predictions for original and fixed answers**
+## How the 288 tests break down
 
-[observations.jsonl](observations.jsonl)
+For the translation itself, we compared plain text with chat for both words and zero with eight examples for *craft*. For loops, we compared histories of one and eight copies in three *craft* cases. Each of these six pairs ran in both directions after four different blocks.
 
-**Check loop inputs and histories**
+For each of those 48 combinations we tested the transfer, the original state, an alternative state from a related condition and three random directions. That gives 144 tests at translation boundaries and 144 during loops.
 
-[loop_inputs.jsonl](loop_inputs.jsonl) · [loop_history.jsonl](loop_history.jsonl)
+- [Starting predictions](observations.jsonl) · [Loop inputs](loop_inputs.jsonl) · [History comparisons](loop_history.jsonl)
+- [Unmodified continuations](patch_baselines.jsonl) · [Design for the translation comparisons](patch_design.jsonl) · [All transfers](patches.jsonl)
+- [Run settings](run_manifest.json) · [Status](status.json) · [Vector inventory](vector_manifest.json)
 
-**Check settings, status and the vector inventory**
-
-[run_manifest.json](run_manifest.json) · [status.json](status.json) · [vector_manifest.json](vector_manifest.json)
-
-**Compare baselines, planned transfers and continuations**
-
-[patch_baselines.jsonl](patch_baselines.jsonl) · [patch_design.jsonl](patch_design.jsonl) · [patches.jsonl](patches.jsonl)
-
-[Back to the parent guide](../README.md)
+[Run records](../README.md)

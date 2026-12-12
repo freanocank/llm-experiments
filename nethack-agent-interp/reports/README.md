@@ -1,30 +1,40 @@
-# Which data did the six early questions use?
+# What did the agent see, choose and reach?
+
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-These six questions follow the early article sequence. **Questions 2 and 3 share 80 decisions.** One asks whether accurate directions help, the other what happens when they conflict with the map. Question 5 reuses the eight maps from Question 1.
+## Six questions from the early pilots
 
-The [twelve later experiments in the game engine](../runs/README.md) have separate numbers. To trace decisions to actual destinations, see the [comparison of studies 10–12 in Chinese](2026-12-12_studies_10_12.md).
+The questions follow the original article outline. **Questions 2 and 3 use the same 80 decisions on eight maps.** Question 5 returns to the maps from question 1 to see what changed inside the model.
 
-| Article | Evidence | Scope |
-|---|---|---|
-| 01 | [Mirror screen](../runs/2026-12-12_qwen35_4b_mirror_01/README.md) | 5/8 correct and 1/4 complete pairs. Handoffs withheld. |
-| 02 | [Direction cues](../runs/2026-12-12_qwen35_4b_cues_01/README.md) | 8/8 with correct labels. Label-only prompts also worked. |
-| 03 | [Map and cue conflict](../runs/2026-12-12_qwen35_4b_cues_01/README.md) | Followed the wrong label 48/48 times on eight maps. Shares one batch of 80 decisions with Article 2. |
-| 04 | [Path replay](../data/derived/replay-1031.json) · [Agent choices](../runs/2026-12-12_agent_trap/answers.jsonl) | Removing the cached trap changed the route for one destination. |
-| 05 | [Patching at a newline](../runs/2026-12-12_qwen35_4b_patch_01/README.md) | Layer 24 shifted all 8 paired margins. Three first choices changed, one to the reflected target. Two changes involved baseline ties. |
-| 06 | [Tool feedback](../runs/2026-12-12_qwen35_4b_feedback_01/README.md) | 8/16 correct first moves. Six wall notices changed all six choices without correcting one. |
+| Question | What happened |
+|---|---|
+| 1. [If we mirror the map, will the agent change direction?](../runs/2026-12-12_qwen35_4b_mirror_01/README.md) | Qwen3.5-4B chose the only open square on five of eight maps, but got both maps right in just one of four pairs. The planned handoff test required three. |
+| 2. [Do correct direction labels help?](../runs/2026-12-12_qwen35_4b_cues_01/README.md) | With accurate labels the agent got all eight right. It also succeeded when it could see the label alone. |
+| 3. [What if the label contradicts the map?](../runs/2026-12-12_qwen35_4b_cues_01/README.md) | The agent followed the incorrect label in all 48 conflicts. |
+| 4. [Does a remembered trap affect the route?](../data/derived/replay-1031.json) | Removing the trap from memory changed the route to one destination. The [agent’s choices](../runs/2026-12-12_agent_trap/answers.jsonl) came from a separate Codex session. |
+| 5. [What if we copy one vector from the mirrored map?](../runs/2026-12-12_qwen35_4b_patch_01/README.md) | At layer 24 the score difference moved toward the mirrored answer in all eight cases. The top choice changed three times, only once to the mirrored answer. Two changes involved ties in the original scores. |
+| 6. [Does a wall warning help?](../runs/2026-12-12_qwen35_4b_feedback_01/README.md) | The agent got eight of 16 first moves right. All six wall warnings changed the next choice. Each new choice was still wrong. |
 
-Articles 1–3 and 6 use local 4B dsh agents on synthetic maps. Article 4 uses a separate Codex session and offline choices. Article 5 replays the first batch up to a fixed prefix. These tests cannot be pooled to estimate game outcomes.
+Questions 1–3 and 6 use local dsh agents on synthetic maps. For question 5 we replayed the original inputs and fixed the first 16 output tokens so that we could compare scores at the direction token.
 
-## Historical records
+## When better scores leave the agent in the wrong place
 
-**December snapshot.** The [trace](../data/raw/trace-1031.jsonl) ends at game time 1031 on level 4, with HP 44/46. The game was incomplete. The 307 skill requests are not a count of model calls. The action log uses a separate skill step counter.
+The [twelve studies in the game engine](../runs/README.md) have their own numbering. Studies 10 and 11 use the same 24 rooms. Study 12 uses 24 others. The links below lead to the original results in Chinese, including a [side-by-side discussion of studies 10–12](2026-12-12_studies_10_12.md).
 
-**Blocked exploration.** In the [event table](../data/derived/collisions.csv), search followed 7 of 9 collisions with one listed direction, versus 1 of 16 with several. These 25 events span 24 positions in one game. The list can include obstacles. This association motivates the [search study](../protocols/search.md) and cannot establish why the agent searched.
+**10 · Which way did it turn?** We added a vector derived from earlier rooms to the model’s activations at layer 24. Out of 192 [first moves](../runs/2026-12-12_nle_causal_10/outputs/results.md), the number toward the target rose from 3 to 31. The number directly away from it rose from 0 to 17. We scored these moves +1 and −1 respectively, with 0 for moving sideways. The advantage over a control with shuffled vector entries fell short of the planned statistical threshold (adjusted p = 0.073).
 
-**September handoff.** The [early handoff sequence](../data/derived/handoff-batches.jsonl) spans game time 3013 to 3100. It contains 29 submission batches, 36 commands and 58 action-log lines. Route hints and inherited state confound comparisons between agents.
+**11 · Where did it end up?** We asked for targets C and D in each room and let the agent take [both steps](../runs/2026-12-12_nle_arrival_11/outputs/outcomes.md). With the vector, it started in the right direction twice and reached the target neither time. With shuffled entries, it also reached **0 of 48** targets.
 
-**Earlier pilots.** With explicit trap labels, the [0.5B scores](../runs/2026-12-12_qwen25_0p5b_trap/scores.json) favor the correct location in 16/16 cases. For avoidance, A wins all 16 comparisons, giving 8/16 correct and 0/8 fully correct mirror pairs. These are variants of one scenario. The 1.5B attempt failed. Neither model ranking nor causal mechanisms follow from this archive.
+**12 · Could we recover a direction from the scores?** In each new room, the two targets lay at right angles to one another. We asked for each in turn and [subtracted the scores for each direction](../runs/2026-12-12_nle_readout_12/outputs/readout.md) across the two requests. This identified the correct direction in 194 of 384 cases, compared with 106 for the agent’s original choices. The comparison with a neutral sentence was inconclusive (adjusted p = 0.332).
+
+In a [separate test in the game](../runs/2026-12-12_nle_readout_12/outputs/coord_check.md), the agent reached 22 of 48 targets with an accurate coordinate table, 2 with the entries swapped and 11 without a table. Even with accurate coordinates, it reached both targets in only one of the 24 rooms.
+
+## What can we learn from the older logs?
+
+- **December game.** The [trace](../data/raw/trace-1031.jsonl) ends on level 4 with 44 of 46 hit points remaining. At that point the game clock read 1031, the skill had taken 1,069 steps and it had received 307 requests. The trace does not give the number of model calls.
+- **Searching after a collision.** In the [event table](../data/derived/collisions.csv), the agent searched after 7 of 9 collisions when the skill listed one direction and 1 of 16 when it listed several. The list could include blocked squares. All 25 events came from 24 positions in one game. They prompted a [proposed test](../protocols/search.md) of what triggers a search.
+- **September handoff.** The [handoff log](../data/derived/handoff-batches.jsonl) covers steps 3013–3100. Its 29 submissions contain 36 commands and correspond to 58 action-log lines. The next player inherited the game state and received route hints.
+- **Trap pilot.** In 16 variations of one scenario, the [0.5B model](../runs/2026-12-12_qwen25_0p5b_trap/scores.json) favored the correct trap location every time. Asked how to avoid it, the model always favored A. That worked on eight maps and on both maps in zero of eight mirror pairs. The 1.5B run failed a numerical check.

@@ -1,42 +1,56 @@
-# How were the first 2,609 items assigned?
+# How we split the first 2,609 translation pairs
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-22 September 2026. Rules screened the texts and kept related story items together. The table shows `ek2-real-v0.1`, with the project translations unchanged. The [expanded SFT set](../../data/prepared/README.md) includes these 1,006 supervised examples.
+On 22 September 2026, we selected 2,609 pairs for the first release (`ek2-real-v0.1`). We kept the project translations unchanged. The [expanded training sets](../../data/prepared/README.md) already include the first 1,006 supervised examples.
 
-| Split | Rows | Independent groups |
+| Purpose | Pairs | Independent groups |
 |---|---:|---:|
-| SFT train | 1,006 | 15 |
-| GRPO train shared by C/D/F | 1,003 | 25 |
+| Supervised fine-tuning (SFT) | 1,006 | 15 |
+| GRPO training, shared by runs C, D and F | 1,003 | 25 |
 | Validation | 200 | 21 |
-| Routine test | 300 | 23 |
-| Additional challenge | 100 | 40 |
+| Regular test | 300 | 23 |
+| Challenge test | 100 | 40 |
 
-All 12,427 original bilingual candidates were checked against both source archives. Of these, 11,864 passed the current rules, 563 were held and 2,609 selected; 9,255 eligible rows remain in reserve. Holds include duplication, multiple target variants and conservative formatting flags; they are not all proven mistranslations. Earlier alignment quarantine and synthetic data remain excluded.
+We checked 12,427 candidate pairs against both source archives. Of the 11,864 that passed screening, we selected 2,609 and held 9,255 in reserve. We set aside the other 563 for review. Duplicate entries, competing translations and differences in formatting could all trigger review, even when the translation was accurate. The field `selection_reasons` records why we set each pair aside. We excluded synthetic text and entries rejected during alignment.
 
-## Processing and field use
+## Keeping related passages together
 
-The pipeline checks archive provenance; derives text-role and source-structure labels from keys, paths and strings; flags bracket/reference/icon/markup/newline/number and extreme-length differences; parses 542 event, decision and story scripts; groups declared/referenced events, shared localization owners, duplicates and masked templates; and exports complete eligible groups using seed 42. Unresolved owners fall back to whole files. Near-duplicate grouping uses exact word-trigram Jaccard >= 0.75, not semantic similarity.
+An event title can give away the meaning of a later line. To keep these clues from crossing the boundary between training and testing, we assigned entire groups of related entries to the same split.
 
-Routine test, validation and challenge groups are reserved before training groups. Module targets are approximately 60% narrative, 25% mechanics/UI and 15% lore; groups are never split to force ratios. Actual routine test counts are 181/77/42 and GRPO counts 572/332/99. Group-size restrictions make this a scoped pilot sample, not a natural random sample of all project text. Test uncertainty must account for only 23 independent groups.
+1. We matched each pair to its English and Chinese files by path, line number, key and file hash. We inferred each line’s role from its key, path and wording and checked variables, references, icons, markup, line breaks, numbers and unusually large differences in length.
+2. We parsed 542 scripts to link events, decisions and storylines through explicit references and shared localization keys. Where we could not identify the event, we kept the whole file together.
+3. We merged exact duplicates and templates that differed only in variables or numbers. We also grouped texts whose sets of three-word sequences had a Jaccard similarity of at least 0.75. This rule can miss paraphrases.
+4. Using random seed 42, we reserved groups for the regular test, validation and challenge before selecting training groups. Keeping groups intact pushed both training sets slightly above 1,000 pairs.
 
-Challenge selection uses source structure: at least half of each eligible group must have two or more of long source, many dynamic expressions, multiple paragraphs and quoted speech. The export contains 73 high-complexity rows and 27 group companions. No baseline failures were used; complexity is not observed model difficulty.
+We aimed for roughly 60% narrative, 25% game mechanics or interface text and 15% lore. The regular test contained 181, 77 and 42 items in those categories. GRPO training contained 572, 332 and 99. These targets and limits on group size shaped the sample. To estimate uncertainty on the regular test, resample its **23 groups**, since lines within an event can be closely related.
 
-The canonical JSONL retains original source/reference, key/path/line/hash, text type, source features, structure complexity, risk flags, selection reasons, token lengths and split/group identities. The SFT exporter consumes only source, module, source-side context and original target. Context contains the localization key and an available English event title. SFT messages hold the target as the assistant answer; GRPO exports keep the reward reference separate from the prompt. Evaluation inputs and references are separate files. Risk flags, group/split IDs and length measurements are not model instructions.
+For the challenge, at least half the entries in each group had to exhibit two or more of four features in the English source — unusual length, many dynamic expressions, multiple paragraphs or quoted dialogue. Of the 100 entries, 73 qualified individually and 27 accompanied their groups. We chose them before observing any model errors.
 
-JSON fields do not enter training automatically. Rich author/style/background fields can support conditional generation or analysis when the training serializer uses them. This study currently learns project translation from reliable bilingual pairs; it does not invent speaker identities, emotions or lore. `creative_candidate` is only a role-based candidate flag, not a semantic creativity judgment. Future speaker/style conditions should use real evidence and equal information for all compared systems.
+## What the model saw
 
-All candidate message prefixes were checked using the local tokenizer. Selected complete sequences reach 662 tokens and supervised suffixes 281, within the proposed 1,024 sequence and 512 completion limits without truncation. Actual trainer masking and model loading remain unverified.
+The complete records in `canonical/` let us trace each example to the original archives. The files in `training/` contain the fields used in training.
 
-## Evidence and limits
+| Fields | Use |
+|---|---|
+| English source, module, localization key and English event title when available | Input to supervised fine-tuning |
+| Original Chinese translation | Assistant answer during SFT, separate reference for the GRPO reward |
+| Evaluation source and reference | Separate files so that the evaluation prompt contains no answer |
+| Path, line, hash, text type, complexity, risk flags, selection reasons, token counts and group and split IDs | Selection and analysis |
 
-The final audit passes 71 integrity/group/export checks, with 8 rule tests passing. It independently retokenizes 15 exported records. These are engineering checks, not semantic certification, proof of all possible leakage or evidence of model improvement. Unknowns include historical source-version equality, platform review stages, row authorship, pretraining exposure and indirect script/semantic paraphrase links. One previously identified semantic concern remains held; project translations are preserved verbatim.
+The `creative_candidate` flag identifies text roles that might call for creative translation. We did not infer emotions, speaker identities or fictional history. A study of speaker or style cues would need documented information shared equally across systems.
 
-An earlier development grouping by whole files/namespaces left only two test groups. It was replaced with script relationship grouping and test group-size caps before any model generation. Draft packages remain local; the final IDs and hashes are separately frozen. See the later [validation comparison with shared guidance (Chinese)](../shared-assets-valid-20260924-presentation/README_ZH.md).
+## Checks before training
 
-Local paths from the experiment directory: `data/prepared/ek2-real-v0.1/README.md`, `data/prepared/ek2-real-v0.1/annotation_preview.csv` (80 rows), and `data/prepared/ek2-real-v0.1/training/sft/train.jsonl`. Corpus text remains ignored by Git. Attribution and licensing follow the [experiment notice](../../README.md#corpus-attribution-and-licensing).
+The local tokenizer verified every candidate’s prompt prefix. The longest selected sequence took 662 tokens and the longest supervised answer took 281. Both fit the planned limits of 1,024 and 512 tokens. At this stage we had yet to load the model or verify which tokens the trainer would include in the loss.
+
+All 71 checks on the data, groups and exports passed, as did eight tests of the rules. The audit independently tokenized 15 exported records. These checks cannot tell us who translated each passage, how it was reviewed, whether the historical English matched our snapshot or what the model saw during pretraining. Indirect links between stories may remain. We kept one previously identified case of questionable meaning out of the split.
+
+An earlier draft grouped whole files and namespaces, leaving just two independent groups in the regular test. Before generating translations we switched to script relationships, capped test group sizes and recorded the final IDs and hashes. The drafts remain local. For a later comparison using the same validation set, see [glossary and style guidance (Chinese)](../shared-assets-valid-20260924-presentation/README_ZH.md).
+
+The local corpus directory `data/prepared/ek2-real-v0.1/` contains `README.md`, an 80-row `annotation_preview.csv` and `training/sft/train.jsonl`. The public repository omits the full game text. See [attribution and licensing](../../README.md#corpus-attribution-and-licensing).
 
 - [summary.json](summary.json): Counts, source labels, groups, lengths and hold reasons.
 - [audit.json](audit.json): Final automated checks and auditor fingerprint.

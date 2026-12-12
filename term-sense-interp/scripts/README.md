@@ -4,9 +4,9 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Start with [the saved inputs](../data/processed/README.md). For a term such as ace, inspect the prompt builder, then the position and scoring helpers. Use the generation scripts to check what the model wrote, and the intervention scripts to see what changed when part of the internal state was replaced.
+Find *ace* in [the saved inputs](../data/processed/README.md). The prompt builder shows how the model saw the word. The scoring helpers identify the location and the two candidate tokens. The generation and intervention scripts show how the program recorded the original answer and what happened after replacing a vector.
 
-The numbers are historical file names. Running every file in order would include downloads, model runs and obsolete code. To check a published figure without inference, start with the [saved analysis](../results/completion/interpretability/README.md). Later experiments keep their code beside their results.
+The numbers in the filenames reflect the order in which the scripts were developed. Some download models or run inference, while others preserve earlier methods. To check a published figure from existing records, start with the [saved analysis](../results/completion/interpretability/README.md). Later studies keep code beside the results.
 
 ### Build prompts and select terms
 

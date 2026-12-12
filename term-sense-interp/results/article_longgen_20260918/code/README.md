@@ -1,10 +1,10 @@
-# How generation stopped
+# Did the model stop on its own?
 
 English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-The runner keeps the chosen examples and decoding rule while increasing the length limit. Read the [observations](../observations.jsonl) alongside it to distinguish an emitted end marker from reaching the cap.
+The script kept the original examples and the rule for choosing the next token. It raised the limit to 1,024 tokens. The [six responses](../observations.jsonl) show which runs produced an end marker and which reached the limit.
 
 ### Generation program
 

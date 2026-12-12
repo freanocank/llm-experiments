@@ -1,10 +1,10 @@
-# Rank 8, half learning rate and validation loss
+# Rank 8 with the learning rate halved
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Step 1,006 was selected. Lower loss means greater probability assigned to the reference text. Configurations are public and weights stay local.
+We selected the checkpoint at step 1,006. Lower validation loss means the model assigned higher log probabilities, on average, to the reference tokens. The repository includes the configurations. Weights remain local.
 
 | Step | Validation loss |
 |---:|---:|
@@ -14,7 +14,7 @@ Step 1,006 was selected. Lower loss means greater probability assigned to the re
 | 1,000 | 1.35337 |
 | 1,006 | 1.35062 |
 
-- [Check training and run status](../../runs/2026-09-22_sft_lr5e6_01/README.md)
+- [Training log and run status](../../runs/2026-09-22_sft_lr5e6_01/README.md)
 - [Checkpoint selection](selection.json)
 - [step-0250](step-0250/)
 - [step-0500](step-0500/)
@@ -22,4 +22,4 @@ Step 1,006 was selected. Lower loss means greater probability assigned to the re
 - [step-1000](step-1000/)
 - [step-1006](step-1006/)
 
-[Back to the parent guide](../README.md)
+[All adapters](../README.md)

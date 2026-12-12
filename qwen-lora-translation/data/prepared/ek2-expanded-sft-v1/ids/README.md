@@ -1,10 +1,9 @@
-# IDs for the expanded training set
+# IDs for the first 6,463 training examples
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The local `train_sft.jsonl` identifies the 6,463 selected training items. The corresponding texts are stored separately in canonical.
+The local file `train_sft.jsonl` lists the selected IDs. Look up each ID in the corresponding [bilingual records](../canonical/README.md) to find the source text and its translation.
 
-
-[Back to the parent guide](../README.md)
+[Back to the expanded corpus](../README.md)

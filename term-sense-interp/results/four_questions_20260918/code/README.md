@@ -4,7 +4,7 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Check which two candidates were supplied in the input, then follow the scoring and generation steps separately. For craft the model generated 制作, outside the supplied pair 合成 and 手艺. The [case file](../negative_correct_cases.json) keeps the original scores and first line.
+The input builder stores two translations for scoring. For *craft* it chose 合成 (“combine”) and 手艺 (“skill”). The model wrote 制作 (“make”). Follow the scoring and generation steps separately, then check the first line and all three scores in the [case file](../negative_correct_cases.json).
 
 ### Build prompts
 

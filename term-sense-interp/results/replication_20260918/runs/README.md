@@ -4,14 +4,20 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-For each setting, 20 terms × (one everyday sentence + three game sentences with two example sets each) = 140 observations. Only craft, kite and support were selected for the 48 replacements. Across all five settings that gives 700 observations and 240 replacements.
+In each setting we tested 20 terms. Each term appeared in one everyday sentence and three game sentences. Each game sentence came with two sets of examples. That made 140 observations per setting. We also ran 48 interventions per setting on *craft*, *kite* and *support*. The five runs together contain 700 observations and 240 interventions.
 
-Compare the two Instruct runs to isolate input format. Compare Qwen7B Base and Instruct on plain text to keep format fixed. The [report](../FINAL_REPORT.md) compares changes within each model. Raw scores are on different scales.
+## What happened to *support*?
 
-### Plain text
+All five runs used the same sentence about a player roaming mid. Compare the first two answer columns to see what happened when we replaced four everyday examples with game examples. For the final column we returned to the everyday examples and replaced a state at the answer position using each of two other game sentences in turn.
 
-[qwen14b_base_plain](qwen14b_base_plain/README.md) · [qwen7b_base_plain](qwen7b_base_plain/README.md) · [qwen7b_instruct_plain](qwen7b_instruct_plain/README.md) · [yi9b_base_plain](yi9b_base_plain/README.md)
+| Model and format | Everyday examples | Mixed examples | Two same-term state replacements |
+|---|---|---|---|
+| [Qwen2.5-7B Base, plain text](qwen7b_base_plain/README.md) | 支持 | 辅助 | Both produced 辅助 |
+| [Qwen2.5-7B Instruct, plain text](qwen7b_instruct_plain/README.md) | 辅助位 | 辅助 | Both kept 辅助位 |
+| [Qwen2.5-7B Instruct, chat](qwen7b_instruct_chat/README.md) | 支持 | 辅助 | Both produced 辅助 |
+| [Qwen2.5-14B Base, plain text](qwen14b_base_plain/README.md) | 支持 | 辅助 | Both kept 支持 |
+| [Yi-1.5-9B Base, plain text](yi9b_base_plain/README.md) | 支持 | 辅助 | Both produced 辅助 |
 
-### Chat template
+支持 means “help” in general. Both 辅助 and 辅助位 can name the support role. The plain-text Instruct answer already fit the sentence.
 
-[qwen7b_instruct_chat](qwen7b_instruct_chat/README.md)
+Compare the two Instruct rows to study formatting. Compare Qwen2.5-7B Base and Instruct on plain text to hold the format fixed. Because raw scores can have different scales across models, the [report](../FINAL_REPORT.md) measures how scores changed within each setting.

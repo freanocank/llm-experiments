@@ -4,9 +4,9 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-216 distinct terms × 8 layer indices × 4 operations = 6,912 rows. [Combined file](../exp166-7b.jsonl).
+216 distinct terms × 8 layers × 4 operations = 6,912 rows. [Combined file](../exp166-7b.jsonl).
 
-This earlier design used four operations. Check the [exclusion note](../../void/VOID.md) before quoting it. The later design added a self-replacement control.
+The four operations here predate the check that restores a vector to its original position. The [exclusion note](../../void/VOID.md) explains how to spot earlier files affected by the zeroing error.
 
 | File number | Terms in file order | Rows |
 |---|---|---:|

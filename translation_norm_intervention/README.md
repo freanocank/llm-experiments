@@ -6,23 +6,25 @@
 
 *The sweet brown fruit sold at the market was a date.* Qwen2.5-1.5B-Instruct translated the fruit as 枣 (*date*). With the same sentence and prompt, doubling one vector at the word *date* changed the fruit to 苹果 (*apple*). [Compare the saved translations](extension_reports/2026-10-17/selected-case-review.csv).
 
-Each layer passes a list of numbers, the residual vector, to the next layer at each position. We multiply that vector by a positive number once, at one input position. Its length changes immediately. Its direction can change later as the model continues to process the sentence.
+The model represents each input token with a list of numbers called a **residual vector**. Think of the vector as an arrow with a length and a direction. At one layer, we multiply every number in the vector for *date* by two. That doubles its length and leaves its direction unchanged at that instant. The next calculation can change both.
+
+Asking for the word alone gives us a different experiment. The model starts with 葡萄 (*grape*), switches to 日期 (*calendar date*) when we double the vector, and returns to *grape* when we restore it. We can undo the change and still have a bad translation.
 
 ## How often did the text change?
 
-Each cell counts outputs that differed from the same model's unmodified response on 24 sentences. Layers are numbered from zero. A single changed character counts.
+We used the same 24 validation sentences in each row. For each one, we compared the model’s translation before and after scaling the vector at the target word. A single changed character counts. Layers are numbered from zero.
 
-| Task, scaling the target word | Layer 7 × 0.5 | Layer 3 × 2 | What to watch for |
+| Model and task | Halve at layer 7 | Double at layer 3 | What changed? |
 |---|---:|---:|---|
-| [1.5B, marked word](runs/2026-10-17_radial_marked_cpu_fp32_03/README.md) | 8/24 | 7/24 | We chose the settings on 36 other sentences before testing these 24. |
+| [1.5B, marked word](runs/2026-10-17_radial_marked_cpu_fp32_03/README.md) | 8/24 | 7/24 | We chose these settings on 36 other sentences before testing these 24. |
 | [7B, marked word](runs/2026-10-17_7b_fixed_transfer_01/README.md) | 1/24 | 1/24 | Both changes rephrased a sense of *palm*. |
 | [1.5B, full sentence](runs/2026-10-17_sentence_transfer_01/README.md) | 14/24 | 11/24 | Changes included paraphrases and the fruit error above. |
 
-The follow-ups reuse the same sentences. Full sentences give the model more places to make a change. These counts cannot rank translation quality. There was no independent blind human review.
+A full sentence offers more opportunities for a wording change. The count gives equal weight to a paraphrase and a mistranslation. The examples below show both kinds of change. The study had no blind human ratings.
 
 ## Follow a result back to the data
 
-- [Restoring the original vector](runs/2026-10-17_geometry_restoration_01/README.md) can bring back a wrong answer. Asked for just *date*, the model originally returned 葡萄 (*grape*). The [three follow-ups](extension_reports/README.md) compare different places to restore a vector.
+- [Which part of the vector matters?](runs/2026-10-17_geometry_restoration_01/README.md) Compare restoring its length, its direction or both. The [three follow-ups](extension_reports/README.md) also show what changed with a larger model and with full sentences.
 - [Seven runs](runs/README.md) include interruptions, failed numerical checks and responses in the wrong language. [Twelve diagnostics](diagnostics/README.md) explain why the prompt and computing setup changed.
 - The [artifact register](../.project/artifacts/local-artifacts.json) identifies arrays held locally. The per-sentence outputs and tables are public.
 

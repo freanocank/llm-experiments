@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-With 1.5B the largest error was still 0.421875, above the 0.25 limit.
+Would a smaller model bring the two sets of scores closer together? On the same banking example, the largest difference for 1.5B with BF16 was **0.421875**. That was smaller than the [7B difference](../2026-10-17_cache_precision_01/README.md) but still above the limit of 0.25.
 
-We held the generated text fixed in the same banking example. Cached and fresh calculations still gave different scores.
+Both calculations used the same text. One reused the attention cache and the other started from scratch.
 
 [Plan](protocol.json) · [Records](results.jsonl) · [Summary](summary.json)
 

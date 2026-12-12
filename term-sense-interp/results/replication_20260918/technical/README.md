@@ -4,7 +4,7 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-In this two-input test the program reproduced the original candidate gap and the top choice. Copying a state back into its own position left both the gap and generated answer unchanged. This checks the implementation before the [five-setting comparison](../runs/README.md).
+The program reproduced the original difference between the two candidate scores and the top choice for the next token. Putting the original vector back in place left both the score difference and the full response unchanged. We used two inputs for this check before making the [comparison across five settings](../runs/README.md).
 
 ### Inputs and outputs
 

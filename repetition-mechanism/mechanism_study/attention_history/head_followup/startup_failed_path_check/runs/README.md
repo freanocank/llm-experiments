@@ -1,13 +1,11 @@
-# Records from the interrupted path check
+# The interrupted launch
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-These files document the first launch and where it stopped. The [failure note](../NOTE.md) describes the correction.
+The manifest records the configuration at startup. The status file shows where the check stopped. See the [explanation](../NOTE.md) or go directly to the [completed trials](../../runs/README.md).
 
-**Check configuration and exit status**
+- **Configuration and exit status**  [run_manifest.json](run_manifest.json) · [status.json](status.json)
 
-[run_manifest.json](run_manifest.json) · [status.json](status.json)
-
-[Back to the parent guide](../README.md)
+[Why the launch stopped](../README.md)

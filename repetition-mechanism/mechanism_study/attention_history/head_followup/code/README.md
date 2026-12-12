@@ -1,17 +1,14 @@
-# From head selection to intervention
+# How we selected and masked attention heads
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Selection used random sequences. Testing used the model’s own loops. Look for the distinction between hiding a whole region and hiding selected positions.
+`head_router.py` ranks heads on repeated random sequences. For a control, `matched_random` draws the same number of other heads from each layer. `run_heads.py` tests both sets on the original loops, either hiding all repeated text or hiding specific positions within it.
 
-**Inspect selection and masking**
+The [trial comparison](../head_comparisons.csv) records the first point at which each continuation differed.
 
-[head_router.py](head_router.py) · [run_heads.py](run_heads.py)
+- **Head selection and masking**  [head_router.py](head_router.py) · [run_heads.py](run_heads.py)
+- **Comparisons across trials**  [analyze_heads.py](analyze_heads.py)
 
-**Check comparisons between controls and candidates**
-
-[analyze_heads.py](analyze_heads.py)
-
-[Back to the parent guide](../README.md)
+[Attention head experiment](../README.md)

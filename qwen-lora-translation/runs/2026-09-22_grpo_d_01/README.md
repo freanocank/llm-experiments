@@ -1,14 +1,14 @@
-# Where the D run stopped
+# Run D ended after 82 updates
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The run was interrupted before the next step finished. The last complete record covers group 83, after 82 parameter updates.
+We interrupted this run while investigating the numerical mismatch in run C. The last complete log entry covers group 83, by which point the model had made 82 parameter updates.
 
-- [Check run status and file identities](run-manifest.json)
+- [Run manifest and file hashes](run-manifest.json)
 - [Inputs and settings](inputs/)
 - [Run logs](logs/)
-- [Where execution stopped](logs/failure.txt)
+- [Failure log](logs/failure.txt)
 
-[Back to the parent guide](../README.md)
+[All runs](../README.md)

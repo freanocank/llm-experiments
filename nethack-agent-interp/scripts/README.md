@@ -1,9 +1,20 @@
-# Offline checks
+# How to check the early game records
+
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Run `python3 -B scripts/verify.py` from the project directory. [verify.py](verify.py) verifies imported files, event rows, the handoff, earlier batches and mirror pairs. It uses [audit_run.py](audit_run.py) to review the December trace and [replay.py](replay.py) to compare skill logic on recorded observations. No game or model is launched.
+From the `nethack-agent-interp` directory, run the following command with Python. It reads saved files without starting NetHack or loading a model.
 
-[check_mirror.py](check_mirror.py) verifies the raw calls, token positions, score order and early stop.
+```sh
+python3 -B scripts/verify.py
+```
+
+[verify.py](verify.py) checks the imported files, event rows, September handoff, earlier trials and mirror pairs. To follow a particular check, open the corresponding script.
+
+| Question | Script |
+|---|---|
+| Do the December requests agree with the recorded observations? | [audit_run.py](audit_run.py) |
+| Would another version of the skill choose a different route on the same screen? | [replay.py](replay.py) |
+| Did the agent choose the open square often enough to continue? | [check_mirror.py](check_mirror.py) scores the saved calls again and checks token positions, score order and the stopping rule. |

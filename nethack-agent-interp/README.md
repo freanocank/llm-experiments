@@ -4,7 +4,7 @@
 
 <!-- directory-readme: v1 -->
 
-Qwen3.5-4B has two moves to reach a marker. In room v00, A is due north and B is due south. Here is the first move it proposed for each request.
+The agent sees a map and has two moves to reach a letter. In room v00, **A is due north and B is due south**. We asked Qwen3.5-4B to go to A, then started over in the same room and asked it to go to B.
 
 | Text beside the map, translated from Chinese | Asked for A | Asked for B |
 |---|---|---|
@@ -12,13 +12,17 @@ Qwen3.5-4B has two moves to reach a marker. In room v00, A is due north and B is
 | Moving west decreases x | West | West |
 | Letters mark locations | North | South |
 
-The first two sentences describe the same rule. Both moves changed and both stayed wrong. Across [24 rooms](runs/2026-12-12_nle_confirm_09/README.md), rewording the rule changed 47/48 decisions. Changing only the target changed 5/48. Each room contributed two comparisons.
+The first two sentences describe the same rule. Rewording it made the agent switch from one wrong move to another. With a sentence about the labels, the agent picked the right direction for each target.
 
-## Follow the evidence
+Across [24 rooms](runs/2026-12-12_nle_confirm_09/README.md), the first move changed in **47 of 48** comparisons when we reworded the rule and **5 of 48** when we changed the target. Each room supplied two comparisons of each kind.
 
-- **Did the target affect the scores?** The order of north and south can reverse while east still wins. [Swapping A and B on the same map](runs/2026-12-12_nle_confirm_09/outputs/swap.md) tests a fixed preference for a letter.
-- **Did an internal change improve play?** [Study 10](runs/2026-12-12_nle_causal_10/README.md) weakened the preference for the direction mentioned in the prompt. In [Study 11](runs/2026-12-12_nle_arrival_11/README.md), both the fixed layer 24 shift and its control reached 0/48 targets in two moves.
-- **What if the goals form a right angle?** In [Study 12](runs/2026-12-12_nle_readout_12/README.md), subtracting scores from paired requests recovered more correct directions offline. Actual game moves were evaluated separately.
+## Did the agent notice which letter we asked for?
+
+The scores for north and south could change places even when east still had the highest score. [Swapping A and B on the map](runs/2026-12-12_nle_confirm_09/outputs/swap.md) helped separate a preference for a letter from a response to its location.
+
+In [Study 10](runs/2026-12-12_nle_causal_10/README.md), adding a fixed vector at layer 24 led to more first moves toward the goal, and also more moves in the opposite direction. [Study 11](runs/2026-12-12_nle_arrival_11/README.md) let the agent take both steps. It reached the target **0 times in 48 attempts** with the vector and **0 times in 48** with its values shuffled.
+
+[Study 12](runs/2026-12-12_nle_readout_12/README.md) placed the targets on adjacent sides of the agent. Comparing scores from two requests helped us identify the correct direction after the fact. To see what the agent could do during play, we also gave it a table of coordinates.
 
 ## Find the records
 
@@ -30,4 +34,4 @@ The first two sentences describe the same rule. Both moves changed and both stay
 | Inspect screens, tool requests and actions | [Data guide](data/README.md) · [Imported file hashes](inventory.json) |
 | Recheck early traces or compare past code | [Offline checks](scripts/README.md) · [Archived skill versions](frozen/README.md) |
 
-Arrival measures whether the agent reached an experimental marker within a step limit. These tasks do not estimate the probability of winning a full game.
+We put the markers on floor tiles in NetHack. An arrival means reaching the requested tile within the allowed moves. Winning a full game also requires exploration and survival over many turns.

@@ -4,7 +4,7 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-The initial support check reproduced 支持 with a candidate gap of −4.875. The run saved four vectors for two positions at two layers. Inspect changed_positions to see what actually moved. The full 20-term comparison is in [the report](../FINAL_REPORT.md).
+Before changing any vectors we checked that the model still translated *support* as 支持 (“help”) and that its margin for 辅助 over 支持 was −4.875. We then saved four vectors, one for each combination of two positions and two layers. In the checks file, `changed_positions` lists the locations affected by each test. See the [20-term comparison](../FINAL_REPORT.md) for the full results.
 
 ### Model and precision
 

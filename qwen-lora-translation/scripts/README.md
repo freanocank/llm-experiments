@@ -4,7 +4,7 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Several versions can address one task. Check the [run records](../runs/README.md) for the code and settings in effect before reading these implementations. A date or `v2` suffix may indicate a retry or supplemental analysis. Running programs can write files, load models or call paid services. To check aggregate scores, use the [read-only example](../reports/README.md).
+The [run records](../runs/README.md) identify the code and settings behind each result. A later script may retry a failed run or answer a different question. If you only want to check the scores, the [short Python example](../reports/README.md) reads the published summaries. Some scripts here write files, load models or call paid services.
 
 | Question | Code to read |
 |---|---|

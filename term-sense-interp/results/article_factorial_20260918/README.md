@@ -4,7 +4,7 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Use the same 20 terms, three game sentences per term and two example sets. Each of the four combinations saw the same 120 tasks. Compare ordinary text with chat formatting separately for each model, counting only the first 32 generated tokens.
+We gave Qwen2.5-7B Base and Instruct the same 120 tasks in two formats. Each task came from one of 20 terms, three game sentences per term and two sets of examples. We counted end markers and extra lines within the first 32 generated tokens.
 
 | Model and input | Reached the end marker | Added lines |
 |---|---:|---:|
@@ -13,9 +13,9 @@ Use the same 20 terms, three game sentences per term and two example sets. Each 
 | Instruct · plain | 3/120 | 118/120 |
 | Instruct · chat | 120/120 | 6/120 |
 
-Instruct with chat formatting stopped every time, yet six answers contained additional lines. Stopping and following the one-line request differ. Neither establishes translation quality.
+With the chat template, Instruct reached an end marker every time. Six responses still had extra lines before that marker. A reviewer checking the one-line instruction would flag those six and judge the meaning of the translations separately.
 
-The 120 Base/chat answers filled in the missing combination. The other three groups reused earlier records. The first 32 tokens of longer runs are part of the same answer. The [six extended examples](../article_longgen_20260918/README.md) and two Base/chat examples explain the eight rows in the report’s second table.
+We generated 120 new responses for Base with a chat template and reused earlier records for the other three groups. For longer responses we counted the first 32 tokens of the same run. The [six extended examples](../article_longgen_20260918/README.md) and two more from Base with chat formatting make up the eight rows of the second table.
 
 ### Report and counts
 

@@ -4,7 +4,7 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Start with the preparation and small test to locate the last token on the term line and the last token in the full prompt. Then follow a single run to see how a state was captured and replaced. The series driver repeats the comparison for the 20 terms.
+The preparation script and small test identify two tokens, the last on the line naming the term and the last in the entire prompt. Follow `run.py` to see how the program saved and replaced a vector at each position. The batch script repeats the comparison across 20 terms.
 
 ### Prepare and check positions
 

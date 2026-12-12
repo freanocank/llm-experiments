@@ -4,7 +4,7 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The [reserve review](reserve-qe-20260922/README.md) scored 9,255 translations. The first pass added 5,457 to the original 1,006, giving 6,463 examples. Another 465 followed. Scores helped select material for review. See [both additions](../data/prepared/README.md).
+We began with 1,006 supervised examples. We used scores from the [review of 9,255 reserve translations](reserve-qe-20260922/README.md) to guide selection. The training set grew [in two stages](../data/prepared/README.md), first to 6,463 examples and then to 6,928.
 
 ## Did training help?
 
@@ -13,13 +13,13 @@ The [reserve review](reserve-qe-20260922/README.md) scored 9,255 translations. T
 | Initial training, 200 validation items | Qwen’s COMET rose from 0.8168 to 0.8294. Validation influenced checkpoint selection. | [Training curves](sft-2026-09-22-v2/README.md) and [three-system validation](validation-2026-09-22-v2/README.md) |
 | Different seeds, 300 regular items | Seeds 42 and 43 each had one overlong output, preventing a three-seed COMET mean. Seed44 trailed the ten-run DeepSeek mean on all three metrics. | [Regular results](independent-test300-20260927/summary.json) and [full-text capacity](independent-test300-20260927/full-text-capacity.json) |
 | Fixed Seed44, 100 challenge items | The ranking reversed on these difficult items. All 1,300 translations were scored. Independent blind review is incomplete. | [Challenge results](challenge100-20261012/summary.json), [score checks](challenge100-queue-20261012/metrics-independent-audit.json) and [reference limitations](challenge100-validity-review-20261012/coverage-scorecard.md) |
-| Further training on 61 preference pairs | Some training examples improved while aggregate development and previously seen test results declined. Averaging the LoRA parameters of both versions also left the original model in place. | [Preference training](seed44-semantic-queue-20261014/closure.json) and [parameter averaging](seed44-half-mix-queue-20261014/closure.json) |
+| Further training on 61 preference pairs | Some training examples improved while aggregate development and previously seen test results declined. Averaging the two sets of LoRA parameters also produced lower scores than the original Seed44 checkpoint. | [Preference training](seed44-semantic-queue-20261014/closure.json) and [parameter averaging](seed44-half-mix-queue-20261014/closure.json) |
 
-[November’s format review](replay-structure-review-20261117/README.md) asked whether revisiting lines with complex variables improved formatting. Of 500 existing translations per training method, each had six flags, with four in common. A flag calls for inspection.
+[November’s format review](replay-structure-review-20261117/README.md) asked whether revisiting lines with complex variables improved formatting. The checks flagged six of 500 translations in each run. Four of the same passages triggered flags in both runs. Reviewers would need to inspect the translations to tell which flags indicate errors.
 
-## Check both sets from this directory
+## Recalculate the comparisons from the published scores
 
-Run this Python 3 snippet here to read the two summaries. It prints Seed44’s score and the arithmetic mean of ten DeepSeek runs for each metric. Each round translated the same sources.
+Run this Python 3 snippet in `reports/` to read the two summaries. It prints Seed44’s score and the arithmetic mean of ten DeepSeek runs for each metric. Each round translated the same sources.
 
 ```python
 import json

@@ -4,9 +4,13 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Start with the two completion runs. At each layer, compare the same term with the same input. Subtract the original candidate gap (base_margin) from the gap after replacement (margin) to get shift. A positive shift favors the gaming candidate relative to the everyday one. Another word may still win.
+Start with one of the two `completion` runs below. Pick a term and a layer, then compare the rows for different operations on that same input. Each row records the gap between the game and everyday candidates before and after the change.
 
-The [paired comparison](../completion/interpretability/README.md) explains why matching the size of a change matters. Each row below links the complete file and a term index for its parts. Counting both would duplicate observations.
+`shift = margin − base_margin`
+
+A positive `shift` means the game candidate gained ground. It could still be behind the everyday candidate, or a third translation could lead both. The [paired comparison](../completion/interpretability/README.md) shows how to compare changes of similar size.
+
+Each row in the index below gives you two ways to read the same data. Open the combined file to calculate totals or use the term index to find one example in a smaller file.
 
 | Run | Unique terms | Rows | Find a term | Execution record |
 |---|---:|---:|---|---|

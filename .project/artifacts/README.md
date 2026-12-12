@@ -17,8 +17,10 @@
 
 [最初的公开范围](../evidence/publication-scope-20261017.json)记录哪些材料留在本地。后续增加附件时只登记已停止写入的文件，并保留旧版本供比对。
 
-## Which files are available?
+## How do I find a file mentioned in a report?
 
-The [register](local-artifacts.json) lists paths, byte counts and SHA-256 hashes for local arrays, archives, adapters and other files. An empty download URL means the file has no public download. Some withheld files have no entry. The October snapshot contained 8,917 entries. The [NetHack study](../../nethack-agent-interp/README.md) added 33 in December, bringing the count to 8,950.
+Search the [file register](local-artifacts.json) by name or relative path. Each entry gives the size in bytes and a SHA-256 hash so you can check a copy you already have. A `null` download URL means there is no public download. Some private material, including source texts and model weights, falls outside the register.
 
-Use `python3 -B .project/scripts/check_repo.py` to check a public checkout. Add `--local-artifacts` only when the registered files are available locally. See [public evidence and verification](../docs/公开范围.md).
+The register still shows the date of the October snapshot, which listed 8,917 files. In December the [NetHack study](../../nethack-agent-interp/README.md) added 33 activation files, bringing the total to 8,950.
+
+To check a public clone, run `python3 -B .project/scripts/check_repo.py` from the repository root. If you also have all the registered files, add `--local-artifacts` to check them too. See [what the repository includes](../docs/公开范围.md).

@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-The process exited with code 139 while loading the model. The log gives no cause.
+The 7B process exited with code 139 while loading the model on the Mac GPU. The log ends before the first score and gives no cause for the exit.
 
-We had planned to compare two calculations on the banking example. Loading stopped before the first score.
+We had planned to check whether reusing earlier calculations changed the next-token scores for the sentence about a bank.
 
 [Plan](protocol.json) · [Reason for stopping](failure.json)
 

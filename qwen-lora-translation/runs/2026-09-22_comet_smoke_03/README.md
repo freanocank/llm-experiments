@@ -1,14 +1,14 @@
-# The third COMET attempt stopped at prediction
+# COMET failed on the first prediction
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The prediction interface combined zero workers with a fork setting on macOS. The next attempt used one worker.
+The third attempt reached prediction. On macOS the prediction call specified a fork-based multiprocessing context with zero workers. We tried one worker in the next run.
 
-- [Check run status and file identities](run-manifest.json)
+- [Run manifest and file hashes](run-manifest.json)
 - [Inputs and settings](inputs/)
 - [Run logs](logs/)
-- [Where execution stopped](logs/failure.txt)
+- [Failure log](logs/failure.txt)
 
-[Back to the parent guide](../README.md)
+[All runs](../README.md)

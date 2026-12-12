@@ -1,16 +1,16 @@
-# Where the D run stopped
+# Run D reached the same COMET limit as run C
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Group 216 exceeded the COMET input limit. The last complete record covers group 215, after 211 parameter updates. The scorer rejected a partial input.
+Both runs stopped at group 216 because a candidate exceeded COMET’s input limit. The last complete entry for D records 215 groups and 211 updates. No partial translation received a score.
 
-- [Check run status and file identities](run-manifest.json)
+- [Run manifest and file hashes](run-manifest.json)
 - [Inputs and settings](inputs/)
 - [Run logs](logs/)
-- [Where execution stopped](logs/failure.txt)
+- [Failure log](logs/failure.txt)
 - [Follow-up diagnosis](logs/postmortem.json)
 - [Length checks](../2026-09-22_grpo_overflow_audit_01/README.md)
 
-[Back to the parent guide](../README.md)
+[All runs](../README.md)

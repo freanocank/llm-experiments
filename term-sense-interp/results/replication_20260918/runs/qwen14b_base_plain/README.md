@@ -1,4 +1,4 @@
-# Qwen2.5-14B Base· support in context
+# Qwen2.5-14B Base · Translating *support*
 
 English | [中文](README_ZH.md) · [Up one level](../README.md)
 
@@ -11,7 +11,9 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 | game_s0_everyday | 支持 | -2.625 |
 | game_s0_balanced | 辅助 | 2.0 |
 
-The first row uses everyday examples. The second mixes everyday and game examples while keeping the target sentence fixed. Read gen_first_line for the answer and first.margin for the two candidates. Check stop_reason for truncation.
+Changing the examples moved the first line from 支持 (“help”) to 辅助 (“the support player”). Replacing a state in the original run gave a different result. Both other game sentences also elicited 支持, and both swaps left 支持 in place. In one, the two candidate scores tied.
+
+In `observations.jsonl`, `gen_first_line` gives the answer and `first.margin` gives the difference between the two candidate scores. In `patches.jsonl`, look for `support` with `patch.kind` set to `same_game`. The `stop_reason` field records whether a length limit cut the response short.
 
 | Records | Rows | Launch | Configuration | Status | Log | Checks |
 |---|---:|---|---|---|---|---|

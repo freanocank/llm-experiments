@@ -4,7 +4,7 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-One experiment can have a proposal, an amendment after failure and a separate configuration used at execution. To check a specific result, identify the version in the [run records](../runs/README.md). For example, the [initial SFT input](../runs/2026-09-22_sft_01/inputs/config.json) used different tooling from the [MLX-LM proposal](mlx_lora.proposed.yaml).
+The [run records](../runs/README.md) identify the configuration behind each result. We kept earlier proposals and amendments so readers can trace changes after a failed run. For instance, the [first supervised run](../runs/2026-09-22_sft_01/inputs/config.json) used MLX-VLM, although the [original plan](mlx_lora.proposed.yaml) specified MLX-LM.
 
 | Question | Start here |
 |---|---|

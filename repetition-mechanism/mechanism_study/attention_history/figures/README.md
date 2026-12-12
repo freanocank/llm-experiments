@@ -1,17 +1,14 @@
-# Did leaving a loop restore a normal answer?
+# A lower bar means the wording changed sooner
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The values count consecutive matching tokens before the first change. Zero means the first token differed. At 48 the original pattern still held when observation ended. Check [actual continuations](../REPORT.md) for new repetitions.
+The bars count how many tokens still matched the original loop. A value of 48 means the old pattern lasted throughout the test. Zero means the very first token differed.
 
-**Compare masking loop history with masking other positions**
+Zero can still mean repetition. With one *craft* example and the loop history hidden at all layers, Instruct immediately switched to writing the character 惊 (“surprise”) over and over. See the [complete outputs](../trial_results.csv) or the [English results table](../runs/README.md).
 
-[history_mask.png](history_mask.png)
+- **Hiding repeated text or earlier text**  [history_mask.png](history_mask.png)
+- **Masking selected or random heads**  [candidate_heads.png](candidate_heads.png)
 
-**Compare selected heads with random ones**
-
-[candidate_heads.png](candidate_heads.png)
-
-[Back to the mechanism study](../../README.md)
+[Full report in Chinese](../REPORT.md) · [Mechanism study](../../README.md)

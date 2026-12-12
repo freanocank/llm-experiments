@@ -1,14 +1,14 @@
-# The second COMET attempt stopped at initialization
+# COMET setup failed while loading the checkpoint
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The loader passed `class_identifier` to a constructor that did not accept it. The failure preceded scoring.
+On the second attempt, the loader passed `class_identifier` to a constructor that did not accept that argument. Scoring stopped at initialization.
 
-- [Check run status and file identities](run-manifest.json)
+- [Run manifest and file hashes](run-manifest.json)
 - [Inputs and settings](inputs/)
 - [Run logs](logs/)
-- [Where execution stopped](logs/failure.txt)
+- [Failure log](logs/failure.txt)
 
-[Back to the parent guide](../README.md)
+[All runs](../README.md)

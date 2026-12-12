@@ -1,15 +1,15 @@
-# Why did the first short GRPO test stop?
+# The first GRPO trial stopped before updating the weights
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The same input produced four candidates. Token scores during generation and training differed by more than 0.05, so the run stopped before its first update.
+The model generated four translations of one source. For at least one token, the log probability computed during training differed from the one recorded during generation by more than 0.05. This triggered the stop rule before the optimizer took its first step.
 
-- [Check run status and file identities](run-manifest.json)
+- [Run manifest and file hashes](run-manifest.json)
 - [Inputs and settings](inputs/)
 - [Saved outputs](outputs/)
 - [Run logs](logs/)
-- [Where execution stopped](logs/failure.txt)
+- [Failure log](logs/failure.txt)
 
-[Back to the parent guide](../README.md)
+[All runs](../README.md)

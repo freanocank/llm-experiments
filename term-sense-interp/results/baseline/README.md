@@ -4,9 +4,9 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-For the corrected layer curves, open completion-7b-lens-v1 or completion-14b-lens-v1. Match the term and condition to the [input file](../../data/processed/dataset.jsonl). A row in one of these files measures one prompt at several layers. Additional layers do not add independent terms.
+For the corrected layer curves, open `completion-7b-lens-v1` or `completion-14b-lens-v1`. Match the term and condition to the [input file](../../data/processed/dataset.jsonl). One row tracks one prompt across several layers.
 
-The exp219 rows with the old examples were [excluded](../void/VOID.md). The files ending in backup, badcond7.bak or smoke preserve an earlier version or a technical check. The [rerun report](../completion/FINAL_REPORT.md) identifies the measurements used after repair.
+The [exclusion note](../void/VOID.md) explains why the old examples affected `exp219`. Filenames containing `backup`, `badcond7.bak` or `smoke` identify older versions or small program checks. The [rerun report](../completion/FINAL_REPORT.md) lists the measurements used after the fixes.
 
 ### Corrected layer readouts
 

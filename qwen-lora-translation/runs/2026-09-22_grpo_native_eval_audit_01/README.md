@@ -1,15 +1,15 @@
-# Could the 200 earlier translations be reproduced?
+# All 200 validation translations matched the earlier run
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-All 200 validation translations matched the earlier supervised model outputs. Reproducibility leaves translation quality an open question.
+We regenerated the translations under the original supervised model’s inference settings. Each output matched its earlier counterpart exactly. This check measures reproducibility, irrespective of whether the translations were accurate.
 
-- [Check run status and file identities](run-manifest.json)
+- [Run manifest and file hashes](run-manifest.json)
 - [Inputs and settings](inputs/)
 - [Saved outputs](outputs/)
 - [Results and checks](outputs/result.json)
 - [Run logs](logs/)
 
-[Back to the parent guide](../README.md)
+[All runs](../README.md)

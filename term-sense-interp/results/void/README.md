@@ -4,9 +4,9 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-The examples paired English sentences with whole Chinese sentences. Asked to translate a single term, the model could instead start with the subject of the sentence. That first token answers a different question. The measurement position also changed in the revised intervention.
+The original examples showed how to translate entire sentences. When the task asked for a single term, the model sometimes began with the subject of the sentence instead. In those cases we were scoring the opening of a sentence translation. The intervention also moved from the term line to the position where the answer begins.
 
-See the [exclusion note](VOID.md) for the replacement files in [baseline](../baseline/README.md). Keep these three files separate from the revised measurements.
+The [exclusion note](VOID.md) maps each of the three files below to its replacement in the [baseline records](../baseline/README.md). The revised analysis uses the replacements.
 
 ### Reason and replacement list
 

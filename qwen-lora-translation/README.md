@@ -1,43 +1,47 @@
-# Fine-tuning Qwen on Elder Kings 2 translations
+# Fine-tuning Qwen on translations from Elder Kings 2
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Can a small model trained on past game translations handle new lines from the same project? We fine-tuned Qwen3.5-4B on English to Simplified Chinese translations from *Elder Kings 2* and compared its translations with DeepSeek V4.1 Flash on the same source texts.
+We fine-tuned Qwen3.5-4B on English game text paired with its Simplified Chinese translation. How well would it handle new dialogue and instructions from the same game? We asked Qwen and DeepSeek V4.1 Flash to translate two sets of passages from *Elder Kings 2*.
 
-**The ranking changed with the test set.** Seed44 scored below the ten-run DeepSeek mean on all three automatic metrics for the 300 regular items. The same checkpoint scored higher on all three for 100 deliberately difficult items. The challenge set overrepresents selected topics and difficulties, so it cannot estimate average performance on everyday work.
+**Qwen trailed DeepSeek on all three metrics for 300 regular test items. The ranking reversed on 100 deliberately difficult items.** We used the same Qwen checkpoint for both tests. We call it Seed44 after the random seed used in training. DeepSeek scores are averages over ten runs on each set.
 
-A [follow-up format check](reports/challenge100-format-ablation-20261012/summary.json) found extra prompt headers in 150 of 1,000 DeepSeek translations. Removing these headers reduced Seed44’s COMET lead from 0.01686 to 0.00983. Masking recognizable game markup as well reduced it to 0.00403, with all three difference intervals spanning zero. This also removes some meaning, so the check cannot isolate semantic accuracy.
+## How formatting affected the challenge scores
 
-## Compare systems within each set
+A [closer look at the challenge translations](reports/challenge100-format-ablation-20261012/summary.json) revealed that DeepSeek had copied headings from the prompt into 150 of its 1,000 translations. Removing just those headings narrowed Qwen’s lead on COMET from 0.01686 to 0.00983.
+
+When we also stripped recognizable game markup from the sources, references and outputs, the gap fell to 0.00403. The intervals for the differences on all three metrics now included zero. Some markup carries meaning, so this last comparison tells us how sensitive the scores are to text processing. It cannot isolate translation accuracy.
+
+## Scores on the original outputs
 
 | Test set | System | COMET | BLEU | chrF |
 |---|---|---:|---:|---:|
-| [Regular, 300 items in 23 groups](reports/independent-test300-20260927/summary.json) | Supervised only | 0.83373 | 46.69 | 57.73 |
+| [Regular, 300 items in 23 groups](reports/independent-test300-20260927/summary.json) | Qwen after supervised fine-tuning | 0.83373 | 46.69 | 57.73 |
 | Regular | Seed44 | 0.83346 | 47.02 | 58.00 |
-| Regular | DeepSeek mean of ten runs | 0.84591 | 48.85 | 59.27 |
-| [Challenge, 100 items in 40 groups](reports/challenge100-20261012/summary.json) | Base Qwen | 0.82749 | 47.40 | 63.65 |
-| Challenge | Supervised only | 0.85598 | 57.35 | 71.21 |
+| Regular | DeepSeek, ten-run mean | 0.84591 | 48.85 | 59.27 |
+| [Challenge, 100 items in 40 groups](reports/challenge100-20261012/summary.json) | Qwen before project training | 0.82749 | 47.40 | 63.65 |
+| Challenge | Qwen after supervised fine-tuning | 0.85598 | 57.35 | 71.21 |
 | Challenge | Seed44 | 0.86487 | 58.05 | 72.54 |
-| Challenge | DeepSeek mean of ten runs | 0.84801 | 54.86 | 69.78 |
+| Challenge | DeepSeek, ten-run mean | 0.84801 | 54.86 | 69.78 |
 
-COMET estimates translation quality with a learned model. BLEU and chrF measure overlap with the existing project translation. Higher values are better for all three. Project translations may contain errors, and independent blinded review remains incomplete. The scores cannot tell us which system made fewer omissions or mistranslations. See [how scoring works](evaluation/README.md).
+Higher scores are better on all three metrics. COMET uses a model to estimate translation quality. BLEU and chrF measure overlap with the project’s existing Chinese translation. The references themselves can contain errors. We still need [independent, blinded review](evaluation/README.md) to tell which system makes fewer mistakes or omissions. The challenge set deliberately concentrates difficult cases, so its scores give little indication of performance on a typical assignment.
 
-The regular test originally called for three training seeds. Seeds 42 and 43 each produced a repetitive output too long for COMET. We kept both outputs and withheld the COMET means for those systems. Seed44 represents a single run. The table cannot establish consistency across seeds.
+We tested two other Qwen runs on the regular set. Both models, trained with seeds 42 and 43, started repeating themselves on the same passage. Each output exceeded COMET’s input limit. We retained both translations and left those two system means blank. The Seed44 row therefore represents a single training run.
 
-## How we got Seed44
+## How we trained and selected Seed44
 
-1. **Match and group the texts.** Matching by file path and key gave us 75,490 pairs. We shortlisted 12,427 prose candidates and grouped related event or story lines to reduce overlap between training and evaluation. [Inspect the splits](data/README.md).
-2. **Learn from past translations.** Supervised fine-tuning (SFT) used LoRA to train small additional matrices while keeping the 4-bit Qwen base fixed. The [first run](reports/sft-2026-09-22-v2/README.md) used 1,006 examples. The comparison above uses the expanded set of 6,928. [Worked LoRA example in Chinese](docs/06-LoRA逐步教学.md).
-3. **Compare translations of the same line.** Group relative policy optimization (GRPO) sampled four translations per source on 1,003 training items and adjusted the model using relative rewards. For random seed 44, scores on 200 validation items selected group 500 from four checkpoints. [Training settings](configs/grpo_half_lr_seed44_20260927.json).
-4. **Test the fixed checkpoint.** The challenge test made no parameter updates. Later [preference training](reports/seed44-semantic-queue-20261014/closure.json) and [parameter averaging](reports/seed44-half-mix-queue-20261014/closure.json) did not replace it. November’s [format review](reports/replay-structure-review-20261117/README.md) and [terminology screening](runs/2026-11-17_terminology_mix_audit_01/README.md) address different questions.
+1. **Pair related texts.** We matched English and Chinese entries by file path and key, yielding 75,490 pairs. We identified 12,427 prose candidates and [grouped related lines](data/README.md) so that an event’s title, description and options would stay together when we split the data.
+2. **Learn from existing translations.** For supervised fine-tuning (SFT), we kept the 4-bit Qwen weights fixed and trained small additional matrices using low-rank adaptation (LoRA). The [first run](reports/sft-2026-09-22-v2/README.md) used 1,006 examples. The fine-tuned models in the table used 6,928. See the [worked LoRA example in Chinese](docs/06-LoRA逐步教学.md).
+3. **Compare four translations of each source.** In group relative policy optimization (GRPO), the model generated four candidates for each of 1,003 training items. The relative rewards within each group guided the update. For seed 44, we evaluated four checkpoints on 200 validation items and selected the one saved after 500 groups. See the [training settings](configs/grpo_half_lr_seed44_20260927.json).
+4. **Evaluate the selected checkpoint.** We fixed the weights before opening the challenge set. After testing [preference training](reports/seed44-semantic-queue-20261014/closure.json) and [parameter averaging](reports/seed44-half-mix-queue-20261014/closure.json), we retained Seed44. In November, we revisited [formatting errors](reports/replay-structure-review-20261117/README.md) and checked the corpus for [examples of an ambiguous term](runs/2026-11-17_terminology_mix_audit_01/README.md).
 
-We adapted GRPO from [Balal and Güngör, EAMT 2026](https://aclanthology.org/2026.eamt-1.17/). We kept their reward weights and changed the quality term to a transformation of full-text MetricX (40%). The other terms were BLEU (30%), diversity (20%) and length (10%). BLEU also influenced training, which matters when interpreting its final scores. [Design and changes in Chinese](docs/07-实验矩阵与GRPO方案.md).
+We adapted the translation reward from [Balal and Güngör, EAMT 2026](https://aclanthology.org/2026.eamt-1.17/). We retained their weights but calculated the quality term from full-text MetricX scores (40%). The remaining terms were BLEU (30%), diversity (20%) and length (10%). BLEU thus influenced training as well as evaluation. See the [original design and revisions in Chinese](docs/07-实验矩阵与GRPO方案.md).
 
-## Where to look
+## Study materials
 
-To check the table, start with the aggregate files in the [report guide](reports/README.md). This public checkout omits original corpora, model weights and some individual translations. See the [local artifact guide](../.project/artifacts/README.md) for availability.
+The [report guide](reports/README.md) includes a short Python example for checking the scores above. The original corpus, model weights and some individual translations [remain local](../.project/artifacts/README.md).
 
 - [docs/](docs/README.md) — Study design, failures and results by question
 - [data/](data/README.md) — Corpora and the purpose of each split

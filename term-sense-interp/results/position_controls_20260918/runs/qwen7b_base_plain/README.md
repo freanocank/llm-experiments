@@ -1,4 +1,4 @@
-# Qwen2.5-7B Base· support in context
+# Qwen2.5-7B Base · Where did *support* change?
 
 English | [中文](README_ZH.md) · [Up one level](../README.md)
 
@@ -10,7 +10,9 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 |---|---|---:|
 | game_s0_everyday | 支持 | -4.875 |
 
-The unmodified answer was 支持. In the eight same-term tests (two sources × two positions × two layers), only the two at the answer position in block 25 produced 辅助. Check position_name, block and gen_first_line together.
+The baseline answer was 支持 (“help”). Two other game sentences prompted 辅助 (“the support player”). We tried copying a vector from each of those runs at two positions and two layers, giving eight tests. Only the two swaps at the answer position after block 25 produced 辅助.
+
+To check the eight results, find *support* in `patches.jsonl` and compare `position_name`, `block` and `gen_first_line`. The score column above compares the two proposed openings. The first line shows what the model wrote.
 
 | Records | Rows | Launch | Configuration | Status | Log | Checks |
 |---|---:|---|---|---|---|---|

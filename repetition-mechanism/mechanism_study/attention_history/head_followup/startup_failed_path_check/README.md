@@ -1,17 +1,14 @@
-# Why did the first launch stop?
+# Why the first launch stopped before inference
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-A check compared a resolved symbolic link with the configured path and stopped before loading the model. The [later run](../runs/README.md) contains the actual trials.
+The path check followed a symbolic link and compared the resulting path to the configured one. The paths differed, so the program stopped before loading the model. File sizes, modification times and configuration hashes matched.
 
-**Read the explanation and log**
+The [next launch](../runs/README.md) compared the configured paths consistently and produced the trial results.
 
-[NOTE.md](NOTE.md) · [run.log](run.log)
+- **Failure note and console output**  [NOTE.md](NOTE.md) · [run.log](run.log)
+- **Files and status at launch**  [frozen/](frozen/) · [runs/](runs/README.md)
 
-**Inspect the preserved files and launch status**
-
-[frozen/](frozen/) · [runs/](runs/README.md)
-
-[Back to the parent guide](../README.md)
+[Attention head experiment](../README.md)

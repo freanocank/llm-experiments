@@ -1,12 +1,12 @@
-# How to judge the 242 cases
+# How to review the 242 distinct answers
 
 English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Read the sentence and the first line in anonymous_cases before opening the labels. Check whether the answer expresses the right action or role. A label may be uncertain when the line is incomplete. A matching word alone cannot settle the intended sense.
+Read each sentence and the first line of the translation in `anonymous_cases.jsonl` before looking at the existing labels. For *craft*, “make” and “combine” can both fit the potion sentence. For *kite*, check which player is drawing the other along. If the sentence leaves the action ambiguous, keep the judgment uncertain.
 
-The labels are preliminary Agent judgments. Removing identifiers from the case file does not establish independent human review. Use case_id to trace a judgment back to its source after reviewing it.
+The AI reviewer knew the design even though the case file hides the settings. Of 242 distinct cases, 67 were marked uncertain. Independent human review is pending. Use `case_id` to find every run that produced the same case.
 
 ### Cases and criteria
 

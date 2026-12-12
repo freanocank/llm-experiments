@@ -4,20 +4,20 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The workbook places each English source beside the project translation and the translations from different models. **The Excel file, previews and backups contain game text and stay local.** Public records include [aggregate scores](../README.md), the [update receipt](../challenge100-queue-20261012/workbook-update-receipt.json) and [checks after saving](../challenge100-queue-20261012/workbook-postcommit-check.json).
+The workbook shows each English passage alongside its existing Chinese translation and each model’s version. **The Excel file, previews and backups contain game text and stay local.** Public records include [aggregate scores](../README.md), the [update receipt](../challenge100-queue-20261012/workbook-update-receipt.json) and [checks after saving](../challenge100-queue-20261012/workbook-postcommit-check.json).
 
 ## What to look for in the local workbook
 
 | Question | Where to look |
 |---|---|
-| How do translations differ? | 逐条对照 aligns the same 200 development items across columns. The yellow reviewer field remains in column J. System names are visible, so notes here are unblinded. |
-| How many passes helped? | 纯 SFT 轮数矩阵 preserves all four epochs. Validation loss selected the first. See the [epoch report](../sft-epochs-2026-09-22/README.md). |
-| Did a parameter change help? | Compare the same sources at the same step. Some plots space samples evenly. Steps 1,000 and 1,006 are only six updates apart. The COMET axis is zoomed. |
+| How do translations differ? | 逐条对照 aligns the same 200 development items across columns. Reviewers writing in the yellow cells in column J can see the system names. |
+| Which checkpoint had the lowest validation loss? | 纯 SFT 轮数矩阵 shows all four epochs. The first had the lowest loss. See the [epoch report](../sft-epochs-2026-09-22/README.md). |
+| Did a parameter change help? | Compare the same sources at the same step. Some plots space checkpoints evenly even though steps 1,000 and 1,006 are only six updates apart. The narrow range on the COMET axis also makes small changes look larger. |
 | How did systems handle the challenge? | 挑战集结果 gives scores, 挑战集100对照 aligns the 100 sources across systems and 挑战集案例 shows selected examples. |
 
 ## Why do older notes give different sheet counts?
 
-The workbook grew from 22 September 2026 onward. It had 37 sheets at one point on 23 September and 114 on 6 October. After the challenge update on 12 October, the verification record lists 190 sheets, 265 charts, 1,300 challenge translations and 220 new blank review cells. Blank fields await review.
+The workbook grew from 22 September 2026 onward. It had 37 sheets at one point on 23 September and 114 on 6 October. After the challenge update on 12 October, the verification record lists 190 sheets, 265 charts, 1,300 challenge translations and 220 new cells awaiting review.
 
 The later [preference comparison](../seed44-semantic-queue-20261014/closure.json) used a separate workbook. Raw generations, logs and scoring records remain with their runs. To trace a value, identify the update and check the [corresponding run](../../runs/README.md). See the [output guide](outputs/README.md) for the local file location.
 

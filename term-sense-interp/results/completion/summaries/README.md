@@ -4,7 +4,11 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Candidate scores use the supplied translation as a continuation. Layer readouts compare the initial tokens at selected stages in the model. Literal matching asks whether a generated first line equals a candidate. A synonym may miss both candidates even when it fits the sentence.
+The three groups of files answer different questions.
+
+- **Candidate scores** give the model a proposed translation and measure how likely it is to continue with that text.
+- **Layer curves** track how the scores for two candidate openings change as the model processes a prompt.
+- **Exact matches** count how often the model’s first line equals a candidate. A synonym can fit the sentence and still miss both lists.
 
 ### Candidate scores by condition
 

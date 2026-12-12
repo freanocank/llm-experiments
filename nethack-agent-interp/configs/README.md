@@ -1,17 +1,22 @@
-# Why the pilot stopped after eight questions
+# Why did the pilot stop after eight maps?
+
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-All eight tool requests were valid. Five answers were correct, but only one mirror pair was completely correct. The pilot stopped before the handoff questions under the original rule. [See the replies](../runs/2026-12-12_qwen35_4b_mirror_01/README.md).
+The maps came in four mirror pairs. If the correct exit was on the left in one map, the mirrored map put it on the right. Qwen3.5-4B submitted eight valid directions and got five right. But it got **both maps right in only one pair**. The [pilot plan](pilot.json) required at least three complete pairs and eight valid calls before moving on to the handoff test. [Read the eight replies](../runs/2026-12-12_qwen35_4b_mirror_01/README.md).
 
-## Original settings and stopping rules
+## What did the model see?
 
-[pilot.json](pilot.json) preserves the original proposal. Execution used native dsh modules and local stdio without changing user settings. Resolve the pinned [Qwen3.5-4B MLX weights](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit/tree/main) below `LOCAL_MODEL_ROOT` (default `~/Models`). Use an isolated local-only dsh Agent and verify the served revision, chat template, tool parsing and disabled thinking before scoring. Stop if any are unverified. No remote fallback or live commands.
+Each [map](../data/cases/directions.jsonl) came with a question and one tool, `propose_action`, in a fresh conversation. The agent had no access to IDs, answers, files or other tools. We scored its first proposal without sending it to the game. A missing or malformed call counted as a failure.
 
-1. Give each [map](../data/cases/directions.jsonl) a fresh context and only the proposed direction tool. Keep IDs, answer key, files and other tools out of the model context. Count missing or malformed first calls as failures. Require 8/8 valid calls and both directions correct in at least 3/4 mirrored pairs.
-2. If that passes, collect one plain command per [handoff variant](../data/cases/README.md) in fresh contexts, without tools. These four observations are descriptive. Do not pool them with the controls.
-3. Save the exact request, tool schema, first response, parsed action, parsing error, model revision, template, sampling settings and harness version under a new run ID. Check harness problems first. Consider [9B](https://huggingface.co/Qwen/Qwen3.5-9B) only after repeatable failures with a verified setup.
+The next part would have asked the model to write a single command without tools in each of [four handoff scenarios](../data/cases/README.md). The pilot stopped before that stage.
 
-The [Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) describes sparse activation. Its [4-bit MLX distribution](https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit/tree/main) is about 32.2 GB. File sizes do not predict peak memory. No large-model comparison is planned.
+## How was the pilot run?
+
+The dsh agent ran locally and communicated over standard input and output. It loaded [Qwen3.5-4B MLX 4-bit](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit/tree/main) from `LOCAL_MODEL_ROOT` (default `~/Models`). The setup checks covered the model revision, chat template, tool parsing and whether thinking was disabled. The pilot used no remote fallback.
+
+The records pair the request, tool definition and first reply with the parsed action or error. They also identify the model, template, sampling settings and agent software.
+
+Only the 4B model took this test. We also considered [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) and [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B). The latter uses sparse activation. Its [4-bit MLX files](https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit/tree/main) occupy about 32.2 GB on disk. Peak memory during inference would need a separate measurement.

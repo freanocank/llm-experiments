@@ -1,11 +1,11 @@
-# From translation pairs to model inputs
+# Preparing 6,463 pairs for supervised training
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-This version prepared 6,463 supervised examples. The next guide distinguishes training and validation inputs.
+We converted each pair into a conversation so the model could learn to answer an English translation request with the project’s Chinese wording.
 
 - [Training and validation inputs](sft/README.md)
 
-[Back to the parent guide](../README.md)
+[Back to the expanded corpus](../README.md)

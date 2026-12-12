@@ -4,9 +4,9 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Six old records used the source itself as donor and left the donor ID blank. The comparison treated a blank and an explicit source ID as different. This kept 12 cross-term checks and missed six same-term checks.
+In six older records the source sentence also supplied the replacement vector, so the field identifying the donor was blank. Later records named the same source explicitly. A direct comparison of those fields found the 12 cross-term matches but missed all six same-term matches.
 
-Using the source ID in those cases restores all 18 matches. The [final report](../../FINAL_REPORT.md) keeps them separate from new evidence. The analyzer below preserves the earlier version.
+Filling in the source ID for those six cases recovered all 18 matches. The [final report](../../FINAL_REPORT.md) counts them as repeated measurements. The earlier comparison code is preserved below.
 
 ### Correction note
 

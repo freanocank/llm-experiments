@@ -1,16 +1,16 @@
-# Where the C run stopped
+# A probability mismatch stopped run C at group 47
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The probability check failed on group 47. The last complete record covers group 46, after 46 parameter updates.
+The model completed 46 updates. Before the next update, the log probabilities computed during training differed from those recorded during generation by more than the allowed tolerance. Group 46 is the last complete entry in the training log.
 
-- [Check run status and file identities](run-manifest.json)
+- [Run manifest and file hashes](run-manifest.json)
 - [Inputs and settings](inputs/)
 - [Saved outputs](outputs/)
 - [Run logs](logs/)
-- [Where execution stopped](logs/failure.txt)
+- [Failure log](logs/failure.txt)
 - [Candidate replay](../2026-09-22_grpo_precision_audit_02/README.md)
 
-[Back to the parent guide](../README.md)
+[All runs](../README.md)

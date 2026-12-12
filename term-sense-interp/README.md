@@ -1,4 +1,4 @@
-# How does a model choose the meaning of a game term?
+# How does a model decide what a game term means?
 
 English | [中文](README_ZH.md) · [Repository home](../README.md)
 
@@ -6,23 +6,25 @@ English | [中文](README_ZH.md) · [Repository home](../README.md)
 
 > Their **support** roamed mid and set up two kills.
 
-Asked to translate just *support*, Qwen2.5-7B Base gave **支持** (help) with one set of examples and **辅助** (a player role) with another. The sentence stayed the same. In a separate test, researchers kept the entire prompt fixed and replaced part of the model’s internal state. The generated word changed in some conditions.
+Here *support* means the player who helps teammates. Asked to translate that one word into Chinese, Qwen2.5-7B Base wrote **支持** (“help”). We changed four of the examples above the sentence and it wrote **辅助** (“the support player”).
 
-## Choose a question
+Could we get the same change without editing the prompt? In one test we replaced a single internal vector just before the model began its answer. It switched from 支持 to 辅助. Moving the intervention to the line naming the word left the answer unchanged.
 
-| Question | Where to look | What to check |
+[Walk through the experiment in English](docs/README.md) · [Read the published article in Chinese](https://mp.weixin.qq.com/s/AVt4BvhKmAWiXCQspMEFkA)
+
+## What did the experiments show?
+
+| Question | What happened | Evidence |
 |---|---|---|
-| Can a model give a good translation even when its score looks bad? | [Five model and prompt configurations](results/replication_20260918/FINAL_REPORT.md) · Chinese | For *craft*, the score compares 合成 and 手艺. A third translation, 制作, can win. |
-| Which part of the input affects *support*? | [Position comparison](results/position_controls_20260918/FINAL_REPORT.md) · [Context words](results/support_natural_cue_20261016/REPORT.md) · Chinese | The last token on the term line and the position just before the answer behave differently. Results on one sentence do not locate a general store of game knowledge. |
-| Can examples help a model pick the right sense? | [30 nouns in paired contexts](results/paired_senses_20261212/README.md) | Check both sentences in a pair. Counting matches to a word list leaves synonyms and human judgment unresolved. |
-| Will four identical answers stay the same? | [96 new nouns](results/runner_up_20261212/README.md) · [Sentence results](results/runner_up_20261212/outcomes.csv) | For Qwen2.5-7B, reviewing 85 of 339 initially stable sentences caught 13 of 14 first-token switches under three new sets of game examples. |
+| Can a score miss a good translation? | For *craft*, we compared 合成 (“combine”) with 手艺 (“skill”). In five settings the model chose a third word, 制作 (“make”). | [Five model and prompt combinations](results/replication_20260918/FINAL_REPORT.md) |
+| Which parts of the sentence affect *support*? | Copying states at *roamed*, *mid* and *kills* changed 辅助 to 支持 at several layers. Reversing the swap never produced 辅助 in this test. | [Where we intervened](results/position_controls_20260918/FINAL_REPORT.md) · [The three context words](results/support_natural_cue_20261016/REPORT.md) |
+| Do game examples help the model tell two senses apart? | With game examples, both models more often matched the reference lists for both sentences in a pair. A reviewer might accept other synonyms too. | [30 nouns in paired contexts](results/paired_senses_20261212/README.md) |
+| After four identical answers, which sentences should we check again? | Of 339 initially stable sentences for Qwen2.5-7B, 14 changed their opening token under three new sets of game examples. Checking the 85 sentences with the smallest score gaps caught 13 of those changes. | [96 new nouns](results/runner_up_20261212/README.md) · [Sentence results](results/runner_up_20261212/outcomes.csv) |
 
-**Two different score gaps.** Earlier studies compare two translations chosen by the researchers. The 96-word study compares the two highest scores in the whole vocabulary at the first translation token. A change in that token measures stability. Assessing quality requires the full answer in context.
+**Which two scores do we compare?** In the early experiments we chose two possible translations and compared their first tokens. In the 96-word study we let the model rank its entire vocabulary for the first token of the translation. We averaged the gap between first and second place across four prompts. A change in the opening token might mean a different sense or just a different wording. The earlier [60-word test](results/alert_transfer_20261212/README.md) illustrates the distinction with *monitor*.
 
-[Published article on replacing internal states (Chinese)](https://mp.weixin.qq.com/s/AVt4BvhKmAWiXCQspMEFkA) · [60-word warning test and the *monitor* example](results/alert_transfer_20261212/README.md)
+## Find the records
 
-## Trace a result
+The [results guide](results/README.md) explains each study in English and links to the original answers and reports. The [research log](HANDOFF.md) traces changes in methods and human review in Chinese.
 
-Start with the [experiment results](results/README.md) for reports and original responses, or the [reading guide](docs/README.md) for a worked example. [Study notes](HANDOFF.md) record changes in methods and the limits of human review.
-
-The [data](data/README.md) cover the early vocabulary and prompts. Later studies store their own inputs with the results. [Scripts](scripts/README.md) and [tests](tests/README.md) include model-dependent tools. The [review materials](outputs/README.md) page explains what remains private. [Git exclusions](.gitignore) cover local files.
+The [data folder](data/README.md) covers the early vocabulary and prompts. Later studies keep their inputs beside their results. See [scripts](scripts/README.md) for the scoring and generation code, [tests](tests/README.md) for checks on the implementation, and [review materials](outputs/README.md) and [Git exclusions](.gitignore) for files kept locally.

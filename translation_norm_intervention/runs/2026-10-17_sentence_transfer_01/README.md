@@ -6,11 +6,11 @@
 
 Halving the vector at the target word changed 叶片 to 叶子 in a sentence about a palm tree. Both mean leaves. In another sentence, doubling the vector changed a date into an apple.
 
-Each change counted once. Among the original 24 validation sentences, 14 changed at layer 7 × 0.5 and 11 at layer 3 × 2.
+We counted each sentence once per setting, whether one character or the entire sentence changed. Among the original 24 validation sentences, 14 changed when we halved the vector at layer 7 and 11 when we doubled it at layer 3.
 
 ## Records and checks
 
-We removed the brackets, relocated each target and allowed up to 96 output tokens. The 276 records include 60 baselines, 120 interventions at the target and 96 at other positions. There were 3,044 checks.
+We removed the brackets, found each target word’s new token position and allowed up to 96 output tokens. The 276 records include 60 baselines, 120 interventions at the target and 96 at other positions. There were 3,044 checks.
 
 [Which sentences did the studies share?](../../extension_reports/2026-10-17/README.md)
 

@@ -1,11 +1,11 @@
-# D stopped after 21 recorded groups
+# Run D ended after 21 updates
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The log covers 21 candidate groups and 21 parameter updates. The run was interrupted before the next step finished. No adapter was selected.
+We stopped this short trial before the next group finished. The log records 21 completed groups and 21 parameter updates. We did not select an adapter from this run.
 
-- [Check training and run status](../../runs/2026-09-22_grpo_smoke_d_03/README.md)
+- [Training log and run status](../../runs/2026-09-22_grpo_smoke_d_03/README.md)
 
-[Back to the parent guide](../README.md)
+[All adapters](../README.md)

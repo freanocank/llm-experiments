@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-Three 1.5B examples with three settings each gave nine matching pairs. All records and every first-token score agreed. This direct comparison did not run on 7B.
+To save memory we converted weights to FP32 only when the model needed them. Would that change the scores? We ran a second process that converted all the weights before starting.
 
-Separate processes converted weights to FP32 either up front or as needed. Both tested the baseline, layer 7 × 0.5 and layer 3 × 2. The [artifact register](../../../.project/artifacts/local-artifacts.json) lists both local score arrays.
+On 1.5B, the two methods gave identical records and first-token scores in **nine comparisons**. Each of three examples ran unchanged, with the vector halved at layer 7 and with it doubled at layer 3. The [artifact register](../../../.project/artifacts/local-artifacts.json) lists both sets of local score arrays. On 7B we used the on-demand method alone.
 
 [Summary](summary.json) · [Protocol](frozen/protocol.json) · [Standard loader](reference.jsonl) · [On-demand conversion](streamed.jsonl)
 

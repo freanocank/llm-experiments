@@ -4,7 +4,7 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Match each JSONL file to the metadata file with the same stem. There are two separate 7B runs. These were small checks of the code. For the later comparison use the [rerun results](../completion/README.md).
+For the two 7B checks, match each file to its own metadata. The first run uses `smoke7b` and the second uses `smoke7b2`. These small runs tested the implementation. See the [rerun results](../completion/README.md) for the larger study.
 
 ### 1.5B
 

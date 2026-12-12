@@ -4,9 +4,9 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-[Version 1](ek2-expanded-sft-v1/README.md) added 5,457 examples to the original 1,006 for a total of 6,463. [Version 2](ek2-expanded-sft-v2-lore-ui/README_ZH.md) added 272 lore descriptions and 193 interface strings, bringing the total to 6,928. The selected model used v2 for SFT and 1,003 items from `ek2-real-v0.1` for GRPO. The export notes describe preparation at that time.
+[Version 1](ek2-expanded-sft-v1/README.md) added 5,457 examples to the original 1,006 for a total of 6,463. [Version 2](ek2-expanded-sft-v2-lore-ui/README_ZH.md) added 272 lore descriptions and 193 interface strings, bringing the total to 6,928. We trained Seed44 in two stages, first with supervised fine-tuning on version 2 and then with GRPO on 1,003 items from `ek2-real-v0.1`.
 
-An abandoned draft contained three challenge IDs. The [training input audit and amendment](../../configs/challenge100_isolation_amendment_20261012.json) explain how the actual training records ruled out exposure to those items. Complete pairing indexes, training texts and references remain local.
+An abandoned draft contained three challenge IDs. The [training input audit and amendment](../../configs/challenge100_isolation_amendment_20261012.json) show that none of those IDs appeared in the examples used for training. Complete pairing indexes, training texts and references remain local.
 
 - [ek2-expanded-sft-v1/](ek2-expanded-sft-v1/README.md) — First expansion and data fields
 - [ek2-expanded-sft-v2-lore-ui/ (中文)](ek2-expanded-sft-v2-lore-ui/README_ZH.md) — Second expansion and preparation code

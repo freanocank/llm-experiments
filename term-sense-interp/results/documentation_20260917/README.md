@@ -4,9 +4,9 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Take the [full ace prompt](ace_full_prompt.txt) and compare the [saved output](hidden_state_demo.stdout.txt). The 0.5B tokenizer split this input into 178 tokens, numbered from zero. The term on its own line is at 171. Position 177 is the colon at the end of the prompt. The scores there predict what starts the answer.
+Compare the [full *ace* prompt](ace_full_prompt.txt) with the [saved output](hidden_state_demo.stdout.txt). The 0.5B tokenizer split the input into 178 tokens, numbered from zero. Position 171 is the word on its own line. Position 177 is the colon at the end of the prompt. Scores at the colon predict the first token of the translation.
 
-After each of the 24 blocks, each position has 896 numbers. The demo prints the first six from selected blocks. The highest-scoring next token was 射. A single token cannot tell us how the whole translation ended. This example uses a smaller model than the 7B and 14B comparisons.
+Each of the 24 blocks computes 896 numbers per position. The demo prints the first six numbers from the final position at selected layers. It stops after scoring the next token. The winner was 射, which can begin a word for shooting. The larger 7B and 14B experiments used different models.
 
 ### Input, state and output scores
 

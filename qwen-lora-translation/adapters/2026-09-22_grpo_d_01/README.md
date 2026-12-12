@@ -1,11 +1,11 @@
-# D stopped after 83 recorded groups
+# Run D ended after 82 updates
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The log covers 83 candidate groups and 82 parameter updates. The run was interrupted before the next step finished. No adapter was selected.
+We interrupted training while investigating the numerical discrepancy in run C. The log records 83 completed groups and 82 parameter updates. We did not select an adapter from this run.
 
-- [Check training and run status](../../runs/2026-09-22_grpo_d_01/README.md)
+- [Training log and run status](../../runs/2026-09-22_grpo_d_01/README.md)
 
-[Back to the parent guide](../README.md)
+[All adapters](../README.md)

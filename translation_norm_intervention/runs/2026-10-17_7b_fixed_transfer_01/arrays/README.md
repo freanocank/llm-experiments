@@ -1,9 +1,10 @@
-# Model output arrays
+# Scores for the first token of a 7B answer
+
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Each .npz file stores vocabulary scores before the first generated token.
+The 276 local `.npz` files store scores for every possible first token. For the two translations of *palm*, look up `palm_tree_02` and `palm_hand_01` in the translation table and match those IDs to the filenames in the manifest.
 
-The arrays stay local. The [manifest](../run-manifest.json) and [artifact register](../../../../.project/artifacts/local-artifacts.json) list paths, sizes and SHA-256 hashes. The [translation table](../analysis_v1/all-output-review.csv) is public.
+[Translation table](../analysis_v1/all-output-review.csv) · [Run manifest](../run-manifest.json) · [File sizes and SHA-256 hashes](../../../../.project/artifacts/local-artifacts.json)

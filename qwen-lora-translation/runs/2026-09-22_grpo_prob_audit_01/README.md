@@ -1,13 +1,13 @@
-# Why could the same candidate receive different probabilities?
+# Comparing token probabilities during generation and training
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The candidates stayed fixed while the program compared cached generation with full-sequence evaluation and training. No parameters were updated.
+We held both the weights and the candidate texts fixed. We then compared log probabilities from cached, token-by-token generation with those from evaluation and training on the complete sequence.
 
-- [Check run status and file identities](run-manifest.json)
+- [Run manifest and file hashes](run-manifest.json)
 - [Inputs and settings](inputs/)
 - [Run logs](logs/)
 
-[Back to the parent guide](../README.md)
+[All runs](../README.md)

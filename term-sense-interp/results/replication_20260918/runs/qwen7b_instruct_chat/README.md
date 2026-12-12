@@ -1,4 +1,4 @@
-# Qwen2.5-7B Instruct · chat· support in context
+# Qwen2.5-7B Instruct · chat · Translating *support*
 
 English | [中文](README_ZH.md) · [Up one level](../README.md)
 
@@ -11,7 +11,9 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 | game_s0_everyday | 支持 | -1.75 |
 | game_s0_balanced | 辅助 | 2.75 |
 
-The first row uses everyday examples. The second mixes everyday and game examples while keeping the target sentence fixed. Read gen_first_line for the answer and first.margin for the two candidates. Check stop_reason for truncation.
+With the chat template, everyday examples elicited 支持 (“help”) and mixed examples elicited 辅助 (“the support player”). Keeping the original examples and swapping in states from two other game sentences also produced 辅助, with gaps of +2.0 and +1.25. Compare the [plain-text run](../qwen7b_instruct_plain/README.md), where the initial answer already named the role.
+
+In `observations.jsonl`, `gen_first_line` gives the answer and `first.margin` gives the difference between the two candidate scores. In `patches.jsonl`, look for `support` with `patch.kind` set to `same_game`. The `stop_reason` field records whether a length limit cut the response short.
 
 | Records | Rows | Launch | Configuration | Status | Log | Checks |
 |---|---:|---|---|---|---|---|

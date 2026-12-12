@@ -1,14 +1,14 @@
-# Which earlier analyses still need a qualification?
+# Three corrections that change how to read the early results
 
 English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-**Literal matches.** The revised count for 1,653 outputs of 1.5B Base is 650 everyday matches, 249 game matches, 690 needing review and 64 with no Chinese. A synonym can land in the review group. The [recheck](../repair_20260917/dsh002/evidence/claim_recheck.json) preserves these counts.
+**Which answers matched?** The [revised count](../repair_20260917/dsh002/evidence/claim_recheck.json) covers 1,653 responses from the 1.5B base model. Of these, 650 matched the everyday candidate, 249 matched the game candidate, 690 needed review and 64 contained no Chinese. The review group can include valid synonyms.
 
-**A mean divided twice.** The analysis of 79 shared terms divided an already averaged value by two. The corrected mean was 3.7818, up from 1.8909. The corresponding ratio fell from 1.3414 to 0.6707. Check the [recalculation](../../docs/附件/04_复算平均数.stdout.txt).
+**Why did the mean double?** For the 79 terms shared by both groups, the original program divided by two after it had already computed the mean. The [recalculation](../../docs/附件/04_复算平均数.stdout.txt) raised the mean from 1.8909 to 3.7818. The ratio of sentence-to-sentence variation to the absolute mean effect fell from 1.3414 to 0.6707.
 
-**Glossary conditions.** Conditions 6 and 7 differ in wording, length and information. Condition 7 leaves out the full candidate but may retain its first token. The difference therefore cannot measure how much the model copied. Read the correction at the top of [the original comparison](cond7_final.md).
+**How much did the model copy?** Condition 7 removed the full candidate from the explanation used in condition 6. It could still include the first token, and the wording, length and information also changed. The difference measures the combined effect of those edits. The [correction to the original comparison](cond7_final.md) explains why the earlier estimate of copying was unreliable.
 
 ### Generated text and run metadata
 

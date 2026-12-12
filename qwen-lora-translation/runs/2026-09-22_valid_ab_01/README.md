@@ -1,15 +1,15 @@
-# How were the original and tuned Qwen answers paired?
+# Paired translations from Qwen before and after fine-tuning
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Both models translated the same 200 validation items without errors or truncation. Scoring took place in a separate run.
+Both models completed all 200 validation prompts without a generation failure or a truncated response. We scored the paired translations in a separate run.
 
-- [Check run status and file identities](run-manifest.json)
+- [Run manifest and file hashes](run-manifest.json)
 - [Inputs and settings](inputs/)
 - [Saved outputs](outputs/)
 - [Run logs](logs/)
 - [Paired scoring](../2026-09-22_valid_comet_01/README.md)
 
-[Back to the parent guide](../README.md)
+[All runs](../README.md)

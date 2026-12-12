@@ -1,10 +1,12 @@
-# Which labels changed under literal matching?
+# Why a kettle could count as a potion
 
 English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-The revised rule compares a saved answer with a full candidate. Sharing a character is insufficient. For example, 水壶 and 药水 both contain 水. Another valid translation can also fail an exact match, so review unmatched items in context. The model did not generate new answers for this step.
+水壶 (“kettle”) and 药水 (“potion”) share the character 水, “water.” The old rule could count that overlap as a match. We rescored the saved responses and now require the complete candidate to match.
+
+This catches the kettle error but also sends valid synonyms to review. Read the original sentence before deciding whether an unmatched response fits.
 
 ### Check row counts
 

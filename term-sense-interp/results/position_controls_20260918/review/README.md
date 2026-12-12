@@ -1,12 +1,12 @@
-# How to judge the 119 cases
+# How to review the 119 distinct answers
 
 English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Read the sentence and the first line in anonymous_cases before opening the labels. Check whether the answer expresses the right action or role. A label may be uncertain when the line is incomplete. A matching word alone cannot settle the intended sense.
+Start with the source sentence and the first line of the response in `anonymous_cases.jsonl`. For *support*, ask whether the Chinese word names a player’s role or describes help in general. If the line cuts off before you can tell, mark it uncertain.
 
-The labels are preliminary Agent judgments. Removing identifiers from the case file does not establish independent human review. Use case_id to trace a judgment back to its source after reviewing it.
+Only then compare your judgment with `labels.json`. Use `case_id` to trace a first line back to the runs that produced it. The case file hides the experimental settings, but the AI reviewer knew the design. Its preliminary labels include 21 uncertain cases. Independent human review is pending.
 
 ### Cases and criteria
 

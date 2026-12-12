@@ -1,13 +1,13 @@
-# Trial C saved a checkpoint at group 10
+# Reloading the COMET trial C adapter after 10 groups
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-After 10 sources, the program saved and reloaded the adapter. The same prompt yielded exactly the same token sequence. Only the configuration is public.
+After processing 10 source texts, we saved and reloaded the adapter. The same prompt produced exactly the same sequence of tokens before and after reloading. This folder contains the configuration only.
 
-- [Check training and run status](../../runs/2026-09-22_grpo_smoke_02/README.md)
+- [Training log and run status](../../runs/2026-09-22_grpo_smoke_02/README.md)
 - [Checkpoint selection](selection.json)
 - [step-0010](step-0010/)
 
-[Back to the parent guide](../README.md)
+[All adapters](../README.md)

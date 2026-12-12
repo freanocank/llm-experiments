@@ -4,13 +4,13 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-This follow-up was designed after the history experiment had begun. Repeated random sequences identified 8 or 24 of 784 heads that most strongly attended to the next position in the previous copy. We then restricted those heads’ access to repeated history in the four original loops.
+Suppose the text reads “A B C A.” As the model reads the second A, does it look back at the earlier B to predict what comes next? We used repeated random sequences to rank 784 attention heads by how strongly they looked at that position. Then we blocked the top 8 or top 24 heads from reading repeated text in the four real loops. We designed this follow-up after the first history experiment had begun.
 
-Two of eight candidate conditions left the original loop, compared with zero of 24 layer-matched random controls. Both changed answers still repeated. For craft without examples, masking the top 8 heads preserved 27 tokens of the old pattern. Masking the top 24 preserved all 48. The [joint report](../REPORT.md) also compares other positions.
+Two of eight tests changed the wording, compared with none of the 24 random controls. Both changed answers still repeated. The clearest surprise came with *craft* and no examples. Blocking eight heads disrupted the loop after 27 tokens. Blocking a larger set containing all eight left the entire 48-token sequence intact.
 
-## Where did the two departures occur?
+## How long did the original pattern last?
 
-See the [experiment across layers](../runs/README.md) for the same measure. Count the initial tokens that still match the old pattern, up to 48. Each candidate set had three random controls matched by layer and head count.
+As in the [experiment across layers](../runs/README.md), we counted tokens up to the first change. For each set of heads, we chose three random sets with the same number of heads in each layer.
 
 | Word | Examples | Top 8 masked | Top 24 masked | Six random controls |
 |---|---:|---:|---:|---|
@@ -19,28 +19,16 @@ See the [experiment across layers](../runs/README.md) for the same measure. Coun
 | craft | 8 | 48 | 48 | All 48 |
 | support | 0 | 48 | 48 | All 48 |
 
-A narrower test used the same top 24 heads but hid only the expected next-token positions in earlier copies. All four cases and 12 other-position controls kept the old pattern for 48 tokens. Including eight calibrations without an effective mask, none of the 56 trials ended. Performance on random sequences could not identify heads required by all four natural loops.
+A narrower test hid only positions like the earlier B in our example. All four tests with the top 24 heads and all 12 controls masking other positions kept the pattern for 48 tokens.
 
-## Source files
+The [joint report in Chinese](../REPORT.md) covers 56 trials, including eight checks with no positions blocked. The model never emitted an end marker. These tests leave open which heads, if any, all four loops depend on.
 
-**Check the shortlist, random controls and position comparisons**
+## How to trace a head selection
 
-[selected_heads.csv](selected_heads.csv) · [head_comparisons.csv](head_comparisons.csv) · [phase_comparisons.csv](phase_comparisons.csv)
+- **Head rankings and controls**  [selected_heads.csv](selected_heads.csv) · [head_comparisons.csv](head_comparisons.csv) · [phase_comparisons.csv](phase_comparisons.csv)
+- **Trial results**  [trial_results.csv](trial_results.csv) · [derived_results.json](derived_results.json)
+- **Plan and implementation**  [PLAN.md](PLAN.md) · [frozen/](frozen/) · [code/](code/README.md)
+- **Logs and validation**  [runs/](runs/README.md) · [run.log](run.log) · [analysis.log](analysis.log) · [validation.json](validation.json) · [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json)
+- **First launch and path error**  [startup_failed_path_check/](startup_failed_path_check/README.md)
 
-**Compare individual trials with summary results**
-
-[trial_results.csv](trial_results.csv) · [derived_results.json](derived_results.json)
-
-**Inspect the follow-up plan, preserved materials and code**
-
-[PLAN.md](PLAN.md) · [frozen/](frozen/) · [code/](code/README.md)
-
-**Verify inputs, execution and checks**
-
-[runs/](runs/README.md) · [run.log](run.log) · [analysis.log](analysis.log) · [validation.json](validation.json) · [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json)
-
-**See why the first launch produced no outputs**
-
-[startup_failed_path_check/](startup_failed_path_check/README.md)
-
-[Back to the mechanism study](../../README.md)
+[Mechanism study](../../README.md)

@@ -4,7 +4,7 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-21 September 2026. Matching file paths and keys identified 75,490 unique pairs. Of these, 12,427 passed the initial prose screen. A matching key cannot establish whether the English changed after translation. Complete texts remain local.
+On 21 September 2026 we matched 75,490 English and Chinese entries by file path and key. The initial screen identified 12,427 pairs as possible examples of prose. The English text may have changed since translation even if its key stayed the same. The full texts remain local.
 
 [Chinese archive](../intake-2026-09-21/README.md) → [First split](../curation-2026-09-22/README.md)
 

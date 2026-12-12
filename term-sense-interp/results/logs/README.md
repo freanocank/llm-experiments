@@ -4,7 +4,7 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Start with crash1 and crash2 to inspect a failure, then find the matching model or batch in the extraction and rerun logs. A DONE file records the end of a task. Use the [rerun report](../completion/FINAL_REPORT.md) to check which outputs were accepted.
+Start with `crash1.log` and `crash2.log` for the original errors. Follow the same model or batch through the extraction and rerun logs. Files ending in `DONE` mark the end of a job. The [rerun report](../completion/FINAL_REPORT.md) lists which outputs passed the checks.
 
 ### Errors and reruns
 

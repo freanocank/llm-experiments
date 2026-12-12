@@ -4,7 +4,7 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-The runner generates only the missing Base/chat group. The analysis program brings in the other three and checks that the task text is shared. Look at its end-marker logic before comparing the counts in the [report](../REPORT.md).
+The program `run_base_chat.py` generated the one missing group, the base model with chat formatting. The analysis script reads the three existing groups, checks the task wording across all four and counts which answers reached an end marker. Compare those counts with the [report](../REPORT.md).
 
 ### New group
 

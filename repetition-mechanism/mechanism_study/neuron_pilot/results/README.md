@@ -1,33 +1,22 @@
-# Checking candidate lists by test case
+# Which units changed the wording?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-In each filename, shots is the example count in the held-out case and k is the number of selected units. Match both values to the loop trials and chat checks.
+The only change among the six candidate tests came from the no-example prompt with 1,024 units silenced. In [loop_trials.jsonl](loop_trials.jsonl), find `target_zero` for that selection and compare it with `sham`, the same run without silencing any units. The first 14 tokens still matched the original loop.
 
-**Review original answers and discovery data**
+The filenames encode the number of translation examples in the held-out prompt (`shots`) and the number of units selected from the other two prompts (`k`).
 
-[baselines.jsonl](baselines.jsonl) · [discovery.jsonl](discovery.jsonl)
+| Examples in test prompt | 128 units | 1,024 units |
+|---|---|---|
+| None | [Unit list](qwen7b_instruct_plain__craft__shots0__k128__selection.json) | [Unit list for the changed case](qwen7b_instruct_plain__craft__shots0__k1024__selection.json) |
+| One | [Unit list](qwen7b_instruct_plain__craft__shots1__k128__selection.json) | [Unit list](qwen7b_instruct_plain__craft__shots1__k1024__selection.json) |
+| Eight | [Unit list](qwen7b_instruct_plain__craft__shots8__k128__selection.json) | [Unit list](qwen7b_instruct_plain__craft__shots8__k1024__selection.json) |
 
-**Compare loop and chat outcomes**
+Each selection had eight conditions. One silenced the chosen units, one left them alone, three silenced random units and three applied random changes of a prescribed size. That gives 48 loop trials. Repeating the same conditions across six chat prompts gave 288 [chat checks](chat_trials.jsonl).
 
-[loop_trials.jsonl](loop_trials.jsonl) · [chat_trials.jsonl](chat_trials.jsonl)
+- [Original outputs](baselines.jsonl) · [Measurements used to rank units](discovery.jsonl)
+- [Run manifest](run_manifest.json) · [Status](status.json) · [Log](run.log)
 
-**Inspect settings and execution**
-
-[run_manifest.json](run_manifest.json) · [status.json](status.json) · [run.log](run.log)
-
-**Held-out case with 0 examples**
-
-[qwen7b_instruct_plain__craft__shots0__k128__selection.json](qwen7b_instruct_plain__craft__shots0__k128__selection.json) · [qwen7b_instruct_plain__craft__shots0__k1024__selection.json](qwen7b_instruct_plain__craft__shots0__k1024__selection.json)
-
-**Held-out case with 1 example**
-
-[qwen7b_instruct_plain__craft__shots1__k128__selection.json](qwen7b_instruct_plain__craft__shots1__k128__selection.json) · [qwen7b_instruct_plain__craft__shots1__k1024__selection.json](qwen7b_instruct_plain__craft__shots1__k1024__selection.json)
-
-**Held-out case with 8 examples**
-
-[qwen7b_instruct_plain__craft__shots8__k128__selection.json](qwen7b_instruct_plain__craft__shots8__k128__selection.json) · [qwen7b_instruct_plain__craft__shots8__k1024__selection.json](qwen7b_instruct_plain__craft__shots8__k1024__selection.json)
-
-[Back to the parent guide](../README.md)
+[Feed-forward unit experiment](../README.md)

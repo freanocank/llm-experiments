@@ -4,9 +4,9 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-220 distinct terms × 8 layer indices × 5 operations = 8,800 rows. [Combined file](../completion-15b-patch-v2.jsonl).
+220 distinct terms × 8 layers × 5 operations = 8,800 rows. [Combined file](../completion-15b-patch-v2.jsonl).
 
-Each term has five controls or interventions, including copying a state back into its original position. Compare shift at the same term and layer. The [paired analysis](../../completion/interpretability/README.md) uses a smaller subset.
+Find a term below, then compare `shift` across the five operations at one layer. The `term_self` row puts the original vector back in place, so a change there would point to a problem with the procedure. The [paired analysis](../../completion/interpretability/README.md) uses the 216 terms that also meet the criteria for the layer comparison.
 
 | File number | Terms in file order | Rows |
 |---|---|---:|

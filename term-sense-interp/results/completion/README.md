@@ -4,14 +4,14 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-A 14B Instruct run had saved 300 answers but lacked enough information to verify how they were produced. The team generated the missing 1,353 answers separately. The combined file below records where each row came from. Keep the groups separate if estimating performance.
+The first 14B Instruct run saved 300 responses. A later run supplied the missing 1,353. The early logs leave some settings unknown, so we kept the two groups separate when assessing performance. The combined file below identifies the source of each response.
 
-The [final report](FINAL_REPORT.md) counts 13 full tasks and two scoring checks. Its 35,680 units cover different measurements of the same terms. To interpret a number, identify which of the following questions it addresses.
+The [final report](FINAL_REPORT.md) counts 13 full tasks and two scoring checks. The total of 35,680 includes several measurements of the same terms. Choose a table based on the question you want to answer.
 
 | Question | How to read it |
 |---|---|
-| Which candidate fits the context better? | In [paired comparisons](analysis/README.md), both candidates are scored over their full length. The mean log probability per token reduces the effect of length. |
-| What did the model actually write? | The [literal labels](summaries/freegen_literal_v2.json) count first-line matches. Other translations need review. |
+| Which of two translations did the model favor? | In [paired comparisons](analysis/README.md), both candidates are scored over their full length. The mean log probability per token reduces the effect of length. |
+| What did the model actually write? | The [exact-match counts](summaries/freegen_literal_v2.json) show how often the first line matched a candidate. Read the remaining answers in context to check for synonyms. |
 | What changed after replacing the internal state? | [The ace example](interpretability/README.md) shows how a full recovery of a score can leave the everyday candidate ahead. |
 
 ### Reports, design and progress

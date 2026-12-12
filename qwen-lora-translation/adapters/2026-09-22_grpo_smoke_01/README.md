@@ -1,11 +1,11 @@
-# No checkpoint from the first GRPO trial
+# The first GRPO trial produced no checkpoint
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Token probabilities differed too much between generation and training. The run stopped before its first update.
+The token probabilities recorded during generation and recomputed during training differed by more than the allowed tolerance. Training stopped before the first parameter update.
 
-- [Check training and run status](../../runs/2026-09-22_grpo_smoke_01/README.md)
+- [Training log and run status](../../runs/2026-09-22_grpo_smoke_01/README.md)
 
-[Back to the parent guide](../README.md)
+[All adapters](../README.md)

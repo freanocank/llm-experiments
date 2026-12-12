@@ -1,21 +1,15 @@
-# Base answers and loops
+# Base records and the seven skipped measurements
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Match inputs to measurements by response ID. The shots field counts translation examples. Prior loop copies are counted separately. The vector manifest lists file metadata.
+Look for `skip` in `observations.jsonl`. Seven first lines ended inside a token, so the file contains 29 usable measurements and seven explanations. Predictions after a fixed translation are available for every prompt.
 
-**Inspect predictions for original and fixed answers**
+The three short loops came from plain-text *craft* with zero or one example and *support* with eight. In the two history files, `shots` counts examples in the prompt and `copies` counts repetitions of the loop. To compare the inputs and results for one loop, start with `qwen7b_base_plain__support__shots8`.
 
-[observations.jsonl](observations.jsonl)
+- **Predictions and skipped positions**  [observations.jsonl](observations.jsonl)
+- **Loop inputs and measurements**  [loop_inputs.jsonl](loop_inputs.jsonl) · [loop_history.jsonl](loop_history.jsonl)
+- **Run settings and vector inventory**  [run_manifest.json](run_manifest.json) · [status.json](status.json) · [vector_manifest.json](vector_manifest.json)
 
-**Check loop inputs and histories**
-
-[loop_inputs.jsonl](loop_inputs.jsonl) · [loop_history.jsonl](loop_history.jsonl)
-
-**Check settings, status and the vector inventory**
-
-[run_manifest.json](run_manifest.json) · [status.json](status.json) · [vector_manifest.json](vector_manifest.json)
-
-[Back to the parent guide](../README.md)
+[Run records](../README.md)

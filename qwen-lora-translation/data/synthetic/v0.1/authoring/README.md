@@ -1,14 +1,14 @@
-# The 370 authored game examples
+# Source texts and translations for the fictional game
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-One assistant wrote both source texts and references. Training, validation, test and out-of-project controls have separate files.
+The same AI assistant wrote both sides of each pair. The files below group them by their intended use, with separate controls drawn from outside the fictional game.
 
 - [Controls](control.txt)
 - [Test](test.txt)
 - [Training](train.txt)
 - [Validation](valid.txt)
 
-[Back to the parent guide](../README.md)
+[Back to the pilot](../README.md)

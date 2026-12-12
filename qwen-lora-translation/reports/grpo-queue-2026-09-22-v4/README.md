@@ -4,9 +4,9 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-22 September 2026. Version 4 considered assigning a total reward of −1 whenever COMET could not score a candidate in full. Exceeding the scorer’s input limit tells us little about the quality of the translation. The proposal was withdrawn.
+On 22 September 2026 we considered giving any translation that exceeded COMET’s input limit a total reward of −1. We withdrew the proposal because exceeding the scorer’s limit tells us little about translation quality.
 
-C and D each ran 21 short-test groups. No candidate triggered the penalty. Formal v4 training never started. See the [result](result.json), [event log](events.jsonl) and [capacity analysis in Chinese](../../docs/12-COMET长度限制与停止记录.md). Later work saved candidates before scoring and tested [full-input coverage](../metricx-preflight-20260922/README.md).
+We tested 21 groups each in C and D. None triggered the penalty, and we stopped before the full training runs. See the [result](result.json), [event log](events.jsonl) and [capacity analysis in Chinese](../../docs/12-COMET长度限制与停止记录.md). Later work saved candidates before scoring and tested [full-input coverage](../metricx-preflight-20260922/README.md).
 
 ## Supporting files
 

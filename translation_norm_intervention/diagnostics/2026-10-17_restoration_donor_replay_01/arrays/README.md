@@ -4,4 +4,4 @@
 
 <!-- directory-readme: v1 -->
 
-One local .npz file per sentence holds the first-token vocabulary scores and original vectors for the restoration test. See [file hashes](../run-manifest.json), the [artifact register](../../../../.project/artifacts/local-artifacts.json) and [results](../summary.json).
+We saved one `.npz` file for each of the 60 sentences. It contains the original vectors and the model’s scores for every possible first token. To check a local copy or look up the outcome of the comparison, see [file hashes](../run-manifest.json), the [artifact register](../../../../.project/artifacts/local-artifacts.json) and [results](../summary.json).

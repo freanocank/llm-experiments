@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-The prompt asked for the “last word.” Before any intervention, **42 of 60 responses contained no Chinese characters**. Only 12/60 matched a listed Chinese form, including 4/24 validation responses. The run tells us little about how scaling changes the choice between Chinese words.
+*The river overflowed and flooded the bank.* When we asked for the last word in Chinese, the model answered `bank`. On a sentence about opening a savings account it answered `visited`. Before we changed anything inside the model, **42 of 60 answers contained no Chinese characters**. Only 12 matched a translation on the list, including 4 of the 24 validation answers.
 
-The 1,782 records passed [19,602 design and numerical checks](independent-validation-v1.json). They still help check whether cached computations agree with a fresh calculation. The checks do not grade translations.
+How could the run still pass [19,602 checks](independent-validation-v1.json)? Those checks covered the design and calculations in 1,782 records. For example, a cached calculation and a fresh one can agree perfectly when the answer is `bank`. To compare Chinese word choices we first needed a prompt that reliably elicited a Chinese word.
 
 - Compare the [outputs](results.jsonl) with the [language review](task-review-v2.json).
 - [Version 1](analysis_v1/README.md) contains the initial statistics. [Version 2](analysis_v2/README.md) adds language checks and fixes figure labels while keeping those statistics.

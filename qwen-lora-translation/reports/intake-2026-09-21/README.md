@@ -4,7 +4,7 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-21 September 2026. After setting aside disabled folders, 515 YML files contained 118,554 entries, including 41,465 empty values. English sources came from the installed mod in the [alignment step](../alignment-2026-09-21/README.md). The original archive and per-file inventory remain local.
+On 21 September 2026 we excluded disabled folders and counted 118,554 entries in 515 YML files. Of those entries, 41,465 had no Chinese text. We later [matched the translations](../alignment-2026-09-21/README.md) to English sources from the installed mod. The original archive and per-file inventory remain local.
 
 - [检查结果与分集方案.md](检查结果与分集方案.md) — Findings, missing source fields, candidate scope and split proposal
 - [summary.json](summary.json) — Counts, duplicate diagnostics and methodological limits

@@ -4,9 +4,16 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-After examining the first three configurations, we tested a fourth combination. LoRA rank 16 and a learning rate of `5e-6` gave validation loss 1.34499, COMET 0.83003, BLEU 42.3417 and chrF 52.7639 after 1,006 updates covering 39,688 supervised tokens.
+At LoRA rank 16, lowering the learning rate from `1e-5` to `5e-6` improved BLEU on the development set. The change in COMET was less clear.
 
-Against the same rank at `1e-5`, BLEU rose by 1.0407 with a paired 95% interval of [0.0253, 2.1299]. COMET rose by 0.00491, but its interval [−0.00019, 0.01133] includes zero. At the lower rate, both intervals for rank 16 versus rank 8 include zero. The data do not establish a clear interaction.
+| Metric | Score at the lower rate | Change from the higher rate | Paired 95% interval for the change |
+|---|---:|---:|---:|
+| BLEU | 42.3417 | +1.0407 | 0.0253 to 2.1299 |
+| COMET | 0.83003 | +0.00491 | −0.00019 to 0.01133 |
+
+The BLEU interval sits above zero. The COMET interval includes zero. At the lower learning rate we also compared ranks 16 and 8. Both intervals for that comparison include zero, leaving open whether the benefit of a lower rate depends on rank.
+
+We added the lower-rate rank 16 run after seeing the other three configurations. After 1,006 updates covering 39,688 supervised tokens, validation loss was 1.34499 and chrF was 52.7639.
 
 This comparison used one training seed and development items. The original GRPO starting point remained unchanged. [Four configurations in Chinese](../../docs/10-SFT参数对照.md) · [Full summary](factorial-summary.json) · [Training steps](factorial-training-steps.json)
 

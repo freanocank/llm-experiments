@@ -1,10 +1,10 @@
-# How the examples were prepared for training and evaluation
+# Training and evaluation files for the pilot
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-These are different views of the same 370 synthetic examples. Empty comparison fields were reserved for future results. No models ran.
+Each format draws on the same 370 pairs. The comparison template has blank columns for scores because the pilot ended before evaluation.
 
 - [Annotations](annotations.jsonl)
 - [Bilingual records](canonical/README.md)
@@ -14,4 +14,4 @@ These are different views of the same 370 synthetic examples. Empty comparison f
 - [Manifest](manifest.json)
 - [MLX messages](mlx/README.md)
 
-[Back to the parent guide](../README.md)
+[Back to the pilot](../README.md)

@@ -4,9 +4,9 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-This run used rank 16 and a learning rate of 5 × 10⁻⁶. This checkpoint had the lowest loss and supplied the 200 validation translations.
+We trained this adapter at rank 16 with a learning rate of 5 × 10⁻⁶. This checkpoint had the lowest validation loss. We used it to translate the 200 validation items.
 
 - [Adapter settings](adapter_config.json)
-- [Check selection](../selection.json)
+- [Checkpoint selection](../selection.json)
 
-[Back to the parent guide](../README.md)
+[All checkpoints for this run](../README.md)

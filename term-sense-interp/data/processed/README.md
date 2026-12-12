@@ -4,6 +4,6 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-The [counts by condition](dataset_summary.json) give 224 rows in each of conditions 0–6, plus 149 for cond7_glossary_clean. That makes 7 × 224 + 149 = 1,717. Comparing condition 7 with another condition requires matching terms first.
+Conditions 0–6 each cover 224 terms. Condition 7, `cond7_glossary_clean`, covers 149 of them. The [counts by condition](dataset_summary.json) add up to 7 × 224 + 149 = 1,717 prompts. When comparing condition 7 with another condition, use the terms they have in common.
 
-In the [input file](dataset.jsonl), filter by term, compare the prompt across conditions, and then check cand_everyday and cand_gaming. Those fields contain the two proposed candidates. The model’s answers are in [results](../../results/README.md). The [saved revisions](versions/README.md) distinguish prompt changes from changes in term count.
+Open the [input file](dataset.jsonl) and search for a `term` such as *ace*. Compare the `prompt` fields to see which words changed across conditions. The fields `cand_everyday` and `cand_gaming` contain the two translations we chose to score. To see what the model actually wrote, follow the [results guide](../../results/README.md). To check which prompts an earlier run used, compare the [saved revisions](versions/README.md).

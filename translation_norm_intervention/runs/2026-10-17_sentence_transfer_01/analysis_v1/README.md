@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-At layer 3 × 2, changing the target word gave 11/24 different sentences with a mean KL of just 0.0142777. In one example, the answer started exactly the same way and the fruit changed from a date to an apple near the end.
+Doubling the vector for the target word at layer 3 changed 11 of 24 translations. In one, the opening words stayed the same and a date became an apple near the end. The mean KL divergence at the first token was 0.0142777 for this setting.
 
-Each row compares 24 responses with the same model before intervention. Text changes count differences anywhere in the response. Mean KL divergence compares only the first-token probability distributions. Values near zero indicate similar probabilities.
+Each row compares the same 24 validation sentences with and without the intervention. **Text changed** counts any difference in the response. **Mean KL** measures how much the probabilities for the first token changed, averaged over those sentences. A value near zero means the distributions were similar.
 
 | Scaling | Position | Text changed | Mean KL |
 | --- | --- | --- | --- |

@@ -1,39 +1,27 @@
-# From a table row to the complete answer
+# Finding one answer in the archive
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Choose a model, word, format and example count in the table, then find the matching generation in observations.jsonl. The limit of 1,024 applies to new tokens.
+The *craft* example with eight demonstrations appears under several IDs. Start with [A07](../evidence_package_20260919/records/A07/完整证据.md), the Instruct answer in plain text. It matches the earlier [B03](../evidence_package_20260919/records/B03/完整证据.md) token for token. [A10](../evidence_package_20260919/records/A10/完整证据.md) shows what happened when we put the same task into chat.
 
-## How do the older handoff paths map to the current files?
+## Why are there 52 records for a 24-response study?
 
-The handoff preserves earlier working paths. Here is how to follow one answer today.
+| IDs in the [archive](../evidence_package_20260919/全部记录_完整输入输出.md) | What they contain |
+|---|---|
+| A01–A24 | The experiment varying the number of examples |
+| B01–B08 | Earlier long answers with eight examples |
+| C01–C20 | Short continuations saved during earlier comparisons |
 
-1. The [archive of all 52 records](../evidence_package_20260919/全部记录_完整输入输出.md) numbers the example-count study A01–A24, earlier long generations B01–B08 and short prefixes C01–C20. The later system-message study uses A and B for input formats instead.
-2. Instruct answering *craft* in plain text with eight examples is [A07](../evidence_package_20260919/records/A07/完整证据.md). It matches the earlier [B03](../evidence_package_20260919/records/B03/完整证据.md) token for token. Its chat counterpart is [A10](../evidence_package_20260919/records/A10/完整证据.md).
-3. Match model, format, word and example count to the [internal measurements](../../mechanism_study/analysis/README.md). The original records show what was generated. Internal states were computed separately later.
+The later [system-message study](../docs/README.md) reused the letters A and B to label input formats. To trace an answer across studies, match the model, word, format and number of examples.
 
-## Source files
+## From the original output to the model's internal state
 
-**Compare the 24 responses and check the counts**
+- [Results table](results_table.md) · [Original generations](observations.jsonl) · [Calculated metrics](metrics.json)
+- [Design](plan.json) · [Inputs and code saved before the run](frozen/) · [Preparation](prepare.py) · [Generation](run.py) · [Analysis](analyze.py)
+- [Execution log](run.log) · [Status](status.json) · [Validation](validation.json) · [Model cleanup](INFERENCE_RELEASED.json)
 
-[results_table.md](results_table.md) · [observations.jsonl](observations.jsonl) · [metrics.json](metrics.json)
+The [handoff note](HANDOFF_TO_MECHANISM.md) uses the directory names in effect at the time. The [internal measurements](../../mechanism_study/analysis/README.md) came from later computations on the same cases.
 
-**Compare the plan with the preserved inputs**
-
-[plan.json](plan.json) · [frozen/](frozen/)
-
-**Inspect input preparation, generation and analysis**
-
-[prepare.py](prepare.py) · [run.py](run.py) · [analyze.py](analyze.py)
-
-**Check execution, validation and model release**
-
-[status.json](status.json) · [validation.json](validation.json) · [run.log](run.log) · [INFERENCE_RELEASED.json](INFERENCE_RELEASED.json)
-
-**See how the mechanism study reused these answers**
-
-[HANDOFF_TO_MECHANISM.md](HANDOFF_TO_MECHANISM.md)
-
-[Back to the parent guide](../README.md)
+[Behavioral study](../README.md)

@@ -1,12 +1,15 @@
-# Which position did the experiment change?
+# Where did we replace the model’s internal state?
 
 English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-The 80 baseline runs repeated earlier prompts for 20 terms to save vectors. The 960 interventions compared blocks 14 and 25 at two positions. One ends the separate line naming the term. The other ends the entire prompt, just before the first translation token. Occurrences inside the sentence stayed untouched.
+We reran 80 earlier prompts for 20 terms to save the vectors needed for this comparison. The 960 interventions tested two positions after blocks 14 and 25.
 
-For same-term replacements at block 25, the average change in the candidate gap was −0.005 at the term line and +1.541 at the answer position. The [report](../FINAL_REPORT.md) compares other-term controls too. On average, the same-term donor had no consistent advantage over those controls.
+- **Term position** is the last token of the line that names the word to translate. The model also saw the word inside the English sentence. We left that occurrence untouched.
+- **Answer position** is the last token of the prompt, immediately before the model starts the translation.
+
+For each term we tried two other game sentences as sources and averaged the changes in the score gap. Across the 20 terms, replacing a state at block 25 moved the gap by −0.005 at the term position and +1.541 at the answer position. The [full report](../FINAL_REPORT.md) also compares states from different terms. Using the same term as the source had no consistent advantage over using another term.
 
 ### Plain text
 

@@ -4,13 +4,13 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Start with the [reports](../reports/README.md) for scores. Use the date and run ID here to trace the model, source items and code. Where available, start with `run-manifest.json` and compare settings in `inputs/`, execution records in `logs/` and results in `outputs/`. Some texts and weights remain local.
+To trace a score in the [reports](../reports/README.md), look up the run by date and ID. Where available, `run-manifest.json` identifies the model, source items and code. The accompanying folders contain settings (`inputs/`), execution logs (`logs/`) and results (`outputs/`). Some texts and model weights remain local.
 
-## Four checks
+## Training history and test coverage
 
 - **Which model was trained?** The [initial 1,006 steps](2026-09-22_sft_01/inputs/config.json) and [seed 44 training](2026-09-27_metricx_half_lr_seed44_train_01/run-manifest.json) belong to different stages. The [adapter guide](../adapters/README.md) traces the intervening expansion and checkpoint selection.
 - **Why are regular test scores missing?** The [300-item run](2026-09-27_independent_test300_01/run-manifest.json) identifies the systems. The [length audit](../reports/independent-test300-20260927/full-text-capacity.json) explains the two missing COMET means.
-- **Did training include challenge items?** The [first check](2026-10-12_challenge100_01/inputs/isolation-audit.json) found three overlaps with an abandoned draft. The [amendment](../configs/challenge100_isolation_amendment_20261012.json) separated drafts from actual training data. The [second check](2026-10-12_challenge100_01/inputs/isolation-audit-v2.json) verified the latter.
+- **Did training include challenge items?** The [first check](2026-10-12_challenge100_01/inputs/isolation-audit.json) found three overlaps with an abandoned draft. The [amendment](../configs/challenge100_isolation_amendment_20261012.json) separated drafts from actual training data. The [second check](2026-10-12_challenge100_01/inputs/isolation-audit-v2.json) found no overlap with the data used for training.
 - **Why are there no terminology scores?** [November’s audit](2026-11-17_terminology_mix_audit_01/README.md) found 133 texts with `claim` or `claims`. After excluding previously used groups and checking meaning, none qualified for the territorial sense. A model comparison is still a proposal.
 
 ## Browse by purpose

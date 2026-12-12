@@ -4,7 +4,7 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Match the file stem to the task name in the [final report](../FINAL_REPORT.md). The short 14bi smoke run tested two inputs. Only missing1353 contains the new set of missing answers.
+Match each log’s filename to a task in the [final report](../FINAL_REPORT.md). The `14bi-smoke` run used two inputs to test the code. To check how the missing answers were generated, follow the `14bi-missing1353` log.
 
 ### 14B Instruct continuation
 

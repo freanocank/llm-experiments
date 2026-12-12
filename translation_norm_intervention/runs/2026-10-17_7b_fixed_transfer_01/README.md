@@ -4,14 +4,14 @@
 
 <!-- directory-readme: v1 -->
 
-When we scaled the target word in 7B, both changes in the 24 validation sentences involved *palm*. We used the two settings chosen on 1.5B.
+We scaled the vector at the target word in the 7B model using two settings chosen on 1.5B. Each setting changed one of the 24 validation answers. Both sentences used the word *palm*.
 
 | Sentence | Original | Change | New answer |
 |---|---|---|---|
 | A coconut grew at the top of the palm. | 棕榈 | Layer 7 × 0.5 | 棕榈树 |
 | The coin rested in her open palm. | 手掌 | Layer 3 × 2 | 掌心 |
 
-The coconut still grew on a tree, and the coin was still in a hand. The wording changed within each sense.
+In the first sentence the model made *tree* explicit. In the second it changed *palm of the hand* to *center of the palm*. The model still distinguished the tree from the hand.
 
 ## Records and checks
 

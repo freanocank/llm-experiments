@@ -4,8 +4,10 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-[ek2-real-v0.1](ek2-real-v0.1/README.md) records the roles of 2,609 items. To check whether an item went into training, inspect its `*.ids.jsonl` file and compare counts and hashes with [manifest.json](ek2-real-v0.1/manifest.json). Full game texts remain local.
+To find out where a passage went, search the five `*.ids.jsonl` files in [the original split](ek2-real-v0.1/README.md) for its ID. The files cover 2,609 items. Related passages stayed together, so the 300 regular test items came from just 23 groups. The full texts remain local.
 
-These IDs cover the initial split. The [expanded training sets](../prepared/README.md) have separate records. Validation influenced checkpoint selection. Both test sets have since been opened, so future reuse checks performance on known items.
+The [manifest](ek2-real-v0.1/manifest.json) lists counts and hashes for this split. Later additions have their own [training records](../prepared/README.md).
+
+We used the validation set to choose checkpoints and have since examined both test sets. Future runs on these items can show how a change affects familiar passages. Measuring performance on unseen text requires fresh examples.
 
 [Back to the data guide](../README.md)

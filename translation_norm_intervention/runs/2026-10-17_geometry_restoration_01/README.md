@@ -4,7 +4,7 @@
 
 <!-- directory-readme: v1 -->
 
-We scaled the source word and restored its vector at the output of that layer. Restoring the full vector brought back every original answer. Restoring only one component gave different results.
+We changed the length of a vector at the marked word as it entered a layer. As it left that layer, we put back its original length, its direction or both. The table counts how many of the 60 answers still differed from the unmodified model’s answer.
 
 | Restored at source | Still changed after layer 7 × 0.5 | Still changed after layer 3 × 2 |
 |---|---:|---:|
@@ -12,11 +12,11 @@ We scaled the source word and restored its vector at the output of that layer. R
 | Direction | 11/60 | 12/60 |
 | Entire vector | 0/60 | 0/60 |
 
-Length brought back more original answers at both source positions. The outcome changed when we intervened at the end of the prompt.
+For both settings, restoring length left fewer answers changed than restoring direction did. Restoring both brought back every original answer, including 葡萄 (*grape*) for the fruit *date*. At the end of the prompt, the result depended on the layer.
 
 ## Records and checks
 
-The 1,068 records include 60 baselines, 960 local restorations and 48 final-layer controls. There were 24,020 checks. [Recomputing the original vectors](../../diagnostics/2026-10-17_restoration_donor_replay_01/README.md) confirmed the replacement values.
+The 1,068 records include 60 baselines, 960 tests of where and how to restore a vector and 48 final-layer controls. There were 24,020 checks. [Recomputing the original vectors](../../diagnostics/2026-10-17_restoration_donor_replay_01/README.md) confirmed the replacement values.
 
 [Which sentences did the studies share?](../../extension_reports/2026-10-17/README.md)
 

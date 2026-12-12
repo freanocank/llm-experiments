@@ -4,15 +4,25 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-Qwen2.5-7B gave the gaming candidate’s first token a lower score than the everyday candidate’s. Subtracting the latter from the former gave −9.03125 in the everyday sentence and −4.125 in the game sentence. Researchers kept the everyday prompt and copied in the game sentence’s state after block 25, at the point just before the answer.
+For *ace*, we compared Qwen2.5-7B’s scores for the first tokens of 一人团灭 (“one player wipes out the other team”) and 王牌 (“an ace”). The game candidate trailed the everyday candidate in both sentences. Its margin was −9.03125 in the everyday context and −4.125 in the game context.
 
-The [recorded result](ace_walkthrough.stdout.txt) was exactly −4.125. The change of +4.90625 covered the entire gap between contexts, yet the score was still negative. This tells us how far the score moved. We still need the generated answer to judge its translation.
+We kept the everyday prompt unchanged. After block 25, just before the model began its translation, we replaced the vector at the end of the prompt with the corresponding vector from the game sentence.
 
-## Does the same effect appear across words?
+The [new margin](ace_walkthrough.stdout.txt) was exactly −4.125. The change of +4.90625 covered the full distance between the original scores. That is the 100% in the heading. The everyday candidate still led.
 
-There were 220 terms with replacement data. Excluding four to use the same 216 terms as the layer analysis, the team compared equally large changes using another term or a random direction. At block 25 in 7B, the same term moved the score by +5.121 on average, another term by +3.690 and a random direction by +0.485. The same term beat the other term in 146 of 216 comparisons. The other term also had a substantial effect, so these numbers cannot isolate knowledge unique to the word.
+## How often did a state from the same term have more effect?
 
-The [full report](研究目的与机制证据.md) also checks an apparent clue to hidden knowledge. In 7B, a gaming lead at an intermediate layer followed by an everyday lead at the end occurred for 161 of 216 terms in game contexts and 186 of 216 in everyday contexts. This pattern does not uniquely identify unused game knowledge.
+Of 220 terms with replacement data, 216 also met the criteria for the layer analysis. For each one we compared three changes of similar size. We copied the state from the same term in a game context, moved toward the state of another term, or moved in a random direction.
+
+| After block 25 in the 7B model | Average change in margin |
+|---|---:|
+| Same term in a game context | +5.121 |
+| Another term | +3.690 |
+| Random direction | +0.485 |
+
+The same term had the larger effect in 146 of 216 comparisons with another term. Some of the change could reflect information shared across game contexts, since other terms also shifted the scores appreciably.
+
+The [full report](研究目的与机制证据.md) examines another possible clue. Sometimes the game candidate led at an intermediate layer and the everyday candidate overtook it by the end. This happened for 161 of 216 terms in game sentences and, more often, for 186 of 216 in everyday sentences. Treating that reversal as evidence of unused game knowledge would flag many ordinary uses too.
 
 ### Recheck ace
 

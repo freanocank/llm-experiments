@@ -4,9 +4,11 @@ English | [中文](README_ZH.md) · [Up one level](../README.md)
 
 <!-- directory-readme: v1 -->
 
-For each candidate, score each of its tokens given the preceding ones and take the mean log probability. Subtract the everyday candidate’s mean from the gaming candidate’s. Compare that difference for the same term across two prompts before averaging over 216 terms.
+Take one proposed translation and score its tokens in sequence, using the earlier tokens as part of the input for the next one. Average their log probabilities. Repeat for the second translation. Subtract the everyday translation’s mean from the game translation’s mean.
 
-This calculation scores supplied text. To inspect what the model wrote, read the 30 examples separately. The AI judgments there are provisional and some plausible alternatives fall outside the two candidates.
+For each term we repeated that calculation on two prompts and measured how much the difference changed. We then averaged the change over 216 terms.
+
+For a look at what the model actually wrote, the 30 examples below include preliminary AI judgments. Some plausible answers fall outside both proposed translations.
 
 ### Interpretation and paired data
 

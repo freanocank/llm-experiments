@@ -1,36 +1,45 @@
-# Why did the model keep writing after 制作?
+# Could we make the model stop after “make”?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The [behavioral study](../behavioral_baseline/README.md) saved 24 answers to two translation questions. We used those cases to ask whether we could change the next token after a translation and whether we could break a loop once it had started. The later 16 system-message comparisons were separate.
+The [behavioral study](../behavioral_baseline/README.md) saved 24 answers to two translation questions. We went back to two moments in those answers. One was just after the model had written a translation. The other was several cycles into a loop. Would the same intervention work at both points?
 
-## At the end of the translation
+## Just after the translation
 
-Fix the answer prefix to 制作 or 支持 and inspect the next token. Reading out predictions at successive layers shows where the two formats differ. To test whether a difference can change the output, we also transferred the internal state at the last position from one format to the other, separately after blocks 7, 14, 21 and 25.
+We gave both formats the same answer so far, 制作 (“make”) or 支持 (“support”). We then replaced the model’s internal state at the last token in a plain-text run with the state from the chat run. We tried the reverse too. Each trial changed a single position after one of four transformer blocks, numbered 7, 14, 21 and 25.
 
-For Instruct with *craft* and eight examples, swapping the state after block 25 changed the decision in both directions.
+For Instruct translating *craft* with eight examples, the transfer after block 25 changed the next token in both directions.
 
-| Receiving input | State from | Probability of ending next | What happened |
-|---|---|---|---|
+| Run receiving the state | State copied from | Probability of stopping next | Actual continuation |
+|---|---|---:|---|
 | Plain text | Chat | 0.0871% → 99.2854% | Stopped immediately |
-| Chat | Plain text | 99.9987% → 0.0070% | Added 或 and 手工制作 on separate lines, then stopped |
+| Chat | Plain text | 99.9987% → 0.0070% | Added 或 (“or”) and 手工制作 (“make by hand”) on separate lines, then stopped |
 
-The reverse swap delayed stopping by a few tokens. It did not induce a loop. The same two-way change was absent for *support*. The [first report](REPORT.md) discusses the other sites. The [table of 288 trials](analysis/patch_results.csv) includes 48 self-swaps and 144 random controls. The [comparison across words](analysis/README.md) also shows where the effect failed to appear.
+The second answer grew by two lines without falling into a loop. With *support*, even the chat state failed to make plain text stop immediately at any of the four blocks. The [comparison across words](analysis/README.md) shows what happened with the other controls.
 
-## Once a loop has started
+The [first report in Chinese](REPORT.md) covers both stopping and repetition. Its [288 transfer trials](analysis/patch_results.csv) include 48 controls that put the original state back and 144 that moved it in a random direction.
 
-| Test | Observation | Details |
-|---|---|---|
-| Vary the number of previous repetitions in seven short loops | In five cases, the mean token probability for the next cycle fell at least once as the count rose | [History and probabilities](analysis/README.md) |
-| Suppress selected units in the feed-forward network | One of six candidate interventions broke the old pattern. None produced an end token. Some random controls were poorly matched in strength | [Unit selection and precision audit](neuron_pilot/README.md) |
-| Block attention to repeated history at every layer | All four cases soon left the old pattern and developed new repetitions | [Layer groups](attention_history/runs/README.md) · [Archive](attention_history/README.md) · [Report](attention_history/REPORT.md) · [Selected heads only](attention_history/head_followup/README.md) |
+## Once the model was repeating itself
 
-## Check the first study
+| What we changed | What happened |
+|---|---|
+| [Number of previous copies](analysis/README.md) | Going from one copy to two lowered the mean probability of the tokens in the next cycle in five of seven cases. |
+| [Internal state after one or eight copies](runs/instruct/README.md) | All 24 transfers between these histories kept the same pattern for the next 48 tokens. |
+| [Which feed-forward units could contribute](neuron_pilot/README.md) | One of six interventions changed the wording. None produced an end token. Some random controls missed their intended strength. |
+| [Access to repeated text at every layer](attention_history/runs/README.md) | All four loops broke almost immediately. Each answer developed a new repetition. |
+| [Access through selected attention heads](attention_history/head_followup/README.md) | Two of eight combinations changed the wording. Both answers still repeated. |
 
-- Start with the [plan](PLAN.md) and [methods](docs/README.md). See the [reading notes](references/README.md), [review of original outputs](behavior_audit.jsonl) and [source manifest](source_manifest.json) for background and case selection.
-- [Frozen files](frozen/) retain the versions used at the time. The [code guide](code/README.md) explains each step. The input path in `code/common.py` was adjusted when the directories moved.
-- Trace [individual runs](runs/README.md) to [tables](analysis/README.md) and [figures](figures/README.md). The [supporting checks](support/README.md), [validation](validation.json), [delivery manifest](delivery_manifest.json) and [completion record](COMPLETION.json) cover the first study. Each follow-up has its own records.
+The [attention study archive](attention_history/README.md) and its [full report](attention_history/REPORT.md) are in Chinese.
 
-[Back to the parent guide](../README.md)
+## How to check the first study
+
+- [Plan](PLAN.md) · [Methods in English](docs/README.md) · [Reading notes](references/README.md)
+- [Original answers and case selection](behavior_audit.jsonl) · [Source manifest](source_manifest.json) · [Files preserved before the run](frozen/)
+- [Program guide](code/README.md) · [Run records](runs/README.md) · [Figures](figures/README.md)
+- [Supporting checks](support/README.md) · [Validation](validation.json) · [Delivery manifest](delivery_manifest.json) · [Completion record](COMPLETION.json)
+
+The current `code/common.py` uses the updated directory layout. The archived files retain the earlier paths. Each follow-up has its own validation records.
+
+[Why the model kept writing](../README.md)

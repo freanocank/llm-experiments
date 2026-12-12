@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-These are the original 24 validation sentences out of 60. Seven answers changed at layer 3 × 2. Restoring the entire source vector at that layer brought the count down to zero. Restoring the vector at the end of the prompt at layer 15 left seven answers different.
+Seven of the 24 validation answers changed when we doubled the vector at the marked word as it entered layer 3. Restoring the original vector at that word as it left layer 3 brought all seven answers back. Restoring a vector at the last token of the prompt after layer 15 still left seven answers different.
 
-Each row compares 24 responses with the same model before intervention. Text changes count differences anywhere in the response. Mean KL divergence compares only the first-token probability distributions. Values near zero indicate similar probabilities.
+Each row compares the same 24 validation sentences with and without the intervention. **Text changed** counts any difference in the response. **Mean KL** measures how much the probabilities for the first token changed, averaged over those sentences. A value near zero means the distributions were similar.
 
 | Scaling | Restoration site and mode | Text changed | Mean KL |
 | --- | --- | --- | --- |

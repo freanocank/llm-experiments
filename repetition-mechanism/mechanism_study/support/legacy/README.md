@@ -1,13 +1,11 @@
-# Earlier input checks
+# Earlier checks on the eight long answers
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Use these files to trace earlier sources. For the first mechanism experiment, see its [source manifest](../../source_manifest.json) and [answer review](../../behavior_audit.jsonl).
+The [original review](old_behavior_audit.jsonl) covers the two words with eight examples, two models and two formats. The [earlier source manifest](old_source_manifest.json) identifies those inputs.
 
-**Match the earlier manifest to the reviewed answers**
+When the study expanded to zero, one and eight examples, the review grew to 24 answers. Use the [24-answer review](../../behavior_audit.jsonl) and its [source manifest](../../source_manifest.json) to check which cases entered the mechanism study.
 
-[old_source_manifest.json](old_source_manifest.json) · [old_behavior_audit.jsonl](old_behavior_audit.jsonl)
-
-[Back to the parent guide](../README.md)
+[Supporting checks](../README.md)
