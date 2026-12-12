@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-The largest error was 0.421875, still above the 0.25 limit. The smaller model also showed a discrepancy.
+With 1.5B the largest error was still 0.421875, above the 0.25 limit.
 
-The test used one financial sense of bank. It held the continuation prefix fixed and compared cached scores with a fresh calculation.
+We held the generated text fixed in the same banking example. Cached and fresh calculations still gave different scores.
 
 [Plan](protocol.json) · [Records](results.jsonl) · [Summary](summary.json)
 

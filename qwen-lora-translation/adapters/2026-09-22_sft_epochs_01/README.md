@@ -1,12 +1,10 @@
-# Checkpoints · Did additional passes over the same translations help?
+# What happened after three more passes?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Each of four passes used the same 1,006 examples. The lowest end-of-pass validation loss came after the first pass at step 1,006. Its 248 adapter tensors matched the earlier one-pass run.
-
-The public directories list checkpoints and configurations. Weights remain local. A configuration alone cannot load this model.
+Validation loss after successive passes over 1,006 pairs was 1.3442, 1.4679, 1.5778 and 1.7703. The first pass scored lowest. Each directory retains its configuration.
 
 - [Check training and run status](../../runs/2026-09-22_sft_epochs_01/README.md)
 - [Checkpoint selection](selection.json)

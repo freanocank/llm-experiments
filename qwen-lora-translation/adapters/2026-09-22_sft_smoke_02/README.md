@@ -1,12 +1,10 @@
-# Checkpoints · The second ten-step training check passed
+# Could the step 10 adapter be reloaded?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The update and saving checks passed on retry. The ten-step result is a technical check. The full run used 1,006 examples.
-
-The public directories list checkpoints and configurations. Weights remain local. A configuration alone cannot load this model.
+Reloading reproduced the same token sequence for the same prompt. Archiving also succeeded on this retry.
 
 - [Check training and run status](../../runs/2026-09-22_sft_smoke_02/README.md)
 - [Checkpoint selection](selection.json)

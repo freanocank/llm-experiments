@@ -1,12 +1,20 @@
-# Checkpoints · Starting with a new adapter on 6,463 pairs
+# Fresh run on expanded data and validation loss
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Training finished. Checkpoints were saved every 1,000 steps and at the selected final step, 6,463. The run covered generation for 200 validation items. A later run used 6,928 pairs.
+Step 6,463 was selected. Lower loss means greater probability assigned to the reference text. Configurations are public and weights stay local.
 
-The public directories list checkpoints and configurations. Weights remain local. A configuration alone cannot load this model.
+| Step | Validation loss |
+|---:|---:|
+| 1,000 | 1.34899 |
+| 2,000 | 1.32069 |
+| 3,000 | 1.31576 |
+| 4,000 | 1.30031 |
+| 5,000 | 1.28920 |
+| 6,000 | 1.28095 |
+| 6,463 | 1.27362 |
 
 - [Check training and run status](../../runs/2026-09-23_sft_expanded_fresh_01/README.md)
 - [Checkpoint selection](selection.json)

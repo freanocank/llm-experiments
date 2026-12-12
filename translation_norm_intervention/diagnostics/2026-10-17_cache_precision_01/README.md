@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-The largest BF16 error was 0.640625. FP16 produced a nonnumeric result (NaN). Both failed the original check.
+Both 7B settings failed the precision check. The largest BF16 error was 0.640625, and FP16 returned an invalid value (NaN).
 
-The test used one financial sense of bank. It held the continuation prefix fixed and compared cached scores with a fresh calculation.
+We used the banking example, held the generated text fixed and compared the next-token scores from cached and fresh computations.
 
 [Plan](protocol.json) · [Records](results.jsonl) · [Summary](summary.json)
 

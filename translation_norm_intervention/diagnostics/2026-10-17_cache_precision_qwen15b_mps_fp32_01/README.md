@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-Loading exited with code 139 before producing scores. The cause remains unknown. The next run used CPU.
+Loading 1.5B also ended with exit code 139. The cause is unknown. We switched to CPU.
 
-The test used one financial sense of bank. It held the continuation prefix fixed and compared cached scores with a fresh calculation.
+The 7B run on this machine had the same exit code. Both stopped before scoring.
 
 [Plan](protocol.json) · [Reason for stopping](failure.json)
 

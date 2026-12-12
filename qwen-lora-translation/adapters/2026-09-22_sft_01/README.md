@@ -1,12 +1,18 @@
-# Checkpoints · Which step was selected after the first supervised run?
+# First supervised run and validation loss
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-One pass over 1,006 English–Chinese pairs produced five checkpoints. Step 1,006 was selected. Validation loss fell from 1.6181 to 1.3442. Loss reflects probabilities assigned to reference translations. Generated text requires separate review.
+Step 1,006 was selected. Lower loss means greater probability assigned to the reference text. Configurations are public and weights stay local.
 
-The public directories list checkpoints and configurations. Weights remain local. A configuration alone cannot load this model.
+| Step | Validation loss |
+|---:|---:|
+| 250 | 1.38106 |
+| 500 | 1.37541 |
+| 750 | 1.35424 |
+| 1,000 | 1.34729 |
+| 1,006 | 1.34422 |
 
 - [Check training and run status](../../runs/2026-09-22_sft_01/README.md)
 - [Checkpoint selection](selection.json)

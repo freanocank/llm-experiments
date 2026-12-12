@@ -1,10 +1,10 @@
-# Rank 16 with a lower learning rate at step 500
+# Validation loss of 1.37688 at step 500
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-This was an intermediate checkpoint. Step 1,006 was selected. The public configuration describes the adapter. Weights remain local.
+This run used rank 16 and a learning rate of 5 × 10⁻⁶. Loss fell to 1.34499 at step 1,006, the selected checkpoint.
 
 - [Adapter settings](adapter_config.json)
 - [Check selection](../selection.json)

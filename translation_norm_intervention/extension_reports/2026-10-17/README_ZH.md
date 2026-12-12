@@ -97,7 +97,7 @@ KL 散度衡量生成第一个词元前，模型给整个词表的概率分布�
 
 整句翻译和向量恢复使用常规 FP32。7B 复测把大权重按 BF16 保存，每次线性运算前转为 FP32，激活值和计算用 FP32。[1.5B 的九组对照](../../diagnostics/2026-10-17_loader_equivalence_01/README_ZH.md)与一次性加载 FP32 的结果完全一致。7B 没有做这组直接比较。它在缓存与重算之间的首词元分数最大误差为 9.37×10⁻⁵，候选对数概率最大误差为 3.32×10⁻⁵，原定限制为 0.25。
 
-[重新计算原向量](../../diagnostics/2026-10-17_restoration_donor_replay_01/README_ZH.md)时没有生成译文。60 句的替换向量和首个词元的分数通过了 5,917 项检查。[补充核查](supplementary-validation.json)另有 7,247 项，涉及分词、缓存所得最高分词元、数组字节和模型文件。未下载新权重、调用收费 API 或训练。
+[重新计算原向量](../../diagnostics/2026-10-17_restoration_donor_replay_01/README_ZH.md)时没有生成译文。60 句的替换向量和首个词元的分数通过了 5,917 项检查。[补充核查](supplementary-validation.json)另有 7,247 项，涉及分词、缓存所得最高分词元、数组字节和模型文件。
 
 </details>
 
@@ -105,11 +105,16 @@ KL 散度衡量生成第一个词元前，模型给整个词表的概率分布�
 
 | 直接文件 | 内容 |
 |---|---|
-| [summarize.py](summarize.py) | 从三个原始批次重建本报告汇总及固定选例，无模型调用 |
-| [descriptive-summary.json](descriptive-summary.json) | 1,620条记录的来源哈希、汇总及逐句配对计数 |
-| [selected-case-review.csv](selected-case-review.csv) | 29条事后记录与 Agent 读过模型答案后写的注释，人工评分列留空，不作频率估计 |
-| [audit_supplement.py](audit_supplement.py) | 补充记录字段、计算结果和本地模型文件的校验值检查 |
-| [supplementary-validation.json](supplementary-validation.json) | 上述检查的实际回执 |
-| [donor-manifest-finalization.json](donor-manifest-finalization.json) | 子进程退出后封存最终日志的控制器说明 |
+| [summarize.py](summarize.py) | 从三次实验的原始记录重新生成统计表和例句，不调用模型 |
+| [descriptive-summary.json](descriptive-summary.json) | 1,620 条记录的来源校验值、统计结果和逐句比较 |
+| [selected-case-review.csv](selected-case-review.csv) | 29 个例子的原句、模型回答和智能体写的评语，人工评分栏为空 |
+| [audit_supplement.py](audit_supplement.py) | 核对记录字段、计算结果和本地模型文件的校验值 |
+| [supplementary-validation.json](supplementary-validation.json) | 每项检查的结果 |
+| [donor-manifest-finalization.json](donor-manifest-finalization.json) | 程序结束后如何保存最后一份日志 |
 
-三个批次各自的 `analysis_v1` 里有全部输出、统计表和图。Agent 查看过整句任务中缩放目标词后有变化的 53 条回答，以及 7B 的 15 条变化回答（13 条改目标词，2 条改提示末尾）。29 条事后选例还包含恢复实验。没有做独立人工盲评，不能按选例估计错误比例。完整词表分数和向量留在本地，文件登记在[附件索引](../../../.project/artifacts/local-artifacts.json)。
+完整输出和图表在每次实验的 `analysis_v1` 目录。读例句表时，留意两组数字的区别。
+
+- **看过多少条回答？** 智能体读了整句翻译中缩放目标词后发生变化的 53 条回答，以及 7B 的 15 条变化回答。后者有 13 条改了目标词位置，2 条改了提示末尾。
+- **表里列了多少例？** 表里列出 7B 的 4 例、整句翻译的 9 例和向量恢复的 16 例。例子是在看到结果后挑的。要估计整体错误率，还需要在独立抽取的样本上做人工盲评。
+
+完整词表分数和向量留在本地，文件登记在[附件索引](../../../.project/artifacts/local-artifacts.json)。

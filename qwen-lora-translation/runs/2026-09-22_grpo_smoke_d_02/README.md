@@ -1,10 +1,10 @@
-# D run with COMET over 50 groups
+# COMET scored 200 candidates in trial D
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-D starts from supervised weights with a diversity reward weight of 0.2. Each group contains four translations of the same source. Their scores guide an update. The run saved parameters at group 50. This short run tested the training procedure. It cannot establish a translation gain.
+Starting from supervised weights, D assigned a weight of 0.2 to candidate diversity. Each source produced four candidates. All four rewards tied in 1 of 50 groups, leaving 49 updates.
 
 - [Check run status and file identities](run-manifest.json)
 - [Inputs and settings](inputs/)

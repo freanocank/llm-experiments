@@ -1,12 +1,10 @@
-# Checkpoints · F run with COMET over 50 groups
+# Trial F saved a checkpoint at group 50
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-F starts with a fresh adapter and no diversity reward. Each group contains four translations of the same source. Their scores guide an update. The run saved parameters at group 50. This short run tested the training procedure. It cannot establish a translation gain.
-
-The public directories list checkpoints and configurations. Weights remain local. A configuration alone cannot load this model.
+After 50 sources, the program saved and reloaded the adapter. The same prompt yielded exactly the same token sequence. Only the configuration is public.
 
 - [Check training and run status](../../runs/2026-09-22_grpo_smoke_f_02/README.md)
 - [Checkpoint selection](selection.json)

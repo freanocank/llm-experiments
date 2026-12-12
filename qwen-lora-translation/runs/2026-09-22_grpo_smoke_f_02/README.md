@@ -1,10 +1,10 @@
-# F run with COMET over 50 groups
+# COMET scored 200 candidates in trial F
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-F starts with a fresh adapter and no diversity reward. Each group contains four translations of the same source. Their scores guide an update. The run saved parameters at group 50. This short run tested the training procedure. It cannot establish a translation gain.
+F started with a new adapter and no reward for diversity. Each source produced four candidates. All four rewards tied in 3 of 50 groups, leaving 47 updates.
 
 - [Check run status and file identities](run-manifest.json)
 - [Inputs and settings](inputs/)

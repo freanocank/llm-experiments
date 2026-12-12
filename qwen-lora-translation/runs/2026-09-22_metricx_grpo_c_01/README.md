@@ -1,10 +1,10 @@
-# Which checkpoint did the early MetricX run select?
+# Why did 1,003 groups produce 965 updates?
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The run processed 1,003 groups of candidates and saved four checkpoints. Validation selected group 500. This September 22 run and the later Seed44 run selected the same group number but used different weights.
+Four translations per source yielded 4,012 candidates. The program skipped updates for 38 groups with tied scores. Validation selected the checkpoint from group 500.
 
 - [Check run status and file identities](run-manifest.json)
 - [Inputs and settings](inputs/)

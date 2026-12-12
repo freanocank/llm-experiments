@@ -1,10 +1,10 @@
-# C run with COMET over 10 groups
+# COMET scored 40 candidates in trial C
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-C starts from supervised weights without a diversity reward. Each group contains four translations of the same source. Their scores guide an update. The run saved parameters at group 10. This short run tested the training procedure. It cannot establish a translation gain.
+Starting from supervised weights, C added no reward for diversity. Each source produced four candidates. All four rewards tied in 1 of 10 groups, leaving 9 updates.
 
 - [Check run status and file identities](run-manifest.json)
 - [Inputs and settings](inputs/)

@@ -1,10 +1,10 @@
-# Probability differences with TF32 disabled
+# Group 47 passed with TF32 off
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Across four candidates the maximum absolute difference in probability scores was about 0.000130, below the 0.05 limit. This check passed. No model updates were made.
+Using the original supervised weights, the program rescored four candidates for source 47 from the first C run using both generation and training calculations. The maximum absolute difference was 0.000130, below the 0.05 limit.
 
 - [Check run status and file identities](run-manifest.json)
 - [Inputs and settings](inputs/)

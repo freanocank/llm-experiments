@@ -1,14 +1,24 @@
-# Does restoring the vector bring back the word?
+# Which part of the vector brings back the original word?
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Restoring the full vector at the source word brought back all 60 original answers under both settings. Restoring just length left 8 and 4 differences. Restoring direction left 11 and 12, respectively. Results changed when we intervened at the end of the prompt.
+We scaled the source word and restored its vector at the output of that layer. Restoring the full vector brought back every original answer. Restoring only one component gave different results.
 
-Counts are in order of layer 7 × 0.5, then layer 3 × 2. The 1,068 records cover 60 baselines, 960 local restorations and 48 final-layer controls. There were 24,020 checks. [An independent replay](../../diagnostics/2026-10-17_restoration_donor_replay_01/README.md) verified the replacement vectors.
+| Restored at source | Still changed after layer 7 × 0.5 | Still changed after layer 3 × 2 |
+|---|---:|---:|
+| Length | 8/60 | 4/60 |
+| Direction | 11/60 | 12/60 |
+| Entire vector | 0/60 | 0/60 |
 
-The study reused 60 sentences without independent blind ratings. [Compare the follow-ups](../../extension_reports/2026-10-17/README.md).
+Length brought back more original answers at both source positions. The outcome changed when we intervened at the end of the prompt.
+
+## Records and checks
+
+The 1,068 records include 60 baselines, 960 local restorations and 48 final-layer controls. There were 24,020 checks. [Recomputing the original vectors](../../diagnostics/2026-10-17_restoration_donor_replay_01/README.md) confirmed the replacement values.
+
+[Which sentences did the studies share?](../../extension_reports/2026-10-17/README.md)
 
 | Purpose | Files |
 | --- | --- |

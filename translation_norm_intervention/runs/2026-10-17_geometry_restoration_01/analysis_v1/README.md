@@ -1,12 +1,12 @@
-# 24 paired comparisons · Does restoring the vector bring back the word?
+# Restoring a full vector at two positions
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-These are the original 24 validation sentences. Each row compares against the same model without intervention. **Text changed** counts any difference in the answer. **KL divergence** compares the probability distributions for the first generated token. Values closer to zero mean more similar distributions. Neither measure grades translations.
+These are the original 24 validation sentences out of 60. Seven answers changed at layer 3 × 2. Restoring the entire source vector at that layer brought the count down to zero. Restoring the vector at the end of the prompt at layer 15 left seven answers different.
 
-The parent page counts all 60 sentences. Restricting the table to 24 changes the counts.
+Each row compares 24 responses with the same model before intervention. Text changes count differences anywhere in the response. Mean KL divergence compares only the first-token probability distributions. Values near zero indicate similar probabilities.
 
 | Scaling | Restoration site and mode | Text changed | Mean KL |
 | --- | --- | --- | --- |

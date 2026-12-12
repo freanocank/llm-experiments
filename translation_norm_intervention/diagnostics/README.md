@@ -8,16 +8,16 @@
 
 ## Six numerical checks
 
-MPS uses the Mac GPU. FP32, BF16 and FP16 describe numerical precision. Runs interrupted during loading provide no scores for a model comparison.
+All six attempts planned to use the same example about a bank. Two produced scores. Four stopped while loading or transferring data. MPS uses the Mac GPU. FP32, BF16 and FP16 describe numerical precision.
 
 | Check | Outcome |
 | --- | --- |
-| [How far apart were the two 7B calculations?](2026-10-17_cache_precision_01/README.md) | The largest BF16 error was 0.640625. FP16 produced a nonnumeric result (NaN). Both failed the original check. |
-| [7B with FP32 on MPS](2026-10-17_cache_precision_fp32_01/README.md) | The process exited with code 139 while loading the model. It produced no scores, and the log does not establish why. |
-| [Moving vocabulary computation to CPU](2026-10-17_cache_precision_fp32_cpu_vocab_01/README.md) | The process waited during a device transfer and was stopped. The results file contains no scored rows, so we cannot assess precision. |
-| [7B entirely on CPU in FP32](2026-10-17_cache_precision_cpu_fp32_01/README.md) | Loading stopped before scoring. Available memory was 8.77 GiB and swap usage was 16.53 GiB. The next attempt used the planned 1.5B fallback. |
-| [1.5B under BF16](2026-10-17_cache_precision_qwen15b_bf16_01/README.md) | The largest error was 0.421875, still above the 0.25 limit. The smaller model also showed a discrepancy. |
-| [1.5B with FP32 on MPS](2026-10-17_cache_precision_qwen15b_mps_fp32_01/README.md) | Loading exited with code 139 before producing scores. The cause remains unknown. The next run used CPU. |
+| [How far apart were the two 7B calculations?](2026-10-17_cache_precision_01/README.md) | Both 7B settings failed the precision check. The largest BF16 error was 0.640625, and FP16 returned an invalid value (NaN). |
+| [7B with FP32 on MPS](2026-10-17_cache_precision_fp32_01/README.md) | The process exited with code 139 while loading the model. The log gives no cause. |
+| [Moving vocabulary computation to CPU](2026-10-17_cache_precision_fp32_cpu_vocab_01/README.md) | We stopped the process while it waited for a device transfer, before scoring began. |
+| [7B entirely on CPU in FP32](2026-10-17_cache_precision_cpu_fp32_01/README.md) | Loading stopped with 8.77 GiB of available memory and 16.53 GiB of swap in use. |
+| [1.5B under BF16](2026-10-17_cache_precision_qwen15b_bf16_01/README.md) | With 1.5B the largest error was still 0.421875, above the 0.25 limit. |
+| [1.5B with FP32 on MPS](2026-10-17_cache_precision_qwen15b_mps_fp32_01/README.md) | Loading 1.5B also ended with exit code 139. The cause is unknown. We switched to CPU. |
 
 ## Did the model answer in the requested format?
 

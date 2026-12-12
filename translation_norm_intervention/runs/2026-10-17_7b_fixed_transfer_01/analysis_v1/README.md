@@ -1,12 +1,12 @@
-# 24 paired comparisons · Both 7B validation changes at the target word involved palm
+# Layer 7 at three positions
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-These are the original 24 validation sentences. Each row compares against the same model without intervention. **Text changed** counts any difference in the answer. **KL divergence** compares the probability distributions for the first generated token. Values closer to zero mean more similar distributions. Neither measure grades translations.
+Compare the three rows for layer 7 × 0.5. All 24 answers stayed the same at the function word. One changed at the target word and two at the end of the prompt. Any difference in wording counts.
 
-At the target word, each of the two settings selected on 1.5B changed one of the 24 former validation outputs. 棕榈 became 棕榈树 (palm tree), and 手掌 became 掌心 (palm of the hand). Both kept the same sense. These two settings cannot tell us how the models compare across layers.
+Each row compares 24 responses with the same model before intervention. Text changes count differences anywhere in the response. Mean KL divergence compares only the first-token probability distributions. Values near zero indicate similar probabilities.
 
 | Scaling | Position | Text changed | Mean KL |
 | --- | --- | --- | --- |

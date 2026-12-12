@@ -1,10 +1,10 @@
-# The first C run stopped on a probability mismatch
+# Where the C run stopped
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-A mismatch between generation and training probabilities stopped the run before the pending update. Later precision checks replayed candidates from this run.
+The probability check failed on group 47. The last complete record covers group 46, after 46 parameter updates.
 
 - [Check run status and file identities](run-manifest.json)
 - [Inputs and settings](inputs/)

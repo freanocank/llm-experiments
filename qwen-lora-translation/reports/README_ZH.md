@@ -6,16 +6,16 @@
 
 在[备用译文筛查](reserve-qe-20260922/README_ZH.md)中，程序给 9,255 条译文评分。第一轮选取 5,457 条，连同原有 1,006 条，共有 6,463 条。后来又补入 465 条。筛查分数只用于挑选要看的材料。[两次扩充的记录](../data/prepared/README_ZH.md)说明每次加了什么。
 
-## 训练后，模型译得更好吗？
+## 四次比较，四组结果
 
-| 比较 | 看到了什么 | 怎样复核 |
+| 比较 | 主要结果 | 原始记录 |
 |---|---|---|
-| 首轮训练，200 条验证题 | 千问 COMET 从 0.8168 升到 0.8294。验证集参与选点。 | [训练曲线](sft-2026-09-22-v2/README_ZH.md)和[三组验证结果](validation-2026-09-22-v2/README_ZH.md) |
+| 首轮训练，200 条验证题 | 千问 COMET 从 0.8168 升到 0.8294。这 200 条也用于挑选模型。 | [训练曲线](sft-2026-09-22-v2/README_ZH.md)和[三组验证结果](validation-2026-09-22-v2/README_ZH.md) |
 | 更换种子，300 条常规题 | 种子 42 和 43 各有一条超长译文，无法计算三种子平均 COMET。Seed44 的三项分数低于 DeepSeek 十轮均值。 | [常规测试](independent-test300-20260927/README_ZH.md)和[完整译文长度](independent-test300-20260927/full-text-capacity.json) |
-| 固定 Seed44，100 条挑战题 | 在这组难例上排名反转。1,300 份译文均完成评分，独立人工盲评仍缺。 | [挑战结果](challenge100-20261012/README_ZH.md)、[评分复核](challenge100-queue-20261012/metrics-independent-audit.json)和[参考译文的局限](challenge100-validity-review-20261012/coverage-scorecard.md) |
-| 再学 61 对偏好样本 | 修正部分训练样本的错误后，开发集和已看过的常规测试整体退步。把两版模型的 LoRA 参数各取一半也未取代原模型。 | [偏好训练](seed44-semantic-queue-20261014/closure.json)和[参数平均](seed44-half-mix-queue-20261014/closure.json) |
+| 固定 Seed44，100 条挑战题 | Seed44 的三项分数均高于 DeepSeek 十轮均值。1,300 份译文完成了自动评分，独立人工盲评待做。 | [挑战结果](challenge100-20261012/README_ZH.md)、[评分复核](challenge100-queue-20261012/metrics-independent-audit.json)和[参考译文的局限](challenge100-validity-review-20261012/coverage-scorecard.md) |
+| 再学 61 对偏好样本 | 修正部分训练样本的错误后，开发集和已看过的常规测试整体退步。新旧两版 LoRA 参数各取一半后，分数仍低于原来的 Seed44。 | [偏好训练](seed44-semantic-queue-20261014/closure.json)和[参数平均](seed44-half-mix-queue-20261014/closure.json) |
 
-[11 月格式复核](replay-structure-review-20261117/README_ZH.md)另问了一个问题。让模型多看带复杂变量的原文，格式会更可靠吗？对两种训练方式各检查 500 条旧译文，都有 6 条触发格式规则，其中 4 条重合。这些数字只统计待核对项。
+[11 月格式复核](replay-structure-review-20261117/README_ZH.md)比较了两种训练方法。一版专门多练带复杂变量的句子，另一版随机抽取练习材料。各查 500 条旧译文，两版都标出 6 条值得复查的格式问题，其中 4 条重合。
 
 ## 在本目录核对两套题的分数
 

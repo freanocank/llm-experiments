@@ -1,12 +1,12 @@
-# 24 paired comparisons · What changed in full sentences?
+# When the first token barely shifts
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-These are the original 24 validation sentences. Each row compares against the same model without intervention. **Text changed** counts any difference in the answer. **KL divergence** compares the probability distributions for the first generated token. Values closer to zero mean more similar distributions. Neither measure grades translations.
+At layer 3 × 2, changing the target word gave 11/24 different sentences with a mean KL of just 0.0142777. In one example, the answer started exactly the same way and the fruit changed from a date to an apple near the end.
 
-14 of 24 sentences changed at layer 7 × 0.5 and 11 at layer 3 × 2. Rephrasing a description of palm leaves and changing a date into an apple each counted once. Only the latter example replaced the fruit.
+Each row compares 24 responses with the same model before intervention. Text changes count differences anywhere in the response. Mean KL divergence compares only the first-token probability distributions. Values near zero indicate similar probabilities.
 
 | Scaling | Position | Text changed | Mean KL |
 | --- | --- | --- | --- |

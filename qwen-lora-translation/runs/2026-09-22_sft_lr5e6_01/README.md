@@ -1,10 +1,10 @@
-# Supervised run with rank 8 and learning rate 5 × 10⁻⁶
+# Rank 8, half learning rate
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Rank controls the size of the LoRA matrices. The learning rate sets the scale of updates. One pass used the same 1,006 pairs and selected step 1,006. Compare settings on the same validation examples.
+Rank stayed at 8 and the learning rate fell from 1 × 10⁻⁵ to 5 × 10⁻⁶. One pass over 1,006 pairs ended at a validation loss of 1.35062. The model then translated 200 validation items.
 
 - [Check run status and file identities](run-manifest.json)
 - [Inputs and settings](inputs/)

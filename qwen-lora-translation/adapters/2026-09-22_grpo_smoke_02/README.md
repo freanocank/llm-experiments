@@ -1,12 +1,10 @@
-# Checkpoints · C run with COMET over 10 groups
+# Trial C saved a checkpoint at group 10
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-C starts from supervised weights without a diversity reward. Each group contains four translations of the same source. Their scores guide an update. The run saved parameters at group 10. This short run tested the training procedure. It cannot establish a translation gain.
-
-The public directories list checkpoints and configurations. Weights remain local. A configuration alone cannot load this model.
+After 10 sources, the program saved and reloaded the adapter. The same prompt yielded exactly the same token sequence. Only the configuration is public.
 
 - [Check training and run status](../../runs/2026-09-22_grpo_smoke_02/README.md)
 - [Checkpoint selection](selection.json)

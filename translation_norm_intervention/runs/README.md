@@ -4,16 +4,16 @@
 
 <!-- directory-readme: v1 -->
 
-Start with the marked-word run. A sentence can produce one record per setting. The check counts refer to software checks on those records.
+The four studies below used the same 60 sentences. Each setting adds a record for a sentence. Check counts refer to the calculations and study design. The translations have not had independent blind review.
 
 ## Main study and three follow-ups
 
 | Run | What happened |
 | --- | --- |
-| [1.5B, marked word](2026-10-17_radial_marked_cpu_fp32_03/README.md) | All 60 baseline responses met the format rule. We chose settings on 36 sentences and checked them on 24 others. |
-| [7B follow-up](2026-10-17_7b_fixed_transfer_01/README.md) | 276 records and 5,468 checks. Only the two settings previously selected were tested. |
-| [1.5B, full sentences](2026-10-17_sentence_transfer_01/README.md) | 276 records and 3,044 checks. We located the source word again in the new prompt and compared full sentences. |
-| [1.5B, restoring vectors](2026-10-17_geometry_restoration_01/README.md) | 1,068 records and 24,020 checks. We restored length, direction or the entire vector. |
+| [1.5B, marked word](2026-10-17_radial_marked_cpu_fp32_03/README.md) | All 60 responses met the short-answer rule. We chose two settings on 36 sentences and tested them on 24 others. |
+| [7B follow-up](2026-10-17_7b_fixed_transfer_01/README.md) | With 7B, the wording changed in one of the 24 cases at each setting. |
+| [1.5B, full sentences](2026-10-17_sentence_transfer_01/README.md) | Full sentences changed in 14/24 and 11/24 cases at the two settings. |
+| [1.5B, restoring vectors](2026-10-17_geometry_restoration_01/README.md) | Whether the original answer returned depended on the layer and position where we restored the vector. |
 
 ## Why three earlier attempts were set aside
 

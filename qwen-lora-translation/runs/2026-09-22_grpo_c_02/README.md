@@ -1,10 +1,10 @@
-# Why did the second C run stop?
+# Where the C run stopped
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-An input exceeded the COMET limit. Scoring only the prefix would have omitted part of the text, so the run stopped. It produced no final model for comparison.
+Group 216 exceeded the COMET input limit. The last complete record covers group 215, after 208 parameter updates. The scorer rejected a partial input.
 
 - [Check run status and file identities](run-manifest.json)
 - [Inputs and settings](inputs/)

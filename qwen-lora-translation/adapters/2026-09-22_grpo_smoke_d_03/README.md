@@ -1,12 +1,10 @@
-# Checkpoints · D group short test interrupted
+# D stopped after 21 recorded groups
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The log ends with an interruption. The partial progress record cannot establish a completed training or validation result.
-
-This directory retains the attempt ID without a public checkpoint selection. The run log explains why the attempt stopped.
+The log covers 21 candidate groups and 21 parameter updates. The run was interrupted before the next step finished. No adapter was selected.
 
 - [Check training and run status](../../runs/2026-09-22_grpo_smoke_d_03/README.md)
 

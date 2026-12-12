@@ -1,14 +1,18 @@
-# What changed in full sentences?
+# From leaves to fruit
 
 [English](README.md) | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-14 of 24 sentences changed at layer 7 × 0.5 and 11 at layer 3 × 2. Rephrasing a description of palm leaves and changing a date into an apple each counted once. Only the latter example replaced the fruit.
+Halving the vector at the target word changed 叶片 to 叶子 in a sentence about a palm tree. Both mean leaves. In another sentence, doubling the vector changed a date into an apple.
 
-We relocated the source word after removing brackets and allowed up to 96 output tokens. The 276 records cover 60 baselines, 120 target interventions and 96 position controls. There were 3,044 checks.
+Each change counted once. Among the original 24 validation sentences, 14 changed at layer 7 × 0.5 and 11 at layer 3 × 2.
 
-The study reused 60 sentences without independent blind ratings. [Compare the follow-ups](../../extension_reports/2026-10-17/README.md).
+## Records and checks
+
+We removed the brackets, relocated each target and allowed up to 96 output tokens. The 276 records include 60 baselines, 120 interventions at the target and 96 at other positions. There were 3,044 checks.
+
+[Which sentences did the studies share?](../../extension_reports/2026-10-17/README.md)
 
 | Purpose | Files |
 | --- | --- |

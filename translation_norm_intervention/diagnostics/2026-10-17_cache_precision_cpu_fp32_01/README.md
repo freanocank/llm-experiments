@@ -4,9 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-Loading stopped before scoring. Available memory was 8.77 GiB and swap usage was 16.53 GiB. The next attempt used the planned 1.5B fallback.
+Loading stopped with 8.77 GiB of available memory and 16.53 GiB of swap in use.
 
-The test used one financial sense of bank. It held the continuation prefix fixed and compared cached scores with a fresh calculation.
+Scoring had yet to start. The next attempt used the planned 1.5B fallback.
 
 [Plan](protocol.json) · [Reason for stopping](failure.json)
 

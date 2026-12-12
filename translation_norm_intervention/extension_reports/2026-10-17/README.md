@@ -86,9 +86,9 @@ Returning to baseline is not correcting a translation. In the date-fruit word ta
 
 The sentence and restoration runs used conventional FP32. For the 7B run, large weights retained original BF16 storage and were cast to FP32 for each linear operation; activations and computation used FP32, without quantization or training updates. **1.5B** ordinary FP32 versus streamed FP32 loading matched full records and first-logit arrays exactly for three cases × three conditions. **7B** did not have a direct full-resident conventional-loader comparison. It separately passed the frozen numerical and cached/full-recomputation gates: maximum first-logit error 9.37×10⁻⁵ and candidate log-probability error 3.32×10⁻⁵, with the original 0.25 threshold unchanged.
 
-The [independent recomputation of the original vectors](../../diagnostics/2026-10-17_restoration_donor_replay_01/README.md) completed 60 prefills, generated zero tokens and passed 5,917 checks. Every saved clean donor matched its fresh replay; clean first logits matched both restoration baselines and the earlier primary 1.5B baselines. The [supplementary audit](supplementary-validation.json) passed 7,247 metadata/numerical checks, including token sequences, cache argmax, binary array parity and post-run weight/configuration identities for both models. No new weight downloads, paid API calls or training occurred.
+The [independent recomputation of the original vectors](../../diagnostics/2026-10-17_restoration_donor_replay_01/README.md) completed 60 prefills, generated zero tokens and passed 5,917 checks. Every saved clean donor matched its fresh replay; clean first logits matched both restoration baselines and the earlier primary 1.5B baselines. The [supplementary audit](supplementary-validation.json) passed 7,247 metadata/numerical checks, including token sequences, cache argmax, binary array parity and post-run weight/configuration identities for both models.
 
-The best way to reverse a change depended on where we intervened. Restoring length brought first-token scores closer on average at the source positions. Restoring direction had a similar effect at the final readout, as expected from normalization. We did not conduct independent blind human review. These results cannot establish a general quality gain or a unique causal pathway.
+The best way to reverse a change depended on where we intervened. Restoring length brought first-token scores closer on average at the source positions. Restoring direction had a similar effect at the final readout, as expected from normalization. The results describe the two interventions at the positions tested.
 
 ## Files and reproducibility
 
@@ -96,9 +96,14 @@ The best way to reverse a change depended on where we intervened. Restoring leng
 |---|---|
 | [summarize.py](summarize.py) | Rebuild descriptive summaries and fixed selected cases from the three raw batches; no model execution |
 | [descriptive-summary.json](descriptive-summary.json) | Source hashes, 1,620-record summaries and paired counts |
-| [selected-case-review.csv](selected-case-review.csv) | 29 post hoc selected records with nonblind Agent notes in Chinese; blank human ratings; not a frequency estimate |
+| [selected-case-review.csv](selected-case-review.csv) | 29 selected examples with notes from an agent that saw the outputs. Human rating columns are blank. |
 | [audit_supplement.py](audit_supplement.py) | Supplementary metadata/numerical checks and optional local model-file hashing |
 | [supplementary-validation.json](supplementary-validation.json) | Actual supplementary-check receipt |
 | [donor-manifest-finalization.json](donor-manifest-finalization.json) | Controller sealing of the final closed donor log |
 
-Each batch's `analysis_v1` retains complete output-review exports, condition tables and PNG/SVG figures. All 53 changed sentence-target outputs and 15 changed 7B outputs were read by the Agent, not independently human-reviewed; human columns remain blank. Full logits and restoration vectors are local-only, identified in the [attachment index](../../../.project/artifacts/local-artifacts.json), and absent from ordinary GitHub clones.
+Each run stores its full tables and figures in `analysis_v1`.
+
+- **Responses examined.** An agent read 53 changed sentence translations from interventions at the target word, plus 15 changed 7B answers. Those 15 include 13 changes at the target word and two at the end of the prompt.
+- **Examples in the table.** The 29 examples comprise four 7B cases, nine sentence translations and 16 restorations. They were selected after seeing the results. Estimating the overall error rate would require an independent sample with blind human ratings.
+
+Full vocabulary scores and restoration vectors remain local. See the [attachment index](../../../.project/artifacts/local-artifacts.json).

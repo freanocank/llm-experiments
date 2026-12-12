@@ -1,10 +1,10 @@
-# D group short test interrupted
+# Where the D run stopped
 
 English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The log ends with an interruption. The partial progress record cannot establish a completed training or validation result.
+The run was interrupted before the next step finished. The last complete record covers group 21, after 21 parameter updates.
 
 - [Check run status and file identities](run-manifest.json)
 - [Inputs and settings](inputs/)
