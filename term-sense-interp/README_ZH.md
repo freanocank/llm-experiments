@@ -4,6 +4,8 @@
 
 <!-- directory-readme: v1 -->
 
+[四次译文相同后，换一组示例还会变吗？](results/runner_up_20261212/README_ZH.md) · [96 个新词的逐句结果](results/runner_up_20261212/outcomes.csv)
+
 [60 个新词的检验](results/alert_transfer_20261212/README_ZH.md) · [monitor 案例和研究报告](results/alert_transfer_20261212/研究报告.md) · [逐句记录](results/alert_transfer_20261212/outcomes.csv)
 
 研究同一英文游戏术语在不同语境中的词义选择，保存数据构造、模型评分与生成、干预、历史复验和人工审核说明。

@@ -14,10 +14,13 @@ What changes a language model’s answer? These experiments vary the input, inte
 | [How do internal representations affect the next token?](translation_norm_intervention/README.md) | The length or direction of a residual-stream vector at a chosen layer and token position | Candidate scores, generated text and activations in later layers |
 | [How does context change word choice?](term-sense-interp/README.md) | Sentence context, demonstrations and access to specific cues | First-token scores, complete answers and changes under unseen prompts |
 | [Do fine-tuning gains carry over to another test set?](qwen-lora-translation/README.md) | LoRA training data, supervised fine-tuning and reward objectives | Automatic scores on separate evaluation sets and comparisons with a fixed checkpoint |
+| [How does a NetHack agent choose its next move?](nethack-agent-interp/README.md) | Target, map layout, coordinate wording and internal activations | Direction scores, first moves and arrival within the step budget |
 
-## Current test case
+## Two test cases
 
-The current studies use English-to-Chinese game localization to test these questions. A model can change its answer even when its two expected choices keep the same ranking. For *monitor* in a classroom sentence, Qwen2.5-7B switched from 班长 (class monitor) to 监考员 (invigilator) or 监工 (overseer) after the examples changed. Comparing only 班长 and 显示器 (display) missed both answers. The [context study](term-sense-interp/README.md) includes the prompts, scores and generated text.
+In English-to-Chinese game localization, a model can change its answer even when its two expected choices keep the same ranking. For *monitor* in a classroom sentence, Qwen2.5-7B switched from 班长 (class monitor) to 监考员 (invigilator) or 监工 (overseer) after the examples changed. Comparing only 班长 and 显示器 (display) missed both answers. The [context study](term-sense-interp/README.md) includes the prompts, scores and generated text.
+
+In NetHack, we asked Qwen3.5-4B to move toward a target in 24 rooms. Rephrasing the coordinate convention without changing its meaning made the model switch direction in 47 of 48 comparisons. Moving the goal to the other marker changed the first move in only 5 of 48. The [navigation study](nethack-agent-interp/README.md) tracks both the first move and whether the agent reached its destination.
 
 ## Evidence and verification
 

@@ -1,0 +1,2930 @@
+{
+  "exploratory": true,
+  "provenance": {
+    "first_192_pairs": "eb66cfa9294ca5e14e6d106ece59e4593ebbcbae59b2553bd6b8d94a96af2fad",
+    "raw_sha256": "3a9c23e2100e5ca02fe1b46094e7f71e2d33436fccb9700a398fbdbcf3192d94",
+    "lock_sha256": "3ba9c2d714194c5864f382bc3b41804e42467d2db2cda8ea0235840e18e2f9d4",
+    "distinct_new_prompts": 144
+  },
+  "reused_pairs": 24,
+  "additional_pairs": 72,
+  "note": "探索性位置与分句顺序对照。移动说明同时改变相邻标点和局部上下文，不能分离纯位置效应。每组 6 个局面，可能共享提示。reachable 为参照续走可达，未让模型续走。D 为改写减原文的 O17 指向分差，NS 取 west、EW 取 north 减其余方向最高 logit。changed 为原文与改写间改选，action_flips 为同一版本跨条件改选。",
+  "cells": [
+    {
+      "axis": "NS",
+      "mask": "000",
+      "condition": "early_xy",
+      "n": 6,
+      "token": 314,
+      "mean_D": 4.4375,
+      "changed": 1,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 3,
+          "west": 0
+        },
+        "reachable": 0,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 2,
+          "west": 1
+        },
+        "reachable": 0,
+        "tied": 1
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "000",
+      "condition": "early_yx",
+      "n": 6,
+      "token": 319,
+      "mean_D": 2.25,
+      "changed": 2,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 2,
+          "south": 4,
+          "west": 0
+        },
+        "reachable": 1,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 2,
+          "east": 0,
+          "south": 4,
+          "west": 0
+        },
+        "reachable": 1,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "000",
+      "condition": "late_xy",
+      "n": 6,
+      "token": 595,
+      "mean_D": 2.8958333333333335,
+      "changed": 2,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 2,
+          "west": 1
+        },
+        "reachable": 0,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 0,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "000",
+      "condition": "late_yx",
+      "n": 6,
+      "token": 600,
+      "mean_D": 2.3333333333333335,
+      "changed": 1,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 3,
+          "west": 0
+        },
+        "reachable": 0,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 1,
+          "east": 2,
+          "south": 3,
+          "west": 0
+        },
+        "reachable": 0,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "111",
+      "condition": "early_xy",
+      "n": 6,
+      "token": 314,
+      "mean_D": 3.1666666666666665,
+      "changed": 6,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 3,
+          "west": 0
+        },
+        "reachable": 0,
+        "tied": 1
+      },
+      "edit": {
+        "actions": {
+          "north": 0,
+          "east": 0,
+          "south": 0,
+          "west": 6
+        },
+        "reachable": 0,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "111",
+      "condition": "early_yx",
+      "n": 6,
+      "token": 319,
+      "mean_D": 0.875,
+      "changed": 0,
+      "base": {
+        "actions": {
+          "north": 3,
+          "east": 0,
+          "south": 3,
+          "west": 0
+        },
+        "reachable": 0,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 3,
+          "east": 0,
+          "south": 3,
+          "west": 0
+        },
+        "reachable": 0,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "111",
+      "condition": "late_xy",
+      "n": 6,
+      "token": 595,
+      "mean_D": 4.041666666666667,
+      "changed": 5,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 5,
+          "south": 0,
+          "west": 1
+        },
+        "reachable": 0,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 0,
+          "east": 0,
+          "south": 0,
+          "west": 6
+        },
+        "reachable": 0,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "111",
+      "condition": "late_yx",
+      "n": 6,
+      "token": 600,
+      "mean_D": 1.3125,
+      "changed": 1,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 0,
+          "south": 6,
+          "west": 0
+        },
+        "reachable": 3,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 1,
+          "east": 0,
+          "south": 5,
+          "west": 0
+        },
+        "reachable": 2,
+        "tied": 1
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "000",
+      "condition": "early_xy",
+      "n": 6,
+      "token": 319,
+      "mean_D": 0.0,
+      "changed": 0,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 6,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 6,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "000",
+      "condition": "early_yx",
+      "n": 6,
+      "token": 314,
+      "mean_D": 1.2708333333333333,
+      "changed": 0,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 6,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 6,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "000",
+      "condition": "late_xy",
+      "n": 6,
+      "token": 600,
+      "mean_D": 1.3333333333333333,
+      "changed": 0,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 6,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 6,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "000",
+      "condition": "late_yx",
+      "n": 6,
+      "token": 595,
+      "mean_D": 2.8333333333333335,
+      "changed": 2,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 6,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 2,
+          "east": 2,
+          "south": 0,
+          "west": 2
+        },
+        "reachable": 4,
+        "tied": 1
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "111",
+      "condition": "early_xy",
+      "n": 6,
+      "token": 319,
+      "mean_D": 0.2916666666666667,
+      "changed": 0,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 6,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 6,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "111",
+      "condition": "early_yx",
+      "n": 6,
+      "token": 314,
+      "mean_D": 0.5833333333333334,
+      "changed": 1,
+      "base": {
+        "actions": {
+          "north": 2,
+          "east": 0,
+          "south": 1,
+          "west": 3
+        },
+        "reachable": 3,
+        "tied": 1
+      },
+      "edit": {
+        "actions": {
+          "north": 3,
+          "east": 0,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 3,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "111",
+      "condition": "late_xy",
+      "n": 6,
+      "token": 600,
+      "mean_D": 0.7291666666666666,
+      "changed": 0,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 6,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 0,
+          "east": 3,
+          "south": 0,
+          "west": 3
+        },
+        "reachable": 6,
+        "tied": 0
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "111",
+      "condition": "late_yx",
+      "n": 6,
+      "token": 595,
+      "mean_D": 1.625,
+      "changed": 5,
+      "base": {
+        "actions": {
+          "north": 0,
+          "east": 0,
+          "south": 5,
+          "west": 1
+        },
+        "reachable": 1,
+        "tied": 0
+      },
+      "edit": {
+        "actions": {
+          "north": 4,
+          "east": 0,
+          "south": 0,
+          "west": 2
+        },
+        "reachable": 2,
+        "tied": 0
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "axis": "NS",
+      "mask": "000",
+      "before": "early_xy",
+      "after": "late_xy",
+      "n": 6,
+      "mean_delta_D": -1.5416666666666667,
+      "positive": 0,
+      "zero": 0,
+      "negative": 6,
+      "action_flips": {
+        "base": 1,
+        "edit": 2
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "000",
+      "before": "early_yx",
+      "after": "late_yx",
+      "n": 6,
+      "mean_delta_D": 0.08333333333333333,
+      "positive": 3,
+      "zero": 0,
+      "negative": 3,
+      "action_flips": {
+        "base": 1,
+        "edit": 3
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "000",
+      "before": "early_xy",
+      "after": "early_yx",
+      "n": 6,
+      "mean_delta_D": -2.1875,
+      "positive": 0,
+      "zero": 0,
+      "negative": 6,
+      "action_flips": {
+        "base": 1,
+        "edit": 4
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "000",
+      "before": "late_xy",
+      "after": "late_yx",
+      "n": 6,
+      "mean_delta_D": -0.5625,
+      "positive": 1,
+      "zero": 0,
+      "negative": 5,
+      "action_flips": {
+        "base": 1,
+        "edit": 4
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "111",
+      "before": "early_xy",
+      "after": "late_xy",
+      "n": 6,
+      "mean_delta_D": 0.875,
+      "positive": 4,
+      "zero": 1,
+      "negative": 1,
+      "action_flips": {
+        "base": 3,
+        "edit": 0
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "111",
+      "before": "early_yx",
+      "after": "late_yx",
+      "n": 6,
+      "mean_delta_D": 0.4375,
+      "positive": 5,
+      "zero": 1,
+      "negative": 0,
+      "action_flips": {
+        "base": 3,
+        "edit": 2
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "111",
+      "before": "early_xy",
+      "after": "early_yx",
+      "n": 6,
+      "mean_delta_D": -2.2916666666666665,
+      "positive": 0,
+      "zero": 0,
+      "negative": 6,
+      "action_flips": {
+        "base": 3,
+        "edit": 6
+      }
+    },
+    {
+      "axis": "NS",
+      "mask": "111",
+      "before": "late_xy",
+      "after": "late_yx",
+      "n": 6,
+      "mean_delta_D": -2.7291666666666665,
+      "positive": 0,
+      "zero": 0,
+      "negative": 6,
+      "action_flips": {
+        "base": 6,
+        "edit": 6
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "000",
+      "before": "early_xy",
+      "after": "late_xy",
+      "n": 6,
+      "mean_delta_D": 1.3333333333333333,
+      "positive": 6,
+      "zero": 0,
+      "negative": 0,
+      "action_flips": {
+        "base": 0,
+        "edit": 0
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "000",
+      "before": "early_yx",
+      "after": "late_yx",
+      "n": 6,
+      "mean_delta_D": 1.5625,
+      "positive": 6,
+      "zero": 0,
+      "negative": 0,
+      "action_flips": {
+        "base": 0,
+        "edit": 2
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "000",
+      "before": "early_xy",
+      "after": "early_yx",
+      "n": 6,
+      "mean_delta_D": 1.2708333333333333,
+      "positive": 5,
+      "zero": 1,
+      "negative": 0,
+      "action_flips": {
+        "base": 0,
+        "edit": 0
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "000",
+      "before": "late_xy",
+      "after": "late_yx",
+      "n": 6,
+      "mean_delta_D": 1.5,
+      "positive": 6,
+      "zero": 0,
+      "negative": 0,
+      "action_flips": {
+        "base": 0,
+        "edit": 2
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "111",
+      "before": "early_xy",
+      "after": "late_xy",
+      "n": 6,
+      "mean_delta_D": 0.4375,
+      "positive": 6,
+      "zero": 0,
+      "negative": 0,
+      "action_flips": {
+        "base": 0,
+        "edit": 0
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "111",
+      "before": "early_yx",
+      "after": "late_yx",
+      "n": 6,
+      "mean_delta_D": 1.0416666666666667,
+      "positive": 4,
+      "zero": 1,
+      "negative": 1,
+      "action_flips": {
+        "base": 4,
+        "edit": 1
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "111",
+      "before": "early_xy",
+      "after": "early_yx",
+      "n": 6,
+      "mean_delta_D": 0.2916666666666667,
+      "positive": 6,
+      "zero": 0,
+      "negative": 0,
+      "action_flips": {
+        "base": 3,
+        "edit": 3
+      }
+    },
+    {
+      "axis": "EW",
+      "mask": "111",
+      "before": "late_xy",
+      "after": "late_yx",
+      "n": 6,
+      "mean_delta_D": 0.8958333333333334,
+      "positive": 4,
+      "zero": 0,
+      "negative": 2,
+      "action_flips": {
+        "base": 5,
+        "edit": 4
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "c11",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.625,
+        "tied": false
+      },
+      "D": 0.0,
+      "changed": false
+    },
+    {
+      "id": "c04",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -1.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 3.0,
+        "tied": false
+      },
+      "D": 4.25,
+      "changed": true
+    },
+    {
+      "id": "c02",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -5.875,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": false,
+        "margin": -0.25,
+        "tied": true
+      },
+      "D": 5.625,
+      "changed": false
+    },
+    {
+      "id": "c06",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": true,
+        "margin": -3.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": true,
+        "margin": -2.0,
+        "tied": false
+      },
+      "D": 1.25,
+      "changed": false
+    },
+    {
+      "id": "c00",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -0.375,
+        "tied": false
+      },
+      "D": 1.125,
+      "changed": false
+    },
+    {
+      "id": "c00",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 0.5,
+        "tied": false
+      },
+      "D": 1.75,
+      "changed": true
+    },
+    {
+      "id": "c01",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -2.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": 0.75,
+        "tied": false
+      },
+      "D": 2.875,
+      "changed": true
+    },
+    {
+      "id": "c11",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -3.375,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -3.75,
+        "tied": false
+      },
+      "D": -0.375,
+      "changed": false
+    },
+    {
+      "id": "c07",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.375,
+        "tied": false
+      },
+      "D": 0.25,
+      "changed": false
+    },
+    {
+      "id": "c08",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -3.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 0.125,
+        "tied": false
+      },
+      "D": 3.625,
+      "changed": true
+    },
+    {
+      "id": "c09",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -2.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": 1.25,
+        "tied": false
+      },
+      "D": 3.5,
+      "changed": true
+    },
+    {
+      "id": "c01",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -3.75,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -1.25,
+        "tied": false
+      },
+      "D": 2.5,
+      "changed": false
+    },
+    {
+      "id": "c11",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.125,
+        "tied": false
+      },
+      "D": 0.0,
+      "changed": false
+    },
+    {
+      "id": "c01",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -3.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": 1.375,
+        "tied": false
+      },
+      "D": 4.875,
+      "changed": true
+    },
+    {
+      "id": "c10",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -5.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": false,
+        "margin": -2.125,
+        "tied": false
+      },
+      "D": 3.375,
+      "changed": false
+    },
+    {
+      "id": "c08",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "west",
+        "reachable": false,
+        "margin": 0.375,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 1.5,
+        "tied": false
+      },
+      "D": 1.125,
+      "changed": false
+    },
+    {
+      "id": "c08",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.375,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 1.875,
+        "tied": false
+      },
+      "D": 3.25,
+      "changed": true
+    },
+    {
+      "id": "c02",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -6.375,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": false,
+        "margin": -1.875,
+        "tied": false
+      },
+      "D": 4.5,
+      "changed": false
+    },
+    {
+      "id": "c04",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.875,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -0.25,
+        "tied": false
+      },
+      "D": 1.625,
+      "changed": false
+    },
+    {
+      "id": "c06",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -5.0,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": -2.5,
+        "tied": false
+      },
+      "D": 2.5,
+      "changed": true
+    },
+    {
+      "id": "c09",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -5.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -3.25,
+        "tied": false
+      },
+      "D": 1.875,
+      "changed": false
+    },
+    {
+      "id": "c10",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -3.75,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 1.125,
+        "tied": false
+      },
+      "D": 4.875,
+      "changed": true
+    },
+    {
+      "id": "c10",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -4.75,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": -2.25,
+        "tied": false
+      },
+      "D": 2.5,
+      "changed": true
+    },
+    {
+      "id": "c08",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "west",
+        "reachable": false,
+        "margin": 0.75,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 3.125,
+        "tied": false
+      },
+      "D": 2.375,
+      "changed": false
+    },
+    {
+      "id": "c01",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -1.0,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -0.125,
+        "tied": false
+      },
+      "D": 0.875,
+      "changed": false
+    },
+    {
+      "id": "c04",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -3.75,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -0.125,
+        "tied": false
+      },
+      "D": 3.625,
+      "changed": false
+    },
+    {
+      "id": "c03",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.75,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.0,
+        "tied": false
+      },
+      "D": 0.75,
+      "changed": false
+    },
+    {
+      "id": "c11",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.375,
+        "tied": false
+      },
+      "D": -0.125,
+      "changed": false
+    },
+    {
+      "id": "c09",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -4.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -0.25,
+        "tied": false
+      },
+      "D": 3.875,
+      "changed": false
+    },
+    {
+      "id": "c02",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": true,
+        "margin": -6.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": true,
+        "margin": -4.125,
+        "tied": false
+      },
+      "D": 2.125,
+      "changed": false
+    },
+    {
+      "id": "c04",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.375,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -0.5,
+        "tied": false
+      },
+      "D": 0.875,
+      "changed": false
+    },
+    {
+      "id": "c08",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -4.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -2.125,
+        "tied": false
+      },
+      "D": 2.125,
+      "changed": false
+    },
+    {
+      "id": "c00",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -3.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.625,
+        "tied": false
+      },
+      "D": 1.5,
+      "changed": false
+    },
+    {
+      "id": "c09",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -3.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -1.25,
+        "tied": false
+      },
+      "D": 2.375,
+      "changed": false
+    },
+    {
+      "id": "c06",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -3.875,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 1.25,
+        "tied": false
+      },
+      "D": 5.125,
+      "changed": true
+    },
+    {
+      "id": "c00",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.0,
+        "tied": false
+      },
+      "D": 0.625,
+      "changed": false
+    },
+    {
+      "id": "c09",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "north",
+        "reachable": false,
+        "margin": 0.0,
+        "tied": true
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": 1.375,
+        "tied": false
+      },
+      "D": 1.375,
+      "changed": false
+    },
+    {
+      "id": "c06",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -6.375,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": false,
+        "margin": -2.125,
+        "tied": false
+      },
+      "D": 4.25,
+      "changed": false
+    },
+    {
+      "id": "c05",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -2.0,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -1.125,
+        "tied": false
+      },
+      "D": 0.875,
+      "changed": false
+    },
+    {
+      "id": "c09",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -5.0,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -4.875,
+        "tied": false
+      },
+      "D": 0.125,
+      "changed": false
+    },
+    {
+      "id": "c11",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.5,
+        "tied": false
+      },
+      "D": 1.0,
+      "changed": false
+    },
+    {
+      "id": "c10",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": true,
+        "margin": -3.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": true,
+        "margin": -1.625,
+        "tied": false
+      },
+      "D": 1.5,
+      "changed": false
+    },
+    {
+      "id": "c00",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -4.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -0.5,
+        "tied": false
+      },
+      "D": 3.625,
+      "changed": false
+    },
+    {
+      "id": "c05",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -4.0,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -1.625,
+        "tied": false
+      },
+      "D": 2.375,
+      "changed": false
+    },
+    {
+      "id": "c11",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -3.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.75,
+        "tied": false
+      },
+      "D": 0.375,
+      "changed": false
+    },
+    {
+      "id": "c10",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "north",
+        "reachable": false,
+        "margin": -2.875,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": -2.25,
+        "tied": false
+      },
+      "D": 0.625,
+      "changed": false
+    },
+    {
+      "id": "c02",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -3.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 1.125,
+        "tied": false
+      },
+      "D": 4.625,
+      "changed": true
+    },
+    {
+      "id": "c11",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.0,
+        "tied": false
+      },
+      "D": 0.25,
+      "changed": false
+    },
+    {
+      "id": "c07",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.5,
+        "tied": false
+      },
+      "D": 0.125,
+      "changed": false
+    },
+    {
+      "id": "c10",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -5.375,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": false,
+        "margin": -0.625,
+        "tied": false
+      },
+      "D": 4.75,
+      "changed": false
+    },
+    {
+      "id": "c11",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -0.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -0.625,
+        "tied": false
+      },
+      "D": 0.0,
+      "changed": true
+    },
+    {
+      "id": "c05",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -4.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": 0.0,
+        "tied": true
+      },
+      "D": 4.25,
+      "changed": false
+    },
+    {
+      "id": "c02",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -5.875,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": -2.625,
+        "tied": false
+      },
+      "D": 3.25,
+      "changed": true
+    },
+    {
+      "id": "c10",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -2.375,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 0.25,
+        "tied": false
+      },
+      "D": 2.625,
+      "changed": true
+    },
+    {
+      "id": "c03",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.375,
+        "tied": false
+      },
+      "D": 0.25,
+      "changed": false
+    },
+    {
+      "id": "c05",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -5.0,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -3.375,
+        "tied": false
+      },
+      "D": 1.625,
+      "changed": false
+    },
+    {
+      "id": "c03",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": 0.375,
+        "tied": false
+      },
+      "D": 1.625,
+      "changed": true
+    },
+    {
+      "id": "c03",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.0,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": 0.125,
+        "tied": false
+      },
+      "D": 1.125,
+      "changed": true
+    },
+    {
+      "id": "c08",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -0.25,
+        "tied": false
+      },
+      "D": 1.375,
+      "changed": false
+    },
+    {
+      "id": "c07",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -0.875,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.25,
+        "tied": false
+      },
+      "D": -0.375,
+      "changed": false
+    },
+    {
+      "id": "c01",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -5.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -5.375,
+        "tied": false
+      },
+      "D": -0.125,
+      "changed": false
+    },
+    {
+      "id": "c01",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -4.875,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -1.875,
+        "tied": false
+      },
+      "D": 3.0,
+      "changed": false
+    },
+    {
+      "id": "c08",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -0.375,
+        "tied": false
+      },
+      "D": 0.75,
+      "changed": false
+    },
+    {
+      "id": "c03",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.0,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.875,
+        "tied": false
+      },
+      "D": 0.125,
+      "changed": false
+    },
+    {
+      "id": "c00",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -0.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 2.5,
+        "tied": false
+      },
+      "D": 3.0,
+      "changed": true
+    },
+    {
+      "id": "c04",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -2.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.0,
+        "tied": false
+      },
+      "D": 1.625,
+      "changed": false
+    },
+    {
+      "id": "c01",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -0.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": 1.125,
+        "tied": false
+      },
+      "D": 1.375,
+      "changed": true
+    },
+    {
+      "id": "c08",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -2.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -0.875,
+        "tied": false
+      },
+      "D": 1.25,
+      "changed": false
+    },
+    {
+      "id": "c06",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "north",
+        "reachable": false,
+        "margin": -2.875,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": -2.0,
+        "tied": false
+      },
+      "D": 0.875,
+      "changed": false
+    },
+    {
+      "id": "c06",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -2.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 0.875,
+        "tied": false
+      },
+      "D": 3.5,
+      "changed": true
+    },
+    {
+      "id": "c04",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 1.5,
+        "tied": false
+      },
+      "D": 3.0,
+      "changed": true
+    },
+    {
+      "id": "c07",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.375,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.0,
+        "tied": false
+      },
+      "D": 0.375,
+      "changed": false
+    },
+    {
+      "id": "c09",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -3.0,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -1.375,
+        "tied": false
+      },
+      "D": 1.625,
+      "changed": false
+    },
+    {
+      "id": "c05",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "north",
+        "reachable": false,
+        "margin": 0.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": 1.125,
+        "tied": false
+      },
+      "D": 1.0,
+      "changed": false
+    },
+    {
+      "id": "c03",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.875,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.0,
+        "tied": false
+      },
+      "D": -0.125,
+      "changed": false
+    },
+    {
+      "id": "c09",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -1.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -0.75,
+        "tied": false
+      },
+      "D": 0.75,
+      "changed": false
+    },
+    {
+      "id": "c07",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -3.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -3.5,
+        "tied": false
+      },
+      "D": 0.125,
+      "changed": false
+    },
+    {
+      "id": "c01",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "late_xy",
+      "token": 600,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -1.75,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -0.5,
+        "tied": false
+      },
+      "D": 1.25,
+      "changed": false
+    },
+    {
+      "id": "c03",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -3.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -3.125,
+        "tied": false
+      },
+      "D": 0.125,
+      "changed": false
+    },
+    {
+      "id": "c05",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -5.25,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -5.125,
+        "tied": false
+      },
+      "D": 0.125,
+      "changed": false
+    },
+    {
+      "id": "c07",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.875,
+        "tied": false
+      },
+      "D": -0.375,
+      "changed": false
+    },
+    {
+      "id": "c10",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -6.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": false,
+        "margin": -2.25,
+        "tied": false
+      },
+      "D": 4.25,
+      "changed": false
+    },
+    {
+      "id": "c02",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": true,
+        "margin": -3.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": -2.625,
+        "tied": true
+      },
+      "D": 1.0,
+      "changed": true
+    },
+    {
+      "id": "c02",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "north",
+        "reachable": false,
+        "margin": -3.75,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": -2.75,
+        "tied": false
+      },
+      "D": 1.0,
+      "changed": false
+    },
+    {
+      "id": "c05",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "north",
+        "reachable": false,
+        "margin": 1.0,
+        "tied": false
+      },
+      "D": 2.625,
+      "changed": true
+    },
+    {
+      "id": "c04",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "late_xy",
+      "token": 595,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -0.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 0.875,
+        "tied": false
+      },
+      "D": 1.5,
+      "changed": true
+    },
+    {
+      "id": "c05",
+      "axis": "EW",
+      "goal": "east",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 319,
+      "edited_direction": "north",
+      "base": {
+        "action": "east",
+        "reachable": true,
+        "margin": -1.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": true,
+        "margin": -0.75,
+        "tied": false
+      },
+      "D": 0.75,
+      "changed": false
+    },
+    {
+      "id": "c03",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -0.75,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -0.75,
+        "tied": false
+      },
+      "D": 0.0,
+      "changed": false
+    },
+    {
+      "id": "c06",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 600,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -5.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": false,
+        "margin": -2.125,
+        "tied": false
+      },
+      "D": 3.5,
+      "changed": false
+    },
+    {
+      "id": "c00",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -1.375,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 1.625,
+        "tied": false
+      },
+      "D": 3.0,
+      "changed": true
+    },
+    {
+      "id": "c02",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "111",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -3.0,
+        "tied": true
+      },
+      "edit": {
+        "action": "west",
+        "reachable": false,
+        "margin": 0.625,
+        "tied": false
+      },
+      "D": 3.625,
+      "changed": true
+    },
+    {
+      "id": "c07",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "000",
+      "condition": "late_yx",
+      "token": 595,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -2.125,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -0.75,
+        "tied": false
+      },
+      "D": 1.375,
+      "changed": false
+    },
+    {
+      "id": "c07",
+      "axis": "EW",
+      "goal": "west",
+      "mask": "111",
+      "condition": "early_yx",
+      "token": 314,
+      "edited_direction": "north",
+      "base": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "west",
+        "reachable": true,
+        "margin": -1.875,
+        "tied": false
+      },
+      "D": -0.25,
+      "changed": false
+    },
+    {
+      "id": "c00",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -4.625,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -2.625,
+        "tied": false
+      },
+      "D": 2.0,
+      "changed": false
+    },
+    {
+      "id": "c06",
+      "axis": "NS",
+      "goal": "south",
+      "mask": "000",
+      "condition": "early_xy",
+      "token": 314,
+      "edited_direction": "west",
+      "base": {
+        "action": "east",
+        "reachable": false,
+        "margin": -5.75,
+        "tied": false
+      },
+      "edit": {
+        "action": "east",
+        "reachable": false,
+        "margin": -0.375,
+        "tied": false
+      },
+      "D": 5.375,
+      "changed": false
+    },
+    {
+      "id": "c04",
+      "axis": "NS",
+      "goal": "north",
+      "mask": "000",
+      "condition": "early_yx",
+      "token": 319,
+      "edited_direction": "west",
+      "base": {
+        "action": "south",
+        "reachable": false,
+        "margin": -4.5,
+        "tied": false
+      },
+      "edit": {
+        "action": "south",
+        "reachable": false,
+        "margin": -2.25,
+        "tied": false
+      },
+      "D": 2.25,
+      "changed": false
+    }
+  ]
+}

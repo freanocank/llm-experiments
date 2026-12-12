@@ -1,0 +1,35 @@
+{
+  "model": [
+    "Qwen/Qwen2.5-7B",
+    "d149729398750b98c0af14eb82c78cfe92750796"
+  ],
+  "device": "mps",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "seed": 121296,
+  "torch": "2.14.0",
+  "transformers": "5.17.0",
+  "start": "2026-12-12T10:21:05.389649+00:00",
+  "python": "3.12.13",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "sources": {
+    "design_lock.json": "2cb161ddfe246b0dbc64fbb9878e77339253fae66e72f62d836c0baa1b569d3c",
+    "prediction_lock.json": "46439b7b95c7548564534075f48b237fe501f3a9245654871a23ca8a638f4d1d",
+    "fullcheck.py": "350bbae438f2190f541e1de62394a47862980b8368a207b925bcbad0fc1f8cea",
+    "qwen_inputs.json": "2d922ef0d095b1642dfee16ffef1e054866bcb8ab2344c686b450cbf463b1a29",
+    "sources.jsonl": "4d40b9cc1dc61fbf56c71841f01748d4a54076c23447088b290d4e4c1ab2516f",
+    "predictions.jsonl": "21178d39077fb3ef5b37031de5150651320a0daea362579277593d38d8d3d4b8",
+    "qwen_early_run01/settings.json": "c4b78541c17f3eb29c13bb630bb3e1cf61a59db5744bd3c4504ff2509d2b416e",
+    "qwen_early_run01/finished.json": "58aadbf266429ec6bc39ceb9e79a667061f0ce1303b7ce623ca3e997ee2fde81",
+    "qwen_early_run01/records.jsonl": "d2381cbe56bd5be1cab391d90f2278770a4b72bb10a65cda75433c941ee3e619",
+    "qwen_test_run01/settings.json": "e0c7500881d773a6232edac47087fb0a3a62268f68b4ed49802e3b6ad9b9ef1c",
+    "qwen_test_run01/finished.json": "0c158df0ffc57e5e9d341a9c9b876a31996e5e7e17d19db8b94110ef325c78a0",
+    "qwen_test_run01/records.jsonl": "4b5d28b9179bd1dc6774f11ed479c8ca9ccff6131f6a8f18d2448785b40141ff"
+  },
+  "use_cache": false,
+  "logits_to_keep": 1,
+  "full_prompts": true,
+  "subsequent_tokens": false,
+  "batches": "same members and order as original, prefix concatenated with suffix, no padding",
+  "command": "../../.venv/bin/python -B fullcheck.py run qwen"
+}

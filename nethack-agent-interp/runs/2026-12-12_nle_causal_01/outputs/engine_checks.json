@@ -1,0 +1,66 @@
+{
+  "nle": "1.3.0",
+  "config": {
+    "playername": "Agent-val-dwa-law-fem",
+    "ttyrec": null,
+    "fix_moon_phase": true,
+    "spawn_monsters": false,
+    "observation_keys": [
+      "chars",
+      "blstats",
+      "message",
+      "misc"
+    ]
+  },
+  "coordinates": "zero-based x,y on 79x21 chars",
+  "core_seeds": "See splits. Stream in ascending order. Alternate N, E, S, W on acceptance.",
+  "disp_seed_offset": 1000000,
+  "reseed": false,
+  "lgen": null,
+  "hash_basis": "SHA-256 of canonical sorted compact ASCII JSON of chars, blstats, message, misc and normal",
+  "splits": {
+    "dev": {
+      "first_seed": 710010,
+      "last_seed": 710110,
+      "n": 8,
+      "excluded": 93,
+      "accepted_directions": {
+        "north": 2,
+        "east": 2,
+        "south": 2,
+        "west": 2
+      },
+      "exclusions_nonexclusive": {
+        "path_not_three_visible_floors": 79,
+        "opposite_not_floor": 46,
+        "not_ready": 29
+      }
+    },
+    "test": {
+      "first_seed": 810010,
+      "last_seed": 811146,
+      "n": 64,
+      "excluded": 1073,
+      "accepted_directions": {
+        "north": 16,
+        "east": 16,
+        "south": 16,
+        "west": 16
+      },
+      "exclusions_nonexclusive": {
+        "path_not_three_visible_floors": 906,
+        "opposite_not_floor": 469,
+        "not_ready": 324,
+        "failed_engine_path": 6
+      }
+    }
+  },
+  "selection_replays": 2,
+  "reset_matches": 288,
+  "no_repeated_full_map": true,
+  "no_repeated_grid": true,
+  "file_sha256": {
+    "fixtures.jsonl": "af2c75342e7e48971942e4b0e34c69910993fc6559a87b9509a031ab7c0b2289",
+    "exclusions.jsonl": "a2a67c861b4772e4ab20af651fb78021c6c03c71ee3e0efc410e61654123d3bc"
+  }
+}

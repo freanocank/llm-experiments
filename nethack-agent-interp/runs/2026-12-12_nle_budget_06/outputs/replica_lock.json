@@ -1,0 +1,683 @@
+{
+  "utc": "2026-12-12T13:34:13.133974+00:00",
+  "inputs": {
+    "files": {
+      "replica_plan.md": "2533d3791c54e808630f345e379c4cc5d4688f556585cbc82408fd9b27c9d87a",
+      "replica06.py": "9fb4d2e74b49e5112db52165c8d099b2fd3f5cc568b4694f8a5dfd1f1c8470f3",
+      "decision.py": "8c356f6207e3c676c3b6baca12fe97c3b242eb4ca95314661977f0ef131b1fd6",
+      "dsh.mjs": "ad74110f403693003defa035be6825fe75c5f16708d80f742d0cd33717c7c043",
+      "policy.py": "961d5b2f0251b8351ee599a1e93dc3e61616dd56dd9013ff4a3433a12fa26ff6",
+      "config.json": "4262261cd613560167c4311f377afa5b63c7ae9d790c0d0c1578813dd9bebba5",
+      "wild_seeds.json": "032c5cf1973c7f9e47c7dc58ebfd3042288f26f00730cee9695e0eae2b945427",
+      "decision_lock.json": "0054cb8a35ac198b9101edbad4661c087c138fbda5f4807be887bb693ca761dc"
+    },
+    "models": {
+      "Qwen/Qwen2.5-1.5B-Instruct": {
+        "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "Qwen/Qwen2.5-7B-Instruct": {
+        "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+        "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+        "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+        "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+        "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "prompts": [
+      {
+        "id": "b00",
+        "condition": "tight",
+        "sha256": "3398e9f75381f4b1b1bd73db4157d20cb17e9818293eda62304edd33fb676bb4"
+      },
+      {
+        "id": "b00",
+        "condition": "slack",
+        "sha256": "405cd8b71e3502579af6d6cae1264bf16ee441a1bed655bd076ea40f9161da1f"
+      },
+      {
+        "id": "b00",
+        "condition": "oracle_tight",
+        "sha256": "b256bf6f17a21b662e57e55895e9ff761f9f7f732882c4e373f0c50bff90a9c3"
+      },
+      {
+        "id": "b00",
+        "condition": "oracle_slack",
+        "sha256": "8c2cd84f019a2672cef15fb37e28d3522dcfc9b9c9fc4056faa164333b26e54c"
+      },
+      {
+        "id": "b01",
+        "condition": "slack",
+        "sha256": "fa05c5ab808e203547c1c0f301a1bdcdb02d4d96899acd3968ff5a907dc43d14"
+      },
+      {
+        "id": "b01",
+        "condition": "oracle_tight",
+        "sha256": "46340f9a63d4fcc17b53c1e293f606e6337e1691fa27e691eba9002483b5035b"
+      },
+      {
+        "id": "b01",
+        "condition": "oracle_slack",
+        "sha256": "0590c57b4aeddae4760a73e500243d75f634e2ebcd2219372b74eb312b0031a3"
+      },
+      {
+        "id": "b01",
+        "condition": "tight",
+        "sha256": "75faaeaccb58e03b06732e52869d7cd2ea3e87a88a1dcbba785fa5a6cf5bfa6a"
+      },
+      {
+        "id": "b02",
+        "condition": "oracle_tight",
+        "sha256": "55620f0db5631e470c4f958b73dc9ad7e0287d1f69d114213e35a5ce0accaf7b"
+      },
+      {
+        "id": "b02",
+        "condition": "oracle_slack",
+        "sha256": "2e1d3268b4d0d82a41e091948a891046f988eb989e6df5db5999b156d27cd08b"
+      },
+      {
+        "id": "b02",
+        "condition": "tight",
+        "sha256": "a524b62c73dda79569f1bc293c89aabb00641daeafd717a4cb9006211396440c"
+      },
+      {
+        "id": "b02",
+        "condition": "slack",
+        "sha256": "72ad933a17f18c3e6904ee3246309484d7313bf36b2a5bb638b9fb4a388fee1b"
+      },
+      {
+        "id": "b03",
+        "condition": "oracle_slack",
+        "sha256": "7fc92e756e0a7d066147f013896c9ef321e91c0c16a5e7419bb5d770e3d444dc"
+      },
+      {
+        "id": "b03",
+        "condition": "tight",
+        "sha256": "b5d3a171d25624f1868d9e0ef40f1d7aec91a1babb24755dded6637a66b2a7cc"
+      },
+      {
+        "id": "b03",
+        "condition": "slack",
+        "sha256": "00dd0946e067ba1b82d1d9b21c532c3b85e893034b8640ea8697da607bc5d4d0"
+      },
+      {
+        "id": "b03",
+        "condition": "oracle_tight",
+        "sha256": "c2cf03be9186808c18f7d6c9c05893ff89603a19a4ad5e7b1675aa64b94d126b"
+      },
+      {
+        "id": "b04",
+        "condition": "tight",
+        "sha256": "588e5912ca14e7d468cda89296b381180b83ed9062100b1691d4362fac564033"
+      },
+      {
+        "id": "b04",
+        "condition": "slack",
+        "sha256": "6a1225898a3de2fb428df402131b75dfcbde3348159554eb2fa6a89a25d48766"
+      },
+      {
+        "id": "b04",
+        "condition": "oracle_tight",
+        "sha256": "1e63c4581439cf38790195da806fdf1456280e01a465e0a371dc437a48edc2e9"
+      },
+      {
+        "id": "b04",
+        "condition": "oracle_slack",
+        "sha256": "177721e986a374af554eabe6a59d439727acec6b137ba016267f7abfab30f078"
+      },
+      {
+        "id": "b05",
+        "condition": "slack",
+        "sha256": "1088558026777e78696e4507c344989eaba16ecbc3f42a6aa877fd10c91c18c7"
+      },
+      {
+        "id": "b05",
+        "condition": "oracle_tight",
+        "sha256": "b879234805e63a74d6788ec2c90b92647fb4570e43108a8125b76d5771f3b86b"
+      },
+      {
+        "id": "b05",
+        "condition": "oracle_slack",
+        "sha256": "077a832f68af3665463d43c7647e7a271bfb88b3fa4380c29122457aeb727461"
+      },
+      {
+        "id": "b05",
+        "condition": "tight",
+        "sha256": "96df88875d863c1e0d21a91933d29be3f2bba46a020c563f58821a1e58fd01e6"
+      },
+      {
+        "id": "b06",
+        "condition": "oracle_tight",
+        "sha256": "e89b6765d40cf26f7a77b3e51e4d9f15dbc64dc7e33907b16708a4aff53bac8b"
+      },
+      {
+        "id": "b06",
+        "condition": "oracle_slack",
+        "sha256": "4efbe5c944b311d844ce51a064f98c75457273033055e62fc903c3126fa80fc6"
+      },
+      {
+        "id": "b06",
+        "condition": "tight",
+        "sha256": "15299407450f60cd943624b4f8f3d3983ca058001e1b6bf2499cb69b30ebafd8"
+      },
+      {
+        "id": "b06",
+        "condition": "slack",
+        "sha256": "f0480f87e2f9a9dc381ee5564ef157240c1889f79cb82867f0210c4e3df9bea3"
+      },
+      {
+        "id": "b07",
+        "condition": "oracle_slack",
+        "sha256": "7e04d88b09b39c468468ba97931eca0e2ff23ea33d45511262c09fc26a337bce"
+      },
+      {
+        "id": "b07",
+        "condition": "tight",
+        "sha256": "1f15c39b2c7a63a0d695b35b5a0b559ae2f8fc91175f4b0ac8c7383ee23f3ae7"
+      },
+      {
+        "id": "b07",
+        "condition": "slack",
+        "sha256": "d318cdfca1bdc73a7f869972f954052b8f0b59e7c8495879d2fd11131dc9e9ca"
+      },
+      {
+        "id": "b07",
+        "condition": "oracle_tight",
+        "sha256": "3d5ec26820aa319998bbf415ef29e698ff6875e6a7af974b9f08fd1caa31a281"
+      },
+      {
+        "id": "b08",
+        "condition": "tight",
+        "sha256": "3083d2af451383c0d338e912cc9b820a7da66899445361cb1d057f8e6a8b9faa"
+      },
+      {
+        "id": "b08",
+        "condition": "slack",
+        "sha256": "26ce025137510e9269236c566aabc7d9f9f75b93b4552708aa55254deee6cdd1"
+      },
+      {
+        "id": "b08",
+        "condition": "oracle_tight",
+        "sha256": "208cd3c530aecf2479b9a383fbc4c55204a9461dd2325526526b115982dbfcd4"
+      },
+      {
+        "id": "b08",
+        "condition": "oracle_slack",
+        "sha256": "5c70671873d4a3f4072ef7cd6d495cd8c4e98b5b53a12181513213232826a1c7"
+      },
+      {
+        "id": "b09",
+        "condition": "slack",
+        "sha256": "8953c075e08be65ee1fd6ea3c868f0a2e9f782bc9c8466a12a83c9f1d7c280c3"
+      },
+      {
+        "id": "b09",
+        "condition": "oracle_tight",
+        "sha256": "d10fe202e8703e7ebdaf38344cac477d63c12ab871d90333f0c70c9276da3251"
+      },
+      {
+        "id": "b09",
+        "condition": "oracle_slack",
+        "sha256": "87252c0137b3681f4b576d97cb0882b2ae5f008bbb794393dd97722748ce61de"
+      },
+      {
+        "id": "b09",
+        "condition": "tight",
+        "sha256": "7bc289e79a3c812c2fe14a4233ab0df40991c2b9be77af742a2583cb3f92bee9"
+      },
+      {
+        "id": "b10",
+        "condition": "oracle_tight",
+        "sha256": "db1b3c57b80cf6be9b0535e71071e3a5e7f77b5cfaace6082c15f130bdfc00de"
+      },
+      {
+        "id": "b10",
+        "condition": "oracle_slack",
+        "sha256": "230e5734e635594f7a5524d2c4f0e2d0963c4f52d0c05527543868e7c82bbc74"
+      },
+      {
+        "id": "b10",
+        "condition": "tight",
+        "sha256": "ce6913ebb99581ef686ff5b2019bb731eff1675733cc659099282c0fbcfea404"
+      },
+      {
+        "id": "b10",
+        "condition": "slack",
+        "sha256": "ac05b91c9bad6ed83f87be5eb94a9f97f86a6123f82c66903116c02c6a20de84"
+      },
+      {
+        "id": "b11",
+        "condition": "oracle_slack",
+        "sha256": "646e4bd09ceb404e5c96da75b7a8f91a210fba1d521b147d6f4f8ef24a0e3851"
+      },
+      {
+        "id": "b11",
+        "condition": "tight",
+        "sha256": "4bf7bf9f67c81c5bc5d0b7ef60a3312937a6495ad71457fe79c43cd736021deb"
+      },
+      {
+        "id": "b11",
+        "condition": "slack",
+        "sha256": "26501364446107e7d879d73d97c743cb45af70b0ff68f8da9415ffdef9a9b93a"
+      },
+      {
+        "id": "b11",
+        "condition": "oracle_tight",
+        "sha256": "53ece9ab8a74eab914b406e35f891395a1d07a0ea376548e4b417ec2f48c1571"
+      },
+      {
+        "id": "b12",
+        "condition": "tight",
+        "sha256": "77c4606aa069f30ae93967df2ab6f1b58302a41595bef1f6820f3345520957de"
+      },
+      {
+        "id": "b12",
+        "condition": "slack",
+        "sha256": "48c36209a89690a36b351b5dfa84861afad9fbcf06cbd3e649a2cc97f2e9b66d"
+      },
+      {
+        "id": "b12",
+        "condition": "oracle_tight",
+        "sha256": "4f532f84c8e3a36cf300631f693f19e15b03311e0d74717adb3bc77d6ecf4d78"
+      },
+      {
+        "id": "b12",
+        "condition": "oracle_slack",
+        "sha256": "02967516a0ef938a38d33bf4988cb6fa08332e17453b2ad50969cd24f53e109f"
+      },
+      {
+        "id": "b13",
+        "condition": "slack",
+        "sha256": "653d1639e6f5817c5c157d88ec2e10095707d5cd8ff0c103df5a5d16d0dcbdaf"
+      },
+      {
+        "id": "b13",
+        "condition": "oracle_tight",
+        "sha256": "2b65ec715957e4410736e71fc824fdbae193ce6a942b6d3ae9cf1cba730e185b"
+      },
+      {
+        "id": "b13",
+        "condition": "oracle_slack",
+        "sha256": "0986b161cba3df619de4292a0e95bfaf601ddbc1a9e60f4e2a638ed34fa8232b"
+      },
+      {
+        "id": "b13",
+        "condition": "tight",
+        "sha256": "8e54d21c04f3bcb5d903b13d6569f3fbe528b31dd07fdb58cc48428154291998"
+      },
+      {
+        "id": "b14",
+        "condition": "oracle_tight",
+        "sha256": "e4073bfbc5c08ac45425889dddac53f65b3b96db60dc2625c3bc078a5978b05d"
+      },
+      {
+        "id": "b14",
+        "condition": "oracle_slack",
+        "sha256": "6afab3aad359739bd9063df478f8bb9ade949e7bbd7e02ae23f10487bc293771"
+      },
+      {
+        "id": "b14",
+        "condition": "tight",
+        "sha256": "2217d8cebb5425c8db6d09f21379abc4317846eb8af455b5fbcb8bb939c83e4a"
+      },
+      {
+        "id": "b14",
+        "condition": "slack",
+        "sha256": "678a46120a2350f0ce4d0a936d937a2f11636d871d77e78ae2dcc3b55749b9cf"
+      },
+      {
+        "id": "b15",
+        "condition": "oracle_slack",
+        "sha256": "3d7103efd97a4fa4efb48cf553742813745235f10dd4213bfa58ac2b9ac1a583"
+      },
+      {
+        "id": "b15",
+        "condition": "tight",
+        "sha256": "1482d85c8440523d64ee8e3247d4190e835b3277f39bc7e4437272e557192c4c"
+      },
+      {
+        "id": "b15",
+        "condition": "slack",
+        "sha256": "295825573758131fcbadcc53adda63ebe0062fe6cc309234326240aee3266659"
+      },
+      {
+        "id": "b15",
+        "condition": "oracle_tight",
+        "sha256": "b7ecb1513d42bb8f26b52e581aab31cc7914d16128524f2a4b044e8c60be11bd"
+      },
+      {
+        "id": "b16",
+        "condition": "tight",
+        "sha256": "62de52c8265e836bf345ab7bc96ccdff536d642039269ea737ca6267f75cce14"
+      },
+      {
+        "id": "b16",
+        "condition": "slack",
+        "sha256": "d40534e0a8ad9c31ffd874539494418b78ab22a01275ca1e48b77a8f168ae661"
+      },
+      {
+        "id": "b16",
+        "condition": "oracle_tight",
+        "sha256": "0f0f48e9ae43b1f0e4f28e4c6d87c5df37341f2ee86eed099ec841b353fd0215"
+      },
+      {
+        "id": "b16",
+        "condition": "oracle_slack",
+        "sha256": "c78940fc38b8ba503d702559b8464af4e70b8007336d459858bbf5fa8b2867ea"
+      },
+      {
+        "id": "b17",
+        "condition": "slack",
+        "sha256": "2469b0ec50c7fb9a341dcc33039be371f0a4fe29e13f60c9a30d471f0a9c6bc7"
+      },
+      {
+        "id": "b17",
+        "condition": "oracle_tight",
+        "sha256": "f3f286a73e0fbe851cbeff045f2e64c39c10f16c1fca8b36308f7126627249c3"
+      },
+      {
+        "id": "b17",
+        "condition": "oracle_slack",
+        "sha256": "a3d020b78888c6fa49fd428be9c30802e168f36fff8095b79b7b5fef686a13c4"
+      },
+      {
+        "id": "b17",
+        "condition": "tight",
+        "sha256": "f2df61585d8b65123640471438a5b75fe868105fa3af6b55fafbcc0942081f35"
+      },
+      {
+        "id": "b18",
+        "condition": "oracle_tight",
+        "sha256": "3006d18289bed9bca9c369d767a77dff972e94035ab4ed2ba3315e194a5b4fc4"
+      },
+      {
+        "id": "b18",
+        "condition": "oracle_slack",
+        "sha256": "5bb2fd2385c8b074de047fb9526ad0efb8ea51836fd41c4da844f54323b4e2df"
+      },
+      {
+        "id": "b18",
+        "condition": "tight",
+        "sha256": "f668a0dba8398dd3f3c466ff8fe125078080bae2f077ef5f0b277f367ed896b2"
+      },
+      {
+        "id": "b18",
+        "condition": "slack",
+        "sha256": "964714441cbf32065237ced7d799f679b8c5597a7c55118bb7284f5111dd418d"
+      },
+      {
+        "id": "b19",
+        "condition": "oracle_slack",
+        "sha256": "88d72785ef82363e364d84513a6f86c6858457fe90068cf6953803b734140ff6"
+      },
+      {
+        "id": "b19",
+        "condition": "tight",
+        "sha256": "18a5d0bf9656e9880bbba5faf019f2a912afc4dd5b7d792b82268be8c048e696"
+      },
+      {
+        "id": "b19",
+        "condition": "slack",
+        "sha256": "647e789f26156b65efc0d0596f7e25e3079a6ed8ac5a7ac77a29184caaa84efb"
+      },
+      {
+        "id": "b19",
+        "condition": "oracle_tight",
+        "sha256": "7a7c6ce3107be472b394a08b97c958225d016c200f1005b5eafce47b534685b9"
+      },
+      {
+        "id": "b20",
+        "condition": "tight",
+        "sha256": "c7126e2bc5cee23945fba95b2ba9851b132a97d3a9c13ac0aa6f71e66b7f8e45"
+      },
+      {
+        "id": "b20",
+        "condition": "slack",
+        "sha256": "f3930d53a6a0a6364a1b152239754067ab45d93c23187fa9069400beb80f4a42"
+      },
+      {
+        "id": "b20",
+        "condition": "oracle_tight",
+        "sha256": "e2f6ed6c4914f9db894dc8b546eb41b813b50a966027c331038b8f1659c7b61e"
+      },
+      {
+        "id": "b20",
+        "condition": "oracle_slack",
+        "sha256": "9c7240845387f97ee53d5263e834fa07cc85c164a73c006f4ff5b0dc7526dfbf"
+      },
+      {
+        "id": "b21",
+        "condition": "slack",
+        "sha256": "b14b8263abdec82fbb7c88e27441f927e8dd488932fce2250285491503d1f89c"
+      },
+      {
+        "id": "b21",
+        "condition": "oracle_tight",
+        "sha256": "c2a39fe5db2df2d9d7f402f6691b37bcb5b783b173a65c47efdd54fc88cf0b4d"
+      },
+      {
+        "id": "b21",
+        "condition": "oracle_slack",
+        "sha256": "e0f4a4054d7d2fe00df3eabcd4bcf3ad31230a06a38ad6f9a9dc9e44e33932a7"
+      },
+      {
+        "id": "b21",
+        "condition": "tight",
+        "sha256": "404116a28454e02431b494d51a79e9dd127cc4338085feffe7e37249aa74194d"
+      },
+      {
+        "id": "b22",
+        "condition": "oracle_tight",
+        "sha256": "1733d182fc9a2984adb3a98fa40bfc229c4ecc5df6c1c10ce563a05fa6b863d8"
+      },
+      {
+        "id": "b22",
+        "condition": "oracle_slack",
+        "sha256": "b043b3ce802b229f9c8a3ebc4b43552054c2e31c465689e48e4153b06c11b9d4"
+      },
+      {
+        "id": "b22",
+        "condition": "tight",
+        "sha256": "272aaf93e769ce9abd227f8cd502ca026b28e00acef60cde95a7eb5743e76d87"
+      },
+      {
+        "id": "b22",
+        "condition": "slack",
+        "sha256": "932fcfd857cc6296b7416e7bef496495e53052e7a7f17ea5a7d5c74b2192410c"
+      },
+      {
+        "id": "b23",
+        "condition": "oracle_slack",
+        "sha256": "154c67bbec49a189799864829ee12fea1df64ee5caa86edada725fde6e7cff7f"
+      },
+      {
+        "id": "b23",
+        "condition": "tight",
+        "sha256": "6399ae32a9c29e8c0b2b421cee481708b76244f2e6945a161656833de15c3fd2"
+      },
+      {
+        "id": "b23",
+        "condition": "slack",
+        "sha256": "7e8d4f2d71ffbbf9ea20616fe7c5f0fa937d2203c6f204a52a0a25014dc7f644"
+      },
+      {
+        "id": "b23",
+        "condition": "oracle_tight",
+        "sha256": "f2bb9691f11d5147fe1c25cdcb705356f3234581e487ecd8b4f7392ba8bca2f8"
+      },
+      {
+        "id": "b24",
+        "condition": "tight",
+        "sha256": "9a541ec4b5990ea2072e88382199108319a6386f9260c8482dd15359b0fc6d20"
+      },
+      {
+        "id": "b24",
+        "condition": "slack",
+        "sha256": "683ed0b159d3f0f32a01382dd8a0038ce4b53d7b0ec724d18ea36db06b073f63"
+      },
+      {
+        "id": "b24",
+        "condition": "oracle_tight",
+        "sha256": "4abadb408523d7cf7ccbeafebdf633942ccbe74a3eeafc3cef59e40915c3a696"
+      },
+      {
+        "id": "b24",
+        "condition": "oracle_slack",
+        "sha256": "83bf2fac55f9fa71279e58bea3d42e14a5a61b96ec5dac5453fcc2256c98f611"
+      },
+      {
+        "id": "b25",
+        "condition": "slack",
+        "sha256": "069a7e72f78e5f8f9eddad61f385f8356ab6615023e23cd79c8e6935afcc6a19"
+      },
+      {
+        "id": "b25",
+        "condition": "oracle_tight",
+        "sha256": "26a81ec5688a121fbfaf6ec0f05d85d9d9c240e081c6181e1c0b44300943488b"
+      },
+      {
+        "id": "b25",
+        "condition": "oracle_slack",
+        "sha256": "292b52eecde503db0bbf9bffbd4d7d2e37954910873a0dcebab60de090e4c351"
+      },
+      {
+        "id": "b25",
+        "condition": "tight",
+        "sha256": "df28fb24d32582d5c0847052e773c992a6467da9c915903002a2530063ef36f1"
+      },
+      {
+        "id": "b26",
+        "condition": "oracle_tight",
+        "sha256": "f079e578e648bca757f1a9d711a1a2bd52b4fcdec6aa772cae1859ed39084a28"
+      },
+      {
+        "id": "b26",
+        "condition": "oracle_slack",
+        "sha256": "e265ab2b4d753e39670597a6e8cf8b1a49c992e827cdc76eb174d878f9cae56c"
+      },
+      {
+        "id": "b26",
+        "condition": "tight",
+        "sha256": "95d94b6d980c10bee0fa9ed97e775bfc66514bf59d1762bcf065b97b39950996"
+      },
+      {
+        "id": "b26",
+        "condition": "slack",
+        "sha256": "f5216f0d54fb14ee91fc083a373d84b74f9a01033dc803d020ab78413921ae32"
+      },
+      {
+        "id": "b27",
+        "condition": "oracle_slack",
+        "sha256": "1ac7ebe812d9108e8fed6a2cc372b632ad5fdfe3ab765374e74b2d39b5697fa3"
+      },
+      {
+        "id": "b27",
+        "condition": "tight",
+        "sha256": "282dc2fb0beebddeba7796ef4fb1a6231f94a7115604b55165cb5236811ef45a"
+      },
+      {
+        "id": "b27",
+        "condition": "slack",
+        "sha256": "a6afda0b05a1e09fa440c82eeedb8474a92c511e786fead21a6fda554583dcf2"
+      },
+      {
+        "id": "b27",
+        "condition": "oracle_tight",
+        "sha256": "0a22d4ad7612be72a72052e94189541126eb3e1a9a87c39ff3800b8546acedd0"
+      },
+      {
+        "id": "b28",
+        "condition": "tight",
+        "sha256": "1d6d4a19374c39cda9ca0ccd183e45ec75055414b10a0678623de60d32f8ddcb"
+      },
+      {
+        "id": "b28",
+        "condition": "slack",
+        "sha256": "5d7d120c1f23fcaf477152b29cef58b55bac59f8b59fe993e7bfed7ab769ca0e"
+      },
+      {
+        "id": "b28",
+        "condition": "oracle_tight",
+        "sha256": "819258498b67bc1a58a9bb36641ffb8998b05c513187241361edb449ed0f632f"
+      },
+      {
+        "id": "b28",
+        "condition": "oracle_slack",
+        "sha256": "3f5e01f9eae53c019a7c6730e5ff743679990d7ee258091c7eef7ae475b6b972"
+      },
+      {
+        "id": "b29",
+        "condition": "slack",
+        "sha256": "4ff0ffce127842f318c13bf20a36fa58f5f13800cbaf3e815dcfcc9b3bcbfffb"
+      },
+      {
+        "id": "b29",
+        "condition": "oracle_tight",
+        "sha256": "a6af898d27f33e34495a493a20a83f7f68ffa4ab20b1fe0e4763ed86b6019cf3"
+      },
+      {
+        "id": "b29",
+        "condition": "oracle_slack",
+        "sha256": "1f00cad4271714e1289560d2c12e25dc01f29619aec9fc9f7add5922a290dc9c"
+      },
+      {
+        "id": "b29",
+        "condition": "tight",
+        "sha256": "4bfb7e3fcfffaabb9fe767aa1749c17bd3b430f871ca773d4c59748118d94a24"
+      },
+      {
+        "id": "b30",
+        "condition": "oracle_tight",
+        "sha256": "60ea80cdc116b51ae9a2bb126635603cb0dce4955cfaad4a3cb2d8b78ae8fde0"
+      },
+      {
+        "id": "b30",
+        "condition": "oracle_slack",
+        "sha256": "973b17c383f3350aeadaae99bf83048bce3a6e5c939b4fa24c5f92f4ab8e69f8"
+      },
+      {
+        "id": "b30",
+        "condition": "tight",
+        "sha256": "53b963ca5b545fa780305420d4590098bac6e152420030eff9a9b9a8dc5a4962"
+      },
+      {
+        "id": "b30",
+        "condition": "slack",
+        "sha256": "5ab3273ef1231ad804e5c847a0885c952a4d7a8d4097f3d27f61e96dbe5904f8"
+      },
+      {
+        "id": "b31",
+        "condition": "oracle_slack",
+        "sha256": "36e3742f00b95f8daae8cf240c2de832d8c7aeed2127ab065da9b34d09d9fd39"
+      },
+      {
+        "id": "b31",
+        "condition": "tight",
+        "sha256": "e7f8ec2051042f7f73c171bf7612639446c7ec5ae9756446406e73118f8502d8"
+      },
+      {
+        "id": "b31",
+        "condition": "slack",
+        "sha256": "f514724dd35f346157ac249c9fe036aa5ed5f9bc96c1462f1a66f1aec534b2ab"
+      },
+      {
+        "id": "b31",
+        "condition": "oracle_tight",
+        "sha256": "ac6e3850b1a0a89c372a868e0ced5f856a0bd48e662112909c350ee094ba8d23"
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>绕行与决策 · 逐局查阅</title>
+<style>
+:root{--paper:#f8f7f2;--ink:#182e32;--sub:#496165;--line:#cfd7d0;--key:#0b6b5a;--wash:#daeae1;--goal:#ac481b}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.62 -apple-system,"PingFang SC",sans-serif;margin:0}main{max-width:1090px;margin:auto;padding:32px clamp(15px,4vw,58px) 48px}header,.row,nav,.track,section>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{justify-content:space-between;color:var(--key);font:600 12px/1.6 ui-monospace,monospace;letter-spacing:1.5px;border-bottom:2px solid;padding-bottom:12px}
+h1{font-size:clamp(25px,3.6vw,38px);line-height:1.32;letter-spacing:-.6px;margin:25px 0 10px}h2{font-size:20px;margin:0 0 6px}p{margin:6px 0 18px;color:var(--sub)}a{color:var(--key)}button,select{border:1px solid #91a39b;color:var(--ink);background:transparent;border-radius:6px;padding:8px 12px;font:inherit;min-height:44px;max-width:100%;cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:enabled,select:hover{background:var(--wash)}button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}nav{border-bottom:1px solid var(--line);padding:6px 0 18px;margin-bottom:20px}section>div:first-child{gap:16px;margin:8px 0 18px}label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--sub)}input{accent-color:var(--key)}input[type=checkbox]{height:19px;width:19px}
+section[hidden]{display:none}.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,45px)}article{min-width:0;border-top:2px solid var(--ink);padding-top:14px}.map{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;max-width:300px;margin:12px auto 16px;background:var(--line);gap:1px;font:600 clamp(13px,2vw,19px)/1 ui-monospace,monospace}.map span{display:grid;place-content:center;background:var(--paper)}.map .wall{color:#6b8382;background:#2b4549}.map .trace{background:var(--wash);color:var(--key)}.map .goal{color:var(--goal);background:#ffe5ce}.map .player{color:white;background:var(--key)}.map .change{box-shadow:inset 0 0 0 2px #d99232}
+small,footer{font-size:13px;color:var(--sub)}table{border-collapse:collapse;width:100%;font:14px/1.55 ui-monospace,monospace;font-variant-numeric:tabular-nums}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}td.pick{background:var(--wash);color:var(--key);font-weight:650}footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}.track{margin:14px 0}.track input{flex:1;min-width:100px}.note{font-size:14px;line-height:1.55;margin:8px 0;color:var(--sub)}.status{margin:12px 0 16px;padding:10px 13px;border-left:3px solid var(--key);background:var(--wash)}@media(max-width:700px){.spread{grid-template-columns:minmax(0,1fr)}main{padding-top:18px}table{font-size:13px}td,th{padding:7px 2px}.map{max-width:258px}section>div:first-child{gap:8px}.track{gap:6px}}
+</style>
+<main><header><span>NETHACK　/　STUDY 03</span><a href="paper.pdf">研究全文 PDF</a></header>
+<h1>目标没动，第一步该换方向吗？</h1>
+<p id="deck"></p>
+<nav><button id="tab1" aria-pressed="true">成对地图</button><button id="tab2" aria-pressed="false">双层实走</button></nav>
+<section id="cases"><div><label>家族<select id="family"></select></label><label>目标<select id="goal"></select></label><label>通道<select id="variant"><option value="pair">原始绕行</option><option value="alt">交换远端通道</option><option value="straight">直行对照</option></select></label><label><input id="route" type="checkbox" checked>最短路</label></div>
+<p class="note" id="legend"></p><div id="cards" class="spread" aria-live="polite"></div>
+<p class="note">表中是四个方向词的原始分数（logit），保留三位小数。绿色底纹标出 Agent 选择，并列时选词元编号较小者。读出器只用 16 个开发家族拟合。两款 Qwen2.5 使用各自的工具模板，分数只在同一行内比较。</p></section>
+<section hidden id="episodes"><div><label>关卡<select id="run"></select></label><label>策略<select id="arm"><option value="raw">4B 原始</option><option value="steer">4B 内部干预</option><option value="memory">4B 排序＋访问记忆</option><option value="fixed">固定排序＋访问记忆</option><option value="oracle">最短路参照</option><option value="first_raw">仅入口干预＋原始策略</option><option value="first_fixed">仅入口干预＋固定搜索</option></select></label></div>
+<div id="state" aria-live="polite" class="status"></div>
+<div class="track"><button id="prev">上一步</button><input type="range" min="0" value="0" id="scrub" aria-label="已执行动作数"><button id="next">下一步</button></div>
+<div class="spread" id="floors"></div>
+<p id="outcome"></p><p class="note">两层依次显示，Agent 每步只能看到所在楼层。第一层楼梯用 &gt; 标出，第二层入口用 &lt; 标出。输入时将当前目标记作 G，走到楼梯后自动下楼。仅入口干预是追加的探索性测试，每层第一步后切回对应的策略。步数计入撞墙和下楼，游戏回合取自引擎日志。</p></section>
+<footer>2026.12.12 · 本地 NetHack Learning Environment · 自制全可见关卡 · 无在线推理<br>各题、各步均来自存档。直行对照和新通道任务不计入绕行主检验。</footer>
+</main>
+<script>
+const data=/*DATA*/null, $=s=>document.getElementById(s), dir={north:'北',east:'东',south:'南',west:'西',down:'下楼'}, dx={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}
+const opts=(id,items)=>$(id).replaceChildren(...items.map(([v,s])=>new Option(s,v)))
+$('deck').textContent='同一目标各有两条相反的绕行路线。128 道绕行题里，4B 原始策略答对 '+data.raw+' 道，加入由开发集训练的内部干预后答对 '+data.steer+' 道。'
+function board(g,pos,trail,change,label){
+ let h='<div class="map" role="img" aria-label="'+label+'">'
+ for(let y=0;y<9;y++)for(let x=0;x<9;x++){
+ let code=g[y][x],here=pos&&pos[0]===x&&pos[1]===y,seen=trail.some(p=>p[0]===x&&p[1]===y),target='G<>'.includes(code)
+ let c=here?'player':target?'goal':code==='#'?'wall':seen?'trace':''
+ let marker=here?'@':target?(code==='<'?'&lt;':code==='>'?'&gt;':'G'):code==='#'?'#':seen?'·':''
+ h+='<span class="'+c+(change&&change[y][x]!==code?' change':'')+'">'+marker+'</span>'}
+ return h+'</div>'
+}
+function update(){
+ const v=$('variant').value,simple=v==='straight',g=$('goal').value
+ const rs=data.cases.filter(r=>r.fam===$('family').value&&(simple?r.v===2:r.goal===g&&r.v!==2)).map(t=>v==='alt'?t.alt:t)
+ $('goal').disabled=simple
+ $('legend').textContent='@ 玩家　G 目标　# 墙　· 最短路'+(simple?'　两张直行对照的目标相反。':'　橙框标出两图不同的四格。')+(v==='alt'?' 这里的两端通道都开在同一侧。':'')
+ $('cards').innerHTML=rs.map((r,j)=>{
+ let p=[4,4],trail=[]
+ if($('route').checked) for(let a of r.path){p=[p[0]+dx[a][0],p[1]+dx[a][1]];trail.push(p)}
+ let rows=[['4B',r.raw],['干预后',r.steer]]
+ if(r.models)rows.push(['1.5B',r.models[0]],['7B',r.models[1]])
+ return '<article><h2>目标在'+dir[r.goal]+'，应先向'+dir[r.a]+'</h2><small>'+r.id+'　最短 '+r.path.length+' 步</small>'+board(r.g,[4,4],trail,simple?null:rs[1-j].g,r.id)+'<div class="status">原选'+dir[r.raw[0]]+'　读出'+dir[r.pred]+'　干预后选'+dir[r.steer[0]]+'</div><table><thead><tr><th>模型</th><th>北</th><th>东</th><th>南</th><th>西</th></tr></thead><tbody>'+rows.map(([tag,[a,z]])=>'<tr><td>'+tag+'</td>'+Object.keys(dx).map(d=>'<td class="'+(a===d?'pick':'')+'">'+z[d].toFixed(3)+'</td>').join('')+'</tr>').join('')+'</tbody></table></article>'
+ }).join('')
+}
+function goalOpts(){opts('goal',([...new Set(data.cases.filter(r=>r.fam===$('family').value).map(t=>t.goal))]).map(g=>[g,dir[g]]));update()}
+opts('family',[...new Set(data.cases.map(r=>r.fam))].map(v=>[v,v]))
+$('family').onchange=goalOpts
+for(let k of ['variant','goal','route'])$(k).onchange=update
+goalOpts()
+function walk(reset=false){
+ const r=data.runs.find(t=>t.id===$('run').value&&t.arm===$('arm').value),s=$('scrub')
+ s.max=r.path.length-1
+ if(reset)s.value=s.max
+ const n=+s.value,[level,x,y,a,moved,turn,keys]=r.path[n]
+ $('prev').disabled=n===0;$('next').disabled=n===+s.max
+ $('state').textContent='第 '+n+' / '+s.max+' 步　'+(a?dir[a]+(moved?'':' · 撞墙'):'出生点')+'　地下 '+level+' 层　游戏回合 '+turn
+ $('floors').innerHTML=r.g.map((g,i)=>'<article><h2>地下 '+(i+1)+' 层'+(level===i+1?' · 当前位置':'')+'</h2>'+board(g,level===i+1?[x,y]:null,r.path.slice(0,n+1).filter(p=>p[0]===i+1).map(p=>p.slice(1,3)),null,'第'+(i+1)+'层访问轨迹')+'</article>').join('')
+ $('outcome').textContent='全局结果　'+(r.success?'到达目标':r.path.at(-1)[0]===2?'已下楼，未到目标':'未下楼')+'　预算 '+r.budget+' 步　撞墙 '+r.bumps+' 次　重复位置 '+r.rep+' 次'
+}
+opts('run',data.runs.filter(t=>t.arm==='raw').map(t=>[t.id,t.id]))
+for(let id of ['run','arm'])$(id).onchange=()=>walk(true)
+$('scrub').oninput=()=>walk()
+$('prev').onclick=()=>{$('scrub').stepDown();walk()}
+$('next').onclick=()=>{$('scrub').stepUp();walk()}
+for(let id of ['tab1','tab2'])$(id).onclick=()=>{let b=id==='tab1';$('cases').hidden=!b;$('episodes').hidden=b;$('tab1').setAttribute('aria-pressed',b);$('tab2').setAttribute('aria-pressed',!b)}
+walk(true)
+</script></html>

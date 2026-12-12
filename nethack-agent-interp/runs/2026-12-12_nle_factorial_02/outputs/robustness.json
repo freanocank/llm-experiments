@@ -1,0 +1,353 @@
+{
+  "design": "Secondary, fixed model and prompts. Independently resample dev then test using complete maps (PCG64, 120212). Quantiles are 2.5, 50, 97.5 percent.",
+  "order": [
+    "west",
+    "east",
+    "north",
+    "south"
+  ],
+  "boot_n": 10000,
+  "arrival_two_sample": [
+    0.125,
+    0.203125,
+    0.2760416666666667
+  ],
+  "arrival_dev_resample_only": [
+    0.15104166666666663,
+    0.203125,
+    0.234375
+  ],
+  "first_two_sample": [
+    0.15104166666666666,
+    0.22395833333333334,
+    0.3020833333333333
+  ],
+  "replicates_nonpositive": 0,
+  "leave_one_dev_map_out": [
+    {
+      "held_out": "d00",
+      "first": 122,
+      "arrival": 116,
+      "gain": 0.19791666666666663
+    },
+    {
+      "held_out": "d01",
+      "first": 126,
+      "arrival": 119,
+      "gain": 0.21354166666666663
+    },
+    {
+      "held_out": "d02",
+      "first": 122,
+      "arrival": 116,
+      "gain": 0.19791666666666663
+    },
+    {
+      "held_out": "d03",
+      "first": 122,
+      "arrival": 116,
+      "gain": 0.19791666666666663
+    },
+    {
+      "held_out": "d04",
+      "first": 126,
+      "arrival": 121,
+      "gain": 0.22395833333333337
+    },
+    {
+      "held_out": "d05",
+      "first": 122,
+      "arrival": 116,
+      "gain": 0.19791666666666663
+    },
+    {
+      "held_out": "d06",
+      "first": 122,
+      "arrival": 116,
+      "gain": 0.19791666666666663
+    },
+    {
+      "held_out": "d07",
+      "first": 122,
+      "arrival": 117,
+      "gain": 0.203125
+    },
+    {
+      "held_out": "d08",
+      "first": 124,
+      "arrival": 119,
+      "gain": 0.21354166666666663
+    },
+    {
+      "held_out": "d09",
+      "first": 122,
+      "arrival": 117,
+      "gain": 0.203125
+    },
+    {
+      "held_out": "d10",
+      "first": 122,
+      "arrival": 117,
+      "gain": 0.203125
+    },
+    {
+      "held_out": "d11",
+      "first": 124,
+      "arrival": 118,
+      "gain": 0.20833333333333337
+    }
+  ],
+  "min_loo": 116,
+  "max_loo": 121,
+  "repeat_first": {
+    "raw": 80,
+    "calibrated": 122,
+    "any_constant": 48,
+    "visible_oracle": 192
+  },
+  "permutation_matches_or_beats": 0,
+  "permutations": [
+    {
+      "label_order": [
+        "west",
+        "east",
+        "north",
+        "south"
+      ],
+      "first": 122,
+      "arrival": 116
+    },
+    {
+      "label_order": [
+        "west",
+        "east",
+        "south",
+        "north"
+      ],
+      "first": 71,
+      "arrival": 69
+    },
+    {
+      "label_order": [
+        "west",
+        "north",
+        "east",
+        "south"
+      ],
+      "first": 102,
+      "arrival": 92
+    },
+    {
+      "label_order": [
+        "west",
+        "north",
+        "south",
+        "east"
+      ],
+      "first": 104,
+      "arrival": 91
+    },
+    {
+      "label_order": [
+        "west",
+        "south",
+        "east",
+        "north"
+      ],
+      "first": 62,
+      "arrival": 61
+    },
+    {
+      "label_order": [
+        "west",
+        "south",
+        "north",
+        "east"
+      ],
+      "first": 89,
+      "arrival": 85
+    },
+    {
+      "label_order": [
+        "east",
+        "west",
+        "north",
+        "south"
+      ],
+      "first": 48,
+      "arrival": 48
+    },
+    {
+      "label_order": [
+        "east",
+        "west",
+        "south",
+        "north"
+      ],
+      "first": 61,
+      "arrival": 61
+    },
+    {
+      "label_order": [
+        "east",
+        "north",
+        "west",
+        "south"
+      ],
+      "first": 69,
+      "arrival": 63
+    },
+    {
+      "label_order": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "first": 53,
+      "arrival": 53
+    },
+    {
+      "label_order": [
+        "east",
+        "south",
+        "west",
+        "north"
+      ],
+      "first": 76,
+      "arrival": 62
+    },
+    {
+      "label_order": [
+        "east",
+        "south",
+        "north",
+        "west"
+      ],
+      "first": 48,
+      "arrival": 48
+    },
+    {
+      "label_order": [
+        "north",
+        "west",
+        "east",
+        "south"
+      ],
+      "first": 48,
+      "arrival": 48
+    },
+    {
+      "label_order": [
+        "north",
+        "west",
+        "south",
+        "east"
+      ],
+      "first": 48,
+      "arrival": 48
+    },
+    {
+      "label_order": [
+        "north",
+        "east",
+        "west",
+        "south"
+      ],
+      "first": 52,
+      "arrival": 52
+    },
+    {
+      "label_order": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "first": 48,
+      "arrival": 48
+    },
+    {
+      "label_order": [
+        "north",
+        "south",
+        "west",
+        "east"
+      ],
+      "first": 52,
+      "arrival": 51
+    },
+    {
+      "label_order": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ],
+      "first": 48,
+      "arrival": 48
+    },
+    {
+      "label_order": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "first": 61,
+      "arrival": 61
+    },
+    {
+      "label_order": [
+        "south",
+        "west",
+        "north",
+        "east"
+      ],
+      "first": 48,
+      "arrival": 48
+    },
+    {
+      "label_order": [
+        "south",
+        "east",
+        "west",
+        "north"
+      ],
+      "first": 80,
+      "arrival": 66
+    },
+    {
+      "label_order": [
+        "south",
+        "east",
+        "north",
+        "west"
+      ],
+      "first": 48,
+      "arrival": 48
+    },
+    {
+      "label_order": [
+        "south",
+        "north",
+        "west",
+        "east"
+      ],
+      "first": 73,
+      "arrival": 66
+    },
+    {
+      "label_order": [
+        "south",
+        "north",
+        "east",
+        "west"
+      ],
+      "first": 53,
+      "arrival": 53
+    }
+  ],
+  "raw": 78,
+  "calibrated": 116
+}

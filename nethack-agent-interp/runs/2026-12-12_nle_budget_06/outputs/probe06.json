@@ -1,0 +1,5912 @@
+{
+  "sha256": {
+    "swap_vectors.npz": "845d1b603842ba2dc7683a26c9a2c098eaa77bc568bb04b68b3240ee89e79a70",
+    "wild_seeds.json": "032c5cf1973c7f9e47c7dc58ebfd3042288f26f00730cee9695e0eae2b945427",
+    "mechanism.md": "cf6556394fde82d63d9dc07b63c0b91cce0b0219437f11d9a1e086dc4f4ed369",
+    "probe06.py": "2195f7ae8b27b59b45fe2fbc7eeda928049e387ffb305954e76fdce684b7e135"
+  },
+  "vector_length": 2560,
+  "n_starts": 32,
+  "layers": [
+    12,
+    24,
+    32
+  ],
+  "folds": [
+    "north",
+    "east",
+    "south",
+    "west"
+  ],
+  "classes": {
+    "budget": [
+      2,
+      4,
+      6
+    ],
+    "relative": [
+      "slack",
+      "tight"
+    ],
+    "distance": [
+      2,
+      4
+    ]
+  },
+  "all": {
+    "number": {
+      "budget": {
+        "n": 64,
+        "correct": 64,
+        "ties": 0,
+        "by_axis": {
+          "north": 16,
+          "east": 16,
+          "south": 16,
+          "west": 16
+        }
+      },
+      "relative": {
+        "n": 64,
+        "correct": 48,
+        "ties": 32,
+        "by_axis": {
+          "north": 12,
+          "east": 12,
+          "south": 12,
+          "west": 12
+        }
+      },
+      "distance": {
+        "n": 64,
+        "correct": 48,
+        "ties": 32,
+        "by_axis": {
+          "north": 12,
+          "east": 12,
+          "south": 12,
+          "west": 12
+        }
+      }
+    },
+    "L12": {
+      "budget": {
+        "n": 64,
+        "correct": 61,
+        "ties": 0,
+        "by_axis": {
+          "north": 15,
+          "east": 15,
+          "south": 15,
+          "west": 16
+        }
+      },
+      "relative": {
+        "n": 64,
+        "correct": 52,
+        "ties": 0,
+        "by_axis": {
+          "north": 12,
+          "east": 14,
+          "south": 12,
+          "west": 14
+        }
+      },
+      "distance": {
+        "n": 64,
+        "correct": 59,
+        "ties": 0,
+        "by_axis": {
+          "north": 15,
+          "east": 16,
+          "south": 16,
+          "west": 12
+        }
+      }
+    },
+    "L24": {
+      "budget": {
+        "n": 64,
+        "correct": 39,
+        "ties": 0,
+        "by_axis": {
+          "north": 8,
+          "east": 8,
+          "south": 12,
+          "west": 11
+        }
+      },
+      "relative": {
+        "n": 64,
+        "correct": 43,
+        "ties": 0,
+        "by_axis": {
+          "north": 9,
+          "east": 11,
+          "south": 14,
+          "west": 9
+        }
+      },
+      "distance": {
+        "n": 64,
+        "correct": 45,
+        "ties": 0,
+        "by_axis": {
+          "north": 8,
+          "east": 9,
+          "south": 14,
+          "west": 14
+        }
+      }
+    },
+    "L32": {
+      "budget": {
+        "n": 64,
+        "correct": 36,
+        "ties": 0,
+        "by_axis": {
+          "north": 8,
+          "east": 8,
+          "south": 10,
+          "west": 10
+        }
+      },
+      "relative": {
+        "n": 64,
+        "correct": 37,
+        "ties": 0,
+        "by_axis": {
+          "north": 8,
+          "east": 9,
+          "south": 12,
+          "west": 8
+        }
+      },
+      "distance": {
+        "n": 64,
+        "correct": 41,
+        "ties": 0,
+        "by_axis": {
+          "north": 8,
+          "east": 9,
+          "south": 16,
+          "west": 8
+        }
+      }
+    }
+  },
+  "full_fit_test4": {
+    "number": {
+      "relative": {
+        "n": 32,
+        "correct": 16,
+        "ties": 32,
+        "by_axis": {
+          "north": 4,
+          "east": 4,
+          "south": 4,
+          "west": 4
+        }
+      },
+      "distance": {
+        "n": 32,
+        "correct": 16,
+        "ties": 32,
+        "by_axis": {
+          "north": 4,
+          "east": 4,
+          "south": 4,
+          "west": 4
+        }
+      }
+    },
+    "L12": {
+      "relative": {
+        "n": 32,
+        "correct": 21,
+        "ties": 0,
+        "by_axis": {
+          "north": 4,
+          "east": 6,
+          "south": 4,
+          "west": 7
+        }
+      },
+      "distance": {
+        "n": 32,
+        "correct": 27,
+        "ties": 0,
+        "by_axis": {
+          "north": 7,
+          "east": 8,
+          "south": 8,
+          "west": 4
+        }
+      }
+    },
+    "L24": {
+      "relative": {
+        "n": 32,
+        "correct": 20,
+        "ties": 0,
+        "by_axis": {
+          "north": 4,
+          "east": 6,
+          "south": 6,
+          "west": 4
+        }
+      },
+      "distance": {
+        "n": 32,
+        "correct": 22,
+        "ties": 0,
+        "by_axis": {
+          "north": 4,
+          "east": 4,
+          "south": 7,
+          "west": 7
+        }
+      }
+    },
+    "L32": {
+      "relative": {
+        "n": 32,
+        "correct": 19,
+        "ties": 0,
+        "by_axis": {
+          "north": 4,
+          "east": 6,
+          "south": 5,
+          "west": 4
+        }
+      },
+      "distance": {
+        "n": 32,
+        "correct": 20,
+        "ties": 0,
+        "by_axis": {
+          "north": 4,
+          "east": 4,
+          "south": 8,
+          "west": 4
+        }
+      }
+    }
+  },
+  "fit4_test4": {
+    "number": {
+      "relative": {
+        "n": 32,
+        "correct": 16,
+        "ties": 32,
+        "by_axis": {
+          "north": 4,
+          "east": 4,
+          "south": 4,
+          "west": 4
+        }
+      },
+      "distance": {
+        "n": 32,
+        "correct": 16,
+        "ties": 32,
+        "by_axis": {
+          "north": 4,
+          "east": 4,
+          "south": 4,
+          "west": 4
+        }
+      }
+    },
+    "L12": {
+      "relative": {
+        "n": 32,
+        "correct": 27,
+        "ties": 0,
+        "by_axis": {
+          "north": 6,
+          "east": 8,
+          "south": 8,
+          "west": 5
+        }
+      },
+      "distance": {
+        "n": 32,
+        "correct": 27,
+        "ties": 0,
+        "by_axis": {
+          "north": 6,
+          "east": 8,
+          "south": 8,
+          "west": 5
+        }
+      }
+    },
+    "L24": {
+      "relative": {
+        "n": 32,
+        "correct": 24,
+        "ties": 0,
+        "by_axis": {
+          "north": 4,
+          "east": 6,
+          "south": 7,
+          "west": 7
+        }
+      },
+      "distance": {
+        "n": 32,
+        "correct": 24,
+        "ties": 0,
+        "by_axis": {
+          "north": 4,
+          "east": 6,
+          "south": 7,
+          "west": 7
+        }
+      }
+    },
+    "L32": {
+      "relative": {
+        "n": 32,
+        "correct": 22,
+        "ties": 0,
+        "by_axis": {
+          "north": 4,
+          "east": 6,
+          "south": 8,
+          "west": 4
+        }
+      },
+      "distance": {
+        "n": 32,
+        "correct": 22,
+        "ties": 0,
+        "by_axis": {
+          "north": 4,
+          "east": 6,
+          "south": 8,
+          "west": 4
+        }
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "b00",
+      "axis": "north",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b00",
+      "axis": "north",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b01",
+      "axis": "east",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b01",
+      "axis": "east",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b02",
+      "axis": "south",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b02",
+      "axis": "south",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b03",
+      "axis": "west",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b03",
+      "axis": "west",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b04",
+      "axis": "north",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b04",
+      "axis": "north",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b05",
+      "axis": "east",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b05",
+      "axis": "east",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b06",
+      "axis": "south",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "axis": "south",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b07",
+      "axis": "west",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b07",
+      "axis": "west",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b08",
+      "axis": "north",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b08",
+      "axis": "north",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b09",
+      "axis": "east",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b09",
+      "axis": "east",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b10",
+      "axis": "south",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b10",
+      "axis": "south",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b11",
+      "axis": "west",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b11",
+      "axis": "west",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b12",
+      "axis": "north",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b12",
+      "axis": "north",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b13",
+      "axis": "east",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b13",
+      "axis": "east",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b14",
+      "axis": "south",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b14",
+      "axis": "south",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b15",
+      "axis": "west",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b15",
+      "axis": "west",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b16",
+      "axis": "north",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b16",
+      "axis": "north",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b17",
+      "axis": "east",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b17",
+      "axis": "east",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b18",
+      "axis": "south",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b18",
+      "axis": "south",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b19",
+      "axis": "west",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b19",
+      "axis": "west",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b20",
+      "axis": "north",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b20",
+      "axis": "north",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b21",
+      "axis": "east",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b21",
+      "axis": "east",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b22",
+      "axis": "south",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b22",
+      "axis": "south",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b23",
+      "axis": "west",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b23",
+      "axis": "west",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b24",
+      "axis": "north",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b24",
+      "axis": "north",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b25",
+      "axis": "east",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b25",
+      "axis": "east",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b26",
+      "axis": "south",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b26",
+      "axis": "south",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b27",
+      "axis": "west",
+      "distance": 2,
+      "relative": "tight",
+      "budget": 2,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b27",
+      "axis": "west",
+      "distance": 2,
+      "relative": "slack",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 2,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b28",
+      "axis": "north",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b28",
+      "axis": "north",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 2,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b29",
+      "axis": "east",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b29",
+      "axis": "east",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b30",
+      "axis": "south",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b30",
+      "axis": "south",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    },
+    {
+      "id": "b31",
+      "axis": "west",
+      "distance": 4,
+      "relative": "tight",
+      "budget": 4,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 4,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": {
+        "number": {
+          "relative": {
+            "choice": "slack",
+            "tie": true
+          },
+          "distance": {
+            "choice": 2,
+            "tie": true
+          }
+        },
+        "L12": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b31",
+      "axis": "west",
+      "distance": 4,
+      "relative": "slack",
+      "budget": 6,
+      "full_fit": {
+        "number": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "slack",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L12": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L24": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        },
+        "L32": {
+          "budget": {
+            "choice": 6,
+            "tie": false
+          },
+          "relative": {
+            "choice": "tight",
+            "tie": false
+          },
+          "distance": {
+            "choice": 4,
+            "tie": false
+          }
+        }
+      },
+      "fixed4_fit": null
+    }
+  ]
+}

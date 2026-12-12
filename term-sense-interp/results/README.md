@@ -4,11 +4,13 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-The three studies from 12 December 2026 examine how demonstrations shift word choice, how stable translations change under new prompts, and whether forecasts transfer to new words.
+The four studies from 12 December 2026 follow changes in word choice under new demonstrations. The latest asks whether a narrow lead over the runner-up predicts a change in the first translation token.
 
 This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
 
 ## Subdirectories
+
+- [runner_up_20261212/](runner_up_20261212/README.md) — First-token changes across 7,680 translations of 96 new nouns in 384 sentences, with a case viewer and offline replay.
 
 - [alert_transfer_20261212/](alert_transfer_20261212/README.md) — Locked probability forecasts and new prompts on 60 different target nouns.
 

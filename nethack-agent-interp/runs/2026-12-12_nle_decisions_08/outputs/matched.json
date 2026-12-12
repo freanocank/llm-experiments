@@ -1,0 +1,3357 @@
+{
+  "files": {
+    "choices.jsonl": "cd1f264b3fe0ab52994a2c925db5223c3fe59b19e9dfc735f20eaf1351cd6e1c",
+    "replica_1p5b.jsonl": "bee5fb72420e90bd6f07f62ec0e4e614315ff093d49cb11ea8e6dacfa27f04eb",
+    "replica_7b.jsonl": "cf4c86d600708e595ae4d511c0355b2aab712496ae2799fde0d53d819bd879ca"
+  },
+  "models": {
+    "4B": {
+      "counts": {
+        "south": 20,
+        "west": 25,
+        "east": 19,
+        "north": 8
+      },
+      "ties": 0,
+      "ok": 43,
+      "comparisons": {
+        "all_xy_edit": {
+          "n": 12,
+          "base": 7,
+          "alt": 6,
+          "changed": 4,
+          "loss": 1,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 3,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "south",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "south",
+              "alt": "west",
+              "loss": true,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "south",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "all_xy_same": {
+          "n": 12,
+          "base": 7,
+          "alt": 6,
+          "changed": 5,
+          "loss": 1,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 4,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "south",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "south",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "south",
+              "alt": "north",
+              "loss": true,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "south",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "all_yx_edit": {
+          "n": 12,
+          "base": 8,
+          "alt": 8,
+          "changed": 0,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "all_yx_same": {
+          "n": 12,
+          "base": 8,
+          "alt": 8,
+          "changed": 0,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "NS_xy_edit": {
+          "n": 6,
+          "base": 1,
+          "alt": 0,
+          "changed": 4,
+          "loss": 1,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 3,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "south",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "south",
+              "alt": "west",
+              "loss": true,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "south",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            }
+          ]
+        },
+        "NS_xy_same": {
+          "n": 6,
+          "base": 1,
+          "alt": 0,
+          "changed": 5,
+          "loss": 1,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 4,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "south",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "south",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "south",
+              "alt": "north",
+              "loss": true,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "south",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            }
+          ]
+        },
+        "NS_yx_edit": {
+          "n": 6,
+          "base": 2,
+          "alt": 2,
+          "changed": 0,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "NS_yx_same": {
+          "n": 6,
+          "base": 2,
+          "alt": 2,
+          "changed": 0,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "south",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "EW_xy_edit": {
+          "n": 6,
+          "base": 6,
+          "alt": 6,
+          "changed": 0,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "EW_xy_same": {
+          "n": 6,
+          "base": 6,
+          "alt": 6,
+          "changed": 0,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "EW_yx_edit": {
+          "n": 6,
+          "base": 6,
+          "alt": 6,
+          "changed": 0,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "EW_yx_same": {
+          "n": 6,
+          "base": 6,
+          "alt": 6,
+          "changed": 0,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "west",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        }
+      }
+    },
+    "1.5B": {
+      "counts": {
+        "north": 63,
+        "west": 6,
+        "south": 2,
+        "east": 1
+      },
+      "ties": 0,
+      "ok": 18,
+      "comparisons": {
+        "all_xy_edit": {
+          "n": 12,
+          "base": 3,
+          "alt": 3,
+          "changed": 4,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 4,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "north",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "all_xy_same": {
+          "n": 12,
+          "base": 3,
+          "alt": 3,
+          "changed": 3,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 3,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "all_yx_edit": {
+          "n": 12,
+          "base": 3,
+          "alt": 3,
+          "changed": 2,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 2,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "all_yx_same": {
+          "n": 12,
+          "base": 3,
+          "alt": 3,
+          "changed": 2,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 2,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "NS_xy_edit": {
+          "n": 6,
+          "base": 3,
+          "alt": 3,
+          "changed": 3,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 3,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            }
+          ]
+        },
+        "NS_xy_same": {
+          "n": 6,
+          "base": 3,
+          "alt": 3,
+          "changed": 3,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 3,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "north",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            }
+          ]
+        },
+        "NS_yx_edit": {
+          "n": 6,
+          "base": 3,
+          "alt": 3,
+          "changed": 0,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "NS_yx_same": {
+          "n": 6,
+          "base": 3,
+          "alt": 3,
+          "changed": 0,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "EW_xy_edit": {
+          "n": 6,
+          "base": 0,
+          "alt": 0,
+          "changed": 1,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 1,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "north",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "EW_xy_same": {
+          "n": 6,
+          "base": 0,
+          "alt": 0,
+          "changed": 0,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "EW_yx_edit": {
+          "n": 6,
+          "base": 0,
+          "alt": 0,
+          "changed": 2,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 2,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "EW_yx_same": {
+          "n": 6,
+          "base": 0,
+          "alt": 0,
+          "changed": 2,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 2,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "north",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        }
+      }
+    },
+    "7B": {
+      "counts": {
+        "east": 43,
+        "south": 11,
+        "north": 12,
+        "west": 6
+      },
+      "ties": 0,
+      "ok": 6,
+      "comparisons": {
+        "all_xy_edit": {
+          "n": 12,
+          "base": 0,
+          "alt": 3,
+          "changed": 6,
+          "loss": 0,
+          "gain": 3,
+          "tie": 0,
+          "wrong_to_wrong": 3,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "all_xy_same": {
+          "n": 12,
+          "base": 0,
+          "alt": 3,
+          "changed": 6,
+          "loss": 0,
+          "gain": 3,
+          "tie": 0,
+          "wrong_to_wrong": 3,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "all_yx_edit": {
+          "n": 12,
+          "base": 0,
+          "alt": 0,
+          "changed": 7,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 7,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "east",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            }
+          ]
+        },
+        "all_yx_same": {
+          "n": 12,
+          "base": 0,
+          "alt": 0,
+          "changed": 7,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 7,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "east",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            }
+          ]
+        },
+        "NS_xy_edit": {
+          "n": 6,
+          "base": 0,
+          "alt": 0,
+          "changed": 3,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 3,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            }
+          ]
+        },
+        "NS_xy_same": {
+          "n": 6,
+          "base": 0,
+          "alt": 0,
+          "changed": 3,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 3,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "west",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            }
+          ]
+        },
+        "NS_yx_edit": {
+          "n": 6,
+          "base": 0,
+          "alt": 0,
+          "changed": 1,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 1,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "east",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "NS_yx_same": {
+          "n": 6,
+          "base": 0,
+          "alt": 0,
+          "changed": 1,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 1,
+          "rows": [
+            {
+              "id": "s00",
+              "goal": "north",
+              "base": "east",
+              "alt": "south",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s02",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s04",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s06",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s08",
+              "goal": "north",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s10",
+              "goal": "south",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "EW_xy_edit": {
+          "n": 6,
+          "base": 0,
+          "alt": 3,
+          "changed": 3,
+          "loss": 0,
+          "gain": 3,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "EW_xy_same": {
+          "n": 6,
+          "base": 0,
+          "alt": 3,
+          "changed": 3,
+          "loss": 0,
+          "gain": 3,
+          "tie": 0,
+          "wrong_to_wrong": 0,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "east",
+              "loss": false,
+              "gain": true,
+              "tie": false,
+              "wrong_to_wrong": false
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "east",
+              "alt": "east",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": false
+            }
+          ]
+        },
+        "EW_yx_edit": {
+          "n": 6,
+          "base": 0,
+          "alt": 0,
+          "changed": 6,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 6,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            }
+          ]
+        },
+        "EW_yx_same": {
+          "n": 6,
+          "base": 0,
+          "alt": 0,
+          "changed": 6,
+          "loss": 0,
+          "gain": 0,
+          "tie": 0,
+          "wrong_to_wrong": 6,
+          "rows": [
+            {
+              "id": "s01",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s03",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s05",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s07",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s09",
+              "goal": "east",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            },
+            {
+              "id": "s11",
+              "goal": "west",
+              "base": "south",
+              "alt": "north",
+              "loss": false,
+              "gain": false,
+              "tie": false,
+              "wrong_to_wrong": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

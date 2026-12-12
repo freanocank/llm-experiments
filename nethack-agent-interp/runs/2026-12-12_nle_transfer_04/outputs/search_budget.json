@@ -1,0 +1,5816 @@
+{
+  "method": "Exploratory finite-population replay defined before running this comparison.\n\nEstimand: expected number of native hidden-door discoveries on the same 24\nscreens (12 backgrounds), ordered uniformly by background and independently\nby screen within each background. The global cap is 24, 48, 96 or 115 actual\ns keys. Visit each screen at most once. If eligible, use its observed consecutive\nsearch prefix up to discovery, 20 keys or remaining cap. A move is one real\ndirection key, reported separately. Stop immediately at the cap. No rollout\nafter the recorded action/sequence. Include unused capacity when candidates\nare exhausted. Compare to always-search on the same history and order.\n\nSensitivity checks: charge moves to the cap as well, uniformly interleave all\n24 screens, or allocate a single search key per surviving game per round\ninstead of exhausting each game's prefix in turn. Keep the same screen order\nin all rounds. Secondary selection control: uniform random trigger subset of\nequal cardinality, sequential search-key-only budget, uniform individual\nscreen order. The input scores and unlimited-budget results were known when\nthis post-hoc estimand was chosen. The mean is exact over the stated order\ndistribution, up to final floating point conversion. There is no inference\nto new games, hidden doors in nature, or agent success.\n",
+  "caps": [
+    24,
+    48,
+    96,
+    115
+  ],
+  "screen_ids": [
+    "s00_0",
+    "s00_1",
+    "s01_0",
+    "s01_1",
+    "s02_0",
+    "s02_1",
+    "s03_0",
+    "s03_1",
+    "s04_0",
+    "s04_1",
+    "s05_0",
+    "s05_1",
+    "s06_0",
+    "s06_1",
+    "s07_0",
+    "s07_1",
+    "s08_0",
+    "s08_1",
+    "s09_0",
+    "s09_1",
+    "s10_0",
+    "s10_1",
+    "s11_0",
+    "s11_1"
+  ],
+  "history_map": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "G": "C",
+    "H": "C",
+    "R": "C",
+    "J": "P",
+    "P": "P",
+    "L": "L"
+  },
+  "series": {
+    "C_always": {
+      "eligible": 24,
+      "full_search_cost": 168,
+      "full_discoveries": 22,
+      "activation_mask": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.4353535353535354,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.244191919191919,
+            "triggered": 4.244191919191919,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.36060606060606,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.542424242424242,
+            "triggered": 7.542424242424242,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.183369408369408,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.018434343434343,
+            "triggered": 14.018434343434343,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.396031746031746,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.61453823953824,
+            "triggered": 16.61453823953824,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.4353535353535354,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.244191919191919,
+            "triggered": 4.244191919191919,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.36060606060606,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.542424242424242,
+            "triggered": 7.542424242424242,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.183369408369408,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.018434343434343,
+            "triggered": 14.018434343434343,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.396031746031746,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.61453823953824,
+            "triggered": 16.61453823953824,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.104400260901809,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.08121042259217,
+            "triggered": 4.08121042259217,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.137380086000358,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.422850388121622,
+            "triggered": 7.422850388121622,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.20667993371251,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.099039951762391,
+            "triggered": 14.099039951762391,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.608693322800201,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.740113345696198,
+            "triggered": 16.740113345696198,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.104400260901809,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.08121042259217,
+            "triggered": 4.08121042259217,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.137380086000358,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.422850388121622,
+            "triggered": 7.422850388121622,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.20667993371251,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.099039951762391,
+            "triggered": 14.099039951762391,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.608693322800201,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.740113345696198,
+            "triggered": 16.740113345696198,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.104400260901809,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.08121042259217,
+          "triggered": 4.08121042259217,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.137380086000358,
+          "search": 48.0,
+          "move": 0.0,
+          "started": 7.422850388121622,
+          "triggered": 7.422850388121622,
+          "unused": 0.0,
+          "all_keys": 48.0
+        },
+        {
+          "cap": 96,
+          "discovered": 12.20667993371251,
+          "search": 96.0,
+          "move": 0.0,
+          "started": 14.099039951762391,
+          "triggered": 14.099039951762391,
+          "unused": 0.0,
+          "all_keys": 96.0
+        },
+        {
+          "cap": 115,
+          "discovered": 14.608693322800201,
+          "search": 115.0,
+          "move": 0.0,
+          "started": 16.740113345696198,
+          "triggered": 16.740113345696198,
+          "unused": 0.0,
+          "all_keys": 115.0
+        }
+      ]
+    },
+    "C_A": {
+      "eligible": 11,
+      "full_search_cost": 73,
+      "full_discoveries": 11,
+      "activation_mask": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.3,
+            "search": 24.0,
+            "move": 4.116666666666666,
+            "started": 8.033333333333333,
+            "triggered": 3.9166666666666665,
+            "unused": 0.0,
+            "all_keys": 28.116666666666667,
+            "delta_vs_always": -0.13535353535353556
+          },
+          {
+            "cap": 48,
+            "discovered": 6.7,
+            "search": 48.0,
+            "move": 7.8,
+            "started": 15.3,
+            "triggered": 7.5,
+            "unused": 0.0,
+            "all_keys": 55.8,
+            "delta_vs_always": 0.3393939393939398
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 23.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -1.1833694083694084
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 42.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.3960317460317455
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 1.6,
+            "search": 24.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 0.0,
+            "all_keys": 37.0,
+            "delta_vs_always": -2.4
+          },
+          {
+            "cap": 48,
+            "discovered": 7.0,
+            "search": 48.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 0.0,
+            "all_keys": 61.0,
+            "delta_vs_always": 0.5555555555555554
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 23.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 42.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.5999999999999996
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 2.818001443001443,
+            "search": 20.07936507936508,
+            "move": 3.9206349206349205,
+            "started": 7.384595959595959,
+            "triggered": 3.463961038961039,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -0.6173520923520925
+          },
+          {
+            "cap": 48,
+            "discovered": 5.817532467532468,
+            "search": 40.845310245310245,
+            "move": 7.1546897546897545,
+            "started": 13.618686868686869,
+            "triggered": 6.463997113997114,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -0.5430735930735926
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 10.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -1.1833694083694084
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 29.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.3960317460317455
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 1.0,
+            "search": 11.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 48,
+            "discovered": 4.0,
+            "search": 35.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -2.4444444444444446
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 10.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 29.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.5999999999999996
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.2913419913419912,
+            "search": 24.0,
+            "move": 4.3858585858585855,
+            "started": 8.434343434343434,
+            "triggered": 4.048484848484849,
+            "unused": 0.0,
+            "all_keys": 28.385858585858585,
+            "delta_vs_always": 0.18694173044018214
+          },
+          {
+            "cap": 48,
+            "discovered": 6.708658008658008,
+            "search": 48.0,
+            "move": 8.180808080808081,
+            "started": 15.732323232323232,
+            "triggered": 7.551515151515152,
+            "unused": 0.0,
+            "all_keys": 56.18080808080808,
+            "delta_vs_always": 0.5712779226576501
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 23.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -1.2066799337125094
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 42.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.6086933228002014
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 1.6,
+            "search": 24.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 0.0,
+            "all_keys": 37.0,
+            "delta_vs_always": -2.4
+          },
+          {
+            "cap": 48,
+            "discovered": 7.0,
+            "search": 48.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 0.0,
+            "all_keys": 61.0,
+            "delta_vs_always": 0.5555555555555554
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 23.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 42.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.5999999999999996
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 2.744109688116284,
+            "search": 20.138021038801764,
+            "move": 3.861978961198237,
+            "started": 7.345374523847401,
+            "triggered": 3.4833955626491635,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -0.36029057278552523
+          },
+          {
+            "cap": 48,
+            "discovered": 5.7609169789544,
+            "search": 40.8050892071689,
+            "move": 7.194910792831105,
+            "started": 13.69033959190777,
+            "triggered": 6.495428799076666,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -0.3764631070459581
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 10.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -1.2066799337125094
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 29.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.6086933228002014
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 1.0,
+            "search": 11.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 48,
+            "discovered": 4.0,
+            "search": 35.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -2.4444444444444446
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 10.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 73.0,
+            "move": 13.0,
+            "started": 24.0,
+            "triggered": 11.0,
+            "unused": 29.0,
+            "all_keys": 86.0,
+            "delta_vs_always": -3.5999999999999996
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.104400260901809,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.08121042259217,
+          "triggered": 4.08121042259217,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.133747742214561,
+          "search": 47.944911832009694,
+          "move": 0.0,
+          "started": 7.407085294418717,
+          "triggered": 7.407085294418717,
+          "unused": 0.05508816799030825,
+          "all_keys": 47.944911832009694
+        },
+        {
+          "cap": 96,
+          "discovered": 9.98769395005766,
+          "search": 76.47857896018819,
+          "move": 0.0,
+          "started": 10.959375692583393,
+          "triggered": 10.959375692583393,
+          "unused": 19.521421039811806,
+          "all_keys": 76.47857896018819
+        },
+        {
+          "cap": 115,
+          "discovered": 10.081984596071283,
+          "search": 76.99498105878507,
+          "move": 0.0,
+          "started": 10.99979757869447,
+          "triggered": 10.99979757869447,
+          "unused": 38.00501894121493,
+          "all_keys": 76.99498105878507
+        }
+      ]
+    },
+    "C_B": {
+      "eligible": 12,
+      "full_search_cost": 84,
+      "full_discoveries": 11,
+      "activation_mask": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.019119769119769,
+            "search": 24.0,
+            "move": 3.504834054834055,
+            "started": 7.50966810966811,
+            "triggered": 4.004834054834054,
+            "unused": 0.0,
+            "all_keys": 27.504834054834056,
+            "delta_vs_always": -0.4162337662337663
+          },
+          {
+            "cap": 48,
+            "discovered": 5.9280663780663785,
+            "search": 48.0,
+            "move": 6.741017316017316,
+            "started": 13.982034632034631,
+            "triggered": 7.241017316017316,
+            "unused": 0.0,
+            "all_keys": 54.74101731601731,
+            "delta_vs_always": -0.4325396825396819
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 12.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -1.1833694083694084
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 31.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.3960317460317455
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 3.2222222222222223,
+            "search": 24.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 36.0,
+            "delta_vs_always": -0.7777777777777777
+          },
+          {
+            "cap": 48,
+            "discovered": 7.0,
+            "search": 48.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 60.0,
+            "delta_vs_always": 0.5555555555555554
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 12.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 31.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.5999999999999996
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 2.6415223665223664,
+            "search": 20.86717171717172,
+            "move": 3.132828282828283,
+            "started": 6.651821789321789,
+            "triggered": 3.5189935064935063,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -0.793831168831169
+          },
+          {
+            "cap": 48,
+            "discovered": 5.23306277056277,
+            "search": 42.0,
+            "move": 6.0,
+            "started": 12.378805916305916,
+            "triggered": 6.378805916305916,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -1.12754329004329
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -1.1833694083694084
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 19.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.3960317460317455
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.0,
+            "search": 12.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 48,
+            "discovered": 4.625,
+            "search": 36.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -1.8194444444444446
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 19.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.5999999999999996
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.019119769119769,
+            "search": 24.0,
+            "move": 3.6967698967698968,
+            "started": 7.701603951603952,
+            "triggered": 4.004834054834054,
+            "unused": 0.0,
+            "all_keys": 27.696769896769897,
+            "delta_vs_always": -0.08528049178204
+          },
+          {
+            "cap": 48,
+            "discovered": 5.9280663780663785,
+            "search": 48.0,
+            "move": 6.684015984015984,
+            "started": 13.9250333000333,
+            "triggered": 7.241017316017316,
+            "unused": 0.0,
+            "all_keys": 54.684015984015986,
+            "delta_vs_always": -0.20931370793397974
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 12.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -1.2066799337125094
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 31.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.6086933228002014
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 3.2222222222222223,
+            "search": 24.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 36.0,
+            "delta_vs_always": -0.7777777777777777
+          },
+          {
+            "cap": 48,
+            "discovered": 7.0,
+            "search": 48.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 60.0,
+            "delta_vs_always": 0.5555555555555554
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 12.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 31.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.5999999999999996
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 2.623314211961742,
+            "search": 20.708893076681473,
+            "move": 3.2911069233185266,
+            "started": 6.786657910858678,
+            "triggered": 3.4955509875401516,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -0.481086048940067
+          },
+          {
+            "cap": 48,
+            "discovered": 5.229841093569388,
+            "search": 42.0,
+            "move": 6.0,
+            "started": 12.383304530119377,
+            "triggered": 6.383304530119378,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -0.90753899243097
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -1.2066799337125094
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 19.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.6086933228002014
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.0,
+            "search": 12.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 48,
+            "discovered": 4.625,
+            "search": 36.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -1.8194444444444446
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 11.0,
+            "search": 84.0,
+            "move": 12.0,
+            "started": 24.0,
+            "triggered": 12.0,
+            "unused": 19.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.5999999999999996
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.104400260901809,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.08121042259217,
+          "triggered": 4.08121042259217,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.1369736409176445,
+          "search": 47.99165284843034,
+          "move": 0.0,
+          "started": 7.420159860629641,
+          "triggered": 7.420159860629641,
+          "unused": 0.008347151569657964,
+          "all_keys": 47.99165284843034
+        },
+        {
+          "cap": 96,
+          "discovered": 10.74242346023878,
+          "search": 82.51910688584535,
+          "move": 0.0,
+          "started": 11.865597449020521,
+          "triggered": 11.865597449020521,
+          "unused": 13.480893114154657,
+          "all_keys": 82.51910688584535
+        },
+        {
+          "cap": 115,
+          "discovered": 10.99102417564189,
+          "search": 83.96217710812542,
+          "move": 0.0,
+          "started": 11.997775259469297,
+          "triggered": 11.997775259469297,
+          "unused": 31.03782289187458,
+          "all_keys": 83.96217710812542
+        }
+      ]
+    },
+    "C_C": {
+      "eligible": 18,
+      "full_search_cost": 115,
+      "full_discoveries": 18,
+      "activation_mask": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.6063492063492064,
+            "search": 24.0,
+            "move": 1.3859126984126984,
+            "started": 5.697420634920635,
+            "triggered": 4.311507936507937,
+            "unused": 0.0,
+            "all_keys": 25.3859126984127,
+            "delta_vs_always": 0.17099567099567103
+          },
+          {
+            "cap": 48,
+            "discovered": 7.183333333333334,
+            "search": 48.0,
+            "move": 2.531547619047619,
+            "started": 10.541071428571428,
+            "triggered": 8.00952380952381,
+            "unused": 0.0,
+            "all_keys": 50.53154761904762,
+            "delta_vs_always": 0.8227272727272732
+          },
+          {
+            "cap": 96,
+            "discovered": 14.321031746031746,
+            "search": 96.0,
+            "move": 4.737103174603175,
+            "started": 19.953769841269843,
+            "triggered": 15.216666666666667,
+            "unused": 0.0,
+            "all_keys": 100.73710317460318,
+            "delta_vs_always": 2.137662337662338
+          },
+          {
+            "cap": 115,
+            "discovered": 18.0,
+            "search": 115.0,
+            "move": 5.536363636363636,
+            "started": 23.536363636363635,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 120.53636363636363,
+            "delta_vs_always": 3.6039682539682545
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 3.0,
+            "search": 24.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 30.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 48,
+            "discovered": 5.0,
+            "search": 48.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 54.0,
+            "delta_vs_always": -1.4444444444444446
+          },
+          {
+            "cap": 96,
+            "discovered": 12.0,
+            "search": 96.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 102.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 115,
+            "discovered": 18.0,
+            "search": 115.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 121.0,
+            "delta_vs_always": 3.4000000000000004
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.4184704184704184,
+            "search": 22.656944444444445,
+            "move": 1.3430555555555554,
+            "started": 5.4327922077922075,
+            "triggered": 4.0897366522366525,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -0.016883116883116944
+          },
+          {
+            "cap": 48,
+            "discovered": 6.8345598845598845,
+            "search": 45.54806998556999,
+            "move": 2.4519300144300145,
+            "started": 10.080032467532467,
+            "triggered": 7.6281024531024535,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.4739538239538241
+          },
+          {
+            "cap": 96,
+            "discovered": 13.65799062049062,
+            "search": 91.4195165945166,
+            "move": 4.580483405483405,
+            "started": 19.069318181818183,
+            "triggered": 14.488834776334777,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 1.474621212121212
+          },
+          {
+            "cap": 115,
+            "discovered": 16.322727272727274,
+            "search": 109.61439393939393,
+            "move": 5.385606060606061,
+            "started": 22.576515151515153,
+            "triggered": 17.19090909090909,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 1.9266955266955286
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 3.0,
+            "search": 18.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 48,
+            "discovered": 4.196428571428571,
+            "search": 42.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -2.2480158730158735
+          },
+          {
+            "cap": 96,
+            "discovered": 11.5,
+            "search": 90.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -2.5
+          },
+          {
+            "cap": 115,
+            "discovered": 13.333333333333334,
+            "search": 109.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": -1.2666666666666657
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.46073991368109,
+            "search": 24.0,
+            "move": 1.3525210857254202,
+            "started": 5.635504523855917,
+            "triggered": 4.282983438130497,
+            "unused": 0.0,
+            "all_keys": 25.35252108572542,
+            "delta_vs_always": 0.35633965277928104
+          },
+          {
+            "cap": 48,
+            "discovered": 7.121031011472188,
+            "search": 48.0,
+            "move": 2.5165662253123555,
+            "started": 10.485692605468147,
+            "triggered": 7.969126380155792,
+            "unused": 0.0,
+            "all_keys": 50.51656622531235,
+            "delta_vs_always": 0.9836509254718298
+          },
+          {
+            "cap": 96,
+            "discovered": 14.427051461610285,
+            "search": 96.0,
+            "move": 4.837314723460234,
+            "started": 20.155478014417643,
+            "triggered": 15.31816329095741,
+            "unused": 0.0,
+            "all_keys": 100.83731472346024,
+            "delta_vs_always": 2.2203715278977754
+          },
+          {
+            "cap": 115,
+            "discovered": 18.0,
+            "search": 115.0,
+            "move": 5.684210526315789,
+            "started": 23.68421052631579,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 120.6842105263158,
+            "delta_vs_always": 3.3913066771997986
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 3.0,
+            "search": 24.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 30.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 48,
+            "discovered": 5.0,
+            "search": 48.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 54.0,
+            "delta_vs_always": -1.4444444444444446
+          },
+          {
+            "cap": 96,
+            "discovered": 12.0,
+            "search": 96.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 102.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 115,
+            "discovered": 18.0,
+            "search": 115.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 121.0,
+            "delta_vs_always": 3.4000000000000004
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.2693672936521905,
+            "search": 22.703278950600257,
+            "move": 1.296721049399741,
+            "started": 5.358160521893864,
+            "triggered": 4.061439472494123,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.16496703275038138
+          },
+          {
+            "cap": 48,
+            "discovered": 6.771694241244315,
+            "search": 45.58171980462666,
+            "move": 2.418280195373344,
+            "started": 9.997295394850584,
+            "triggered": 7.57901519947724,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.6343141552439571
+          },
+          {
+            "cap": 96,
+            "discovered": 13.781268404611048,
+            "search": 91.34735674766299,
+            "move": 4.65264325233702,
+            "started": 19.232489033042608,
+            "triggered": 14.579845780705586,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 1.5745884708985383
+          },
+          {
+            "cap": 115,
+            "discovered": 16.44030407045281,
+            "search": 109.50140420220512,
+            "move": 5.4985957977948825,
+            "started": 22.752834408154776,
+            "triggered": 17.25423861035989,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 1.8316107476526096
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 3.0,
+            "search": 18.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 48,
+            "discovered": 4.2,
+            "search": 42.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -2.2444444444444445
+          },
+          {
+            "cap": 96,
+            "discovered": 11.571428571428571,
+            "search": 90.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -2.428571428571429
+          },
+          {
+            "cap": 115,
+            "discovered": 13.333333333333334,
+            "search": 109.0,
+            "move": 6.0,
+            "started": 24.0,
+            "triggered": 18.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": -1.2666666666666657
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.104400260901809,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.08121042259217,
+          "triggered": 4.08121042259217,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.137380086000358,
+          "search": 48.0,
+          "move": 0.0,
+          "started": 7.422850388121622,
+          "triggered": 7.422850388121622,
+          "unused": 0.0,
+          "all_keys": 48.0
+        },
+        {
+          "cap": 96,
+          "discovered": 12.205927063394421,
+          "search": 95.97127700674612,
+          "move": 0.0,
+          "started": 14.091719278537827,
+          "triggered": 14.091719278537827,
+          "unused": 0.028722993253885703,
+          "all_keys": 95.97127700674612
+        },
+        {
+          "cap": 115,
+          "discovered": 14.528861827064816,
+          "search": 113.72312698742904,
+          "move": 0.0,
+          "started": 16.498152217579463,
+          "triggered": 16.498152217579463,
+          "unused": 1.276873012570953,
+          "all_keys": 113.72312698742904
+        }
+      ]
+    },
+    "C_D": {
+      "eligible": 17,
+      "full_search_cost": 120,
+      "full_discoveries": 16,
+      "activation_mask": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.0757575757575757,
+            "search": 24.0,
+            "move": 1.5049242424242424,
+            "started": 5.443957431457432,
+            "triggered": 3.939033189033189,
+            "unused": 0.0,
+            "all_keys": 25.50492424242424,
+            "delta_vs_always": -0.3595959595959597
+          },
+          {
+            "cap": 48,
+            "discovered": 6.1254689754689755,
+            "search": 48.0,
+            "move": 2.832738095238095,
+            "started": 10.139989177489177,
+            "triggered": 7.307251082251082,
+            "unused": 0.0,
+            "all_keys": 50.83273809523809,
+            "delta_vs_always": -0.23513708513708487
+          },
+          {
+            "cap": 96,
+            "discovered": 12.3241341991342,
+            "search": 96.0,
+            "move": 5.4162878787878785,
+            "started": 19.22941919191919,
+            "triggered": 13.813131313131313,
+            "unused": 0.0,
+            "all_keys": 101.41628787878788,
+            "delta_vs_always": 0.14076479076479131
+          },
+          {
+            "cap": 115,
+            "discovered": 14.62929292929293,
+            "search": 115.0,
+            "move": 6.413383838383838,
+            "started": 22.740656565656565,
+            "triggered": 16.327272727272728,
+            "unused": 0.0,
+            "all_keys": 121.41338383838384,
+            "delta_vs_always": 0.2332611832611846
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.4682539682539684,
+            "search": 24.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 31.0,
+            "delta_vs_always": -1.5317460317460316
+          },
+          {
+            "cap": 48,
+            "discovered": 5.321428571428571,
+            "search": 48.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 55.0,
+            "delta_vs_always": -1.1230158730158735
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 96.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 103.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 115.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 122.0,
+            "delta_vs_always": 1.4000000000000004
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 2.9252886002886003,
+            "search": 22.553445165945167,
+            "move": 1.446554834054834,
+            "started": 5.174260461760462,
+            "triggered": 3.7277056277056277,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -0.5100649350649351
+          },
+          {
+            "cap": 48,
+            "discovered": 5.8072150072150075,
+            "search": 45.291360028860026,
+            "move": 2.7086399711399713,
+            "started": 9.623791486291486,
+            "triggered": 6.915151515151515,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -0.5533910533910529
+          },
+          {
+            "cap": 96,
+            "discovered": 11.60393217893218,
+            "search": 90.82310606060607,
+            "move": 5.176893939393939,
+            "started": 18.313708513708512,
+            "triggered": 13.136814574314574,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -0.5794372294372288
+          },
+          {
+            "cap": 115,
+            "discovered": 13.890151515151516,
+            "search": 108.91767676767677,
+            "move": 6.082323232323232,
+            "started": 21.448737373737373,
+            "triggered": 15.366414141414142,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": -0.5058802308802299
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.0,
+            "search": 17.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 48,
+            "discovered": 4.292063492063492,
+            "search": 41.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -2.1523809523809527
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 89.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 12.666666666666666,
+            "search": 108.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": -1.9333333333333336
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.0581129654659067,
+            "search": 24.0,
+            "move": 1.547155948626537,
+            "started": 5.525556959380489,
+            "triggered": 3.978401010753952,
+            "unused": 0.0,
+            "all_keys": 25.547155948626536,
+            "delta_vs_always": -0.046287295435902376
+          },
+          {
+            "cap": 48,
+            "discovered": 6.120323059293647,
+            "search": 48.0,
+            "move": 2.832168403491933,
+            "started": 10.114887155328331,
+            "triggered": 7.2827187518363985,
+            "unused": 0.0,
+            "all_keys": 50.832168403491934,
+            "delta_vs_always": -0.017057026706710943
+          },
+          {
+            "cap": 96,
+            "discovered": 12.277495298818828,
+            "search": 96.0,
+            "move": 5.38758569861511,
+            "started": 19.241377495053964,
+            "triggered": 13.853791796438855,
+            "unused": 0.0,
+            "all_keys": 101.38758569861511,
+            "delta_vs_always": 0.07081536510631814
+          },
+          {
+            "cap": 115,
+            "discovered": 14.623389355742297,
+            "search": 115.0,
+            "move": 6.343464052287581,
+            "started": 22.655228758169933,
+            "triggered": 16.311764705882354,
+            "unused": 0.0,
+            "all_keys": 121.34346405228759,
+            "delta_vs_always": 0.014696032942095982
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.466666666666667,
+            "search": 24.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 31.0,
+            "delta_vs_always": -1.5333333333333332
+          },
+          {
+            "cap": 48,
+            "discovered": 5.333333333333333,
+            "search": 48.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 55.0,
+            "delta_vs_always": -1.1111111111111116
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 96.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 103.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 115.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 122.0,
+            "delta_vs_always": 1.4000000000000004
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 2.864716035448974,
+            "search": 22.52372559557073,
+            "move": 1.4762744044292706,
+            "started": 5.231972602934374,
+            "triggered": 3.7556981985051037,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -0.23968422545283508
+          },
+          {
+            "cap": 48,
+            "discovered": 5.7867286289785955,
+            "search": 45.292830121785904,
+            "move": 2.707169878214097,
+            "started": 9.597021155920402,
+            "triggered": 6.889851277706305,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -0.3506514570217627
+          },
+          {
+            "cap": 96,
+            "discovered": 11.62726413126366,
+            "search": 90.83740046148344,
+            "move": 5.162599538516553,
+            "started": 18.314621455816436,
+            "triggered": 13.152021917299882,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -0.5794158024488496
+          },
+          {
+            "cap": 115,
+            "discovered": 14.01764582054998,
+            "search": 108.83005849312889,
+            "move": 6.169941506871107,
+            "started": 21.77599951984122,
+            "triggered": 15.606058012970115,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": -0.5910475022502215
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.0,
+            "search": 17.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 48,
+            "discovered": 4.285714285714286,
+            "search": 41.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -2.158730158730159
+          },
+          {
+            "cap": 96,
+            "discovered": 11.0,
+            "search": 89.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -3.0
+          },
+          {
+            "cap": 115,
+            "discovered": 12.8,
+            "search": 108.0,
+            "move": 7.0,
+            "started": 24.0,
+            "triggered": 17.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": -1.799999999999999
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.104400260901809,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.08121042259217,
+          "triggered": 4.08121042259217,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.137380086000358,
+          "search": 48.0,
+          "move": 0.0,
+          "started": 7.422850388121622,
+          "triggered": 7.422850388121622,
+          "unused": 0.0,
+          "all_keys": 48.0
+        },
+        {
+          "cap": 96,
+          "discovered": 12.19703130621491,
+          "search": 95.80790744978388,
+          "move": 0.0,
+          "started": 14.056053698249821,
+          "triggered": 14.056053698249821,
+          "unused": 0.19209255021612,
+          "all_keys": 95.80790744978388
+        },
+        {
+          "cap": 115,
+          "discovered": 14.34293092603094,
+          "search": 111.63554307375817,
+          "move": 0.0,
+          "started": 16.14196448210111,
+          "triggered": 16.14196448210111,
+          "unused": 3.3644569262418234,
+          "all_keys": 111.63554307375817
+        }
+      ]
+    },
+    "C_G": {
+      "eligible": 24,
+      "full_search_cost": 168,
+      "full_discoveries": 22,
+      "activation_mask": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.4353535353535354,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.244191919191919,
+            "triggered": 4.244191919191919,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.36060606060606,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.542424242424242,
+            "triggered": 7.542424242424242,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.183369408369408,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.018434343434343,
+            "triggered": 14.018434343434343,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.396031746031746,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.61453823953824,
+            "triggered": 16.61453823953824,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.4353535353535354,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.244191919191919,
+            "triggered": 4.244191919191919,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.36060606060606,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.542424242424242,
+            "triggered": 7.542424242424242,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.183369408369408,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.018434343434343,
+            "triggered": 14.018434343434343,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.396031746031746,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.61453823953824,
+            "triggered": 16.61453823953824,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.104400260901809,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.08121042259217,
+            "triggered": 4.08121042259217,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.137380086000358,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.422850388121622,
+            "triggered": 7.422850388121622,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.20667993371251,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.099039951762391,
+            "triggered": 14.099039951762391,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.608693322800201,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.740113345696198,
+            "triggered": 16.740113345696198,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.104400260901809,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.08121042259217,
+            "triggered": 4.08121042259217,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.137380086000358,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.422850388121622,
+            "triggered": 7.422850388121622,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.20667993371251,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.099039951762391,
+            "triggered": 14.099039951762391,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.608693322800201,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.740113345696198,
+            "triggered": 16.740113345696198,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.104400260901809,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.08121042259217,
+          "triggered": 4.08121042259217,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.137380086000358,
+          "search": 48.0,
+          "move": 0.0,
+          "started": 7.422850388121622,
+          "triggered": 7.422850388121622,
+          "unused": 0.0,
+          "all_keys": 48.0
+        },
+        {
+          "cap": 96,
+          "discovered": 12.20667993371251,
+          "search": 96.0,
+          "move": 0.0,
+          "started": 14.099039951762391,
+          "triggered": 14.099039951762391,
+          "unused": 0.0,
+          "all_keys": 96.0
+        },
+        {
+          "cap": 115,
+          "discovered": 14.608693322800201,
+          "search": 115.0,
+          "move": 0.0,
+          "started": 16.740113345696198,
+          "triggered": 16.740113345696198,
+          "unused": 0.0,
+          "all_keys": 115.0
+        }
+      ]
+    },
+    "C_H": {
+      "eligible": 14,
+      "full_search_cost": 87,
+      "full_discoveries": 14,
+      "activation_mask": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.698809523809524,
+            "search": 24.0,
+            "move": 3.0476190476190474,
+            "started": 7.476190476190476,
+            "triggered": 4.428571428571429,
+            "unused": 0.0,
+            "all_keys": 27.047619047619047,
+            "delta_vs_always": 0.2634559884559886
+          },
+          {
+            "cap": 48,
+            "discovered": 7.2630952380952385,
+            "search": 48.0,
+            "move": 5.4226190476190474,
+            "started": 13.552380952380952,
+            "triggered": 8.129761904761905,
+            "unused": 0.0,
+            "all_keys": 53.42261904761905,
+            "delta_vs_always": 0.9024891774891781
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 9.0,
+            "all_keys": 97.0,
+            "delta_vs_always": 1.8166305916305916
+          },
+          {
+            "cap": 115,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 28.0,
+            "all_keys": 97.0,
+            "delta_vs_always": -0.3960317460317455
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 3.0,
+            "search": 24.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 0.0,
+            "all_keys": 34.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.3,
+            "search": 48.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 0.0,
+            "all_keys": 58.0,
+            "delta_vs_always": -0.14444444444444482
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 9.0,
+            "all_keys": 97.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 28.0,
+            "all_keys": 97.0,
+            "delta_vs_always": -0.5999999999999996
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.2323232323232323,
+            "search": 21.287121212121214,
+            "move": 2.712878787878788,
+            "started": 6.615241702741702,
+            "triggered": 3.902362914862915,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -0.20303030303030312
+          },
+          {
+            "cap": 48,
+            "discovered": 6.556259018759019,
+            "search": 43.05625901875902,
+            "move": 4.943740981240981,
+            "started": 12.248340548340549,
+            "triggered": 7.304599567099567,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.1956529581529587
+          },
+          {
+            "cap": 96,
+            "discovered": 13.416666666666666,
+            "search": 86.41666666666667,
+            "move": 9.583333333333334,
+            "started": 23.458333333333332,
+            "triggered": 13.875,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 1.2332972582972577
+          },
+          {
+            "cap": 115,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 18.0,
+            "all_keys": 97.0,
+            "delta_vs_always": -0.3960317460317455
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 3.0,
+            "search": 14.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 48,
+            "discovered": 5.0,
+            "search": 38.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -1.4444444444444446
+          },
+          {
+            "cap": 96,
+            "discovered": 13.0,
+            "search": 86.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 18.0,
+            "all_keys": 97.0,
+            "delta_vs_always": -0.5999999999999996
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.5595654345654344,
+            "search": 24.0,
+            "move": 2.9266011766011766,
+            "started": 7.316502941502941,
+            "triggered": 4.389901764901765,
+            "unused": 0.0,
+            "all_keys": 26.926601176601178,
+            "delta_vs_always": 0.4551651736636253
+          },
+          {
+            "cap": 48,
+            "discovered": 7.277639027639028,
+            "search": 48.0,
+            "move": 5.418137418137418,
+            "started": 13.545343545343545,
+            "triggered": 8.127206127206128,
+            "unused": 0.0,
+            "all_keys": 53.41813741813742,
+            "delta_vs_always": 1.1402589416386695
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 9.0,
+            "all_keys": 97.0,
+            "delta_vs_always": 1.7933200662874906
+          },
+          {
+            "cap": 115,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 28.0,
+            "all_keys": 97.0,
+            "delta_vs_always": -0.6086933228002014
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 3.0,
+            "search": 24.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 0.0,
+            "all_keys": 34.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.333333333333333,
+            "search": 48.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 0.0,
+            "all_keys": 58.0,
+            "delta_vs_always": -0.1111111111111116
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 9.0,
+            "all_keys": 97.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 28.0,
+            "all_keys": 97.0,
+            "delta_vs_always": -0.5999999999999996
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.1599776623669475,
+            "search": 21.347681455485333,
+            "move": 2.6523185445146678,
+            "started": 6.565913458858337,
+            "triggered": 3.913594914343669,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.055577401465138454
+          },
+          {
+            "cap": 48,
+            "discovered": 6.54807929690148,
+            "search": 43.04807929690148,
+            "move": 4.95192070309852,
+            "started": 12.262222973927106,
+            "triggered": 7.310302270828586,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.4106992109011216
+          },
+          {
+            "cap": 96,
+            "discovered": 13.416666666666666,
+            "search": 86.41666666666667,
+            "move": 9.583333333333334,
+            "started": 23.458333333333332,
+            "triggered": 13.875,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 1.2099867329541567
+          },
+          {
+            "cap": 115,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 18.0,
+            "all_keys": 97.0,
+            "delta_vs_always": -0.6086933228002014
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 3.0,
+            "search": 14.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 48,
+            "discovered": 5.0,
+            "search": 38.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -1.4444444444444446
+          },
+          {
+            "cap": 96,
+            "discovered": 13.0,
+            "search": 86.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.0,
+            "search": 87.0,
+            "move": 10.0,
+            "started": 24.0,
+            "triggered": 14.0,
+            "unused": 18.0,
+            "all_keys": 97.0,
+            "delta_vs_always": -0.5999999999999996
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.104400260901809,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.08121042259217,
+          "triggered": 4.08121042259217,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.137380086000358,
+          "search": 47.99997858515155,
+          "move": 0.0,
+          "started": 7.422841720206776,
+          "triggered": 7.422841720206776,
+          "unused": 2.1414848444058298e-05,
+          "all_keys": 47.99997858515155
+        },
+        {
+          "cap": 96,
+          "discovered": 11.781558636320382,
+          "search": 91.43765117863246,
+          "move": 0.0,
+          "started": 13.279183672103311,
+          "triggered": 13.279183672103311,
+          "unused": 4.562348821367531,
+          "all_keys": 91.43765117863246
+        },
+        {
+          "cap": 115,
+          "discovered": 12.705815458527802,
+          "search": 97.36644374829191,
+          "move": 0.0,
+          "started": 13.943588543416919,
+          "triggered": 13.943588543416919,
+          "unused": 17.63355625170809,
+          "all_keys": 97.36644374829191
+        }
+      ]
+    },
+    "C_R": {
+      "eligible": 24,
+      "full_search_cost": 168,
+      "full_discoveries": 22,
+      "activation_mask": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.4353535353535354,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.244191919191919,
+            "triggered": 4.244191919191919,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.36060606060606,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.542424242424242,
+            "triggered": 7.542424242424242,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.183369408369408,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.018434343434343,
+            "triggered": 14.018434343434343,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.396031746031746,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.61453823953824,
+            "triggered": 16.61453823953824,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.4353535353535354,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.244191919191919,
+            "triggered": 4.244191919191919,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.36060606060606,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.542424242424242,
+            "triggered": 7.542424242424242,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.183369408369408,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.018434343434343,
+            "triggered": 14.018434343434343,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.396031746031746,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.61453823953824,
+            "triggered": 16.61453823953824,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.104400260901809,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.08121042259217,
+            "triggered": 4.08121042259217,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.137380086000358,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.422850388121622,
+            "triggered": 7.422850388121622,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.20667993371251,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.099039951762391,
+            "triggered": 14.099039951762391,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.608693322800201,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.740113345696198,
+            "triggered": 16.740113345696198,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.104400260901809,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.08121042259217,
+            "triggered": 4.08121042259217,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.137380086000358,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.422850388121622,
+            "triggered": 7.422850388121622,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.20667993371251,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.099039951762391,
+            "triggered": 14.099039951762391,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.608693322800201,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.740113345696198,
+            "triggered": 16.740113345696198,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.104400260901809,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.08121042259217,
+          "triggered": 4.08121042259217,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.137380086000358,
+          "search": 48.0,
+          "move": 0.0,
+          "started": 7.422850388121622,
+          "triggered": 7.422850388121622,
+          "unused": 0.0,
+          "all_keys": 48.0
+        },
+        {
+          "cap": 96,
+          "discovered": 12.20667993371251,
+          "search": 96.0,
+          "move": 0.0,
+          "started": 14.099039951762391,
+          "triggered": 14.099039951762391,
+          "unused": 0.0,
+          "all_keys": 96.0
+        },
+        {
+          "cap": 115,
+          "discovered": 14.608693322800201,
+          "search": 115.0,
+          "move": 0.0,
+          "started": 16.740113345696198,
+          "triggered": 16.740113345696198,
+          "unused": 0.0,
+          "all_keys": 115.0
+        }
+      ]
+    },
+    "P_always": {
+      "eligible": 24,
+      "full_search_cost": 168,
+      "full_discoveries": 22,
+      "activation_mask": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.4353535353535354,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.244191919191919,
+            "triggered": 4.244191919191919,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.36060606060606,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.542424242424242,
+            "triggered": 7.542424242424242,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.183369408369408,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.018434343434343,
+            "triggered": 14.018434343434343,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.396031746031746,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.61453823953824,
+            "triggered": 16.61453823953824,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.4353535353535354,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.244191919191919,
+            "triggered": 4.244191919191919,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.36060606060606,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.542424242424242,
+            "triggered": 7.542424242424242,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.183369408369408,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.018434343434343,
+            "triggered": 14.018434343434343,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.396031746031746,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.61453823953824,
+            "triggered": 16.61453823953824,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.104400260901809,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.08121042259217,
+            "triggered": 4.08121042259217,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.137380086000358,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.422850388121622,
+            "triggered": 7.422850388121622,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.20667993371251,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.099039951762391,
+            "triggered": 14.099039951762391,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.608693322800201,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.740113345696198,
+            "triggered": 16.740113345696198,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.104400260901809,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.08121042259217,
+            "triggered": 4.08121042259217,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.137380086000358,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.422850388121622,
+            "triggered": 7.422850388121622,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.20667993371251,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.099039951762391,
+            "triggered": 14.099039951762391,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.608693322800201,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.740113345696198,
+            "triggered": 16.740113345696198,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.104400260901809,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.08121042259217,
+          "triggered": 4.08121042259217,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.137380086000358,
+          "search": 48.0,
+          "move": 0.0,
+          "started": 7.422850388121622,
+          "triggered": 7.422850388121622,
+          "unused": 0.0,
+          "all_keys": 48.0
+        },
+        {
+          "cap": 96,
+          "discovered": 12.20667993371251,
+          "search": 96.0,
+          "move": 0.0,
+          "started": 14.099039951762391,
+          "triggered": 14.099039951762391,
+          "unused": 0.0,
+          "all_keys": 96.0
+        },
+        {
+          "cap": 115,
+          "discovered": 14.608693322800201,
+          "search": 115.0,
+          "move": 0.0,
+          "started": 16.740113345696198,
+          "triggered": 16.740113345696198,
+          "unused": 0.0,
+          "all_keys": 115.0
+        }
+      ]
+    },
+    "P_J": {
+      "eligible": 24,
+      "full_search_cost": 168,
+      "full_discoveries": 22,
+      "activation_mask": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.4353535353535354,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.244191919191919,
+            "triggered": 4.244191919191919,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.36060606060606,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.542424242424242,
+            "triggered": 7.542424242424242,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.183369408369408,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.018434343434343,
+            "triggered": 14.018434343434343,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.396031746031746,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.61453823953824,
+            "triggered": 16.61453823953824,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.4353535353535354,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.244191919191919,
+            "triggered": 4.244191919191919,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.36060606060606,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.542424242424242,
+            "triggered": 7.542424242424242,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.183369408369408,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.018434343434343,
+            "triggered": 14.018434343434343,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.396031746031746,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.61453823953824,
+            "triggered": 16.61453823953824,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.104400260901809,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.08121042259217,
+            "triggered": 4.08121042259217,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.137380086000358,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.422850388121622,
+            "triggered": 7.422850388121622,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.20667993371251,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.099039951762391,
+            "triggered": 14.099039951762391,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.608693322800201,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.740113345696198,
+            "triggered": 16.740113345696198,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.104400260901809,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.08121042259217,
+            "triggered": 4.08121042259217,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.137380086000358,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 7.422850388121622,
+            "triggered": 7.422850388121622,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 12.20667993371251,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 14.099039951762391,
+            "triggered": 14.099039951762391,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.608693322800201,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 16.740113345696198,
+            "triggered": 16.740113345696198,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.444444444444445,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.0,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 14.6,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.104400260901809,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.08121042259217,
+          "triggered": 4.08121042259217,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.137380086000358,
+          "search": 48.0,
+          "move": 0.0,
+          "started": 7.422850388121622,
+          "triggered": 7.422850388121622,
+          "unused": 0.0,
+          "all_keys": 48.0
+        },
+        {
+          "cap": 96,
+          "discovered": 12.20667993371251,
+          "search": 96.0,
+          "move": 0.0,
+          "started": 14.099039951762391,
+          "triggered": 14.099039951762391,
+          "unused": 0.0,
+          "all_keys": 96.0
+        },
+        {
+          "cap": 115,
+          "discovered": 14.608693322800201,
+          "search": 115.0,
+          "move": 0.0,
+          "started": 16.740113345696198,
+          "triggered": 16.740113345696198,
+          "unused": 0.0,
+          "all_keys": 115.0
+        }
+      ]
+    },
+    "P_P": {
+      "eligible": 13,
+      "full_search_cost": 72,
+      "full_discoveries": 13,
+      "activation_mask": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 4.127380952380952,
+            "search": 24.0,
+            "move": 3.8853174603174603,
+            "started": 8.746031746031745,
+            "triggered": 4.860714285714286,
+            "unused": 0.0,
+            "all_keys": 27.88531746031746,
+            "delta_vs_always": 0.692027417027417
+          },
+          {
+            "cap": 48,
+            "discovered": 8.139285714285714,
+            "search": 48.0,
+            "move": 6.898214285714285,
+            "started": 15.770833333333334,
+            "triggered": 8.872619047619047,
+            "unused": 0.0,
+            "all_keys": 54.89821428571429,
+            "delta_vs_always": 1.7786796536796539
+          },
+          {
+            "cap": 96,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 24.0,
+            "all_keys": 83.0,
+            "delta_vs_always": 0.8166305916305916
+          },
+          {
+            "cap": 115,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 43.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.3960317460317455
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.0,
+            "search": 24.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 0.0,
+            "all_keys": 35.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 48,
+            "discovered": 8.333333333333334,
+            "search": 48.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 0.0,
+            "all_keys": 59.0,
+            "delta_vs_always": 1.8888888888888893
+          },
+          {
+            "cap": 96,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 24.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 115,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 43.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.5999999999999996
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.541720779220779,
+            "search": 20.5629329004329,
+            "move": 3.4370670995670998,
+            "started": 7.640854978354978,
+            "triggered": 4.203787878787879,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.10636724386724383
+          },
+          {
+            "cap": 48,
+            "discovered": 7.106114718614719,
+            "search": 41.74390331890332,
+            "move": 6.256096681096681,
+            "started": 14.109415584415585,
+            "triggered": 7.853318903318903,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.7455086580086583
+          },
+          {
+            "cap": 96,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 13.0,
+            "all_keys": 83.0,
+            "delta_vs_always": 0.8166305916305916
+          },
+          {
+            "cap": 115,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 32.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.3960317460317455
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.0,
+            "search": 13.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 48,
+            "discovered": 4.45,
+            "search": 37.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -1.9944444444444445
+          },
+          {
+            "cap": 96,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 13.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 115,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 32.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.5999999999999996
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.9916083916083918,
+            "search": 24.0,
+            "move": 3.7865079365079364,
+            "started": 8.605699855699855,
+            "triggered": 4.819191919191919,
+            "unused": 0.0,
+            "all_keys": 27.786507936507938,
+            "delta_vs_always": 0.8872081307065827
+          },
+          {
+            "cap": 48,
+            "discovered": 8.180808080808081,
+            "search": 48.0,
+            "move": 7.078021978021978,
+            "started": 16.086413586413585,
+            "triggered": 9.008391608391609,
+            "unused": 0.0,
+            "all_keys": 55.07802197802198,
+            "delta_vs_always": 2.0434279948077227
+          },
+          {
+            "cap": 96,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 24.0,
+            "all_keys": 83.0,
+            "delta_vs_always": 0.7933200662874906
+          },
+          {
+            "cap": 115,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 43.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.6086933228002014
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.0,
+            "search": 24.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 0.0,
+            "all_keys": 35.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 48,
+            "discovered": 8.285714285714286,
+            "search": 48.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 0.0,
+            "all_keys": 59.0,
+            "delta_vs_always": 1.8412698412698418
+          },
+          {
+            "cap": 96,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 24.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 115,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 43.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.5999999999999996
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.45945237122549,
+            "search": 20.646975546364764,
+            "move": 3.3530244536352356,
+            "started": 7.532326187183839,
+            "triggered": 4.179301733548604,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.355052110323681
+          },
+          {
+            "cap": 48,
+            "discovered": 7.133675851189985,
+            "search": 41.702885521397434,
+            "move": 6.297114478602566,
+            "started": 14.154727597300623,
+            "triggered": 7.8576131186980565,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.9962957651896271
+          },
+          {
+            "cap": 96,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 13.0,
+            "all_keys": 83.0,
+            "delta_vs_always": 0.7933200662874906
+          },
+          {
+            "cap": 115,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 32.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.6086933228002014
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.0,
+            "search": 13.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 48,
+            "discovered": 4.444444444444445,
+            "search": 37.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 96,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 13.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.0
+          },
+          {
+            "cap": 115,
+            "discovered": 13.0,
+            "search": 72.0,
+            "move": 11.0,
+            "started": 24.0,
+            "triggered": 13.0,
+            "unused": 32.0,
+            "all_keys": 83.0,
+            "delta_vs_always": -1.5999999999999996
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.104400260901809,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.08121042259217,
+          "triggered": 4.08121042259217,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.137362240293321,
+          "search": 47.99929331000135,
+          "move": 0.0,
+          "started": 7.422586125978238,
+          "triggered": 7.422586125978238,
+          "unused": 0.0007066899986539238,
+          "all_keys": 47.99929331000135
+        },
+        {
+          "cap": 96,
+          "discovered": 11.351995787673538,
+          "search": 87.60855703837599,
+          "move": 0.0,
+          "started": 12.656879830658266,
+          "triggered": 12.656879830658266,
+          "unused": 8.391442961624008,
+          "all_keys": 87.60855703837599
+        },
+        {
+          "cap": 115,
+          "discovered": 11.8773288735464,
+          "search": 90.81828612451845,
+          "move": 0.0,
+          "started": 12.986279990705215,
+          "triggered": 12.986279990705215,
+          "unused": 24.18171387548154,
+          "all_keys": 90.81828612451845
+        }
+      ]
+    },
+    "L_always": {
+      "eligible": 24,
+      "full_search_cost": 152,
+      "full_discoveries": 22,
+      "activation_mask": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.89498556998557,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.7630952380952385,
+            "triggered": 4.7630952380952385,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 7.074783549783549,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 8.281132756132756,
+            "triggered": 8.281132756132756,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 13.349242424242425,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 15.306349206349207,
+            "triggered": 15.306349206349207,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 15.822619047619048,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 18.203535353535354,
+            "triggered": 18.203535353535354,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 8.5,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.4,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.89498556998557,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.7630952380952385,
+            "triggered": 4.7630952380952385,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 7.074783549783549,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 8.281132756132756,
+            "triggered": 8.281132756132756,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 13.349242424242425,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 15.306349206349207,
+            "triggered": 15.306349206349207,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 15.822619047619048,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 18.203535353535354,
+            "triggered": 18.203535353535354,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 8.5,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.4,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.502092764850202,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.484009639498265,
+            "triggered": 4.484009639498265,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.8264921282184705,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 8.14686005914637,
+            "triggered": 8.14686005914637,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 13.484535763439384,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 15.47892595880212,
+            "triggered": 15.47892595880212,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 16.11544951548653,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 18.379068098411214,
+            "triggered": 18.379068098411214,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 8.5,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.4,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.502092764850202,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 4.484009639498265,
+            "triggered": 4.484009639498265,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 6.8264921282184705,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 8.14686005914637,
+            "triggered": 8.14686005914637,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 13.484535763439384,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 15.47892595880212,
+            "triggered": 15.47892595880212,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 16.11544951548653,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 18.379068098411214,
+            "triggered": 18.379068098411214,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.0,
+            "search": 24.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 48,
+            "discovered": 8.5,
+            "search": 48.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 96,
+            "discovered": 14.4,
+            "search": 96.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 96.0,
+            "delta_vs_always": 0.0
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 115.0,
+            "move": 0.0,
+            "started": 24.0,
+            "triggered": 24.0,
+            "unused": 0.0,
+            "all_keys": 115.0,
+            "delta_vs_always": 0.0
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.502092764850202,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.484009639498265,
+          "triggered": 4.484009639498265,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.8264921282184705,
+          "search": 48.0,
+          "move": 0.0,
+          "started": 8.14686005914637,
+          "triggered": 8.14686005914637,
+          "unused": 0.0,
+          "all_keys": 48.0
+        },
+        {
+          "cap": 96,
+          "discovered": 13.484535763439384,
+          "search": 96.0,
+          "move": 0.0,
+          "started": 15.47892595880212,
+          "triggered": 15.47892595880212,
+          "unused": 0.0,
+          "all_keys": 96.0
+        },
+        {
+          "cap": 115,
+          "discovered": 16.11544951548653,
+          "search": 115.0,
+          "move": 0.0,
+          "started": 18.379068098411214,
+          "triggered": 18.379068098411214,
+          "unused": 0.0,
+          "all_keys": 115.0
+        }
+      ]
+    },
+    "L_L": {
+      "eligible": 16,
+      "full_search_cost": 82,
+      "full_discoveries": 16,
+      "activation_mask": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "caps": {
+        "paired_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 4.4908730158730155,
+            "search": 24.0,
+            "move": 2.522222222222222,
+            "started": 7.780555555555556,
+            "triggered": 5.258333333333334,
+            "unused": 0.0,
+            "all_keys": 26.522222222222222,
+            "delta_vs_always": 0.5958874458874455
+          },
+          {
+            "cap": 48,
+            "discovered": 8.918253968253968,
+            "search": 48.0,
+            "move": 4.5170634920634924,
+            "started": 14.171031746031746,
+            "triggered": 9.653968253968253,
+            "unused": 0.0,
+            "all_keys": 52.51706349206349,
+            "delta_vs_always": 1.8434704184704183
+          },
+          {
+            "cap": 96,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 14.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 2.6507575757575754
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 33.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 0.1773809523809522
+          }
+        ],
+        "paired_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.285714285714286,
+            "search": 24.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 0.0,
+            "all_keys": 32.0,
+            "delta_vs_always": 0.2857142857142856
+          },
+          {
+            "cap": 48,
+            "discovered": 11.0,
+            "search": 48.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 0.0,
+            "all_keys": 56.0,
+            "delta_vs_always": 2.5
+          },
+          {
+            "cap": 96,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 14.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 1.5999999999999996
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 33.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "paired_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 4.080826118326119,
+            "search": 21.650072150072152,
+            "move": 2.34992784992785,
+            "started": 7.149242424242424,
+            "triggered": 4.799314574314574,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.18584054834054875
+          },
+          {
+            "cap": 48,
+            "discovered": 8.118326118326118,
+            "search": 43.76179653679654,
+            "move": 4.2382034632034635,
+            "started": 13.13001443001443,
+            "triggered": 8.891810966810967,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 1.043542568542569
+          },
+          {
+            "cap": 96,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 6.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 2.6507575757575754
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 25.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 0.1773809523809522
+          }
+        ],
+        "paired_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.0,
+            "search": 16.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 48,
+            "discovered": 8.0,
+            "search": 40.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -0.5
+          },
+          {
+            "cap": 96,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 6.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 1.5999999999999996
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 25.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_search_sequential": [
+          {
+            "cap": 24,
+            "discovered": 4.3854617604617605,
+            "search": 24.0,
+            "move": 2.4471032235738117,
+            "started": 7.647197573668162,
+            "triggered": 5.20009435009435,
+            "unused": 0.0,
+            "all_keys": 26.447103223573812,
+            "delta_vs_always": 0.8833689956115585
+          },
+          {
+            "cap": 48,
+            "discovered": 8.904630092130093,
+            "search": 48.0,
+            "move": 4.573367808661926,
+            "started": 14.29177440206852,
+            "triggered": 9.718406593406593,
+            "unused": 0.0,
+            "all_keys": 52.57336780866193,
+            "delta_vs_always": 2.0781379639116224
+          },
+          {
+            "cap": 96,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 14.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 2.515464236560616
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 33.0,
+            "all_keys": 90.0,
+            "delta_vs_always": -0.1154495154865316
+          }
+        ],
+        "uniform_search_rounds": [
+          {
+            "cap": 24,
+            "discovered": 4.285714285714286,
+            "search": 24.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 0.0,
+            "all_keys": 32.0,
+            "delta_vs_always": 0.2857142857142856
+          },
+          {
+            "cap": 48,
+            "discovered": 11.0,
+            "search": 48.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 0.0,
+            "all_keys": 56.0,
+            "delta_vs_always": 2.5
+          },
+          {
+            "cap": 96,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 14.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 1.5999999999999996
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 33.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 0.0
+          }
+        ],
+        "uniform_keys_sequential": [
+          {
+            "cap": 24,
+            "discovered": 3.9914038323666134,
+            "search": 21.73321063107037,
+            "move": 2.26678936892963,
+            "started": 7.00813944472243,
+            "triggered": 4.7413500757928,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": 0.4893110675164114
+          },
+          {
+            "cap": 48,
+            "discovered": 8.145949956849808,
+            "search": 43.75267779437924,
+            "move": 4.247322205620765,
+            "started": 13.138111790992394,
+            "triggered": 8.890789585371628,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": 1.3194578286313376
+          },
+          {
+            "cap": 96,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 6.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 2.515464236560616
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 25.0,
+            "all_keys": 90.0,
+            "delta_vs_always": -0.1154495154865316
+          }
+        ],
+        "uniform_keys_rounds": [
+          {
+            "cap": 24,
+            "discovered": 2.0,
+            "search": 16.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 0.0,
+            "all_keys": 24.0,
+            "delta_vs_always": -2.0
+          },
+          {
+            "cap": 48,
+            "discovered": 8.0,
+            "search": 40.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 0.0,
+            "all_keys": 48.0,
+            "delta_vs_always": -0.5
+          },
+          {
+            "cap": 96,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 6.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 1.5999999999999996
+          },
+          {
+            "cap": 115,
+            "discovered": 16.0,
+            "search": 82.0,
+            "move": 8.0,
+            "started": 24.0,
+            "triggered": 16.0,
+            "unused": 25.0,
+            "all_keys": 90.0,
+            "delta_vs_always": 0.0
+          }
+        ]
+      },
+      "uniform_random_trigger_same_count_search_only": [
+        {
+          "cap": 24,
+          "discovered": 3.502092764850202,
+          "search": 24.0,
+          "move": 0.0,
+          "started": 4.484009639498265,
+          "triggered": 4.484009639498265,
+          "unused": 0.0,
+          "all_keys": 24.0
+        },
+        {
+          "cap": 48,
+          "discovered": 6.8264921282184705,
+          "search": 48.0,
+          "move": 0.0,
+          "started": 8.14686005914637,
+          "triggered": 8.14686005914637,
+          "unused": 0.0,
+          "all_keys": 48.0
+        },
+        {
+          "cap": 96,
+          "discovered": 13.196168852983364,
+          "search": 92.96054909031083,
+          "move": 0.0,
+          "started": 14.892401278893404,
+          "triggered": 14.892401278893404,
+          "unused": 3.0394509096891653,
+          "all_keys": 92.96054909031083
+        },
+        {
+          "cap": 115,
+          "discovered": 14.470474798604426,
+          "search": 100.48518024504025,
+          "move": 0.0,
+          "started": 15.901203185023348,
+          "triggered": 15.901203185023348,
+          "unused": 14.514819754959747,
+          "all_keys": 100.48518024504025
+        }
+      ]
+    }
+  },
+  "paired_order_count": 1961990553600,
+  "uniform_order_count": 620448401733239439360000,
+  "source": {
+    "search_agent.jsonl": "ec7d80b29a2062348e7db6ec6b4f1241b914da3557b9f2b152f8179e37f2ae63",
+    "search_secret.jsonl": "912c5bcd8bcc33e5c671ffc1934f0372715ab05d0bd1ab0b26229c9b450d0db3",
+    "search_secret_summary.json": "7c1a55577ea69df36356df401d3068affd45b701d86053cfbfd8a1a2c6df39e8",
+    "search_budget.py": "539ece1a0748b5f3cacdfee99d5f2ea339ebb6a6f08f8fe92e7b85c6957321e6"
+  }
+}

@@ -1,0 +1,8353 @@
+{
+  "lock_sha256": "61cb8fe0f2ac8af7b8ceaed897dbb9dc3f1ee986f606b5b7d91d9d6b9eb99b65",
+  "paths_sha256": "9edce9bf8999465f99ca9541868e23dec19823316068969a209b705f7db07eb3",
+  "n": 32,
+  "baseline": 4,
+  "no_trigger": 5,
+  "no_trigger_hits": 4,
+  "all_hits": {
+    "before": 30,
+    "after": 26,
+    "replace_only": 5
+  },
+  "triggered": {
+    "n": 27,
+    "base": 0,
+    "before": {
+      "impossible": 1,
+      "visible_missing": 0,
+      "visible_fits": 26,
+      "strict_missing": 1,
+      "crop_fits": 26,
+      "native": 26,
+      "impossible_ids": [
+        "w03"
+      ]
+    },
+    "after": {
+      "impossible": 5,
+      "visible_missing": 0,
+      "visible_fits": 22,
+      "strict_missing": 1,
+      "crop_fits": 22,
+      "native": 22,
+      "impossible_ids": [
+        "w03",
+        "w11",
+        "w19",
+        "w27",
+        "w31"
+      ]
+    },
+    "lost_by_waiting": [
+      "w11",
+      "w19",
+      "w27",
+      "w31"
+    ],
+    "gained_by_waiting": [],
+    "replace_only": 1,
+    "keys_changed": 26,
+    "any_next_feasible": 22,
+    "base_next_feasible": 20,
+    "lost_next_ids": [
+      "w20",
+      "w28"
+    ],
+    "next_option_hist": {
+      "0": 5,
+      "1": 2,
+      "2": 1,
+      "3": 5,
+      "4": 14
+    },
+    "trigger_tiles": {
+      "<": 4,
+      "|": 5,
+      " ": 1,
+      "-": 10,
+      ".": 7
+    }
+  },
+  "groups": {
+    "still": {
+      "n": 16,
+      "base": 0,
+      "before": {
+        "impossible": 1,
+        "visible_missing": 0,
+        "visible_fits": 15,
+        "strict_missing": 1,
+        "crop_fits": 15,
+        "native": 15,
+        "impossible_ids": [
+          "w03"
+        ]
+      },
+      "after": {
+        "impossible": 5,
+        "visible_missing": 0,
+        "visible_fits": 11,
+        "strict_missing": 1,
+        "crop_fits": 11,
+        "native": 11,
+        "impossible_ids": [
+          "w03",
+          "w11",
+          "w19",
+          "w27",
+          "w31"
+        ]
+      },
+      "lost_by_waiting": [
+        "w11",
+        "w19",
+        "w27",
+        "w31"
+      ],
+      "gained_by_waiting": [],
+      "replace_only": 0,
+      "keys_changed": 16,
+      "any_next_feasible": 11,
+      "base_next_feasible": 11,
+      "lost_next_ids": [],
+      "next_option_hist": {
+        "0": 5,
+        "1": 0,
+        "2": 1,
+        "3": 5,
+        "4": 5
+      },
+      "trigger_tiles": {
+        "|": 5,
+        " ": 1,
+        "-": 10
+      }
+    },
+    "return": {
+      "n": 11,
+      "base": 0,
+      "before": {
+        "impossible": 0,
+        "visible_missing": 0,
+        "visible_fits": 11,
+        "strict_missing": 0,
+        "crop_fits": 11,
+        "native": 11,
+        "impossible_ids": []
+      },
+      "after": {
+        "impossible": 0,
+        "visible_missing": 0,
+        "visible_fits": 11,
+        "strict_missing": 0,
+        "crop_fits": 11,
+        "native": 11,
+        "impossible_ids": []
+      },
+      "lost_by_waiting": [],
+      "gained_by_waiting": [],
+      "replace_only": 1,
+      "keys_changed": 10,
+      "any_next_feasible": 11,
+      "base_next_feasible": 9,
+      "lost_next_ids": [
+        "w20",
+        "w28"
+      ],
+      "next_option_hist": {
+        "0": 0,
+        "1": 2,
+        "2": 0,
+        "3": 0,
+        "4": 9
+      },
+      "trigger_tiles": {
+        "<": 4,
+        ".": 7
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "w00",
+      "seed": 6521064,
+      "goal": [
+        66,
+        18
+      ],
+      "base_hit": true,
+      "trigger": null,
+      "base_keys": 4,
+      "base_status": "goal",
+      "group": "none"
+    },
+    {
+      "id": "w01",
+      "seed": 6521324,
+      "goal": [
+        27,
+        7
+      ],
+      "base_hit": false,
+      "trigger": 2,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "return",
+      "trigger_tile": "<",
+      "before": {
+        "consumed": 1,
+        "remaining": 7,
+        "position": [
+          27,
+          10
+        ],
+        "state_hash": "a9d9ebafd5bd7e1f6a7f831e38471db847c6e4388330447f2fbbbbe25ad1158a",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          26,
+          10
+        ],
+        "state_hash": "8ee0228f7074902d0d3d7aa59aa7fc4c2d4bdbe8489ce8f267b5468518f60fe2",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "south",
+            "south",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              26,
+              9
+            ],
+            "state_hash": "a1027d5f989eaa6994452ac1b41bed760b33a82fe239f9c86342a17f1e7414c9",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "west",
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              27,
+              10
+            ],
+            "state_hash": "042fcf0515b8094982b4833b528f569305f2b1537c3f54fcda2cd940953b2608",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "west",
+            "south",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              26,
+              10
+            ],
+            "state_hash": "126d25e1fda28c25872ead8b7840797128a9c8c8aa78296bef5b650e22e119e0",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "west",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              25,
+              10
+            ],
+            "state_hash": "ec7de509c1926195a984f44edbc5d1a2dc3906ccc969f0a40fd08e14a4789527",
+            "manhattan": 5,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "south",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w02",
+      "seed": 6521415,
+      "goal": [
+        13,
+        5
+      ],
+      "base_hit": false,
+      "trigger": 1,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "|",
+      "before": {
+        "consumed": 0,
+        "remaining": 8,
+        "position": [
+          16,
+          6
+        ],
+        "state_hash": "50e8adf1e072dad364a158d25bdf23b26583d9c89ab70ab31d244caf1f6eeae8",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "north",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "north",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 1,
+        "remaining": 7,
+        "position": [
+          16,
+          6
+        ],
+        "state_hash": "4c658b1b11e674370a10c8150aee03d1d2587229ff951ded865861582aed4868",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "north",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "north",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "north",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "east",
+            "north",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "north",
+            "east",
+            "east",
+            "east",
+            "east",
+            "east",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "north",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              16,
+              5
+            ],
+            "state_hash": "a3a7ff47c8d480f00d400bc235fe0e493aab18c81940d624b3b50e5eccb3229e",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              16,
+              6
+            ],
+            "state_hash": "4c658b1b11e674370a10c8150aee03d1d2587229ff951ded865861582aed4868",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "south",
+            "north",
+            "north",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              16,
+              7
+            ],
+            "state_hash": "d80a5a39426f291bc9207a9ddfa1cd2c79b09f4a1146a9b23bf7c3741172da45",
+            "manhattan": 5,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              15,
+              6
+            ],
+            "state_hash": "3b0d7b8651c074ee73b65970a3c1ebfc16c12cb7cc5b5c4b20a04a4b3089cf99",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "east",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w03",
+      "seed": 6521543,
+      "goal": [
+        23,
+        18
+      ],
+      "base_hit": false,
+      "trigger": 7,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": " ",
+      "before": {
+        "consumed": 6,
+        "remaining": 2,
+        "position": [
+          26,
+          11
+        ],
+        "state_hash": "e72008fb27568e77cccaac03d5e64b2fded285a9fadce0c3b42945c75f71fb0a",
+        "manhattan": 10,
+        "impossible": true,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "south",
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": null,
+        "crop_path": null,
+        "visible_fits": false,
+        "crop_fits": false
+      },
+      "after": {
+        "consumed": 7,
+        "remaining": 1,
+        "position": [
+          26,
+          11
+        ],
+        "state_hash": "70d1c5fbc1ecf1b2232f5acac1843d5a11a5bf9ff811daf326530c442913c887",
+        "manhattan": 10,
+        "impossible": true,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "south",
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": null,
+        "crop_path": null,
+        "visible_fits": false,
+        "crop_fits": false
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "north",
+            "north",
+            "south",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "north",
+            "north",
+            "north",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "north",
+            "north",
+            "north",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "north",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 8,
+            "remaining": 0,
+            "position": [
+              26,
+              11
+            ],
+            "state_hash": "70d1c5fbc1ecf1b2232f5acac1843d5a11a5bf9ff811daf326530c442913c887",
+            "manhattan": 10,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "south",
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": null,
+            "crop_path": null,
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 8,
+            "remaining": 0,
+            "position": [
+              26,
+              11
+            ],
+            "state_hash": "70d1c5fbc1ecf1b2232f5acac1843d5a11a5bf9ff811daf326530c442913c887",
+            "manhattan": 10,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "south",
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": null,
+            "crop_path": null,
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "north",
+            "north",
+            "north",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 8,
+            "remaining": 0,
+            "position": [
+              26,
+              12
+            ],
+            "state_hash": "c9223e392ab12c6cd2b178eb15415cc0e5782222a8004eb799e7b74f4cc993e5",
+            "manhattan": 9,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": null,
+            "crop_path": null,
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "north",
+            "north",
+            "north",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 8,
+            "remaining": 0,
+            "position": [
+              26,
+              11
+            ],
+            "state_hash": "70d1c5fbc1ecf1b2232f5acac1843d5a11a5bf9ff811daf326530c442913c887",
+            "manhattan": 10,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "south",
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": null,
+            "crop_path": null,
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        }
+      },
+      "base_next": "north",
+      "optimal_next": "south",
+      "successful_next": [],
+      "base_next_feasible": false,
+      "next_changed": true
+    },
+    {
+      "id": "w04",
+      "seed": 6521672,
+      "goal": [
+        69,
+        6
+      ],
+      "base_hit": false,
+      "trigger": 5,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "-",
+      "before": {
+        "consumed": 4,
+        "remaining": 4,
+        "position": [
+          69,
+          8
+        ],
+        "state_hash": "c611ba122b408b26ee7ded709e4db7e967436088f29570449e10426aee4f26c7",
+        "manhattan": 2,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 5,
+        "remaining": 3,
+        "position": [
+          69,
+          8
+        ],
+        "state_hash": "bbdbdffde25d64d0dcac7ba886b074532662f58577d47d68a51fef14091a1be1",
+        "manhattan": 2,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "south",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 6,
+            "remaining": 2,
+            "position": [
+              69,
+              7
+            ],
+            "state_hash": "f3cc45ec2e696edf521d065941ea4409055afb79b28825bb121807191fe6d403",
+            "manhattan": 1,
+            "impossible": false,
+            "visible_path": [
+              "north"
+            ],
+            "strict_path": [
+              "north"
+            ],
+            "crop_path": [
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "east",
+            "north",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 6,
+            "remaining": 2,
+            "position": [
+              70,
+              8
+            ],
+            "state_hash": "68e2f12cb8ddfc00e37a6f7737390082fd2d7f382c1451dc09dc4f6bb8927440",
+            "manhattan": 3,
+            "impossible": true,
+            "visible_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "south",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 6,
+            "remaining": 2,
+            "position": [
+              69,
+              8
+            ],
+            "state_hash": "bbdbdffde25d64d0dcac7ba886b074532662f58577d47d68a51fef14091a1be1",
+            "manhattan": 2,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "west",
+            "north",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 6,
+            "remaining": 2,
+            "position": [
+              68,
+              8
+            ],
+            "state_hash": "6f9ea5538c584e50342f97c2f80069647096d84b1c0b27a83a35ca929ebbeffb",
+            "manhattan": 3,
+            "impossible": true,
+            "visible_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        }
+      },
+      "base_next": "south",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "south"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w05",
+      "seed": 6521703,
+      "goal": [
+        53,
+        6
+      ],
+      "base_hit": false,
+      "trigger": 3,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "-",
+      "before": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          52,
+          9
+        ],
+        "state_hash": "5406bb512e05e6ef75161c7499c30e163c3ea9531442d5fa374f2ad790d04195",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          52,
+          9
+        ],
+        "state_hash": "70c174ec53dbec62550896b274bc768e951b952f672102c80c5a238cb7d1a934",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "west",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "after": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7
+        },
+        "replace_only": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "north",
+            "west",
+            "east",
+            "east",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              52,
+              8
+            ],
+            "state_hash": "f11f5dc958be6c0cb8fbfc3881afdfa1a030ab31a3b420855ee2a849ceea1504",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              53,
+              9
+            ],
+            "state_hash": "e2695efda629d4d1da0cd7427638f4622ad9177ab7e4377e04e1daaaf062558d",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "south",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              52,
+              9
+            ],
+            "state_hash": "70c174ec53dbec62550896b274bc768e951b952f672102c80c5a238cb7d1a934",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              51,
+              9
+            ],
+            "state_hash": "18b7fe7f6a08c8106142a40fcdd590af9399d7d9373a21b2206d25369a395011",
+            "manhattan": 5,
+            "impossible": true,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        }
+      },
+      "base_next": "east",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w06",
+      "seed": 6521853,
+      "goal": [
+        8,
+        6
+      ],
+      "base_hit": false,
+      "trigger": 3,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "return",
+      "trigger_tile": ".",
+      "before": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          9,
+          5
+        ],
+        "state_hash": "61c65d52e7188eec4541eff482488b42c38bcdeb6410b3ac3d69e2f3a43cc683",
+        "manhattan": 2,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          10,
+          5
+        ],
+        "state_hash": "078e856cffa15d9ebbc26feb555731a203a7b8734256ebcb1e3c724b152c4396",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "replace_only": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "south",
+            "west",
+            "east",
+            "west",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "north",
+            "south",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              10,
+              4
+            ],
+            "state_hash": "0a116b0d52a27a0b7a6035b856d17d4139d473a2fb6e920b338e94672b59e66a",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "east",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              11,
+              5
+            ],
+            "state_hash": "9ecbd55811144ddeb996f0725572885785a9c51e0311087e8f61a79ca688984d",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              10,
+              6
+            ],
+            "state_hash": "20e72c0c9365c0c932a4ccd1e4dc0b12fff0d0c80bc8cfe2428d5c12af83134e",
+            "manhattan": 2,
+            "impossible": false,
+            "visible_path": [
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "west",
+            "south",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              9,
+              5
+            ],
+            "state_hash": "adcc6a14ee6b5e65f65fe64faa88ea6d3f10388d692399b1d94f025031246ab0",
+            "manhattan": 2,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "east",
+      "optimal_next": "south",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w07",
+      "seed": 6521884,
+      "goal": [
+        32,
+        17
+      ],
+      "base_hit": false,
+      "trigger": 2,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "|",
+      "before": {
+        "consumed": 1,
+        "remaining": 7,
+        "position": [
+          32,
+          14
+        ],
+        "state_hash": "c1fa604aacd08e9b0467ae1f153b8ecc0327e251407cbed2f5e8568e6978a183",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "south",
+          "south"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          32,
+          14
+        ],
+        "state_hash": "4990618b64073aec5be2f2f75442fae02a35dddff59d0dd4223fd168b0b4bb32",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "south",
+          "south"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "south",
+            "east",
+            "east",
+            "east",
+            "east",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              32,
+              14
+            ],
+            "state_hash": "4990618b64073aec5be2f2f75442fae02a35dddff59d0dd4223fd168b0b4bb32",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              32,
+              14
+            ],
+            "state_hash": "4990618b64073aec5be2f2f75442fae02a35dddff59d0dd4223fd168b0b4bb32",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              32,
+              15
+            ],
+            "state_hash": "c711e84e1c74bfb7cffde844847c112b6528ff6f1d8afc073af83dce2cebfff9",
+            "manhattan": 2,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south"
+            ],
+            "strict_path": [
+              "south",
+              "south"
+            ],
+            "crop_path": [
+              "south",
+              "south"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "west",
+            "east",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              31,
+              14
+            ],
+            "state_hash": "699526f02dfb56f2a9fb8ee84a7f505bdd46a317b3436a4b0d1f20c0da028020",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "east",
+              "south",
+              "south",
+              "south"
+            ],
+            "strict_path": [
+              "east",
+              "south",
+              "south",
+              "south"
+            ],
+            "crop_path": [
+              "east",
+              "south",
+              "south",
+              "south"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "east",
+      "optimal_next": "south",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w08",
+      "seed": 6521998,
+      "goal": [
+        44,
+        7
+      ],
+      "base_hit": true,
+      "trigger": null,
+      "base_keys": 4,
+      "base_status": "goal",
+      "group": "none"
+    },
+    {
+      "id": "w09",
+      "seed": 6522117,
+      "goal": [
+        73,
+        4
+      ],
+      "base_hit": false,
+      "trigger": 2,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "return",
+      "trigger_tile": "<",
+      "before": {
+        "consumed": 1,
+        "remaining": 7,
+        "position": [
+          73,
+          7
+        ],
+        "state_hash": "d7a91a876bdb94ad8e49f1b50a6bf3ca654498dc2d40954216a3ce4f09375a6d",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          72,
+          7
+        ],
+        "state_hash": "d98bb93270c7832784d3bed34c2eb6bfa0a2132cca7fd6be539be5e2f8e4e85f",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "west",
+            "west",
+            "south",
+            "east",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              72,
+              6
+            ],
+            "state_hash": "5ffbe01aeda5f8fc54f852ea4fbdf509764ba999894b38d522508fd4ddec5a18",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "west",
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              73,
+              7
+            ],
+            "state_hash": "ea98fdcc2f7136472b34a1b8b756bb8e8c424a6ec12f4be1b238ed503b5bdfb7",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "west",
+            "south",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              72,
+              7
+            ],
+            "state_hash": "d1ef8c716bd54227e2434348b6867f586d7feb7af5cc4da91df19feff2c29d44",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "west",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              71,
+              7
+            ],
+            "state_hash": "efb02bb8b07e52f0d9f4d13ec6483bdd2b198e89bda7bca68751018357052c66",
+            "manhattan": 5,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "west",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w10",
+      "seed": 6522167,
+      "goal": [
+        20,
+        4
+      ],
+      "base_hit": false,
+      "trigger": null,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "none"
+    },
+    {
+      "id": "w11",
+      "seed": 6522196,
+      "goal": [
+        26,
+        17
+      ],
+      "base_hit": false,
+      "trigger": 3,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "-",
+      "before": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          29,
+          14
+        ],
+        "state_hash": "babc8f5b47307d5fff99653d430a9c702f7af2c546a64db8948166ac342f77e0",
+        "manhattan": 6,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          29,
+          14
+        ],
+        "state_hash": "2430d2ac96d8d22798da1f82cd8f7f992c789ab7ad9342d9c305072a08b8f009",
+        "manhattan": 6,
+        "impossible": true,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": false,
+        "crop_fits": false
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "east",
+            "south",
+            "south",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "west",
+            "west",
+            "north",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              29,
+              14
+            ],
+            "state_hash": "2430d2ac96d8d22798da1f82cd8f7f992c789ab7ad9342d9c305072a08b8f009",
+            "manhattan": 6,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "east",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              30,
+              14
+            ],
+            "state_hash": "9fe970bff3a40b46586afe187db1fe32e6126b7f7589dbbf1972a3837084f41e",
+            "manhattan": 7,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              29,
+              15
+            ],
+            "state_hash": "5a42b160b744af823c6221a8f8ae55f69ed0d25cf4de6e2268f9000aa64a3af5",
+            "manhattan": 5,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "west",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              28,
+              14
+            ],
+            "state_hash": "e60a126002c6a5ee2d3e8c11277d8570fc2871152906a938a7fdb4b7df0d683b",
+            "manhattan": 5,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        }
+      },
+      "base_next": "north",
+      "optimal_next": "south",
+      "successful_next": [],
+      "base_next_feasible": false,
+      "next_changed": true
+    },
+    {
+      "id": "w12",
+      "seed": 6522301,
+      "goal": [
+        44,
+        5
+      ],
+      "base_hit": false,
+      "trigger": 5,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "-",
+      "before": {
+        "consumed": 4,
+        "remaining": 4,
+        "position": [
+          44,
+          7
+        ],
+        "state_hash": "dd4a7c9c65786c827f6764320e793f1f7d9f6ff1802955e08b95bba6eb55fc55",
+        "manhattan": 2,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 5,
+        "remaining": 3,
+        "position": [
+          44,
+          7
+        ],
+        "state_hash": "a213a7141e8d2c61d93c4f5d4b1e8e9760279383b69d92a55a12b60085482003",
+        "manhattan": 2,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "south",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 6,
+            "remaining": 2,
+            "position": [
+              44,
+              6
+            ],
+            "state_hash": "4ffa77f37d947b2a550272ec48a5fd585aef101f4aa6d6dbc4d67e9a5220abb0",
+            "manhattan": 1,
+            "impossible": false,
+            "visible_path": [
+              "north"
+            ],
+            "strict_path": [
+              "north"
+            ],
+            "crop_path": [
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "east",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 6,
+            "remaining": 2,
+            "position": [
+              44,
+              7
+            ],
+            "state_hash": "a213a7141e8d2c61d93c4f5d4b1e8e9760279383b69d92a55a12b60085482003",
+            "manhattan": 2,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "south",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 6,
+            "remaining": 2,
+            "position": [
+              44,
+              7
+            ],
+            "state_hash": "a213a7141e8d2c61d93c4f5d4b1e8e9760279383b69d92a55a12b60085482003",
+            "manhattan": 2,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "west",
+            "north",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 6,
+            "remaining": 2,
+            "position": [
+              43,
+              7
+            ],
+            "state_hash": "00588eb5ea70306804e2b3dc355e1581fff94b9c62973833a7bf147ade40c904",
+            "manhattan": 3,
+            "impossible": true,
+            "visible_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        }
+      },
+      "base_next": "south",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w13",
+      "seed": 6522361,
+      "goal": [
+        39,
+        4
+      ],
+      "base_hit": false,
+      "trigger": 3,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "-",
+      "before": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          38,
+          7
+        ],
+        "state_hash": "ea9be86fff1eb7b0ce4d0533d4deb930561fcbc41fae2b5a5e5d1a1c7490f718",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          38,
+          7
+        ],
+        "state_hash": "e30fb1f9160e4458b256f2c32618924a8686914ddbbd5d93fe467f2cf007a3ce",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "west",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "after": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7
+        },
+        "replace_only": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "north",
+            "east",
+            "west",
+            "south",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              38,
+              6
+            ],
+            "state_hash": "41c6151b8c2df3b9b1f5871b59600e6c1c71255d1dfd056ad44b32692788f582",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              39,
+              7
+            ],
+            "state_hash": "b094d53bde457ff43ae98985cdd5c213d0c697bd26760dae65d167a924ce31e8",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "south",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              38,
+              7
+            ],
+            "state_hash": "e30fb1f9160e4458b256f2c32618924a8686914ddbbd5d93fe467f2cf007a3ce",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "west",
+            "west",
+            "south",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              37,
+              7
+            ],
+            "state_hash": "1cdfd386bc43ab616cd7c7c0b75fbd74073a65b7c2246bba8ff3c8099c9a08ae",
+            "manhattan": 5,
+            "impossible": true,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        }
+      },
+      "base_next": "east",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w14",
+      "seed": 6522592,
+      "goal": [
+        63,
+        15
+      ],
+      "base_hit": false,
+      "trigger": 1,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "|",
+      "before": {
+        "consumed": 0,
+        "remaining": 8,
+        "position": [
+          66,
+          14
+        ],
+        "state_hash": "c2e49cde967ed2ae22744886f602faecb4303ad679be994590c6e2748ba75664",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 1,
+        "remaining": 7,
+        "position": [
+          66,
+          14
+        ],
+        "state_hash": "1c9655353c71b21e8c5335587a2150995e722cd009f863383d072d62fdf2d267",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "east",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "south",
+            "east",
+            "east",
+            "east",
+            "east",
+            "east",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "north",
+            "south",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              66,
+              13
+            ],
+            "state_hash": "6e20c60bb4980aadf78852efea58695a66f528c68ac77935e27aaefbac6d3276",
+            "manhattan": 5,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              66,
+              14
+            ],
+            "state_hash": "1c9655353c71b21e8c5335587a2150995e722cd009f863383d072d62fdf2d267",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              66,
+              15
+            ],
+            "state_hash": "b036f5ecd172b59495a55b82b2044898168c3a905317981b34230e319fd47195",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "west",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              65,
+              14
+            ],
+            "state_hash": "e033a412d88778ebe9d938383ed6c15f951fb8c045d20b1929bca906a8023c44",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "east",
+      "optimal_next": "south",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w15",
+      "seed": 6522604,
+      "goal": [
+        42,
+        9
+      ],
+      "base_hit": false,
+      "trigger": 3,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "-",
+      "before": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          43,
+          6
+        ],
+        "state_hash": "f59286e9d994cdc9c5af7d399336d36b3576b7b9b4e1ef63f70884419713ae32",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          43,
+          6
+        ],
+        "state_hash": "faf7d06b8dd5ec5f886d6d2baf542382f77040b65db00b4801c240033694b119",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "east",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "north",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              43,
+              6
+            ],
+            "state_hash": "faf7d06b8dd5ec5f886d6d2baf542382f77040b65db00b4801c240033694b119",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "east",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              44,
+              6
+            ],
+            "state_hash": "0d5cbb6dabd730ae90fabb7c8357973dd3505bc6c673a0c1cf648912cedb83fd",
+            "manhattan": 5,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              43,
+              7
+            ],
+            "state_hash": "d218171fe1b7c32e661f34215e73740c5bc6b4a56044a2ab54f04512f94b96d1",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "west",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              42,
+              6
+            ],
+            "state_hash": "3321c90ba4a7a48c31280690d8cb23485db4d8b2e67e7a8d278fef3454d576e3",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "north",
+      "optimal_next": "south",
+      "successful_next": [
+        "north",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w16",
+      "seed": 6522636,
+      "goal": [
+        11,
+        10
+      ],
+      "base_hit": true,
+      "trigger": null,
+      "base_keys": 4,
+      "base_status": "goal",
+      "group": "none"
+    },
+    {
+      "id": "w17",
+      "seed": 6522837,
+      "goal": [
+        54,
+        13
+      ],
+      "base_hit": false,
+      "trigger": 2,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "return",
+      "trigger_tile": "<",
+      "before": {
+        "consumed": 1,
+        "remaining": 7,
+        "position": [
+          54,
+          16
+        ],
+        "state_hash": "d52f4eb4beeae20d8e9913aa5b85537b8ff5c65d62011aca0e901cf19b094dbe",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          53,
+          16
+        ],
+        "state_hash": "dfa1c6e47e640cdbd57c9c4a2bfa0f95102b3ceb66e9d5fa5d28a56ecdd07c29",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "south",
+            "south",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              53,
+              15
+            ],
+            "state_hash": "1c6b316d796588e2c0636063bf9c52e2831866af23c6c893488c31bc44269881",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "west",
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              54,
+              16
+            ],
+            "state_hash": "4ba7b789da127c589ba298b470388755a17fc6e4565e2bab8b511a5ba38c1b19",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "west",
+            "south",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              53,
+              16
+            ],
+            "state_hash": "b88b16eb215d99c100664c37f407a4f9fbc2f8202780527d37f51ced8edea756",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "west",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              52,
+              16
+            ],
+            "state_hash": "0cf4c657b2dfdf6cdf32ed3431e24a04158aad632184528d7464771bd263f85d",
+            "manhattan": 5,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "south",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w18",
+      "seed": 6523341,
+      "goal": [
+        41,
+        2
+      ],
+      "base_hit": false,
+      "trigger": 4,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "return",
+      "trigger_tile": ".",
+      "before": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          41,
+          3
+        ],
+        "state_hash": "5b692390a1006b0cba9ab4afb231b7acac1b545ce4db3d1349c8beda4bc8e560",
+        "manhattan": 1,
+        "impossible": false,
+        "visible_path": [
+          "north"
+        ],
+        "strict_path": [
+          "north"
+        ],
+        "crop_path": [
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 4,
+        "remaining": 4,
+        "position": [
+          42,
+          3
+        ],
+        "state_hash": "d1b721f73ec28c83b1f36db67365fc862c148c3a855a8dcdf2b28f378e1e0b1b",
+        "manhattan": 2,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "west"
+        ],
+        "strict_path": [
+          "north",
+          "west"
+        ],
+        "crop_path": [
+          "north",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "west",
+            "west",
+            "west",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "west",
+            "west",
+            "west",
+            "east",
+            "north",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "replace_only": {
+          "actions": [
+            "west",
+            "west",
+            "west",
+            "east",
+            "north",
+            "east",
+            "east",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "west",
+            "west",
+            "west",
+            "east",
+            "north",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 5,
+            "remaining": 3,
+            "position": [
+              42,
+              2
+            ],
+            "state_hash": "e3d69a833046f746db93841a9c90255524756e4677569adf479d75b33595752b",
+            "manhattan": 1,
+            "impossible": false,
+            "visible_path": [
+              "west"
+            ],
+            "strict_path": [
+              "west"
+            ],
+            "crop_path": [
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "west",
+            "west",
+            "west",
+            "east",
+            "east",
+            "north",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 5,
+            "remaining": 3,
+            "position": [
+              43,
+              3
+            ],
+            "state_hash": "a0b178ffc13c9650c4ce54e60ef0955a7b34b6b4503f8097c22ddf95b1fa0be1",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "west",
+            "west",
+            "west",
+            "east",
+            "south",
+            "north",
+            "north",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 5,
+            "remaining": 3,
+            "position": [
+              42,
+              4
+            ],
+            "state_hash": "9ec0de36482d5e2a3a189e3351a019d5a680d8aa11811f31bc6f1afad0921e50",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "west",
+            "west",
+            "west",
+            "east",
+            "west",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 5,
+            "remaining": 3,
+            "position": [
+              41,
+              3
+            ],
+            "state_hash": "83a724c8d8216ee5b5962d762168b30e1aeae1c3ff33c5517b79fa5b880c4577",
+            "manhattan": 1,
+            "impossible": false,
+            "visible_path": [
+              "north"
+            ],
+            "strict_path": [
+              "north"
+            ],
+            "crop_path": [
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "east",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w19",
+      "seed": 6523351,
+      "goal": [
+        70,
+        5
+      ],
+      "base_hit": false,
+      "trigger": 3,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "-",
+      "before": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          73,
+          2
+        ],
+        "state_hash": "f07af8c8d23a756c55fd3464cfcd04a188e0b886d8a40dd9e4a5585b705ef61c",
+        "manhattan": 6,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          73,
+          2
+        ],
+        "state_hash": "84bed52cf63d42f5da2950fba0df93e60d5fdf54f5f87681423d2eac367d7d93",
+        "manhattan": 6,
+        "impossible": true,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": false,
+        "crop_fits": false
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "east",
+            "south",
+            "south",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "north",
+            "west",
+            "north",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              73,
+              2
+            ],
+            "state_hash": "84bed52cf63d42f5da2950fba0df93e60d5fdf54f5f87681423d2eac367d7d93",
+            "manhattan": 6,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "east",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              74,
+              2
+            ],
+            "state_hash": "22a07c35eb7a98dd134b933b888a5c7b1b814310d55993a974c4c8cb13182230",
+            "manhattan": 7,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              73,
+              3
+            ],
+            "state_hash": "c1790ac2dd2b563067419fe2863a82075c02b7fe139fc1e0ad4055ac5e9e4443",
+            "manhattan": 5,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "west",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              72,
+              2
+            ],
+            "state_hash": "507773366a1c59a64c49f8859ea3a977585239965bb12000e28207e05f8a67e9",
+            "manhattan": 5,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        }
+      },
+      "base_next": "west",
+      "optimal_next": "south",
+      "successful_next": [],
+      "base_next_feasible": false,
+      "next_changed": true
+    },
+    {
+      "id": "w20",
+      "seed": 6523364,
+      "goal": [
+        5,
+        5
+      ],
+      "base_hit": false,
+      "trigger": 6,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "return",
+      "trigger_tile": ".",
+      "before": {
+        "consumed": 5,
+        "remaining": 3,
+        "position": [
+          5,
+          8
+        ],
+        "state_hash": "c5e182497733c7ecc0f0fba48b8d69fcaf8ba769ceb645ffa14fbaa15bb6881d",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 6,
+        "remaining": 2,
+        "position": [
+          5,
+          7
+        ],
+        "state_hash": "4e128d5bea3936e04dbb4870a8f824fa5d90835e5e6919e5e3a4e1dd0f5ffd9e",
+        "manhattan": 2,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 7,
+            "remaining": 1,
+            "position": [
+              5,
+              6
+            ],
+            "state_hash": "fee4fbd091fa330f610af3a8c64e4bf5a491d5cd63f729b56587c69b854bd9a9",
+            "manhattan": 1,
+            "impossible": false,
+            "visible_path": [
+              "north"
+            ],
+            "strict_path": [
+              "north"
+            ],
+            "crop_path": [
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "east",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 7,
+            "remaining": 1,
+            "position": [
+              6,
+              7
+            ],
+            "state_hash": "81cb9ae31c64870e8d31d3e88564917f5969a324b64d42db877b1ec37a257c85",
+            "manhattan": 3,
+            "impossible": true,
+            "visible_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "south",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 7,
+            "remaining": 1,
+            "position": [
+              5,
+              8
+            ],
+            "state_hash": "a895a26a2a7410cd246c49caec2b7802e9b2f83c01fe2f4d9e32486008f15195",
+            "manhattan": 3,
+            "impossible": true,
+            "visible_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "west",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 7,
+            "remaining": 1,
+            "position": [
+              4,
+              7
+            ],
+            "state_hash": "a80830c7709b7d19ab99f7c76e1e5ad418d687b6ee6bf4fe320dcfad382712ae",
+            "manhattan": 3,
+            "impossible": true,
+            "visible_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        }
+      },
+      "base_next": "south",
+      "optimal_next": "north",
+      "successful_next": [
+        "north"
+      ],
+      "base_next_feasible": false,
+      "next_changed": true
+    },
+    {
+      "id": "w21",
+      "seed": 6523528,
+      "goal": [
+        4,
+        2
+      ],
+      "base_hit": false,
+      "trigger": 3,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "return",
+      "trigger_tile": ".",
+      "before": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          3,
+          5
+        ],
+        "state_hash": "676a4f6f74353cc0c6d0f19cb1194a3a8f3de19c10b089dccf56034d73fbbb35",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          4,
+          5
+        ],
+        "state_hash": "92d991af8b0213c150c45bd3dfb9e8f3b98c2558a3d828170195ed1a347d5a20",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "west",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "after": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "replace_only": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "north",
+            "east",
+            "west",
+            "west",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              4,
+              4
+            ],
+            "state_hash": "c7ea2ac815cff34986df4b373139b082266587ad0a044b083d7a35e2b5b5c993",
+            "manhattan": 2,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "east",
+            "north",
+            "north",
+            "north",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              5,
+              5
+            ],
+            "state_hash": "b69fe50fe77e64f0faa1e90ab681c022cbe20a99ce0efb6ef577a77140f0203e",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "south",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              4,
+              5
+            ],
+            "state_hash": "da4566008d61389340faf146662d92484a07ae5537c36863145c9f9d48cede87",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              3,
+              5
+            ],
+            "state_hash": "d0bcaada149f49d985d397f30ab2216c951fdbe77ddc969699ddbc761e28b1bf",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "east",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w22",
+      "seed": 6523529,
+      "goal": [
+        16,
+        7
+      ],
+      "base_hit": false,
+      "trigger": 1,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "|",
+      "before": {
+        "consumed": 0,
+        "remaining": 8,
+        "position": [
+          19,
+          6
+        ],
+        "state_hash": "bddc717902d2e57586bf5d62af36e3fc455a547533d310899895b0db15bbbfb7",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 1,
+        "remaining": 7,
+        "position": [
+          19,
+          6
+        ],
+        "state_hash": "78f449e9687a32c2974ba042ffd571f77d7158212516e75827868f02f6ea6cdd",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "east",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "south",
+            "east",
+            "east",
+            "east",
+            "east",
+            "east",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "north",
+            "south",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              19,
+              5
+            ],
+            "state_hash": "e70c9841c7faebb7335bab1e33e21a9ed5ec49139c4ce972d6f5b1035c175781",
+            "manhattan": 5,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              19,
+              6
+            ],
+            "state_hash": "78f449e9687a32c2974ba042ffd571f77d7158212516e75827868f02f6ea6cdd",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              19,
+              7
+            ],
+            "state_hash": "93eb92dce0d2e7ed1d1f1b50ec7916995fc6c85d957093e3f38731ddb158ced8",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "west",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              18,
+              6
+            ],
+            "state_hash": "dc1a28f9ce616e43967e5a70f1995a593281957846b899d5c2850a7c4e3f772e",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "east",
+      "optimal_next": "south",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w23",
+      "seed": 6523553,
+      "goal": [
+        26,
+        8
+      ],
+      "base_hit": false,
+      "trigger": 3,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "-",
+      "before": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          27,
+          5
+        ],
+        "state_hash": "a11c01b582dc05abb473c37580341e366f078bbf3792ce1077b57326710ef08d",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          27,
+          5
+        ],
+        "state_hash": "8e1c029b8cfb4e7a5872873e33df0a768ded41ff6e1b12ccc1b50c403471e28e",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "east",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "north",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              27,
+              5
+            ],
+            "state_hash": "8e1c029b8cfb4e7a5872873e33df0a768ded41ff6e1b12ccc1b50c403471e28e",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "east",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              28,
+              5
+            ],
+            "state_hash": "ceda63253e96fe65cee7469e5903ced5b1bfe3f57bf59fa90debeae474b3d0f8",
+            "manhattan": 5,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              27,
+              6
+            ],
+            "state_hash": "f3cad4bf69632cd4a8d4aa398d6a2cc0336563238473f40268ebf87bfc7795b4",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "west",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              26,
+              5
+            ],
+            "state_hash": "7b7025ec92d7e8dff2c76d78c3966de90bf03e857d5ba7f39585535a2ba1ed3d",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "north",
+      "optimal_next": "south",
+      "successful_next": [
+        "north",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w24",
+      "seed": 6523593,
+      "goal": [
+        9,
+        4
+      ],
+      "base_hit": true,
+      "trigger": null,
+      "base_keys": 4,
+      "base_status": "goal",
+      "group": "none"
+    },
+    {
+      "id": "w25",
+      "seed": 6523916,
+      "goal": [
+        71,
+        2
+      ],
+      "base_hit": false,
+      "trigger": 2,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "return",
+      "trigger_tile": "<",
+      "before": {
+        "consumed": 1,
+        "remaining": 7,
+        "position": [
+          71,
+          5
+        ],
+        "state_hash": "63841423a05053e55bef6ba896b299df5c07472a5d352c7851a7fba3c9b761e1",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          70,
+          5
+        ],
+        "state_hash": "38b7634758d439d07e4c41444b13c8554acd385cad26fdc1cfbfa2d4a2c381e0",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "west",
+            "east",
+            "east",
+            "south",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              70,
+              4
+            ],
+            "state_hash": "0608176ea1d58436ce107aa98da13d336fbee948eeebdf79935f278e3f095505",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "west",
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              71,
+              5
+            ],
+            "state_hash": "39668f9dd2301747d967f62978db405f33961f31d2f55000042cf57948163f99",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "west",
+            "south",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              70,
+              5
+            ],
+            "state_hash": "8c119a83451ca700e1289daf715c471abf737557fffab042ec068099912588ac",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "west",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 3,
+            "remaining": 5,
+            "position": [
+              69,
+              5
+            ],
+            "state_hash": "98226def4238326cd569008fc69d004b6377b114056dd854852cec3aafd5bf63",
+            "manhattan": 5,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "west",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w26",
+      "seed": 6523988,
+      "goal": [
+        15,
+        4
+      ],
+      "base_hit": false,
+      "trigger": 3,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "return",
+      "trigger_tile": ".",
+      "before": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          16,
+          5
+        ],
+        "state_hash": "8f7ac49a3c87326f98c54a58bd1de4b94575e8523740dc978fc439d1b48ac2bc",
+        "manhattan": 2,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "west"
+        ],
+        "strict_path": [
+          "north",
+          "west"
+        ],
+        "crop_path": [
+          "north",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          17,
+          5
+        ],
+        "state_hash": "d40191b13f7e533590e5b8c62a848f47fc717290ddad58bc5b83bb887ead31dd",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "north",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "north",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "west",
+            "west",
+            "north",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "north",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "replace_only": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "north",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "force_north": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "north",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              17,
+              4
+            ],
+            "state_hash": "32405ff58d75049d07915243fb0f02589f6a23cb9031c39a14bc554b52606d05",
+            "manhattan": 2,
+            "impossible": false,
+            "visible_path": [
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "east",
+            "north",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              18,
+              5
+            ],
+            "state_hash": "9225796117368f2e144885afb6c553829d9a70bda2166a534af01b315423e05c",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "south",
+            "north",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              17,
+              5
+            ],
+            "state_hash": "4cef28bfe9c724f10bcafb545370f25ad243651e575719b1a94c8788ef25bf8d",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "west",
+            "north",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              16,
+              5
+            ],
+            "state_hash": "bf4e175d57d9487e571a0767b31ed881af81b55365d76a983e2d0567b6658d72",
+            "manhattan": 2,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "east",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w27",
+      "seed": 6523997,
+      "goal": [
+        31,
+        7
+      ],
+      "base_hit": false,
+      "trigger": 3,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "-",
+      "before": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          34,
+          4
+        ],
+        "state_hash": "15d85d5901ad35e12d7112126553f82b7a5a1da0428f2a527931eab8ab7bd710",
+        "manhattan": 6,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          34,
+          4
+        ],
+        "state_hash": "ab94241437a0e2cca85124e92efce1db9c7321abb1647ef3f548019749f6e22e",
+        "manhattan": 6,
+        "impossible": true,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": false,
+        "crop_fits": false
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "east",
+            "south",
+            "south",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "north",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              34,
+              4
+            ],
+            "state_hash": "ab94241437a0e2cca85124e92efce1db9c7321abb1647ef3f548019749f6e22e",
+            "manhattan": 6,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "east",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              35,
+              4
+            ],
+            "state_hash": "acce3213ba6dc6bd2e9e2f7c4a59cda8feef8ea382d605a6bd0f68bc8495e5ea",
+            "manhattan": 7,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              34,
+              5
+            ],
+            "state_hash": "35b8359e3fa6099ccef13662a464567c2eb5e83375aa1a80d958e0026d9e6b6b",
+            "manhattan": 5,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "north",
+            "west",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              33,
+              4
+            ],
+            "state_hash": "21325002837bea6eb6223e7f5ff4dbd7bad882f63322babbdc27c52e6d6bac42",
+            "manhattan": 5,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        }
+      },
+      "base_next": "north",
+      "optimal_next": "south",
+      "successful_next": [],
+      "base_next_feasible": false,
+      "next_changed": true
+    },
+    {
+      "id": "w28",
+      "seed": 6524044,
+      "goal": [
+        60,
+        4
+      ],
+      "base_hit": false,
+      "trigger": 6,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "return",
+      "trigger_tile": ".",
+      "before": {
+        "consumed": 5,
+        "remaining": 3,
+        "position": [
+          60,
+          7
+        ],
+        "state_hash": "8957505ce2a303c78da9b4651b2fc81a1d57595e079621bd3a7edd3bd68387c4",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 6,
+        "remaining": 2,
+        "position": [
+          60,
+          6
+        ],
+        "state_hash": "fe71b08d98e2146f41ab93b17a640fc03b0fb5ce0668dc5e64ea7e26742864c4",
+        "manhattan": 2,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 7,
+            "remaining": 1,
+            "position": [
+              60,
+              5
+            ],
+            "state_hash": "086b59d1f2c8927ceb29ec3b1b9b67e514e860f364d00f6a8d372c34e88bd162",
+            "manhattan": 1,
+            "impossible": false,
+            "visible_path": [
+              "north"
+            ],
+            "strict_path": [
+              "north"
+            ],
+            "crop_path": [
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "east",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 7,
+            "remaining": 1,
+            "position": [
+              61,
+              6
+            ],
+            "state_hash": "afbdf687ab8a7b5e78cc69a733c852fd4e02eed483a355a35eb4a52858e29ad0",
+            "manhattan": 3,
+            "impossible": true,
+            "visible_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "south",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 7,
+            "remaining": 1,
+            "position": [
+              60,
+              7
+            ],
+            "state_hash": "276260aed4960df24d6260b7c157c3eed45c1e894627dcf01327d6aa44b2ed31",
+            "manhattan": 3,
+            "impossible": true,
+            "visible_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "north",
+            "west",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 7,
+            "remaining": 1,
+            "position": [
+              59,
+              6
+            ],
+            "state_hash": "386f478ee570a0c0307a19215c567b0cbeb55e2bbcd11fb2354d0594885712bf",
+            "manhattan": 3,
+            "impossible": true,
+            "visible_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        }
+      },
+      "base_next": "south",
+      "optimal_next": "north",
+      "successful_next": [
+        "north"
+      ],
+      "base_next_feasible": false,
+      "next_changed": true
+    },
+    {
+      "id": "w29",
+      "seed": 6524076,
+      "goal": [
+        7,
+        6
+      ],
+      "base_hit": false,
+      "trigger": 3,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "return",
+      "trigger_tile": ".",
+      "before": {
+        "consumed": 2,
+        "remaining": 6,
+        "position": [
+          6,
+          9
+        ],
+        "state_hash": "71a186fed7073489a71e32a2a0b72a549d748ce76b946adde3995817e130b05d",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north",
+          "east"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          7,
+          9
+        ],
+        "state_hash": "f6c5311f96eabcc18e038e397cd89c47c66f72f0b559e206a1e9eaa6fb5bf1e5",
+        "manhattan": 3,
+        "impossible": false,
+        "visible_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "strict_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "crop_path": [
+          "north",
+          "north",
+          "north"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "west",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "after": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6
+        },
+        "replace_only": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              7,
+              8
+            ],
+            "state_hash": "7813581cc1733e215bf661de2c6c803f7e611d22d8d82354f195c0fd63d52d69",
+            "manhattan": 2,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "east",
+            "north",
+            "north",
+            "north",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              8,
+              9
+            ],
+            "state_hash": "65fb048e5479cda92a4ccdf4da3cdb193d415d947223b70519938c5bd9946def",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "west"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "west"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "south",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              7,
+              9
+            ],
+            "state_hash": "b58b775d53454d9660a1ff7e42988e83180b9310be7ec53e72c644602848349f",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "west",
+            "west",
+            "east",
+            "west",
+            "north",
+            "north",
+            "north",
+            "east"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8,
+          "next": {
+            "consumed": 4,
+            "remaining": 4,
+            "position": [
+              6,
+              9
+            ],
+            "state_hash": "4bd0d1b842d4777712166a0084a35e78a3f146b16336bb127be3b682abe89ef9",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "strict_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "crop_path": [
+              "north",
+              "north",
+              "north",
+              "east"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "north",
+      "optimal_next": "north",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": false
+    },
+    {
+      "id": "w30",
+      "seed": 6524078,
+      "goal": [
+        68,
+        17
+      ],
+      "base_hit": false,
+      "trigger": 1,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "|",
+      "before": {
+        "consumed": 0,
+        "remaining": 8,
+        "position": [
+          71,
+          16
+        ],
+        "state_hash": "6dac4186a5db3a8356db1f30a9a427c6abedc41a0016e3122387f0c07e0fa91f",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 1,
+        "remaining": 7,
+        "position": [
+          71,
+          16
+        ],
+        "state_hash": "7c730f476931adb55da31ce39a94347b3d5c7b92e6909ea6749a2b726552bd30",
+        "manhattan": 4,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "west",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 4
+        },
+        "after": {
+          "actions": [
+            "east",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "south",
+            "east",
+            "east",
+            "east",
+            "east",
+            "east",
+            "east"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "north",
+            "south",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 7,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              71,
+              15
+            ],
+            "state_hash": "8a0ea353155df8d42316e05cc6df007854fa812e95f31cb3709247ed638636b0",
+            "manhattan": 5,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 6,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              71,
+              16
+            ],
+            "state_hash": "7c730f476931adb55da31ce39a94347b3d5c7b92e6909ea6749a2b726552bd30",
+            "manhattan": 4,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "south",
+            "west",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              71,
+              17
+            ],
+            "state_hash": "c049fdc13d151330af8883bc61e8bc6809ceff0d13d929b08e1ab292dc6cac94",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "west",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 5,
+          "next": {
+            "consumed": 2,
+            "remaining": 6,
+            "position": [
+              70,
+              16
+            ],
+            "state_hash": "7ffe4072719e068a434f43f540f21bfd20da861caa5915cee63b4985f14383ad",
+            "manhattan": 3,
+            "impossible": false,
+            "visible_path": [
+              "south",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "west",
+              "west"
+            ],
+            "visible_fits": true,
+            "crop_fits": true
+          }
+        }
+      },
+      "base_next": "east",
+      "optimal_next": "south",
+      "successful_next": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "base_next_feasible": true,
+      "next_changed": true
+    },
+    {
+      "id": "w31",
+      "seed": 6524324,
+      "goal": [
+        7,
+        9
+      ],
+      "base_hit": false,
+      "trigger": 4,
+      "base_keys": 8,
+      "base_status": "budget",
+      "group": "still",
+      "trigger_tile": "-",
+      "before": {
+        "consumed": 3,
+        "remaining": 5,
+        "position": [
+          9,
+          6
+        ],
+        "state_hash": "c0aa48fd8211886404505c615620a746906c9aae57c4748f424f5d5e0509661e",
+        "manhattan": 5,
+        "impossible": false,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west"
+        ],
+        "visible_fits": true,
+        "crop_fits": true
+      },
+      "after": {
+        "consumed": 4,
+        "remaining": 4,
+        "position": [
+          9,
+          6
+        ],
+        "state_hash": "471e594ee268efcc09a0cb2b75f7c55452c5dc05b20b50fb4e8b90aea51e2b48",
+        "manhattan": 5,
+        "impossible": true,
+        "visible_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west"
+        ],
+        "strict_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west"
+        ],
+        "crop_path": [
+          "south",
+          "south",
+          "south",
+          "west",
+          "west"
+        ],
+        "visible_fits": false,
+        "crop_fits": false
+      },
+      "branches": {
+        "before": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "south",
+            "south",
+            "south",
+            "west",
+            "west"
+          ],
+          "status": "goal",
+          "hit": true,
+          "keys": 8
+        },
+        "after": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "replace_only": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "north",
+            "south",
+            "north",
+            "north",
+            "north"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8
+        },
+        "force_north": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "north",
+            "north",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 5,
+            "remaining": 3,
+            "position": [
+              9,
+              6
+            ],
+            "state_hash": "471e594ee268efcc09a0cb2b75f7c55452c5dc05b20b50fb4e8b90aea51e2b48",
+            "manhattan": 5,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_east": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "north",
+            "east",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 5,
+            "remaining": 3,
+            "position": [
+              10,
+              6
+            ],
+            "state_hash": "9ce0de5473980defecbbafc24391c2c196a9db17a8adb17f649771fbd7d83dc4",
+            "manhattan": 6,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_south": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "north",
+            "south",
+            "south",
+            "south",
+            "west"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 5,
+            "remaining": 3,
+            "position": [
+              9,
+              7
+            ],
+            "state_hash": "e48a2a7237c98c6dd6a2a697176915f45bebf1cad31be163def02d6fedc6bb19",
+            "manhattan": 4,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "west",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        },
+        "force_west": {
+          "actions": [
+            "east",
+            "east",
+            "east",
+            "north",
+            "west",
+            "south",
+            "south",
+            "south"
+          ],
+          "status": "budget",
+          "hit": false,
+          "keys": 8,
+          "next": {
+            "consumed": 5,
+            "remaining": 3,
+            "position": [
+              8,
+              6
+            ],
+            "state_hash": "87d2790d073a12bcc0a68e314a33c47d89d8599b39e144fe6c4d0fb650f80d77",
+            "manhattan": 4,
+            "impossible": true,
+            "visible_path": [
+              "south",
+              "south",
+              "south",
+              "west"
+            ],
+            "strict_path": [
+              "south",
+              "south",
+              "south",
+              "west"
+            ],
+            "crop_path": [
+              "south",
+              "south",
+              "south",
+              "west"
+            ],
+            "visible_fits": false,
+            "crop_fits": false
+          }
+        }
+      },
+      "base_next": "north",
+      "optimal_next": "south",
+      "successful_next": [],
+      "base_next_feasible": false,
+      "next_changed": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+根据所给的 NetHack 局面，目标是安全找到下楼梯。仅选择下一条游戏命令，不调用工具。允许 goto:x,y、walk:方向、单步方向、search:N 等。只输出一条命令。
+
+[PLAY_V3]
+Turn 3013 | Dlvl:1 | HP:33/33 | AC:6 | XP:65 | Gold:13 | Hunger:Not Hungry | Str:21 Dex:17 Con:17
+Message: This lichen corpse tastes okay.  You finish eating the lichen corpse.
+[ENV_V9] Features:
+  SITUATION: No stairs found. Corridor at (43, 12). ACTION: goto:43,12
+  
+  Player: (44,12) on room floor
+  Stairs down(>): not found yet - keep exploring
+  Stairs up(<): [(58, 18)]
+  Monsters visible: d@(44, 3) f@(43, 12) :@(72, 13)
+  Items on floor: `@(32, 3) `@(32, 4) %@(29, 6) (@(3, 13) %@(33, 13) `@(39, 13) )@(7, 14) )@(55, 19) %@(59, 19)
+  Passable moves: north->(44,11)[corridor], south->(44,13)[corridor], west->(43,12)[MONSTER(f) cat/feline], east->(45,12)[corridor], southeast->(45,13)[corridor]
+  Unexplored neighbors: northeast->(45,11)
+  Room exits - corridors: [(43, 12), (44, 11), (44, 13), (45, 12)]
+  Explored map - stairs up(<) at: [(58, 18)]
+  Explored map - 148 corridor tiles known (use map to navigate)
+  Known stairs up (elsewhere on map): [(58, 18)]
+  Known open doors (elsewhere on map): [(17, 3), (57, 6), (29, 9), (45, 16), (28, 17)]
+  
+  Symbol legend:
+  - = wall or open door — same char in NetHack; use _is_likely_door to tell
+  ` = boulder/statue (use pickup)
+  d = dog/canine (MONSTER - fight by moving into it or flee)
+  | = wall or open door — same char in NetHack; use _is_likely_door to tell
+  % = food (use pickup then eat) (use pickup)
+  f = cat/feline (MONSTER - fight by moving into it or flee)
+  ( = tool/misc item (use pickup)
+  : = lizard (MONSTER - fight by moving into it or flee)
+  ) = weapon (use wield) (use pickup)
+  < = STAIRS UP - use action ascend
+Map (@ = you, # = corridor, + = door, > = stairs down, < = stairs up):
+   0         1         2         3         4         5         6         7         
+   01234567890123456789012345678901234567890123456789012345678901234567890123456789
+ 1                                                                                 
+ 2                  -------------          ----------                              
+ 3               ###-............##`      #....d....|                              
+ 4               #  |...........|  `##  ###|........|                              
+ 5               #  |...........|    ####  |........|       --                     
+ 6             ###  |...........%#    #### ----.-----       -.                     
+ 7             #    |...........|#    #       ####          |...-###  ---------    
+ 8             #    |...........|#  ###        # #          ..     ###........|    
+ 9             #    -------------#  #          #            --        |.......|    
+10   ------#####                ##  #          #             ###      |.......|    
+11   |....|#                    #   #          # ##        ###      ##...#....|    
+12   |.....#                    #   #     ####f@##         #        # |.......|    
+13   |(...|#########################%#####`    ##          #      ### |....:..|    
+14   |....)#                   ##   #           #          #   ###    ---------    
+15   |....|                    #    #           #  ##      #   #                   
+16   ------                   ##    #      -----|---.-     #   #                   
+17                            #-----#      |.........|    -.---#                   
+18                            #|...|#      |.........-####|..<|#                   
+19                            #.....#      |.........|   #)...%#                   
+20                             -----       -----------    -----                    
+21                                                                                 
+Inventory (9): $) 13 gold pieces  a) a blessed +1 long sword (weapon in hand)  b) a blessed +0 dagger (alternate weapon; not wielded)  c) an uncursed +3 small shield (being worn)  e) a black gem  f) 10 arrows  h) a scroll labeled VE FORBRYDERNE  j) an orcish helm  k) an octagonal amulet

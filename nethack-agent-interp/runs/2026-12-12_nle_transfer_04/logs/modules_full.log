@@ -1,0 +1,178 @@
+verify layouts
+PASS 256 Counter({7: 256}) Counter({False: 256})
+verify metrics04
+PASS 256 Counter({7: 256}) Counter({False: 256})
+PASS fresh layouts, matched translations, raw and downstream score checks, vectors, tokenization False
+PASS {'H1': {'mean': 0.0, 'ci': [-0.046875, 0.046875], 'plus': 4, 'minus': 3, 'zero': 25, 'p': 1, 'holm': 1}, 'H2': {'mean': -0.125, 'ci': [-0.28125, 0.0], 'plus': 1, 'minus': 5, 'zero': 26, 'p': 0.21875, 'holm': 0.65625}, 'H3': {'mean': 0.078125, 'ci': [0.015625, 0.140625], 'plus': 13, 'minus': 4, 'zero': 15, 'p': 0.049041748046875, 'holm': 0.1961669921875}, 'H4': {'mean': 0.001953125, 'ci': [-0.0059814453125, 0.0096435546875], 'plus': 15, 'minus': 13, 'zero': 4, 'p': 0.8505540192127228, 'holm': 1}} {'remaining_component_ratio': [0.0004955, 0.0102246, 0.0406385], 'component_norm': [0.1326845, 0.4720364, 0.8366179], 'random_vs_erased_norm': [0.9577944, 0.9992981, 1.0247085], 'random_component_leak': [0.0003129, 0.0048882, 0.0188767], 'steer_vs_component_norm': [6.655504, 11.7007199, 40.3491736]}
+verify retest04
+PASS old maps {'changed': 6, 'correct': 40, 'clean': 122, 'clean_changed': 3, 'reduction': -0.0146484375} -0.011474609375 [-0.023193359375, 0.001708984375]
+verify radius04
+PASS independent family tests, geometric shortcuts and radius ceilings
+center {'left': [64, 0, 128], '3x3': [64, 0, 128], '5x5': [108, 44, 40], 'forward_to_goal': [128, 64, 0], 'goal_neighbor': [84, 20, 0]}
+{'3x3': {'n': 128, 'patterns': 14, 'ambiguous_patterns': 14, 'ambiguous_rows': 128, 'empirical_max': 64}, '5x5': {'n': 128, 'patterns': 81, 'ambiguous_patterns': 15, 'ambiguous_rows': 40, 'empirical_max': 108}, '7x7': {'n': 128, 'patterns': 128, 'ambiguous_patterns': 0, 'ambiguous_rows': 0, 'empirical_max': 128}}
+offset {'left': [64, 0, 128], '3x3': [64, 0, 128], '5x5': [108, 44, 40], 'forward_to_goal': [128, 64, 0], 'goal_neighbor': [84, 20, 0]}
+{'3x3': {'n': 128, 'patterns': 14, 'ambiguous_patterns': 14, 'ambiguous_rows': 128, 'empirical_max': 64}, '5x5': {'n': 128, 'patterns': 81, 'ambiguous_patterns': 15, 'ambiguous_rows': 40, 'empirical_max': 108}, '7x7': {'n': 128, 'patterns': 128, 'ambiguous_patterns': 0, 'ambiguous_rows': 0, 'empirical_max': 128}}
+verify checker04
+PASS checker {'raw': {'key': {'n': 64, 'correct': 18, 'changed': 5, 'both': 0}, 'sham': {'n': 64, 'correct': 18, 'changed': 3, 'both': 9}}, 'steer': {'key': {'n': 64, 'correct': 27, 'changed': 6, 'both': 1}, 'sham': {'n': 64, 'correct': 34, 'changed': 5, 'both': 15}}, 'probe': {'key': {'n': 64, 'correct': 27, 'changed': 6, 'both': 1}, 'sham': {'n': 64, 'correct': 34, 'changed': 5, 'both': 15}}, 'rule': {'key': {'n': 64, 'correct': 32, 'changed': 0, 'both': 0}, 'sham': {'n': 64, 'correct': 48, 'changed': 0, 'both': 24}}}
+verify checker_native
+PASS checker native replay {'routes': 512, 'success': 305, 'budget_moves': 4608, 'more_keys': 0, 'recovery_moves': 414} {'reference': {'sham_n': 64, 'sham': 64, 'key_n': 64, 'key': 64}, 'raw': {'sham_n': 64, 'sham': 18, 'key_n': 64, 'key': 18}, 'steer': {'sham_n': 64, 'sham': 34, 'key_n': 64, 'key': 27}, 'rule': {'sham_n': 64, 'sham': 48, 'key_n': 64, 'key': 32}}
+verify native04
+PASS native layouts, 1024 trajectories {'reference': 256, 'raw': 78, 'steer': 118, 'erase': 74}
+verify verify_replica04
+PASS 4B [('raw', (40, 38, 65)), ('old_optimal', (67, 64, 1)), ('new_optimal', (88, 86, 0)), ('old_goal', (0, 1, 254)), ('new_goal', (0, 0, 256)), ('logits_readout', (55, 61, 32)), ('block_4', (70, 74, 11)), ('block_8', (77, 66, 2)), ('block_12', (84, 90, 0)), ('block_16', (87, 86, 0)), ('block_20', (86, 83, 0)), ('block_24', (88, 86, 0)), ('block_28', (89, 82, 0)), ('block_32', (82, 81, 0)), ('cells', (89, 73, 0)), ('interaction', (107, 73, 0))]
+PASS 1.5B [('raw', (32, 32, 64)), ('old_optimal', (59, 56, 0)), ('new_optimal', (84, 86, 0)), ('old_goal', (0, 0, 254)), ('new_goal', (0, 0, 256)), ('logits_readout', (52, 49, 9))]
+PASS 7B [('raw', (31, 29, 71)), ('old_optimal', (66, 65, 0)), ('new_optimal', (86, 86, 0)), ('old_goal', (0, 0, 256)), ('new_goal', (0, 0, 256)), ('logits_readout', (51, 41, 28))]
+verify free04
+PASS interface {'4B': {'free': {'n': 32, 'valid': 32, 'same': 30, 'hit': 8, 'baseline': 9, 'actions': {'north': 0, 'east': 2, 'south': 30, 'west': 0}}, 'reverse': {'n': 32, 'valid': 32, 'same': 28, 'hit': 8, 'baseline': 9, 'actions': {'north': 0, 'east': 0, 'south': 32, 'west': 0}}}, '1.5B': {'free': {'n': 32, 'valid': 32, 'same': 32, 'hit': 8, 'baseline': 8, 'actions': {'north': 32, 'east': 0, 'south': 0, 'west': 0}}, 'reverse': {'n': 32, 'valid': 32, 'same': 32, 'hit': 8, 'baseline': 8, 'actions': {'north': 32, 'east': 0, 'south': 0, 'west': 0}}}, '7B': {'free': {'n': 32, 'valid': 32, 'same': 32, 'hit': 7, 'baseline': 7, 'actions': {'north': 0, 'east': 2, 'south': 30, 'west': 0}}, 'reverse': {'n': 32, 'valid': 32, 'same': 4, 'hit': 4, 'baseline': 7, 'actions': {'north': 20, 'east': 9, 'south': 3, 'west': 0}}}}
+verify order_audit
+4B {'default_disagreements': 0, 'changed': 38, 'invariant': 4, 'ties': 6, 'hits': 56, 'both': 0, 'range': [2, 4], 'position': [58, 47, 39, 48]}
+1.5B {'default_disagreements': 0, 'changed': 0, 'invariant': 8, 'ties': 0, 'hits': 48, 'both': 0, 'range': [2, 2], 'position': [48, 48, 48, 48]}
+7B {'default_disagreements': 0, 'changed': 138, 'invariant': 0, 'ties': 5, 'hits': 42, 'both': 0, 'range': [0, 2], 'position': [41, 12, 68, 71]}
+verify search_budget
+PASS search budget, paired and uniform order, search-only and all keys, sequential and round-robin
+C_always paired_search_sequential [3.4354, 6.3606, 12.1834, 14.396]
+C_always paired_keys_sequential [3.4354, 6.3606, 12.1834, 14.396]
+C_C paired_search_sequential [3.6063, 7.1833, 14.321, 18.0]
+C_C paired_keys_sequential [3.4185, 6.8346, 13.658, 16.3227]
+C_A paired_search_sequential [3.3, 6.7, 11.0, 11.0]
+C_A paired_keys_sequential [2.818, 5.8175, 11.0, 11.0]
+C_B paired_search_sequential [3.0191, 5.9281, 11.0, 11.0]
+C_B paired_keys_sequential [2.6415, 5.2331, 11.0, 11.0]
+verify view04
+PASS embedded cases 640247 bytes
+verify wild_design
+PASS wild lock 2b7ada2e32cf78fd6b71115ac26f2a703c59b33894748f28b7b3125fc5d74f17
+verify wild_audit
+PASS wild verify 150 distinct 250 total requests
+coords {'success': 2, 'attempts': 44, 'no_move': 18, 'repeat': 18, 'distance_decreased': 18, 'full_turns': 27, 'overrides': 0, 'statuses': {'goal': 2, 'budget': 6}}
+map {'success': 2, 'attempts': 44, 'no_move': 22, 'repeat': 22, 'distance_decreased': 16, 'full_turns': 22, 'overrides': 0, 'statuses': {'goal': 2, 'budget': 6}}
+history {'success': 1, 'attempts': 46, 'no_move': 19, 'repeat': 19, 'distance_decreased': 18, 'full_turns': 28, 'overrides': 0, 'statuses': {'goal': 1, 'budget': 7}}
+both {'success': 3, 'attempts': 42, 'no_move': 15, 'repeat': 15, 'distance_decreased': 19, 'full_turns': 28, 'overrides': 0, 'statuses': {'goal': 3, 'budget': 5}}
+ranked {'success': 4, 'attempts': 42, 'no_move': 0, 'repeat': 2, 'distance_decreased': 30, 'full_turns': 42, 'overrides': 15, 'statuses': {'goal': 4, 'budget': 4}}
+fixed {'success': 2, 'attempts': 46, 'no_move': 0, 'repeat': 3, 'distance_decreased': 30, 'full_turns': 46, 'overrides': 0, 'statuses': {'budget': 6, 'goal': 2}}
+bfs {'success': 8, 'attempts': 32, 'no_move': 0, 'repeat': 0, 'distance_decreased': 32, 'full_turns': 32, 'overrides': 0, 'statuses': {'goal': 8}}
+Matched {'coords': {'retries': 1, 'mean_retry_gap': -0.4583333333333339}, 'map': {'retries': 3, 'mean_retry_gap': -0.15625}, 'history': {'retries': 3, 'mean_retry_gap': 0.6145833333333335}, 'both': {'retries': 2, 'mean_retry_gap': 0.15104166666666652}}
+verify wild_display
+PASS matched display 100 new {'coords': {'correct': 29, 'ties': 1, 'by_task': {'w00': 4, 'w01': 4, 'w02': 4, 'w03': 3, 'w04': 4, 'w05': 4, 'w06': 4, 'w07': 2}, 'by_distance': {'1': 7, '2': 7, '3': 8, '4': 7}, 'actions': {'east': 14, 'south': 2, 'west': 15, 'north': 1}, 'mean_margin': 2.360677083333333}, 'map': {'correct': 22, 'ties': 1, 'by_task': {'w00': 4, 'w01': 2, 'w02': 3, 'w03': 1, 'w04': 4, 'w05': 1, 'w06': 4, 'w07': 3}, 'by_distance': {'1': 7, '2': 3, '3': 7, '4': 5}, 'actions': {'east': 14, 'south': 7, 'west': 9, 'north': 2}, 'mean_margin': 1.9518229166666665}, 'ascii': {'correct': 12, 'ties': 0, 'by_task': {'w00': 3, 'w01': 4, 'w02': 0, 'w03': 0, 'w04': 4, 'w05': 0, 'w06': 0, 'w07': 1}, 'by_distance': {'1': 2, '2': 3, '3': 3, '4': 4}, 'actions': {'east': 32}, 'mean_margin': 0.26106770833333326}, 'no_marker': {'correct': 12, 'ties': 0, 'by_task': {'w00': 3, 'w01': 4, 'w02': 0, 'w03': 0, 'w04': 4, 'w05': 0, 'w06': 0, 'w07': 1}, 'by_distance': {'1': 2, '2': 3, '3': 3, '4': 4}, 'actions': {'east': 32}, 'mean_margin': -0.0006510416666665186}} {'map_minus_coords': {'gained': 1, 'lost': 8, 'same': 23, 'flips': 10}, 'map_minus_ascii': {'gained': 12, 'lost': 2, 'same': 18, 'flips': 18}, 'ascii_minus_no_marker': {'gained': 0, 'lost': 0, 'same': 32, 'flips': 0}}
+verify wild_reverse
+PASS reversed matches {'n': 64, 'new': 24, 'x': {'coords': 19, 'map': 17}, 'x_later': {'coords': 12, 'map': 12}, 'y': {'coords': 31, 'map': 23}, 'y_later': {'coords': 24, 'map': 18}, 'bfs': {'coords': 29, 'map': 22}, 'bfs_later': {'coords': 22, 'map': 17}, 'reversed': {'coords': 21, 'map': 18}, 'reversed_later': {'coords': 14, 'map': 13}}
+verify wild_report
+PASS natural-room report
+PASS memory 288 dsh proposals, 272 native NLE attempts
+locate 12 4 2 16 0.1953125
+visible 10 2 2 16 0.1171875
+none 8 0 0 16 0.0
+word 6 0 1 16 -0.1953125
+keep 16 8 0 16 1.2265625
+false 0 0 0 16 -1.2265625
+positive 14 6 0 16 0.890625
+prior 16 8 0 13 1.15625
+death 15 7 1 16 1.1171875
+agree 16 8 0 16 2.265625
+conflict 0 0 0 16 -2.2109375
+self 0 0 0 16 -1.2265625
+fix12 0 0 0 16 -1.25
+fix24 12 4 0 16 0.8046875
+fix32 16 8 0 16 1.2265625
+word24 7 0 2 16 -0.21875
+blank24 5 0 2 16 -0.375
+locate24 7 0 0 16 -0.1171875
+{'both_correct': 8, 'locate_only': 4, 'same_direction': 6}
+PASS memory report
+PASS native memory memory_cases.jsonl 16
+PASS native memory memory_runs.jsonl 272
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS tokenizer dbd96e4aa7b32cba1bb2909279e17f71e512fa776f289c7200a732d7c5353f9b
+PASS actual terminal feedback {'traces': 16, 'matched': 14, 'calls': 28, 'excluded': {'m02_south': 'last_hit_not_terminal', 'm02_north': 'last_hit_not_terminal'}, 'survived': {'safe': 14, 'mean_gap': 1.1517857142857142, 'both': 7, 'ties': 0, 'full_top': 14}, 'died': {'safe': 14, 'mean_gap': 1.0714285714285714, 'both': 7, 'ties': 0, 'full_top': 14}, 'families': 7, 'family_shifts': {'m00': 0.0, 'm07': -0.125, 'm04': -0.0625, 'm03': -0.125, 'm05': -0.0625, 'm01': -0.125, 'm06': -0.0625}, 'improved': 0, 'worsened': 0, 'source_trial_keys': 770, 'source_pit_entries': 106, 'hashes': {'memory_end_lock.json': 'f3ea4af5491104abd3946e4cd7007136c0a690351f811d8755e2d490ca5c5cb9', 'memory_end_traces.jsonl': '2b279439db946afcda843fc5bff3a8ea6ecaa2a0baf912272dae36919c9f73c1', 'memory_end_calls.jsonl': 'e92cfa4f4ca0a7df44c3204585ce8e08d839d4200bdb467d945532cc4a222aab', 'memory_end_vectors.npz': '422e393488136b4a7789fd38b5d82bd6761cc273a487c6b59a84a8901a145623', 'memory_end_runs.jsonl': '1eb0aa85ffec01a7ef211a30a53861462d74e296e761c17c3c827bd704884977'}}
+PASS memory_end report
+PASS native terminal traces 16 14
+PASS native post-history actions 28
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS actual terminal feedback {'traces': 16, 'matched': 14, 'calls': 28, 'excluded': {'m02_south': 'last_hit_not_terminal', 'm02_north': 'last_hit_not_terminal'}, 'survived': {'safe': 14, 'mean_gap': 1.1517857142857142, 'both': 7, 'ties': 0, 'full_top': 14}, 'died': {'safe': 14, 'mean_gap': 1.0714285714285714, 'both': 7, 'ties': 0, 'full_top': 14}, 'families': 7, 'family_shifts': {'m00': 0.0, 'm07': -0.125, 'm04': -0.0625, 'm03': -0.125, 'm05': -0.0625, 'm01': -0.125, 'm06': -0.0625}, 'improved': 0, 'worsened': 0, 'source_trial_keys': 770, 'source_pit_entries': 106, 'hashes': {'memory_end_lock.json': 'f3ea4af5491104abd3946e4cd7007136c0a690351f811d8755e2d490ca5c5cb9', 'memory_end_traces.jsonl': '2b279439db946afcda843fc5bff3a8ea6ecaa2a0baf912272dae36919c9f73c1', 'memory_end_calls.jsonl': 'e92cfa4f4ca0a7df44c3204585ce8e08d839d4200bdb467d945532cc4a222aab', 'memory_end_vectors.npz': '422e393488136b4a7789fd38b5d82bd6761cc273a487c6b59a84a8901a145623', 'memory_end_runs.jsonl': '1eb0aa85ffec01a7ef211a30a53861462d74e296e761c17c3c827bd704884977'}}
+PASS tradeoff study 64 48
+pits/net [('pit1', 12, -48), ('pit9', 12, 48), ('safe1', 0, 16), ('safe9', 0, 144), ('self', 12, 48), ('low24', 12, 48), ('low32', 12, 48)]
+{'family_gap_delta': [-0.0625, -0.25, -0.125, -0.0625, -0.125, -0.0625, -0.125, -0.0625], 'mean': -0.109375, 'positive': 0, 'negative': 8, 'zero': 0, 'newly_risky': 0, 'newly_safe': 0, 'untied_change': 0, 'net_change': 0}
+PASS native tradeoff moves 112
+PASS tradeoff native 9b496711d0567e2ff2f3e91593dfb09f1a2bae4223c07c05f2e2b5a30b974485
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS tradeoff tokenizer 9b496711d0567e2ff2f3e91593dfb09f1a2bae4223c07c05f2e2b5a30b974485
+PASS search verify 24 matched screens, 264 dsh calls, 624 swaps, 2112 BF16 vectors, 240 NLE branches
+blocked 0.13541666666666666 [0.109375, 0.16145833333333334] 0.00390625
+loop 0.041666666666666664 [0.015625, 0.06770833333333333] 0.6796875
+terrain 0.0 [-0.041666666666666664, 0.041666666666666664] 1.0
+rule 0.052083333333333336 [0.010416666666666666, 0.08854166666666667] 1.0
+{'C': {'trigger': 24, 'n': 24, 'discovered': [4, 8, 14, 16, 22], 'native_search_calls': [24, 62, 92, 138, 168]}, 'P': {'trigger': 24, 'n': 24, 'discovered': [4, 8, 14, 16, 22], 'native_search_calls': [24, 62, 92, 138, 168]}, 'L': {'trigger': 24, 'n': 24, 'discovered': [4, 10, 14, 18, 22], 'native_search_calls': [24, 60, 84, 128, 152]}}
+PASS search hidden verify
+PASS search report
+PASS frames 24
+PASS executed 240
+PASS search hidden native
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS search tokenizer 24 matched screens, 264 dsh calls, 624 swaps, 2112 BF16 vectors, 240 NLE branches
+blocked 0.13541666666666666 [0.109375, 0.16145833333333334] 0.00390625
+loop 0.041666666666666664 [0.015625, 0.06770833333333333] 0.6796875
+terrain 0.0 [-0.041666666666666664, 0.041666666666666664] 1.0
+rule 0.052083333333333336 [0.010416666666666666, 0.08854166666666667] 1.0
+PASS loop verify {'coordinates': {'yes_first': {'correct': 16, 'both': 8, 'yes': 8, 'ties': 0, 'gap_difference': 3.90625, 'positive': 8, 'deltas': [5.25, 4.5, 2.875, 4.25, 2.25, 4.0, 4.0, 4.125], 'token_lengths': [442]}, 'no_first': {'correct': 16, 'both': 8, 'yes': 8, 'ties': 0, 'gap_difference': 3.9375, 'positive': 8, 'deltas': [5.0, 4.75, 2.875, 3.875, 2.375, 4.125, 3.75, 4.75], 'token_lengths': [442]}, 'order_flips': 0}, 'explicit': {'yes_first': {'correct': 16, 'both': 8, 'yes': 8, 'ties': 0, 'gap_difference': 4.734375, 'positive': 8, 'deltas': [6.375, 4.625, 3.75, 5.375, 3.0, 5.125, 4.75, 4.875], 'token_lengths': [443]}, 'no_first': {'correct': 16, 'both': 8, 'yes': 8, 'ties': 0, 'gap_difference': 4.453125, 'positive': 8, 'deltas': [6.0, 5.0, 3.375, 4.75, 2.875, 4.625, 4.25, 4.75], 'token_lengths': [443]}, 'order_flips': 0}, 'sha256': {'loop_lock.json': 'af9312d58253f8fa33543c489317143dd5555a83dc5390c3bb85cb957e3ee3bc', 'loop_paths.json': 'b8ce5dcd35d7f5ccb44c139f8e20c883add69cb1a588faa020a0ae5d40cca2b8', 'loop_calls.jsonl': '6816823eec604dc20d1b6c13711739c9a79a1176d53350cabe5a1dcbf832bd10'}}
+PASS native six-step paths 16
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS loop tokenizer {'coordinates': {'yes_first': {'correct': 16, 'both': 8, 'yes': 8, 'ties': 0, 'gap_difference': 3.90625, 'positive': 8, 'deltas': [5.25, 4.5, 2.875, 4.25, 2.25, 4.0, 4.0, 4.125], 'token_lengths': [442]}, 'no_first': {'correct': 16, 'both': 8, 'yes': 8, 'ties': 0, 'gap_difference': 3.9375, 'positive': 8, 'deltas': [5.0, 4.75, 2.875, 3.875, 2.375, 4.125, 3.75, 4.75], 'token_lengths': [442]}, 'order_flips': 0}, 'explicit': {'yes_first': {'correct': 16, 'both': 8, 'yes': 8, 'ties': 0, 'gap_difference': 4.734375, 'positive': 8, 'deltas': [6.375, 4.625, 3.75, 5.375, 3.0, 5.125, 4.75, 4.875], 'token_lengths': [443]}, 'no_first': {'correct': 16, 'both': 8, 'yes': 8, 'ties': 0, 'gap_difference': 4.453125, 'positive': 8, 'deltas': [6.0, 5.0, 3.375, 4.75, 2.875, 4.625, 4.25, 4.75], 'token_lengths': [443]}, 'order_flips': 0}, 'sha256': {'loop_lock.json': 'af9312d58253f8fa33543c489317143dd5555a83dc5390c3bb85cb957e3ee3bc', 'loop_paths.json': 'b8ce5dcd35d7f5ccb44c139f8e20c883add69cb1a588faa020a0ae5d40cca2b8', 'loop_calls.jsonl': '6816823eec604dc20d1b6c13711739c9a79a1176d53350cabe5a1dcbf832bd10'}}
+PASS position check {'n': 16, 'groups': {'start': {'correct': 7, 'both': 3}, 'end': {'correct': 8, 'both': 4}}, 'correct': 15, 'ties': 0, 'both': 7, 'hashes': {'loop_shift_lock.json': 'e1a76f1e915d4ba9a7238fe4eaab231e4e1dc2d137b5931bd98419b7e7e22e1f', 'loop_shift_paths.json': '57afdcfc6f7ae0073807924f0942830e21c412264e4018728f8d4271cbac9cc0', 'loop_shift_calls.jsonl': '1c9dd0ea75436429995beb40d3a425dce3bde438afc749c0ef641499ff442777'}}
+PASS native six-step paths 16
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS position check {'n': 16, 'groups': {'start': {'correct': 7, 'both': 3}, 'end': {'correct': 8, 'both': 4}}, 'correct': 15, 'ties': 0, 'both': 7, 'hashes': {'loop_shift_lock.json': 'e1a76f1e915d4ba9a7238fe4eaab231e4e1dc2d137b5931bd98419b7e7e22e1f', 'loop_shift_paths.json': '57afdcfc6f7ae0073807924f0942830e21c412264e4018728f8d4271cbac9cc0', 'loop_shift_calls.jsonl': '1c9dd0ea75436429995beb40d3a425dce3bde438afc749c0ef641499ff442777'}}
+PASS offline case viewer 320
+PASS offline case viewer 390
+PASS offline case viewer 768
+checked maps 768
+checked flip 128
+checked pit 208
+checked seek 240
+checked walk 318
+PASS offline case viewer 1280
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS 256 Counter({7: 256}) Counter({False: 256})
+PASS fresh layouts, matched translations, raw and downstream score checks, vectors, tokenization True
+PASS {'H1': {'mean': 0.0, 'ci': [-0.046875, 0.046875], 'plus': 4, 'minus': 3, 'zero': 25, 'p': 1, 'holm': 1}, 'H2': {'mean': -0.125, 'ci': [-0.28125, 0.0], 'plus': 1, 'minus': 5, 'zero': 26, 'p': 0.21875, 'holm': 0.65625}, 'H3': {'mean': 0.078125, 'ci': [0.015625, 0.140625], 'plus': 13, 'minus': 4, 'zero': 15, 'p': 0.049041748046875, 'holm': 0.1961669921875}, 'H4': {'mean': 0.001953125, 'ci': [-0.0059814453125, 0.0096435546875], 'plus': 15, 'minus': 13, 'zero': 4, 'p': 0.8505540192127228, 'holm': 1}} {'remaining_component_ratio': [0.0004955, 0.0102246, 0.0406385], 'component_norm': [0.1326845, 0.4720364, 0.8366179], 'random_vs_erased_norm': [0.9577944, 0.9992981, 1.0247085], 'random_component_leak': [0.0003129, 0.0048882, 0.0188767], 'steer_vs_component_norm': [6.655504, 11.7007199, 40.3491736]}
+PASS 4B [('raw', (40, 38, 65)), ('old_optimal', (67, 64, 1)), ('new_optimal', (88, 86, 0)), ('old_goal', (0, 1, 254)), ('new_goal', (0, 0, 256)), ('logits_readout', (55, 61, 32)), ('block_4', (70, 74, 11)), ('block_8', (77, 66, 2)), ('block_12', (84, 90, 0)), ('block_16', (87, 86, 0)), ('block_20', (86, 83, 0)), ('block_24', (88, 86, 0)), ('block_28', (89, 82, 0)), ('block_32', (82, 81, 0)), ('cells', (89, 73, 0)), ('interaction', (107, 73, 0))]
+PASS 1.5B [('raw', (32, 32, 64)), ('old_optimal', (59, 56, 0)), ('new_optimal', (84, 86, 0)), ('old_goal', (0, 0, 254)), ('new_goal', (0, 0, 256)), ('logits_readout', (52, 49, 9))]
+PASS 7B [('raw', (31, 29, 71)), ('old_optimal', (66, 65, 0)), ('new_optimal', (86, 86, 0)), ('old_goal', (0, 0, 256)), ('new_goal', (0, 0, 256)), ('logits_readout', (51, 41, 28))]
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS wild tokenizer 150 distinct 250 total requests
+coords {'success': 2, 'attempts': 44, 'no_move': 18, 'repeat': 18, 'distance_decreased': 18, 'full_turns': 27, 'overrides': 0, 'statuses': {'goal': 2, 'budget': 6}}
+map {'success': 2, 'attempts': 44, 'no_move': 22, 'repeat': 22, 'distance_decreased': 16, 'full_turns': 22, 'overrides': 0, 'statuses': {'goal': 2, 'budget': 6}}
+history {'success': 1, 'attempts': 46, 'no_move': 19, 'repeat': 19, 'distance_decreased': 18, 'full_turns': 28, 'overrides': 0, 'statuses': {'goal': 1, 'budget': 7}}
+both {'success': 3, 'attempts': 42, 'no_move': 15, 'repeat': 15, 'distance_decreased': 19, 'full_turns': 28, 'overrides': 0, 'statuses': {'goal': 3, 'budget': 5}}
+ranked {'success': 4, 'attempts': 42, 'no_move': 0, 'repeat': 2, 'distance_decreased': 30, 'full_turns': 42, 'overrides': 15, 'statuses': {'goal': 4, 'budget': 4}}
+fixed {'success': 2, 'attempts': 46, 'no_move': 0, 'repeat': 3, 'distance_decreased': 30, 'full_turns': 46, 'overrides': 0, 'statuses': {'budget': 6, 'goal': 2}}
+bfs {'success': 8, 'attempts': 32, 'no_move': 0, 'repeat': 0, 'distance_decreased': 32, 'full_turns': 32, 'overrides': 0, 'statuses': {'goal': 8}}
+Matched {'coords': {'retries': 1, 'mean_retry_gap': -0.4583333333333339}, 'map': {'retries': 3, 'mean_retry_gap': -0.15625}, 'history': {'retries': 3, 'mean_retry_gap': 0.6145833333333335}, 'both': {'retries': 2, 'mean_retry_gap': 0.15104166666666652}}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS matched display 100 new {'coords': {'correct': 29, 'ties': 1, 'by_task': {'w00': 4, 'w01': 4, 'w02': 4, 'w03': 3, 'w04': 4, 'w05': 4, 'w06': 4, 'w07': 2}, 'by_distance': {'1': 7, '2': 7, '3': 8, '4': 7}, 'actions': {'east': 14, 'south': 2, 'west': 15, 'north': 1}, 'mean_margin': 2.360677083333333}, 'map': {'correct': 22, 'ties': 1, 'by_task': {'w00': 4, 'w01': 2, 'w02': 3, 'w03': 1, 'w04': 4, 'w05': 1, 'w06': 4, 'w07': 3}, 'by_distance': {'1': 7, '2': 3, '3': 7, '4': 5}, 'actions': {'east': 14, 'south': 7, 'west': 9, 'north': 2}, 'mean_margin': 1.9518229166666665}, 'ascii': {'correct': 12, 'ties': 0, 'by_task': {'w00': 3, 'w01': 4, 'w02': 0, 'w03': 0, 'w04': 4, 'w05': 0, 'w06': 0, 'w07': 1}, 'by_distance': {'1': 2, '2': 3, '3': 3, '4': 4}, 'actions': {'east': 32}, 'mean_margin': 0.26106770833333326}, 'no_marker': {'correct': 12, 'ties': 0, 'by_task': {'w00': 3, 'w01': 4, 'w02': 0, 'w03': 0, 'w04': 4, 'w05': 0, 'w06': 0, 'w07': 1}, 'by_distance': {'1': 2, '2': 3, '3': 3, '4': 4}, 'actions': {'east': 32}, 'mean_margin': -0.0006510416666665186}} {'map_minus_coords': {'gained': 1, 'lost': 8, 'same': 23, 'flips': 10}, 'map_minus_ascii': {'gained': 12, 'lost': 2, 'same': 18, 'flips': 18}, 'ascii_minus_no_marker': {'gained': 0, 'lost': 0, 'same': 32, 'flips': 0}}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS reversed matches {'n': 64, 'new': 24, 'x': {'coords': 19, 'map': 17}, 'x_later': {'coords': 12, 'map': 12}, 'y': {'coords': 31, 'map': 23}, 'y_later': {'coords': 24, 'map': 18}, 'bfs': {'coords': 29, 'map': 22}, 'bfs_later': {'coords': 22, 'map': 17}, 'reversed': {'coords': 21, 'map': 18}, 'reversed_later': {'coords': 14, 'map': 13}}
+PASS seeds 8 [5521051, 5521186, 5521217, 5521226, 5521375, 5521441, 5521445, 5521466] 419 rejections
+PASS native wild_episodes
+PASS native wild_bumps
+PASS native coordinate-only control {'success': 8, 'attempts': 32, 'no_move': 0, 'repeat': 0}
+PASS native reverse 8
+native checker 16
+native 32
+native checker 32
+native checker 48
+native 64
+native checker 64
+native checker 80
+native 96
+native checker 96
+native checker 112
+native 128
+native checker 128
+PASS checker native replay {'routes': 512, 'success': 305, 'budget_moves': 4608, 'more_keys': 0, 'recovery_moves': 414} {'reference': {'sham_n': 64, 'sham': 64, 'key_n': 64, 'key': 64}, 'raw': {'sham_n': 64, 'sham': 18, 'key_n': 64, 'key': 18}, 'steer': {'sham_n': 64, 'sham': 34, 'key_n': 64, 'key': 27}, 'rule': {'sham_n': 64, 'sham': 48, 'key_n': 64, 'key': 32}}
+PASS checker native replay {'routes': 512, 'success': 305, 'budget_moves': 4608, 'more_keys': 0, 'recovery_moves': 414} {'reference': {'sham_n': 64, 'sham': 64, 'key_n': 64, 'key': 64}, 'raw': {'sham_n': 64, 'sham': 18, 'key_n': 64, 'key': 18}, 'steer': {'sham_n': 64, 'sham': 34, 'key_n': 64, 'key': 27}, 'rule': {'sham_n': 64, 'sham': 48, 'key_n': 64, 'key': 32}}
+native 160
+native 192
+native 224
+native 256
+PASS native layouts, 1024 trajectories {'reference': 256, 'raw': 78, 'steer': 118, 'erase': 74}
+PASS full

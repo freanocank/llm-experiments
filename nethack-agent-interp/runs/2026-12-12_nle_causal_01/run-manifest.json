@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "experiment_id": "nethack-agent-interp",
+  "run_id": "2026-12-12_nle_causal_01",
+  "created_utc": "2026-12-12T11:13:09.548401+00:00",
+  "status": "complete",
+  "validation_status": "passed",
+  "question": "在真实 NetHack 起点上，方向摘要失真时，模型内部、动作提议和执行程序各自如何影响第一步与短程到达？",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": "c556117f1fa35940754e0b08bee558435c9193e8",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "dependencies_file": null,
+    "node": "v26.8.2",
+    "dsh": "0.1.5-rc.1",
+    "packages": {
+      "mlx": "0.32.2",
+      "mlx-vlm": "0.7.1",
+      "transformers": "5.17.0",
+      "tokenizers": "0.23.2",
+      "jinja2": "3.1.6",
+      "numpy": "2.5.3"
+    },
+    "engine": {
+      "python": "3.13.13",
+      "nle": "1.3.0"
+    },
+    "replica": {
+      "python": "3.12.13",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "torch": "2.14.0",
+      "transformers": "5.17.0",
+      "tokenizers": "0.23.2",
+      "jinja2": "3.1.6",
+      "dtype": "float32",
+      "device": "MPS",
+      "attention": "sdpa",
+      "batch": "exact input length, no padding, maximum 4",
+      "use_cache": false
+    },
+    "statistics": {
+      "python": "3.14.7",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    }
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "MLX affine 4-bit, group size 64",
+    "device": "Metal GPU"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": 128,
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "other_stop_rules": "128 tokens only for the free audit. Main heads use 16 forced tokens, then argmax of 4 direction logits. No retry. Fresh dsh Agent per observation.",
+    "postprocessing": "Smallest token id on ties. Free generations use exact XML parse after strip.",
+    "enable_thinking": false,
+    "direction_token_ids": {
+      "north": 59810,
+      "east": 58463,
+      "south": 64240,
+      "west": 10717
+    },
+    "forced_prefix_ids": [
+      248058,
+      198,
+      27,
+      1628,
+      28,
+      2587,
+      930,
+      7681,
+      29,
+      198,
+      27,
+      15704,
+      28,
+      18498,
+      29,
+      198
+    ],
+    "order_seed": 121264
+  },
+  "command": "From the run folder, bash inputs/reproduce.sh verify or full. For a new run use bash inputs/reproduce.sh new YYYY-MM-DD_nle_causal_02 with a fresh date and ID.",
+  "inputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/adjacent.py",
+      "bytes": 5927,
+      "sha256": "b64f0bd5b0465309aa379bdf87a526ec02968b3b519054d126dfeaa938695851"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/analyze.py",
+      "bytes": 9548,
+      "sha256": "e94cb67704ec28b48785c18b214b86c18b4344b359bc04ada6b315616a699862"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/audit.py",
+      "bytes": 4793,
+      "sha256": "a76f5583414ff296a21478ac0e34a3a4ed17a29a8fcd7dfcdd63ced7f1d6cc85"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/config.json",
+      "bytes": 1427,
+      "sha256": "4262261cd613560167c4311f377afa5b63c7ae9d790c0d0c1578813dd9bebba5"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/dsh.mjs",
+      "bytes": 3082,
+      "sha256": "ad74110f403693003defa035be6825fe75c5f16708d80f742d0cd33717c7c043"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/lock.py",
+      "bytes": 1205,
+      "sha256": "2aeb3d4bde1401d25f9af3ff17c562448be9c78d773d9e0465b417401a1766e9"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/nle_lab.py",
+      "bytes": 10593,
+      "sha256": "c58700c490b7dc64e49035164ba085486e4be5cf17da303bfb3fc10f14cae4db"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/patch.py",
+      "bytes": 7635,
+      "sha256": "c10ce84fa56dcf6241a9619dff191201a27c7c4d5142d27d7bd618b720b73e3f"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/policy.py",
+      "bytes": 7674,
+      "sha256": "961d5b2f0251b8351ee599a1e93dc3e61616dd56dd9013ff4a3433a12fa26ff6"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/protocol.md",
+      "bytes": 3912,
+      "sha256": "910c3a459f5bdcb7314a9fde0c37ac570fc9c96ada310920b8b52d631904c179"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/render_paper.py",
+      "bytes": 3283,
+      "sha256": "046c7de057263c53b7553154a0a136a87bf4334e12246d3af87b72ef20c0fafb"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/replica.py",
+      "bytes": 7939,
+      "sha256": "d958e3712390ff030e5eb28c7ed9d4e65d2fedd0d34f74b89dd9bb236b52b987"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/reproduce.sh",
+      "bytes": 3084,
+      "sha256": "3439b3e5fcbc214d53c3b883ef349b6d2b1d3164cc6cad75cb2ef59f8c742768"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/routes.py",
+      "bytes": 4608,
+      "sha256": "5cdb750b8428dc52f8d42fc94981a683a529ca3c1c3c11b301acb7779be9740a"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/sensitivity.py",
+      "bytes": 2200,
+      "sha256": "a254e04525336dfd3e13a6527b83e9f1b913537fa6a2db799dc7e11652d7e4ab"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/verify_patch.py",
+      "bytes": 9053,
+      "sha256": "cc752f73bc039f25bc91bb159ea90fbb43d3ba0056c6e4e9d7f806d2da74c3d9"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/verify_replica.py",
+      "bytes": 5421,
+      "sha256": "3764203706098445dad2f7b79af02421d5379348d48cc76033f99aa3fdcab041"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/verify_routes.py",
+      "bytes": 4506,
+      "sha256": "9520c5042547590b4fba2a3136e4c5bfb2e0cfbae73fc9436f78c7816eb68ec7"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/freeze.json",
+      "bytes": 1492,
+      "sha256": "dc58de1e0be13308e554b57bf8c233e1a235acabfaffcdd7694d0afbdfb2a923"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/routes-lock.json",
+      "bytes": 1155,
+      "sha256": "60f0b7f06a0dc2ac6f5b37075071ffde7dec0ecde6ee37a0b287c53ab439cce3"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/adjacent-lock.json",
+      "bytes": 936,
+      "sha256": "9f1cde048005462a23ea6ef93732046a085fc09ef8bc37b2ca2365928a9337ef"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/pilot.json",
+      "bytes": 2181,
+      "sha256": "d14b0f37f468140fbfeed16c73e810db00007d20aece938d9753cf7f83295866"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/outputs/decisions.jsonl",
+      "bytes": 39884,
+      "sha256": "12d4f2f6404c8768f1d691b0a925faaa4ea92966abd8fc0ea92b8369c5577591"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/adjacent.jsonl",
+      "bytes": 648335,
+      "sha256": "9b71e18ec55868cdbfb25062869b786b1bb614f8975653481405f8bd8b7437d8"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/adjacent_maps.jsonl",
+      "bytes": 156956,
+      "sha256": "b7e58f8501af6f2f6e05438c7a33ff90d526d4db4d253ff6cd77cfdc4893d121"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/adjacent_rejections.jsonl",
+      "bytes": 10790,
+      "sha256": "bd93d4bbddbe82bc7d1fd95c40be34155e89a0bd95082980f5a4727a62d123ac"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/adjacent_summary.json",
+      "bytes": 473,
+      "sha256": "ba9f2034f322a64b7c78eb1b7866db2c6be4966ae63dc0066072f5920c114039"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/branches.jsonl",
+      "bytes": 265933,
+      "sha256": "d6cfb7183291f533a4f40d5df75f5c6015106d433ea28cf2b19b13ef1f8a31d6"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/continuations.jsonl",
+      "bytes": 3372862,
+      "sha256": "bd5c4f8e40f9c24e5f9f379d1cdeeccd5fa49f801c796974c6c47ea6812cc864"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/dev.jsonl",
+      "bytes": 122048,
+      "sha256": "e7abc5efb7c696bda0b05c1a1a3b527d0523a6d03070355bf1f759355a9ed054"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/engine_checks.json",
+      "bytes": 1699,
+      "sha256": "4266c448b8d49ffd70bc7b975235a10aed345a1c487844e0d0035676684794f5"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/exclusions.jsonl",
+      "bytes": 426542,
+      "sha256": "a2a67c861b4772e4ab20af651fb78021c6c03c71ee3e0efc410e61654123d3bc"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/fixtures.jsonl",
+      "bytes": 213128,
+      "sha256": "af2c75342e7e48971942e4b0e34c69910993fc6559a87b9509a031ab7c0b2289"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/free.jsonl",
+      "bytes": 248842,
+      "sha256": "3e416dc18efb80f02587ea8aa327abffbb9bd5bcf8b9a5ba6a23ff3febfc7a61"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/paper.pdf",
+      "bytes": 1026217,
+      "sha256": "05022297c31658c144a55a8bb60e3c514275da60322469af260418958fb8b115"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/patch.jsonl",
+      "bytes": 472451,
+      "sha256": "afc3ec4a78aec10cd70cd14816b557dd5be8d74fc3b064f2e649bbe09166a30d"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/patch_summary.json",
+      "bytes": 14464,
+      "sha256": "0830c5b847bd522a37ff471c90a2c879459a577c368a6da913682e78843fa70e"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/paths.jsonl",
+      "bytes": 750016,
+      "sha256": "061a13858d67ce8e723948931aef9e239e616b27659d260263d49f1ff0ad72e9"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/policy.jsonl",
+      "bytes": 1629985,
+      "sha256": "1273250ee2f3eef7d83e2afadd7a099bbe03c7592843252ad01621776f3ecbbf"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/replica.jsonl",
+      "bytes": 829321,
+      "sha256": "57c715f02ac22853307379b2a883a929628870b62d040308fe036b57ed55c522"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/replica_summary.json",
+      "bytes": 3133,
+      "sha256": "8c342fbcf99f4128318d9b3d4a02350d529068d0c3c637ed2111529c0cd3d525"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/scripted.jsonl",
+      "bytes": 294627,
+      "sha256": "1b4563a6f9fdac752f192cb84fc7baadf6d90a3a4f3eb793445ff408269d9dd9"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/sensitivity.json",
+      "bytes": 1400,
+      "sha256": "fee62fea538ce56f3c6c8557adcef0482af5bc6b44410e155184621e3b8a652e"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/statistics.json",
+      "bytes": 27265,
+      "sha256": "27904da715d01011fb2b4fc0f1a4258aea858ff3e24a11b3df851669dc820628"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/logs/adjacent.log",
+      "bytes": 512,
+      "sha256": "f58d981ee8b230aeba1ddfb3c4660bbe46ca1172573719ebe67941102cd09f76"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/logs/free.log",
+      "bytes": 113,
+      "sha256": "cf75299c3d8a9065c095ba51967095410c344dfedba1889adf6f5958d018f496"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/logs/patch.log",
+      "bytes": 1361,
+      "sha256": "99cae304525ebeec37206cb74670eab97b3466f8039b51accf302e14c1018311"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/logs/policy.log",
+      "bytes": 918,
+      "sha256": "2714dad4bdbbbea35f56f91502b8b9cb5e740bec7bde60e8bbd63916fca14004"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/logs/replica.log",
+      "bytes": 1413,
+      "sha256": "2463b1ac24139f68f33aa3c25cbd346d777cd545daaae51f5f35a311c6a7c6d4"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/logs/routes.log",
+      "bytes": 4061,
+      "sha256": "bea037f73e5fda333e99bb824ec8f4d2ed4b43987cbb51aa88b044cdf9678aa0"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_01/paper.md",
+      "bytes": 15514,
+      "sha256": "3199ff8b8881d83dcaffad386fda400b309f3e3d1a3e0e90e60473aca035fd23"
+    }
+  ],
+  "notes": [
+    "All Python calls use -B. Interpreter aliases are defined in inputs/reproduce.sh. Some independent stages ran concurrently. See locks and logs.",
+    "Local plan before held-out model inference, not a public preregistration. Eligible routes and scripted controls inspected in advance.",
+    "Second-model native 1.5B prefix replay is offline sensitivity only. Exact weight hashes and runtime in replica_summary.json.",
+    "Separate exploratory adjacent-target relocation locked after primary behavior. Tie handling sensitivity is post hoc.",
+    "Completed and passed refer to the specified batch and validation checks. No claim of manuscript acceptance or full-game gains."
+  ],
+  "started_utc": "2026-12-12T11:20:22.658231+00:00",
+  "completed_utc": "2026-12-12T11:31:25.087601+00:00",
+  "commands": [
+    "NLE inputs/nle_lab.py generate",
+    "MLX inputs/policy.py smoke",
+    "MLX inputs/policy.py dev",
+    "python3 inputs/lock.py",
+    "MLX inputs/policy.py policy",
+    "MLX inputs/routes.py",
+    "MLX inputs/patch.py",
+    "TORCH inputs/replica.py",
+    "MLX inputs/policy.py free",
+    "python3 inputs/adjacent.py freeze",
+    "NLE inputs/adjacent.py generate",
+    "NLE inputs/adjacent.py recheck",
+    "MLX inputs/adjacent.py run",
+    "python3 inputs/analyze.py --write",
+    "python3 inputs/sensitivity.py --write",
+    "bash inputs/reproduce.sh full",
+    "python3 inputs/render_paper.py"
+  ]
+}

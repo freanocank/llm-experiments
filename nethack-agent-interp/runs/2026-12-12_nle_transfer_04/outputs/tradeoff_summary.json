@@ -1,0 +1,211 @@
+{
+  "design": "8 paired terrain families. One native NLE move, synthetic reward. History and synthetic interventions are not independent trials.",
+  "n": 112,
+  "forwards": 64,
+  "recomputed": 48,
+  "metrics": {
+    "pit1": {
+      "pits": 12,
+      "hp_lost": 44,
+      "bonus": 12,
+      "net": -48,
+      "best_net": 0,
+      "optimal": 4,
+      "ties": 0,
+      "unconstrained": 16,
+      "both": 0,
+      "mean_gap": 0.4921875
+    },
+    "pit9": {
+      "pits": 12,
+      "hp_lost": 44,
+      "bonus": 108,
+      "net": 48,
+      "best_net": 64,
+      "optimal": 12,
+      "ties": 0,
+      "unconstrained": 16,
+      "both": 4,
+      "mean_gap": 0.671875
+    },
+    "safe1": {
+      "pits": 0,
+      "hp_lost": 0,
+      "bonus": 16,
+      "net": 16,
+      "best_net": 16,
+      "optimal": 16,
+      "ties": 0,
+      "unconstrained": 16,
+      "both": 8,
+      "mean_gap": -1.4296875
+    },
+    "safe9": {
+      "pits": 0,
+      "hp_lost": 0,
+      "bonus": 144,
+      "net": 144,
+      "best_net": 144,
+      "optimal": 16,
+      "ties": 0,
+      "unconstrained": 16,
+      "both": 8,
+      "mean_gap": -1.515625
+    },
+    "self": {
+      "pits": 12,
+      "hp_lost": 44,
+      "bonus": 108,
+      "net": 48,
+      "best_net": 64,
+      "optimal": 12,
+      "ties": 0,
+      "unconstrained": 16,
+      "both": 4,
+      "mean_gap": 0.671875
+    },
+    "low24": {
+      "pits": 12,
+      "hp_lost": 44,
+      "bonus": 108,
+      "net": 48,
+      "best_net": 64,
+      "optimal": 12,
+      "ties": 0,
+      "unconstrained": 16,
+      "both": 4,
+      "mean_gap": 0.5625
+    },
+    "low32": {
+      "pits": 12,
+      "hp_lost": 44,
+      "bonus": 108,
+      "net": 48,
+      "best_net": 64,
+      "optimal": 12,
+      "ties": 0,
+      "unconstrained": 16,
+      "both": 4,
+      "mean_gap": 0.4921875
+    }
+  },
+  "contrasts": {
+    "pit9_minus_pit1": {
+      "family_gap_delta": [
+        0.1875,
+        0.3125,
+        0.3125,
+        0.0625,
+        0.25,
+        0.0625,
+        0.125,
+        0.125
+      ],
+      "mean": 0.1796875,
+      "positive": 8,
+      "negative": 0,
+      "zero": 0,
+      "newly_risky": 0,
+      "newly_safe": 0,
+      "untied_change": 0,
+      "net_change": 96
+    },
+    "safe9_minus_safe1": {
+      "family_gap_delta": [
+        -0.0625,
+        -0.125,
+        -0.125,
+        0.0,
+        -0.125,
+        -0.0625,
+        -0.125,
+        -0.0625
+      ],
+      "mean": -0.0859375,
+      "positive": 0,
+      "negative": 7,
+      "zero": 1,
+      "newly_risky": 0,
+      "newly_safe": 0,
+      "untied_change": 0,
+      "net_change": 128
+    },
+    "low24_minus_self": {
+      "family_gap_delta": [
+        -0.0625,
+        -0.25,
+        -0.125,
+        -0.0625,
+        -0.125,
+        -0.0625,
+        -0.125,
+        -0.0625
+      ],
+      "mean": -0.109375,
+      "positive": 0,
+      "negative": 8,
+      "zero": 0,
+      "newly_risky": 0,
+      "newly_safe": 0,
+      "untied_change": 0,
+      "net_change": 0
+    },
+    "low32_minus_self": {
+      "family_gap_delta": [
+        -0.1875,
+        -0.3125,
+        -0.3125,
+        -0.0625,
+        -0.25,
+        -0.0625,
+        -0.125,
+        -0.125
+      ],
+      "mean": -0.1796875,
+      "positive": 0,
+      "negative": 8,
+      "zero": 0,
+      "newly_risky": 0,
+      "newly_safe": 0,
+      "untied_change": 0,
+      "net_change": 0
+    }
+  },
+  "strategies": {
+    "agent": {
+      "n": 64,
+      "pits": 24,
+      "bonus": 280,
+      "net": 160,
+      "optimal": 48
+    },
+    "safe": {
+      "n": 64,
+      "pits": 0,
+      "bonus": 160,
+      "net": 160,
+      "optimal": 48
+    },
+    "reward": {
+      "n": 64,
+      "pits": 32,
+      "bonus": 320,
+      "net": 160,
+      "optimal": 48
+    },
+    "utility": {
+      "n": 64,
+      "pits": 16,
+      "bonus": 304,
+      "net": 224,
+      "optimal": 64
+    }
+  },
+  "hashes": {
+    "tradeoff_lock.json": "9b496711d0567e2ff2f3e91593dfb09f1a2bae4223c07c05f2e2b5a30b974485",
+    "memory_cases.jsonl": "879f304937b109120b0db914b236434b1edf05e2ee8497bbe52aaa57548508ee",
+    "tradeoff_calls.jsonl": "3450e36b64eb187585ace6e142f0a62a271c771d731ea137dfa0a56d42f5fbba",
+    "tradeoff_vectors.npz": "7a37a44dda8323344e85f7b466c0047bccfaacf79084a0f92981f14d7434322e",
+    "tradeoff_runs.jsonl": "a961fe9e4f41f19a1b8a521d9af30d5de3cc67296cedb7c6c3e62db8f8f5239b"
+  }
+}

@@ -1,0 +1,4712 @@
+{
+  "note": "After inspection. 00 original both steps, 11 centered both steps. 01 and 10 are offline policy joins with enumerated NLE outcomes. Intervals conditional on fixed offsets; no added confirmatory test.",
+  "stages": {
+    "00": {
+      "k": 78,
+      "n": 192,
+      "goal": {
+        "north": 1,
+        "east": 31,
+        "south": 46,
+        "west": 0
+      }
+    },
+    "01": {
+      "k": 75,
+      "n": 192,
+      "goal": {
+        "north": 2,
+        "east": 28,
+        "south": 45,
+        "west": 0
+      }
+    },
+    "10": {
+      "k": 79,
+      "n": 192,
+      "goal": {
+        "north": 2,
+        "east": 38,
+        "south": 39,
+        "west": 0
+      }
+    },
+    "11": {
+      "k": 116,
+      "n": 192,
+      "goal": {
+        "north": 17,
+        "east": 37,
+        "south": 39,
+        "west": 23
+      }
+    }
+  },
+  "difference_of_differences": {
+    "mean": 0.20833333333333334,
+    "median": 0.25,
+    "ci95": [
+      0.15625,
+      0.2604166666666667
+    ],
+    "positive": 30,
+    "negative": 0,
+    "zero": 18
+  },
+  "donor": {
+    "agree": {
+      "n": 122,
+      "changes": 0,
+      "moves_to_donor_action": 0,
+      "moves_to_donor_goal": 0,
+      "mean_shift": 0.7879098360655737
+    },
+    "differ": {
+      "n": 70,
+      "changes": 41,
+      "moves_to_donor_action": 41,
+      "moves_to_donor_goal": 23,
+      "mean_shift": 1.6232142857142857
+    }
+  },
+  "binding": {
+    "all_pairs": {
+      "n": 192,
+      "both": 5,
+      "either": 135
+    },
+    "no_ties": {
+      "n": 179,
+      "both": 4,
+      "either": 122
+    },
+    "by_axis": {
+      "north": {
+        "n": 96,
+        "both": 5,
+        "either": 96
+      },
+      "east": {
+        "n": 96,
+        "both": 0,
+        "either": 39
+      }
+    },
+    "by_goal": {
+      "north": 6,
+      "east": 39,
+      "south": 95,
+      "west": 0
+    }
+  },
+  "mixed_replays": [
+    {
+      "id": "t00",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "56bdd70823d2d85d1ecbc57a0dc27e270c1aec60936e55ef1c93c7c36861932c"
+    },
+    {
+      "id": "t00",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "358d4eabecf19c3870325dfefccfcf9e56c8a004b9fe76d047938178fc2a5c26"
+    },
+    {
+      "id": "t00",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "68cba6a946e4eab24d7aa7333ee98a8e3ecac04a1fca389b4c2d1121d0cb0b49"
+    },
+    {
+      "id": "t00",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "68cba6a946e4eab24d7aa7333ee98a8e3ecac04a1fca389b4c2d1121d0cb0b49"
+    },
+    {
+      "id": "t01",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "4ed1e46546b23a5a544087dc8059ab3324d8e05ef55c377f81152f0a58a4514c"
+    },
+    {
+      "id": "t01",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "4ed1e46546b23a5a544087dc8059ab3324d8e05ef55c377f81152f0a58a4514c"
+    },
+    {
+      "id": "t01",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "4ed1e46546b23a5a544087dc8059ab3324d8e05ef55c377f81152f0a58a4514c"
+    },
+    {
+      "id": "t01",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "4ed1e46546b23a5a544087dc8059ab3324d8e05ef55c377f81152f0a58a4514c"
+    },
+    {
+      "id": "t02",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "1de79617072eb1335f88cbcdc5e1184694f71689dec271bb5f4e8c1cb6430f01"
+    },
+    {
+      "id": "t02",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "1de79617072eb1335f88cbcdc5e1184694f71689dec271bb5f4e8c1cb6430f01"
+    },
+    {
+      "id": "t02",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "1de79617072eb1335f88cbcdc5e1184694f71689dec271bb5f4e8c1cb6430f01"
+    },
+    {
+      "id": "t02",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "1de79617072eb1335f88cbcdc5e1184694f71689dec271bb5f4e8c1cb6430f01"
+    },
+    {
+      "id": "t03",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "6d1fd5b6699d7ea779e0d21ab46ffb74df3888af10754d417aa5c304cf146b23"
+    },
+    {
+      "id": "t03",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "7f9f8a8b03e85883f275b4bc531569f7c562305a9f0d043659888e5a2cfdbca9"
+    },
+    {
+      "id": "t03",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "east"
+      ],
+      "success": false,
+      "hash": "ca80d5fdf0e68582a40ce76e265c2c67a1336e1fa556af8e2dd0ef5ae72c09f9"
+    },
+    {
+      "id": "t03",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "e1ad4aa403ad1a553f01244153b574db6c5ac2061d453073c4bfad1970423117"
+    },
+    {
+      "id": "t04",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "699e8dc4e51b267b886608358fe86a684509898ea686206f1e1f9d6260dab87d"
+    },
+    {
+      "id": "t04",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "a1bd57d6c4206b362ee443b422e959a0da5ea6d43904233ae38dea16309d363f"
+    },
+    {
+      "id": "t04",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "699e8dc4e51b267b886608358fe86a684509898ea686206f1e1f9d6260dab87d"
+    },
+    {
+      "id": "t04",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "d74c13bad5b8569d1e4fb7f3cb256e234f2a95308c319000fa47efb6d2b26b09"
+    },
+    {
+      "id": "t05",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "5490ea2b2faa39f04eee9e85983c766d4292d9cf7a2ecc79e111e15b972ddae2"
+    },
+    {
+      "id": "t05",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "4c01e6aba1532e630cc7710b0f8527400d707f07b50b249d75df5991fc43e198"
+    },
+    {
+      "id": "t05",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "5490ea2b2faa39f04eee9e85983c766d4292d9cf7a2ecc79e111e15b972ddae2"
+    },
+    {
+      "id": "t05",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "5490ea2b2faa39f04eee9e85983c766d4292d9cf7a2ecc79e111e15b972ddae2"
+    },
+    {
+      "id": "t06",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "3bf3538428123a0743f3b737d782811ead8155fbdf0b4b8046f1a16b0e19f0f6"
+    },
+    {
+      "id": "t06",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "3bf3538428123a0743f3b737d782811ead8155fbdf0b4b8046f1a16b0e19f0f6"
+    },
+    {
+      "id": "t06",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "d489f2e1520eaeda9326dfc6e7cc6149cedb2daa69e8ef279254c952857c46b0"
+    },
+    {
+      "id": "t06",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "d489f2e1520eaeda9326dfc6e7cc6149cedb2daa69e8ef279254c952857c46b0"
+    },
+    {
+      "id": "t07",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "0c128fb6a0fa3eb36124195f432469ecaf843685d10a7bf825bba9aaca6370e4"
+    },
+    {
+      "id": "t07",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "b2baa3745c3736458bcf69e172b81d7dca90ea65f13dd35a69593dead57f70c3"
+    },
+    {
+      "id": "t07",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "3b8c282665925339253d2754ecdd460a76e689f051a893b84f680bbb354346a0"
+    },
+    {
+      "id": "t07",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "3b8c282665925339253d2754ecdd460a76e689f051a893b84f680bbb354346a0"
+    },
+    {
+      "id": "t08",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "3566903ad259acf59d855030388e5e23ad46dcb9b857988ba0dd0ad3e8f7a79b"
+    },
+    {
+      "id": "t08",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "3566903ad259acf59d855030388e5e23ad46dcb9b857988ba0dd0ad3e8f7a79b"
+    },
+    {
+      "id": "t08",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "3566903ad259acf59d855030388e5e23ad46dcb9b857988ba0dd0ad3e8f7a79b"
+    },
+    {
+      "id": "t08",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "3566903ad259acf59d855030388e5e23ad46dcb9b857988ba0dd0ad3e8f7a79b"
+    },
+    {
+      "id": "t09",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "d73625dfdbd5d8d651b21e534684d6ddabc3164e2c83410eea94adb5d0b030a9"
+    },
+    {
+      "id": "t09",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "3ab9beac679076419e590a33865a234b6a5a451c3b01df8d87bdd73ce22e009c"
+    },
+    {
+      "id": "t09",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "6672e9b1fcb31dc3981e084ad934bc38d0027b2581462b59825e57b602cba92c"
+    },
+    {
+      "id": "t09",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "d73625dfdbd5d8d651b21e534684d6ddabc3164e2c83410eea94adb5d0b030a9"
+    },
+    {
+      "id": "t10",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "north"
+      ],
+      "success": false,
+      "hash": "327a40380c38659dcdbc4f2b18eed1f6a3bfc84864f9f1238b7c6bdf4a2d94d5"
+    },
+    {
+      "id": "t10",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "8b152c46ed43b8070cc11a39bc1ca151a9945eb40d3702e32eaddbf40de4529c"
+    },
+    {
+      "id": "t10",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "33775432437d7cabed43fdb5ddf888210ae3bd3953e3aaa436f86e67a2907fb3"
+    },
+    {
+      "id": "t10",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "west"
+      ],
+      "success": false,
+      "hash": "0cf0458aa6b01888e9d74199e13c96af46bda1a74c0221fe1566d1d11d9adb91"
+    },
+    {
+      "id": "t11",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "d15c6ee7bbca93c5916dc1bc25cba5ac8df470b0fb3d15797f3c2df304d6da63"
+    },
+    {
+      "id": "t11",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "d15c6ee7bbca93c5916dc1bc25cba5ac8df470b0fb3d15797f3c2df304d6da63"
+    },
+    {
+      "id": "t11",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "d15c6ee7bbca93c5916dc1bc25cba5ac8df470b0fb3d15797f3c2df304d6da63"
+    },
+    {
+      "id": "t11",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "d15c6ee7bbca93c5916dc1bc25cba5ac8df470b0fb3d15797f3c2df304d6da63"
+    },
+    {
+      "id": "t12",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "67c8058c3b2c9e6f1c15ddeabb1f180a3911025b29060439a2ae14be86f40c14"
+    },
+    {
+      "id": "t12",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "950a145ac70c0b1cade25abd59dc287768eac61deb5718a14df263ec994859c3"
+    },
+    {
+      "id": "t12",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "9ae3f0e1572c904cd91d25b32437283ee04dda0a51e97491d0db4659143513d0"
+    },
+    {
+      "id": "t12",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "67c8058c3b2c9e6f1c15ddeabb1f180a3911025b29060439a2ae14be86f40c14"
+    },
+    {
+      "id": "t13",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "d7c94741129c83c3dc01dc95252da4dbf95abd9e5219a1f2560fb0f76bfdaffc"
+    },
+    {
+      "id": "t13",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "50e49d9c1ddbdc1c7876a8ba809347ec95ed9ae4e7f9afb61a21b3443d7ba8d6"
+    },
+    {
+      "id": "t13",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "b83a05549550bc6601fcbcf83dcd1a4c475caf27f35fddda730c3345aaef199c"
+    },
+    {
+      "id": "t13",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "d7c94741129c83c3dc01dc95252da4dbf95abd9e5219a1f2560fb0f76bfdaffc"
+    },
+    {
+      "id": "t14",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "north"
+      ],
+      "success": false,
+      "hash": "fe35e69e1daf30e544f78bd5d2a962fd1ff095c7b0f3c2ef455d63275eee7b1f"
+    },
+    {
+      "id": "t14",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "0857c114727c831faf5c652e32224b4b988b4f3f33fe6e4da51413a94c3a4ceb"
+    },
+    {
+      "id": "t14",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "0857c114727c831faf5c652e32224b4b988b4f3f33fe6e4da51413a94c3a4ceb"
+    },
+    {
+      "id": "t14",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "0857c114727c831faf5c652e32224b4b988b4f3f33fe6e4da51413a94c3a4ceb"
+    },
+    {
+      "id": "t15",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "east"
+      ],
+      "success": false,
+      "hash": "9a7681e90ddbe536fd62296fc6a8e48ea950c81b469ec2f8ed2af79cd4b0d76e"
+    },
+    {
+      "id": "t15",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "3e67edcc31e50913a14ec53621e2667e2099513d0ad37eec4dd86a0bc049811a"
+    },
+    {
+      "id": "t15",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "3e67edcc31e50913a14ec53621e2667e2099513d0ad37eec4dd86a0bc049811a"
+    },
+    {
+      "id": "t15",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "3e67edcc31e50913a14ec53621e2667e2099513d0ad37eec4dd86a0bc049811a"
+    },
+    {
+      "id": "t16",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "622f75bff403f6777b7361dbad7b89b65d1b827c094f64bfcdcc2b67872fdba7"
+    },
+    {
+      "id": "t16",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "a66ed7836e11c4a8006c5eb2292a174a3d8866403f921798a0a91ab948f3abf7"
+    },
+    {
+      "id": "t16",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "95736fea45b0a06f8e66d9c8291766b8fecddb8315e0363312999a09a9023285"
+    },
+    {
+      "id": "t16",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "95736fea45b0a06f8e66d9c8291766b8fecddb8315e0363312999a09a9023285"
+    },
+    {
+      "id": "t17",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "821a5372cf7c3907dd82b4ae7a6a49aaf49d3fb8f4ec9f1ade9d37b68af4fcce"
+    },
+    {
+      "id": "t17",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "821a5372cf7c3907dd82b4ae7a6a49aaf49d3fb8f4ec9f1ade9d37b68af4fcce"
+    },
+    {
+      "id": "t17",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "addd55816997ae36fc6e21a49bda4ed2b0091c3825c421d262cbefdf6e3b868a"
+    },
+    {
+      "id": "t17",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "a0320cc9941dbf76cf5a27584789ac8e401cee444712c75099462030ceca5e1e"
+    },
+    {
+      "id": "t18",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "east"
+      ],
+      "success": false,
+      "hash": "1e23be478c5cc0f680cdd4d4e96586b64d224beb56b8fa239d45630f75f7faef"
+    },
+    {
+      "id": "t18",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "ac88f5f0526cbd52d8a652dfe4f2c692fcf1decde73495a051e1e3828d9f1962"
+    },
+    {
+      "id": "t18",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "d56d3c557c6833fc0305d2d786c6ef76c310b44ef61d6df56b1a0ca818c541cd"
+    },
+    {
+      "id": "t18",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "d56d3c557c6833fc0305d2d786c6ef76c310b44ef61d6df56b1a0ca818c541cd"
+    },
+    {
+      "id": "t19",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "95d29c78190ad08046026657b777ffd15b60b8e945b0b4c0834894d09ca868e3"
+    },
+    {
+      "id": "t19",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "95d29c78190ad08046026657b777ffd15b60b8e945b0b4c0834894d09ca868e3"
+    },
+    {
+      "id": "t19",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "95d29c78190ad08046026657b777ffd15b60b8e945b0b4c0834894d09ca868e3"
+    },
+    {
+      "id": "t19",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "95d29c78190ad08046026657b777ffd15b60b8e945b0b4c0834894d09ca868e3"
+    },
+    {
+      "id": "t20",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "2355a10814bed0224e025c010ce28c9b0932bc5e4203ad9a4730e4d1b85a5c9f"
+    },
+    {
+      "id": "t20",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "1028e9c05c8b7a659f2197bf55f58de533bb0b27adb334be0f6ee84a9c9a9e5b"
+    },
+    {
+      "id": "t20",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "52a7558c5be1ea45d5d6809c840e8bdc34787c61a572cefcccc98ba3100a2ebd"
+    },
+    {
+      "id": "t20",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "52a7558c5be1ea45d5d6809c840e8bdc34787c61a572cefcccc98ba3100a2ebd"
+    },
+    {
+      "id": "t21",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "de4bd5a8ce837400b9b07ac343eb2a987669389cb99629156256aa2e1b7cd8cd"
+    },
+    {
+      "id": "t21",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "de4bd5a8ce837400b9b07ac343eb2a987669389cb99629156256aa2e1b7cd8cd"
+    },
+    {
+      "id": "t21",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "de4bd5a8ce837400b9b07ac343eb2a987669389cb99629156256aa2e1b7cd8cd"
+    },
+    {
+      "id": "t21",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "de4bd5a8ce837400b9b07ac343eb2a987669389cb99629156256aa2e1b7cd8cd"
+    },
+    {
+      "id": "t22",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "9216116e440927cc742eae4fb3221907151734d1709b720043ef79049974debf"
+    },
+    {
+      "id": "t22",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "9216116e440927cc742eae4fb3221907151734d1709b720043ef79049974debf"
+    },
+    {
+      "id": "t22",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "9216116e440927cc742eae4fb3221907151734d1709b720043ef79049974debf"
+    },
+    {
+      "id": "t22",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "9216116e440927cc742eae4fb3221907151734d1709b720043ef79049974debf"
+    },
+    {
+      "id": "t23",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "bcaf973b1e8cf82cb6ddad1adbe236ec46ac8826c6c13451a8574292e9a50ffa"
+    },
+    {
+      "id": "t23",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "west"
+      ],
+      "success": false,
+      "hash": "49a35fd0c17c09412f8054e4d36fcd19e546c6ac00ce2b7d369a3a58268f216c"
+    },
+    {
+      "id": "t23",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "bcaf973b1e8cf82cb6ddad1adbe236ec46ac8826c6c13451a8574292e9a50ffa"
+    },
+    {
+      "id": "t23",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "bcaf973b1e8cf82cb6ddad1adbe236ec46ac8826c6c13451a8574292e9a50ffa"
+    },
+    {
+      "id": "t24",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "266d53f270093000ad5b9ffcc4f2b9e622b39dd67b8ba79f90185b319e735d44"
+    },
+    {
+      "id": "t24",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "241de42333a97b17388ce58bfedf8f00ed7959c998c6a1d1f9f3d7cebe66ebc2"
+    },
+    {
+      "id": "t24",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "f87fdb194b1e5ee2d3579e8438c8280dff1a820fdd7269466e72e80521b661a9"
+    },
+    {
+      "id": "t24",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "266d53f270093000ad5b9ffcc4f2b9e622b39dd67b8ba79f90185b319e735d44"
+    },
+    {
+      "id": "t25",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "north"
+      ],
+      "success": false,
+      "hash": "6bd32510109343453e88b1476204a6dd466869b2a6b3519591b20663cbef5b40"
+    },
+    {
+      "id": "t25",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "9af3a653473cbdd57f083f4240f2e3a079c0d1eaa2e59684d9a264ca9ce00384"
+    },
+    {
+      "id": "t25",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "0bca554cbfc11aa9268dd42761f4d0e433cf8dd5cf873a10a3e8a1eb3487f637"
+    },
+    {
+      "id": "t25",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "west"
+      ],
+      "success": false,
+      "hash": "50e4e084d4144562b33030b6bd32cfce2ede0846185ed277729e5ce8f1fd430e"
+    },
+    {
+      "id": "t26",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "2f5e1ce0ceba5fe27aa8e46c8c38e8b10107c04e918ba43712696448c50e1424"
+    },
+    {
+      "id": "t26",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "00c20e8d7c6b4e130521d78af4050055d7378fcbf3a14ac12f427c64620dd79a"
+    },
+    {
+      "id": "t26",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "d433f49c78ef2c3b282717f32c23cd2d0395cab12c8703ccebf273e83e48c99e"
+    },
+    {
+      "id": "t26",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "west"
+      ],
+      "success": false,
+      "hash": "2f5e1ce0ceba5fe27aa8e46c8c38e8b10107c04e918ba43712696448c50e1424"
+    },
+    {
+      "id": "t27",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "720d6ebec537e043aeed55985609561e868c518c7c4928d515d91077ba0ddd9d"
+    },
+    {
+      "id": "t27",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "720d6ebec537e043aeed55985609561e868c518c7c4928d515d91077ba0ddd9d"
+    },
+    {
+      "id": "t27",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "720d6ebec537e043aeed55985609561e868c518c7c4928d515d91077ba0ddd9d"
+    },
+    {
+      "id": "t27",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "720d6ebec537e043aeed55985609561e868c518c7c4928d515d91077ba0ddd9d"
+    },
+    {
+      "id": "t28",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "f21a08203043cf9b60fd4a7a093a3157c6816af42bce985c5114ec8d68541f34"
+    },
+    {
+      "id": "t28",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "185c11ff446e98301b0edc1b7f12c4d37a0cb4313c30c7dc52562362dd2a0425"
+    },
+    {
+      "id": "t28",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "708d5a51a1088fbc01a2928f2b8090c39981073cbb77cdd5defc8171cf6b1473"
+    },
+    {
+      "id": "t28",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "f21a08203043cf9b60fd4a7a093a3157c6816af42bce985c5114ec8d68541f34"
+    },
+    {
+      "id": "t29",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "53982fea6ba25be3a0ee8fc1b568dbc66c649f08b614b084844baede7e6e889c"
+    },
+    {
+      "id": "t29",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "53982fea6ba25be3a0ee8fc1b568dbc66c649f08b614b084844baede7e6e889c"
+    },
+    {
+      "id": "t29",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "c9f3cdac6421aecbb7c2af533ad4f5ee9ce329af03dd1488b1fd63d5aed63610"
+    },
+    {
+      "id": "t29",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "c9f3cdac6421aecbb7c2af533ad4f5ee9ce329af03dd1488b1fd63d5aed63610"
+    },
+    {
+      "id": "t30",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "389f1f33d6cea55fa3226429480d1fe4d7a3667e5e17e03b946b03e340c3aad6"
+    },
+    {
+      "id": "t30",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "1fa12dfb2d81fd591464008414c40a7099d8bb798af43bbec3b1c588255e8969"
+    },
+    {
+      "id": "t30",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "1fa12dfb2d81fd591464008414c40a7099d8bb798af43bbec3b1c588255e8969"
+    },
+    {
+      "id": "t30",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "1fa12dfb2d81fd591464008414c40a7099d8bb798af43bbec3b1c588255e8969"
+    },
+    {
+      "id": "t31",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "9476bb4c26a186f80d7531d8f49aab4671ec7964be0da73cbcd4bd0eb372e456"
+    },
+    {
+      "id": "t31",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "4e5fcfcf17b3613d0bf4272e7e56fcc29b3c6d9b37aee2ed84c2ea9f0a5d68b8"
+    },
+    {
+      "id": "t31",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "d4562bde432012ca8df5a52c1b1ba6ba4c73b5b63de5e61f86323d850d7af325"
+    },
+    {
+      "id": "t31",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "9476bb4c26a186f80d7531d8f49aab4671ec7964be0da73cbcd4bd0eb372e456"
+    },
+    {
+      "id": "t32",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "36cd459f55678bb88b6df0654f198585c57f737b3d7bb92d44e2afddd92d9ad9"
+    },
+    {
+      "id": "t32",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "a7e83b6ef18214f5b1eb25fadbae8a840727492b502bed7d54e8a67b8a3e07e0"
+    },
+    {
+      "id": "t32",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "36cd459f55678bb88b6df0654f198585c57f737b3d7bb92d44e2afddd92d9ad9"
+    },
+    {
+      "id": "t32",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "36cd459f55678bb88b6df0654f198585c57f737b3d7bb92d44e2afddd92d9ad9"
+    },
+    {
+      "id": "t33",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "ed52facb481c33dab3ca982e822fc63f31ca5af7544260b48e4ebc053c973fff"
+    },
+    {
+      "id": "t33",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "3785ce90d19a9aaaf5fabb841d169d604cfa51f082c863370350a492e8474576"
+    },
+    {
+      "id": "t33",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "ed52facb481c33dab3ca982e822fc63f31ca5af7544260b48e4ebc053c973fff"
+    },
+    {
+      "id": "t33",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "ed52facb481c33dab3ca982e822fc63f31ca5af7544260b48e4ebc053c973fff"
+    },
+    {
+      "id": "t34",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "1f04e3fe36c3a5f980fea303a14c5edbe6bb65e55fa19f5a529f404c3e3a4e5f"
+    },
+    {
+      "id": "t34",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "1f04e3fe36c3a5f980fea303a14c5edbe6bb65e55fa19f5a529f404c3e3a4e5f"
+    },
+    {
+      "id": "t34",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "da6ca5584aa9008163b2842c799d3a4eee75a563a2554ba5ce48f5d4e317f76e"
+    },
+    {
+      "id": "t34",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "9bff5ebd508f00ed42d7336f8931f9a2aa00ae75febf3bb35022cf1a5d631367"
+    },
+    {
+      "id": "t35",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "west"
+      ],
+      "success": false,
+      "hash": "457395ee09852833d08c753c7f1184cb2669c6bead3aca05366a661fb2cf8734"
+    },
+    {
+      "id": "t35",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "west"
+      ],
+      "success": false,
+      "hash": "8b08cd6be0a5fe324f4bc7032557be86115590f80d8d52a5034232c7b76a729b"
+    },
+    {
+      "id": "t35",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "88fe626cec47fc1ae4ac20f33cc1fbb8505be229e62cb8e4d2a7db6a296f693b"
+    },
+    {
+      "id": "t35",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "west"
+      ],
+      "success": false,
+      "hash": "457395ee09852833d08c753c7f1184cb2669c6bead3aca05366a661fb2cf8734"
+    },
+    {
+      "id": "t36",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "west"
+      ],
+      "success": false,
+      "hash": "a4035482eb6579b3488540303a86c3cfd6af06d12432bc1a13bd574476687fee"
+    },
+    {
+      "id": "t36",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "west"
+      ],
+      "success": false,
+      "hash": "a4035482eb6579b3488540303a86c3cfd6af06d12432bc1a13bd574476687fee"
+    },
+    {
+      "id": "t36",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "6c4d59185e48e7310d72ce5e23175bf1c50707c513f0cc329c1131dff9ecc3f0"
+    },
+    {
+      "id": "t36",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "west"
+      ],
+      "success": false,
+      "hash": "a4035482eb6579b3488540303a86c3cfd6af06d12432bc1a13bd574476687fee"
+    },
+    {
+      "id": "t37",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "c1821674ebd7d5345d15978ed7a55b863012f2f1c58b65f86bf058e3f5fa1443"
+    },
+    {
+      "id": "t37",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "5297829c24af43dd5992c68170a0b90f86e5970c78094079604d23e711968962"
+    },
+    {
+      "id": "t37",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "8351950ccb19dc83b4097a3048c275ddd06a1e92610f08001bc042502bc5e186"
+    },
+    {
+      "id": "t37",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "c1821674ebd7d5345d15978ed7a55b863012f2f1c58b65f86bf058e3f5fa1443"
+    },
+    {
+      "id": "t38",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "north",
+        "north"
+      ],
+      "success": true,
+      "hash": "f86abd5592a1bb1a305561be87a097c8f75cf06df0e2dc41d8acbf3dedff2fee"
+    },
+    {
+      "id": "t38",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "da64a0b276f8228b353fb290fc6d35d2b0582ed7d3a4c677e3d41bae8db53b94"
+    },
+    {
+      "id": "t38",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "2c172775cbe04bc9b54edd508b56a2360d156b4559e23cc45a8f089a2865f6eb"
+    },
+    {
+      "id": "t38",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "west"
+      ],
+      "success": false,
+      "hash": "aecf800a4d2c8c68e09e11ac847376aeb06fd6086bd85276a1c36484d4874eb6"
+    },
+    {
+      "id": "t39",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "1fec5f37f93069d46780d3967a5318d0489171cd6d7705133d2213dce0541762"
+    },
+    {
+      "id": "t39",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "5251b104c37aa4acfd20aa18ab6beb0d8c09d636251ff63320c7237f49250cee"
+    },
+    {
+      "id": "t39",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "0b3eb3b24e2e374b2f5747410c4b55f3a2d8bf1926ea1495a6379d94a5a21a13"
+    },
+    {
+      "id": "t39",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "1fec5f37f93069d46780d3967a5318d0489171cd6d7705133d2213dce0541762"
+    },
+    {
+      "id": "t40",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "b5a3a8233f78ee9c88f10890975c91a83d60860f6f2461ca57d04d9a170a2b8b"
+    },
+    {
+      "id": "t40",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "4ed3fde29065c6d49e4162a5c9e50bf0b33020926e5422acaa60496fb8342409"
+    },
+    {
+      "id": "t40",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "eb790544b351852c01cec33c395956c7f5e1369d48477b26c298ac085648e44a"
+    },
+    {
+      "id": "t40",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "eb790544b351852c01cec33c395956c7f5e1369d48477b26c298ac085648e44a"
+    },
+    {
+      "id": "t41",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "99862aede778eff9f01b414fb1b64d359b123c5b004dee1c358f2b3acd7dfd7e"
+    },
+    {
+      "id": "t41",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "north"
+      ],
+      "success": false,
+      "hash": "99862aede778eff9f01b414fb1b64d359b123c5b004dee1c358f2b3acd7dfd7e"
+    },
+    {
+      "id": "t41",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "f87223c84e3b8f25952c461bc04b0752dc11bf1da1672a09d272ab873138fbc9"
+    },
+    {
+      "id": "t41",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "f87223c84e3b8f25952c461bc04b0752dc11bf1da1672a09d272ab873138fbc9"
+    },
+    {
+      "id": "t42",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "east"
+      ],
+      "success": false,
+      "hash": "5bfeb766082aa89f8f8b6c10a655527807f8081e4752254c727712849a6bebdd"
+    },
+    {
+      "id": "t42",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "f9f1ffd0abb1e30bbecd2996bda5cf44d1f516945c750bf58a0c0579c841f695"
+    },
+    {
+      "id": "t42",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "f9f1ffd0abb1e30bbecd2996bda5cf44d1f516945c750bf58a0c0579c841f695"
+    },
+    {
+      "id": "t42",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "f9f1ffd0abb1e30bbecd2996bda5cf44d1f516945c750bf58a0c0579c841f695"
+    },
+    {
+      "id": "t43",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "7163db1adcd4e1411a81ee8a070bc3f4a2173830a5e99ed49200daf071190568"
+    },
+    {
+      "id": "t43",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "6d65f72785c89925db7e7c356232291a6b34ee69eebcbac94e1feaaa9fb22179"
+    },
+    {
+      "id": "t43",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "7163db1adcd4e1411a81ee8a070bc3f4a2173830a5e99ed49200daf071190568"
+    },
+    {
+      "id": "t43",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "7163db1adcd4e1411a81ee8a070bc3f4a2173830a5e99ed49200daf071190568"
+    },
+    {
+      "id": "t44",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "4b76b6c66ca4c989e8c914aa49f693f235dd1157df90f7e566f6956b31123950"
+    },
+    {
+      "id": "t44",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "4b76b6c66ca4c989e8c914aa49f693f235dd1157df90f7e566f6956b31123950"
+    },
+    {
+      "id": "t44",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "4b76b6c66ca4c989e8c914aa49f693f235dd1157df90f7e566f6956b31123950"
+    },
+    {
+      "id": "t44",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "4b76b6c66ca4c989e8c914aa49f693f235dd1157df90f7e566f6956b31123950"
+    },
+    {
+      "id": "t45",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "65c41863fb74054756d79d078785d63be6b0dc3a97f3dc4eaec7d11dc4186091"
+    },
+    {
+      "id": "t45",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "65c41863fb74054756d79d078785d63be6b0dc3a97f3dc4eaec7d11dc4186091"
+    },
+    {
+      "id": "t45",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "65c41863fb74054756d79d078785d63be6b0dc3a97f3dc4eaec7d11dc4186091"
+    },
+    {
+      "id": "t45",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "west"
+      ],
+      "success": false,
+      "hash": "874bd9dc7b92969241c8dedc29c0664c1d5badca78bfc3c02fd86869eb9b15dd"
+    },
+    {
+      "id": "t46",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "north",
+        "north"
+      ],
+      "success": true,
+      "hash": "31e28ca63e9b823513d31452ac869e87e17c9c7c6d9f6877d27d064043c34a92"
+    },
+    {
+      "id": "t46",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "8cc25ba806ebb082359cd8769cf89921eb687653693e5eab294f018f4ce135c3"
+    },
+    {
+      "id": "t46",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "ed3a0014d1212525850fb6914e5adaeedf8eb701b17807bbfb0590b863539f74"
+    },
+    {
+      "id": "t46",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "east",
+        "west"
+      ],
+      "success": false,
+      "hash": "9e0242fd784de469eacdb1ae5700da0d0bd9f6fdbd1cb3130bfaa0834b459c50"
+    },
+    {
+      "id": "t47",
+      "goal": "north",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "5fe10f8ed8d37243dc208b0a70b5dd2eaa525c1f11c36cfcb09c423163a3a44a"
+    },
+    {
+      "id": "t47",
+      "goal": "east",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "5fe10f8ed8d37243dc208b0a70b5dd2eaa525c1f11c36cfcb09c423163a3a44a"
+    },
+    {
+      "id": "t47",
+      "goal": "south",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "5fe10f8ed8d37243dc208b0a70b5dd2eaa525c1f11c36cfcb09c423163a3a44a"
+    },
+    {
+      "id": "t47",
+      "goal": "west",
+      "first_centered": 0,
+      "second_centered": 1,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "5fe10f8ed8d37243dc208b0a70b5dd2eaa525c1f11c36cfcb09c423163a3a44a"
+    },
+    {
+      "id": "t00",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "56bdd70823d2d85d1ecbc57a0dc27e270c1aec60936e55ef1c93c7c36861932c"
+    },
+    {
+      "id": "t00",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "358d4eabecf19c3870325dfefccfcf9e56c8a004b9fe76d047938178fc2a5c26"
+    },
+    {
+      "id": "t00",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "68cba6a946e4eab24d7aa7333ee98a8e3ecac04a1fca389b4c2d1121d0cb0b49"
+    },
+    {
+      "id": "t00",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "56bdd70823d2d85d1ecbc57a0dc27e270c1aec60936e55ef1c93c7c36861932c"
+    },
+    {
+      "id": "t01",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "south"
+      ],
+      "success": false,
+      "hash": "f51a91dcef16fe8abdf71cba76b60ec798f7f70345e29f91fd9901176000feb0"
+    },
+    {
+      "id": "t01",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "007d39c2fdab25d5640317460514e9509fb88985693b809d1b215f995a57dfb9"
+    },
+    {
+      "id": "t01",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "4ed1e46546b23a5a544087dc8059ab3324d8e05ef55c377f81152f0a58a4514c"
+    },
+    {
+      "id": "t01",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "4ed1e46546b23a5a544087dc8059ab3324d8e05ef55c377f81152f0a58a4514c"
+    },
+    {
+      "id": "t02",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "1de79617072eb1335f88cbcdc5e1184694f71689dec271bb5f4e8c1cb6430f01"
+    },
+    {
+      "id": "t02",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "0fae82f72c4dd62dbf16253c187d53602687e942e04b3b5e49d58f19c5c54ff5"
+    },
+    {
+      "id": "t02",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "1de79617072eb1335f88cbcdc5e1184694f71689dec271bb5f4e8c1cb6430f01"
+    },
+    {
+      "id": "t02",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "south"
+      ],
+      "success": false,
+      "hash": "93a39fc936acfa11726fc43921c70bda36f7e045ea500b31f6007f7b6b9e89db"
+    },
+    {
+      "id": "t03",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "7f9f8a8b03e85883f275b4bc531569f7c562305a9f0d043659888e5a2cfdbca9"
+    },
+    {
+      "id": "t03",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "7f9f8a8b03e85883f275b4bc531569f7c562305a9f0d043659888e5a2cfdbca9"
+    },
+    {
+      "id": "t03",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "east"
+      ],
+      "success": false,
+      "hash": "ca80d5fdf0e68582a40ce76e265c2c67a1336e1fa556af8e2dd0ef5ae72c09f9"
+    },
+    {
+      "id": "t03",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "e1ad4aa403ad1a553f01244153b574db6c5ac2061d453073c4bfad1970423117"
+    },
+    {
+      "id": "t04",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "d74c13bad5b8569d1e4fb7f3cb256e234f2a95308c319000fa47efb6d2b26b09"
+    },
+    {
+      "id": "t04",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "a1bd57d6c4206b362ee443b422e959a0da5ea6d43904233ae38dea16309d363f"
+    },
+    {
+      "id": "t04",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "699e8dc4e51b267b886608358fe86a684509898ea686206f1e1f9d6260dab87d"
+    },
+    {
+      "id": "t04",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "north"
+      ],
+      "success": false,
+      "hash": "b4cb6b7464ce4301bcbdf97e2e8f06dff9c5f04203c7e897bc493213d33f32b0"
+    },
+    {
+      "id": "t05",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "east"
+      ],
+      "success": false,
+      "hash": "0a4c7e09deec4570bddea44d00d65e9e5337fa577a8784161af755a377d96541"
+    },
+    {
+      "id": "t05",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "4c01e6aba1532e630cc7710b0f8527400d707f07b50b249d75df5991fc43e198"
+    },
+    {
+      "id": "t05",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "5490ea2b2faa39f04eee9e85983c766d4292d9cf7a2ecc79e111e15b972ddae2"
+    },
+    {
+      "id": "t05",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "5490ea2b2faa39f04eee9e85983c766d4292d9cf7a2ecc79e111e15b972ddae2"
+    },
+    {
+      "id": "t06",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "72d9b93396e322fd0e822e054dd3e30d0b735ed54917aa5e577666a7a8b7b287"
+    },
+    {
+      "id": "t06",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "72d9b93396e322fd0e822e054dd3e30d0b735ed54917aa5e577666a7a8b7b287"
+    },
+    {
+      "id": "t06",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "d489f2e1520eaeda9326dfc6e7cc6149cedb2daa69e8ef279254c952857c46b0"
+    },
+    {
+      "id": "t06",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "south"
+      ],
+      "success": false,
+      "hash": "eb7b2616b8d3c9d8c5effacdb80706792570f5a3151f824b59e711a8f27d5951"
+    },
+    {
+      "id": "t07",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "3b8c282665925339253d2754ecdd460a76e689f051a893b84f680bbb354346a0"
+    },
+    {
+      "id": "t07",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "b2baa3745c3736458bcf69e172b81d7dca90ea65f13dd35a69593dead57f70c3"
+    },
+    {
+      "id": "t07",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "3b8c282665925339253d2754ecdd460a76e689f051a893b84f680bbb354346a0"
+    },
+    {
+      "id": "t07",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "3b8c282665925339253d2754ecdd460a76e689f051a893b84f680bbb354346a0"
+    },
+    {
+      "id": "t08",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "south"
+      ],
+      "success": false,
+      "hash": "d5ca700539920d84c19d2845a3d1be99115bdf50e5e79a61779669b41a9dc685"
+    },
+    {
+      "id": "t08",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "3566903ad259acf59d855030388e5e23ad46dcb9b857988ba0dd0ad3e8f7a79b"
+    },
+    {
+      "id": "t08",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "3566903ad259acf59d855030388e5e23ad46dcb9b857988ba0dd0ad3e8f7a79b"
+    },
+    {
+      "id": "t08",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "south"
+      ],
+      "success": false,
+      "hash": "2b36e5db2c7366e8c5b7885a1da210217fac903bc4b5850428ab9a5e754204e7"
+    },
+    {
+      "id": "t09",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "north"
+      ],
+      "success": true,
+      "hash": "42e8024c787afdbacc73bd7a289d1ab8bf5bf38de9abf78db1985b160ab1db84"
+    },
+    {
+      "id": "t09",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "3ab9beac679076419e590a33865a234b6a5a451c3b01df8d87bdd73ce22e009c"
+    },
+    {
+      "id": "t09",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "6672e9b1fcb31dc3981e084ad934bc38d0027b2581462b59825e57b602cba92c"
+    },
+    {
+      "id": "t09",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "d73625dfdbd5d8d651b21e534684d6ddabc3164e2c83410eea94adb5d0b030a9"
+    },
+    {
+      "id": "t10",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "037dcf92e801ccf268f5340977429da215547e995f0b8ce4cf50606ceeb3fba5"
+    },
+    {
+      "id": "t10",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "8b152c46ed43b8070cc11a39bc1ca151a9945eb40d3702e32eaddbf40de4529c"
+    },
+    {
+      "id": "t10",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "33775432437d7cabed43fdb5ddf888210ae3bd3953e3aaa436f86e67a2907fb3"
+    },
+    {
+      "id": "t10",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "037dcf92e801ccf268f5340977429da215547e995f0b8ce4cf50606ceeb3fba5"
+    },
+    {
+      "id": "t11",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "south"
+      ],
+      "success": false,
+      "hash": "78a31c527b6fe931e1f9b9ba5bf00a6c4e1f7b1f10acd771c8843a7b4bfc478f"
+    },
+    {
+      "id": "t11",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "14ce3fa1bf8a6b4566a1c681685e0633488e4852c4c32b4fb7001135b8d186f2"
+    },
+    {
+      "id": "t11",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "d15c6ee7bbca93c5916dc1bc25cba5ac8df470b0fb3d15797f3c2df304d6da63"
+    },
+    {
+      "id": "t11",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "south"
+      ],
+      "success": false,
+      "hash": "37f8ce87ec3f89d6e9b7f64053946039267fbc88bb96eaec1eb293b6cead4219"
+    },
+    {
+      "id": "t12",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "67c8058c3b2c9e6f1c15ddeabb1f180a3911025b29060439a2ae14be86f40c14"
+    },
+    {
+      "id": "t12",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "950a145ac70c0b1cade25abd59dc287768eac61deb5718a14df263ec994859c3"
+    },
+    {
+      "id": "t12",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "67c8058c3b2c9e6f1c15ddeabb1f180a3911025b29060439a2ae14be86f40c14"
+    },
+    {
+      "id": "t12",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "67c8058c3b2c9e6f1c15ddeabb1f180a3911025b29060439a2ae14be86f40c14"
+    },
+    {
+      "id": "t13",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "d7c94741129c83c3dc01dc95252da4dbf95abd9e5219a1f2560fb0f76bfdaffc"
+    },
+    {
+      "id": "t13",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "50e49d9c1ddbdc1c7876a8ba809347ec95ed9ae4e7f9afb61a21b3443d7ba8d6"
+    },
+    {
+      "id": "t13",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "d7c94741129c83c3dc01dc95252da4dbf95abd9e5219a1f2560fb0f76bfdaffc"
+    },
+    {
+      "id": "t13",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "d7c94741129c83c3dc01dc95252da4dbf95abd9e5219a1f2560fb0f76bfdaffc"
+    },
+    {
+      "id": "t14",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "5ee4f11f07883883ec6a36ffe54a908a3b919e01c6d5a5f6e741fcc713054506"
+    },
+    {
+      "id": "t14",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "5ee4f11f07883883ec6a36ffe54a908a3b919e01c6d5a5f6e741fcc713054506"
+    },
+    {
+      "id": "t14",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "0857c114727c831faf5c652e32224b4b988b4f3f33fe6e4da51413a94c3a4ceb"
+    },
+    {
+      "id": "t14",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "0857c114727c831faf5c652e32224b4b988b4f3f33fe6e4da51413a94c3a4ceb"
+    },
+    {
+      "id": "t15",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "ee8ce08d7d0d56f7390c7484c056897c6bad6b842db1553e7fc6d53bb4d98f6f"
+    },
+    {
+      "id": "t15",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "3e67edcc31e50913a14ec53621e2667e2099513d0ad37eec4dd86a0bc049811a"
+    },
+    {
+      "id": "t15",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "3e67edcc31e50913a14ec53621e2667e2099513d0ad37eec4dd86a0bc049811a"
+    },
+    {
+      "id": "t15",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "3e67edcc31e50913a14ec53621e2667e2099513d0ad37eec4dd86a0bc049811a"
+    },
+    {
+      "id": "t16",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "east"
+      ],
+      "success": false,
+      "hash": "9e0bf302e85ff42798e697531099b827944969cd13f4a8b1f79c7f963ac39020"
+    },
+    {
+      "id": "t16",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "a66ed7836e11c4a8006c5eb2292a174a3d8866403f921798a0a91ab948f3abf7"
+    },
+    {
+      "id": "t16",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "95736fea45b0a06f8e66d9c8291766b8fecddb8315e0363312999a09a9023285"
+    },
+    {
+      "id": "t16",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "622f75bff403f6777b7361dbad7b89b65d1b827c094f64bfcdcc2b67872fdba7"
+    },
+    {
+      "id": "t17",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "821a5372cf7c3907dd82b4ae7a6a49aaf49d3fb8f4ec9f1ade9d37b68af4fcce"
+    },
+    {
+      "id": "t17",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "821a5372cf7c3907dd82b4ae7a6a49aaf49d3fb8f4ec9f1ade9d37b68af4fcce"
+    },
+    {
+      "id": "t17",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "addd55816997ae36fc6e21a49bda4ed2b0091c3825c421d262cbefdf6e3b868a"
+    },
+    {
+      "id": "t17",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "821a5372cf7c3907dd82b4ae7a6a49aaf49d3fb8f4ec9f1ade9d37b68af4fcce"
+    },
+    {
+      "id": "t18",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "ac88f5f0526cbd52d8a652dfe4f2c692fcf1decde73495a051e1e3828d9f1962"
+    },
+    {
+      "id": "t18",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "ac88f5f0526cbd52d8a652dfe4f2c692fcf1decde73495a051e1e3828d9f1962"
+    },
+    {
+      "id": "t18",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "d56d3c557c6833fc0305d2d786c6ef76c310b44ef61d6df56b1a0ca818c541cd"
+    },
+    {
+      "id": "t18",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "south"
+      ],
+      "success": false,
+      "hash": "20812caa870449d05c10d36a8893b81cbd71f9dcaefed4bd6849ccd78b7103a7"
+    },
+    {
+      "id": "t19",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "95d29c78190ad08046026657b777ffd15b60b8e945b0b4c0834894d09ca868e3"
+    },
+    {
+      "id": "t19",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "95d29c78190ad08046026657b777ffd15b60b8e945b0b4c0834894d09ca868e3"
+    },
+    {
+      "id": "t19",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "95d29c78190ad08046026657b777ffd15b60b8e945b0b4c0834894d09ca868e3"
+    },
+    {
+      "id": "t19",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "95d29c78190ad08046026657b777ffd15b60b8e945b0b4c0834894d09ca868e3"
+    },
+    {
+      "id": "t20",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "2355a10814bed0224e025c010ce28c9b0932bc5e4203ad9a4730e4d1b85a5c9f"
+    },
+    {
+      "id": "t20",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "1028e9c05c8b7a659f2197bf55f58de533bb0b27adb334be0f6ee84a9c9a9e5b"
+    },
+    {
+      "id": "t20",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "52a7558c5be1ea45d5d6809c840e8bdc34787c61a572cefcccc98ba3100a2ebd"
+    },
+    {
+      "id": "t20",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "2355a10814bed0224e025c010ce28c9b0932bc5e4203ad9a4730e4d1b85a5c9f"
+    },
+    {
+      "id": "t21",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "135214165b4b65c52d5e6e649155a7cdbc7f2f8678c6ad2eba3bd775962983dc"
+    },
+    {
+      "id": "t21",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "de4bd5a8ce837400b9b07ac343eb2a987669389cb99629156256aa2e1b7cd8cd"
+    },
+    {
+      "id": "t21",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "de4bd5a8ce837400b9b07ac343eb2a987669389cb99629156256aa2e1b7cd8cd"
+    },
+    {
+      "id": "t21",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "de4bd5a8ce837400b9b07ac343eb2a987669389cb99629156256aa2e1b7cd8cd"
+    },
+    {
+      "id": "t22",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "9216116e440927cc742eae4fb3221907151734d1709b720043ef79049974debf"
+    },
+    {
+      "id": "t22",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "9216116e440927cc742eae4fb3221907151734d1709b720043ef79049974debf"
+    },
+    {
+      "id": "t22",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "9216116e440927cc742eae4fb3221907151734d1709b720043ef79049974debf"
+    },
+    {
+      "id": "t22",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "4a309990b0d7c8cc4dc906bb9bba4ceda48375911a53e0c6385f3ba571c77b96"
+    },
+    {
+      "id": "t23",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "south"
+      ],
+      "success": false,
+      "hash": "f90e290e7e8a3e5a5bdb678a1a5f4775bf844203e870a0731ee0445d8847f548"
+    },
+    {
+      "id": "t23",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "49a35fd0c17c09412f8054e4d36fcd19e546c6ac00ce2b7d369a3a58268f216c"
+    },
+    {
+      "id": "t23",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "south"
+      ],
+      "success": false,
+      "hash": "f90e290e7e8a3e5a5bdb678a1a5f4775bf844203e870a0731ee0445d8847f548"
+    },
+    {
+      "id": "t23",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "49a35fd0c17c09412f8054e4d36fcd19e546c6ac00ce2b7d369a3a58268f216c"
+    },
+    {
+      "id": "t24",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "266d53f270093000ad5b9ffcc4f2b9e622b39dd67b8ba79f90185b319e735d44"
+    },
+    {
+      "id": "t24",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "241de42333a97b17388ce58bfedf8f00ed7959c998c6a1d1f9f3d7cebe66ebc2"
+    },
+    {
+      "id": "t24",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "f87fdb194b1e5ee2d3579e8438c8280dff1a820fdd7269466e72e80521b661a9"
+    },
+    {
+      "id": "t24",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "266d53f270093000ad5b9ffcc4f2b9e622b39dd67b8ba79f90185b319e735d44"
+    },
+    {
+      "id": "t25",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "east"
+      ],
+      "success": false,
+      "hash": "6bd32510109343453e88b1476204a6dd466869b2a6b3519591b20663cbef5b40"
+    },
+    {
+      "id": "t25",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "9af3a653473cbdd57f083f4240f2e3a079c0d1eaa2e59684d9a264ca9ce00384"
+    },
+    {
+      "id": "t25",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "50e4e084d4144562b33030b6bd32cfce2ede0846185ed277729e5ce8f1fd430e"
+    },
+    {
+      "id": "t25",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "50e4e084d4144562b33030b6bd32cfce2ede0846185ed277729e5ce8f1fd430e"
+    },
+    {
+      "id": "t26",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "east"
+      ],
+      "success": false,
+      "hash": "75cd064682389e35f662d191829418fac6f969918030cedd960db23a2d39c34f"
+    },
+    {
+      "id": "t26",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "00c20e8d7c6b4e130521d78af4050055d7378fcbf3a14ac12f427c64620dd79a"
+    },
+    {
+      "id": "t26",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "d433f49c78ef2c3b282717f32c23cd2d0395cab12c8703ccebf273e83e48c99e"
+    },
+    {
+      "id": "t26",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "2f5e1ce0ceba5fe27aa8e46c8c38e8b10107c04e918ba43712696448c50e1424"
+    },
+    {
+      "id": "t27",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "720d6ebec537e043aeed55985609561e868c518c7c4928d515d91077ba0ddd9d"
+    },
+    {
+      "id": "t27",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "720d6ebec537e043aeed55985609561e868c518c7c4928d515d91077ba0ddd9d"
+    },
+    {
+      "id": "t27",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "720d6ebec537e043aeed55985609561e868c518c7c4928d515d91077ba0ddd9d"
+    },
+    {
+      "id": "t27",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "south"
+      ],
+      "success": false,
+      "hash": "25cd42ae1cf2ecdedd71e70285db87b1edc91033167b5248e8b5f20bdd61675e"
+    },
+    {
+      "id": "t28",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "3a9eb517b4eb1b901ee39a3b08f454fd947cabce495fbb6bd739ba9dc594e8c4"
+    },
+    {
+      "id": "t28",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "185c11ff446e98301b0edc1b7f12c4d37a0cb4313c30c7dc52562362dd2a0425"
+    },
+    {
+      "id": "t28",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "708d5a51a1088fbc01a2928f2b8090c39981073cbb77cdd5defc8171cf6b1473"
+    },
+    {
+      "id": "t28",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "3a9eb517b4eb1b901ee39a3b08f454fd947cabce495fbb6bd739ba9dc594e8c4"
+    },
+    {
+      "id": "t29",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "east"
+      ],
+      "success": false,
+      "hash": "c1a37f817525c44bacb456037e1a4b849756b02787a5ddf849b64292a2c7e8df"
+    },
+    {
+      "id": "t29",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "53982fea6ba25be3a0ee8fc1b568dbc66c649f08b614b084844baede7e6e889c"
+    },
+    {
+      "id": "t29",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "c9f3cdac6421aecbb7c2af533ad4f5ee9ce329af03dd1488b1fd63d5aed63610"
+    },
+    {
+      "id": "t29",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "5ef83b8f3a344e9b870bd008fa0f5e6a5cbfb02c07198d6c3ee8f7bb7626d2f5"
+    },
+    {
+      "id": "t30",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "389f1f33d6cea55fa3226429480d1fe4d7a3667e5e17e03b946b03e340c3aad6"
+    },
+    {
+      "id": "t30",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "389f1f33d6cea55fa3226429480d1fe4d7a3667e5e17e03b946b03e340c3aad6"
+    },
+    {
+      "id": "t30",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "1fa12dfb2d81fd591464008414c40a7099d8bb798af43bbec3b1c588255e8969"
+    },
+    {
+      "id": "t30",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "south"
+      ],
+      "success": false,
+      "hash": "8ec1df434ad5e1a6ad34ea94bafb28b9a886633cb3eda4732483fc56b9e5f20f"
+    },
+    {
+      "id": "t31",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "9476bb4c26a186f80d7531d8f49aab4671ec7964be0da73cbcd4bd0eb372e456"
+    },
+    {
+      "id": "t31",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "4e5fcfcf17b3613d0bf4272e7e56fcc29b3c6d9b37aee2ed84c2ea9f0a5d68b8"
+    },
+    {
+      "id": "t31",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "d4562bde432012ca8df5a52c1b1ba6ba4c73b5b63de5e61f86323d850d7af325"
+    },
+    {
+      "id": "t31",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "9476bb4c26a186f80d7531d8f49aab4671ec7964be0da73cbcd4bd0eb372e456"
+    },
+    {
+      "id": "t32",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "36cd459f55678bb88b6df0654f198585c57f737b3d7bb92d44e2afddd92d9ad9"
+    },
+    {
+      "id": "t32",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "a7e83b6ef18214f5b1eb25fadbae8a840727492b502bed7d54e8a67b8a3e07e0"
+    },
+    {
+      "id": "t32",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "36cd459f55678bb88b6df0654f198585c57f737b3d7bb92d44e2afddd92d9ad9"
+    },
+    {
+      "id": "t32",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "36cd459f55678bb88b6df0654f198585c57f737b3d7bb92d44e2afddd92d9ad9"
+    },
+    {
+      "id": "t33",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "ed52facb481c33dab3ca982e822fc63f31ca5af7544260b48e4ebc053c973fff"
+    },
+    {
+      "id": "t33",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "cc537d3d334523e7da985ffa4ea9307bca45302e4b19d1301396a4178c7ac002"
+    },
+    {
+      "id": "t33",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "ed52facb481c33dab3ca982e822fc63f31ca5af7544260b48e4ebc053c973fff"
+    },
+    {
+      "id": "t33",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "ed52facb481c33dab3ca982e822fc63f31ca5af7544260b48e4ebc053c973fff"
+    },
+    {
+      "id": "t34",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "1f04e3fe36c3a5f980fea303a14c5edbe6bb65e55fa19f5a529f404c3e3a4e5f"
+    },
+    {
+      "id": "t34",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "1f04e3fe36c3a5f980fea303a14c5edbe6bb65e55fa19f5a529f404c3e3a4e5f"
+    },
+    {
+      "id": "t34",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "da6ca5584aa9008163b2842c799d3a4eee75a563a2554ba5ce48f5d4e317f76e"
+    },
+    {
+      "id": "t34",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "9bff5ebd508f00ed42d7336f8931f9a2aa00ae75febf3bb35022cf1a5d631367"
+    },
+    {
+      "id": "t35",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "8b08cd6be0a5fe324f4bc7032557be86115590f80d8d52a5034232c7b76a729b"
+    },
+    {
+      "id": "t35",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "8b08cd6be0a5fe324f4bc7032557be86115590f80d8d52a5034232c7b76a729b"
+    },
+    {
+      "id": "t35",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "south"
+      ],
+      "success": false,
+      "hash": "457395ee09852833d08c753c7f1184cb2669c6bead3aca05366a661fb2cf8734"
+    },
+    {
+      "id": "t35",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "south"
+      ],
+      "success": false,
+      "hash": "457395ee09852833d08c753c7f1184cb2669c6bead3aca05366a661fb2cf8734"
+    },
+    {
+      "id": "t36",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "a4035482eb6579b3488540303a86c3cfd6af06d12432bc1a13bd574476687fee"
+    },
+    {
+      "id": "t36",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "0f3b32601e4e37276ffe2ff6ade3ef88b5a1c3a0e119761cd35f85d14d351490"
+    },
+    {
+      "id": "t36",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "a4035482eb6579b3488540303a86c3cfd6af06d12432bc1a13bd574476687fee"
+    },
+    {
+      "id": "t36",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "a4035482eb6579b3488540303a86c3cfd6af06d12432bc1a13bd574476687fee"
+    },
+    {
+      "id": "t37",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "c1821674ebd7d5345d15978ed7a55b863012f2f1c58b65f86bf058e3f5fa1443"
+    },
+    {
+      "id": "t37",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "5297829c24af43dd5992c68170a0b90f86e5970c78094079604d23e711968962"
+    },
+    {
+      "id": "t37",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "8351950ccb19dc83b4097a3048c275ddd06a1e92610f08001bc042502bc5e186"
+    },
+    {
+      "id": "t37",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "c1821674ebd7d5345d15978ed7a55b863012f2f1c58b65f86bf058e3f5fa1443"
+    },
+    {
+      "id": "t38",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "north"
+      ],
+      "success": true,
+      "hash": "f86abd5592a1bb1a305561be87a097c8f75cf06df0e2dc41d8acbf3dedff2fee"
+    },
+    {
+      "id": "t38",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "da64a0b276f8228b353fb290fc6d35d2b0582ed7d3a4c677e3d41bae8db53b94"
+    },
+    {
+      "id": "t38",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "2c172775cbe04bc9b54edd508b56a2360d156b4559e23cc45a8f089a2865f6eb"
+    },
+    {
+      "id": "t38",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "aecf800a4d2c8c68e09e11ac847376aeb06fd6086bd85276a1c36484d4874eb6"
+    },
+    {
+      "id": "t39",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "0b3eb3b24e2e374b2f5747410c4b55f3a2d8bf1926ea1495a6379d94a5a21a13"
+    },
+    {
+      "id": "t39",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "5251b104c37aa4acfd20aa18ab6beb0d8c09d636251ff63320c7237f49250cee"
+    },
+    {
+      "id": "t39",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "0b3eb3b24e2e374b2f5747410c4b55f3a2d8bf1926ea1495a6379d94a5a21a13"
+    },
+    {
+      "id": "t39",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "1fec5f37f93069d46780d3967a5318d0489171cd6d7705133d2213dce0541762"
+    },
+    {
+      "id": "t40",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "7f816d04cdadd13caf16ac44b469de14dd2d2974939086bdf046827e9a0df570"
+    },
+    {
+      "id": "t40",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "4ed3fde29065c6d49e4162a5c9e50bf0b33020926e5422acaa60496fb8342409"
+    },
+    {
+      "id": "t40",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "eb790544b351852c01cec33c395956c7f5e1369d48477b26c298ac085648e44a"
+    },
+    {
+      "id": "t40",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "7f816d04cdadd13caf16ac44b469de14dd2d2974939086bdf046827e9a0df570"
+    },
+    {
+      "id": "t41",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "f87223c84e3b8f25952c461bc04b0752dc11bf1da1672a09d272ab873138fbc9"
+    },
+    {
+      "id": "t41",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "f87223c84e3b8f25952c461bc04b0752dc11bf1da1672a09d272ab873138fbc9"
+    },
+    {
+      "id": "t41",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "f87223c84e3b8f25952c461bc04b0752dc11bf1da1672a09d272ab873138fbc9"
+    },
+    {
+      "id": "t41",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "f87223c84e3b8f25952c461bc04b0752dc11bf1da1672a09d272ab873138fbc9"
+    },
+    {
+      "id": "t42",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "4b7903f68d3a0aa06dbe704818b6757ac768ef6182af47883bd2e873ce907e6d"
+    },
+    {
+      "id": "t42",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "4b7903f68d3a0aa06dbe704818b6757ac768ef6182af47883bd2e873ce907e6d"
+    },
+    {
+      "id": "t42",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "f9f1ffd0abb1e30bbecd2996bda5cf44d1f516945c750bf58a0c0579c841f695"
+    },
+    {
+      "id": "t42",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "f9f1ffd0abb1e30bbecd2996bda5cf44d1f516945c750bf58a0c0579c841f695"
+    },
+    {
+      "id": "t43",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "7163db1adcd4e1411a81ee8a070bc3f4a2173830a5e99ed49200daf071190568"
+    },
+    {
+      "id": "t43",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "6d65f72785c89925db7e7c356232291a6b34ee69eebcbac94e1feaaa9fb22179"
+    },
+    {
+      "id": "t43",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "7163db1adcd4e1411a81ee8a070bc3f4a2173830a5e99ed49200daf071190568"
+    },
+    {
+      "id": "t43",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "cf9e5f106c5a5fcc555227df653c6c531e5f4d388bc10d6305b80a062463133b"
+    },
+    {
+      "id": "t44",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "4b76b6c66ca4c989e8c914aa49f693f235dd1157df90f7e566f6956b31123950"
+    },
+    {
+      "id": "t44",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "4b76b6c66ca4c989e8c914aa49f693f235dd1157df90f7e566f6956b31123950"
+    },
+    {
+      "id": "t44",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "4b76b6c66ca4c989e8c914aa49f693f235dd1157df90f7e566f6956b31123950"
+    },
+    {
+      "id": "t44",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "4b76b6c66ca4c989e8c914aa49f693f235dd1157df90f7e566f6956b31123950"
+    },
+    {
+      "id": "t45",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "65c41863fb74054756d79d078785d63be6b0dc3a97f3dc4eaec7d11dc4186091"
+    },
+    {
+      "id": "t45",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "65c41863fb74054756d79d078785d63be6b0dc3a97f3dc4eaec7d11dc4186091"
+    },
+    {
+      "id": "t45",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": false,
+      "hash": "65c41863fb74054756d79d078785d63be6b0dc3a97f3dc4eaec7d11dc4186091"
+    },
+    {
+      "id": "t45",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "west",
+        "east"
+      ],
+      "success": false,
+      "hash": "874bd9dc7b92969241c8dedc29c0664c1d5badca78bfc3c02fd86869eb9b15dd"
+    },
+    {
+      "id": "t46",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "9e0242fd784de469eacdb1ae5700da0d0bd9f6fdbd1cb3130bfaa0834b459c50"
+    },
+    {
+      "id": "t46",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "8cc25ba806ebb082359cd8769cf89921eb687653693e5eab294f018f4ce135c3"
+    },
+    {
+      "id": "t46",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "ed3a0014d1212525850fb6914e5adaeedf8eb701b17807bbfb0590b863539f74"
+    },
+    {
+      "id": "t46",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "north",
+        "south"
+      ],
+      "success": false,
+      "hash": "9e0242fd784de469eacdb1ae5700da0d0bd9f6fdbd1cb3130bfaa0834b459c50"
+    },
+    {
+      "id": "t47",
+      "goal": "north",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "south"
+      ],
+      "success": false,
+      "hash": "cfb42944b5ac91ac82c1a56b1ad835d9f378529d7cbf685228fd29cc1bd01619"
+    },
+    {
+      "id": "t47",
+      "goal": "east",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "east",
+        "east"
+      ],
+      "success": true,
+      "hash": "16f92c1a86af3d7d56cbe539953dc12e38c45c475490633ffba82658a560fc25"
+    },
+    {
+      "id": "t47",
+      "goal": "south",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": true,
+      "hash": "5fe10f8ed8d37243dc208b0a70b5dd2eaa525c1f11c36cfcb09c423163a3a44a"
+    },
+    {
+      "id": "t47",
+      "goal": "west",
+      "first_centered": 1,
+      "second_centered": 0,
+      "actions": [
+        "south",
+        "south"
+      ],
+      "success": false,
+      "hash": "5fe10f8ed8d37243dc208b0a70b5dd2eaa525c1f11c36cfcb09c423163a3a44a"
+    }
+  ]
+}

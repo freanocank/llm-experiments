@@ -1,0 +1,131 @@
+core 1cc71cf3c380707cd810004f466dd7361b951c36576344f99019e187336f38f4
+select 62588ae79affa3bd58f1e56d61a0845812fbd2187082721b9c58834a8518a030
+replica d692907262964181adc9dd0fefa83c8e12beb3c636093c0850b79a6b5296777e
+long b232df83d93c246e68f7888cd58faa8d32a204cc783bb5f16bca2bcf3c58bb4a
+repair edda33d5c874b26dbf97c0ce155c26cf7a50335843e7b4c504fdc8ac656df733
+replay 78c45a091f97d6e47a84215cefab3aed326158a77a6c83c8d9b31b2fd27f34a0
+PASS dev 16 families, 64 bases, 9408 readouts, 2048 vectors {'head': [28, 'h04'], 'low': [28, 'h10'], 'mlp': [20, 'mlp']}
+PASS test 32 families, 128 bases, 1280 readouts, 4096 vectors {'head': [28, 'h04'], 'low': [28, 'h10'], 'mlp': [20, 'mlp']}
+PASS path-effect-lock.json 2026-12-12T12:18:04.290241+00:00 3663b236d8b364752b8e3987ffb25c6c6d32a4d6f8cfd8fe7dc13395243829ac
+PASS 512 readouts, 128 base and 128 MLP replications
+PASS 4B direct 16 detour 44 toward goal 32 both optimal 0
+goal 128 of 128. Majority 32 axis 128 shuffled mean 65.15075376884423 length 32
+optimal 103 of 128. Majority 32 axis 103 shuffled mean 63.76381909547739 length 32
+action 122 of 128. Majority 110 axis 128 shuffled mean 109.90452261306532 length 110
+PASS 1.5B direct 16 detour 32 toward goal 32 both optimal 0
+goal 128 of 128. Majority 32 axis 128 shuffled mean 64.65829145728644 length 32
+optimal 97 of 128. Majority 32 axis 97 shuffled mean 63.81909547738694 length 32
+action 128 of 128. Majority 128 axis 128 shuffled mean 128.0 length 128
+PASS 7B direct 16 detour 32 toward goal 32 both optimal 0
+goal 128 of 128. Majority 32 axis 128 shuffled mean 65.01005025125629 length 32
+optimal 101 of 128. Majority 32 axis 101 shuffled mean 63.64824120603015 length 32
+action 128 of 128. Majority 128 axis 128 shuffled mean 128.0 length 128
+PASS training split, readout, bit-exact offsets, four downstream actions, dsh choice
+PASS raw [128, 44, 43, 5, 11, 0, 42]
+PASS probe [128, 91, 72, 45, 39, 37, 59]
+PASS steer [128, 91, 72, 45, 39, 37, 59]
+PASS cells [128, 64, 64, 0, 0, 0, 64]
+PASS logits [128, 44, 49, 44, 37, 8, 35]
+PASS all first steps and continuations
+PASS offline {"definition": "One proposed first action then scripted shortest-path continuation at the optimal budget. Oracle follows a shortest path throughout.", "episodes": 960, "episodes_sha256": "82908f2c92d97dece01baeb7c52ce321f5d79b8d8ef232b23dfd5e942add9432", "generation_replays_per_order": 2, "groups": {"1p5b": {"actions": 1216, "extra_more": 47, "first_blocked": 0, "n": 192, "success": 48}, "7b": {"actions": 1216, "extra_more": 47, "first_blocked": 0, "n": 192, "success": 48}, "oracle": {"actions": 1216, "extra_more": 47, "first_blocked": 0, "n": 192, "success": 192}, "raw": {"actions": 1216, "extra_more": 47, "first_blocked": 0, "n": 192, "success": 60}, "steer": {"actions": 1216, "extra_more": 47, "first_blocked": 0, "n": 192, "success": 91}}, "maps_or_cases": 192, "nle": "1.3.0", "orders_sha256": "6c20cd3d2e076aa24881ec89b4adbed0c674da1a02d065a3bfc816c6994920f5"}
+PASS two floors 40 episodes 127 new proposals 143 unique queries, native False
+PASS offline reference matches all eight recorded fixed-policy native paths
+PASS verify success {'min': 0, 'median': 3.5, 'mean': 2.5416666666666665, 'max': 6, 'histogram': {'0': 8, '1': 2, '2': 1, '3': 1, '4': 8, '5': 2, '6': 2}} down {'min': 0, 'median': 4.0, 'mean': 3.8333333333333335, 'max': 8, 'histogram': {'0': 6, '3': 1, '4': 11, '7': 3, '8': 3}}
+success by order {'NESW': 4, 'NEWS': 4, 'NSEW': 4, 'NSWE': 4, 'NWES': 6, 'NWSE': 5, 'ENSW': 1, 'ENWS': 1, 'ESNW': 0, 'ESWN': 0, 'EWNS': 0, 'EWSN': 0, 'SNEW': 0, 'SNWE': 0, 'SENW': 0, 'SEWN': 0, 'SWNE': 2, 'SWEN': 3, 'WNES': 5, 'WNSE': 6, 'WENS': 4, 'WESN': 4, 'WSNE': 4, 'WSEN': 4}
+PASS matched trajectory {'start': {'n': 16, 'multiple': 0, 'raw': {'hit': 0, 'blocked': 0}, 'steer': {'hit': 11, 'blocked': 0}}, 'later': {'n': 112, 'multiple': 7, 'raw': {'hit': 52, 'blocked': 24}, 'steer': {'hit': 32, 'blocked': 42}}, 'all': {'n': 128, 'multiple': 7, 'raw': {'hit': 52, 'blocked': 24}, 'steer': {'hit': 43, 'blocked': 42}}, 'adjacent': {'n': 16, 'multiple': 0, 'raw': {'hit': 14, 'blocked': 2}, 'steer': {'hit': 4, 'blocked': 2}}}
+PASS first only raw 8 {'down': 0, 'success': 0, 'bumps': 168}
+PASS first only fixed 8 {'down': 7, 'success': 3, 'bumps': 0}
+PASS cells test/gates (64, 64) both (0, 0) flips 0 agreement (49, 36)
+PASS goal_x_walls test/gates (128, 64) both (64, 0) flips 64 agreement (91, 64)
+PASS goal_x_cells test/gates (128, 64) both (64, 1) flips 64 agreement (91, 62)
+PASS template test/gates (128, 128) both (64, 64) flips 0 agreement (91, 72)
+PASS bfs test/gates (128, 128) both (64, 64) flips 0 agreement (91, 72)
+PASS L24_reference test/gates (91, 72) both (28, 17) flips 45 agreement (128, 128)
+PASS cells {'detour_only': [64, 0, 64], 'mixed': [64, 64, 74], 'composite': [64, 64, 64], 'condition': [128, 64, 128], 'goal': [128, 64, 128]}
+PASS logits {'detour_only': [44, 2, 49], 'mixed': [36, 30, 30], 'composite': [40, 21, 47], 'condition': [113, 24, 111], 'goal': [97, 54, 99]}
+PASS state {'detour_only': [91, 0, 72], 'mixed': [87, 45, 57], 'composite': [87, 44, 69], 'condition': [123, 44, 123], 'goal': [128, 64, 128]}
+PASS maps, prompts, action ties, L24 digests, native and patch consistency dev 96
+PASS maps, prompts, action ties, L24 digests, native and patch consistency test 192
+PASS four tests, sign counts, crossed labels, interventions, trajectories
+H1 {'estimate': -0.029296875, 'ci95': [-0.048828125, -0.009765625], 'horizontal_goal': -0.015625, 'vertical_goal': -0.04296875, 'positive': 8, 'negative': 16, 'zero': 8, 'p': 0.15158963203430176, 'holm': 0.3031792640686035}
+H2 {'estimate': 0.5634765625, 'ci95': [0.5302734375, 0.5966796875], 'horizontal_goal': 0.830078125, 'vertical_goal': 0.296875, 'positive': 32, 'negative': 0, 'zero': 0, 'p': 4.656612873077393e-10, 'holm': 1.862645149230957e-09}
+H3 {'estimate': 0.005859375, 'ci95': [-0.0078125, 0.0205078125], 'horizontal_goal': -0.0078125, 'vertical_goal': 0.01953125, 'positive': 10, 'negative': 10, 'zero': 12, 'p': 1, 'holm': 1}
+H4 {'estimate': 0.3671875, 'ci95': [0.3125, 0.421875], 'horizontal_goal': 0.28125, 'vertical_goal': 0.453125, 'positive': 31, 'negative': 0, 'zero': 1, 'p': 9.313225746154785e-10, 'holm': 2.7939677238464355e-09}
+PASS dashboard, 192 initial and 128 altered boards, 56 episodes
+{
+  "cases_sha256": "fd1659f1688a9996931490cf45909230a7296d7f83af4ec4d240d298e562766a",
+  "engine": "NLE 1.3.0",
+  "fix_moon_phase": true,
+  "fixtures": 6,
+  "native_sources": {
+    "dat/dungeon.def": "c1d1766e3c1c6850332ab0dd99ffd46851b75c719a20564dce093b1389bf0019",
+    "dgn_comp": "9cd61dceb2ca43c9d2e6cacf7e1c5d81acb3f9e958649825a605e51b2ea61e26",
+    "dlb": "5e9b93e4dace6236c50fc516dbd0300ab02786ba45dd0d8d3e7d65e6f2a7c91d",
+    "lev_comp": "5bbf1b6cdf845743c71e7d7086f4b088e3ab5b192d2eb5c84d4bfe5e984f2e50",
+    "nhdat": "b2c643456f976e957eda9f4acffe1a8fed57b3fe4648508a96871d9b9b14252f"
+  },
+  "options": [
+    "autopickup",
+    "color",
+    "disclose:+i +a +v +g +c +o",
+    "mention_walls",
+    "nobones",
+    "nocmdassist",
+    "nolegacy",
+    "nosparkle",
+    "pickup_burden:unencumbered",
+    "pickup_types:$?!/",
+    "runmode:teleport",
+    "showexp",
+    "showscore",
+    "time",
+    "pettype:none"
+  ],
+  "player": "Agent-val-dwa-law-fem",
+  "results_sha256": "c0fda4cde11c7db98792b3903a6771b517324472b2b18927bc737fa9336672e2",
+  "same_session_stair_depths": [
+    1,
+    2,
+    1,
+    2
+  ],
+  "spawn_monsters": false,
+  "stair_keys": [
+    "> ",
+    "< ",
+    "> "
+  ],
+  "status": "PASS"
+}
+100 960
+200 960
+300 960
+400 960
+500 960
+600 960
+700 960
+800 960
+900 960
+960 960
+PASS verify {"definition":"One proposed first action then scripted shortest-path continuation at the optimal budget. Oracle follows a shortest path throughout.","episodes":960,"episodes_sha256":"82908f2c92d97dece01baeb7c52ce321f5d79b8d8ef232b23dfd5e942add9432","generation_replays_per_order":2,"groups":{"1p5b":{"actions":1216,"extra_more":47,"first_blocked":0,"n":192,"success":48},"7b":{"actions":1216,"extra_more":47,"first_blocked":0,"n":192,"success":48},"oracle":{"actions":1216,"extra_more":47,"first_blocked":0,"n":192,"success":192},"raw":{"actions":1216,"extra_more":47,"first_blocked":0,"n":192,"success":60},"steer":{"actions":1216,"extra_more":47,"first_blocked":0,"n":192,"success":91}},"maps_or_cases":192,"nle":"1.3.0","orders_sha256":"6c20cd3d2e076aa24881ec89b4adbed0c674da1a02d065a3bfc816c6994920f5"}
+PASS two floors 40 episodes 127 new proposals 143 unique queries, native True
+PASS first only raw 8 {'down': 0, 'success': 0, 'bumps': 168}
+PASS first only fixed 8 {'down': 7, 'success': 3, 'bumps': 0}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS maps, prompts, action ties, L24 digests, native and patch consistency dev 96
+PASS maps, prompts, action ties, L24 digests, native and patch consistency test 192
+PASS supplementary tokenization
+PASS 1.5B direct 16 detour 32 toward goal 32 both optimal 0
+goal 128 of 128. Majority 32 axis 128 shuffled mean 64.65829145728644 length 32
+optimal 97 of 128. Majority 32 axis 97 shuffled mean 63.81909547738694 length 32
+action 128 of 128. Majority 128 axis 128 shuffled mean 128.0 length 128
+PASS 7B direct 16 detour 32 toward goal 32 both optimal 0
+goal 128 of 128. Majority 32 axis 128 shuffled mean 65.01005025125629 length 32
+optimal 101 of 128. Majority 32 axis 101 shuffled mean 63.64824120603015 length 32
+action 128 of 128. Majority 128 axis 128 shuffled mean 128.0 length 128
+PASS offline Chromium 320
+PASS offline Chromium 390
+PASS offline Chromium 768
+frames 1380
+PASS offline Chromium 1280
+PASS full

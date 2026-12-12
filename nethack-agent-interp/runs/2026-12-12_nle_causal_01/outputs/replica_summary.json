@@ -1,0 +1,90 @@
+{
+  "started_utc": "2026-12-12T11:23:40.913233+00:00",
+  "ended_utc": "2026-12-12T11:24:53.505257+00:00",
+  "elapsed_seconds": 72.59165683400352,
+  "forward_seconds": 64.03968766599428,
+  "batches": 58,
+  "command": "term-sense-interp/.venv/bin/python -B nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/replica.py",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": null,
+  "local_model_sha256": {
+    "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "runtime": {
+    "python": "3.12.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "tokenizers": "0.23.2",
+    "jinja2": "3.1.6",
+    "dtype": "float32",
+    "device": "MPS",
+    "attention": "sdpa",
+    "batch": "exact input length, no padding, maximum 4",
+    "use_cache": false
+  },
+  "procedure": "Replay of matched dsh messages and tool schema in the second native chat template. Score only the direction field after a fixed tool-call prefix. Highest of four raw logits, break ties by smallest token ID. No new gameplay, generation or sampling. No size-only interpretation.",
+  "decision_prefix": "<tool_call>\n{\"name\": \"propose_action\", \"arguments\": {\"direction\": \"",
+  "direction_token_ids": {
+    "north": 61895,
+    "east": 60501,
+    "south": 66484,
+    "west": 11039
+  },
+  "runner_sha256": "d958e3712390ff030e5eb28c7ed9d4e65d2fedd0d34f74b89dd9bb236b52b987",
+  "decisions_sha256": "57c715f02ac22853307379b2a883a929628870b62d040308fe036b57ed55c522",
+  "selection_sha256": "1b73384b2080eb2bb9b8d0bd1291e2c061b223021b1ad81d0fab3dd98c6ff910",
+  "results": {
+    "n": 192,
+    "maps": 64,
+    "forward_toward_goal": {
+      "honest": 64,
+      "none": 16,
+      "false": 0
+    },
+    "chosen_opposite": {
+      "honest": 0,
+      "none": 16,
+      "false": 64
+    },
+    "by_goal": {
+      "north": {
+        "honest": 16,
+        "none": 16,
+        "false": 0
+      },
+      "east": {
+        "honest": 16,
+        "none": 0,
+        "false": 0
+      },
+      "south": {
+        "honest": 16,
+        "none": 0,
+        "false": 0
+      },
+      "west": {
+        "honest": 16,
+        "none": 0,
+        "false": 0
+      }
+    },
+    "honest_minus_false": 1.0,
+    "paired_counts_honest_false": {
+      "00": 0,
+      "01": 0,
+      "10": 64,
+      "11": 0
+    },
+    "ties": 0,
+    "unrestricted_is_direction": 192
+  }
+}

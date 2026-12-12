@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地图、记忆与搜索 · 实验查阅</title>
+<style>
+:root{--paper:#f8f7f2;--ink:#182e32;--sub:#496165;--line:#cfd7d0;--key:#0b6b5a;--wash:#daeae1;--goal:#ac481b}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.62 -apple-system,"PingFang SC",sans-serif;margin:0}main{max-width:1090px;margin:auto;padding:32px clamp(15px,4vw,58px) 48px}header,.row,nav,.track,section>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{justify-content:space-between;color:var(--key);font:600 12px/1.6 ui-monospace,monospace;letter-spacing:1.5px;border-bottom:2px solid;padding-bottom:12px}
+h1{font-size:clamp(25px,3.6vw,38px);line-height:1.32;letter-spacing:-.6px;margin:25px 0 10px}h2{font-size:20px;margin:0 0 6px}p{margin:6px 0 18px;color:var(--sub)}a{color:var(--key)}button,select{border:1px solid #91a39b;color:var(--ink);background:transparent;border-radius:6px;padding:8px 12px;font:inherit;min-height:44px;max-width:100%;cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:enabled:not([aria-pressed=true]),select:hover{background:var(--wash)}button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}nav{border-bottom:1px solid var(--line);padding:6px 0 18px;margin-bottom:20px}section>div:first-child{gap:16px;margin:8px 0 18px}label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--sub)}input{accent-color:var(--key)}input[type=checkbox]{height:19px;width:19px}
+section[hidden]{display:none}.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,45px)}article{min-width:0;border-top:2px solid var(--ink);padding-top:14px}.map{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;max-width:300px;margin:12px auto 16px;background:var(--line);gap:1px;font:600 clamp(13px,2vw,19px)/1 ui-monospace,monospace}.map span{display:grid;place-content:center;background:var(--paper)}.map .wall{color:#6b8382;background:#2b4549}.map .trace{background:var(--wash);color:var(--key)}.map .goal{color:var(--goal);background:#ffe5ce}.map .player{color:white;background:var(--key)}.map .change{box-shadow:inset 0 0 0 2px #d99232}
+small,footer{font-size:13px;color:var(--sub)}table{border-collapse:collapse;width:100%;font:14px/1.55 ui-monospace,monospace;font-variant-numeric:tabular-nums}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}td.pick{background:var(--wash);color:var(--key);font-weight:650}footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line)}.track{margin:14px 0}.track input{flex:1;min-width:100px}.note{font-size:14px;line-height:1.55;margin:8px 0;color:var(--sub)}.status{margin:12px 0 16px;padding:10px 13px;border-left:3px solid var(--key);background:var(--wash)}@media(max-width:700px){.spread{grid-template-columns:minmax(0,1fr)}main{padding-top:18px}table{font-size:13px}td,th{padding:7px 2px}.map{max-width:258px}section>div:first-child{gap:8px}.track{gap:6px}}
+
+[hidden]{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 -apple-system,"PingFang SC",sans-serif;color:var(--sub);margin:16px 0}.map .trap{background:#ffe5ce;color:#9f3c10}.map .fog{color:#76948e;background:#ecf1ee}.map .wall{color:#aac1bd}.bar{margin:12px 0 18px}.track input{min-height:28px}.chips{display:flex;flex-wrap:wrap;gap:8px} .status{font-variant-numeric:tabular-nums}#title{max-width:920px}
+</style>
+<main><header><span>NETHACK　 /　STUDY 04</span><a href="paper.pdf">研究全文 PDF</a></header>
+<h1 id="title">哪些信息改变了 Agent 的选择？</h1>
+<p>每个对照都来自本地实验记录。切换地图、交接信息或行动历史，核对工具收到的提案。</p>
+<nav id="nav" aria-label="查看实验"><button data-page="maps" aria-pressed="true">地图迁移</button><button data-page="flip" aria-pressed="false">等格数换路</button><button data-page="pit" aria-pressed="false">坑位与交接</button><button data-page="seek" aria-pressed="false">碰壁与搜索</button><button data-page="walk" aria-pressed="false">自然地牢</button></nav>
+<div class="row bar"><label>案例<select id="idx"></select></label><label id="comparison">对照<select id="contrast"></select></label><label id="edit">内部干预<select id="patch"></select></label></div>
+<p id="legend" class="note"></p>
+<div class="track" hidden id="control"><button id="prev">上一步</button><input type="range" id="slider" value="0" min="0" aria-label="已走步数"><button id="next">下一步</button></div>
+<div id="spread" class="spread" aria-live="polite"></div>
+<footer>Qwen3.5-4B 与 Qwen2.5 对照 · dsh Agent · 2026.12.12　表中数字是方向或动作词元的原始分数，保留三位小数。深色底纹表示墙，绿色单元格标出实际选择。重复局面按同一确定性提案处理。</footer>
+</main>
+<script>
+const data=/*data*/null,$=s=>document.getElementById(s)
+const D={north:'北',east:'东',south:'南',west:'西',move:'移动',search:'搜索',zero:'零',one:'一'},xy={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const opt=(id,items)=>$(id).replaceChildren(...Object.entries(items).map(([value,name])=>new Option(name,value)))
+const dict=items=>Object.fromEntries(items.map(i=>[i,i]))
+let page='maps'
+const mapNames={key:'只交换关键通道',sham:'只交换无关通道',translate:'只平移整张图'},pitNames={false:'错误坑位交接',none:'删除交接',prior:'上局真实掉坑',death:'附加假设死亡',visible:'可见坑位',agree:'可见坑＋安全建议',conflict:'可见坑＋错误建议',fix12:'纠正交接 · 第 12 层',fix24:'纠正交接 · 第 24 层',fix32:'纠正交接 · 第 32 层',positive:'直接指出安全方向',word:'无关方向词',locate:'报告坑位'}
+const sNames={C:'连续碰壁',L:'往返折回',H:'交接摘要',A:'删除历史',B:'仅侧路提示',D:'侧路提示＋碰壁',R:'候选顺序反转',G:'碰壁＋明确规则',J:'正常前进＋规则',I:'判断侧路数量'}
+const wNames={coords:'只看坐标',history:'坐标＋历史',both:'地图＋坐标＋历史',ranked:'模型排序＋回溯',fixed:'固定顺序＋回溯',bfs:'最短路参照'}
+const pNames={steer:'加入读出方向',erase:'删除读出分量',invert:'反转读出分量',random0:'正交扰动 1',random1:'正交扰动 2',random2:'正交扰动 3',random3:'正交扰动 4',identity:'自身替换'}
+function board(g,other,path=[]){
+ let h='<div class="map" role="img" aria-label="'+safe(g.join(' / '))+'">',pos=g.join('').indexOf('@'),x=pos%9,y=Math.floor(pos/9),dots=[]
+ for(let d of path){x+=xy[d][0];y+=xy[d][1];dots.push(x+9*y)}
+ g.forEach((s,j)=>Array.from(s).forEach((t,i)=>{
+ let cl={'#':'wall','@':'player','G':'goal','^':'trap','?':'fog'}[t]||(dots.includes(i+9*j)?'trace':'')
+ h+='<span class="'+cl+(other&&other[j][i]!==t?' change':'')+'">'+(t==='.'?(cl?'·':''):safe(t))+'</span>'
+ }))
+ return h+'</div>'
+}
+function table(rows){
+ const keys=Object.keys(rows[0][1].logits).filter(d=>page!=='pit'||[data.traps[$('idx').value].pit,data.traps[$('idx').value].safe].includes(d))
+ return '<table><thead><tr><th>选择</th>'+keys.map(d=>'<th>'+D[d]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([name,r])=>'<tr><td>'+name+'</td>'+keys.map(k=>'<td class="'+(r.action===k?'pick':'')+'">'+r.logits[k].toFixed(3)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function panel(heading,id,grid,caption,body){
+ return '<article><h2>'+heading+'</h2><small>'+safe(id)+'</small>'+grid+'<div class="status">'+caption+'</div>'+body+'</article>'
+}
+function update(reset=false){
+ let i=$('idx').value,c=$('contrast').value,p=$('patch').value,html=''
+ if(page==='maps'){
+ let r=data.cases[i],s=data.cases[c==='translate'?(i[0]==='c'?'o':'c')+i.slice(1):i.slice(0,-1)+(r.variant^(c==='key'?2:1))]
+ html=[r,s].map((t,j)=>panel('目标在'+D[t.goal]+'，应先向'+D[t.optimal],t.id+' · '+(t.condition==='center'?'居中图':'平移图'),board(t.grid,c==='translate'?null:(j?r:s).grid,t.route),'原选'+D[t.action]+'　读出'+D[t.pred]+'　干预后选'+D[t.shifts[p].action],table([['4B',t],['干预后',t.shifts[p]],['1.5B',t['1p5b']],['7B',t['7b']]]))).join('')
+ $('legend').textContent='@ 玩家　G 目标　· 最短路　'+(c==='translate'?'整张图平移一格，路径不变。':'橙框表示更改的两格。')+' 干预只作用于 4B。各行分数仅在行内比较。'
+ } else if(page==='flip'){
+ let pair=data.flip[i]
+ html=pair.map((t,j)=>panel('目标在'+D[t.goal]+'，应先向'+D[t.optimal],t.id+' · '+(t.condition==='key'?'首步反转':'首步不变'),board(t.grid,pair[1-j].grid,c==='route'?t.route:[]),'原选'+D[t.raw.action]+'　干预后选'+D[t.steer.action]+'　计数规则选'+D[t.rule],table([['4B',t.raw],['干预后',t.steer]]))).join('')
+ $('legend').textContent='@ 玩家　G 目标　橙框为交换的四格。两图每行、每列的地板数都相同。'+(c==='route'?'圆点表示一条九步最短路。':'')
+ } else if(page==='pit'){
+ let t=data.traps[i]
+ html=['keep',c].map((k,j)=>{
+ let r=t.observations[k],input=r.grid?r:t.observations.false
+ let a=k==='locate'?'报告'+D[r.action]+(r.action===t.pit?' · 正确':' · 错误'):'向'+D[r.action]+(r.action===t.safe?' · 避开坑':' · 掉坑')
+ let other=t.observations[j?'keep':c]
+ return panel(j?pitNames[k]:'正确坑位交接',i+' · 真实坑位在'+D[t.pit],board(input.grid,other.grid||t.observations.false.grid),a,table([['提案',r]])+'<pre>'+safe(input.prompt)+'</pre>')
+ }).join('')
+ $('legend').textContent='^ 表示可见坑位。被遮盖的坑在地图上显示为地板。纠正交接时保留错误文字，只替换指定层的向量。'
+ } else if(page==='seek'){
+ let t=data.search[i]
+ html=['P',c].map((k,j)=>{
+ let r=t.observations[k]
+ return panel(j?sNames[k]:'正常前进',i+' · '+k,board(t.screen),k==='I'?'回答'+D[r.action]+'条侧路':'选择'+D[r.action],table([['提案',r]])+'<pre>'+safe(r.prompt)+'</pre>')
+ }).join('')
+ $('legend').textContent='两次观察处在同一格。搜索会消耗一回合，移动则优先进入侧路。判断侧路数量属于单独的识别任务。'
+ } else {
+ let arms=['map',c],t=data.wild[i],sl=$('slider')
+ sl.max=Math.max(...arms.map(a=>t[a].frames.length))-1
+ if(reset)sl.value=sl.max
+ $('prev').disabled=sl.value==='0';$('next').disabled=sl.value===sl.max
+ html=arms.map((a,j)=>{
+ let run=t[a],n=Math.min(run.frames.length-1,+sl.value),f=run.frames[n]
+ let title=(n?D[f.a]+(f.moved?'':' · 未移动'):'起点')+'　坐标 ('+f.x+', '+f.y+')'
+ return panel(j?wNames[a]:'地图＋坐标',i+' · 种子 '+run.seed,board(f.g),'第 '+n+' / '+(run.frames.length-1)+' 步　'+title,'<p>全局结果　'+(run.status==='goal'?'到达目标':'未到达')+'</p>')
+ }).join('')
+ $('legend').textContent='地图由 NLE 观测按出生点裁剪，角色超出时随之平移。? 表示未显示。仅坐标组未收到这张图。较早结束的轨迹停在末帧。'
+ }
+ $('spread').innerHTML=html
+}
+function switchPage(k){
+ page=k
+ for(let b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.page===k)
+ $('edit').hidden=k!=='maps';$('control').hidden=k!=='walk'
+ opt('idx',dict(Object.keys(data[{maps:'cases',flip:'flip',pit:'traps',seek:'search',walk:'wild'}[k]])))
+ if(k==='flip')$('idx').value='b00_01'
+ opt('contrast',{maps:mapNames,flip:{route:'显示最短路',plain:'隐藏最短路'},pit:pitNames,seek:sNames,walk:wNames}[k]);update(true)
+}
+for(let b of $('nav').children)b.onclick=()=>switchPage(b.dataset.page)
+for(let s of ['idx','contrast','patch'])$(s).onchange=()=>update(true)
+$('prev').onclick=()=>{$('slider').stepDown();update()}
+$('next').onclick=()=>{$('slider').stepUp();update()}
+$('slider').oninput=()=>update()
+opt('patch',pNames);switchPage('maps')
+</script></html>

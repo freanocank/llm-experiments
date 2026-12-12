@@ -1,0 +1,17 @@
+PASS wild lock 8b3d3a598341c51af401c453f7ed31df66c4f6d3e93d434cf284b5222a42482a
+PASS 96 x 7 decision conditions
+PASS primary verify 96 496 {'H1': (0, 0, 1.0), 'H2': (0, 0, 1.0), 'H3': (2, 0, 1.0), 'H4': (0, 0, 1.0)}
+PASS follow verify 256 225 81 944
+PASS coordinate recoding and 32 x 5 choices
+PASS 576 vectors, 768 swaps, 192 identity and 192 final block checks
+PASS probe06 verify 2560 {'number': [64, 48, 48, 16], 'L12': [61, 52, 59, 27], 'L24': [39, 43, 45, 24], 'L32': [36, 37, 41, 22]}
+PASS orthogonal 32 192 {'west': {'p': 3.0517578125e-05, 'grouped': 0.125, 'counts': Counter({'north2': 4, 'south2': 4, 'north4': 4, 'south4': 4})}, 'north': {'p': 1.0, 'grouped': 1.0, 'counts': Counter({'east2': 0, 'west2': 0, 'east4': 0, 'west4': 0})}}
+PASS bridge 128 173
+PASS explorer 67859
+PASS Study 05 paired audit 17 contrasts 26 unique trigger prompts
+PASS replica verify 32 starts x 4 conditions x 3 models
+1.5B [('number', 0), ('oracle', 3)]
+4B [('number', 0), ('oracle', 1)]
+7B [('number', 0), ('oracle', 18)]
+PASS holdout verify {'n': 32, 'number': 0, 'oracle': 18, 'gains': ['b33', 'b34', 'b35', 'b37', 'b39', 'b42', 'b43', 'b45', 'b47', 'b49', 'b50', 'b51', 'b53', 'b55', 'b58', 'b59', 'b61', 'b63'], 'losses': [], 'difference': 0.5625, 'ci95': [0.22542126620497993, 0.7566631628547321], 'p': 7.62939453125e-06} {'net': {'east_2': 2, 'east_4': 4, 'north_2': 0, 'north_4': 0, 'south_2': 4, 'south_4': 0, 'west_2': 4, 'west_4': 4}, 'total': 256, 'tail': 16, 'p': 0.0625} {'net': {'east': 6, 'north': 0, 'south': 4, 'west': 8}, 'total': 16, 'tail': 4, 'p': 0.25}
+PASS verify

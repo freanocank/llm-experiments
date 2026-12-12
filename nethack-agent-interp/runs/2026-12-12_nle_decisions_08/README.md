@@ -1,0 +1,19 @@
+# Study 08 · Direction words, target switches and lost opportunities
+
+[English](README.md) | [中文](README_ZH.md)
+
+<!-- directory-readme: v1 -->
+
+[Evidence tables](outputs/observations.md) · [Individual comparisons](outputs/observations.json) · [Primary outcomes](outputs/primary.md) · [Matched requests](outputs/matched.md) · [Manifest](run-manifest.json)
+
+**Pre-specified tests.** We separated a switch between two wrong actions from a loss of deadline feasibility. On 24 vertical goals in the main set, a mathematically equivalent change to the other coordinate axis caused three losses with a novelty preference and two without it. Both adjusted p-values were 0.25. A secondary observation tested on another 24 starts yielded three losses and no gains, p = 0.125. These tests are separate. [Plan](inputs/plan.md) · [Study 07 reanalysis](outputs/reeval.md) · [Follow-up plan](inputs/follow_plan.md) · [Follow-up results](outputs/follow.json)
+
+**Exploratory paired task.** Each of 24 more rooms has labels A and B on opposite sides of the starting point. Two within-room comparisons per factor give 48 contrasts. The 4B model changed direction in 5/48 target changes versus 46/48 direction-word edits. The 1.5B and 7B models both changed in 0/48 versus 48/48. Each direction named in the orthogonal coordinate convention points away from both targets. The 4B model had 2/48 feasible first actions under the correct convention, 26/48 with an equally long sentence about letter labels, and 28/48 when the clause was deleted. The latter controls were added after inspecting the low baseline. Only 4B preserves token length for the neutral sentence. [Task](inputs/contrast_plan.md) · [Controls](outputs/controls.json) · [Calibration](outputs/calibration.json)
+
+**Internal interventions.** A head chosen using an earlier example could change the target margin without changing the decision. In the two-label task, moving the neutral sentence's output-position-16 state into the coordinate condition restored 4 of 24 losses at layer 20 head 12 and 19 of 24 at the whole layer 24 residual. These interventions differ in scope. The control head was norm-matched only in the discovery example. [Held-out checks](outputs/mech_new_summary.json) · [Transfer](outputs/transfer.json)
+
+The inputs folder contains scripts and designs. Outputs contains receipts, activations and analyses. Logs retains execution history including the [initial scoring exception](logs/follow_score.log). A [separate correction](inputs/follow_score.py) fixed the order of two lookup keys without changing model responses or statistical criteria. Across three new batches, 96 rooms, 480 reference routes and 1,620 local dsh proposals were recorded. The 5,022 replay operations include archived inputs and technical controls. The agent proposes a constrained first action. Native reference paths establish feasibility. No model was trained and no free-play outcome is inferred.
+
+From this directory run `bash inputs/reproduce.sh verify` for offline recomputation, `bash inputs/reproduce.sh full` for additional NLE and model-file/token checks, and `python3 -B inputs/audit_archive.py` for sealed-file verification. [Logs](logs/full.log) include a repeated screen of 16,457 candidate seeds. The 3,456 activation vectors reside in three local-only archives. Use `bash inputs/reproduce.sh new 2026-12-12_nle_decisions_repeat01` for an independent acquisition on the recorded Mac setup with dsh, Node, NLE 1.3.0, NumPy, SciPy, MLX, PyTorch MPS, local models and Study 04–07 dependencies. LOCAL_MODEL_ROOT, NLE_PY, MLX_PY and TORCH_PY can be set. The strict replay checks historical outputs and the selected intervention sites. No second full inference acquisition was made.
+
+[Project](../../README.md) · [Study 07](../2026-12-12_nle_context_07/README.md)

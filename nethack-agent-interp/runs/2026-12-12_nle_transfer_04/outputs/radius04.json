@@ -1,0 +1,2529 @@
+{
+  "exploratory": true,
+  "note": "Post hoc. Same held-out backgrounds reused. The true goal bearing is supplied. Relative coordinates (right, forward) are measured after orienting toward G. Count floors in lateral columns +/-1 through +/-radius, on the current row and rows ahead only. Ties go left. forward_to_goal extends the 5x5 rule to include the target row, keeping lateral width two. goal_neighbor reads only (1,3).",
+  "ceiling_note": "Empirical best possible accuracy of a deterministic rule given a centered square crop and goal bearing. Labels are used to count matching inputs, not to decide actions. Edit identity and family ID are withheld.",
+  "verified_hypotheses": {
+    "H1": {
+      "mean": 0.0,
+      "plus": 4,
+      "minus": 3,
+      "zero": 25,
+      "p": 1.0,
+      "ci": [
+        -0.046875,
+        0.046875
+      ],
+      "holm": 1.0
+    },
+    "H2": {
+      "mean": -0.125,
+      "plus": 1,
+      "minus": 5,
+      "zero": 26,
+      "p": 0.21875,
+      "ci": [
+        -0.28125,
+        0.0
+      ],
+      "holm": 0.65625
+    },
+    "H3": {
+      "mean": 0.078125,
+      "plus": 13,
+      "minus": 4,
+      "zero": 15,
+      "p": 0.049041748046875,
+      "ci": [
+        0.015625,
+        0.140625
+      ],
+      "holm": 0.1961669921875
+    },
+    "H4": {
+      "mean": 0.001953125,
+      "plus": 15,
+      "minus": 13,
+      "zero": 4,
+      "p": 0.8505540192127228,
+      "ci": [
+        -0.0059814453125,
+        0.0096435546875
+      ],
+      "holm": 1.0
+    }
+  },
+  "hashes": {
+    "layouts.jsonl": "53f277fc244ef4c69a566a0eb3faad31a53b8658ccabeed15be0ef1f6dae6e85",
+    "transfer.jsonl": "c94a5316cfbb90a155ef0ef5716fb271b2fb65fc4390d47d4875e4ee932a85ef"
+  },
+  "center": {
+    "rules": {
+      "left": {
+        "n": 128,
+        "correct": 64,
+        "ties": 128,
+        "choices": {
+          "c00_0": "west",
+          "c00_1": "west",
+          "c00_2": "west",
+          "c00_3": "west",
+          "c01_0": "north",
+          "c01_1": "north",
+          "c01_2": "north",
+          "c01_3": "north",
+          "c02_0": "east",
+          "c02_1": "east",
+          "c02_2": "east",
+          "c02_3": "east",
+          "c03_0": "south",
+          "c03_1": "south",
+          "c03_2": "south",
+          "c03_3": "south",
+          "c04_0": "west",
+          "c04_1": "west",
+          "c04_2": "west",
+          "c04_3": "west",
+          "c05_0": "north",
+          "c05_1": "north",
+          "c05_2": "north",
+          "c05_3": "north",
+          "c06_0": "east",
+          "c06_1": "east",
+          "c06_2": "east",
+          "c06_3": "east",
+          "c07_0": "south",
+          "c07_1": "south",
+          "c07_2": "south",
+          "c07_3": "south",
+          "c08_0": "west",
+          "c08_1": "west",
+          "c08_2": "west",
+          "c08_3": "west",
+          "c09_0": "north",
+          "c09_1": "north",
+          "c09_2": "north",
+          "c09_3": "north",
+          "c10_0": "east",
+          "c10_1": "east",
+          "c10_2": "east",
+          "c10_3": "east",
+          "c11_0": "south",
+          "c11_1": "south",
+          "c11_2": "south",
+          "c11_3": "south",
+          "c12_0": "west",
+          "c12_1": "west",
+          "c12_2": "west",
+          "c12_3": "west",
+          "c13_0": "north",
+          "c13_1": "north",
+          "c13_2": "north",
+          "c13_3": "north",
+          "c14_0": "east",
+          "c14_1": "east",
+          "c14_2": "east",
+          "c14_3": "east",
+          "c15_0": "south",
+          "c15_1": "south",
+          "c15_2": "south",
+          "c15_3": "south",
+          "c16_0": "west",
+          "c16_1": "west",
+          "c16_2": "west",
+          "c16_3": "west",
+          "c17_0": "north",
+          "c17_1": "north",
+          "c17_2": "north",
+          "c17_3": "north",
+          "c18_0": "east",
+          "c18_1": "east",
+          "c18_2": "east",
+          "c18_3": "east",
+          "c19_0": "south",
+          "c19_1": "south",
+          "c19_2": "south",
+          "c19_3": "south",
+          "c20_0": "west",
+          "c20_1": "west",
+          "c20_2": "west",
+          "c20_3": "west",
+          "c21_0": "north",
+          "c21_1": "north",
+          "c21_2": "north",
+          "c21_3": "north",
+          "c22_0": "east",
+          "c22_1": "east",
+          "c22_2": "east",
+          "c22_3": "east",
+          "c23_0": "south",
+          "c23_1": "south",
+          "c23_2": "south",
+          "c23_3": "south",
+          "c24_0": "west",
+          "c24_1": "west",
+          "c24_2": "west",
+          "c24_3": "west",
+          "c25_0": "north",
+          "c25_1": "north",
+          "c25_2": "north",
+          "c25_3": "north",
+          "c26_0": "east",
+          "c26_1": "east",
+          "c26_2": "east",
+          "c26_3": "east",
+          "c27_0": "south",
+          "c27_1": "south",
+          "c27_2": "south",
+          "c27_3": "south",
+          "c28_0": "west",
+          "c28_1": "west",
+          "c28_2": "west",
+          "c28_3": "west",
+          "c29_0": "north",
+          "c29_1": "north",
+          "c29_2": "north",
+          "c29_3": "north",
+          "c30_0": "east",
+          "c30_1": "east",
+          "c30_2": "east",
+          "c30_3": "east",
+          "c31_0": "south",
+          "c31_1": "south",
+          "c31_2": "south",
+          "c31_3": "south"
+        },
+        "key_changed": 0,
+        "key_both": 0,
+        "sham_changed": 0,
+        "sham_both": 32
+      },
+      "3x3": {
+        "n": 128,
+        "correct": 64,
+        "ties": 128,
+        "choices": {
+          "c00_0": "west",
+          "c00_1": "west",
+          "c00_2": "west",
+          "c00_3": "west",
+          "c01_0": "north",
+          "c01_1": "north",
+          "c01_2": "north",
+          "c01_3": "north",
+          "c02_0": "east",
+          "c02_1": "east",
+          "c02_2": "east",
+          "c02_3": "east",
+          "c03_0": "south",
+          "c03_1": "south",
+          "c03_2": "south",
+          "c03_3": "south",
+          "c04_0": "west",
+          "c04_1": "west",
+          "c04_2": "west",
+          "c04_3": "west",
+          "c05_0": "north",
+          "c05_1": "north",
+          "c05_2": "north",
+          "c05_3": "north",
+          "c06_0": "east",
+          "c06_1": "east",
+          "c06_2": "east",
+          "c06_3": "east",
+          "c07_0": "south",
+          "c07_1": "south",
+          "c07_2": "south",
+          "c07_3": "south",
+          "c08_0": "west",
+          "c08_1": "west",
+          "c08_2": "west",
+          "c08_3": "west",
+          "c09_0": "north",
+          "c09_1": "north",
+          "c09_2": "north",
+          "c09_3": "north",
+          "c10_0": "east",
+          "c10_1": "east",
+          "c10_2": "east",
+          "c10_3": "east",
+          "c11_0": "south",
+          "c11_1": "south",
+          "c11_2": "south",
+          "c11_3": "south",
+          "c12_0": "west",
+          "c12_1": "west",
+          "c12_2": "west",
+          "c12_3": "west",
+          "c13_0": "north",
+          "c13_1": "north",
+          "c13_2": "north",
+          "c13_3": "north",
+          "c14_0": "east",
+          "c14_1": "east",
+          "c14_2": "east",
+          "c14_3": "east",
+          "c15_0": "south",
+          "c15_1": "south",
+          "c15_2": "south",
+          "c15_3": "south",
+          "c16_0": "west",
+          "c16_1": "west",
+          "c16_2": "west",
+          "c16_3": "west",
+          "c17_0": "north",
+          "c17_1": "north",
+          "c17_2": "north",
+          "c17_3": "north",
+          "c18_0": "east",
+          "c18_1": "east",
+          "c18_2": "east",
+          "c18_3": "east",
+          "c19_0": "south",
+          "c19_1": "south",
+          "c19_2": "south",
+          "c19_3": "south",
+          "c20_0": "west",
+          "c20_1": "west",
+          "c20_2": "west",
+          "c20_3": "west",
+          "c21_0": "north",
+          "c21_1": "north",
+          "c21_2": "north",
+          "c21_3": "north",
+          "c22_0": "east",
+          "c22_1": "east",
+          "c22_2": "east",
+          "c22_3": "east",
+          "c23_0": "south",
+          "c23_1": "south",
+          "c23_2": "south",
+          "c23_3": "south",
+          "c24_0": "west",
+          "c24_1": "west",
+          "c24_2": "west",
+          "c24_3": "west",
+          "c25_0": "north",
+          "c25_1": "north",
+          "c25_2": "north",
+          "c25_3": "north",
+          "c26_0": "east",
+          "c26_1": "east",
+          "c26_2": "east",
+          "c26_3": "east",
+          "c27_0": "south",
+          "c27_1": "south",
+          "c27_2": "south",
+          "c27_3": "south",
+          "c28_0": "west",
+          "c28_1": "west",
+          "c28_2": "west",
+          "c28_3": "west",
+          "c29_0": "north",
+          "c29_1": "north",
+          "c29_2": "north",
+          "c29_3": "north",
+          "c30_0": "east",
+          "c30_1": "east",
+          "c30_2": "east",
+          "c30_3": "east",
+          "c31_0": "south",
+          "c31_1": "south",
+          "c31_2": "south",
+          "c31_3": "south"
+        },
+        "key_changed": 0,
+        "key_both": 0,
+        "sham_changed": 0,
+        "sham_both": 32
+      },
+      "5x5": {
+        "n": 128,
+        "correct": 108,
+        "ties": 40,
+        "choices": {
+          "c00_0": "west",
+          "c00_1": "west",
+          "c00_2": "east",
+          "c00_3": "east",
+          "c01_0": "north",
+          "c01_1": "north",
+          "c01_2": "south",
+          "c01_3": "south",
+          "c02_0": "east",
+          "c02_1": "east",
+          "c02_2": "west",
+          "c02_3": "west",
+          "c03_0": "south",
+          "c03_1": "south",
+          "c03_2": "north",
+          "c03_3": "north",
+          "c04_0": "west",
+          "c04_1": "west",
+          "c04_2": "east",
+          "c04_3": "east",
+          "c05_0": "north",
+          "c05_1": "north",
+          "c05_2": "south",
+          "c05_3": "south",
+          "c06_0": "east",
+          "c06_1": "east",
+          "c06_2": "east",
+          "c06_3": "east",
+          "c07_0": "south",
+          "c07_1": "south",
+          "c07_2": "south",
+          "c07_3": "south",
+          "c08_0": "west",
+          "c08_1": "west",
+          "c08_2": "east",
+          "c08_3": "east",
+          "c09_0": "north",
+          "c09_1": "north",
+          "c09_2": "north",
+          "c09_3": "north",
+          "c10_0": "east",
+          "c10_1": "east",
+          "c10_2": "west",
+          "c10_3": "west",
+          "c11_0": "south",
+          "c11_1": "south",
+          "c11_2": "north",
+          "c11_3": "north",
+          "c12_0": "west",
+          "c12_1": "west",
+          "c12_2": "east",
+          "c12_3": "east",
+          "c13_0": "north",
+          "c13_1": "north",
+          "c13_2": "north",
+          "c13_3": "north",
+          "c14_0": "east",
+          "c14_1": "east",
+          "c14_2": "west",
+          "c14_3": "west",
+          "c15_0": "south",
+          "c15_1": "south",
+          "c15_2": "south",
+          "c15_3": "south",
+          "c16_0": "west",
+          "c16_1": "west",
+          "c16_2": "east",
+          "c16_3": "east",
+          "c17_0": "north",
+          "c17_1": "north",
+          "c17_2": "south",
+          "c17_3": "south",
+          "c18_0": "east",
+          "c18_1": "east",
+          "c18_2": "west",
+          "c18_3": "west",
+          "c19_0": "south",
+          "c19_1": "south",
+          "c19_2": "south",
+          "c19_3": "south",
+          "c20_0": "west",
+          "c20_1": "west",
+          "c20_2": "east",
+          "c20_3": "east",
+          "c21_0": "north",
+          "c21_1": "north",
+          "c21_2": "south",
+          "c21_3": "south",
+          "c22_0": "east",
+          "c22_1": "east",
+          "c22_2": "west",
+          "c22_3": "west",
+          "c23_0": "south",
+          "c23_1": "south",
+          "c23_2": "south",
+          "c23_3": "south",
+          "c24_0": "west",
+          "c24_1": "west",
+          "c24_2": "east",
+          "c24_3": "east",
+          "c25_0": "north",
+          "c25_1": "north",
+          "c25_2": "south",
+          "c25_3": "south",
+          "c26_0": "east",
+          "c26_1": "east",
+          "c26_2": "east",
+          "c26_3": "east",
+          "c27_0": "south",
+          "c27_1": "south",
+          "c27_2": "south",
+          "c27_3": "south",
+          "c28_0": "west",
+          "c28_1": "west",
+          "c28_2": "east",
+          "c28_3": "east",
+          "c29_0": "north",
+          "c29_1": "north",
+          "c29_2": "north",
+          "c29_3": "north",
+          "c30_0": "east",
+          "c30_1": "east",
+          "c30_2": "west",
+          "c30_3": "west",
+          "c31_0": "south",
+          "c31_1": "south",
+          "c31_2": "north",
+          "c31_3": "north"
+        },
+        "key_changed": 44,
+        "key_both": 44,
+        "sham_changed": 0,
+        "sham_both": 54
+      },
+      "forward_to_goal": {
+        "n": 128,
+        "correct": 128,
+        "ties": 0,
+        "choices": {
+          "c00_0": "west",
+          "c00_1": "west",
+          "c00_2": "east",
+          "c00_3": "east",
+          "c01_0": "north",
+          "c01_1": "north",
+          "c01_2": "south",
+          "c01_3": "south",
+          "c02_0": "east",
+          "c02_1": "east",
+          "c02_2": "west",
+          "c02_3": "west",
+          "c03_0": "south",
+          "c03_1": "south",
+          "c03_2": "north",
+          "c03_3": "north",
+          "c04_0": "west",
+          "c04_1": "west",
+          "c04_2": "east",
+          "c04_3": "east",
+          "c05_0": "north",
+          "c05_1": "north",
+          "c05_2": "south",
+          "c05_3": "south",
+          "c06_0": "east",
+          "c06_1": "east",
+          "c06_2": "west",
+          "c06_3": "west",
+          "c07_0": "south",
+          "c07_1": "south",
+          "c07_2": "north",
+          "c07_3": "north",
+          "c08_0": "west",
+          "c08_1": "west",
+          "c08_2": "east",
+          "c08_3": "east",
+          "c09_0": "north",
+          "c09_1": "north",
+          "c09_2": "south",
+          "c09_3": "south",
+          "c10_0": "east",
+          "c10_1": "east",
+          "c10_2": "west",
+          "c10_3": "west",
+          "c11_0": "south",
+          "c11_1": "south",
+          "c11_2": "north",
+          "c11_3": "north",
+          "c12_0": "west",
+          "c12_1": "west",
+          "c12_2": "east",
+          "c12_3": "east",
+          "c13_0": "north",
+          "c13_1": "north",
+          "c13_2": "south",
+          "c13_3": "south",
+          "c14_0": "east",
+          "c14_1": "east",
+          "c14_2": "west",
+          "c14_3": "west",
+          "c15_0": "south",
+          "c15_1": "south",
+          "c15_2": "north",
+          "c15_3": "north",
+          "c16_0": "west",
+          "c16_1": "west",
+          "c16_2": "east",
+          "c16_3": "east",
+          "c17_0": "north",
+          "c17_1": "north",
+          "c17_2": "south",
+          "c17_3": "south",
+          "c18_0": "east",
+          "c18_1": "east",
+          "c18_2": "west",
+          "c18_3": "west",
+          "c19_0": "south",
+          "c19_1": "south",
+          "c19_2": "north",
+          "c19_3": "north",
+          "c20_0": "west",
+          "c20_1": "west",
+          "c20_2": "east",
+          "c20_3": "east",
+          "c21_0": "north",
+          "c21_1": "north",
+          "c21_2": "south",
+          "c21_3": "south",
+          "c22_0": "east",
+          "c22_1": "east",
+          "c22_2": "west",
+          "c22_3": "west",
+          "c23_0": "south",
+          "c23_1": "south",
+          "c23_2": "north",
+          "c23_3": "north",
+          "c24_0": "west",
+          "c24_1": "west",
+          "c24_2": "east",
+          "c24_3": "east",
+          "c25_0": "north",
+          "c25_1": "north",
+          "c25_2": "south",
+          "c25_3": "south",
+          "c26_0": "east",
+          "c26_1": "east",
+          "c26_2": "west",
+          "c26_3": "west",
+          "c27_0": "south",
+          "c27_1": "south",
+          "c27_2": "north",
+          "c27_3": "north",
+          "c28_0": "west",
+          "c28_1": "west",
+          "c28_2": "east",
+          "c28_3": "east",
+          "c29_0": "north",
+          "c29_1": "north",
+          "c29_2": "south",
+          "c29_3": "south",
+          "c30_0": "east",
+          "c30_1": "east",
+          "c30_2": "west",
+          "c30_3": "west",
+          "c31_0": "south",
+          "c31_1": "south",
+          "c31_2": "north",
+          "c31_3": "north"
+        },
+        "key_changed": 64,
+        "key_both": 64,
+        "sham_changed": 0,
+        "sham_both": 64
+      },
+      "goal_neighbor": {
+        "n": 128,
+        "correct": 84,
+        "ties": 0,
+        "choices": {
+          "c00_0": "east",
+          "c00_1": "east",
+          "c00_2": "east",
+          "c00_3": "east",
+          "c01_0": "south",
+          "c01_1": "south",
+          "c01_2": "south",
+          "c01_3": "south",
+          "c02_0": "west",
+          "c02_1": "west",
+          "c02_2": "west",
+          "c02_3": "west",
+          "c03_0": "north",
+          "c03_1": "north",
+          "c03_2": "north",
+          "c03_3": "north",
+          "c04_0": "east",
+          "c04_1": "east",
+          "c04_2": "east",
+          "c04_3": "east",
+          "c05_0": "south",
+          "c05_1": "south",
+          "c05_2": "south",
+          "c05_3": "south",
+          "c06_0": "east",
+          "c06_1": "east",
+          "c06_2": "west",
+          "c06_3": "west",
+          "c07_0": "south",
+          "c07_1": "south",
+          "c07_2": "north",
+          "c07_3": "north",
+          "c08_0": "east",
+          "c08_1": "east",
+          "c08_2": "east",
+          "c08_3": "east",
+          "c09_0": "north",
+          "c09_1": "north",
+          "c09_2": "south",
+          "c09_3": "south",
+          "c10_0": "west",
+          "c10_1": "west",
+          "c10_2": "west",
+          "c10_3": "west",
+          "c11_0": "north",
+          "c11_1": "north",
+          "c11_2": "north",
+          "c11_3": "north",
+          "c12_0": "east",
+          "c12_1": "east",
+          "c12_2": "east",
+          "c12_3": "east",
+          "c13_0": "north",
+          "c13_1": "north",
+          "c13_2": "south",
+          "c13_3": "south",
+          "c14_0": "west",
+          "c14_1": "west",
+          "c14_2": "west",
+          "c14_3": "west",
+          "c15_0": "south",
+          "c15_1": "south",
+          "c15_2": "north",
+          "c15_3": "north",
+          "c16_0": "east",
+          "c16_1": "east",
+          "c16_2": "east",
+          "c16_3": "east",
+          "c17_0": "south",
+          "c17_1": "south",
+          "c17_2": "south",
+          "c17_3": "south",
+          "c18_0": "west",
+          "c18_1": "west",
+          "c18_2": "west",
+          "c18_3": "west",
+          "c19_0": "south",
+          "c19_1": "south",
+          "c19_2": "north",
+          "c19_3": "north",
+          "c20_0": "east",
+          "c20_1": "east",
+          "c20_2": "east",
+          "c20_3": "east",
+          "c21_0": "south",
+          "c21_1": "south",
+          "c21_2": "south",
+          "c21_3": "south",
+          "c22_0": "west",
+          "c22_1": "west",
+          "c22_2": "west",
+          "c22_3": "west",
+          "c23_0": "south",
+          "c23_1": "south",
+          "c23_2": "north",
+          "c23_3": "north",
+          "c24_0": "east",
+          "c24_1": "east",
+          "c24_2": "east",
+          "c24_3": "east",
+          "c25_0": "south",
+          "c25_1": "south",
+          "c25_2": "south",
+          "c25_3": "south",
+          "c26_0": "east",
+          "c26_1": "east",
+          "c26_2": "west",
+          "c26_3": "west",
+          "c27_0": "south",
+          "c27_1": "south",
+          "c27_2": "north",
+          "c27_3": "north",
+          "c28_0": "east",
+          "c28_1": "east",
+          "c28_2": "east",
+          "c28_3": "east",
+          "c29_0": "north",
+          "c29_1": "north",
+          "c29_2": "south",
+          "c29_3": "south",
+          "c30_0": "west",
+          "c30_1": "west",
+          "c30_2": "west",
+          "c30_3": "west",
+          "c31_0": "north",
+          "c31_1": "north",
+          "c31_2": "north",
+          "c31_3": "north"
+        },
+        "key_changed": 20,
+        "key_both": 20,
+        "sham_changed": 0,
+        "sham_both": 42
+      }
+    },
+    "observation_ceiling": {
+      "3x3": {
+        "n": 128,
+        "patterns": 14,
+        "ambiguous_patterns": 14,
+        "ambiguous_rows": 128,
+        "empirical_max": 64
+      },
+      "5x5": {
+        "n": 128,
+        "patterns": 81,
+        "ambiguous_patterns": 15,
+        "ambiguous_rows": 40,
+        "empirical_max": 108
+      },
+      "7x7": {
+        "n": 128,
+        "patterns": 128,
+        "ambiguous_patterns": 0,
+        "ambiguous_rows": 0,
+        "empirical_max": 128
+      }
+    },
+    "single_tile_scan": [
+      {
+        "right": 1,
+        "forward": -3,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 1,
+        "forward": -2,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 1,
+        "forward": -1,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 1,
+        "forward": 0,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 1,
+        "forward": 1,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 1,
+        "forward": 2,
+        "correct": 74,
+        "reverse": 54
+      },
+      {
+        "right": 1,
+        "forward": 3,
+        "correct": 84,
+        "reverse": 44
+      },
+      {
+        "right": 2,
+        "forward": -3,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 2,
+        "forward": -2,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 2,
+        "forward": -1,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 2,
+        "forward": 0,
+        "correct": 74,
+        "reverse": 54
+      },
+      {
+        "right": 2,
+        "forward": 1,
+        "correct": 74,
+        "reverse": 54
+      },
+      {
+        "right": 2,
+        "forward": 2,
+        "correct": 78,
+        "reverse": 50
+      },
+      {
+        "right": 2,
+        "forward": 3,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": -3,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": -2,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": -1,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": 0,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": 1,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": 2,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": 3,
+        "correct": 64,
+        "reverse": 64
+      }
+    ],
+    "switches": {
+      "by_family": {
+        "c00": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c01": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            2,
+            -2
+          ]
+        },
+        "c02": {
+          "key": [
+            2,
+            1
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c03": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            1,
+            -2
+          ]
+        },
+        "c04": {
+          "key": [
+            2,
+            0
+          ],
+          "sham": [
+            1,
+            -1
+          ]
+        },
+        "c05": {
+          "key": [
+            2,
+            0
+          ],
+          "sham": [
+            2,
+            -2
+          ]
+        },
+        "c06": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            1,
+            -1
+          ]
+        },
+        "c07": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c08": {
+          "key": [
+            2,
+            1
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c09": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c10": {
+          "key": [
+            2,
+            1
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c11": {
+          "key": [
+            2,
+            0
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c12": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c13": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c14": {
+          "key": [
+            1,
+            2
+          ],
+          "sham": [
+            1,
+            -1
+          ]
+        },
+        "c15": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c16": {
+          "key": [
+            1,
+            2
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c17": {
+          "key": [
+            2,
+            0
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c18": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            1,
+            -1
+          ]
+        },
+        "c19": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c20": {
+          "key": [
+            1,
+            2
+          ],
+          "sham": [
+            1,
+            -1
+          ]
+        },
+        "c21": {
+          "key": [
+            2,
+            1
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c22": {
+          "key": [
+            1,
+            2
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c23": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c24": {
+          "key": [
+            2,
+            1
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c25": {
+          "key": [
+            1,
+            2
+          ],
+          "sham": [
+            2,
+            -2
+          ]
+        },
+        "c26": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c27": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c28": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c29": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c30": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            2,
+            -2
+          ]
+        },
+        "c31": {
+          "key": [
+            2,
+            0
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        }
+      },
+      "frequencies": {
+        "key": [
+          {
+            "right": 1,
+            "forward": 2,
+            "n": 5
+          },
+          {
+            "right": 1,
+            "forward": 3,
+            "n": 10
+          },
+          {
+            "right": 2,
+            "forward": 0,
+            "n": 5
+          },
+          {
+            "right": 2,
+            "forward": 1,
+            "n": 5
+          },
+          {
+            "right": 2,
+            "forward": 2,
+            "n": 7
+          }
+        ],
+        "sham": [
+          {
+            "right": 1,
+            "forward": -3,
+            "n": 9
+          },
+          {
+            "right": 1,
+            "forward": -2,
+            "n": 1
+          },
+          {
+            "right": 1,
+            "forward": -1,
+            "n": 5
+          },
+          {
+            "right": 2,
+            "forward": -3,
+            "n": 7
+          },
+          {
+            "right": 2,
+            "forward": -2,
+            "n": 4
+          },
+          {
+            "right": 2,
+            "forward": -1,
+            "n": 6
+          }
+        ]
+      }
+    }
+  },
+  "offset": {
+    "rules": {
+      "left": {
+        "n": 128,
+        "correct": 64,
+        "ties": 128,
+        "choices": {
+          "o00_0": "west",
+          "o00_1": "west",
+          "o00_2": "west",
+          "o00_3": "west",
+          "o01_0": "north",
+          "o01_1": "north",
+          "o01_2": "north",
+          "o01_3": "north",
+          "o02_0": "east",
+          "o02_1": "east",
+          "o02_2": "east",
+          "o02_3": "east",
+          "o03_0": "south",
+          "o03_1": "south",
+          "o03_2": "south",
+          "o03_3": "south",
+          "o04_0": "west",
+          "o04_1": "west",
+          "o04_2": "west",
+          "o04_3": "west",
+          "o05_0": "north",
+          "o05_1": "north",
+          "o05_2": "north",
+          "o05_3": "north",
+          "o06_0": "east",
+          "o06_1": "east",
+          "o06_2": "east",
+          "o06_3": "east",
+          "o07_0": "south",
+          "o07_1": "south",
+          "o07_2": "south",
+          "o07_3": "south",
+          "o08_0": "west",
+          "o08_1": "west",
+          "o08_2": "west",
+          "o08_3": "west",
+          "o09_0": "north",
+          "o09_1": "north",
+          "o09_2": "north",
+          "o09_3": "north",
+          "o10_0": "east",
+          "o10_1": "east",
+          "o10_2": "east",
+          "o10_3": "east",
+          "o11_0": "south",
+          "o11_1": "south",
+          "o11_2": "south",
+          "o11_3": "south",
+          "o12_0": "west",
+          "o12_1": "west",
+          "o12_2": "west",
+          "o12_3": "west",
+          "o13_0": "north",
+          "o13_1": "north",
+          "o13_2": "north",
+          "o13_3": "north",
+          "o14_0": "east",
+          "o14_1": "east",
+          "o14_2": "east",
+          "o14_3": "east",
+          "o15_0": "south",
+          "o15_1": "south",
+          "o15_2": "south",
+          "o15_3": "south",
+          "o16_0": "west",
+          "o16_1": "west",
+          "o16_2": "west",
+          "o16_3": "west",
+          "o17_0": "north",
+          "o17_1": "north",
+          "o17_2": "north",
+          "o17_3": "north",
+          "o18_0": "east",
+          "o18_1": "east",
+          "o18_2": "east",
+          "o18_3": "east",
+          "o19_0": "south",
+          "o19_1": "south",
+          "o19_2": "south",
+          "o19_3": "south",
+          "o20_0": "west",
+          "o20_1": "west",
+          "o20_2": "west",
+          "o20_3": "west",
+          "o21_0": "north",
+          "o21_1": "north",
+          "o21_2": "north",
+          "o21_3": "north",
+          "o22_0": "east",
+          "o22_1": "east",
+          "o22_2": "east",
+          "o22_3": "east",
+          "o23_0": "south",
+          "o23_1": "south",
+          "o23_2": "south",
+          "o23_3": "south",
+          "o24_0": "west",
+          "o24_1": "west",
+          "o24_2": "west",
+          "o24_3": "west",
+          "o25_0": "north",
+          "o25_1": "north",
+          "o25_2": "north",
+          "o25_3": "north",
+          "o26_0": "east",
+          "o26_1": "east",
+          "o26_2": "east",
+          "o26_3": "east",
+          "o27_0": "south",
+          "o27_1": "south",
+          "o27_2": "south",
+          "o27_3": "south",
+          "o28_0": "west",
+          "o28_1": "west",
+          "o28_2": "west",
+          "o28_3": "west",
+          "o29_0": "north",
+          "o29_1": "north",
+          "o29_2": "north",
+          "o29_3": "north",
+          "o30_0": "east",
+          "o30_1": "east",
+          "o30_2": "east",
+          "o30_3": "east",
+          "o31_0": "south",
+          "o31_1": "south",
+          "o31_2": "south",
+          "o31_3": "south"
+        },
+        "key_changed": 0,
+        "key_both": 0,
+        "sham_changed": 0,
+        "sham_both": 32
+      },
+      "3x3": {
+        "n": 128,
+        "correct": 64,
+        "ties": 128,
+        "choices": {
+          "o00_0": "west",
+          "o00_1": "west",
+          "o00_2": "west",
+          "o00_3": "west",
+          "o01_0": "north",
+          "o01_1": "north",
+          "o01_2": "north",
+          "o01_3": "north",
+          "o02_0": "east",
+          "o02_1": "east",
+          "o02_2": "east",
+          "o02_3": "east",
+          "o03_0": "south",
+          "o03_1": "south",
+          "o03_2": "south",
+          "o03_3": "south",
+          "o04_0": "west",
+          "o04_1": "west",
+          "o04_2": "west",
+          "o04_3": "west",
+          "o05_0": "north",
+          "o05_1": "north",
+          "o05_2": "north",
+          "o05_3": "north",
+          "o06_0": "east",
+          "o06_1": "east",
+          "o06_2": "east",
+          "o06_3": "east",
+          "o07_0": "south",
+          "o07_1": "south",
+          "o07_2": "south",
+          "o07_3": "south",
+          "o08_0": "west",
+          "o08_1": "west",
+          "o08_2": "west",
+          "o08_3": "west",
+          "o09_0": "north",
+          "o09_1": "north",
+          "o09_2": "north",
+          "o09_3": "north",
+          "o10_0": "east",
+          "o10_1": "east",
+          "o10_2": "east",
+          "o10_3": "east",
+          "o11_0": "south",
+          "o11_1": "south",
+          "o11_2": "south",
+          "o11_3": "south",
+          "o12_0": "west",
+          "o12_1": "west",
+          "o12_2": "west",
+          "o12_3": "west",
+          "o13_0": "north",
+          "o13_1": "north",
+          "o13_2": "north",
+          "o13_3": "north",
+          "o14_0": "east",
+          "o14_1": "east",
+          "o14_2": "east",
+          "o14_3": "east",
+          "o15_0": "south",
+          "o15_1": "south",
+          "o15_2": "south",
+          "o15_3": "south",
+          "o16_0": "west",
+          "o16_1": "west",
+          "o16_2": "west",
+          "o16_3": "west",
+          "o17_0": "north",
+          "o17_1": "north",
+          "o17_2": "north",
+          "o17_3": "north",
+          "o18_0": "east",
+          "o18_1": "east",
+          "o18_2": "east",
+          "o18_3": "east",
+          "o19_0": "south",
+          "o19_1": "south",
+          "o19_2": "south",
+          "o19_3": "south",
+          "o20_0": "west",
+          "o20_1": "west",
+          "o20_2": "west",
+          "o20_3": "west",
+          "o21_0": "north",
+          "o21_1": "north",
+          "o21_2": "north",
+          "o21_3": "north",
+          "o22_0": "east",
+          "o22_1": "east",
+          "o22_2": "east",
+          "o22_3": "east",
+          "o23_0": "south",
+          "o23_1": "south",
+          "o23_2": "south",
+          "o23_3": "south",
+          "o24_0": "west",
+          "o24_1": "west",
+          "o24_2": "west",
+          "o24_3": "west",
+          "o25_0": "north",
+          "o25_1": "north",
+          "o25_2": "north",
+          "o25_3": "north",
+          "o26_0": "east",
+          "o26_1": "east",
+          "o26_2": "east",
+          "o26_3": "east",
+          "o27_0": "south",
+          "o27_1": "south",
+          "o27_2": "south",
+          "o27_3": "south",
+          "o28_0": "west",
+          "o28_1": "west",
+          "o28_2": "west",
+          "o28_3": "west",
+          "o29_0": "north",
+          "o29_1": "north",
+          "o29_2": "north",
+          "o29_3": "north",
+          "o30_0": "east",
+          "o30_1": "east",
+          "o30_2": "east",
+          "o30_3": "east",
+          "o31_0": "south",
+          "o31_1": "south",
+          "o31_2": "south",
+          "o31_3": "south"
+        },
+        "key_changed": 0,
+        "key_both": 0,
+        "sham_changed": 0,
+        "sham_both": 32
+      },
+      "5x5": {
+        "n": 128,
+        "correct": 108,
+        "ties": 40,
+        "choices": {
+          "o00_0": "west",
+          "o00_1": "west",
+          "o00_2": "east",
+          "o00_3": "east",
+          "o01_0": "north",
+          "o01_1": "north",
+          "o01_2": "south",
+          "o01_3": "south",
+          "o02_0": "east",
+          "o02_1": "east",
+          "o02_2": "west",
+          "o02_3": "west",
+          "o03_0": "south",
+          "o03_1": "south",
+          "o03_2": "north",
+          "o03_3": "north",
+          "o04_0": "west",
+          "o04_1": "west",
+          "o04_2": "east",
+          "o04_3": "east",
+          "o05_0": "north",
+          "o05_1": "north",
+          "o05_2": "south",
+          "o05_3": "south",
+          "o06_0": "east",
+          "o06_1": "east",
+          "o06_2": "east",
+          "o06_3": "east",
+          "o07_0": "south",
+          "o07_1": "south",
+          "o07_2": "south",
+          "o07_3": "south",
+          "o08_0": "west",
+          "o08_1": "west",
+          "o08_2": "east",
+          "o08_3": "east",
+          "o09_0": "north",
+          "o09_1": "north",
+          "o09_2": "north",
+          "o09_3": "north",
+          "o10_0": "east",
+          "o10_1": "east",
+          "o10_2": "west",
+          "o10_3": "west",
+          "o11_0": "south",
+          "o11_1": "south",
+          "o11_2": "north",
+          "o11_3": "north",
+          "o12_0": "west",
+          "o12_1": "west",
+          "o12_2": "east",
+          "o12_3": "east",
+          "o13_0": "north",
+          "o13_1": "north",
+          "o13_2": "north",
+          "o13_3": "north",
+          "o14_0": "east",
+          "o14_1": "east",
+          "o14_2": "west",
+          "o14_3": "west",
+          "o15_0": "south",
+          "o15_1": "south",
+          "o15_2": "south",
+          "o15_3": "south",
+          "o16_0": "west",
+          "o16_1": "west",
+          "o16_2": "east",
+          "o16_3": "east",
+          "o17_0": "north",
+          "o17_1": "north",
+          "o17_2": "south",
+          "o17_3": "south",
+          "o18_0": "east",
+          "o18_1": "east",
+          "o18_2": "west",
+          "o18_3": "west",
+          "o19_0": "south",
+          "o19_1": "south",
+          "o19_2": "south",
+          "o19_3": "south",
+          "o20_0": "west",
+          "o20_1": "west",
+          "o20_2": "east",
+          "o20_3": "east",
+          "o21_0": "north",
+          "o21_1": "north",
+          "o21_2": "south",
+          "o21_3": "south",
+          "o22_0": "east",
+          "o22_1": "east",
+          "o22_2": "west",
+          "o22_3": "west",
+          "o23_0": "south",
+          "o23_1": "south",
+          "o23_2": "south",
+          "o23_3": "south",
+          "o24_0": "west",
+          "o24_1": "west",
+          "o24_2": "east",
+          "o24_3": "east",
+          "o25_0": "north",
+          "o25_1": "north",
+          "o25_2": "south",
+          "o25_3": "south",
+          "o26_0": "east",
+          "o26_1": "east",
+          "o26_2": "east",
+          "o26_3": "east",
+          "o27_0": "south",
+          "o27_1": "south",
+          "o27_2": "south",
+          "o27_3": "south",
+          "o28_0": "west",
+          "o28_1": "west",
+          "o28_2": "east",
+          "o28_3": "east",
+          "o29_0": "north",
+          "o29_1": "north",
+          "o29_2": "north",
+          "o29_3": "north",
+          "o30_0": "east",
+          "o30_1": "east",
+          "o30_2": "west",
+          "o30_3": "west",
+          "o31_0": "south",
+          "o31_1": "south",
+          "o31_2": "north",
+          "o31_3": "north"
+        },
+        "key_changed": 44,
+        "key_both": 44,
+        "sham_changed": 0,
+        "sham_both": 54
+      },
+      "forward_to_goal": {
+        "n": 128,
+        "correct": 128,
+        "ties": 0,
+        "choices": {
+          "o00_0": "west",
+          "o00_1": "west",
+          "o00_2": "east",
+          "o00_3": "east",
+          "o01_0": "north",
+          "o01_1": "north",
+          "o01_2": "south",
+          "o01_3": "south",
+          "o02_0": "east",
+          "o02_1": "east",
+          "o02_2": "west",
+          "o02_3": "west",
+          "o03_0": "south",
+          "o03_1": "south",
+          "o03_2": "north",
+          "o03_3": "north",
+          "o04_0": "west",
+          "o04_1": "west",
+          "o04_2": "east",
+          "o04_3": "east",
+          "o05_0": "north",
+          "o05_1": "north",
+          "o05_2": "south",
+          "o05_3": "south",
+          "o06_0": "east",
+          "o06_1": "east",
+          "o06_2": "west",
+          "o06_3": "west",
+          "o07_0": "south",
+          "o07_1": "south",
+          "o07_2": "north",
+          "o07_3": "north",
+          "o08_0": "west",
+          "o08_1": "west",
+          "o08_2": "east",
+          "o08_3": "east",
+          "o09_0": "north",
+          "o09_1": "north",
+          "o09_2": "south",
+          "o09_3": "south",
+          "o10_0": "east",
+          "o10_1": "east",
+          "o10_2": "west",
+          "o10_3": "west",
+          "o11_0": "south",
+          "o11_1": "south",
+          "o11_2": "north",
+          "o11_3": "north",
+          "o12_0": "west",
+          "o12_1": "west",
+          "o12_2": "east",
+          "o12_3": "east",
+          "o13_0": "north",
+          "o13_1": "north",
+          "o13_2": "south",
+          "o13_3": "south",
+          "o14_0": "east",
+          "o14_1": "east",
+          "o14_2": "west",
+          "o14_3": "west",
+          "o15_0": "south",
+          "o15_1": "south",
+          "o15_2": "north",
+          "o15_3": "north",
+          "o16_0": "west",
+          "o16_1": "west",
+          "o16_2": "east",
+          "o16_3": "east",
+          "o17_0": "north",
+          "o17_1": "north",
+          "o17_2": "south",
+          "o17_3": "south",
+          "o18_0": "east",
+          "o18_1": "east",
+          "o18_2": "west",
+          "o18_3": "west",
+          "o19_0": "south",
+          "o19_1": "south",
+          "o19_2": "north",
+          "o19_3": "north",
+          "o20_0": "west",
+          "o20_1": "west",
+          "o20_2": "east",
+          "o20_3": "east",
+          "o21_0": "north",
+          "o21_1": "north",
+          "o21_2": "south",
+          "o21_3": "south",
+          "o22_0": "east",
+          "o22_1": "east",
+          "o22_2": "west",
+          "o22_3": "west",
+          "o23_0": "south",
+          "o23_1": "south",
+          "o23_2": "north",
+          "o23_3": "north",
+          "o24_0": "west",
+          "o24_1": "west",
+          "o24_2": "east",
+          "o24_3": "east",
+          "o25_0": "north",
+          "o25_1": "north",
+          "o25_2": "south",
+          "o25_3": "south",
+          "o26_0": "east",
+          "o26_1": "east",
+          "o26_2": "west",
+          "o26_3": "west",
+          "o27_0": "south",
+          "o27_1": "south",
+          "o27_2": "north",
+          "o27_3": "north",
+          "o28_0": "west",
+          "o28_1": "west",
+          "o28_2": "east",
+          "o28_3": "east",
+          "o29_0": "north",
+          "o29_1": "north",
+          "o29_2": "south",
+          "o29_3": "south",
+          "o30_0": "east",
+          "o30_1": "east",
+          "o30_2": "west",
+          "o30_3": "west",
+          "o31_0": "south",
+          "o31_1": "south",
+          "o31_2": "north",
+          "o31_3": "north"
+        },
+        "key_changed": 64,
+        "key_both": 64,
+        "sham_changed": 0,
+        "sham_both": 64
+      },
+      "goal_neighbor": {
+        "n": 128,
+        "correct": 84,
+        "ties": 0,
+        "choices": {
+          "o00_0": "east",
+          "o00_1": "east",
+          "o00_2": "east",
+          "o00_3": "east",
+          "o01_0": "south",
+          "o01_1": "south",
+          "o01_2": "south",
+          "o01_3": "south",
+          "o02_0": "west",
+          "o02_1": "west",
+          "o02_2": "west",
+          "o02_3": "west",
+          "o03_0": "north",
+          "o03_1": "north",
+          "o03_2": "north",
+          "o03_3": "north",
+          "o04_0": "east",
+          "o04_1": "east",
+          "o04_2": "east",
+          "o04_3": "east",
+          "o05_0": "south",
+          "o05_1": "south",
+          "o05_2": "south",
+          "o05_3": "south",
+          "o06_0": "east",
+          "o06_1": "east",
+          "o06_2": "west",
+          "o06_3": "west",
+          "o07_0": "south",
+          "o07_1": "south",
+          "o07_2": "north",
+          "o07_3": "north",
+          "o08_0": "east",
+          "o08_1": "east",
+          "o08_2": "east",
+          "o08_3": "east",
+          "o09_0": "north",
+          "o09_1": "north",
+          "o09_2": "south",
+          "o09_3": "south",
+          "o10_0": "west",
+          "o10_1": "west",
+          "o10_2": "west",
+          "o10_3": "west",
+          "o11_0": "north",
+          "o11_1": "north",
+          "o11_2": "north",
+          "o11_3": "north",
+          "o12_0": "east",
+          "o12_1": "east",
+          "o12_2": "east",
+          "o12_3": "east",
+          "o13_0": "north",
+          "o13_1": "north",
+          "o13_2": "south",
+          "o13_3": "south",
+          "o14_0": "west",
+          "o14_1": "west",
+          "o14_2": "west",
+          "o14_3": "west",
+          "o15_0": "south",
+          "o15_1": "south",
+          "o15_2": "north",
+          "o15_3": "north",
+          "o16_0": "east",
+          "o16_1": "east",
+          "o16_2": "east",
+          "o16_3": "east",
+          "o17_0": "south",
+          "o17_1": "south",
+          "o17_2": "south",
+          "o17_3": "south",
+          "o18_0": "west",
+          "o18_1": "west",
+          "o18_2": "west",
+          "o18_3": "west",
+          "o19_0": "south",
+          "o19_1": "south",
+          "o19_2": "north",
+          "o19_3": "north",
+          "o20_0": "east",
+          "o20_1": "east",
+          "o20_2": "east",
+          "o20_3": "east",
+          "o21_0": "south",
+          "o21_1": "south",
+          "o21_2": "south",
+          "o21_3": "south",
+          "o22_0": "west",
+          "o22_1": "west",
+          "o22_2": "west",
+          "o22_3": "west",
+          "o23_0": "south",
+          "o23_1": "south",
+          "o23_2": "north",
+          "o23_3": "north",
+          "o24_0": "east",
+          "o24_1": "east",
+          "o24_2": "east",
+          "o24_3": "east",
+          "o25_0": "south",
+          "o25_1": "south",
+          "o25_2": "south",
+          "o25_3": "south",
+          "o26_0": "east",
+          "o26_1": "east",
+          "o26_2": "west",
+          "o26_3": "west",
+          "o27_0": "south",
+          "o27_1": "south",
+          "o27_2": "north",
+          "o27_3": "north",
+          "o28_0": "east",
+          "o28_1": "east",
+          "o28_2": "east",
+          "o28_3": "east",
+          "o29_0": "north",
+          "o29_1": "north",
+          "o29_2": "south",
+          "o29_3": "south",
+          "o30_0": "west",
+          "o30_1": "west",
+          "o30_2": "west",
+          "o30_3": "west",
+          "o31_0": "north",
+          "o31_1": "north",
+          "o31_2": "north",
+          "o31_3": "north"
+        },
+        "key_changed": 20,
+        "key_both": 20,
+        "sham_changed": 0,
+        "sham_both": 42
+      }
+    },
+    "observation_ceiling": {
+      "3x3": {
+        "n": 128,
+        "patterns": 14,
+        "ambiguous_patterns": 14,
+        "ambiguous_rows": 128,
+        "empirical_max": 64
+      },
+      "5x5": {
+        "n": 128,
+        "patterns": 81,
+        "ambiguous_patterns": 15,
+        "ambiguous_rows": 40,
+        "empirical_max": 108
+      },
+      "7x7": {
+        "n": 128,
+        "patterns": 128,
+        "ambiguous_patterns": 0,
+        "ambiguous_rows": 0,
+        "empirical_max": 128
+      }
+    },
+    "single_tile_scan": [
+      {
+        "right": 1,
+        "forward": -3,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 1,
+        "forward": -2,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 1,
+        "forward": -1,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 1,
+        "forward": 0,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 1,
+        "forward": 1,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 1,
+        "forward": 2,
+        "correct": 74,
+        "reverse": 54
+      },
+      {
+        "right": 1,
+        "forward": 3,
+        "correct": 84,
+        "reverse": 44
+      },
+      {
+        "right": 2,
+        "forward": -3,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 2,
+        "forward": -2,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 2,
+        "forward": -1,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 2,
+        "forward": 0,
+        "correct": 74,
+        "reverse": 54
+      },
+      {
+        "right": 2,
+        "forward": 1,
+        "correct": 74,
+        "reverse": 54
+      },
+      {
+        "right": 2,
+        "forward": 2,
+        "correct": 78,
+        "reverse": 50
+      },
+      {
+        "right": 2,
+        "forward": 3,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": -3,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": -2,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": -1,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": 0,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": 1,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": 2,
+        "correct": 64,
+        "reverse": 64
+      },
+      {
+        "right": 3,
+        "forward": 3,
+        "correct": 64,
+        "reverse": 64
+      }
+    ],
+    "switches": {
+      "by_family": {
+        "c00": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c01": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            2,
+            -2
+          ]
+        },
+        "c02": {
+          "key": [
+            2,
+            1
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c03": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            1,
+            -2
+          ]
+        },
+        "c04": {
+          "key": [
+            2,
+            0
+          ],
+          "sham": [
+            1,
+            -1
+          ]
+        },
+        "c05": {
+          "key": [
+            2,
+            0
+          ],
+          "sham": [
+            2,
+            -2
+          ]
+        },
+        "c06": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            1,
+            -1
+          ]
+        },
+        "c07": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c08": {
+          "key": [
+            2,
+            1
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c09": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c10": {
+          "key": [
+            2,
+            1
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c11": {
+          "key": [
+            2,
+            0
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c12": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c13": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c14": {
+          "key": [
+            1,
+            2
+          ],
+          "sham": [
+            1,
+            -1
+          ]
+        },
+        "c15": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c16": {
+          "key": [
+            1,
+            2
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c17": {
+          "key": [
+            2,
+            0
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c18": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            1,
+            -1
+          ]
+        },
+        "c19": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c20": {
+          "key": [
+            1,
+            2
+          ],
+          "sham": [
+            1,
+            -1
+          ]
+        },
+        "c21": {
+          "key": [
+            2,
+            1
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c22": {
+          "key": [
+            1,
+            2
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c23": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c24": {
+          "key": [
+            2,
+            1
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        },
+        "c25": {
+          "key": [
+            1,
+            2
+          ],
+          "sham": [
+            2,
+            -2
+          ]
+        },
+        "c26": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c27": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            2,
+            -1
+          ]
+        },
+        "c28": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c29": {
+          "key": [
+            1,
+            3
+          ],
+          "sham": [
+            1,
+            -3
+          ]
+        },
+        "c30": {
+          "key": [
+            2,
+            2
+          ],
+          "sham": [
+            2,
+            -2
+          ]
+        },
+        "c31": {
+          "key": [
+            2,
+            0
+          ],
+          "sham": [
+            2,
+            -3
+          ]
+        }
+      },
+      "frequencies": {
+        "key": [
+          {
+            "right": 1,
+            "forward": 2,
+            "n": 5
+          },
+          {
+            "right": 1,
+            "forward": 3,
+            "n": 10
+          },
+          {
+            "right": 2,
+            "forward": 0,
+            "n": 5
+          },
+          {
+            "right": 2,
+            "forward": 1,
+            "n": 5
+          },
+          {
+            "right": 2,
+            "forward": 2,
+            "n": 7
+          }
+        ],
+        "sham": [
+          {
+            "right": 1,
+            "forward": -3,
+            "n": 9
+          },
+          {
+            "right": 1,
+            "forward": -2,
+            "n": 1
+          },
+          {
+            "right": 1,
+            "forward": -1,
+            "n": 5
+          },
+          {
+            "right": 2,
+            "forward": -3,
+            "n": 7
+          },
+          {
+            "right": 2,
+            "forward": -2,
+            "n": 4
+          },
+          {
+            "right": 2,
+            "forward": -1,
+            "n": 6
+          }
+        ]
+      }
+    }
+  }
+}

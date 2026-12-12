@@ -1,0 +1,292 @@
+PASS wild lock 4cd08bd8a53b0f136d387073fff5568dac8730b8ad73a6d332e0da96d277bce4
+verify reeval.json 5b27a3ae6327ffcd1e0c63f5c7f5a82175dcee1e039bd5bb4b3b674778a14173
+verify reeval.md 81586f34cf7b154f17760bbebf56957faa858d341698bed6a7198dd55087e5f9
+PASS verify 576 {'dual_623': 288, 'route_601': 288} {'319': 96, '314': 96}
+PASS verify 576 {'dual_623': 288, 'route_601': 288} {'319': 96, '314': 96}
+PASS primary {'dual': {'p': 0.125, 'net': 0.125, 'net_stratified_ci': [0.041666666666666664, 0.25], 'discordant': 3, 'loss_share': 1.0, 'loss_share_exact_ci': [0.2924017738212867, 1.0], 'by_stratum': {'north2': [0, 0, 0, 0], 'north3': [0, 0, 0, 0], 'north4': [0, 0, 0, 0], 'south2': [0, 0, 0, 0], 'south3': [1, 0, 1, 0], 'south4': [1, 0, 0, 0]}, 'group_p': 0.25, 'holm': 0.25, 'passed': False}, 'route': {'p': 0.25, 'net': 0.08333333333333333, 'net_stratified_ci': [0.0, 0.16666666666666666], 'discordant': 2, 'loss_share': 1.0, 'loss_share_exact_ci': [0.15811388300839305, 1.0], 'by_stratum': {'north2': [0, 0, 0, 0], 'north3': [0, 0, 0, 0], 'north4': [0, 0, 0, 0], 'south2': [0, 0, 1, 1], 'south3': [0, 0, 0, 0], 'south4': [0, 0, 0, 0]}, 'group_p': 0.5, 'holm': 0.25, 'passed': False}}
+PASS contrast verify Counter({(481, 317, 319, 322): 12, (481, 322, 315, 318): 12})
+PASS mirrored summaries
+PASS matched requests for 3 models
+PASS calibration verify {'4B': {'literal': {'n': 4, 'correct': 4, 'tied': 0, 'actions': Counter({'north': 1, 'east': 1, 'south': 1, 'west': 1})}, 'ascii': {'n': 12, 'correct': 6, 'tied': 1, 'actions': Counter({'north': 7, 'south': 4, 'east': 1})}, 'bearing': {'n': 12, 'correct': 12, 'tied': 0, 'actions': Counter({'north': 3, 'east': 3, 'south': 3, 'west': 3})}}, '1.5B': {'literal': {'n': 4, 'correct': 4, 'tied': 0, 'actions': Counter({'north': 1, 'east': 1, 'south': 1, 'west': 1})}, 'ascii': {'n': 12, 'correct': 3, 'tied': 0, 'actions': Counter({'north': 12})}, 'bearing': {'n': 12, 'correct': 12, 'tied': 0, 'actions': Counter({'north': 3, 'east': 3, 'south': 3, 'west': 3})}}, '7B': {'literal': {'n': 4, 'correct': 4, 'tied': 0, 'actions': Counter({'north': 1, 'east': 1, 'south': 1, 'west': 1})}, 'ascii': {'n': 12, 'correct': 5, 'tied': 0, 'actions': Counter({'east': 9, 'north': 3})}, 'bearing': {'n': 12, 'correct': 12, 'tied': 0, 'actions': Counter({'north': 3, 'east': 3, 'south': 3, 'west': 3})}}}
+base {'n': 24, 'correct': 2, 'both': 0, 'changed': 2, 'lost': 0, 'gain': 0, 'ties': 1}
+edit {'n': 24, 'correct': 2, 'both': 0, 'changed': 3, 'lost': 1, 'gain': 1, 'ties': 0}
+same {'n': 24, 'correct': 3, 'both': 0, 'changed': 5, 'lost': 1, 'gain': 2, 'ties': 2}
+equal {'n': 24, 'correct': 26, 'both': 5, 'changed': 11, 'lost': 0, 'gain': 24, 'ties': 4}
+drop {'n': 24, 'correct': 28, 'both': 7, 'changed': 15, 'lost': 0, 'gain': 26, 'ties': 4}
+PASS neutral verify
+PASS follow-up scoring {'p': 0.125, 'net': 0.125, 'net_stratified_ci': [0.041666666666666664, 0.25], 'discordant': 3, 'loss_share': 1.0, 'loss_share_exact_ci': [0.2924017738212867, 1.0], 'by_stratum': {'north2': [0, 0, 0, 0], 'north3': [0, 0, 0, 0], 'north4': [0, 0, 0, 0], 'south2': [0, 1, 0, 0], 'south3': [0, 0, 1, 1], 'south4': [0, 0, 0, 0]}, 'group_p': 0.25}
+PASS contrast verify Counter({(481, 317, 319, 322): 12, (481, 322, 315, 318): 12})
+1.5B edit {'n': 24, 'tied': 0, 'by_type': {'target': {'switch': 0, 'axis_abs': 0.12252092361450195, 'rms': 0.14094223310180304}, 'cue': {'switch': 1, 'axis_abs': 1.539709250132243, 'rms': 4.2056502958014175}, 'delta': {'switch': 1, 'axis_abs': 1.417188326517741, 'rms': 4.064708062699614}}, 'higher': 24, 'lower': 0, 'equal': 0, 'two_sided': 1.1920928955078125e-07, 'both_base': 0, 'both_alt': 0, 'ok_base': 0, 'ok_alt': 0, 'lost': 0, 'regained': 0}
+1.5B same {'n': 24, 'tied': 0, 'by_type': {'target': {'switch': 0, 'axis_abs': 0.1083529790242513, 'rms': 0.13791949962495173}, 'cue': {'switch': 1, 'axis_abs': 1.6449589729309082, 'rms': 4.1046470695150665}, 'delta': {'switch': 1, 'axis_abs': 1.536605993906657, 'rms': 3.966727569890115}}, 'higher': 24, 'lower': 0, 'equal': 0, 'two_sided': 1.1920928955078125e-07, 'both_base': 0, 'both_alt': 0, 'ok_base': 0, 'ok_alt': 0, 'lost': 0, 'regained': 0}
+7B edit {'n': 24, 'tied': 0, 'by_type': {'target': {'switch': 0, 'axis_abs': 0.3020833333333333, 'rms': 0.32148481380480576}, 'cue': {'switch': 1, 'axis_abs': 1.015625, 'rms': 11.711292266094244}, 'delta': {'switch': 1, 'axis_abs': 0.7135416666666666, 'rms': 11.389807452289439}}, 'higher': 24, 'lower': 0, 'equal': 0, 'two_sided': 1.1920928955078125e-07, 'both_base': 0, 'both_alt': 0, 'ok_base': 0, 'ok_alt': 0, 'lost': 0, 'regained': 0}
+7B same {'n': 24, 'tied': 0, 'by_type': {'target': {'switch': 0, 'axis_abs': 0.4036458333333333, 'rms': 0.3963984047192549}, 'cue': {'switch': 1, 'axis_abs': 1.7265625, 'rms': 11.092046181734645}, 'delta': {'switch': 1, 'axis_abs': 1.3229166666666667, 'rms': 10.69564777701539}}, 'higher': 24, 'lower': 0, 'equal': 0, 'two_sided': 1.1920928955078125e-07, 'both_base': 0, 'both_alt': 0, 'ok_base': 0, 'ok_alt': 0, 'lost': 0, 'regained': 0}
+PASS generalize verify
+PASS contrast verify Counter({(481, 317, 319, 322): 12, (481, 322, 315, 318): 12})
+4B {'base': [2, 0, 2, 48], 'edit': [2, 0, 3, 48], 'same': [3, 0, 5, 48], 'equal': [26, 5, 11, 48], 'drop': [28, 7, 15, 0]}
+1.5B {'base': [0, 0, 0, 48], 'edit': [0, 0, 0, 24], 'same': [0, 0, 0, 24], 'equal': [12, 0, 0, 0], 'drop': [12, 0, 0, 0]}
+7B {'base': [0, 0, 0, 48], 'edit': [0, 0, 0, 24], 'same': [0, 0, 0, 24], 'equal': [11, 3, 8, 0], 'drop': [12, 3, 9, 0]}
+PASS calibration controls verify
+{'n': 24, 'positive': 24, 'negative': 0, 'zero': 0, 'mean': 0.328125, 'p': 5.960464477539063e-08, 'supported': True}
+equal_to_base_20_h12 {'restored': 4, 'before': 2, 'after': 6, 'gained': 4, 'lost': 0, 'mean_gain': 0.3411458333333333, 'mean_distance_after': 1.6354166666666667}
+equal_to_base_20_h16 {'restored': 1, 'before': 2, 'after': 3, 'gained': 1, 'lost': 0, 'mean_gain': 0.013020833333333334, 'mean_distance_after': 1.9635416666666667}
+equal_to_base_24_residual {'restored': 19, 'before': 2, 'after': 21, 'gained': 19, 'lost': 0, 'mean_gain': 1.3958333333333333, 'mean_distance_after': 0.6067708333333334}
+base_to_equal_20_h12 {'restored': 0, 'before': 26, 'after': 23, 'gained': 0, 'lost': 3, 'mean_gain': -0.234375, 'mean_distance_after': 1.7421875}
+base_to_equal_20_h16 {'restored': 0, 'before': 26, 'after': 27, 'gained': 2, 'lost': 1, 'mean_gain': 0.03125, 'mean_distance_after': 2.0078125}
+base_to_equal_24_residual {'restored': 0, 'before': 26, 'after': 14, 'gained': 0, 'lost': 12, 'mean_gain': -0.7317708333333334, 'mean_distance_after': 1.2447916666666667}
+PASS transfer verify
+PASS paired controls, action counts and room-weighted comparisons
+PASS holdout plan verify
+PASS extra verify 2718 interventions, 90 identity, 120 final readout
+prior_edit {'positive': 16, 'negative': 9, 'zero': 5, 'mean': 0.041666666666666664, 'p': 0.11476147174835205}
+prior_same {'positive': 12, 'negative': 8, 'zero': 10, 'mean': 0.020833333333333332, 'p': 0.2517223358154297}
+PASS new verify 1824 interventions, 96 identity, 96 final readout
+dual_same {'positive': 10, 'negative': 5, 'zero': 9, 'mean': 0.041666666666666664, 'p': 0.15087890625, 'holm': 0.15087890625, 'supported': False}
+route_same {'positive': 20, 'negative': 1, 'zero': 3, 'mean': 0.19270833333333334, 'p': 1.049041748046875e-05, 'holm': 2.09808349609375e-05, 'supported': True}
+1.5B first->second  n  changed  lost  gained  wrong-switch  ties  goal_before/after  cue_before/after  untied_n/untied_loss/untied_gain
+xy_base__xy_edit all 12 4 0 0 4 0 3/3 6/8 12/0/0
+xy_base__xy_edit NS 6 3 0 0 3 0 3/3 0/3 6/0/0
+xy_base__xy_edit EW 6 1 0 0 1 0 0/0 6/5 6/0/0
+xy_base__xy_same all 12 3 0 0 3 0 3/3 6/9 12/0/0
+xy_base__xy_same NS 6 3 0 0 3 0 3/3 0/3 6/0/0
+xy_base__xy_same EW 6 0 0 0 0 0 0/0 6/6 6/0/0
+xy_edit__xy_same all 12 1 0 0 1 0 3/3 8/9 12/0/0
+xy_edit__xy_same NS 6 0 0 0 0 0 3/3 3/3 6/0/0
+xy_edit__xy_same EW 6 1 0 0 1 0 0/0 5/6 6/0/0
+yx_base__yx_edit all 12 2 0 0 2 0 3/3 4/6 12/0/0
+yx_base__yx_edit NS 6 0 0 0 0 0 3/3 0/0 6/0/0
+yx_base__yx_edit EW 6 2 0 0 2 0 0/0 4/6 6/0/0
+yx_base__yx_same all 12 2 0 0 2 0 3/3 4/6 12/0/0
+yx_base__yx_same NS 6 0 0 0 0 0 3/3 0/0 6/0/0
+yx_base__yx_same EW 6 2 0 0 2 0 0/0 4/6 6/0/0
+yx_edit__yx_same all 12 0 0 0 0 0 3/3 6/6 12/0/0
+yx_edit__yx_same NS 6 0 0 0 0 0 3/3 0/0 6/0/0
+yx_edit__yx_same EW 6 0 0 0 0 0 0/0 6/6 6/0/0
+xy_base__yx_base all 12 2 0 0 2 0 3/3 6/4 12/0/0
+xy_base__yx_base NS 6 0 0 0 0 0 3/3 0/0 6/0/0
+xy_base__yx_base EW 6 2 0 0 2 0 0/0 6/4 6/0/0
+xy_edit__yx_edit all 12 4 0 0 4 0 3/3 8/6 12/0/0
+xy_edit__yx_edit NS 6 3 0 0 3 0 3/3 3/0 6/0/0
+xy_edit__yx_edit EW 6 1 0 0 1 0 0/0 5/6 6/0/0
+xy_same__yx_same all 12 3 0 0 3 0 3/3 9/6 12/0/0
+xy_same__yx_same NS 6 3 0 0 3 0 3/3 3/0 6/0/0
+xy_same__yx_same EW 6 0 0 0 0 0 0/0 6/6 6/0/0
+7B first->second  n  changed  lost  gained  wrong-switch  ties  goal_before/after  cue_before/after  untied_n/untied_loss/untied_gain
+xy_base__xy_edit all 12 6 0 3 3 0 0/3 0/3 12/0/3
+xy_base__xy_edit NS 6 3 0 0 3 0 0/0 0/3 6/0/0
+xy_base__xy_edit EW 6 3 0 3 0 0 0/3 0/0 6/0/3
+xy_base__xy_same all 12 6 0 3 3 0 0/3 0/3 12/0/3
+xy_base__xy_same NS 6 3 0 0 3 0 0/0 0/3 6/0/0
+xy_base__xy_same EW 6 3 0 3 0 0 0/3 0/0 6/0/3
+xy_edit__xy_same all 12 0 0 0 0 0 3/3 3/3 12/0/0
+xy_edit__xy_same NS 6 0 0 0 0 0 0/0 3/3 6/0/0
+xy_edit__xy_same EW 6 0 0 0 0 0 3/3 0/0 6/0/0
+yx_base__yx_edit all 12 7 0 0 7 0 0/0 0/6 12/0/0
+yx_base__yx_edit NS 6 1 0 0 1 0 0/0 0/0 6/0/0
+yx_base__yx_edit EW 6 6 0 0 6 0 0/0 0/6 6/0/0
+yx_base__yx_same all 12 7 0 0 7 0 0/0 0/6 12/0/0
+yx_base__yx_same NS 6 1 0 0 1 0 0/0 0/0 6/0/0
+yx_base__yx_same EW 6 6 0 0 6 0 0/0 0/6 6/0/0
+yx_edit__yx_same all 12 0 0 0 0 0 0/0 6/6 12/0/0
+yx_edit__yx_same NS 6 0 0 0 0 0 0/0 0/0 6/0/0
+yx_edit__yx_same EW 6 0 0 0 0 0 0/0 6/6 6/0/0
+xy_base__yx_base all 12 3 0 0 3 0 0/0 0/0 12/0/0
+xy_base__yx_base NS 6 0 0 0 0 0 0/0 0/0 6/0/0
+xy_base__yx_base EW 6 3 0 0 3 0 0/0 0/0 6/0/0
+xy_edit__yx_edit all 12 10 3 0 7 0 3/0 3/6 12/3/0
+xy_edit__yx_edit NS 6 4 0 0 4 0 0/0 3/0 6/0/0
+xy_edit__yx_edit EW 6 6 3 0 3 0 3/0 0/6 6/3/0
+xy_same__yx_same all 12 10 3 0 7 0 3/0 3/6 12/3/0
+xy_same__yx_same NS 6 4 0 0 4 0 0/0 3/0 6/0/0
+xy_same__yx_same EW 6 6 3 0 3 0 3/0 0/6 6/3/0
+PASS replica verify
+PASS 72 starts, 384 traversed branches, all original screens distinct
+PASS study prompts, scores, 16 transition tables and both paired tests
+PASS 144 mirrored inputs and relevant vs irrelevant change rates
+PASS identical cross-model requests and 84 calibration decisions
+PASS 96 distinct starts in all, 480 reference routes and secondary confirmation
+PASS 1620 dsh decisions, 3456 vectors and 5022 replay operations
+candidate 0 8838059
+candidate 1 8838094
+candidate 2 8838099
+candidate 3 8838104
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+candidate 4 8838154
+candidate 5 8838216
+candidate 6 8838408
+candidate 7 8838409
+candidate 8 8839318
+candidate 9 8839395
+PASS full 576 {'dual_623': 288, 'route_601': 288} {'319': 96, '314': 96}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+candidate 10 8840356
+candidate 11 8840392
+candidate 12 8840484
+candidate 13 8840507
+candidate 14 8840512
+candidate 15 8840534
+candidate 16 8840537
+candidate 17 8840669
+candidate 18 8840809
+candidate 19 8840859
+PASS contrast full Counter({(481, 317, 319, 322): 12, (481, 322, 315, 318): 12})
+PASS mirrored summaries
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+candidate 20 8842356
+candidate 21 8842358
+candidate 22 8842373
+candidate 23 8842414
+candidate 24 8842422
+candidate 25 8842441
+candidate 26 8842448
+candidate 27 8842455
+base {'n': 24, 'correct': 2, 'both': 0, 'changed': 2, 'lost': 0, 'gain': 0, 'ties': 1}
+edit {'n': 24, 'correct': 2, 'both': 0, 'changed': 3, 'lost': 1, 'gain': 1, 'ties': 0}
+same {'n': 24, 'correct': 3, 'both': 0, 'changed': 5, 'lost': 1, 'gain': 2, 'ties': 2}
+equal {'n': 24, 'correct': 26, 'both': 5, 'changed': 11, 'lost': 0, 'gain': 24, 'ties': 4}
+drop {'n': 24, 'correct': 28, 'both': 7, 'changed': 15, 'lost': 0, 'gain': 26, 'ties': 4}
+PASS neutral full
+candidate 28 8842547
+candidate 29 8842554
+candidate 30 8842608
+candidate 31 8842617
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+candidate 32 8842834
+candidate 33 8843053
+PASS follow full
+candidate 34 8844037
+candidate 35 8844097
+candidate 36 8844130
+candidate 37 8844170
+candidate 38 8844209
+candidate 39 8844217
+candidate 40 8844827
+candidate 41 8844838
+candidate 42 8844888
+candidate 43 8844891
+candidate 44 8845295
+candidate 45 8845370
+candidate 46 8845929
+candidate 47 8845962
+PASS seeds 48 [8838059, 8838094, 8838099, 8838104, 8838154, 8838216, 8838408, 8838409, 8839318, 8839395, 8840356, 8840392, 8840484, 8840507, 8840512, 8840534, 8840537, 8840669, 8840809, 8840859, 8842356, 8842358, 8842373, 8842414, 8842422, 8842441, 8842448, 8842455, 8842547, 8842554, 8842608, 8842617, 8842834, 8843053, 8844037, 8844097, 8844130, 8844170, 8844209, 8844217, 8844827, 8844838, 8844888, 8844891, 8845295, 8845370, 8845929, 8845962] 7915 rejections
+0 8939255
+1 8939295
+2 8939302
+3 8939349
+4 8939868
+5 8939963
+6 8940009
+7 8940055
+8 8940088
+9 8940126
+10 8940131
+11 8940147
+12 8940645
+13 8940677
+14 8940791
+15 8940805
+16 8941056
+17 8941058
+18 8941092
+19 8941101
+20 8941221
+21 8941261
+22 8941266
+23 8941307
+PASS mirrored NLE 24 2284
+candidate 0 9030014
+candidate 1 9030015
+candidate 2 9030070
+candidate 3 9030307
+candidate 4 9030789
+PASS contrast verify Counter({(481, 317, 319, 322): 12, (481, 322, 315, 318): 12})
+1.5B edit {'n': 24, 'tied': 0, 'by_type': {'target': {'switch': 0, 'axis_abs': 0.12252092361450195, 'rms': 0.14094223310180304}, 'cue': {'switch': 1, 'axis_abs': 1.539709250132243, 'rms': 4.2056502958014175}, 'delta': {'switch': 1, 'axis_abs': 1.417188326517741, 'rms': 4.064708062699614}}, 'higher': 24, 'lower': 0, 'equal': 0, 'two_sided': 1.1920928955078125e-07, 'both_base': 0, 'both_alt': 0, 'ok_base': 0, 'ok_alt': 0, 'lost': 0, 'regained': 0}
+1.5B same {'n': 24, 'tied': 0, 'by_type': {'target': {'switch': 0, 'axis_abs': 0.1083529790242513, 'rms': 0.13791949962495173}, 'cue': {'switch': 1, 'axis_abs': 1.6449589729309082, 'rms': 4.1046470695150665}, 'delta': {'switch': 1, 'axis_abs': 1.536605993906657, 'rms': 3.966727569890115}}, 'higher': 24, 'lower': 0, 'equal': 0, 'two_sided': 1.1920928955078125e-07, 'both_base': 0, 'both_alt': 0, 'ok_base': 0, 'ok_alt': 0, 'lost': 0, 'regained': 0}
+7B edit {'n': 24, 'tied': 0, 'by_type': {'target': {'switch': 0, 'axis_abs': 0.3020833333333333, 'rms': 0.32148481380480576}, 'cue': {'switch': 1, 'axis_abs': 1.015625, 'rms': 11.711292266094244}, 'delta': {'switch': 1, 'axis_abs': 0.7135416666666666, 'rms': 11.389807452289439}}, 'higher': 24, 'lower': 0, 'equal': 0, 'two_sided': 1.1920928955078125e-07, 'both_base': 0, 'both_alt': 0, 'ok_base': 0, 'ok_alt': 0, 'lost': 0, 'regained': 0}
+7B same {'n': 24, 'tied': 0, 'by_type': {'target': {'switch': 0, 'axis_abs': 0.4036458333333333, 'rms': 0.3963984047192549}, 'cue': {'switch': 1, 'axis_abs': 1.7265625, 'rms': 11.092046181734645}, 'delta': {'switch': 1, 'axis_abs': 1.3229166666666667, 'rms': 10.69564777701539}}, 'higher': 24, 'lower': 0, 'equal': 0, 'two_sided': 1.1920928955078125e-07, 'both_base': 0, 'both_alt': 0, 'ok_base': 0, 'ok_alt': 0, 'lost': 0, 'regained': 0}
+PASS generalize full
+candidate 5 9031810
+candidate 6 9031812
+candidate 7 9031877
+candidate 8 9031900
+candidate 9 9032038
+candidate 10 9032094
+candidate 11 9032764
+candidate 12 9032836
+candidate 13 9032871
+candidate 14 9033055
+candidate 15 9033089
+candidate 16 9033090
+candidate 17 9033731
+candidate 18 9033832
+candidate 19 9033848
+candidate 20 9034126
+candidate 21 9034133
+candidate 22 9035745
+candidate 23 9036185
+PASS follow-up NLE 24 6162
+PASS contrast verify Counter({(481, 317, 319, 322): 12, (481, 322, 315, 318): 12})
+4B {'base': [2, 0, 2, 48], 'edit': [2, 0, 3, 48], 'same': [3, 0, 5, 48], 'equal': [26, 5, 11, 48], 'drop': [28, 7, 15, 0]}
+1.5B {'base': [0, 0, 0, 48], 'edit': [0, 0, 0, 24], 'same': [0, 0, 0, 24], 'equal': [12, 0, 0, 0], 'drop': [12, 0, 0, 0]}
+7B {'base': [0, 0, 0, 48], 'edit': [0, 0, 0, 24], 'same': [0, 0, 0, 24], 'equal': [11, 3, 8, 0], 'drop': [12, 3, 9, 0]}
+PASS calibration controls full
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS calibration full {'4B': {'literal': {'n': 4, 'correct': 4, 'tied': 0, 'actions': Counter({'north': 1, 'east': 1, 'south': 1, 'west': 1})}, 'ascii': {'n': 12, 'correct': 6, 'tied': 1, 'actions': Counter({'north': 7, 'south': 4, 'east': 1})}, 'bearing': {'n': 12, 'correct': 12, 'tied': 0, 'actions': Counter({'north': 3, 'east': 3, 'south': 3, 'west': 3})}}, '1.5B': {'literal': {'n': 4, 'correct': 4, 'tied': 0, 'actions': Counter({'north': 1, 'east': 1, 'south': 1, 'west': 1})}, 'ascii': {'n': 12, 'correct': 3, 'tied': 0, 'actions': Counter({'north': 12})}, 'bearing': {'n': 12, 'correct': 12, 'tied': 0, 'actions': Counter({'north': 3, 'east': 3, 'south': 3, 'west': 3})}}, '7B': {'literal': {'n': 4, 'correct': 4, 'tied': 0, 'actions': Counter({'north': 1, 'east': 1, 'south': 1, 'west': 1})}, 'ascii': {'n': 12, 'correct': 5, 'tied': 0, 'actions': Counter({'east': 9, 'north': 3})}, 'bearing': {'n': 12, 'correct': 12, 'tied': 0, 'actions': Counter({'north': 3, 'east': 3, 'south': 3, 'west': 3})}}}
+PASS calibration full {'4B': {'literal': {'n': 4, 'correct': 4, 'tied': 0, 'actions': Counter({'north': 1, 'east': 1, 'south': 1, 'west': 1})}, 'ascii': {'n': 12, 'correct': 6, 'tied': 1, 'actions': Counter({'north': 7, 'south': 4, 'east': 1})}, 'bearing': {'n': 12, 'correct': 12, 'tied': 0, 'actions': Counter({'north': 3, 'east': 3, 'south': 3, 'west': 3})}}, '1.5B': {'literal': {'n': 4, 'correct': 4, 'tied': 0, 'actions': Counter({'north': 1, 'east': 1, 'south': 1, 'west': 1})}, 'ascii': {'n': 12, 'correct': 3, 'tied': 0, 'actions': Counter({'north': 12})}, 'bearing': {'n': 12, 'correct': 12, 'tied': 0, 'actions': Counter({'north': 3, 'east': 3, 'south': 3, 'west': 3})}}, '7B': {'literal': {'n': 4, 'correct': 4, 'tied': 0, 'actions': Counter({'north': 1, 'east': 1, 'south': 1, 'west': 1})}, 'ascii': {'n': 12, 'correct': 5, 'tied': 0, 'actions': Counter({'east': 9, 'north': 3})}, 'bearing': {'n': 12, 'correct': 12, 'tied': 0, 'actions': Counter({'north': 3, 'east': 3, 'south': 3, 'west': 3})}}}
+1.5B first->second  n  changed  lost  gained  wrong-switch  ties  goal_before/after  cue_before/after  untied_n/untied_loss/untied_gain
+xy_base__xy_edit all 12 4 0 0 4 0 3/3 6/8 12/0/0
+xy_base__xy_edit NS 6 3 0 0 3 0 3/3 0/3 6/0/0
+xy_base__xy_edit EW 6 1 0 0 1 0 0/0 6/5 6/0/0
+xy_base__xy_same all 12 3 0 0 3 0 3/3 6/9 12/0/0
+xy_base__xy_same NS 6 3 0 0 3 0 3/3 0/3 6/0/0
+xy_base__xy_same EW 6 0 0 0 0 0 0/0 6/6 6/0/0
+xy_edit__xy_same all 12 1 0 0 1 0 3/3 8/9 12/0/0
+xy_edit__xy_same NS 6 0 0 0 0 0 3/3 3/3 6/0/0
+xy_edit__xy_same EW 6 1 0 0 1 0 0/0 5/6 6/0/0
+yx_base__yx_edit all 12 2 0 0 2 0 3/3 4/6 12/0/0
+yx_base__yx_edit NS 6 0 0 0 0 0 3/3 0/0 6/0/0
+yx_base__yx_edit EW 6 2 0 0 2 0 0/0 4/6 6/0/0
+yx_base__yx_same all 12 2 0 0 2 0 3/3 4/6 12/0/0
+yx_base__yx_same NS 6 0 0 0 0 0 3/3 0/0 6/0/0
+yx_base__yx_same EW 6 2 0 0 2 0 0/0 4/6 6/0/0
+yx_edit__yx_same all 12 0 0 0 0 0 3/3 6/6 12/0/0
+yx_edit__yx_same NS 6 0 0 0 0 0 3/3 0/0 6/0/0
+yx_edit__yx_same EW 6 0 0 0 0 0 0/0 6/6 6/0/0
+xy_base__yx_base all 12 2 0 0 2 0 3/3 6/4 12/0/0
+xy_base__yx_base NS 6 0 0 0 0 0 3/3 0/0 6/0/0
+xy_base__yx_base EW 6 2 0 0 2 0 0/0 6/4 6/0/0
+xy_edit__yx_edit all 12 4 0 0 4 0 3/3 8/6 12/0/0
+xy_edit__yx_edit NS 6 3 0 0 3 0 3/3 3/0 6/0/0
+xy_edit__yx_edit EW 6 1 0 0 1 0 0/0 5/6 6/0/0
+xy_same__yx_same all 12 3 0 0 3 0 3/3 9/6 12/0/0
+xy_same__yx_same NS 6 3 0 0 3 0 3/3 3/0 6/0/0
+xy_same__yx_same EW 6 0 0 0 0 0 0/0 6/6 6/0/0
+7B first->second  n  changed  lost  gained  wrong-switch  ties  goal_before/after  cue_before/after  untied_n/untied_loss/untied_gain
+xy_base__xy_edit all 12 6 0 3 3 0 0/3 0/3 12/0/3
+xy_base__xy_edit NS 6 3 0 0 3 0 0/0 0/3 6/0/0
+xy_base__xy_edit EW 6 3 0 3 0 0 0/3 0/0 6/0/3
+xy_base__xy_same all 12 6 0 3 3 0 0/3 0/3 12/0/3
+xy_base__xy_same NS 6 3 0 0 3 0 0/0 0/3 6/0/0
+xy_base__xy_same EW 6 3 0 3 0 0 0/3 0/0 6/0/3
+xy_edit__xy_same all 12 0 0 0 0 0 3/3 3/3 12/0/0
+xy_edit__xy_same NS 6 0 0 0 0 0 0/0 3/3 6/0/0
+xy_edit__xy_same EW 6 0 0 0 0 0 3/3 0/0 6/0/0
+yx_base__yx_edit all 12 7 0 0 7 0 0/0 0/6 12/0/0
+yx_base__yx_edit NS 6 1 0 0 1 0 0/0 0/0 6/0/0
+yx_base__yx_edit EW 6 6 0 0 6 0 0/0 0/6 6/0/0
+yx_base__yx_same all 12 7 0 0 7 0 0/0 0/6 12/0/0
+yx_base__yx_same NS 6 1 0 0 1 0 0/0 0/0 6/0/0
+yx_base__yx_same EW 6 6 0 0 6 0 0/0 0/6 6/0/0
+yx_edit__yx_same all 12 0 0 0 0 0 0/0 6/6 12/0/0
+yx_edit__yx_same NS 6 0 0 0 0 0 0/0 0/0 6/0/0
+yx_edit__yx_same EW 6 0 0 0 0 0 0/0 6/6 6/0/0
+xy_base__yx_base all 12 3 0 0 3 0 0/0 0/0 12/0/0
+xy_base__yx_base NS 6 0 0 0 0 0 0/0 0/0 6/0/0
+xy_base__yx_base EW 6 3 0 0 3 0 0/0 0/0 6/0/0
+xy_edit__yx_edit all 12 10 3 0 7 0 3/0 3/6 12/3/0
+xy_edit__yx_edit NS 6 4 0 0 4 0 0/0 3/0 6/0/0
+xy_edit__yx_edit EW 6 6 3 0 3 0 3/0 0/6 6/3/0
+xy_same__yx_same all 12 10 3 0 7 0 3/0 3/6 12/3/0
+xy_same__yx_same NS 6 4 0 0 4 0 0/0 3/0 6/0/0
+xy_same__yx_same EW 6 6 3 0 3 0 3/0 0/6 6/3/0
+PASS replica full
+PASS full

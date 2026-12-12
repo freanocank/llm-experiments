@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "experiment_id": "nethack-agent-interp",
+  "run_id": "2026-12-12_qwen35_4b_patch_01",
+  "created_utc": "2026-12-12T10:59:40.358843+00:00",
+  "status": "complete",
+  "validation_status": "passed",
+  "question": "同一工具调用填方向之前，替换成镜像题的中间向量，下一词元的方向偏好会随之移动吗？",
+  "baseline_run_id": "2026-12-12_qwen35_4b_mirror_01",
+  "changes_from_baseline": [
+    "Frozen input IDs and teacher-forced 16-token prefixes, one residual-stream patch, next-token readout only."
+  ],
+  "code": {
+    "commit": "c556117f1fa35940754e0b08bee558435c9193e8",
+    "dirty": true
+  },
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7",
+    "packages": {
+      "mlx": "0.32.2",
+      "mlx-vlm": "0.7.1",
+      "transformers": "5.17.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "MLX affine 4-bit, group size 64",
+    "device": "Metal GPU"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": 1,
+    "eos_token_ids": null,
+    "direction_token_ids": {
+      "north": 59810,
+      "east": 58463,
+      "south": 64240,
+      "west": 10717
+    },
+    "other_stop_rules": "Read one next-token distribution after the 16th forced output token.",
+    "postprocessing": "Argmax over the entire vocabulary. All four raw direction logits and model precision log probabilities are retained."
+  },
+  "command": "~/venvs/mlx-vlm/bin/python -B nethack-agent-interp/runs/2026-12-12_qwen35_4b_patch_01/inputs/patch.py",
+  "inputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/run-manifest.json",
+      "bytes": 4963,
+      "sha256": "0c83192decc883d0a722f77d2b88f470ba8b1bbb06512ca239457902841313bd"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/pilot.json",
+      "bytes": 2181,
+      "sha256": "d14b0f37f468140fbfeed16c73e810db00007d20aece938d9753cf7f83295866"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/directions-key.json",
+      "bytes": 463,
+      "sha256": "bc9394b8576f07d3e99260b6075a6be3b5e6a5933880f4c524accf496a5d9141"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/outputs/decisions.jsonl",
+      "bytes": 39884,
+      "sha256": "12d4f2f6404c8768f1d691b0a925faaa4ea92966abd8fc0ea92b8369c5577591"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_patch_01/inputs/patch.py",
+      "bytes": 8525,
+      "sha256": "b176bc7ed11e0b7ed468cfce53ca6e478eb6c350e63a8a1545a7f797007f7016"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_patch_01/inputs/protocol.md",
+      "bytes": 1909,
+      "sha256": "8153c1f5496e1d5380d41e56057373f2d0b91253f66e0b6b30e0887a374a5ac6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_patch_01/outputs/records.jsonl",
+      "bytes": 46373,
+      "sha256": "d0827bd24c3d939b37d6c4dd8ad76826ab408ca4a3bdd51ed3a9a33070171a65"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_patch_01/outputs/vector-index.json",
+      "bytes": 11125,
+      "sha256": "d101bdfd650b8208f5c28274aa48a2344fc8a3782b6205aa0976fac6e58d651d"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_patch_01/outputs/vectors.safetensors",
+      "bytes": 416048,
+      "sha256": "5b9e1b0a5c19767e587397f85b4437fed90d4f5e773371840b84a1c6ba3cbc05"
+    }
+  ],
+  "notes": [
+    "All sites and interventions fixed in inputs/protocol.md. No sampling or free generation, so sampling and EOS settings are inapplicable.",
+    "Working tree contains uncommitted files. Exact code and source files identified by hashes. No game or Agent invoked."
+  ],
+  "started_utc": "2026-12-12T11:00:40.279815+00:00",
+  "ended_utc": "2026-12-12T11:00:57.286012+00:00",
+  "validation": {
+    "command": "python3 -B check.py --vectors",
+    "details": "All 168 score records and 80 saved tensors checked. All original top choices matched. 23 of 32 historical direction log probabilities match exactly, the rest differ by 0.125. Independent model regeneration was not performed.",
+    "files": {
+      "check.py": "ceef94baf15718c26bc9486bd40044934a4d447af1c7cfd0e4241a3ffe225e5a",
+      "logs/check.txt": "e776c3f811a595fb2faba9431a8fa15a8e7af952c095b7cc5ced373e35d1e744"
+    }
+  }
+}

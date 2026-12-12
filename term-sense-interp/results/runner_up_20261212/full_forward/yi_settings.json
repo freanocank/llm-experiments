@@ -1,0 +1,35 @@
+{
+  "model": [
+    "01-ai/Yi-1.5-9B",
+    "80d5471b1eae28beae33e06eadbd4b48e74d4ce1"
+  ],
+  "device": "mps",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "seed": 121296,
+  "torch": "2.14.0",
+  "transformers": "5.17.0",
+  "start": "2026-12-12T10:29:21.218663+00:00",
+  "python": "3.12.13",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "sources": {
+    "design_lock.json": "2cb161ddfe246b0dbc64fbb9878e77339253fae66e72f62d836c0baa1b569d3c",
+    "prediction_lock.json": "46439b7b95c7548564534075f48b237fe501f3a9245654871a23ca8a638f4d1d",
+    "fullcheck.py": "350bbae438f2190f541e1de62394a47862980b8368a207b925bcbad0fc1f8cea",
+    "yi_inputs.json": "c83ac513b0184ad768a8979ea692ea871c155e9f614d4bde2c64b37a3bf2e09e",
+    "sources.jsonl": "4d40b9cc1dc61fbf56c71841f01748d4a54076c23447088b290d4e4c1ab2516f",
+    "predictions.jsonl": "21178d39077fb3ef5b37031de5150651320a0daea362579277593d38d8d3d4b8",
+    "yi_early_run01/settings.json": "2c3c0b5cb0097fd69b5e80eeac744faee0140f3e1c76ab84e8133536159ccf6d",
+    "yi_early_run01/finished.json": "61095297ec06e8ab23e62e4efd28c3b07750ed2a2aacee886195a53c0d87c71b",
+    "yi_early_run01/records.jsonl": "707061877e7048491126f455bfdf3bc6264a5b08db8f98d6121b640b1a111bf5",
+    "yi_test_run01/settings.json": "70a50c40db6136d2989d37d53fc817515d3ef2c258037688dc0614d68e85606d",
+    "yi_test_run01/finished.json": "8cb0d59a37070d55a5074d86ed1d2040bca346c3cddb148a3a9a4c53ef9891a7",
+    "yi_test_run01/records.jsonl": "9ea4836624bb4811d6e9f1864b1c3a50dc7c4f1e47d3a3533529db7e817d7a8a"
+  },
+  "use_cache": false,
+  "logits_to_keep": 1,
+  "full_prompts": true,
+  "subsequent_tokens": false,
+  "batches": "same members and order as original, prefix concatenated with suffix, no padding",
+  "command": "../../.venv/bin/python -B fullcheck.py run yi"
+}

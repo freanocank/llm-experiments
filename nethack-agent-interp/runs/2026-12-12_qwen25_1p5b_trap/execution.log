@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:03<22:11,  3.95s/it]Loading weights:  51%|█████     | 171/338 [00:04<00:02, 59.21it/s]Loading weights:  76%|███████▌  | 257/338 [00:04<00:01, 75.50it/s]Loading weights:  91%|█████████▏| 309/338 [00:05<00:00, 78.62it/s]Loading weights: 100%|██████████| 338/338 [00:05<00:00, 59.85it/s]
+Traceback (most recent call last):
+  File "$PILOT/probe.py", line 85, in <module>
+    a=p.parse_args();run(a.size,a.device,a.output)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$HOME/Desktop/exps/term-sense-interp/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "$PILOT/probe.py", line 77, in run
+    for j,v in zip(ix,score(tok,output)):
+                      ^^^^^^^^^^^^^^^^^
+  File "$PILOT/probe.py", line 51, in score
+    assert torch.isfinite(logits).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

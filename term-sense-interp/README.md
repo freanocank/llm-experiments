@@ -4,6 +4,8 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
+[Will the first token change after four identical translations?](results/runner_up_20261212/README.md) · [Results for 96 new words](results/runner_up_20261212/outcomes.csv)
+
 [Forecasts for 60 new words](results/alert_transfer_20261212/README.md) · [The monitor example and report (Chinese)](results/alert_transfer_20261212/研究报告.md) · [Item-level data](results/alert_transfer_20261212/outcomes.csv)
 
 Studies sense selection for English game terms across contexts, retaining dataset construction, model scoring and generation, interventions, historical replications and notes on human review.

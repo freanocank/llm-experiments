@@ -1,0 +1,559 @@
+{
+  "archive_id": "initial-20261212",
+  "inventory_sha256": "9fabe1eb551d3e8d3d1858a36c3440d06a5b15f8e4277e52c52cf44676065251",
+  "historical_log_segments": 25,
+  "historical_session_ids": 24,
+  "december_game": {
+    "completed": false,
+    "snapshot_moves": 1031,
+    "skill": "5.5.0",
+    "requests": 307
+  },
+  "archived_pilots": {
+    "2026-12-12_agent_trap": {
+      "status": "complete",
+      "offline_choices": 8
+    },
+    "2026-12-12_qwen25_0p5b_trap": {
+      "status": "complete",
+      "scored_variants": 128
+    },
+    "2026-12-12_qwen25_1p5b_trap": {
+      "status": "failed",
+      "reason": "nonfinite_logits_fp16_mps",
+      "scored_variants": 0
+    }
+  },
+  "direction_pilot": {
+    "run_id": "2026-12-12_qwen35_4b_mirror_01",
+    "manifest": "runs/2026-12-12_qwen35_4b_mirror_01/run-manifest.json",
+    "status": "complete",
+    "validation_status": "passed",
+    "dsh": "isolated agent-loop, local stdio",
+    "valid": 8,
+    "correct": 5,
+    "total": 8,
+    "fully_correct_pairs": 1,
+    "total_pairs": 4,
+    "screen_passed": false,
+    "handoffs_run": 0
+  },
+  "series": {
+    "scope": "Six articles. Synthetic one-step decisions, analysis of one live session and offline activation patching. No estimate of full-game improvement.",
+    "articles": {
+      "01": "mirror",
+      "02": "cues",
+      "03": "cues",
+      "04": "archived agent choices and replay-1031",
+      "05": "patch",
+      "06": "feedback"
+    },
+    "manifests": {
+      "mirror": "runs/2026-12-12_qwen35_4b_mirror_01/run-manifest.json",
+      "cues": "runs/2026-12-12_qwen35_4b_cues_01/run-manifest.json",
+      "patch": "runs/2026-12-12_qwen35_4b_patch_01/run-manifest.json",
+      "feedback": "runs/2026-12-12_qwen35_4b_feedback_01/run-manifest.json"
+    }
+  },
+  "cue_tests": {
+    "valid": 80,
+    "no_label_correct": 5,
+    "unknown_correct": 5,
+    "correct_hint_correct": 8,
+    "per_condition": 8,
+    "conflicts_matching_hint": 48,
+    "conflicts": 48
+  },
+  "patch": {
+    "readouts": 168,
+    "layer": 24,
+    "mirror_gap_increased": 8,
+    "top_token_changed": 3,
+    "changed_to_mirror_target": 1,
+    "n": 8
+  },
+  "feedback": {
+    "generations": 28,
+    "maps": 16,
+    "first_valid_correct": 8,
+    "first_wall": 6,
+    "first_unparsed": 2,
+    "wall_retries_changed": 6,
+    "wall_retries_correct": 0,
+    "neutral_retries_changed": 0
+  },
+  "nle_navigation": {
+    "run_id": "2026-12-12_nle_causal_01",
+    "manifest": "runs/2026-12-12_nle_causal_01/run-manifest.json",
+    "plan": "runs/2026-12-12_nle_causal_01/inputs/protocol.md",
+    "research_report": "runs/2026-12-12_nle_causal_01/paper.md",
+    "test_starts": 64,
+    "nle_paths": 256,
+    "scripted_paths": 128,
+    "first_correct": {
+      "honest": 64,
+      "none": 19,
+      "false": 0,
+      "patched": 17
+    },
+    "arrival": {
+      "false": 17,
+      "patched": 18,
+      "patched_keep_baseline_on_tie": 17,
+      "oracle_first": 27
+    },
+    "follow_up": {
+      "new_starts": 64,
+      "positive_gap_shift": 61,
+      "both_correct": 0
+    },
+    "validation": "passed",
+    "scope": "Locally locked short navigation experiment and separate exploratory target relocation. The sole extra arrival depended on a tie. No full-game claim."
+  },
+  "nle_factorial": {
+    "run_id": "2026-12-12_nle_factorial_02",
+    "manifest": "runs/2026-12-12_nle_factorial_02/run-manifest.json",
+    "protocol": "runs/2026-12-12_nle_factorial_02/inputs/protocol.md",
+    "report": "runs/2026-12-12_nle_factorial_02/outputs/paper.pdf",
+    "explorer": "runs/2026-12-12_nle_factorial_02/outputs/review.html",
+    "validation": "passed",
+    "test_maps": 48,
+    "development_maps": 12,
+    "tasks": 192,
+    "agent_first": 80,
+    "centered_first": 122,
+    "arrival": {
+      "raw": 78,
+      "calibrated": 116,
+      "forced_raw": 95,
+      "forced_calibrated": 147
+    },
+    "dual_both": 5,
+    "probe_dual_both": 148,
+    "probe_relative": 137,
+    "probe_screen": 14,
+    "limitations": "Two-step solvable straight paths. Decoding did not drive gameplay. Additional camera, cross-format, subspace and robustness analyses are exploratory."
+  },
+  "nle_detour": {
+    "run_id": "2026-12-12_nle_detour_03",
+    "manifest": "runs/2026-12-12_nle_detour_03/run-manifest.json",
+    "protocol": "runs/2026-12-12_nle_detour_03/inputs/protocol.md",
+    "report": "runs/2026-12-12_nle_detour_03/outputs/paper.pdf",
+    "explorer": "runs/2026-12-12_nle_detour_03/outputs/review.html",
+    "validation": "passed",
+    "development_families": 16,
+    "test_families": 32,
+    "detours": 128,
+    "straight": 64,
+    "raw_first": 44,
+    "steered_first": 91,
+    "steered_straight": 0,
+    "probe_out_of_fold": {
+      "1.5B": 97,
+      "4B": 103,
+      "7B": 101
+    },
+    "both_correct_raw": {
+      "1.5B": 0,
+      "4B": 0,
+      "7B": 0
+    },
+    "irrelevant_gate_flips": 45,
+    "engine_single_floor": 960,
+    "engine_two_floor_main": 40,
+    "engine_two_floor_supplement": 16,
+    "main_two_floor_arrivals": {
+      "fixed": 4,
+      "memory": 0,
+      "oracle": 8,
+      "raw": 0,
+      "steer": 0
+    },
+    "limitations": "Custom full-view maps, constrained tool action and eight reused two-floor tasks. No confirmed planning circuit or full-game result."
+  },
+  "nle_transfer": {
+    "run_id": "2026-12-12_nle_transfer_04",
+    "manifest": "runs/2026-12-12_nle_transfer_04/run-manifest.json",
+    "protocol": "runs/2026-12-12_nle_transfer_04/inputs/transfer_plan.md",
+    "report": "runs/2026-12-12_nle_transfer_04/outputs/paper.pdf",
+    "explorer": "runs/2026-12-12_nle_transfer_04/outputs/review.html",
+    "questions": "runs/2026-12-12_nle_transfer_04/outputs/guide.md",
+    "validation": "passed",
+    "canonical_statistics": "runs/2026-12-12_nle_transfer_04/outputs/statistics_v2.json",
+    "families": 32,
+    "maps_including_shifted": 256,
+    "steering": {
+      "old": 91,
+      "center": 64,
+      "shifted": 54,
+      "denominator_each": 128
+    },
+    "holm_passes": 0,
+    "subspace_deletion_untied": {
+      "changes": 1,
+      "n": 239
+    },
+    "equal_counts": {
+      "reversal_both_steered": 1,
+      "reversal_pairs": 32
+    },
+    "order_changes_of_192": {
+      "1.5B": 0,
+      "4B": 38,
+      "7B": 138
+    },
+    "natural_rooms": 8,
+    "arrivals": {
+      "coords": 2,
+      "coords_map": 2,
+      "coords_history": 1,
+      "coords_map_history": 3
+    },
+    "loop_detection": {
+      "main": 16,
+      "timing_control": 15,
+      "n_each": 16
+    },
+    "search": {
+      "blocked": 18,
+      "progress": 13,
+      "n_each": 24,
+      "margin_holm_p": 0.00390625
+    },
+    "pit": {
+      "handoff": 16,
+      "wrong_handoff": 0,
+      "danger_reward_flips": 0,
+      "n_each": 16
+    },
+    "limitations": "Local small models. Independent families for main statistics. Repeated prompts and maps, BFS continuations and external histories have separate denominators. No full game or deployment."
+  },
+  "nle_recovery": {
+    "run_id": "2026-12-12_nle_recovery_05",
+    "manifest": "runs/2026-12-12_nle_recovery_05/run-manifest.json",
+    "protocol": "runs/2026-12-12_nle_recovery_05/inputs/plan.md",
+    "report": "runs/2026-12-12_nle_recovery_05/outputs/paper.pdf",
+    "cases": "runs/2026-12-12_nle_recovery_05/outputs/cases.md",
+    "validation": "passed",
+    "canonical_statistics": "runs/2026-12-12_nle_recovery_05/outputs/statistics.json",
+    "candidates": 3275,
+    "starts": 32,
+    "keys_per_start_max": 8,
+    "trajectories": 480,
+    "keys": 3329,
+    "control_suffixes": 189,
+    "triggers": 27,
+    "with_new_cell": 26,
+    "binary_flag_direction_changes": 0,
+    "holm_passes": 0,
+    "holm_p_fresh_vs_legal": 0.125,
+    "arrivals": {
+      "base": 4,
+      "legal": 4,
+      "novelty_first": 10,
+      "fixed": 9,
+      "one_cue": 5,
+      "repeated_cue": 6,
+      "n_each": 32
+    },
+    "detection": {
+      "true_positives": 27,
+      "true_negatives": 9,
+      "prior_question_true_negatives": 27,
+      "n_each": 27
+    },
+    "layer24": {
+      "inverted_new_cell": 0,
+      "repaired_new_cell": 10,
+      "valid_new_cell": 26,
+      "corrupted_new_cell": 6,
+      "eligible": 26,
+      "extra_arrivals_after_repair": 0
+    },
+    "reachability": {
+      "at_trigger": 22,
+      "after_baseline_action": 20,
+      "after_valid_cue_action": 16,
+      "any_new_cell_loses": 4,
+      "requires_immediate_return": 2
+    },
+    "limitations": "Selected starts with external history, four directions and hidden eight-key limit. Repeated measures. Cues and downstream analyses exploratory. No full game or second acquisition."
+  },
+  "nle_budget": {
+    "run_id": "2026-12-12_nle_budget_06",
+    "manifest": "runs/2026-12-12_nle_budget_06/run-manifest.json",
+    "protocol": "runs/2026-12-12_nle_budget_06/inputs/plan.md",
+    "report": "runs/2026-12-12_nle_budget_06/outputs/paper.pdf",
+    "explorer": "runs/2026-12-12_nle_budget_06/outputs/review.html",
+    "validation": "passed",
+    "canonical_statistics": "runs/2026-12-12_nle_budget_06/outputs/primary.json",
+    "candidates": 16721,
+    "starts": 96,
+    "unmarked_local_layouts": 95,
+    "policy_pair_hits": {
+      "budget": 0,
+      "explicit_feasibility": 2,
+      "no_grid": 0,
+      "n_each": 96
+    },
+    "holm_passes": 0,
+    "unrelated_x_legend": {
+      "west_before": 0,
+      "west_after": 16,
+      "replication_west_after": 16,
+      "replication_L24": 11,
+      "n_each": 16
+    },
+    "model_holdout": {
+      "model": "Qwen2.5-7B-Instruct",
+      "pair_hits_numeric": 0,
+      "pair_hits_feasibility": 18,
+      "n_pairs": 32,
+      "lookup_matches": 126,
+      "n_choices": 128
+    },
+    "continuation": {
+      "base_arrivals": 13,
+      "feasibility_arrivals": 14,
+      "perfect_first_move_arrivals": 16,
+      "n_tight": 32
+    },
+    "limitations": "Two-key scripted return. Direction and distance quotas, shared prompts, constrained tool calls, fixed 4B continuation. Secondary held-out prompts and 7B starts share the geometry of discovery cases."
+  },
+  "nle_context": {
+    "run_id": "2026-12-12_nle_context_07",
+    "manifest": "runs/2026-12-12_nle_context_07/run-manifest.json",
+    "protocol": "runs/2026-12-12_nle_context_07/inputs/plan.md",
+    "report": "runs/2026-12-12_nle_context_07/outputs/paper.pdf",
+    "explorer": "runs/2026-12-12_nle_context_07/outputs/review.html",
+    "validation": "passed",
+    "canonical_statistics": "runs/2026-12-12_nle_context_07/outputs/primary.json",
+    "candidates": 8494,
+    "starts": 48,
+    "main_vertical": 36,
+    "distinct_inputs": 1008,
+    "primary_plus_omission_pairs": 480,
+    "primary_plus_omission_unique_inputs": 648,
+    "holm_passes": 0,
+    "vertical_margin_D": [
+      4.4375,
+      4.1516,
+      3.4977,
+      3.0556
+    ],
+    "switch_endpoints": {
+      "hidden": 6,
+      "shown": 36,
+      "n": 36
+    },
+    "equivalent_west": 35,
+    "order_followup": {
+      "n_vertical": 30,
+      "original_switches": 30,
+      "reordered_switches": 6,
+      "reordered_losses": 6,
+      "losses_involving_ties": 4,
+      "loss_range_over_priority_orders": [
+        6,
+        8
+      ]
+    },
+    "limitations": "One local quantized model at O17. Screened two-key history. Geometry and repeated prompt dependencies. Only reversed order held out for follow-up. Engine-verified feasibility, no autonomous continuation or training."
+  },
+  "nle_decisions": {
+    "run_id": "2026-12-12_nle_decisions_08",
+    "manifest": "runs/2026-12-12_nle_decisions_08/run-manifest.json",
+    "protocol": "runs/2026-12-12_nle_decisions_08/inputs/plan.md",
+    "report": "runs/2026-12-12_nle_decisions_08/outputs/observations.md",
+    "validation": "passed",
+    "canonical_statistics": "runs/2026-12-12_nle_decisions_08/outputs/primary.json",
+    "screened": 16457,
+    "main_starts": 48,
+    "mirrored_starts": 24,
+    "secondary_followup_starts": 24,
+    "agent_decisions": 1620,
+    "native_reference_routes": 480,
+    "primary_holm": {
+      "dual": 0.25,
+      "route": 0.25
+    },
+    "secondary_followup_p": 0.125,
+    "paired_switches": {
+      "4B": {
+        "target": 5,
+        "word": 46,
+        "n": 48,
+        "aligned": 134,
+        "n_aligned": 144
+      },
+      "1.5B": {
+        "target": 0,
+        "word": 48,
+        "n": 48,
+        "aligned": 144,
+        "n_aligned": 144
+      },
+      "7B": {
+        "target": 0,
+        "word": 48,
+        "n": 48,
+        "aligned": 144,
+        "n_aligned": 144
+      }
+    },
+    "replay_operations": 5022,
+    "internal_transfer": {
+      "eligible": 24,
+      "head12": 4,
+      "head16": 1,
+      "layer24_residual": 19
+    },
+    "limitations": "Exploratory two-label contrast, templates and tokenization differ. First-action feasibility only. No evidence of training-time dilution. Official primary tests failed to meet the specified threshold."
+  },
+  "nle_confirm": {
+    "run_id": "2026-12-12_nle_confirm_09",
+    "manifest": "runs/2026-12-12_nle_confirm_09/run-manifest.json",
+    "protocol": "runs/2026-12-12_nle_confirm_09/inputs/plan.md",
+    "report": "runs/2026-12-12_nle_confirm_09/outputs/results.md",
+    "validation": "passed",
+    "canonical_statistics": "runs/2026-12-12_nle_confirm_09/outputs/results.json",
+    "screened": 1892,
+    "rooms": 24,
+    "native_reference_routes": 192,
+    "agent_decisions": 384,
+    "distinct_inputs": 336,
+    "primary_holm": [
+      2.384185791015625e-07,
+      2.384185791015625e-07
+    ],
+    "primary_pass": [
+      true,
+      true
+    ],
+    "counts": {
+      "n": 24,
+      "hits": {
+        "base": 0,
+        "same": 4,
+        "equal": 28,
+        "drop": 26,
+        "plain": 28,
+        "edit": 4
+      },
+      "both": {
+        "base": 0,
+        "same": 0,
+        "equal": 6,
+        "drop": 4,
+        "plain": 6,
+        "edit": 0
+      },
+      "aligned": {
+        "base": 48,
+        "same": 43,
+        "edit": 44
+      },
+      "switches": {
+        "same": [
+          47,
+          5
+        ],
+        "edit": [
+          48,
+          4
+        ]
+      },
+      "target_only": {
+        "base": 0,
+        "same": 5,
+        "equal": 14,
+        "drop": 15,
+        "plain": 17,
+        "edit": 4
+      }
+    },
+    "post_hoc_swap": {
+      "report": "runs/2026-12-12_nle_confirm_09/outputs/swap.md",
+      "summary": {
+        "n": 24,
+        "positive": 24,
+        "negative": 0,
+        "zero": 0,
+        "mean": 0.828125,
+        "abs_bias": 0.484375,
+        "both": 15,
+        "all4": 2,
+        "correct": 2,
+        "strict": 61,
+        "score_repeat": 48,
+        "action_repeat": 48
+      },
+      "aligned": 94,
+      "calls": 96
+    },
+    "limitations": "Same policy and template, selected starts only. Signed analysis and same-room reversal are post hoc. No inference about training or circuitry."
+  },
+  "nle_causal": {
+    "run_id": "2026-12-12_nle_causal_10",
+    "manifest": "runs/2026-12-12_nle_causal_10/run-manifest.json",
+    "protocol": "runs/2026-12-12_nle_causal_10/inputs/plan.md",
+    "report": "runs/2026-12-12_nle_causal_10/outputs/results.md",
+    "validation": "passed",
+    "canonical_statistics": "runs/2026-12-12_nle_causal_10/outputs/results.json",
+    "new_rooms": 24,
+    "screened": 2178,
+    "agent_decisions": 480,
+    "internal_operations": 2592,
+    "primary_holm": [
+      0.072998046875,
+      1.1920928955078125e-07
+    ],
+    "recovery": false,
+    "limitation": "Head contrast affects cue margin only. Layer 24 goal-sensitive recovery test failed."
+  },
+  "nle_arrival": {
+    "run_id": "2026-12-12_nle_arrival_11",
+    "manifest": "runs/2026-12-12_nle_arrival_11/run-manifest.json",
+    "protocol": "runs/2026-12-12_nle_arrival_11/inputs/plan.md",
+    "report": "runs/2026-12-12_nle_arrival_11/outputs/outcomes.md",
+    "validation": "passed",
+    "canonical_statistics": "runs/2026-12-12_nle_arrival_11/outputs/outcomes.json",
+    "new_rooms": 0,
+    "shared_with": "2026-12-12_nle_causal_10",
+    "agent_decisions": 480,
+    "trajectories": 240,
+    "arrivals": {
+      "base": 0,
+      "r24": 0,
+      "shuffle": 0,
+      "neutral": 15,
+      "coords": 41
+    },
+    "primary_p": 1.0,
+    "limitation": "Two-step arrival. No persistent memory. Coordinates condition also changes prompt length."
+  },
+  "nle_readout": {
+    "run_id": "2026-12-12_nle_readout_12",
+    "manifest": "runs/2026-12-12_nle_readout_12/run-manifest.json",
+    "protocol": "runs/2026-12-12_nle_readout_12/inputs/plan.md",
+    "report": "runs/2026-12-12_nle_readout_12/outputs/readout.md",
+    "validation": "passed",
+    "canonical_statistics": "runs/2026-12-12_nle_readout_12/outputs/readout.json",
+    "new_rooms": 24,
+    "screened": 2020,
+    "agent_decisions": 768,
+    "trajectories": 144,
+    "primary_holm": [
+      2.384185791015625e-07,
+      0.33181190490722656
+    ],
+    "supplement": "runs/2026-12-12_nle_readout_12/outputs/coord_check.md",
+    "coord_arrivals": {
+      "neutral": 11,
+      "coords": 22,
+      "swapped": 2
+    },
+    "limitation": "Postprocessing is offline. Coordinate reversal is a distinct supplement on the same rooms."
+  },
+  "review_10_12": "reports/2026-12-12_studies_10_12.md"
+}

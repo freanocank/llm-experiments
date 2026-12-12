@@ -39,7 +39,7 @@ def path_in_repo(root, name):
 
 
 REDACTION_LEDGER = '.project/evidence/public-redactions.json'
-REDACTION_PIN = {'bytes': 123098, 'sha256': '7104e58d36e497b75cd0159c11de1608d67a1f6976a7160a7eec5fb52a4c93b2'}
+REDACTION_PIN = {'bytes': 137486, 'sha256': 'b803d0ff92f36aa288386edf2dd9f33e972dab55d27acbabc65a6ed53f4985e0'}
 
 
 def unique_fields(pairs):

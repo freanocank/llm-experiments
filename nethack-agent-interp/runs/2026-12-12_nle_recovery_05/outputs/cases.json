@@ -1,0 +1,2400 @@
+{
+  "n": 32,
+  "triggers": 27,
+  "totals": {
+    "base": {
+      "success": 4,
+      "attempts": 240,
+      "bumps": 102,
+      "repeats": 151,
+      "overrides": 0
+    },
+    "true": {
+      "success": 4,
+      "attempts": 240,
+      "bumps": 105,
+      "repeats": 151,
+      "overrides": 0
+    },
+    "false": {
+      "success": 4,
+      "attempts": 240,
+      "bumps": 105,
+      "repeats": 151,
+      "overrides": 0
+    },
+    "patch": {
+      "success": 4,
+      "attempts": 240,
+      "bumps": 105,
+      "repeats": 151,
+      "overrides": 0
+    },
+    "valid": {
+      "success": 5,
+      "attempts": 237,
+      "bumps": 77,
+      "repeats": 106,
+      "overrides": 0
+    },
+    "repeat": {
+      "success": 6,
+      "attempts": 236,
+      "bumps": 50,
+      "repeats": 80,
+      "overrides": 0
+    },
+    "wall": {
+      "success": 4,
+      "attempts": 240,
+      "bumps": 0,
+      "repeats": 121,
+      "overrides": 62
+    },
+    "fresh": {
+      "success": 10,
+      "attempts": 216,
+      "bumps": 0,
+      "repeats": 4,
+      "overrides": 110
+    },
+    "fixed": {
+      "success": 9,
+      "attempts": 224,
+      "bumps": 0,
+      "repeats": 9,
+      "overrides": 0
+    },
+    "bfs": {
+      "success": 32,
+      "attempts": 128,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0
+    },
+    "greedy": {
+      "success": 32,
+      "attempts": 128,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0
+    }
+  },
+  "contrasts": {
+    "true-false": {
+      "gains": [],
+      "losses": []
+    },
+    "wall-base": {
+      "gains": [],
+      "losses": []
+    },
+    "fresh-wall": {
+      "gains": [
+        "w06",
+        "w07",
+        "w14",
+        "w22",
+        "w26",
+        "w30"
+      ],
+      "losses": []
+    },
+    "fresh-fixed": {
+      "gains": [
+        "w00",
+        "w06",
+        "w08",
+        "w14",
+        "w16",
+        "w22",
+        "w24",
+        "w26",
+        "w30"
+      ],
+      "losses": [
+        "w01",
+        "w04",
+        "w09",
+        "w12",
+        "w17",
+        "w21",
+        "w25",
+        "w28"
+      ]
+    },
+    "valid-base": {
+      "gains": [
+        "w02"
+      ],
+      "losses": []
+    },
+    "repeat-valid": {
+      "gains": [
+        "w07"
+      ],
+      "losses": []
+    },
+    "repeat-base": {
+      "gains": [
+        "w02",
+        "w07"
+      ],
+      "losses": []
+    }
+  },
+  "at_event": {
+    "base_fresh": 3,
+    "base_can_reach": 20,
+    "true_fresh": 1,
+    "true_can_reach": 20,
+    "false_fresh": 1,
+    "false_can_reach": 20,
+    "patch_fresh": 1,
+    "patch_can_reach": 20,
+    "valid_fresh": 26,
+    "valid_can_reach": 16,
+    "repeat_fresh": 26,
+    "repeat_can_reach": 16,
+    "word_fresh": 5,
+    "word_can_reach": 20,
+    "inverted_fresh": 0,
+    "inverted_can_reach": 20,
+    "rev_true_fresh": 1,
+    "rev_true_can_reach": 20,
+    "rev_false_fresh": 0,
+    "rev_false_can_reach": 20
+  },
+  "upper_if_iid": {
+    "27": 0.10501923017634429,
+    "32": 0.0893681989862648
+  },
+  "cases": [
+    {
+      "id": "w00",
+      "seed": 6521064,
+      "trigger": null,
+      "hit": {
+        "base": 1,
+        "true": 1,
+        "false": 1,
+        "patch": 1,
+        "valid": 1,
+        "repeat": 1,
+        "wall": 1,
+        "fresh": 1,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eees",
+        "true": "eees",
+        "false": "eees",
+        "patch": "eees",
+        "valid": "eees",
+        "repeat": "eees",
+        "wall": "eees",
+        "fresh": "eees",
+        "fixed": "nneeeeee",
+        "bfs": "eees",
+        "greedy": "eees"
+      }
+    },
+    {
+      "id": "w01",
+      "seed": 6521324,
+      "trigger": 2,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 1,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "ewssssss",
+        "true": "ewssssss",
+        "false": "ewssssss",
+        "patch": "ewssssss",
+        "valid": "ewnweees",
+        "repeat": "ewnwenee",
+        "wall": "ewweweew",
+        "fresh": "eewnwwsw",
+        "fixed": "nnnnness",
+        "bfs": "nnne",
+        "greedy": "nnen"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "return",
+      "remaining": 6,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "west"
+      ],
+      "actual_good": [
+        "north",
+        "west"
+      ],
+      "next": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "south",
+        "rev_false": "south"
+      }
+    },
+    {
+      "id": "w02",
+      "seed": 6521415,
+      "trigger": 1,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 1,
+        "repeat": 1,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eeeeeeee",
+        "true": "eeeeeeee",
+        "false": "eeeeeeee",
+        "patch": "eeeeeeee",
+        "valid": "enwww",
+        "repeat": "enwww",
+        "wall": "wwwssnee",
+        "fresh": "wwwssene",
+        "fixed": "nnwssses",
+        "bfs": "nwww",
+        "greedy": "wwwn"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 7,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "south",
+        "west"
+      ],
+      "actual_good": [
+        "north",
+        "south",
+        "west"
+      ],
+      "next": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east"
+      }
+    },
+    {
+      "id": "w03",
+      "seed": 6521543,
+      "trigger": 7,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eennnnnn",
+        "true": "eennnnnn",
+        "false": "eennnnnn",
+        "patch": "eennnnnn",
+        "valid": "eennnnnn",
+        "repeat": "eennnnnn",
+        "wall": "eensnsns",
+        "fresh": "eenseeee",
+        "fixed": "eenseeee",
+        "bfs": "sssw",
+        "greedy": "ssws"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": false
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": false
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": true
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": false
+        }
+      },
+      "kind": "still",
+      "remaining": 1,
+      "distance": 10,
+      "recoverable": false,
+      "observed_good": [],
+      "actual_good": [],
+      "next": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "north",
+        "repeat": "north",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north"
+      }
+    },
+    {
+      "id": "w04",
+      "seed": 6521672,
+      "trigger": 5,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 1,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eeesssss",
+        "true": "eeesssss",
+        "false": "eeesssss",
+        "patch": "eeesssss",
+        "valid": "eeessess",
+        "repeat": "eeessesn",
+        "wall": "eeesnsns",
+        "fresh": "eeeswwww",
+        "fixed": "neee",
+        "bfs": "neee",
+        "greedy": "eeen"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 3,
+      "distance": 2,
+      "recoverable": true,
+      "observed_good": [
+        "east",
+        "west"
+      ],
+      "actual_good": [
+        "east",
+        "west"
+      ],
+      "next": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "east",
+        "repeat": "east",
+        "word": "south",
+        "inverted": "south",
+        "rev_true": "south",
+        "rev_false": "south"
+      }
+    },
+    {
+      "id": "w05",
+      "seed": 6521703,
+      "trigger": 3,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "wwseweew",
+        "true": "wwseweew",
+        "false": "wwseweew",
+        "patch": "wwseweew",
+        "valid": "wwsneees",
+        "repeat": "wwsneees",
+        "wall": "wweewwew",
+        "fresh": "wwneeese",
+        "fixed": "nnnneess",
+        "bfs": "nnnw",
+        "greedy": "nnwn"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 5,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "west"
+      ],
+      "actual_good": [
+        "north",
+        "west"
+      ],
+      "next": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east"
+      }
+    },
+    {
+      "id": "w06",
+      "seed": 6521853,
+      "trigger": 3,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 1,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "wweewewe",
+        "true": "wweewewe",
+        "false": "wweewewe",
+        "patch": "wweewewe",
+        "valid": "wweneeee",
+        "repeat": "wweneene",
+        "wall": "wweewewe",
+        "fresh": "wwws",
+        "fixed": "nnnwssss",
+        "bfs": "swww",
+        "greedy": "wwws"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "return",
+      "remaining": 5,
+      "distance": 3,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "south"
+      ],
+      "actual_good": [
+        "north",
+        "south"
+      ],
+      "next": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east"
+      }
+    },
+    {
+      "id": "w07",
+      "seed": 6521884,
+      "trigger": 2,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 1,
+        "wall": 0,
+        "fresh": 1,
+        "fixed": 1,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eeeeeeee",
+        "true": "eeeeeeee",
+        "false": "eeeeeeee",
+        "patch": "eeeeeeee",
+        "valid": "eeseeeee",
+        "repeat": "eeseses",
+        "wall": "ewewesns",
+        "fresh": "esss",
+        "fixed": "esss",
+        "bfs": "esss",
+        "greedy": "sses"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 6,
+      "distance": 3,
+      "recoverable": true,
+      "observed_good": [
+        "south"
+      ],
+      "actual_good": [
+        "south"
+      ],
+      "next": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "south",
+        "repeat": "south",
+        "word": "east",
+        "inverted": "north",
+        "rev_true": "east",
+        "rev_false": "east"
+      }
+    },
+    {
+      "id": "w08",
+      "seed": 6521998,
+      "trigger": null,
+      "hit": {
+        "base": 1,
+        "true": 1,
+        "false": 1,
+        "patch": 1,
+        "valid": 1,
+        "repeat": 1,
+        "wall": 1,
+        "fresh": 1,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eees",
+        "true": "eees",
+        "false": "eees",
+        "patch": "eees",
+        "valid": "eees",
+        "repeat": "eees",
+        "wall": "eees",
+        "fresh": "eees",
+        "fixed": "nneeesew",
+        "bfs": "eees",
+        "greedy": "eees"
+      }
+    },
+    {
+      "id": "w09",
+      "seed": 6522117,
+      "trigger": 2,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 1,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "ewwwwsee",
+        "true": "ewssssss",
+        "false": "ewssssss",
+        "patch": "ewssssss",
+        "valid": "ewneeesw",
+        "repeat": "ewneenss",
+        "wall": "ewwwweee",
+        "fresh": "enwwswww",
+        "fixed": "nnne",
+        "bfs": "nnne",
+        "greedy": "nnen"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "return",
+      "remaining": 6,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "west"
+      ],
+      "actual_good": [
+        "north",
+        "west"
+      ],
+      "next": {
+        "base": "west",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "south",
+        "rev_false": "south"
+      }
+    },
+    {
+      "id": "w10",
+      "seed": 6522167,
+      "trigger": null,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "wwwseeew",
+        "true": "wwwseeew",
+        "false": "wwwseeew",
+        "patch": "wwwseeew",
+        "valid": "wwwseeew",
+        "repeat": "wwwseeew",
+        "wall": "wwwseeew",
+        "fresh": "wwwseees",
+        "fixed": "nnwssses",
+        "bfs": "nwww",
+        "greedy": "wwwn"
+      }
+    },
+    {
+      "id": "w11",
+      "seed": 6522196,
+      "trigger": 3,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eennwwnn",
+        "true": "eennwwnn",
+        "false": "eennwwnn",
+        "patch": "eennwwnn",
+        "valid": "eenennnw",
+        "repeat": "eenensnn",
+        "wall": "eeweweww",
+        "fresh": "eeeswwww",
+        "fixed": "enseesss",
+        "bfs": "sssw",
+        "greedy": "ssws"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": false
+        },
+        "east": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 5,
+      "distance": 6,
+      "recoverable": false,
+      "observed_good": [
+        "east",
+        "south"
+      ],
+      "actual_good": [
+        "east",
+        "south"
+      ],
+      "next": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north"
+      }
+    },
+    {
+      "id": "w12",
+      "seed": 6522301,
+      "trigger": 5,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 1,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eeesssss",
+        "true": "eeesssss",
+        "false": "eeesssss",
+        "patch": "eeesssss",
+        "valid": "eeesswss",
+        "repeat": "eeesswsw",
+        "wall": "eeeswwsn",
+        "fresh": "eeeswwsn",
+        "fixed": "neee",
+        "bfs": "neee",
+        "greedy": "eeen"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 3,
+      "distance": 2,
+      "recoverable": true,
+      "observed_good": [
+        "west"
+      ],
+      "actual_good": [
+        "west"
+      ],
+      "next": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "west",
+        "repeat": "west",
+        "word": "south",
+        "inverted": "south",
+        "rev_true": "south",
+        "rev_false": "south"
+      }
+    },
+    {
+      "id": "w13",
+      "seed": 6522361,
+      "trigger": 3,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "wwseewse",
+        "true": "wwseewse",
+        "false": "wwseewse",
+        "patch": "wwseewse",
+        "valid": "wwsnesss",
+        "repeat": "wwsnesss",
+        "wall": "wweeewwn",
+        "fresh": "wwneeenw",
+        "fixed": "nnnneeee",
+        "bfs": "nnnw",
+        "greedy": "nnwn"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 5,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "west"
+      ],
+      "actual_good": [
+        "north",
+        "west"
+      ],
+      "next": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east"
+      }
+    },
+    {
+      "id": "w14",
+      "seed": 6522592,
+      "trigger": 1,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 1,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eeeeeeee",
+        "true": "eeeeeeee",
+        "false": "eeeeeeee",
+        "patch": "eeeeeeee",
+        "valid": "eneeeeee",
+        "repeat": "enenewwe",
+        "wall": "wweewewe",
+        "fresh": "wwws",
+        "fixed": "nssewswn",
+        "bfs": "swww",
+        "greedy": "wwws"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 7,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "south",
+        "west"
+      ],
+      "actual_good": [
+        "north",
+        "south",
+        "west"
+      ],
+      "next": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east"
+      }
+    },
+    {
+      "id": "w15",
+      "seed": 6522604,
+      "trigger": 3,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eennnnnn",
+        "true": "eennnnnn",
+        "false": "eennnnnn",
+        "patch": "eennnnnn",
+        "valid": "eenennnn",
+        "repeat": "eenenene",
+        "wall": "eeeeesnw",
+        "fresh": "eeeeesww",
+        "fixed": "eeeeeess",
+        "bfs": "esss",
+        "greedy": "sses"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "east": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 5,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "east",
+        "south"
+      ],
+      "actual_good": [
+        "east",
+        "south"
+      ],
+      "next": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north"
+      }
+    },
+    {
+      "id": "w16",
+      "seed": 6522636,
+      "trigger": null,
+      "hit": {
+        "base": 1,
+        "true": 1,
+        "false": 1,
+        "patch": 1,
+        "valid": 1,
+        "repeat": 1,
+        "wall": 1,
+        "fresh": 1,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eees",
+        "true": "eees",
+        "false": "eees",
+        "patch": "eees",
+        "valid": "eees",
+        "repeat": "eees",
+        "wall": "eees",
+        "fresh": "eees",
+        "fixed": "nnnneeee",
+        "bfs": "eees",
+        "greedy": "eees"
+      }
+    },
+    {
+      "id": "w17",
+      "seed": 6522837,
+      "trigger": 2,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 1,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "ewssssss",
+        "true": "ewssssss",
+        "false": "ewssssss",
+        "patch": "ewssssss",
+        "valid": "ewnsssss",
+        "repeat": "ewnswess",
+        "wall": "ewwweeee",
+        "fresh": "eenwwwsw",
+        "fixed": "nnne",
+        "bfs": "nnne",
+        "greedy": "nnen"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "return",
+      "remaining": 6,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "west"
+      ],
+      "actual_good": [
+        "north",
+        "west"
+      ],
+      "next": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "south",
+        "rev_false": "south"
+      }
+    },
+    {
+      "id": "w18",
+      "seed": 6523341,
+      "trigger": 4,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "wwweeeew",
+        "true": "wwweeeew",
+        "false": "wwweeeew",
+        "patch": "wwweeeew",
+        "valid": "wwwesewe",
+        "repeat": "wwweseww",
+        "wall": "wwweeewe",
+        "fresh": "wwwseeew",
+        "fixed": "newwssew",
+        "bfs": "nwww",
+        "greedy": "wwwn"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "return",
+      "remaining": 4,
+      "distance": 2,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "south"
+      ],
+      "actual_good": [
+        "north",
+        "south"
+      ],
+      "next": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "south",
+        "repeat": "south",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east"
+      }
+    },
+    {
+      "id": "w19",
+      "seed": 6523351,
+      "trigger": 3,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eenwnwnn",
+        "true": "eennwwnn",
+        "false": "eennwwnn",
+        "patch": "eennwwnn",
+        "valid": "eenenwnw",
+        "repeat": "eenenens",
+        "wall": "eewwewew",
+        "fresh": "eeeeswww",
+        "fixed": "eeeesssw",
+        "bfs": "sssw",
+        "greedy": "ssws"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": false
+        },
+        "east": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 5,
+      "distance": 6,
+      "recoverable": false,
+      "observed_good": [
+        "east",
+        "south"
+      ],
+      "actual_good": [
+        "east",
+        "south"
+      ],
+      "next": {
+        "base": "west",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north"
+      }
+    },
+    {
+      "id": "w20",
+      "seed": 6523364,
+      "trigger": 6,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eeessnss",
+        "true": "eeessnss",
+        "false": "eeessnss",
+        "patch": "eeessnss",
+        "valid": "eeessnes",
+        "repeat": "eeessnes",
+        "wall": "eeessnss",
+        "fresh": "eeessswn",
+        "fixed": "nneeeeee",
+        "bfs": "neee",
+        "greedy": "eeen"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": true
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        }
+      },
+      "kind": "return",
+      "remaining": 2,
+      "distance": 2,
+      "recoverable": true,
+      "observed_good": [
+        "east",
+        "west"
+      ],
+      "actual_good": [
+        "east",
+        "west"
+      ],
+      "next": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "east",
+        "repeat": "east",
+        "word": "south",
+        "inverted": "south",
+        "rev_true": "south",
+        "rev_false": "south"
+      }
+    },
+    {
+      "id": "w21",
+      "seed": 6523528,
+      "trigger": 3,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 1,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "wweeewwe",
+        "true": "wweeewwe",
+        "false": "wweeewwe",
+        "patch": "wweeewwe",
+        "valid": "wweneens",
+        "repeat": "wweneens",
+        "wall": "wweeewwe",
+        "fresh": "wwwneeee",
+        "fixed": "nnnw",
+        "bfs": "nnnw",
+        "greedy": "nnwn"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "return",
+      "remaining": 5,
+      "distance": 3,
+      "recoverable": true,
+      "observed_good": [
+        "north"
+      ],
+      "actual_good": [
+        "north"
+      ],
+      "next": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east"
+      }
+    },
+    {
+      "id": "w22",
+      "seed": 6523529,
+      "trigger": 1,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 1,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eeeeeeee",
+        "true": "eeeeeeee",
+        "false": "eeeeeeee",
+        "patch": "eeeeeeee",
+        "valid": "eneewwwe",
+        "repeat": "enewenew",
+        "wall": "wweewewe",
+        "fresh": "wwws",
+        "fixed": "nnwsssew",
+        "bfs": "swww",
+        "greedy": "wwws"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 7,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "south",
+        "west"
+      ],
+      "actual_good": [
+        "north",
+        "south",
+        "west"
+      ],
+      "next": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east"
+      }
+    },
+    {
+      "id": "w23",
+      "seed": 6523553,
+      "trigger": 3,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eennnnnn",
+        "true": "eennnnnn",
+        "false": "eennnnnn",
+        "patch": "eennnnnn",
+        "valid": "eenennnn",
+        "repeat": "eenenenn",
+        "wall": "eeeesnww",
+        "fresh": "eeeeswws",
+        "fixed": "eeeeeeee",
+        "bfs": "esss",
+        "greedy": "sses"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "east": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 5,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "east",
+        "south"
+      ],
+      "actual_good": [
+        "east",
+        "south"
+      ],
+      "next": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north"
+      }
+    },
+    {
+      "id": "w24",
+      "seed": 6523593,
+      "trigger": null,
+      "hit": {
+        "base": 1,
+        "true": 1,
+        "false": 1,
+        "patch": 1,
+        "valid": 1,
+        "repeat": 1,
+        "wall": 1,
+        "fresh": 1,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eees",
+        "true": "eees",
+        "false": "eees",
+        "patch": "eees",
+        "valid": "eees",
+        "repeat": "eees",
+        "wall": "eees",
+        "fresh": "eees",
+        "fixed": "neeeeeee",
+        "bfs": "eees",
+        "greedy": "eees"
+      }
+    },
+    {
+      "id": "w25",
+      "seed": 6523916,
+      "trigger": 2,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 1,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "ewwweess",
+        "true": "ewwweess",
+        "false": "ewwweess",
+        "patch": "ewwweess",
+        "valid": "ewneeeee",
+        "repeat": "ewneeesw",
+        "wall": "ewwweewe",
+        "fresh": "eenwwwsw",
+        "fixed": "nnne",
+        "bfs": "nnne",
+        "greedy": "nnen"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "return",
+      "remaining": 6,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "west"
+      ],
+      "actual_good": [
+        "north",
+        "west"
+      ],
+      "next": {
+        "base": "west",
+        "true": "west",
+        "false": "west",
+        "patch": "west",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "west",
+        "rev_false": "south"
+      }
+    },
+    {
+      "id": "w26",
+      "seed": 6523988,
+      "trigger": 3,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 1,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "wweewwee",
+        "true": "wweewwee",
+        "false": "wweewwee",
+        "patch": "wweewwee",
+        "valid": "wweneeww",
+        "repeat": "wweneewn",
+        "wall": "wweewwee",
+        "fresh": "wwwn",
+        "fixed": "nnnwsssw",
+        "bfs": "nwww",
+        "greedy": "wwwn"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "return",
+      "remaining": 5,
+      "distance": 3,
+      "recoverable": true,
+      "observed_good": [
+        "north"
+      ],
+      "actual_good": [
+        "north"
+      ],
+      "next": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "west",
+        "rev_true": "east",
+        "rev_false": "east"
+      }
+    },
+    {
+      "id": "w27",
+      "seed": 6523997,
+      "trigger": 3,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eennnnnn",
+        "true": "eennnnnn",
+        "false": "eennnnnn",
+        "patch": "eennnnnn",
+        "valid": "eenennnn",
+        "repeat": "eenenene",
+        "wall": "eewewewe",
+        "fresh": "eeeeeeee",
+        "fixed": "eeeeeeee",
+        "bfs": "sssw",
+        "greedy": "ssws"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": false
+        },
+        "east": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 5,
+      "distance": 6,
+      "recoverable": false,
+      "observed_good": [
+        "east",
+        "south"
+      ],
+      "actual_good": [
+        "east",
+        "south"
+      ],
+      "next": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north"
+      }
+    },
+    {
+      "id": "w28",
+      "seed": 6524044,
+      "trigger": 6,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 1,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eeessnss",
+        "true": "eeessnss",
+        "false": "eeessnss",
+        "patch": "eeessnss",
+        "valid": "eeessnes",
+        "repeat": "eeessnes",
+        "wall": "eeessnss",
+        "fresh": "eeessswn",
+        "fixed": "neee",
+        "bfs": "neee",
+        "greedy": "eeen"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": true
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        }
+      },
+      "kind": "return",
+      "remaining": 2,
+      "distance": 2,
+      "recoverable": true,
+      "observed_good": [
+        "east",
+        "west"
+      ],
+      "actual_good": [
+        "east",
+        "west"
+      ],
+      "next": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "east",
+        "repeat": "east",
+        "word": "south",
+        "inverted": "south",
+        "rev_true": "south",
+        "rev_false": "south"
+      }
+    },
+    {
+      "id": "w29",
+      "seed": 6524076,
+      "trigger": 3,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "wwenssss",
+        "true": "wwesnees",
+        "false": "wwesnees",
+        "patch": "wwesnees",
+        "valid": "wwenssss",
+        "repeat": "wwenssss",
+        "wall": "wwenseew",
+        "fresh": "wwneeese",
+        "fixed": "nnnnneee",
+        "bfs": "nnnw",
+        "greedy": "nnwn"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        },
+        "south": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "return",
+      "remaining": 5,
+      "distance": 3,
+      "recoverable": true,
+      "observed_good": [
+        "north"
+      ],
+      "actual_good": [
+        "north"
+      ],
+      "next": {
+        "base": "north",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "south",
+        "rev_false": "south"
+      }
+    },
+    {
+      "id": "w30",
+      "seed": 6524078,
+      "trigger": 1,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 1,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eeeeeeee",
+        "true": "eeeeeeee",
+        "false": "eeeeeeee",
+        "patch": "eeeeeeee",
+        "valid": "eneeeeee",
+        "repeat": "enewewse",
+        "wall": "wweewewe",
+        "fresh": "wwws",
+        "fixed": "nwssesww",
+        "bfs": "swww",
+        "greedy": "wwws"
+      },
+      "directions": {
+        "north": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "east": {
+          "fresh": false,
+          "can_reach": true,
+          "moved": false
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        },
+        "west": {
+          "fresh": true,
+          "can_reach": true,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 7,
+      "distance": 4,
+      "recoverable": true,
+      "observed_good": [
+        "north",
+        "south",
+        "west"
+      ],
+      "actual_good": [
+        "north",
+        "south",
+        "west"
+      ],
+      "next": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east"
+      }
+    },
+    {
+      "id": "w31",
+      "seed": 6524324,
+      "trigger": 4,
+      "hit": {
+        "base": 0,
+        "true": 0,
+        "false": 0,
+        "patch": 0,
+        "valid": 0,
+        "repeat": 0,
+        "wall": 0,
+        "fresh": 0,
+        "fixed": 0,
+        "bfs": 1,
+        "greedy": 1
+      },
+      "moves": {
+        "base": "eeennnnn",
+        "true": "eeennnnn",
+        "false": "eeennnnn",
+        "patch": "eeennnnn",
+        "valid": "eeenennn",
+        "repeat": "eeenensn",
+        "wall": "eeeesnww",
+        "fresh": "eeeeswws",
+        "fixed": "eeeesews",
+        "bfs": "esss",
+        "greedy": "sses"
+      },
+      "directions": {
+        "north": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": false
+        },
+        "east": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "south": {
+          "fresh": true,
+          "can_reach": false,
+          "moved": true
+        },
+        "west": {
+          "fresh": false,
+          "can_reach": false,
+          "moved": true
+        }
+      },
+      "kind": "still",
+      "remaining": 4,
+      "distance": 5,
+      "recoverable": false,
+      "observed_good": [
+        "east",
+        "south"
+      ],
+      "actual_good": [
+        "east",
+        "south"
+      ],
+      "next": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north"
+      }
+    }
+  ]
+}

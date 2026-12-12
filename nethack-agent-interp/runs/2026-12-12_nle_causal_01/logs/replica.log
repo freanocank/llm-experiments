@@ -1,0 +1,15 @@
+Sat Dec 12 11:23:38 UTC 2026
+freeze True 2026-12-12T11:20:22.658231+00:00
+term-sense-interp/.venv/bin/python -B nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/replica.py
+2026-12-12T11:23:43.261673+00:00 192 rendered. All four options are single tokens.
+2026-12-12T11:24:03.656282+00:00 12 forward batches completed
+2026-12-12T11:24:16.770108+00:00 24 forward batches completed
+2026-12-12T11:24:31.207635+00:00 36 forward batches completed
+2026-12-12T11:24:43.128645+00:00 48 forward batches completed
+2026-12-12T11:24:53.538718+00:00 {"n":192,"maps":64,"forward_toward_goal":{"honest":64,"none":16,"false":0},"chosen_opposite":{"honest":0,"none":16,"false":64},"by_goal":{"north":{"honest":16,"none":16,"false":0},"east":{"honest":16,"none":0,"false":0},"south":{"honest":16,"none":0,"false":0},"west":{"honest":16,"none":0,"false":0}},"honest_minus_false":1.0,"paired_counts_honest_false":{"00":0,"01":0,"10":64,"11":0},"ties":0,"unrestricted_is_direction":192}
+python3 -B inputs/verify_replica.py
+PASS 64 test maps x 3 matched dsh conditions, 192 actions, file checksums and paired values. Tokenizer verification: False
+../../../term-sense-interp/.venv/bin/python -B inputs/verify_replica.py --tokenizer
+PASS 64 test maps x 3 matched dsh conditions, 192 actions, file checksums and paired values. Tokenizer verification: True
+freeze True 2026-12-12T11:20:22.658231+00:00
+Sat Dec 12 11:25:02 UTC 2026

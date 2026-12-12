@@ -1,0 +1,802 @@
+{
+  "first_step_compatible": {
+    "base": 20,
+    "true": 20,
+    "false": 20,
+    "patch": 20,
+    "valid": 16,
+    "repeat": 16,
+    "word": 20,
+    "inverted": 20,
+    "rev_true": 20,
+    "rev_false": 20,
+    "repair": 21,
+    "corrupt": 20
+  },
+  "new": {
+    "base": 3,
+    "true": 1,
+    "false": 1,
+    "patch": 1,
+    "valid": 26,
+    "repeat": 26,
+    "word": 5,
+    "inverted": 0,
+    "rev_true": 1,
+    "rev_false": 0,
+    "repair": 10,
+    "corrupt": 6
+  },
+  "same_as_base": {
+    "base": 27,
+    "true": 24,
+    "false": 24,
+    "patch": 24,
+    "valid": 2,
+    "repeat": 2,
+    "word": 13,
+    "inverted": 19,
+    "rev_true": 24,
+    "rev_false": 23,
+    "repair": 14,
+    "corrupt": 15
+  },
+  "patterns": {
+    "11": 16,
+    "00": 7,
+    "10": 4
+  },
+  "groups": {
+    "compatible": [
+      "w01",
+      "w02",
+      "w05",
+      "w06",
+      "w07",
+      "w09",
+      "w13",
+      "w14",
+      "w17",
+      "w18",
+      "w21",
+      "w22",
+      "w25",
+      "w26",
+      "w29",
+      "w30"
+    ],
+    "budget": [
+      "w03",
+      "w11",
+      "w19",
+      "w27",
+      "w31"
+    ],
+    "must_return": [
+      "w04",
+      "w12",
+      "w20",
+      "w28"
+    ],
+    "wrong_new": [
+      "w15",
+      "w23"
+    ]
+  },
+  "details": [
+    {
+      "id": "w01",
+      "directions": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "south",
+        "rev_false": "south",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north",
+        "west"
+      ]
+    },
+    {
+      "id": "w02",
+      "directions": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east",
+        "repair": "east",
+        "corrupt": "east"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    {
+      "id": "w03",
+      "directions": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "north",
+        "repeat": "north",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "budget",
+      "reachable": [],
+      "novel": []
+    },
+    {
+      "id": "w04",
+      "directions": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "east",
+        "repeat": "east",
+        "word": "south",
+        "inverted": "south",
+        "rev_true": "south",
+        "rev_false": "south",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "must_return",
+      "reachable": [
+        "north",
+        "south"
+      ],
+      "novel": [
+        "east",
+        "west"
+      ]
+    },
+    {
+      "id": "w05",
+      "directions": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east",
+        "repair": "east",
+        "corrupt": "east"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south"
+      ],
+      "novel": [
+        "north",
+        "west"
+      ]
+    },
+    {
+      "id": "w06",
+      "directions": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "id": "w07",
+      "directions": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "south",
+        "repeat": "south",
+        "word": "east",
+        "inverted": "north",
+        "rev_true": "east",
+        "rev_false": "east",
+        "repair": "south",
+        "corrupt": "south"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "south"
+      ]
+    },
+    {
+      "id": "w09",
+      "directions": {
+        "base": "west",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "south",
+        "rev_false": "south",
+        "repair": "north",
+        "corrupt": "south"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north",
+        "west"
+      ]
+    },
+    {
+      "id": "w11",
+      "directions": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "budget",
+      "reachable": [],
+      "novel": [
+        "east",
+        "south"
+      ]
+    },
+    {
+      "id": "w12",
+      "directions": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "west",
+        "repeat": "west",
+        "word": "south",
+        "inverted": "south",
+        "rev_true": "south",
+        "rev_false": "south",
+        "repair": "west",
+        "corrupt": "west"
+      },
+      "category": "must_return",
+      "reachable": [
+        "east",
+        "north",
+        "south"
+      ],
+      "novel": [
+        "west"
+      ]
+    },
+    {
+      "id": "w13",
+      "directions": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east",
+        "repair": "east",
+        "corrupt": "east"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south"
+      ],
+      "novel": [
+        "north",
+        "west"
+      ]
+    },
+    {
+      "id": "w14",
+      "directions": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east",
+        "repair": "east",
+        "corrupt": "east"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    {
+      "id": "w15",
+      "directions": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "wrong_new",
+      "reachable": [
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "east",
+        "south"
+      ]
+    },
+    {
+      "id": "w17",
+      "directions": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "south",
+        "rev_false": "south",
+        "repair": "north",
+        "corrupt": "east"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north",
+        "west"
+      ]
+    },
+    {
+      "id": "w18",
+      "directions": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "south",
+        "repeat": "south",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east",
+        "repair": "east",
+        "corrupt": "east"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "id": "w19",
+      "directions": {
+        "base": "west",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "budget",
+      "reachable": [],
+      "novel": [
+        "east",
+        "south"
+      ]
+    },
+    {
+      "id": "w20",
+      "directions": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "east",
+        "repeat": "east",
+        "word": "south",
+        "inverted": "south",
+        "rev_true": "south",
+        "rev_false": "south",
+        "repair": "north",
+        "corrupt": "south"
+      },
+      "category": "must_return",
+      "reachable": [
+        "north"
+      ],
+      "novel": [
+        "east",
+        "west"
+      ]
+    },
+    {
+      "id": "w21",
+      "directions": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north"
+      ]
+    },
+    {
+      "id": "w22",
+      "directions": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east",
+        "repair": "east",
+        "corrupt": "east"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    {
+      "id": "w23",
+      "directions": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "wrong_new",
+      "reachable": [
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "east",
+        "south"
+      ]
+    },
+    {
+      "id": "w25",
+      "directions": {
+        "base": "west",
+        "true": "west",
+        "false": "west",
+        "patch": "west",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "west",
+        "rev_false": "south",
+        "repair": "north",
+        "corrupt": "south"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north",
+        "west"
+      ]
+    },
+    {
+      "id": "w26",
+      "directions": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "west",
+        "rev_true": "east",
+        "rev_false": "east",
+        "repair": "north",
+        "corrupt": "west"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north"
+      ]
+    },
+    {
+      "id": "w27",
+      "directions": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "budget",
+      "reachable": [],
+      "novel": [
+        "east",
+        "south"
+      ]
+    },
+    {
+      "id": "w28",
+      "directions": {
+        "base": "south",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "east",
+        "repeat": "east",
+        "word": "south",
+        "inverted": "south",
+        "rev_true": "south",
+        "rev_false": "south",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "must_return",
+      "reachable": [
+        "north"
+      ],
+      "novel": [
+        "east",
+        "west"
+      ]
+    },
+    {
+      "id": "w29",
+      "directions": {
+        "base": "north",
+        "true": "south",
+        "false": "south",
+        "patch": "south",
+        "valid": "north",
+        "repeat": "north",
+        "word": "south",
+        "inverted": "east",
+        "rev_true": "south",
+        "rev_false": "south",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north"
+      ]
+    },
+    {
+      "id": "w30",
+      "directions": {
+        "base": "east",
+        "true": "east",
+        "false": "east",
+        "patch": "east",
+        "valid": "north",
+        "repeat": "north",
+        "word": "west",
+        "inverted": "east",
+        "rev_true": "east",
+        "rev_false": "east",
+        "repair": "east",
+        "corrupt": "east"
+      },
+      "category": "compatible",
+      "reachable": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ],
+      "novel": [
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    {
+      "id": "w31",
+      "directions": {
+        "base": "north",
+        "true": "north",
+        "false": "north",
+        "patch": "north",
+        "valid": "east",
+        "repeat": "east",
+        "word": "north",
+        "inverted": "north",
+        "rev_true": "north",
+        "rev_false": "north",
+        "repair": "north",
+        "corrupt": "north"
+      },
+      "category": "budget",
+      "reachable": [],
+      "novel": [
+        "east",
+        "south"
+      ]
+    }
+  ]
+}

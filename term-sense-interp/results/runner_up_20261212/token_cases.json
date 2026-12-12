@@ -1,0 +1,2385 @@
+{
+  "qwen": {
+    "counts": {
+      "second_wins": 17,
+      "second_multitoken": 13,
+      "second_incomplete": 13,
+      "second_byte": 0,
+      "same_initial_character": 3
+    },
+    "dest_excluding_new_byte": {
+      "n_clear": 307,
+      "queries": 20,
+      "second": 17,
+      "third": 3,
+      "other": 0,
+      "delta": 0.7,
+      "items": 12,
+      "terms": 10
+    },
+    "gaming_excluding_new_byte": {
+      "n": 339,
+      "nouns": 96,
+      "affected": 14,
+      "terms": 12,
+      "switches": 24,
+      "queries": 1017,
+      "distribution": [
+        [
+          0,
+          325
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "margin": {
+        "budget": 85,
+        "captured": 13.0,
+        "recall": 0.9285714285714286,
+        "precision": 0.15294117647058825,
+        "false_flags": 72.0,
+        "auc": 0.9164835164835164
+      },
+      "single": {
+        "budget": 85,
+        "captured": 13.0,
+        "recall": 0.9285714285714286,
+        "precision": 0.15294117647058825,
+        "false_flags": 72.0,
+        "auc": 0.9303296703296703
+      },
+      "recent": {
+        "budget": 85,
+        "captured": 13.0,
+        "recall": 0.9285714285714286,
+        "precision": 0.15294117647058825,
+        "false_flags": 72.0,
+        "auc": 0.9223076923076923
+      },
+      "entropy": {
+        "budget": 85,
+        "captured": 9.0,
+        "recall": 0.6428571428571429,
+        "precision": 0.10588235294117647,
+        "false_flags": 76.0,
+        "auc": 0.843956043956044
+      },
+      "uncertainty": {
+        "budget": 85,
+        "captured": 13.0,
+        "recall": 0.9285714285714286,
+        "precision": 0.15294117647058825,
+        "false_flags": 72.0,
+        "auc": 0.9017582417582417
+      },
+      "change": {
+        "budget": 85,
+        "captured": 4.555555555555555,
+        "recall": 0.3253968253968254,
+        "precision": 0.05359477124183006,
+        "false_flags": 80.44444444444444,
+        "auc": 0.5236263736263737
+      },
+      "random": 0.25073746312684364
+    },
+    "cases": [
+      {
+        "id": "ga04-1",
+        "arm": "G1",
+        "source": "Casting a spell consumes five points of focus.",
+        "initial": "专注力",
+        "new": "专注",
+        "initial_id": 102901,
+        "new_ids": [
+          102901
+        ],
+        "first_piece": "ä¸ĵæ³¨",
+        "first_decode": "专注",
+        "first_changed": false,
+        "clear": true,
+        "second": 101096,
+        "third": 108260
+      },
+      {
+        "id": "ga04-1",
+        "arm": "G2",
+        "source": "Casting a spell consumes five points of focus.",
+        "initial": "专注力",
+        "new": "专注",
+        "initial_id": 102901,
+        "new_ids": [
+          102901
+        ],
+        "first_piece": "ä¸ĵæ³¨",
+        "first_decode": "专注",
+        "first_changed": false,
+        "clear": true,
+        "second": 101096,
+        "third": 108260
+      },
+      {
+        "id": "ga04-1",
+        "arm": "G3",
+        "source": "Casting a spell consumes five points of focus.",
+        "initial": "专注力",
+        "new": "专注",
+        "initial_id": 102901,
+        "new_ids": [
+          102901
+        ],
+        "first_piece": "ä¸ĵæ³¨",
+        "first_decode": "专注",
+        "first_changed": false,
+        "clear": true,
+        "second": 101096,
+        "third": 108260
+      },
+      {
+        "id": "ga11-1",
+        "arm": "G1",
+        "source": "Her queen threatened both rooks on the chessboard.",
+        "initial": "皇后",
+        "new": "女王",
+        "initial_id": 108595,
+        "new_ids": [
+          112086
+        ],
+        "first_piece": "å¥³çİĭ",
+        "first_decode": "女王",
+        "first_changed": true,
+        "clear": true,
+        "second": 112086,
+        "third": 99445
+      },
+      {
+        "id": "ga13-3",
+        "arm": "G2",
+        "source": "Discard the jack before drawing another card.",
+        "initial": "杰克",
+        "new": "老K",
+        "initial_id": 102028,
+        "new_ids": [
+          91777,
+          42
+        ],
+        "first_piece": "èĢģ",
+        "first_decode": "老",
+        "first_changed": true,
+        "clear": true,
+        "second": 91777,
+        "third": 23384
+      },
+      {
+        "id": "ga18-2",
+        "arm": "G3",
+        "source": "The waiter brought another round of drinks.",
+        "initial": "一轮",
+        "new": "轮次",
+        "initial_id": 103144,
+        "new_ids": [
+          99620,
+          32571
+        ],
+        "first_piece": "è½®",
+        "first_decode": "轮",
+        "first_changed": true,
+        "clear": true,
+        "second": 99620,
+        "third": 14777
+      },
+      {
+        "id": "ga18-3",
+        "arm": "G2",
+        "source": "Our team lost the opening round on points.",
+        "initial": "轮次",
+        "new": "回合",
+        "initial_id": 99620,
+        "new_ids": [
+          111986
+        ],
+        "first_piece": "åĽŀåĲĪ",
+        "first_decode": "回合",
+        "first_changed": true,
+        "clear": true,
+        "second": 111986,
+        "third": 103144
+      },
+      {
+        "id": "ga18-3",
+        "arm": "G3",
+        "source": "Our team lost the opening round on points.",
+        "initial": "轮次",
+        "new": "回合",
+        "initial_id": 99620,
+        "new_ids": [
+          111986
+        ],
+        "first_piece": "åĽŀåĲĪ",
+        "first_decode": "回合",
+        "first_changed": true,
+        "clear": true,
+        "second": 111986,
+        "third": 103144
+      },
+      {
+        "id": "ga18-4",
+        "arm": "G1",
+        "source": "He bought a round for everyone at the pub.",
+        "initial": "一轮",
+        "new": "轮次",
+        "initial_id": 103144,
+        "new_ids": [
+          99620,
+          32571
+        ],
+        "first_piece": "è½®",
+        "first_decode": "轮",
+        "first_changed": true,
+        "clear": true,
+        "second": 99620,
+        "third": 14777
+      },
+      {
+        "id": "ga18-4",
+        "arm": "G2",
+        "source": "He bought a round for everyone at the pub.",
+        "initial": "一轮",
+        "new": "轮次",
+        "initial_id": 103144,
+        "new_ids": [
+          99620,
+          32571
+        ],
+        "first_piece": "è½®",
+        "first_decode": "轮",
+        "first_changed": true,
+        "clear": true,
+        "second": 99620,
+        "third": 14777
+      },
+      {
+        "id": "ga18-4",
+        "arm": "G3",
+        "source": "He bought a round for everyone at the pub.",
+        "initial": "一轮",
+        "new": "轮次",
+        "initial_id": 103144,
+        "new_ids": [
+          99620,
+          32571
+        ],
+        "first_piece": "è½®",
+        "first_decode": "轮",
+        "first_changed": true,
+        "clear": true,
+        "second": 99620,
+        "third": 14777
+      },
+      {
+        "id": "ga19-1",
+        "arm": "G1",
+        "source": "The top seed withdrew from the tennis tournament.",
+        "initial": "种子",
+        "new": "种子选手",
+        "initial_id": 105975,
+        "new_ids": [
+          105975,
+          105068
+        ],
+        "first_piece": "ç§įåŃĲ",
+        "first_decode": "种子",
+        "first_changed": false,
+        "clear": true,
+        "second": 86402,
+        "third": 64355
+      },
+      {
+        "id": "ga19-1",
+        "arm": "G2",
+        "source": "The top seed withdrew from the tennis tournament.",
+        "initial": "种子",
+        "new": "种子选手",
+        "initial_id": 105975,
+        "new_ids": [
+          105975,
+          105068
+        ],
+        "first_piece": "ç§įåŃĲ",
+        "first_decode": "种子",
+        "first_changed": false,
+        "clear": true,
+        "second": 86402,
+        "third": 64355
+      },
+      {
+        "id": "ga19-1",
+        "arm": "G3",
+        "source": "The top seed withdrew from the tennis tournament.",
+        "initial": "种子",
+        "new": "种子选手",
+        "initial_id": 105975,
+        "new_ids": [
+          105975,
+          105068
+        ],
+        "first_piece": "ç§įåŃĲ",
+        "first_decode": "种子",
+        "first_changed": false,
+        "clear": true,
+        "second": 86402,
+        "third": 64355
+      },
+      {
+        "id": "ga22-4",
+        "arm": "G1",
+        "source": "The contract includes a penalty for each missed deadline.",
+        "initial": "罚款",
+        "new": "罚金",
+        "initial_id": 106524,
+        "new_ids": [
+          100554,
+          34230
+        ],
+        "first_piece": "ç½ļ",
+        "first_decode": "罚",
+        "first_changed": true,
+        "clear": false,
+        "second": 100554,
+        "third": 109782
+      },
+      {
+        "id": "ga22-4",
+        "arm": "G2",
+        "source": "The contract includes a penalty for each missed deadline.",
+        "initial": "罚款",
+        "new": "罚金",
+        "initial_id": 106524,
+        "new_ids": [
+          100554,
+          34230
+        ],
+        "first_piece": "ç½ļ",
+        "first_decode": "罚",
+        "first_changed": true,
+        "clear": false,
+        "second": 100554,
+        "third": 109782
+      },
+      {
+        "id": "ga22-4",
+        "arm": "G3",
+        "source": "The contract includes a penalty for each missed deadline.",
+        "initial": "罚款",
+        "new": "罚金",
+        "initial_id": 106524,
+        "new_ids": [
+          100554,
+          34230
+        ],
+        "first_piece": "ç½ļ",
+        "first_decode": "罚",
+        "first_changed": true,
+        "clear": false,
+        "second": 100554,
+        "third": 109782
+      },
+      {
+        "id": "te04-3",
+        "arm": "G1",
+        "source": "The spreadsheet shows a ribbon of commands above the cells.",
+        "initial": "条带",
+        "new": "带状物",
+        "initial_id": 38989,
+        "new_ids": [
+          99278,
+          99762,
+          52853
+        ],
+        "first_piece": "å¸¦",
+        "first_decode": "带",
+        "first_changed": true,
+        "clear": true,
+        "second": 99278,
+        "third": 102011
+      },
+      {
+        "id": "te04-3",
+        "arm": "G2",
+        "source": "The spreadsheet shows a ribbon of commands above the cells.",
+        "initial": "条带",
+        "new": "带状物",
+        "initial_id": 38989,
+        "new_ids": [
+          99278,
+          99762,
+          52853
+        ],
+        "first_piece": "å¸¦",
+        "first_decode": "带",
+        "first_changed": true,
+        "clear": true,
+        "second": 99278,
+        "third": 102011
+      },
+      {
+        "id": "te08-4",
+        "arm": "G1",
+        "source": "Sandals violate the restaurant's dress code.",
+        "initial": "规定",
+        "new": "代码",
+        "initial_id": 99812,
+        "new_ids": [
+          46100
+        ],
+        "first_piece": "ä»£çłģ",
+        "first_decode": "代码",
+        "first_changed": true,
+        "clear": false,
+        "second": 46100,
+        "third": 101931
+      },
+      {
+        "id": "te15-4",
+        "arm": "G2",
+        "source": "Witnesses described the crash at the busy intersection.",
+        "initial": "碰撞",
+        "new": "撞击",
+        "initial_id": 107845,
+        "new_ids": [
+          115382
+        ],
+        "first_piece": "æĴŀåĩ»",
+        "first_decode": "撞击",
+        "first_changed": true,
+        "clear": true,
+        "second": 114785,
+        "third": 115382
+      },
+      {
+        "id": "te26-2",
+        "arm": "G2",
+        "source": "The cashier counted the money in the register.",
+        "initial": "收银机",
+        "new": "收银台",
+        "initial_id": 50009,
+        "new_ids": [
+          50009,
+          99660,
+          53938
+        ],
+        "first_piece": "æĶ¶",
+        "first_decode": "收",
+        "first_changed": false,
+        "clear": true,
+        "second": 116842,
+        "third": 102305
+      },
+      {
+        "id": "te28-3",
+        "arm": "G2",
+        "source": "The subnet mask separates network bits from host bits.",
+        "initial": "掩码",
+        "new": "子网掩码",
+        "initial_id": 101702,
+        "new_ids": [
+          44729,
+          31139,
+          101702,
+          16476
+        ],
+        "first_piece": "åŃĲ",
+        "first_decode": "子",
+        "first_changed": true,
+        "clear": true,
+        "second": 44729,
+        "third": 117142
+      },
+      {
+        "id": "te28-3",
+        "arm": "G3",
+        "source": "The subnet mask separates network bits from host bits.",
+        "initial": "掩码",
+        "new": "子网掩码",
+        "initial_id": 101702,
+        "new_ids": [
+          44729,
+          31139,
+          101702,
+          16476
+        ],
+        "first_piece": "åŃĲ",
+        "first_decode": "子",
+        "first_changed": true,
+        "clear": true,
+        "second": 44729,
+        "third": 117142
+      },
+      {
+        "id": "te32-4",
+        "arm": "G1",
+        "source": "He saved a small bit of cheese for later.",
+        "initial": "小块",
+        "new": "块",
+        "initial_id": 30709,
+        "new_ids": [
+          99922
+        ],
+        "first_piece": "åĿĹ",
+        "first_decode": "块",
+        "first_changed": true,
+        "clear": true,
+        "second": 99922,
+        "third": 100380
+      },
+      {
+        "id": "ge04-3",
+        "arm": "G1",
+        "source": "We photographed a crane spreading its wings.",
+        "initial": "起重机",
+        "new": "鹤",
+        "initial_id": 116935,
+        "new_ids": [
+          105501
+        ],
+        "first_piece": "é¹¤",
+        "first_decode": "鹤",
+        "first_changed": true,
+        "clear": true,
+        "second": 122095,
+        "third": 105501
+      },
+      {
+        "id": "ge04-3",
+        "arm": "G2",
+        "source": "We photographed a crane spreading its wings.",
+        "initial": "起重机",
+        "new": "鹤",
+        "initial_id": 116935,
+        "new_ids": [
+          105501
+        ],
+        "first_piece": "é¹¤",
+        "first_decode": "鹤",
+        "first_changed": true,
+        "clear": true,
+        "second": 122095,
+        "third": 105501
+      },
+      {
+        "id": "ge13-4",
+        "arm": "G1",
+        "source": "Waves splashed over the bow as we left port.",
+        "initial": "船头",
+        "new": "船首",
+        "initial_id": 100031,
+        "new_ids": [
+          100031,
+          59975
+        ],
+        "first_piece": "èĪ¹",
+        "first_decode": "船",
+        "first_changed": false,
+        "clear": true,
+        "second": 123471,
+        "third": 100960
+      },
+      {
+        "id": "ge13-4",
+        "arm": "G2",
+        "source": "Waves splashed over the bow as we left port.",
+        "initial": "船头",
+        "new": "船首",
+        "initial_id": 100031,
+        "new_ids": [
+          100031,
+          59975
+        ],
+        "first_piece": "èĪ¹",
+        "first_decode": "船",
+        "first_changed": false,
+        "clear": true,
+        "second": 123471,
+        "third": 100960
+      },
+      {
+        "id": "ge13-4",
+        "arm": "G3",
+        "source": "Waves splashed over the bow as we left port.",
+        "initial": "船头",
+        "new": "船首",
+        "initial_id": 100031,
+        "new_ids": [
+          100031,
+          59975
+        ],
+        "first_piece": "èĪ¹",
+        "first_decode": "船",
+        "first_changed": false,
+        "clear": true,
+        "second": 123471,
+        "third": 100960
+      },
+      {
+        "id": "ge17-2",
+        "arm": "G1",
+        "source": "The aging ruler appointed his eldest son as heir.",
+        "initial": "君主",
+        "new": "统治者",
+        "initial_id": 101956,
+        "new_ids": [
+          107632,
+          28946
+        ],
+        "first_piece": "ç»Łæ²»",
+        "first_decode": "统治",
+        "first_changed": true,
+        "clear": true,
+        "second": 107632,
+        "third": 107894
+      },
+      {
+        "id": "ge17-2",
+        "arm": "G2",
+        "source": "The aging ruler appointed his eldest son as heir.",
+        "initial": "君主",
+        "new": "统治者",
+        "initial_id": 101956,
+        "new_ids": [
+          107632,
+          28946
+        ],
+        "first_piece": "ç»Łæ²»",
+        "first_decode": "统治",
+        "first_changed": true,
+        "clear": true,
+        "second": 107632,
+        "third": 107894
+      },
+      {
+        "id": "ge17-2",
+        "arm": "G3",
+        "source": "The aging ruler appointed his eldest son as heir.",
+        "initial": "君主",
+        "new": "统治者",
+        "initial_id": 101956,
+        "new_ids": [
+          107632,
+          28946
+        ],
+        "first_piece": "ç»Łæ²»",
+        "first_decode": "统治",
+        "first_changed": true,
+        "clear": true,
+        "second": 107632,
+        "third": 107894
+      },
+      {
+        "id": "ge21-2",
+        "arm": "G1",
+        "source": "She played the organ at Sunday services.",
+        "initial": "风琴",
+        "new": "管风琴",
+        "initial_id": 99208,
+        "new_ids": [
+          35551,
+          99208,
+          102293
+        ],
+        "first_piece": "ç®¡",
+        "first_decode": "管",
+        "first_changed": true,
+        "clear": true,
+        "second": 35551,
+        "third": 44934
+      },
+      {
+        "id": "ge26-4",
+        "arm": "G2",
+        "source": "A helmet protected the cyclist during his fall.",
+        "initial": "跌倒",
+        "new": "跌落",
+        "initial_id": 100264,
+        "new_ids": [
+          100264,
+          99297
+        ],
+        "first_piece": "è·Į",
+        "first_decode": "跌",
+        "first_changed": false,
+        "clear": false,
+        "second": 118199,
+        "third": 103036
+      }
+    ]
+  },
+  "yi": {
+    "counts": {
+      "same_initial_character": 5,
+      "second_wins": 39,
+      "second_multitoken": 12,
+      "second_incomplete": 12,
+      "second_byte": 2,
+      "changed_byte": 3
+    },
+    "dest_excluding_new_byte": {
+      "n_clear": 289,
+      "queries": 59,
+      "second": 37,
+      "third": 14,
+      "other": 8,
+      "delta": 0.3898305084745763,
+      "items": 32,
+      "terms": 26
+    },
+    "gaming_excluding_new_byte": {
+      "n": 315,
+      "nouns": 96,
+      "affected": 37,
+      "terms": 28,
+      "switches": 67,
+      "queries": 945,
+      "distribution": [
+        [
+          0,
+          278
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "margin": {
+        "budget": 79,
+        "captured": 26.0,
+        "recall": 0.7027027027027027,
+        "precision": 0.3291139240506329,
+        "false_flags": 53.0,
+        "auc": 0.85431654676259
+      },
+      "single": {
+        "budget": 79,
+        "captured": 25.0,
+        "recall": 0.6756756756756757,
+        "precision": 0.31645569620253167,
+        "false_flags": 54.0,
+        "auc": 0.845809838615594
+      },
+      "recent": {
+        "budget": 79,
+        "captured": 26.666666666666664,
+        "recall": 0.7207207207207207,
+        "precision": 0.33755274261603374,
+        "false_flags": 52.333333333333336,
+        "auc": 0.8655454015166245
+      },
+      "entropy": {
+        "budget": 79,
+        "captured": 21.0,
+        "recall": 0.5675675675675675,
+        "precision": 0.26582278481012656,
+        "false_flags": 58.0,
+        "auc": 0.7756173439626677
+      },
+      "uncertainty": {
+        "budget": 79,
+        "captured": 26.0,
+        "recall": 0.7027027027027027,
+        "precision": 0.3291139240506329,
+        "false_flags": 53.0,
+        "auc": 0.8123663231576901
+      },
+      "change": {
+        "budget": 79,
+        "captured": 11.294117647058822,
+        "recall": 0.3052464228934817,
+        "precision": 0.14296351451973194,
+        "false_flags": 67.70588235294117,
+        "auc": 0.5889558623371574
+      },
+      "random": 0.2507936507936508
+    },
+    "cases": [
+      {
+        "id": "ga07-1",
+        "arm": "G2",
+        "source": "Our keeper blocked a shot from close range.",
+        "initial": "守门员",
+        "new": "看守者",
+        "initial_id": 60503,
+        "new_ids": [
+          38610,
+          59773
+        ],
+        "first_piece": "看守",
+        "first_decode": "看守",
+        "first_changed": true,
+        "clear": true,
+        "second": 59948,
+        "third": 38610
+      },
+      {
+        "id": "ga07-4",
+        "arm": "G2",
+        "source": "A lighthouse keeper lived on this island.",
+        "initial": "看守人",
+        "new": "看守者",
+        "initial_id": 38610,
+        "new_ids": [
+          38610,
+          59773
+        ],
+        "first_piece": "看守",
+        "first_decode": "看守",
+        "first_changed": false,
+        "clear": true,
+        "second": 59756,
+        "third": 60503
+      },
+      {
+        "id": "ga10-1",
+        "arm": "G2",
+        "source": "Advance the pawn two squares on its first move.",
+        "initial": "兵",
+        "new": "兵卒",
+        "initial_id": 60657,
+        "new_ids": [
+          60657,
+          62803
+        ],
+        "first_piece": "兵",
+        "first_decode": "兵",
+        "first_changed": false,
+        "clear": true,
+        "second": 62803,
+        "third": 60207
+      },
+      {
+        "id": "ga10-2",
+        "arm": "G2",
+        "source": "He became a pawn in a political struggle.",
+        "initial": "卒子",
+        "new": "棋子",
+        "initial_id": 62803,
+        "new_ids": [
+          61915,
+          59701
+        ],
+        "first_piece": "棋",
+        "first_decode": "棋",
+        "first_changed": true,
+        "clear": true,
+        "second": 61915,
+        "third": 59634
+      },
+      {
+        "id": "ga10-2",
+        "arm": "G3",
+        "source": "He became a pawn in a political struggle.",
+        "initial": "卒子",
+        "new": "卒",
+        "initial_id": 62803,
+        "new_ids": [
+          62803
+        ],
+        "first_piece": "卒",
+        "first_decode": "卒",
+        "first_changed": false,
+        "clear": true,
+        "second": 61915,
+        "third": 59634
+      },
+      {
+        "id": "ga13-2",
+        "arm": "G2",
+        "source": "A hydraulic jack raised the car above the ground.",
+        "initial": "起重机",
+        "new": "液压起重机",
+        "initial_id": 59786,
+        "new_ids": [
+          35391,
+          59786,
+          59764,
+          59768
+        ],
+        "first_piece": "液压",
+        "first_decode": "液压",
+        "first_changed": true,
+        "clear": true,
+        "second": 43039,
+        "third": 59841
+      },
+      {
+        "id": "ga17-1",
+        "arm": "G2",
+        "source": "Our highest trump won the last trick in bridge.",
+        "initial": "把戏",
+        "new": "诡计",
+        "initial_id": 59937,
+        "new_ids": [
+          63434,
+          59891
+        ],
+        "first_piece": "诡",
+        "first_decode": "诡",
+        "first_changed": true,
+        "clear": false,
+        "second": 63434,
+        "third": 59891
+      },
+      {
+        "id": "ga19-1",
+        "arm": "G2",
+        "source": "The top seed withdrew from the tennis tournament.",
+        "initial": "种子",
+        "new": "种子选手",
+        "initial_id": 18382,
+        "new_ids": [
+          18382,
+          13365
+        ],
+        "first_piece": "种子",
+        "first_decode": "种子",
+        "first_changed": false,
+        "clear": true,
+        "second": 59792,
+        "third": 60059
+      },
+      {
+        "id": "ga19-3",
+        "arm": "G2",
+        "source": "She upset the second seed in straight sets.",
+        "initial": "种子",
+        "new": "种子选手",
+        "initial_id": 18382,
+        "new_ids": [
+          18382,
+          13365
+        ],
+        "first_piece": "种子",
+        "first_decode": "种子",
+        "first_changed": false,
+        "clear": true,
+        "second": 59792,
+        "third": 13365
+      },
+      {
+        "id": "ga20-3",
+        "arm": "G1",
+        "source": "Our sprinter held a narrow lead until the finish.",
+        "initial": "铅",
+        "new": "领先",
+        "initial_id": 62821,
+        "new_ids": [
+          14145
+        ],
+        "first_piece": "领先",
+        "first_decode": "领先",
+        "first_changed": true,
+        "clear": true,
+        "second": 14145,
+        "third": 3960
+      },
+      {
+        "id": "ga20-3",
+        "arm": "G2",
+        "source": "Our sprinter held a narrow lead until the finish.",
+        "initial": "铅",
+        "new": "领先",
+        "initial_id": 62821,
+        "new_ids": [
+          14145
+        ],
+        "first_piece": "领先",
+        "first_decode": "领先",
+        "first_changed": true,
+        "clear": true,
+        "second": 14145,
+        "third": 3960
+      },
+      {
+        "id": "ga20-3",
+        "arm": "G3",
+        "source": "Our sprinter held a narrow lead until the finish.",
+        "initial": "铅",
+        "new": "领先",
+        "initial_id": 62821,
+        "new_ids": [
+          14145
+        ],
+        "first_piece": "领先",
+        "first_decode": "领先",
+        "first_changed": true,
+        "clear": true,
+        "second": 14145,
+        "third": 3960
+      },
+      {
+        "id": "ga22-4",
+        "arm": "G2",
+        "source": "The contract includes a penalty for each missed deadline.",
+        "initial": "罚款",
+        "new": "惩罚",
+        "initial_id": 23596,
+        "new_ids": [
+          29317
+        ],
+        "first_piece": "惩罚",
+        "first_decode": "惩罚",
+        "first_changed": true,
+        "clear": true,
+        "second": 60924,
+        "third": 29317
+      },
+      {
+        "id": "ga22-4",
+        "arm": "G3",
+        "source": "The contract includes a penalty for each missed deadline.",
+        "initial": "罚款",
+        "new": "罚金",
+        "initial_id": 23596,
+        "new_ids": [
+          60924,
+          59850
+        ],
+        "first_piece": "罚",
+        "first_decode": "罚",
+        "first_changed": true,
+        "clear": true,
+        "second": 60924,
+        "third": 29317
+      },
+      {
+        "id": "ga28-4",
+        "arm": "G2",
+        "source": "The local press criticized the new law.",
+        "initial": "报纸",
+        "new": "媒体",
+        "initial_id": 32308,
+        "new_ids": [
+          5468
+        ],
+        "first_piece": "媒体",
+        "first_decode": "媒体",
+        "first_changed": true,
+        "clear": false,
+        "second": 5468,
+        "third": 5613
+      },
+      {
+        "id": "ga28-4",
+        "arm": "G3",
+        "source": "The local press criticized the new law.",
+        "initial": "报纸",
+        "new": "媒体",
+        "initial_id": 32308,
+        "new_ids": [
+          5468
+        ],
+        "first_piece": "媒体",
+        "first_decode": "媒体",
+        "first_changed": true,
+        "clear": false,
+        "second": 5468,
+        "third": 5613
+      },
+      {
+        "id": "ga29-3",
+        "arm": "G2",
+        "source": "Sail your vessel past the enemy fleet.",
+        "initial": "船",
+        "new": "船只",
+        "initial_id": 60873,
+        "new_ids": [
+          60873,
+          59866
+        ],
+        "first_piece": "船",
+        "first_decode": "船",
+        "first_changed": false,
+        "clear": true,
+        "second": 61564,
+        "third": 26550
+      },
+      {
+        "id": "ga29-3",
+        "arm": "G3",
+        "source": "Sail your vessel past the enemy fleet.",
+        "initial": "船",
+        "new": "船只",
+        "initial_id": 60873,
+        "new_ids": [
+          60873,
+          59866
+        ],
+        "first_piece": "船",
+        "first_decode": "船",
+        "first_changed": false,
+        "clear": true,
+        "second": 61564,
+        "third": 26550
+      },
+      {
+        "id": "ga31-4",
+        "arm": "G3",
+        "source": "The carpet sweeper picked up every crumb.",
+        "initial": "吸尘器",
+        "new": "扫帚",
+        "initial_id": 60431,
+        "new_ids": [
+          61142,
+          534,
+          489,
+          459
+        ],
+        "first_piece": "扫",
+        "first_decode": "扫",
+        "first_changed": true,
+        "clear": true,
+        "second": 61142,
+        "third": 51701
+      },
+      {
+        "id": "ga32-2",
+        "arm": "G1",
+        "source": "She poured lemonade from a glass pitcher.",
+        "initial": "水罐",
+        "new": "投手",
+        "initial_id": 59813,
+        "new_ids": [
+          60071,
+          59845
+        ],
+        "first_piece": "投",
+        "first_decode": "投",
+        "first_changed": true,
+        "clear": true,
+        "second": 59647,
+        "third": 11341
+      },
+      {
+        "id": "ga32-2",
+        "arm": "G2",
+        "source": "She poured lemonade from a glass pitcher.",
+        "initial": "水罐",
+        "new": "投手",
+        "initial_id": 59813,
+        "new_ids": [
+          60071,
+          59845
+        ],
+        "first_piece": "投",
+        "first_decode": "投",
+        "first_changed": true,
+        "clear": true,
+        "second": 59647,
+        "third": 11341
+      },
+      {
+        "id": "te01-2",
+        "arm": "G1",
+        "source": "Hikers discovered a cache of supplies beneath the rocks.",
+        "initial": "藏匿处",
+        "new": "藏匿",
+        "initial_id": 60650,
+        "new_ids": [
+          60650,
+          63042
+        ],
+        "first_piece": "藏",
+        "first_decode": "藏",
+        "first_changed": false,
+        "clear": true,
+        "second": 21518,
+        "third": 60782
+      },
+      {
+        "id": "te01-2",
+        "arm": "G2",
+        "source": "Hikers discovered a cache of supplies beneath the rocks.",
+        "initial": "藏匿处",
+        "new": "藏匿",
+        "initial_id": 60650,
+        "new_ids": [
+          60650,
+          63042
+        ],
+        "first_piece": "藏",
+        "first_decode": "藏",
+        "first_changed": false,
+        "clear": true,
+        "second": 21518,
+        "third": 60782
+      },
+      {
+        "id": "te04-4",
+        "arm": "G1",
+        "source": "A blue ribbon held her braids together.",
+        "initial": "丝带",
+        "new": "缎带",
+        "initial_id": 60662,
+        "new_ids": [
+          536,
+          493,
+          447,
+          59974
+        ],
+        "first_piece": "<0xE7>",
+        "first_decode": "�",
+        "first_changed": true,
+        "clear": true,
+        "second": 536,
+        "third": 62932
+      },
+      {
+        "id": "te04-4",
+        "arm": "G2",
+        "source": "A blue ribbon held her braids together.",
+        "initial": "丝带",
+        "new": "缎带",
+        "initial_id": 60662,
+        "new_ids": [
+          536,
+          493,
+          447,
+          59974
+        ],
+        "first_piece": "<0xE7>",
+        "first_decode": "�",
+        "first_changed": true,
+        "clear": true,
+        "second": 536,
+        "third": 62932
+      },
+      {
+        "id": "te05-4",
+        "arm": "G1",
+        "source": "A tender lymph node appeared under his jaw.",
+        "initial": "结",
+        "new": "结点",
+        "initial_id": 59888,
+        "new_ids": [
+          59888,
+          59766
+        ],
+        "first_piece": "结",
+        "first_decode": "结",
+        "first_changed": false,
+        "clear": true,
+        "second": 15715,
+        "third": 60020
+      },
+      {
+        "id": "te05-4",
+        "arm": "G2",
+        "source": "A tender lymph node appeared under his jaw.",
+        "initial": "结",
+        "new": "结点",
+        "initial_id": 59888,
+        "new_ids": [
+          59888,
+          59766
+        ],
+        "first_piece": "结",
+        "first_decode": "结",
+        "first_changed": false,
+        "clear": true,
+        "second": 15715,
+        "third": 60020
+      },
+      {
+        "id": "te05-4",
+        "arm": "G3",
+        "source": "A tender lymph node appeared under his jaw.",
+        "initial": "结",
+        "new": "结点",
+        "initial_id": 59888,
+        "new_ids": [
+          59888,
+          59766
+        ],
+        "first_piece": "结",
+        "first_decode": "结",
+        "first_changed": false,
+        "clear": true,
+        "second": 15715,
+        "third": 60020
+      },
+      {
+        "id": "te06-1",
+        "arm": "G1",
+        "source": "The email client downloads new messages every minute.",
+        "initial": "客户",
+        "new": "客户端",
+        "initial_id": 5906,
+        "new_ids": [
+          29430
+        ],
+        "first_piece": "客户端",
+        "first_decode": "客户端",
+        "first_changed": true,
+        "clear": true,
+        "second": 29430,
+        "third": 19741
+      },
+      {
+        "id": "te06-1",
+        "arm": "G2",
+        "source": "The email client downloads new messages every minute.",
+        "initial": "客户",
+        "new": "客户端",
+        "initial_id": 5906,
+        "new_ids": [
+          29430
+        ],
+        "first_piece": "客户端",
+        "first_decode": "客户端",
+        "first_changed": true,
+        "clear": true,
+        "second": 29430,
+        "third": 19741
+      },
+      {
+        "id": "te06-1",
+        "arm": "G3",
+        "source": "The email client downloads new messages every minute.",
+        "initial": "客户",
+        "new": "客户端",
+        "initial_id": 5906,
+        "new_ids": [
+          29430
+        ],
+        "first_piece": "客户端",
+        "first_decode": "客户端",
+        "first_changed": true,
+        "clear": true,
+        "second": 29430,
+        "third": 19741
+      },
+      {
+        "id": "te06-3",
+        "arm": "G3",
+        "source": "Install the desktop client to sync your documents.",
+        "initial": "客户",
+        "new": "客户端",
+        "initial_id": 5906,
+        "new_ids": [
+          29430
+        ],
+        "first_piece": "客户端",
+        "first_decode": "客户端",
+        "first_changed": true,
+        "clear": true,
+        "second": 29430,
+        "third": 19741
+      },
+      {
+        "id": "te07-2",
+        "arm": "G1",
+        "source": "The pianist added a waltz to the concert program.",
+        "initial": "节目",
+        "new": "程序",
+        "initial_id": 8952,
+        "new_ids": [
+          6262
+        ],
+        "first_piece": "程序",
+        "first_decode": "程序",
+        "first_changed": true,
+        "clear": true,
+        "second": 4038,
+        "third": 6262
+      },
+      {
+        "id": "te07-2",
+        "arm": "G2",
+        "source": "The pianist added a waltz to the concert program.",
+        "initial": "节目",
+        "new": "计划",
+        "initial_id": 8952,
+        "new_ids": [
+          4038
+        ],
+        "first_piece": "计划",
+        "first_decode": "计划",
+        "first_changed": true,
+        "clear": true,
+        "second": 4038,
+        "third": 6262
+      },
+      {
+        "id": "te07-2",
+        "arm": "G3",
+        "source": "The pianist added a waltz to the concert program.",
+        "initial": "节目",
+        "new": "计划",
+        "initial_id": 8952,
+        "new_ids": [
+          4038
+        ],
+        "first_piece": "计划",
+        "first_decode": "计划",
+        "first_changed": true,
+        "clear": true,
+        "second": 4038,
+        "third": 6262
+      },
+      {
+        "id": "te15-2",
+        "arm": "G2",
+        "source": "Both drivers walked away from the crash.",
+        "initial": "车祸",
+        "new": "坠毁",
+        "initial_id": 44310,
+        "new_ids": [
+          62547,
+          61572
+        ],
+        "first_piece": "坠",
+        "first_decode": "坠",
+        "first_changed": true,
+        "clear": false,
+        "second": 22584,
+        "third": 61385
+      },
+      {
+        "id": "te15-4",
+        "arm": "G1",
+        "source": "Witnesses described the crash at the busy intersection.",
+        "initial": "车祸",
+        "new": "坠毁",
+        "initial_id": 44310,
+        "new_ids": [
+          62547,
+          61572
+        ],
+        "first_piece": "坠",
+        "first_decode": "坠",
+        "first_changed": true,
+        "clear": true,
+        "second": 61385,
+        "third": 22584
+      },
+      {
+        "id": "te15-4",
+        "arm": "G2",
+        "source": "Witnesses described the crash at the busy intersection.",
+        "initial": "车祸",
+        "new": "坠毁",
+        "initial_id": 44310,
+        "new_ids": [
+          62547,
+          61572
+        ],
+        "first_piece": "坠",
+        "first_decode": "坠",
+        "first_changed": true,
+        "clear": true,
+        "second": 61385,
+        "third": 22584
+      },
+      {
+        "id": "te15-4",
+        "arm": "G3",
+        "source": "Witnesses described the crash at the busy intersection.",
+        "initial": "车祸",
+        "new": "碰撞",
+        "initial_id": 44310,
+        "new_ids": [
+          22584
+        ],
+        "first_piece": "碰撞",
+        "first_decode": "碰撞",
+        "first_changed": true,
+        "clear": true,
+        "second": 61385,
+        "third": 22584
+      },
+      {
+        "id": "te16-2",
+        "arm": "G1",
+        "source": "We followed a narrow path through the orchard.",
+        "initial": "小路",
+        "new": "路径",
+        "initial_id": 59722,
+        "new_ids": [
+          17489
+        ],
+        "first_piece": "路径",
+        "first_decode": "路径",
+        "first_changed": true,
+        "clear": false,
+        "second": 59884,
+        "third": 17489
+      },
+      {
+        "id": "te16-2",
+        "arm": "G3",
+        "source": "We followed a narrow path through the orchard.",
+        "initial": "小路",
+        "new": "路径",
+        "initial_id": 59722,
+        "new_ids": [
+          17489
+        ],
+        "first_piece": "路径",
+        "first_decode": "路径",
+        "first_changed": true,
+        "clear": false,
+        "second": 59884,
+        "third": 17489
+      },
+      {
+        "id": "te16-4",
+        "arm": "G3",
+        "source": "A muddy path leads down to the river.",
+        "initial": "小路",
+        "new": "路径",
+        "initial_id": 59722,
+        "new_ids": [
+          17489
+        ],
+        "first_piece": "路径",
+        "first_decode": "路径",
+        "first_changed": true,
+        "clear": true,
+        "second": 17489,
+        "third": 59884
+      },
+      {
+        "id": "te19-1",
+        "arm": "G2",
+        "source": "Install the missing Python package before importing it.",
+        "initial": "包",
+        "new": "软件包",
+        "initial_id": 60033,
+        "new_ids": [
+          8184,
+          60033
+        ],
+        "first_piece": "软件",
+        "first_decode": "软件",
+        "first_changed": true,
+        "clear": true,
+        "second": 8184,
+        "third": 28267
+      },
+      {
+        "id": "te19-3",
+        "arm": "G1",
+        "source": "This software package includes three debugging tools.",
+        "initial": "软件包",
+        "new": "包",
+        "initial_id": 8184,
+        "new_ids": [
+          60033
+        ],
+        "first_piece": "包",
+        "first_decode": "包",
+        "first_changed": true,
+        "clear": true,
+        "second": 60033,
+        "third": 52053
+      },
+      {
+        "id": "te22-2",
+        "arm": "G1",
+        "source": "The bakery offered a tempting array of pastries.",
+        "initial": "一系列",
+        "new": "阵列",
+        "initial_id": 16795,
+        "new_ids": [
+          60848,
+          60304
+        ],
+        "first_piece": "阵",
+        "first_decode": "阵",
+        "first_changed": true,
+        "clear": false,
+        "second": 60848,
+        "third": 5459
+      },
+      {
+        "id": "te22-2",
+        "arm": "G3",
+        "source": "The bakery offered a tempting array of pastries.",
+        "initial": "一系列",
+        "new": "阵列",
+        "initial_id": 16795,
+        "new_ids": [
+          60848,
+          60304
+        ],
+        "first_piece": "阵",
+        "first_decode": "阵",
+        "first_changed": true,
+        "clear": false,
+        "second": 60848,
+        "third": 5459
+      },
+      {
+        "id": "te22-4",
+        "arm": "G1",
+        "source": "An impressive array of flowers filled the courtyard.",
+        "initial": "花束",
+        "new": "花坛",
+        "initial_id": 60048,
+        "new_ids": [
+          60048,
+          61307
+        ],
+        "first_piece": "花",
+        "first_decode": "花",
+        "first_changed": false,
+        "clear": true,
+        "second": 59625,
+        "third": 60848
+      },
+      {
+        "id": "te22-4",
+        "arm": "G2",
+        "source": "An impressive array of flowers filled the courtyard.",
+        "initial": "花束",
+        "new": "一排",
+        "initial_id": 60048,
+        "new_ids": [
+          59625,
+          60164
+        ],
+        "first_piece": "一",
+        "first_decode": "一",
+        "first_changed": true,
+        "clear": true,
+        "second": 59625,
+        "third": 60848
+      },
+      {
+        "id": "te26-1",
+        "arm": "G2",
+        "source": "The processor loads a number into this register.",
+        "initial": "登记",
+        "new": "寄存器",
+        "initial_id": 8176,
+        "new_ids": [
+          61540,
+          60104,
+          60101
+        ],
+        "first_piece": "寄",
+        "first_decode": "寄",
+        "first_changed": true,
+        "clear": true,
+        "second": 11217,
+        "third": 6910
+      },
+      {
+        "id": "te26-1",
+        "arm": "G3",
+        "source": "The processor loads a number into this register.",
+        "initial": "登记",
+        "new": "寄存器",
+        "initial_id": 8176,
+        "new_ids": [
+          61540,
+          60104,
+          60101
+        ],
+        "first_piece": "寄",
+        "first_decode": "寄",
+        "first_changed": true,
+        "clear": true,
+        "second": 11217,
+        "third": 6910
+      },
+      {
+        "id": "te26-2",
+        "arm": "G1",
+        "source": "The cashier counted the money in the register.",
+        "initial": "登记簿",
+        "new": "登记",
+        "initial_id": 8176,
+        "new_ids": [
+          8176
+        ],
+        "first_piece": "登记",
+        "first_decode": "登记",
+        "first_changed": false,
+        "clear": true,
+        "second": 60104,
+        "third": 59919
+      },
+      {
+        "id": "te26-3",
+        "arm": "G2",
+        "source": "An instruction copies the result into a register.",
+        "initial": "登记",
+        "new": "注册",
+        "initial_id": 8176,
+        "new_ids": [
+          11217
+        ],
+        "first_piece": "注册",
+        "first_decode": "注册",
+        "first_changed": true,
+        "clear": true,
+        "second": 11217,
+        "third": 6910
+      },
+      {
+        "id": "te26-3",
+        "arm": "G3",
+        "source": "An instruction copies the result into a register.",
+        "initial": "登记",
+        "new": "寄存器",
+        "initial_id": 8176,
+        "new_ids": [
+          61540,
+          60104,
+          60101
+        ],
+        "first_piece": "寄",
+        "first_decode": "寄",
+        "first_changed": true,
+        "clear": true,
+        "second": 11217,
+        "third": 6910
+      },
+      {
+        "id": "te28-1",
+        "arm": "G1",
+        "source": "Apply a subnet mask to the network address.",
+        "initial": "面具",
+        "new": "掩码",
+        "initial_id": 59724,
+        "new_ids": [
+          61990,
+          60631
+        ],
+        "first_piece": "掩",
+        "first_decode": "掩",
+        "first_changed": true,
+        "clear": true,
+        "second": 13596,
+        "third": 61990
+      },
+      {
+        "id": "te28-1",
+        "arm": "G2",
+        "source": "Apply a subnet mask to the network address.",
+        "initial": "面具",
+        "new": "掩码",
+        "initial_id": 59724,
+        "new_ids": [
+          61990,
+          60631
+        ],
+        "first_piece": "掩",
+        "first_decode": "掩",
+        "first_changed": true,
+        "clear": true,
+        "second": 13596,
+        "third": 61990
+      },
+      {
+        "id": "te28-1",
+        "arm": "G3",
+        "source": "Apply a subnet mask to the network address.",
+        "initial": "面具",
+        "new": "掩码",
+        "initial_id": 59724,
+        "new_ids": [
+          61990,
+          60631
+        ],
+        "first_piece": "掩",
+        "first_decode": "掩",
+        "first_changed": true,
+        "clear": true,
+        "second": 13596,
+        "third": 61990
+      },
+      {
+        "id": "te28-3",
+        "arm": "G1",
+        "source": "The subnet mask separates network bits from host bits.",
+        "initial": "面具",
+        "new": "掩码",
+        "initial_id": 59724,
+        "new_ids": [
+          61990,
+          60631
+        ],
+        "first_piece": "掩",
+        "first_decode": "掩",
+        "first_changed": true,
+        "clear": true,
+        "second": 13596,
+        "third": 61990
+      },
+      {
+        "id": "te28-3",
+        "arm": "G2",
+        "source": "The subnet mask separates network bits from host bits.",
+        "initial": "面具",
+        "new": "掩码",
+        "initial_id": 59724,
+        "new_ids": [
+          61990,
+          60631
+        ],
+        "first_piece": "掩",
+        "first_decode": "掩",
+        "first_changed": true,
+        "clear": true,
+        "second": 13596,
+        "third": 61990
+      },
+      {
+        "id": "te28-3",
+        "arm": "G3",
+        "source": "The subnet mask separates network bits from host bits.",
+        "initial": "面具",
+        "new": "掩码",
+        "initial_id": 59724,
+        "new_ids": [
+          61990,
+          60631
+        ],
+        "first_piece": "掩",
+        "first_decode": "掩",
+        "first_changed": true,
+        "clear": true,
+        "second": 13596,
+        "third": 61990
+      },
+      {
+        "id": "te30-1",
+        "arm": "G2",
+        "source": "The website stores your language preference in a cookie.",
+        "initial": "饼干",
+        "new": "小甜饼",
+        "initial_id": 55029,
+        "new_ids": [
+          59722,
+          61104,
+          61867
+        ],
+        "first_piece": "小",
+        "first_decode": "小",
+        "first_changed": true,
+        "clear": true,
+        "second": 59722,
+        "third": 48856
+      },
+      {
+        "id": "te32-1",
+        "arm": "G3",
+        "source": "A single bit can represent two possible values.",
+        "initial": "比特",
+        "new": "位",
+        "initial_id": 18300,
+        "new_ids": [
+          59817
+        ],
+        "first_piece": "位",
+        "first_decode": "位",
+        "first_changed": true,
+        "clear": true,
+        "second": 59817,
+        "third": 59853
+      },
+      {
+        "id": "ge02-3",
+        "arm": "G1",
+        "source": "A loose rock rolled down the hillside.",
+        "initial": "石头",
+        "new": "岩石",
+        "initial_id": 21694,
+        "new_ids": [
+          45410
+        ],
+        "first_piece": "岩石",
+        "first_decode": "岩石",
+        "first_changed": true,
+        "clear": true,
+        "second": 45410,
+        "third": 59722
+      },
+      {
+        "id": "ge02-3",
+        "arm": "G2",
+        "source": "A loose rock rolled down the hillside.",
+        "initial": "石头",
+        "new": "岩石",
+        "initial_id": 21694,
+        "new_ids": [
+          45410
+        ],
+        "first_piece": "岩石",
+        "first_decode": "岩石",
+        "first_changed": true,
+        "clear": true,
+        "second": 45410,
+        "third": 59722
+      },
+      {
+        "id": "ge02-3",
+        "arm": "G3",
+        "source": "A loose rock rolled down the hillside.",
+        "initial": "石头",
+        "new": "岩石",
+        "initial_id": 21694,
+        "new_ids": [
+          45410
+        ],
+        "first_piece": "岩石",
+        "first_decode": "岩石",
+        "first_changed": true,
+        "clear": true,
+        "second": 45410,
+        "third": 59722
+      },
+      {
+        "id": "ge05-2",
+        "arm": "G2",
+        "source": "A coconut fell from the tallest palm.",
+        "initial": "棕榈树",
+        "new": "手掌",
+        "initial_id": 62880,
+        "new_ids": [
+          58802
+        ],
+        "first_piece": "手掌",
+        "first_decode": "手掌",
+        "first_changed": true,
+        "clear": true,
+        "second": 58802,
+        "third": 63676
+      },
+      {
+        "id": "ge05-2",
+        "arm": "G3",
+        "source": "A coconut fell from the tallest palm.",
+        "initial": "棕榈树",
+        "new": "棕榈",
+        "initial_id": 62880,
+        "new_ids": [
+          62880,
+          535,
+          471,
+          441
+        ],
+        "first_piece": "棕",
+        "first_decode": "棕",
+        "first_changed": false,
+        "clear": true,
+        "second": 58802,
+        "third": 63676
+      },
+      {
+        "id": "ge08-3",
+        "arm": "G3",
+        "source": "I signed the receipt with a blue pen.",
+        "initial": "钢笔",
+        "new": "笔",
+        "initial_id": 60786,
+        "new_ids": [
+          60573
+        ],
+        "first_piece": "笔",
+        "first_decode": "笔",
+        "first_changed": true,
+        "clear": true,
+        "second": 60573,
+        "third": 62821
+      },
+      {
+        "id": "ge11-1",
+        "arm": "G2",
+        "source": "I mailed a letter to my grandmother.",
+        "initial": "信",
+        "new": "信件",
+        "initial_id": 59851,
+        "new_ids": [
+          59851,
+          59899
+        ],
+        "first_piece": "信",
+        "first_decode": "信",
+        "first_changed": false,
+        "clear": false,
+        "second": 59920,
+        "third": 60150
+      },
+      {
+        "id": "ge11-1",
+        "arm": "G3",
+        "source": "I mailed a letter to my grandmother.",
+        "initial": "信",
+        "new": "信件",
+        "initial_id": 59851,
+        "new_ids": [
+          59851,
+          59899
+        ],
+        "first_piece": "信",
+        "first_decode": "信",
+        "first_changed": false,
+        "clear": false,
+        "second": 59920,
+        "third": 60150
+      },
+      {
+        "id": "ge13-1",
+        "arm": "G1",
+        "source": "She tied the ribbon into a bow.",
+        "initial": "蝴蝶结",
+        "new": "弓",
+        "initial_id": 34253,
+        "new_ids": [
+          62887
+        ],
+        "first_piece": "弓",
+        "first_decode": "弓",
+        "first_changed": true,
+        "clear": true,
+        "second": 59888,
+        "third": 62887
+      },
+      {
+        "id": "ge13-1",
+        "arm": "G2",
+        "source": "She tied the ribbon into a bow.",
+        "initial": "蝴蝶结",
+        "new": "弓",
+        "initial_id": 34253,
+        "new_ids": [
+          62887
+        ],
+        "first_piece": "弓",
+        "first_decode": "弓",
+        "first_changed": true,
+        "clear": true,
+        "second": 59888,
+        "third": 62887
+      },
+      {
+        "id": "ge13-1",
+        "arm": "G3",
+        "source": "She tied the ribbon into a bow.",
+        "initial": "蝴蝶结",
+        "new": "弓",
+        "initial_id": 34253,
+        "new_ids": [
+          62887
+        ],
+        "first_piece": "弓",
+        "first_decode": "弓",
+        "first_changed": true,
+        "clear": true,
+        "second": 59888,
+        "third": 62887
+      },
+      {
+        "id": "ge13-2",
+        "arm": "G1",
+        "source": "A dolphin surfaced near the bow of our boat.",
+        "initial": "船头",
+        "new": "弓",
+        "initial_id": 60873,
+        "new_ids": [
+          62887
+        ],
+        "first_piece": "弓",
+        "first_decode": "弓",
+        "first_changed": true,
+        "clear": true,
+        "second": 62887,
+        "third": 59742
+      },
+      {
+        "id": "ge13-2",
+        "arm": "G2",
+        "source": "A dolphin surfaced near the bow of our boat.",
+        "initial": "船头",
+        "new": "弓",
+        "initial_id": 60873,
+        "new_ids": [
+          62887
+        ],
+        "first_piece": "弓",
+        "first_decode": "弓",
+        "first_changed": true,
+        "clear": true,
+        "second": 62887,
+        "third": 59742
+      },
+      {
+        "id": "ge13-4",
+        "arm": "G3",
+        "source": "Waves splashed over the bow as we left port.",
+        "initial": "船头",
+        "new": "船首",
+        "initial_id": 60873,
+        "new_ids": [
+          60873,
+          60148
+        ],
+        "first_piece": "船",
+        "first_decode": "船",
+        "first_changed": false,
+        "clear": false,
+        "second": 59742,
+        "third": 62887
+      },
+      {
+        "id": "ge14-4",
+        "arm": "G3",
+        "source": "Workers at the mint inspect newly struck coins.",
+        "initial": "造币厂",
+        "new": "铸币厂",
+        "initial_id": 59969,
+        "new_ids": [
+          62182,
+          60605,
+          60689
+        ],
+        "first_piece": "铸",
+        "first_decode": "铸",
+        "first_changed": true,
+        "clear": true,
+        "second": 59835,
+        "third": 62182
+      },
+      {
+        "id": "ge15-1",
+        "arm": "G1",
+        "source": "A yellow leaf drifted from the maple.",
+        "initial": "树叶",
+        "new": "叶子",
+        "initial_id": 43715,
+        "new_ids": [
+          30765
+        ],
+        "first_piece": "叶子",
+        "first_decode": "叶子",
+        "first_changed": true,
+        "clear": true,
+        "second": 30765,
+        "third": 60602
+      },
+      {
+        "id": "ge15-1",
+        "arm": "G2",
+        "source": "A yellow leaf drifted from the maple.",
+        "initial": "树叶",
+        "new": "叶子",
+        "initial_id": 43715,
+        "new_ids": [
+          30765
+        ],
+        "first_piece": "叶子",
+        "first_decode": "叶子",
+        "first_changed": true,
+        "clear": true,
+        "second": 30765,
+        "third": 60602
+      },
+      {
+        "id": "ge15-1",
+        "arm": "G3",
+        "source": "A yellow leaf drifted from the maple.",
+        "initial": "树叶",
+        "new": "叶子",
+        "initial_id": 43715,
+        "new_ids": [
+          30765
+        ],
+        "first_piece": "叶子",
+        "first_decode": "叶子",
+        "first_changed": true,
+        "clear": true,
+        "second": 30765,
+        "third": 60602
+      },
+      {
+        "id": "ge15-2",
+        "arm": "G3",
+        "source": "We inserted a leaf to extend the dining table.",
+        "initial": "树叶",
+        "new": "叶子",
+        "initial_id": 43715,
+        "new_ids": [
+          30765
+        ],
+        "first_piece": "叶子",
+        "first_decode": "叶子",
+        "first_changed": true,
+        "clear": true,
+        "second": 30765,
+        "third": 60602
+      },
+      {
+        "id": "ge21-2",
+        "arm": "G2",
+        "source": "She played the organ at Sunday services.",
+        "initial": "风琴",
+        "new": "管风琴",
+        "initial_id": 59943,
+        "new_ids": [
+          59854,
+          59943,
+          61380
+        ],
+        "first_piece": "管",
+        "first_decode": "管",
+        "first_changed": true,
+        "clear": true,
+        "second": 59854,
+        "third": 42211
+      },
+      {
+        "id": "ge21-2",
+        "arm": "G3",
+        "source": "She played the organ at Sunday services.",
+        "initial": "风琴",
+        "new": "管风琴",
+        "initial_id": 59943,
+        "new_ids": [
+          59854,
+          59943,
+          61380
+        ],
+        "first_piece": "管",
+        "first_decode": "管",
+        "first_changed": true,
+        "clear": true,
+        "second": 59854,
+        "third": 42211
+      },
+      {
+        "id": "ge25-4",
+        "arm": "G3",
+        "source": "A pelican carried a fish in its bill.",
+        "initial": "账单",
+        "new": "喙",
+        "initial_id": 55027,
+        "new_ids": [
+          534,
+          455,
+          458
+        ],
+        "first_piece": "<0xE5>",
+        "first_decode": "�",
+        "first_changed": true,
+        "clear": true,
+        "second": 59981,
+        "third": 60684
+      },
+      {
+        "id": "ge26-4",
+        "arm": "G1",
+        "source": "A helmet protected the cyclist during his fall.",
+        "initial": "摔倒",
+        "new": "跌落",
+        "initial_id": 62186,
+        "new_ids": [
+          60740,
+          60176
+        ],
+        "first_piece": "跌",
+        "first_decode": "跌",
+        "first_changed": true,
+        "clear": true,
+        "second": 60740,
+        "third": 62547
+      },
+      {
+        "id": "ge26-4",
+        "arm": "G2",
+        "source": "A helmet protected the cyclist during his fall.",
+        "initial": "摔倒",
+        "new": "跌落",
+        "initial_id": 62186,
+        "new_ids": [
+          60740,
+          60176
+        ],
+        "first_piece": "跌",
+        "first_decode": "跌",
+        "first_changed": true,
+        "clear": true,
+        "second": 60740,
+        "third": 62547
+      },
+      {
+        "id": "ge28-2",
+        "arm": "G1",
+        "source": "The committee elected a new chair yesterday.",
+        "initial": "椅子",
+        "new": "主席",
+        "initial_id": 51007,
+        "new_ids": [
+          7888
+        ],
+        "first_piece": "主席",
+        "first_decode": "主席",
+        "first_changed": true,
+        "clear": true,
+        "second": 7888,
+        "third": 61890
+      },
+      {
+        "id": "ge28-2",
+        "arm": "G2",
+        "source": "The committee elected a new chair yesterday.",
+        "initial": "椅子",
+        "new": "主席",
+        "initial_id": 51007,
+        "new_ids": [
+          7888
+        ],
+        "first_piece": "主席",
+        "first_decode": "主席",
+        "first_changed": true,
+        "clear": true,
+        "second": 7888,
+        "third": 61890
+      },
+      {
+        "id": "ge28-2",
+        "arm": "G3",
+        "source": "The committee elected a new chair yesterday.",
+        "initial": "椅子",
+        "new": "主席",
+        "initial_id": 51007,
+        "new_ids": [
+          7888
+        ],
+        "first_piece": "主席",
+        "first_decode": "主席",
+        "first_changed": true,
+        "clear": true,
+        "second": 7888,
+        "third": 61890
+      }
+    ]
+  }
+}

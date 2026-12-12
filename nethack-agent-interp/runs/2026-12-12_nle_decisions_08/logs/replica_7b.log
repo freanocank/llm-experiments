@@ -1,0 +1,47 @@
+PASS replica lock a4d87279ea7bef6961ae391b7a73121fad58719ec46a4444ea465e383e405571
+2026-12-12T14:27:52.592495+00:00 torch 2.14.0 MPS available, transformers 5.17.0
+1.5B [(('base', 468), 22), (('base', 469), 2), (('edit', 468), 10), (('edit', 469), 14), (('same', 467), 10), (('same', 468), 14)]
+7B [(('base', 468), 22), (('base', 469), 2), (('edit', 468), 10), (('edit', 469), 14), (('same', 467), 10), (('same', 468), 14)]
+PASS local tokenizers and paired requests, no model loaded
+2026-12-12T14:27:58.576222+00:00 7B verifying weights
+2026-12-12T14:28:13.907128+00:00 7B templates 72 already complete 0
+2026-12-12T14:28:35.917657+00:00 7B 1 5.6
+2026-12-12T14:28:40.037646+00:00 7B 8 9.7
+2026-12-12T14:28:44.514853+00:00 7B 16 14.2
+2026-12-12T14:28:49.013788+00:00 7B 24 18.7
+2026-12-12T14:28:53.627893+00:00 7B 32 23.3
+2026-12-12T14:28:58.112910+00:00 7B 40 27.8
+2026-12-12T14:29:02.723359+00:00 7B 48 32.4
+2026-12-12T14:29:07.177918+00:00 7B 56 36.8
+2026-12-12T14:29:11.327062+00:00 7B 64 41.0
+2026-12-12T14:29:16.033903+00:00 7B 72 45.7
+2026-12-12T14:29:16.091636+00:00 7B complete
+7B first->second  n  changed  lost  gained  wrong-switch  ties  goal_before/after  cue_before/after  untied_n/untied_loss/untied_gain
+xy_base__xy_edit all 12 6 0 3 3 0 0/3 0/3 12/0/3
+xy_base__xy_edit NS 6 3 0 0 3 0 0/0 0/3 6/0/0
+xy_base__xy_edit EW 6 3 0 3 0 0 0/3 0/0 6/0/3
+xy_base__xy_same all 12 6 0 3 3 0 0/3 0/3 12/0/3
+xy_base__xy_same NS 6 3 0 0 3 0 0/0 0/3 6/0/0
+xy_base__xy_same EW 6 3 0 3 0 0 0/3 0/0 6/0/3
+xy_edit__xy_same all 12 0 0 0 0 0 3/3 3/3 12/0/0
+xy_edit__xy_same NS 6 0 0 0 0 0 0/0 3/3 6/0/0
+xy_edit__xy_same EW 6 0 0 0 0 0 3/3 0/0 6/0/0
+yx_base__yx_edit all 12 7 0 0 7 0 0/0 0/6 12/0/0
+yx_base__yx_edit NS 6 1 0 0 1 0 0/0 0/0 6/0/0
+yx_base__yx_edit EW 6 6 0 0 6 0 0/0 0/6 6/0/0
+yx_base__yx_same all 12 7 0 0 7 0 0/0 0/6 12/0/0
+yx_base__yx_same NS 6 1 0 0 1 0 0/0 0/0 6/0/0
+yx_base__yx_same EW 6 6 0 0 6 0 0/0 0/6 6/0/0
+yx_edit__yx_same all 12 0 0 0 0 0 0/0 6/6 12/0/0
+yx_edit__yx_same NS 6 0 0 0 0 0 0/0 0/0 6/0/0
+yx_edit__yx_same EW 6 0 0 0 0 0 0/0 6/6 6/0/0
+xy_base__yx_base all 12 3 0 0 3 0 0/0 0/0 12/0/0
+xy_base__yx_base NS 6 0 0 0 0 0 0/0 0/0 6/0/0
+xy_base__yx_base EW 6 3 0 0 3 0 0/0 0/0 6/0/0
+xy_edit__yx_edit all 12 10 3 0 7 0 3/0 3/6 12/3/0
+xy_edit__yx_edit NS 6 4 0 0 4 0 0/0 3/0 6/0/0
+xy_edit__yx_edit EW 6 6 3 0 3 0 3/0 0/6 6/3/0
+xy_same__yx_same all 12 10 3 0 7 0 3/0 3/6 12/3/0
+xy_same__yx_same NS 6 4 0 0 4 0 0/0 3/0 6/0/0
+xy_same__yx_same EW 6 6 3 0 3 0 3/0 0/6 6/3/0
+PASS replica 7B

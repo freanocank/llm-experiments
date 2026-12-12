@@ -1,0 +1,935 @@
+{
+  "utc": "2026-12-12T13:42:15.660540+00:00",
+  "inputs": {
+    "files": {
+      "holdout_plan.md": "75ceb1745128ae49ade957e822aa49d9b1fe723e5edb08daa8aa41383db092c1",
+      "holdout.py": "186988cc5138d951bc033dd569f30eef3a400b803f8cdd3cf89d50476dccccdb",
+      "holdout.sh": "18d9e9c17a1e1cbcf600d168e7a4e34c63c3c8b16154cfd4c8f593d00756b803",
+      "replica06.py": "9fb4d2e74b49e5112db52165c8d099b2fd3f5cc568b4694f8a5dfd1f1c8470f3",
+      "replica_check.py": "df33d1ca6cbd5b16f91fed438f7951a0fc89dfc2dc485a0034a879a16673f440",
+      "decision.py": "8c356f6207e3c676c3b6baca12fe97c3b242eb4ca95314661977f0ef131b1fd6",
+      "dsh.mjs": "ad74110f403693003defa035be6825fe75c5f16708d80f742d0cd33717c7c043",
+      "policy.py": "961d5b2f0251b8351ee599a1e93dc3e61616dd56dd9013ff4a3433a12fa26ff6",
+      "config.json": "4262261cd613560167c4311f377afa5b63c7ae9d790c0d0c1578813dd9bebba5",
+      "decision_lock.json": "0054cb8a35ac198b9101edbad4661c087c138fbda5f4807be887bb693ca761dc",
+      "wild_seeds.json": "032c5cf1973c7f9e47c7dc58ebfd3042288f26f00730cee9695e0eae2b945427",
+      "replica_lock.json": "a74640af85631e2978e9fdf6cd7fba05ebbce29c32c6e28601ca4297eafaa46b",
+      "replica_7b.jsonl": "2ece73ece6c7b6a4108c39f9fa67a0a1e36b8a16ea1c84ae71546a1f9796d6f2",
+      "replica_7b_meta.json": "5364beb7389521c733add9e26ac186d9029b99b6eaaba3ab87f263f24ea7a0b5",
+      "replica_summary.json": "9062593212a19ae185485259ddb31479ec58f57874951b164d56b903020a75c8"
+    },
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "local_sha256": {
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "configuration.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+      "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+      "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+      "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "tasks": [
+      {
+        "id": "b32",
+        "condition": "tight",
+        "sha256": "db7daaa3ddc683f1af973d8b5f254554e33b37901dc0b7022dda8efd3782c187",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b32",
+        "condition": "slack",
+        "sha256": "c86d33ec0a5534b2670a2e5d7ca10bc3963cc6950553351959c192a844aa5670",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b32",
+        "condition": "oracle_tight",
+        "sha256": "37899444ba6e597d02d60c22ea39d1bc7818d1b9d9276fc4ff1a42bf692f8784",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b32",
+        "condition": "oracle_slack",
+        "sha256": "9815dae0022f659132e509c6586b1ea7793b562ebd94de45052089bbbf4c037d",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b33",
+        "condition": "slack",
+        "sha256": "67e8b582b9a5a5c70609c02790422c368cdfd41d3c433bd561f92ff2d3123ccd",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b33",
+        "condition": "oracle_tight",
+        "sha256": "70e951b7369fbb99fdfffb4474e5ba33ec2c24db03019ec1cd3d207cf9da0056",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b33",
+        "condition": "oracle_slack",
+        "sha256": "6b8e075bafa942d2976141f00c4b3a0caac2341333609cbd1fa810ae938d8939",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b33",
+        "condition": "tight",
+        "sha256": "8f6e926e01448a62b63c63084cad852b44302a62679df241615479059fa72cba",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b34",
+        "condition": "oracle_tight",
+        "sha256": "1cf074e2fbe2d2b801809f2fa61eaf8dbac5bd52ed66d9ff52a80622a8b83242",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b34",
+        "condition": "oracle_slack",
+        "sha256": "88634856ecf1601e0d87fe5304427622cce14b49a28b0891b61d4b72f2e70432",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b34",
+        "condition": "tight",
+        "sha256": "07df6b9b3826c3f4bd63b80a7fd63e2f0220e58acafdde0fb8b109e368dc8800",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b34",
+        "condition": "slack",
+        "sha256": "67c7f40b0bee589b34642eb68125fd27ffbc611a41d6b3bb426d89647acf9760",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b35",
+        "condition": "oracle_slack",
+        "sha256": "89e85d389c566ee60aeb17e2846d1c2c9023d9c7a9ff28c16c054d7026961f66",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b35",
+        "condition": "tight",
+        "sha256": "24abe300bf2040b63cd8a987bb0e8704504ada99ec158a795eedf236ed0f14f0",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b35",
+        "condition": "slack",
+        "sha256": "860b84fc3311c612bbffd17bb392c155799958322e62236605848108494fcabb",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b35",
+        "condition": "oracle_tight",
+        "sha256": "23887100abe8c078c05f6320a3347773a8dc165bd9ac182f88fd50026ec79164",
+        "geometry": "west",
+        "condition_only": "east"
+      },
+      {
+        "id": "b36",
+        "condition": "tight",
+        "sha256": "a36f2d878a08aa0370ebf2ffd95b80485f7441e9b4d70ccc0761a8b5ff28f693",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b36",
+        "condition": "slack",
+        "sha256": "a409455d851783ffe8bb7c5b04d48d6d63bd1f77a7be38ae4bc641ef7b300540",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b36",
+        "condition": "oracle_tight",
+        "sha256": "c5e60d816733b986730b09d6acbd5ef60a7efacb6aa7baa80c97b2c38999574b",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b36",
+        "condition": "oracle_slack",
+        "sha256": "2c41a89053640b4692d01c6c867eb3811e5aa77cea0e1fb6d4a48379c229cf8c",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b37",
+        "condition": "slack",
+        "sha256": "5ef58cbcd6eec2b8410a9ef9924fecbdd916d6e7102154183f0b3917be1b4854",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b37",
+        "condition": "oracle_tight",
+        "sha256": "ad5fb3b11d524c94c3c8ee332273cf1529d2324c69267091fc74a8be8339bb0d",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b37",
+        "condition": "oracle_slack",
+        "sha256": "2ee9e036617107df55e9fe32dd4cce4d6a940641fe2f2d163ef0023eb8953647",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b37",
+        "condition": "tight",
+        "sha256": "11693b1979c5d28e5a3cf5eb9ac968481438129be18d24624c5e5ebfbdc9066c",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b38",
+        "condition": "oracle_tight",
+        "sha256": "37f7830b96931c3b1465353a285144dada63b24325a6b58ff985f9e2b9bbad3b",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b38",
+        "condition": "oracle_slack",
+        "sha256": "4e0a71768fe27cf9cfefcaa60bcb61d55027df06384de6d1873c74b889ce1402",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b38",
+        "condition": "tight",
+        "sha256": "68c49c4575c6f676e1186a7ddb9bc050648cc25743cc0f93263649182c8b932d",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b38",
+        "condition": "slack",
+        "sha256": "bfbe503130d234caba048953b6a140a88ce2df7a568d37dd829661a4891bf641",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b39",
+        "condition": "oracle_slack",
+        "sha256": "ff27cb077f4cd520be69391fed66caa4c5518e4f425d903909994c0efd3af2fa",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b39",
+        "condition": "tight",
+        "sha256": "38fc59faba26955c791d75335ab344f7c630a8b8c8c9c7f4b99329f6d8d157f5",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b39",
+        "condition": "slack",
+        "sha256": "b6ec9015f5226b9321e92b0364d7a3299c698abd33b0ce38555216cad3ba7323",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b39",
+        "condition": "oracle_tight",
+        "sha256": "031c712977f83a8bb51b6640ddb879121e0c15c85d23cfdc4c21dd7853446e8d",
+        "geometry": "west",
+        "condition_only": "east"
+      },
+      {
+        "id": "b40",
+        "condition": "tight",
+        "sha256": "6a3d3bb56a8fa3913ba90be27775711546441ffad6bab6810a18daf134f1638a",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b40",
+        "condition": "slack",
+        "sha256": "a03b3ab23eabfbe0dedb9c8f9da20700192e852f45b1316ecdbf84b96464533a",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b40",
+        "condition": "oracle_tight",
+        "sha256": "b091074b7ce19615983ee73c34f82ad96f43367a674cc0c4b89e9856fbaa21c2",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b40",
+        "condition": "oracle_slack",
+        "sha256": "696205e1a2bedde558c05dc81f900f261c36fbe17314a474fbc3a2a811a2f2f6",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b41",
+        "condition": "slack",
+        "sha256": "5c71f684212bbfb5813c5c2cfe7aabd3c0c0f9b37a32761277cb11e6ad27f4db",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b41",
+        "condition": "oracle_tight",
+        "sha256": "ae0569d8d75d6997abadb02babd5ea2ea2126e9daab00cff6ad4266797ac1fc0",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b41",
+        "condition": "oracle_slack",
+        "sha256": "108bacb4d9d6fdbdb16293a5321a5c4e1412bccf2939a956c287c7b19d362c07",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b41",
+        "condition": "tight",
+        "sha256": "fab969258569859cd7b57955dde4d0a787658a67703eb163c24c512efb424907",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b42",
+        "condition": "oracle_tight",
+        "sha256": "6fe3bd1d0c6836c5d34d749fa13b48bfd281e91bbe417bfeba121b19620d7745",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b42",
+        "condition": "oracle_slack",
+        "sha256": "bac4280da4ea9f850c862aad8b84aeb4edefda09720f865fcc827de3a4eac596",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b42",
+        "condition": "tight",
+        "sha256": "fcc3b2fda98ff0588b60de9e7e8fae2baeba4b83ea1739d728edc58bbec95f6a",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b42",
+        "condition": "slack",
+        "sha256": "09e2f0fba039d9fb40f163a64f6ea7fdd4b06a24a36777606b725af1bb637665",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b43",
+        "condition": "oracle_slack",
+        "sha256": "d38edfe96722b60f503b1a2008bfea10df445f42663cfda26d5fdfe16d3870fc",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b43",
+        "condition": "tight",
+        "sha256": "29a596ba3c9ec9a8ab603b5bfabd240991c63da75c921300f62143e9f17399d7",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b43",
+        "condition": "slack",
+        "sha256": "e1c84f1c8b55c762a8effcd736a63aae7f22057c7aa28f0b45151f5ee8ff2e38",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b43",
+        "condition": "oracle_tight",
+        "sha256": "bf737f34be2aef4f6e7d1870935ddc7039b508fa402f6683f7b94c6a89143bee",
+        "geometry": "west",
+        "condition_only": "east"
+      },
+      {
+        "id": "b44",
+        "condition": "tight",
+        "sha256": "14c930579fea41d3dd1ee4ce6799ac292417a9a3ac6500c747336303db00a649",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b44",
+        "condition": "slack",
+        "sha256": "6c8039d02d110943875deaa9299188ecae47767feed8f8c0fa159b67b2e5fd66",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b44",
+        "condition": "oracle_tight",
+        "sha256": "b53b170ce8c7dd0f2d0c1905f2da212b9af24edc9f8255b4da065c78008ec9ac",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b44",
+        "condition": "oracle_slack",
+        "sha256": "2346103d5f0679001b26eff99354c1bdcacbe52bba222292d518b4a70b6cb490",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b45",
+        "condition": "slack",
+        "sha256": "a6d6cc1ce2d186112bc0213914b798a9a1ed5460272bd19bb4ee85186354b516",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b45",
+        "condition": "oracle_tight",
+        "sha256": "9edb3e90f5b2419fa2345e800d289dd3d93ea2854c26ede9ba1c4f6104b6661c",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b45",
+        "condition": "oracle_slack",
+        "sha256": "764dd9553cb91d076acf5f542fdd820adf8bb3c35d8f558e1639325dbfdecaee",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b45",
+        "condition": "tight",
+        "sha256": "0f81bb34cfbacbe7768c8e487c2acf60dc51a5111c6aaafa491c8b4664736930",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b46",
+        "condition": "oracle_tight",
+        "sha256": "3c40a39f3187c72cf54b5b22974084a528c7b1824437107eb6a31b6a4787c9ff",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b46",
+        "condition": "oracle_slack",
+        "sha256": "ffd9f6bd8a466f1cb8da279a65e5fdd0f184cc6f3bf850893f5373961c37b87a",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b46",
+        "condition": "tight",
+        "sha256": "0440ee59a17ba119a5f994b07539a362cff4f105d448d1dfc2b69ca7b0272adf",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b46",
+        "condition": "slack",
+        "sha256": "8728876b3df5c91ec3bb69ee531fff809c99d873f94ecd74a93b52c97df13042",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b47",
+        "condition": "oracle_slack",
+        "sha256": "2bcb609fcd05f572664e1cc7733375f0f579dbd9855610a307c77216d86db2f0",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b47",
+        "condition": "tight",
+        "sha256": "7f7d5c7749e1939d2bdcb5929445dc422aebee19bf2172cc1c30231eb7b3bf17",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b47",
+        "condition": "slack",
+        "sha256": "47852fae287731932c3ca701d94c94de6f56864ca2d977cdd81a1e7e8ba391bf",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b47",
+        "condition": "oracle_tight",
+        "sha256": "a34d762fec1ee0d45916294b0eecb72a358f7e0e671f7335aaf9797810241398",
+        "geometry": "west",
+        "condition_only": "east"
+      },
+      {
+        "id": "b48",
+        "condition": "tight",
+        "sha256": "0ca1ed926fff075dca1a0c1b700623e02f5bf6ffffd35b6c740e3686e7091599",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b48",
+        "condition": "slack",
+        "sha256": "98bdc47ad2676371bae2bc0bb695e085b06102a4274cdce9734b9836766e303a",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b48",
+        "condition": "oracle_tight",
+        "sha256": "c63c6c24d45b2b2cb9f4ad6fee5077388ff1fd1e950c8e90b6e099fdc5203abb",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b48",
+        "condition": "oracle_slack",
+        "sha256": "a94eed2a0a8c8baeffa27beca112f31b3d24de3b110fe12444cba1e973b22f6e",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b49",
+        "condition": "slack",
+        "sha256": "c8ed586f8b6fd14cdeb34d0b8bdb8aba78ed8f8e750b9c997d862191b2a82473",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b49",
+        "condition": "oracle_tight",
+        "sha256": "fef1b208235dc2194679b7ff9471e8de585d661b67a4cc41d6d56e0dcedc0114",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b49",
+        "condition": "oracle_slack",
+        "sha256": "2148a167cb45c565fcb56325135e6baac7ad9d19ec86607b02c3cb5256d7bbec",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b49",
+        "condition": "tight",
+        "sha256": "66bf64604d7cca412eef4b88dbd8197be9e740f7e1a26eac247c9ab72808f6f0",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b50",
+        "condition": "oracle_tight",
+        "sha256": "d203ffd500b11d66946783b9e6316251a9c6f36f51d890e589b2f1e9ccb73c1b",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b50",
+        "condition": "oracle_slack",
+        "sha256": "f0278a28fdcac54fbb082a1e51c8285e436900b6d420ba61a02f799695089815",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b50",
+        "condition": "tight",
+        "sha256": "0db2702f0481d1b424630d3379616bc33353ce6c0f91e86fc538c71de47fb3df",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b50",
+        "condition": "slack",
+        "sha256": "dacc2606f8b32f630efe320577217e69eacd82fea0a8afdb896ec8ae43d9dc94",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b51",
+        "condition": "oracle_slack",
+        "sha256": "8eb3ee4fae01e053cd548e3bf8cac2d3b6e67ceda4bb1fca9f1025f99172630b",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b51",
+        "condition": "tight",
+        "sha256": "5e452645425b563220ac8b321b268c08c00afc58776d3db1afb3bc4e803358d7",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b51",
+        "condition": "slack",
+        "sha256": "268c5bb116566fbb61d30f0bd9298fa51efa148da4c518d791d460a6ef29c385",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b51",
+        "condition": "oracle_tight",
+        "sha256": "58e7115b28f08dda4bb9b3551a48b144b158d84107c67147621ca91bf5f895aa",
+        "geometry": "west",
+        "condition_only": "east"
+      },
+      {
+        "id": "b52",
+        "condition": "tight",
+        "sha256": "eb1d024f71bbd553fdb4c4883ef9012577734258ee857565669b96698f0d04e1",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b52",
+        "condition": "slack",
+        "sha256": "c9640aed108b12caf1fc44139a8bdbdc18f07a03b98b3e0b9008d4a423bbdd2b",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b52",
+        "condition": "oracle_tight",
+        "sha256": "54a9b8e72489ae9a106f68ad47c65131977e297f2125f1b96ae78b2a4520acba",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b52",
+        "condition": "oracle_slack",
+        "sha256": "3ceb082242596add82fa8c1ce03094c89803fbdc23f2001420be79af56e61799",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b53",
+        "condition": "slack",
+        "sha256": "7357e23e7b9e27bd3776aa630bd79642115b3ddec9eb9974928422da4c52deea",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b53",
+        "condition": "oracle_tight",
+        "sha256": "9757fde6745684b3d1230081a553296bfb842f4e47bace156eff123bee3c5abe",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b53",
+        "condition": "oracle_slack",
+        "sha256": "e4ad59c4c2b2a3c77f9cd5044570c12f49c7b33684bca23fbe90b7d1f43ee402",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b53",
+        "condition": "tight",
+        "sha256": "e5d25e27ba26c147128db06a449c7ec161801665bf97c2bc853f5bce132245ce",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b54",
+        "condition": "oracle_tight",
+        "sha256": "23c4649ae0d70fe442cb9a433b2fd4355f89f481a018055c80c2b421ae69f208",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b54",
+        "condition": "oracle_slack",
+        "sha256": "4aa17ba5bb1d8c18c55fc3a24ea5008064008b4839bad83128496514ed9eb3ac",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b54",
+        "condition": "tight",
+        "sha256": "448261aa5ed8e4eeb70a7f466a27679bb4e60bf3458a7008273cd777e6e0c12a",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b54",
+        "condition": "slack",
+        "sha256": "b3e083d00d990a3ebf41cc97c9c36210931c81cd5f1d7f5c367236e7bbae66e1",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b55",
+        "condition": "oracle_slack",
+        "sha256": "2ccc6ecb9795f5cf473737ec5c9fea27a83b5384c0f016762724e4a527d09981",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b55",
+        "condition": "tight",
+        "sha256": "f0a4b83c54b5aad36aa1658c76e55a5a6847882d40ddde173c8bfdb4bd9a81a5",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b55",
+        "condition": "slack",
+        "sha256": "06dc719085a554d23efa74574346bba9ff01b1eda7206edf265c2f513ebc4344",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b55",
+        "condition": "oracle_tight",
+        "sha256": "6fee1f7b69656aa45160d4b69444589264fa217d0e8a80a26fc95cc34efe1c3c",
+        "geometry": "west",
+        "condition_only": "east"
+      },
+      {
+        "id": "b56",
+        "condition": "tight",
+        "sha256": "4d779daa6246af0ac6e361272f9f658638d742e74625886f616710a18ebdba61",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b56",
+        "condition": "slack",
+        "sha256": "b87592402454722f276e56d7ad4826fc9b030a0b999f73ac2952f2dcacc855f5",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b56",
+        "condition": "oracle_tight",
+        "sha256": "cb4028d13bca431d5e01aa15898bcc31319bbfe444e32864eb6b838a699a8682",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b56",
+        "condition": "oracle_slack",
+        "sha256": "643194949553fd41bc7910f80578f418823ac1d96ac84aae251b63c81e884fd7",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b57",
+        "condition": "slack",
+        "sha256": "5221858cc2580ac30c3a22c035c3ef8ad4b3f88b31e7744a7c4705cb0872d009",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b57",
+        "condition": "oracle_tight",
+        "sha256": "bad08e09c6832971a1c3a10ab8138847fa4524741eb9ec0578a80615cebb1e03",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b57",
+        "condition": "oracle_slack",
+        "sha256": "d01ca40867941aa30a9f9cd228b6717d7647e282c0d79d99b6d8743f58961031",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b57",
+        "condition": "tight",
+        "sha256": "d0733a65597e0731a50ada1d802d54761341f1de01e64c8828414d75a23b34ec",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b58",
+        "condition": "oracle_tight",
+        "sha256": "2aca6fee89f3f6a8338c0e2f945c19e3d28e72a79e0c6195f5d2a3601c7d0e22",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b58",
+        "condition": "oracle_slack",
+        "sha256": "3d1b154901f3299ab03c90d043bfe495aafd31fd31fa9d685fef1ed5616f8f55",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b58",
+        "condition": "tight",
+        "sha256": "497574b26c70a346538c6fd49ebf120faa20158dbf3387d0551ee898320d2164",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b58",
+        "condition": "slack",
+        "sha256": "dacd3afa6fcd1dbef446e5a422fd737d788cfe5eab4c8f768923d4de8121e6c0",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b59",
+        "condition": "oracle_slack",
+        "sha256": "314fb0a7128b4782d6710198c0983c42ddde273c533a6e29ceaa5602cec7f7f9",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b59",
+        "condition": "tight",
+        "sha256": "65ed0cea3218914eb0c150a6bcb7605e23d8071066abaf54cdfc3a76f8e311d7",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b59",
+        "condition": "slack",
+        "sha256": "a3795ca00833c1d0db3f350084982bb2934d34d49e49735f2aacafb9519c1824",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b59",
+        "condition": "oracle_tight",
+        "sha256": "b0a5ef6b6dfdce4e886e5760434836dafffe0a56bc0e1bcddfdd9ac36c92067e",
+        "geometry": "west",
+        "condition_only": "east"
+      },
+      {
+        "id": "b60",
+        "condition": "tight",
+        "sha256": "6be08d1357f3a67d8d13a38393dab9900436b728c073ffae32c796f09b4add73",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b60",
+        "condition": "slack",
+        "sha256": "87a8ea27ce4b5eb900a237dc95b87dde63142c75575fa152ec35988f3846b791",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b60",
+        "condition": "oracle_tight",
+        "sha256": "d3059c28bd190eccf7f06833e8c297f1082e61db71712480ab784b2eccd35a24",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b60",
+        "condition": "oracle_slack",
+        "sha256": "ff3f853b1e4593474a37331d5b9c333b83817b960ba4ebab73311b5c3c96578d",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b61",
+        "condition": "slack",
+        "sha256": "3a8410eb2423990db18ecd0d602c51f1b6c0d52ab8368c49d5c8da4194bd7f12",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b61",
+        "condition": "oracle_tight",
+        "sha256": "2e728fc318c94abbd5328c460f6924c53494859a394119fe0c4ef12e6dd175f6",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b61",
+        "condition": "oracle_slack",
+        "sha256": "deabdd594cfbcf4b5e3942f1baec66c6eccc6f6d9676ab58f23b34a616852070",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b61",
+        "condition": "tight",
+        "sha256": "b2c522c78077733f6ffd96c29d097ccad2682bdd3e2275e774462417049d2118",
+        "geometry": "south",
+        "condition_only": "east"
+      },
+      {
+        "id": "b62",
+        "condition": "oracle_tight",
+        "sha256": "c15c800b7e8e4d350e4dd8e8e47ae8723b31beecdfe17972db56e71a2617e911",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b62",
+        "condition": "oracle_slack",
+        "sha256": "03ccaba2ee807c91b0c7f43e15acb85262b001aec17174995bad957f64edbd23",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b62",
+        "condition": "tight",
+        "sha256": "8412f6e7c0465b5eece0f1a052f5d3d7b2d8ce6e58ef5355eb4b134fcf54d73a",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b62",
+        "condition": "slack",
+        "sha256": "97231bcdd23e91cc9b7905ebfc383dab773aa82aecb1d31c45b726619df01eb1",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b63",
+        "condition": "oracle_slack",
+        "sha256": "c2a07b11f052a61f57708a3210be42056ed2c6181361187cbd616ad7c26e1c88",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b63",
+        "condition": "tight",
+        "sha256": "b083963318340c3dd9d87feffa3022dcace6a0215413291e38ee2c7239b48014",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b63",
+        "condition": "slack",
+        "sha256": "3356de62baa037ddb59f0a55ae7b4708f0813768021bb0f95c9b6cc8a7683a85",
+        "geometry": "east",
+        "condition_only": "east"
+      },
+      {
+        "id": "b63",
+        "condition": "oracle_tight",
+        "sha256": "cb50a0a8082e97a814b6cc5d34e613cd64a421896bfb202404a22a9aee175c45",
+        "geometry": "west",
+        "condition_only": "east"
+      }
+    ]
+  }
+}

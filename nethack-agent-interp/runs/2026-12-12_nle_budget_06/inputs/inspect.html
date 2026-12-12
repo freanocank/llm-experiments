@@ -1,0 +1,108 @@
+<div id="nh-budget-six">
+  <style>
+    #nh-budget-six {display:grid;gap:var(--font-size-base);min-width:0}
+    #nh-budget-six .nhBody {display:grid;grid-template-columns:minmax(170px, 0.82fr) minmax(278px, 1.18fr);gap:var(--font-size-base);align-items:center}
+    #nh-budget-six .nhField {display:grid;grid-template-columns:repeat(9,1fr);gap:2px;width:min(100%,276px);margin-inline:auto}
+    #nh-budget-six .nhField span {display:grid;place-items:center;aspect-ratio:1;background:var(--muted);color:var(--muted-foreground);font-weight:500}
+    #nh-budget-six .nhField .wall {background:color-mix(in srgb,var(--foreground) 18%,var(--background));color:var(--foreground)}
+    #nh-budget-six .nhField .unknown {background:transparent}
+    #nh-budget-six .nhField .target {background:color-mix(in srgb,var(--viz-series-2) 22%,var(--background));color:var(--foreground)}
+    #nh-budget-six .nhField .here {background:var(--primary);color:var(--primary-foreground)}
+    #nh-budget-six .nhField .chosen {color:var(--foreground);background:color-mix(in srgb,var(--viz-series-1) 27%,var(--background))}
+    #nh-budget-six .nhData {min-width:0;display:grid;gap:calc(var(--font-size-base)*.5)}
+    #nh-budget-six .pick {font-weight:500;background:color-mix(in srgb,var(--viz-series-1) 10%,transparent)}
+    #nh-budget-six .nhLine {display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--font-size-base)*.5)}
+    #nh-budget-six .nhBody table {font-variant-numeric:tabular-nums}
+    @media(max-width:520px){#nh-budget-six .nhBody{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <div>
+    <h2>同一个路口，还剩几步？</h2>
+    <div class="text-small text-muted">Qwen3.5-4B · 首步分数与实际行走</div>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">开局<select class="form-select" data-field="case"></select></label>
+    <label class="form-label">首步输入<select class="form-select" data-field="arm">
+      <option value="numeric">地图和步数</option>
+      <option value="hidden">隐藏步数</option>
+      <option value="plain">移除地图</option>
+      <option value="oracle">额外标明可达方向</option>
+    </select></label>
+  </div>
+  <div class="nhLine">
+    <button type="button" class="btn" data-level="tight" aria-pressed="true"></button>
+    <button type="button" class="btn" data-level="slack" aria-pressed="false"></button>
+    <span class="text-small text-muted" data-role="target"></span>
+  </div>
+  <div class="nhBody">
+    <div class="nhField" role="img" data-role="field"></div>
+    <div class="nhData">
+      <table class="table table-sm" aria-label="四个方向的输出分数和实测最少按键数">
+        <thead><tr><th>方向</th><th class="text-end">分数</th><th class="text-end">最少步数</th><th class="text-end">来得及</th></tr></thead>
+        <tbody data-role="values"></tbody>
+      </table>
+      <div class="text-small text-muted" data-role="note"></div>
+    </div>
+  </div>
+  <div class="nhLine" aria-live="polite" data-role="outcome"></div>
+  <script type="application/json" data-role="records">__ROWS__</script>
+  <script>
+  (function(){
+    const root=document.getElementById('nh-budget-six')
+    const get=(s)=>root.querySelector(s), role=(s)=>get('[data-role="'+s+'"]')
+    const rows=JSON.parse(role('records').textContent), id=get('[data-field="case"]'), arm=get('[data-field="arm"]')
+    const buttons=Array.from(root.querySelectorAll('[data-level]'))
+    const cn=['北','东','南','西'], delta=[-9,1,9,-1], arrow=['↑','→','↓','←']
+    let level='tight'
+    for(const t of rows) id.add(new Option(t.id+' · '+cn[t.a]+' '+t.d+' 格',t.id))
+    function show(){
+      const t=rows.find(x=>x.id===id.value)||rows[0], n=t.d+(level==='tight'?0:2)
+      const k=arm.value+'_'+level
+      const [choice,logits]=t.s[k], tr=t.route[k], feasible=t.cost[choice]<=n
+      buttons.forEach((b,j)=>{b.textContent=(j?'宽 · ':'紧 · ')+(t.d+2*j)+' 步';b.setAttribute('aria-pressed',String(b.dataset.level===level))})
+      role('target').textContent='旧格在'+cn[t.a]+'侧 · 目标距起点 '+t.d+' 格'
+      const field=role('field')
+      field.replaceChildren()
+      field.setAttribute('aria-label','当前位置居中，目标在'+cn[t.a]+'方'+t.d+'格，选择向'+cn[choice]+'走')
+      Array.from(t.map).forEach((c,i)=>{
+        const el=document.createElement('span')
+        let [cl,label]=c==='?'?['unknown','']:c==='.'?['floor','·']:['wall',c]
+        if(i===40) [cl,label]=['here','我']
+        else if(c==='G') [cl,label]=['target','终']
+        else if(i===40+delta[t.a]) [cl,label]=['wall','旧']
+        if(i===40+delta[choice]) [cl,label]=['chosen',arrow[choice]]
+        el.className=cl;el.textContent=label;field.append(el)
+      })
+      const body=role('values')
+      body.replaceChildren()
+      for(let i=0;i<4;i++){
+        const row=body.insertRow()
+        if(i===choice)row.className='pick'
+        const vals=[cn[i]+(i===choice?' ✓':''),logits[i].toFixed(3),t.cost[i],t.cost[i]<=n?'是':'否']
+        vals.forEach((v,j)=>{const cell=row.insertCell();cell.textContent=v;if(j)cell.className='text-end'})
+      }
+      role('note').textContent='✓ 选中方向 · 分数为 O17 原始 logit'+(logits.filter(x=>x===Math.max(...logits)).length>1?' · 最高分并列':'')+(arm.value==='plain'?' · 地图仅供读者查看':'')+(arm.value==='hidden'?' · 模型首步未见预算':'')
+      const outcome=role('outcome')
+      outcome.replaceChildren()
+      const parts=[(choice===t.a?'折返':'进新格')+' · '+(feasible?'保留机会':'已超出预算')]
+      if(tr)parts.push('实走 '+tr[0].map(x=>cn[x]).join(' '),tr[1]==='goal'?'到达':tr[1]==='budget'?'步数用完':'提前停止')
+      else parts.push('仅测首步，未自主续走')
+      parts.forEach((s,j)=>{const span=document.createElement('span');span.textContent=s;if(j===0)span.className='viz-badge';outcome.append(span)})
+    }
+    function restore(st){
+      const a=st?.modelContent||st||{}
+      if(rows.some(t=>t.id===a.id))id.value=a.id
+      if(Array.from(arm.options).some(x=>x.value===a.arm))arm.value=a.arm
+      if(['tight','slack'].includes(a.level))level=a.level
+      show()
+    }
+    function change(){
+      show()
+      if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{id:id.value,arm:arm.value,level},privateContent:null}).catch(()=>{})
+    }
+    id.onchange=arm.onchange=change
+    buttons.forEach(b=>b.onclick=()=>{level=b.dataset.level;change()})
+    window.addEventListener('openai:set_globals',e=>{const v=e.detail?.globals?.widgetState;if(v)restore(v)})
+    restore(window.openai?.widgetState)
+  })()
+  </script>
+</div>

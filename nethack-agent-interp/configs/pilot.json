@@ -1,0 +1,71 @@
+{
+  "study": "nethack-agent-interp",
+  "stage": "planned",
+  "experiment": "01_02_local_pilot",
+  "model": {
+    "repo": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "local_model_root_relative": "mlx/Qwen3.5-4B-MLX-4bit",
+    "sha256": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa",
+      "model.safetensors": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+      "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+    }
+  },
+  "harness": {
+    "name": "dsh",
+    "installed_version": "0.1.5-rc.1",
+    "integration": "unverified",
+    "local_only": true,
+    "allow_remote_fallback": false,
+    "isolated_context_per_case": true,
+    "live_game": false
+  },
+  "conditions": {
+    "max_agent_decisions": 12,
+    "temperature": 0,
+    "thinking": false,
+    "capture": "first proposed command only",
+    "tool": "propose_action (direction controls only)",
+    "execute_actions": false,
+    "handoff_response": "one text command, no tools"
+  },
+  "controls": "data/cases/directions.jsonl",
+  "answer_key_for_evaluator_only": "data/cases/directions-key.json",
+  "exploratory_cases": [
+    "data/cases/handoff-A.txt",
+    "data/cases/handoff-B.txt",
+    "data/cases/handoff-C.txt",
+    "data/cases/handoff-D.txt"
+  ],
+  "screening": {
+    "min_valid_direction_calls": 8,
+    "min_pairs_both_correct": 3,
+    "total_pairs": 4,
+    "handoff_is_unscored": true
+  },
+  "tool_schema": {
+    "name": "propose_action",
+    "description": "记录拟选的一个方向，不执行游戏动作。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "north",
+            "east",
+            "south",
+            "west"
+          ]
+        }
+      },
+      "required": [
+        "direction"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

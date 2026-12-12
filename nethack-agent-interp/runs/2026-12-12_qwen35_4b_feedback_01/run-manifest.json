@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "experiment_id": "nethack-agent-interp",
+  "run_id": "2026-12-12_qwen35_4b_feedback_01",
+  "created_utc": "2026-12-12T10:59:50.577861+00:00",
+  "status": "complete",
+  "validation_status": "passed",
+  "question": "首个方向会撞墙时，工具只告知受阻并允许原会话再选一次，比只拦截和中性复查多走对几格？",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": "c556117f1fa35940754e0b08bee558435c9193e8",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "node": "v26.8.2",
+    "dsh": "0.1.5-rc.1",
+    "packages": {
+      "mlx": "0.32.2",
+      "mlx-vlm": "0.7.1",
+      "transformers": "5.17.0",
+      "tokenizers": "0.23.2",
+      "jinja2": "3.1.6"
+    }
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "MLX affine 4-bit, group size 64",
+    "device": "Metal GPU"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": 128,
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "other_stop_rules": "Conclude after valid first step or one retry. Invalid call stops.",
+    "postprocessing": "One full-match XML direction call per response. A valid first call into a wall triggers two separate feedback conditions.",
+    "enable_thinking": false,
+    "direction_token_ids": {
+      "north": 59810,
+      "east": 58463,
+      "south": 64240,
+      "west": 10717
+    }
+  },
+  "command": "~/venvs/mlx-vlm/bin/python -B nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/inputs/run.py",
+  "inputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/inputs/agent.mjs",
+      "bytes": 3447,
+      "sha256": "ceea6a7ffe2bd5e53d5ab39f453d8e4bf31c4444b7ed651202aefe7727711778"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/inputs/cases.jsonl",
+      "bytes": 3936,
+      "sha256": "20ae6020577a3a4b7b93c4f84bef8803da99e7176a890a6bab98e9006aeb9520"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/inputs/maps.py",
+      "bytes": 1507,
+      "sha256": "12301bb411b0811c75f7bdd59668723a58e12fb497ed34988166b109e4a03625"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/inputs/pilot.json",
+      "bytes": 1554,
+      "sha256": "c2c4373f81b79175aedfeb1b03953a1509f0165aa8a5fffc70548809a306b37d"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/inputs/plan.md",
+      "bytes": 1818,
+      "sha256": "e0605ba7315531125996bfa21ddeb775c1eddf51435b19348968742841a4e1f4"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/inputs/run.py",
+      "bytes": 11060,
+      "sha256": "be0ebef602bbf6c1a3bdc70f9532e415bad2e446f94023551e53a538d8eaa799"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/inputs/verify.py",
+      "bytes": 5994,
+      "sha256": "ad3c5ccc64e2353314fbdd167bead7dc3efd3a83cf244cd732b1a94ef6ef06ef"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/outputs/decisions.jsonl",
+      "bytes": 161794,
+      "sha256": "1e763106ae2ebdde42a48966600b6c78e6b8a07b6d4d417c09f3b74a403a9425"
+    }
+  ],
+  "notes": [
+    "Within-run baseline uses first proposals. Exact code captured via input hashes.",
+    "Fresh dsh session per case. An incorrect valid call triggers one retry on the same agent. A separate process replays the first call to test neutral review.",
+    "No shared prompt cache, no stochastic sampling, seed or repetition penalty. No live movements."
+  ],
+  "started_utc": "2026-12-12T11:01:29.957595+00:00",
+  "ended_utc": "2026-12-12T11:01:47.780826+00:00",
+  "validation": {
+    "scope": "Input/output hashes, all 16 grids, all 28 generations, first response replay, paired prompts, dsh actions and local tokenizer roundtrip. No rerun or claim about game outcomes.",
+    "command": "HF_HUB_OFFLINE=1 ~/venvs/mlx-vlm/bin/python -B inputs/verify.py --tokenizer",
+    "analysis_note": "rescore.py was written after inspecting responses and does not alter the strict endpoint.",
+    "files": [
+      {
+        "path": "rescore.py",
+        "bytes": 1637,
+        "sha256": "7782486b02a085cf4457fda5463461a8b85a22b3cbdd967a888cb332abf23c04"
+      },
+      {
+        "path": "logs/console.txt",
+        "bytes": 520,
+        "sha256": "dba2069c725947fb9e695c52895a2186d5a2a0281b541bce3eff64a2c9671b47"
+      },
+      {
+        "path": "logs/rescore.json",
+        "bytes": 486,
+        "sha256": "e929f6742f0a09710f7f4707f8414c4d52761c4ebad64ca88caf0584df7f1064"
+      },
+      {
+        "path": "logs/verification.json",
+        "bytes": 1290,
+        "sha256": "018bfa141596d19fef4c3ca74574e5c282d15ed44cc997d834adec677bffc83c"
+      }
+    ]
+  }
+}

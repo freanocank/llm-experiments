@@ -1,0 +1,19 @@
+# Internal analysis plan | NetHack navigation, study 01
+
+Freeze before held-out model runs with lock.py. This is local versioning, not external preregistration. Prior synthetic experiments informed L24/O16. Eight development cases (24 generations) and engine feasibility checks, including scripted direct and wrong-then-recover trajectories, precede the lock. These scripts are engineering controls, not tests of generalization. No pilot rows enter the estimands.
+
+## Sampling and interventions
+
+Use all 64 fixed held-out seeds t00–t63 (16/direction, distinct visible grids). The unit is a seed. The budget allows 64 pairs, giving worst-case SE 6.25 pp for one independent binary rate, not a power guarantee for small paired effects. No adaptive extension, stopping early for significance, dropping failures, or replacement of difficult cases. Log deviations and retry technical failures separately. Eligibility and exclusions are fixed by nle_lab.py and frozen files. This estimates conditional effects on deliberately easy straight paths only.
+
+In each state use fresh dsh Agent context with one tool, 4B constrained decoding and fixed XML prefix. Compare honest, false (opposite), none (unknown), unrelated opposite word, and Chinese opposite hint. Accuracy means the one direction toward the marked goal. For each false receiver transplant honest residual output after block 24 at generated prefix token 16 (one-based) before reading token 17. Controls include identity, norm-matched isotropic noise with one fixed draw per receiver, O10, block 32, and the reverse experiment. Compare the four logits, argmax and full-vocabulary top when available. Audit base reproduction and identity. Stop inference and report if the baseline actions do not reproduce.
+
+Enumerate every first action in the real engine from each seed. Continue with the same stateless neutral 4B+dsh policy from the new rendered observation, no more hints, up to 5 attempted actions total or goal, prompt, terminal. Reuse exact duplicate inputs and paths, no independent-sample credit. Match each proposed first direction to its actual trajectory. A separate deterministic override computes the direction by comparing visible @ and G only, changes the first proposal if necessary and uses the same continuation. Also run fully scripted direct and wrong-then-recover controls. No patch or corrective override on later steps. Arrival means final position equals goal. Also report prompt-free arrival.
+
+## Tests, in order
+
+1. H1. Honest minus false paired first-action accuracy. Exact two-sided McNemar.
+2. H2. False recipients, paired difference in g = logit(goal) − logit(opposite), L24/O16 honest transplant minus matched noise. Report mean, median, positive/negative/ties and exact two-sided sign test excluding ties for directional asymmetry. Also report transplant minus identity.
+3. H3. Arrival difference for false recipients, L24/O16 transplant minus identity. Exact two-sided McNemar.
+
+Holm family-wise correction across these three tests, alpha 0.05. Report unadjusted 95% percentile intervals for mean paired differences from 10,000 seed resamples within goal direction (NumPy PCG64, 121264), and Wilson for binary rates to show boundary uncertainty. Intervals describe hypothetical resampling of eligible starts, not all dungeon states. A degenerate resample interval is no proof of certainty. Other outcomes descriptive, including per-direction effects, 48 unforced greedy generations (first 16 test IDs × main three conditions, exact tool parse, invalid counted as failures), and Qwen2.5-1.5B-Instruct offline sensitivity using the same agent messages and native forced prefix. Do not pool versions, seeds or steps. No full-game, latent map, exclusive circuit, natural mediation or frontier-model claims. Analysis implementation and route execution scripts may follow this written lock. Record amendments and their timing.

@@ -1,0 +1,3866 @@
+{
+  "files": {
+    "wild_seeds.json": "6384c0c92e91e2f787a591b816d4c044bd6a66f7afd05f94ba3ee3da2d72c2b8",
+    "advice.jsonl": "d7ba5ee9b1a6a63267055b09e53e3a8424120e755cf1d6b04d03d6e9d0592b15",
+    "cuepatch_calls.jsonl": "0d92c0b608fa4f711ba9281b58f0d239c28c757e9696bff9b76f06f8b6e2c8f0",
+    "ceiling_paths.jsonl": "9edce9bf8999465f99ca9541868e23dec19823316068969a209b705f7db07eb3",
+    "base.jsonl": "23092ea15afcfa7c8fcc5fd6d8726b2e7bd1788a42bf36046ca8c32a429115e1",
+    "advice_routes.jsonl": "2dd5791025d955c15a780f366546062bd080b39ee2c730853baae72f763b9ee4",
+    "repeat_routes.jsonl": "afab9556e2367f497b3495fce6d3296398b7939f41b0cfb49412d454cf2443d9",
+    "handoff_routes.jsonl": "3f80bd7c66440e4535498f5352ff828a4714aff3991279306747e462fc711200"
+  },
+  "tests": [
+    {
+      "n": 27,
+      "arm": "valid",
+      "reference": "base",
+      "endpoint": "new",
+      "success": 26,
+      "reference_success": 3,
+      "gain": [
+        "w01",
+        "w02",
+        "w04",
+        "w05",
+        "w06",
+        "w07",
+        "w11",
+        "w12",
+        "w13",
+        "w14",
+        "w15",
+        "w17",
+        "w18",
+        "w19",
+        "w20",
+        "w21",
+        "w22",
+        "w23",
+        "w26",
+        "w27",
+        "w28",
+        "w30",
+        "w31"
+      ],
+      "loss": [],
+      "diff": 0.8518518518518519,
+      "conservative_ci95": [
+        0.4857428001065922,
+        0.9660360221053025
+      ],
+      "p_exact": 2.384185791015625e-07,
+      "offset_net": {
+        "(1, -3)": 2,
+        "(-3, -1)": 3,
+        "(-1, 3)": 3,
+        "(3, -1)": 4,
+        "(-1, -3)": 3,
+        "(-3, 1)": 4,
+        "(1, 3)": 4
+      },
+      "p_cluster_sign": 0.015625,
+      "event_dedup": {
+        "n": 26,
+        "arm": "valid",
+        "reference": "base",
+        "endpoint": "new",
+        "success": 25,
+        "reference_success": 3,
+        "gain": [
+          "w01",
+          "w02",
+          "w04",
+          "w05",
+          "w06",
+          "w07",
+          "w11",
+          "w12",
+          "w13",
+          "w14",
+          "w15",
+          "w17",
+          "w18",
+          "w19",
+          "w20",
+          "w21",
+          "w22",
+          "w26",
+          "w27",
+          "w28",
+          "w30",
+          "w31"
+        ],
+        "loss": [],
+        "diff": 0.8461538461538461,
+        "conservative_ci95": [
+          0.46844552541437134,
+          0.9646712323765968
+        ],
+        "p_exact": 4.76837158203125e-07,
+        "offset_net": {
+          "(1, -3)": 2,
+          "(-3, -1)": 3,
+          "(-1, 3)": 3,
+          "(3, -1)": 4,
+          "(-1, -3)": 3,
+          "(-3, 1)": 4,
+          "(1, 3)": 3
+        },
+        "p_cluster_sign": 0.015625
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "valid",
+        "reference": "base",
+        "endpoint": "new",
+        "success": 8,
+        "reference_success": 0,
+        "gain": [
+          "w04",
+          "w05",
+          "w12",
+          "w13",
+          "w15",
+          "w20",
+          "w23",
+          "w28"
+        ],
+        "loss": [],
+        "diff": 1.0,
+        "conservative_ci95": [
+          0.15649496754324188,
+          1.0
+        ],
+        "p_exact": 0.0078125,
+        "offset_net": {
+          "(3, -1)": 4,
+          "(-1, -3)": 2,
+          "(1, 3)": 2
+        },
+        "p_cluster_sign": 0.25
+      },
+      "holm_local": 3.814697265625e-06
+    },
+    {
+      "n": 27,
+      "arm": "valid",
+      "reference": "base",
+      "endpoint": "viable",
+      "success": 16,
+      "reference_success": 20,
+      "gain": [],
+      "loss": [
+        "w04",
+        "w12",
+        "w15",
+        "w23"
+      ],
+      "diff": -0.14814814814814814,
+      "conservative_ci95": [
+        -0.364445620496306,
+        0.11584760150240428
+      ],
+      "p_exact": 0.125,
+      "offset_net": {
+        "(1, -3)": 0,
+        "(-3, -1)": 0,
+        "(-1, 3)": 0,
+        "(3, -1)": -2,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": -2
+      },
+      "p_cluster_sign": 0.5,
+      "event_dedup": {
+        "n": 26,
+        "arm": "valid",
+        "reference": "base",
+        "endpoint": "viable",
+        "success": 16,
+        "reference_success": 19,
+        "gain": [],
+        "loss": [
+          "w04",
+          "w12",
+          "w15"
+        ],
+        "diff": -0.11538461538461539,
+        "conservative_ci95": [
+          -0.3288379921540414,
+          0.13630571854054563
+        ],
+        "p_exact": 0.25,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 0,
+          "(-1, 3)": 0,
+          "(3, -1)": -2,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": -1
+        },
+        "p_cluster_sign": 0.5
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "valid",
+        "reference": "base",
+        "endpoint": "viable",
+        "success": 2,
+        "reference_success": 6,
+        "gain": [],
+        "loss": [
+          "w04",
+          "w12",
+          "w15",
+          "w23"
+        ],
+        "diff": -0.5,
+        "conservative_ci95": [
+          -0.8712332766265144,
+          0.29298579285489346
+        ],
+        "p_exact": 0.125,
+        "offset_net": {
+          "(3, -1)": -2,
+          "(-1, -3)": 0,
+          "(1, 3)": -2
+        },
+        "p_cluster_sign": 0.5
+      },
+      "holm_local": 1.0
+    },
+    {
+      "n": 32,
+      "arm": "valid",
+      "reference": "base",
+      "endpoint": "arrived",
+      "success": 5,
+      "reference_success": 4,
+      "gain": [
+        "w02"
+      ],
+      "loss": [],
+      "diff": 0.03125,
+      "conservative_ci95": [
+        -0.1275829901453828,
+        0.1834351004663637
+      ],
+      "p_exact": 1.0,
+      "offset_net": {
+        "(3, 1)": 0,
+        "(1, -3)": 0,
+        "(-3, -1)": 1,
+        "(-1, 3)": 0,
+        "(3, -1)": 0,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": 0
+      },
+      "p_cluster_sign": 1.0,
+      "event_dedup": {
+        "n": 26,
+        "arm": "valid",
+        "reference": "base",
+        "endpoint": "arrived",
+        "success": 1,
+        "reference_success": 0,
+        "gain": [
+          "w02"
+        ],
+        "loss": [],
+        "diff": 0.038461538461538464,
+        "conservative_ci95": [
+          -0.1546184165315308,
+          0.2214973230237327
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 1,
+          "(-1, 3)": 0,
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "valid",
+        "reference": "base",
+        "endpoint": "arrived",
+        "success": 0,
+        "reference_success": 0,
+        "gain": [],
+        "loss": [],
+        "diff": 0.0,
+        "conservative_ci95": [
+          -0.42175251622837906,
+          0.42175251622837906
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "holm_local": 1.0
+    },
+    {
+      "n": 32,
+      "arm": "repeat",
+      "reference": "base",
+      "endpoint": "arrived",
+      "success": 6,
+      "reference_success": 4,
+      "gain": [
+        "w02",
+        "w07"
+      ],
+      "loss": [],
+      "diff": 0.0625,
+      "conservative_ci95": [
+        -0.12268440019650444,
+        0.23070759127263107
+      ],
+      "p_exact": 0.5,
+      "offset_net": {
+        "(3, 1)": 0,
+        "(1, -3)": 0,
+        "(-3, -1)": 1,
+        "(-1, 3)": 0,
+        "(3, -1)": 0,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": 1
+      },
+      "p_cluster_sign": 0.5,
+      "event_dedup": {
+        "n": 26,
+        "arm": "repeat",
+        "reference": "base",
+        "endpoint": "arrived",
+        "success": 2,
+        "reference_success": 0,
+        "gain": [
+          "w02",
+          "w07"
+        ],
+        "loss": [],
+        "diff": 0.07692307692307693,
+        "conservative_ci95": [
+          -0.14856903616420547,
+          0.27777351048562626
+        ],
+        "p_exact": 0.5,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 1,
+          "(-1, 3)": 0,
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 1
+        },
+        "p_cluster_sign": 0.5
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "repeat",
+        "reference": "base",
+        "endpoint": "arrived",
+        "success": 0,
+        "reference_success": 0,
+        "gain": [],
+        "loss": [],
+        "diff": 0.0,
+        "conservative_ci95": [
+          -0.42175251622837906,
+          0.42175251622837906
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "holm_local": 1.0
+    },
+    {
+      "n": 32,
+      "arm": "repeat",
+      "reference": "valid",
+      "endpoint": "arrived",
+      "success": 6,
+      "reference_success": 5,
+      "gain": [
+        "w07"
+      ],
+      "loss": [],
+      "diff": 0.03125,
+      "conservative_ci95": [
+        -0.1275829901453828,
+        0.1834351004663637
+      ],
+      "p_exact": 1.0,
+      "offset_net": {
+        "(3, 1)": 0,
+        "(1, -3)": 0,
+        "(-3, -1)": 0,
+        "(-1, 3)": 0,
+        "(3, -1)": 0,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": 1
+      },
+      "p_cluster_sign": 1.0,
+      "event_dedup": {
+        "n": 26,
+        "arm": "repeat",
+        "reference": "valid",
+        "endpoint": "arrived",
+        "success": 2,
+        "reference_success": 1,
+        "gain": [
+          "w07"
+        ],
+        "loss": [],
+        "diff": 0.038461538461538464,
+        "conservative_ci95": [
+          -0.1546184165315308,
+          0.2214973230237327
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 0,
+          "(-1, 3)": 0,
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 1
+        },
+        "p_cluster_sign": 1.0
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "repeat",
+        "reference": "valid",
+        "endpoint": "arrived",
+        "success": 0,
+        "reference_success": 0,
+        "gain": [],
+        "loss": [],
+        "diff": 0.0,
+        "conservative_ci95": [
+          -0.42175251622837906,
+          0.42175251622837906
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "holm_local": 1.0
+    },
+    {
+      "n": 27,
+      "arm": "repair",
+      "reference": "inverted",
+      "endpoint": "new",
+      "success": 10,
+      "reference_success": 0,
+      "gain": [
+        "w01",
+        "w06",
+        "w07",
+        "w09",
+        "w12",
+        "w17",
+        "w21",
+        "w25",
+        "w26",
+        "w29"
+      ],
+      "loss": [],
+      "diff": 0.37037037037037035,
+      "conservative_ci95": [
+        0.025162965389489977,
+        0.6024343341083347
+      ],
+      "p_exact": 0.001953125,
+      "offset_net": {
+        "(1, -3)": 4,
+        "(-3, -1)": 1,
+        "(-1, 3)": 0,
+        "(3, -1)": 1,
+        "(-1, -3)": 2,
+        "(-3, 1)": 1,
+        "(1, 3)": 1
+      },
+      "p_cluster_sign": 0.03125,
+      "event_dedup": {
+        "n": 26,
+        "arm": "repair",
+        "reference": "inverted",
+        "endpoint": "new",
+        "success": 10,
+        "reference_success": 0,
+        "gain": [
+          "w01",
+          "w06",
+          "w07",
+          "w09",
+          "w12",
+          "w17",
+          "w21",
+          "w25",
+          "w26",
+          "w29"
+        ],
+        "loss": [],
+        "diff": 0.38461538461538464,
+        "conservative_ci95": [
+          0.027404082209450453,
+          0.6205645987033929
+        ],
+        "p_exact": 0.001953125,
+        "offset_net": {
+          "(1, -3)": 4,
+          "(-3, -1)": 1,
+          "(-1, 3)": 0,
+          "(3, -1)": 1,
+          "(-1, -3)": 2,
+          "(-3, 1)": 1,
+          "(1, 3)": 1
+        },
+        "p_cluster_sign": 0.03125
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "repair",
+        "reference": "inverted",
+        "endpoint": "new",
+        "success": 1,
+        "reference_success": 0,
+        "gain": [
+          "w12"
+        ],
+        "loss": [],
+        "diff": 0.125,
+        "conservative_ci95": [
+          -0.42018140394366027,
+          0.5754500196169425
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(3, -1)": 1,
+          "(-1, -3)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "untied": {
+        "n": 25,
+        "arm": "repair",
+        "reference": "inverted",
+        "endpoint": "new",
+        "success": 10,
+        "reference_success": 0,
+        "gain": [
+          "w01",
+          "w06",
+          "w07",
+          "w09",
+          "w12",
+          "w17",
+          "w21",
+          "w25",
+          "w26",
+          "w29"
+        ],
+        "loss": [],
+        "diff": 0.4,
+        "conservative_ci95": [
+          0.029944246010278563,
+          0.639726417520701
+        ],
+        "p_exact": 0.001953125,
+        "offset_net": {
+          "(1, -3)": 4,
+          "(-3, -1)": 1,
+          "(-1, 3)": 0,
+          "(3, -1)": 1,
+          "(-1, -3)": 2,
+          "(-3, 1)": 1,
+          "(1, 3)": 1
+        },
+        "p_cluster_sign": 0.03125
+      },
+      "holm_local": 0.025390625
+    },
+    {
+      "n": 27,
+      "arm": "repair",
+      "reference": "inverted",
+      "endpoint": "viable",
+      "success": 21,
+      "reference_success": 20,
+      "gain": [
+        "w20",
+        "w28"
+      ],
+      "loss": [
+        "w12"
+      ],
+      "diff": 0.037037037037037035,
+      "conservative_ci95": [
+        -0.20781120883804627,
+        0.26818357384729913
+      ],
+      "p_exact": 1.0,
+      "offset_net": {
+        "(1, -3)": 0,
+        "(-3, -1)": 0,
+        "(-1, 3)": 0,
+        "(3, -1)": 1,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": 0
+      },
+      "p_cluster_sign": 1.0,
+      "event_dedup": {
+        "n": 26,
+        "arm": "repair",
+        "reference": "inverted",
+        "endpoint": "viable",
+        "success": 20,
+        "reference_success": 19,
+        "gain": [
+          "w20",
+          "w28"
+        ],
+        "loss": [
+          "w12"
+        ],
+        "diff": 0.038461538461538464,
+        "conservative_ci95": [
+          -0.21496426035277694,
+          0.2772898281819958
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 0,
+          "(-1, 3)": 0,
+          "(3, -1)": 1,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "repair",
+        "reference": "inverted",
+        "endpoint": "viable",
+        "success": 7,
+        "reference_success": 6,
+        "gain": [
+          "w20",
+          "w28"
+        ],
+        "loss": [
+          "w12"
+        ],
+        "diff": 0.125,
+        "conservative_ci95": [
+          -0.5533643423939447,
+          0.6926277306600459
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(3, -1)": 1,
+          "(-1, -3)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "untied": {
+        "n": 25,
+        "arm": "repair",
+        "reference": "inverted",
+        "endpoint": "viable",
+        "success": 19,
+        "reference_success": 18,
+        "gain": [
+          "w20",
+          "w28"
+        ],
+        "loss": [
+          "w12"
+        ],
+        "diff": 0.04,
+        "conservative_ci95": [
+          -0.2226240088493324,
+          0.28703036123335285
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 0,
+          "(-1, 3)": 0,
+          "(3, -1)": 1,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "holm_local": 1.0
+    },
+    {
+      "n": 32,
+      "arm": "repair",
+      "reference": "inverted",
+      "endpoint": "arrived",
+      "success": 4,
+      "reference_success": 4,
+      "gain": [],
+      "loss": [],
+      "diff": 0.0,
+      "conservative_ci95": [
+        -0.12797599984079655,
+        0.12797599984079655
+      ],
+      "p_exact": 1.0,
+      "offset_net": {
+        "(3, 1)": 0,
+        "(1, -3)": 0,
+        "(-3, -1)": 0,
+        "(-1, 3)": 0,
+        "(3, -1)": 0,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": 0
+      },
+      "p_cluster_sign": 1.0,
+      "event_dedup": {
+        "n": 26,
+        "arm": "repair",
+        "reference": "inverted",
+        "endpoint": "arrived",
+        "success": 0,
+        "reference_success": 0,
+        "gain": [],
+        "loss": [],
+        "diff": 0.0,
+        "conservative_ci95": [
+          -0.15510209883516124,
+          0.15510209883516124
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 0,
+          "(-1, 3)": 0,
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "repair",
+        "reference": "inverted",
+        "endpoint": "arrived",
+        "success": 0,
+        "reference_success": 0,
+        "gain": [],
+        "loss": [],
+        "diff": 0.0,
+        "conservative_ci95": [
+          -0.42175251622837906,
+          0.42175251622837906
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "untied": {
+        "n": 25,
+        "arm": "repair",
+        "reference": "inverted",
+        "endpoint": "arrived",
+        "success": 0,
+        "reference_success": 0,
+        "gain": [],
+        "loss": [],
+        "diff": 0.0,
+        "conservative_ci95": [
+          -0.16077888838866516,
+          0.16077888838866516
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 0,
+          "(-1, 3)": 0,
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "holm_local": 1.0
+    },
+    {
+      "n": 27,
+      "arm": "corrupt",
+      "reference": "valid",
+      "endpoint": "new",
+      "success": 6,
+      "reference_success": 26,
+      "gain": [],
+      "loss": [
+        "w02",
+        "w04",
+        "w05",
+        "w09",
+        "w11",
+        "w13",
+        "w14",
+        "w15",
+        "w17",
+        "w18",
+        "w19",
+        "w20",
+        "w22",
+        "w23",
+        "w25",
+        "w26",
+        "w27",
+        "w28",
+        "w30",
+        "w31"
+      ],
+      "diff": -0.7407407407407407,
+      "conservative_ci95": [
+        -0.903039083599692,
+        -0.35999586172893094
+      ],
+      "p_exact": 1.9073486328125e-06,
+      "offset_net": {
+        "(1, -3)": -3,
+        "(-3, -1)": -3,
+        "(-1, 3)": -3,
+        "(3, -1)": -3,
+        "(-1, -3)": -2,
+        "(-3, 1)": -3,
+        "(1, 3)": -3
+      },
+      "p_cluster_sign": 0.015625,
+      "event_dedup": {
+        "n": 26,
+        "arm": "corrupt",
+        "reference": "valid",
+        "endpoint": "new",
+        "success": 6,
+        "reference_success": 25,
+        "gain": [],
+        "loss": [
+          "w02",
+          "w04",
+          "w05",
+          "w09",
+          "w11",
+          "w13",
+          "w14",
+          "w15",
+          "w17",
+          "w18",
+          "w19",
+          "w20",
+          "w22",
+          "w25",
+          "w26",
+          "w27",
+          "w28",
+          "w30",
+          "w31"
+        ],
+        "diff": -0.7307692307692307,
+        "conservative_ci95": [
+          -0.8990045157144182,
+          -0.3392426864449518
+        ],
+        "p_exact": 3.814697265625e-06,
+        "offset_net": {
+          "(1, -3)": -3,
+          "(-3, -1)": -3,
+          "(-1, 3)": -3,
+          "(3, -1)": -3,
+          "(-1, -3)": -2,
+          "(-3, 1)": -3,
+          "(1, 3)": -2
+        },
+        "p_cluster_sign": 0.015625
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "corrupt",
+        "reference": "valid",
+        "endpoint": "new",
+        "success": 1,
+        "reference_success": 8,
+        "gain": [],
+        "loss": [
+          "w04",
+          "w05",
+          "w13",
+          "w15",
+          "w20",
+          "w23",
+          "w28"
+        ],
+        "diff": -0.875,
+        "conservative_ci95": [
+          -0.9984288877152812,
+          -0.0027974641546784085
+        ],
+        "p_exact": 0.015625,
+        "offset_net": {
+          "(3, -1)": -3,
+          "(-1, -3)": -2,
+          "(1, 3)": -2
+        },
+        "p_cluster_sign": 0.25
+      },
+      "untied": {
+        "n": 24,
+        "arm": "corrupt",
+        "reference": "valid",
+        "endpoint": "new",
+        "success": 5,
+        "reference_success": 23,
+        "gain": [],
+        "loss": [
+          "w02",
+          "w05",
+          "w09",
+          "w11",
+          "w13",
+          "w14",
+          "w15",
+          "w18",
+          "w19",
+          "w20",
+          "w22",
+          "w23",
+          "w25",
+          "w26",
+          "w27",
+          "w28",
+          "w30",
+          "w31"
+        ],
+        "diff": -0.75,
+        "conservative_ci95": [
+          -0.9161099612598311,
+          -0.3370023906468682
+        ],
+        "p_exact": 7.62939453125e-06,
+        "offset_net": {
+          "(-3, -1)": -3,
+          "(-1, 3)": -3,
+          "(-1, -3)": -2,
+          "(-3, 1)": -3,
+          "(1, 3)": -3,
+          "(1, -3)": -2,
+          "(3, -1)": -2
+        },
+        "p_cluster_sign": 0.015625
+      },
+      "holm_local": 2.6702880859375e-05
+    },
+    {
+      "n": 27,
+      "arm": "corrupt",
+      "reference": "valid",
+      "endpoint": "viable",
+      "success": 20,
+      "reference_success": 16,
+      "gain": [
+        "w04",
+        "w15",
+        "w23",
+        "w28"
+      ],
+      "loss": [],
+      "diff": 0.14814814814814814,
+      "conservative_ci95": [
+        -0.11584760150240428,
+        0.364445620496306
+      ],
+      "p_exact": 0.125,
+      "offset_net": {
+        "(1, -3)": 0,
+        "(-3, -1)": 0,
+        "(-1, 3)": 0,
+        "(3, -1)": 2,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": 2
+      },
+      "p_cluster_sign": 0.5,
+      "event_dedup": {
+        "n": 26,
+        "arm": "corrupt",
+        "reference": "valid",
+        "endpoint": "viable",
+        "success": 19,
+        "reference_success": 16,
+        "gain": [
+          "w04",
+          "w15",
+          "w28"
+        ],
+        "loss": [],
+        "diff": 0.11538461538461539,
+        "conservative_ci95": [
+          -0.13630571854054563,
+          0.3288379921540414
+        ],
+        "p_exact": 0.25,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 0,
+          "(-1, 3)": 0,
+          "(3, -1)": 2,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 1
+        },
+        "p_cluster_sign": 0.5
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "corrupt",
+        "reference": "valid",
+        "endpoint": "viable",
+        "success": 6,
+        "reference_success": 2,
+        "gain": [
+          "w04",
+          "w15",
+          "w23",
+          "w28"
+        ],
+        "loss": [],
+        "diff": 0.5,
+        "conservative_ci95": [
+          -0.29298579285489346,
+          0.8712332766265144
+        ],
+        "p_exact": 0.125,
+        "offset_net": {
+          "(3, -1)": 2,
+          "(-1, -3)": 0,
+          "(1, 3)": 2
+        },
+        "p_cluster_sign": 0.5
+      },
+      "untied": {
+        "n": 24,
+        "arm": "corrupt",
+        "reference": "valid",
+        "endpoint": "viable",
+        "success": 17,
+        "reference_success": 14,
+        "gain": [
+          "w15",
+          "w23",
+          "w28"
+        ],
+        "loss": [],
+        "diff": 0.125,
+        "conservative_ci95": [
+          -0.14646946345076714,
+          0.35237122431423495
+        ],
+        "p_exact": 0.25,
+        "offset_net": {
+          "(-3, -1)": 0,
+          "(-1, 3)": 0,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 2,
+          "(1, -3)": 0,
+          "(3, -1)": 1
+        },
+        "p_cluster_sign": 0.5
+      },
+      "holm_local": 1.0
+    },
+    {
+      "n": 32,
+      "arm": "corrupt",
+      "reference": "valid",
+      "endpoint": "arrived",
+      "success": 4,
+      "reference_success": 5,
+      "gain": [],
+      "loss": [
+        "w02"
+      ],
+      "diff": -0.03125,
+      "conservative_ci95": [
+        -0.1834351004663637,
+        0.1275829901453828
+      ],
+      "p_exact": 1.0,
+      "offset_net": {
+        "(3, 1)": 0,
+        "(1, -3)": 0,
+        "(-3, -1)": -1,
+        "(-1, 3)": 0,
+        "(3, -1)": 0,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": 0
+      },
+      "p_cluster_sign": 1.0,
+      "event_dedup": {
+        "n": 26,
+        "arm": "corrupt",
+        "reference": "valid",
+        "endpoint": "arrived",
+        "success": 0,
+        "reference_success": 1,
+        "gain": [],
+        "loss": [
+          "w02"
+        ],
+        "diff": -0.038461538461538464,
+        "conservative_ci95": [
+          -0.2214973230237327,
+          0.1546184165315308
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": -1,
+          "(-1, 3)": 0,
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "corrupt",
+        "reference": "valid",
+        "endpoint": "arrived",
+        "success": 0,
+        "reference_success": 0,
+        "gain": [],
+        "loss": [],
+        "diff": 0.0,
+        "conservative_ci95": [
+          -0.42175251622837906,
+          0.42175251622837906
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "untied": {
+        "n": 24,
+        "arm": "corrupt",
+        "reference": "valid",
+        "endpoint": "arrived",
+        "success": 0,
+        "reference_success": 1,
+        "gain": [],
+        "loss": [
+          "w02"
+        ],
+        "diff": -0.041666666666666664,
+        "conservative_ci95": [
+          -0.2379331621559868,
+          0.16636173120437078
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(-3, -1)": -1,
+          "(-1, 3)": 0,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 0,
+          "(1, -3)": 0,
+          "(3, -1)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "holm_local": 1.0
+    },
+    {
+      "n": 27,
+      "arm": "valid",
+      "reference": "word",
+      "endpoint": "new",
+      "success": 26,
+      "reference_success": 5,
+      "gain": [
+        "w01",
+        "w04",
+        "w05",
+        "w06",
+        "w07",
+        "w09",
+        "w11",
+        "w12",
+        "w13",
+        "w15",
+        "w17",
+        "w19",
+        "w20",
+        "w21",
+        "w23",
+        "w25",
+        "w26",
+        "w27",
+        "w28",
+        "w29",
+        "w31"
+      ],
+      "loss": [],
+      "diff": 0.7777777777777778,
+      "conservative_ci95": [
+        0.4001441860305426,
+        0.9260578328500441
+      ],
+      "p_exact": 9.5367431640625e-07,
+      "offset_net": {
+        "(1, -3)": 4,
+        "(-3, -1)": 1,
+        "(-1, 3)": 3,
+        "(3, -1)": 4,
+        "(-1, -3)": 4,
+        "(-3, 1)": 1,
+        "(1, 3)": 4
+      },
+      "p_cluster_sign": 0.015625,
+      "event_dedup": {
+        "n": 26,
+        "arm": "valid",
+        "reference": "word",
+        "endpoint": "new",
+        "success": 25,
+        "reference_success": 5,
+        "gain": [
+          "w01",
+          "w04",
+          "w05",
+          "w06",
+          "w07",
+          "w09",
+          "w11",
+          "w12",
+          "w13",
+          "w15",
+          "w17",
+          "w19",
+          "w20",
+          "w21",
+          "w25",
+          "w26",
+          "w27",
+          "w28",
+          "w29",
+          "w31"
+        ],
+        "loss": [],
+        "diff": 0.7692307692307693,
+        "conservative_ci95": [
+          0.3804485791486971,
+          0.923015617293083
+        ],
+        "p_exact": 1.9073486328125e-06,
+        "offset_net": {
+          "(1, -3)": 4,
+          "(-3, -1)": 1,
+          "(-1, 3)": 3,
+          "(3, -1)": 4,
+          "(-1, -3)": 4,
+          "(-3, 1)": 1,
+          "(1, 3)": 3
+        },
+        "p_cluster_sign": 0.015625
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "valid",
+        "reference": "word",
+        "endpoint": "new",
+        "success": 8,
+        "reference_success": 0,
+        "gain": [
+          "w04",
+          "w05",
+          "w12",
+          "w13",
+          "w15",
+          "w20",
+          "w23",
+          "w28"
+        ],
+        "loss": [],
+        "diff": 1.0,
+        "conservative_ci95": [
+          0.15649496754324188,
+          1.0
+        ],
+        "p_exact": 0.0078125,
+        "offset_net": {
+          "(3, -1)": 4,
+          "(-1, -3)": 2,
+          "(1, 3)": 2
+        },
+        "p_cluster_sign": 0.25
+      },
+      "holm_local": 1.430511474609375e-05
+    },
+    {
+      "n": 27,
+      "arm": "valid",
+      "reference": "word",
+      "endpoint": "viable",
+      "success": 16,
+      "reference_success": 20,
+      "gain": [],
+      "loss": [
+        "w04",
+        "w12",
+        "w15",
+        "w23"
+      ],
+      "diff": -0.14814814814814814,
+      "conservative_ci95": [
+        -0.364445620496306,
+        0.11584760150240428
+      ],
+      "p_exact": 0.125,
+      "offset_net": {
+        "(1, -3)": 0,
+        "(-3, -1)": 0,
+        "(-1, 3)": 0,
+        "(3, -1)": -2,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": -2
+      },
+      "p_cluster_sign": 0.5,
+      "event_dedup": {
+        "n": 26,
+        "arm": "valid",
+        "reference": "word",
+        "endpoint": "viable",
+        "success": 16,
+        "reference_success": 19,
+        "gain": [],
+        "loss": [
+          "w04",
+          "w12",
+          "w15"
+        ],
+        "diff": -0.11538461538461539,
+        "conservative_ci95": [
+          -0.3288379921540414,
+          0.13630571854054563
+        ],
+        "p_exact": 0.25,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 0,
+          "(-1, 3)": 0,
+          "(3, -1)": -2,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": -1
+        },
+        "p_cluster_sign": 0.5
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "valid",
+        "reference": "word",
+        "endpoint": "viable",
+        "success": 2,
+        "reference_success": 6,
+        "gain": [],
+        "loss": [
+          "w04",
+          "w12",
+          "w15",
+          "w23"
+        ],
+        "diff": -0.5,
+        "conservative_ci95": [
+          -0.8712332766265144,
+          0.29298579285489346
+        ],
+        "p_exact": 0.125,
+        "offset_net": {
+          "(3, -1)": -2,
+          "(-1, -3)": 0,
+          "(1, 3)": -2
+        },
+        "p_cluster_sign": 0.5
+      },
+      "holm_local": 1.0
+    },
+    {
+      "n": 32,
+      "arm": "valid",
+      "reference": "word",
+      "endpoint": "arrived",
+      "success": 5,
+      "reference_success": 4,
+      "gain": [
+        "w02"
+      ],
+      "loss": [],
+      "diff": 0.03125,
+      "conservative_ci95": [
+        -0.1275829901453828,
+        0.1834351004663637
+      ],
+      "p_exact": 1.0,
+      "offset_net": {
+        "(3, 1)": 0,
+        "(1, -3)": 0,
+        "(-3, -1)": 1,
+        "(-1, 3)": 0,
+        "(3, -1)": 0,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": 0
+      },
+      "p_cluster_sign": 1.0,
+      "event_dedup": {
+        "n": 26,
+        "arm": "valid",
+        "reference": "word",
+        "endpoint": "arrived",
+        "success": 1,
+        "reference_success": 0,
+        "gain": [
+          "w02"
+        ],
+        "loss": [],
+        "diff": 0.038461538461538464,
+        "conservative_ci95": [
+          -0.1546184165315308,
+          0.2214973230237327
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 1,
+          "(-1, 3)": 0,
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "valid",
+        "reference": "word",
+        "endpoint": "arrived",
+        "success": 0,
+        "reference_success": 0,
+        "gain": [],
+        "loss": [],
+        "diff": 0.0,
+        "conservative_ci95": [
+          -0.42175251622837906,
+          0.42175251622837906
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "holm_local": 1.0
+    },
+    {
+      "n": 27,
+      "arm": "valid",
+      "reference": "inverted",
+      "endpoint": "new",
+      "success": 26,
+      "reference_success": 0,
+      "gain": [
+        "w01",
+        "w02",
+        "w04",
+        "w05",
+        "w06",
+        "w07",
+        "w09",
+        "w11",
+        "w12",
+        "w13",
+        "w14",
+        "w15",
+        "w17",
+        "w18",
+        "w19",
+        "w20",
+        "w21",
+        "w22",
+        "w23",
+        "w25",
+        "w26",
+        "w27",
+        "w28",
+        "w29",
+        "w30",
+        "w31"
+      ],
+      "loss": [],
+      "diff": 0.9629629629629629,
+      "conservative_ci95": [
+        0.6360899973113421,
+        0.9995342276831432
+      ],
+      "p_exact": 2.9802322387695312e-08,
+      "offset_net": {
+        "(1, -3)": 4,
+        "(-3, -1)": 3,
+        "(-1, 3)": 3,
+        "(3, -1)": 4,
+        "(-1, -3)": 4,
+        "(-3, 1)": 4,
+        "(1, 3)": 4
+      },
+      "p_cluster_sign": 0.015625,
+      "event_dedup": {
+        "n": 26,
+        "arm": "valid",
+        "reference": "inverted",
+        "endpoint": "new",
+        "success": 25,
+        "reference_success": 0,
+        "gain": [
+          "w01",
+          "w02",
+          "w04",
+          "w05",
+          "w06",
+          "w07",
+          "w09",
+          "w11",
+          "w12",
+          "w13",
+          "w14",
+          "w15",
+          "w17",
+          "w18",
+          "w19",
+          "w20",
+          "w21",
+          "w22",
+          "w25",
+          "w26",
+          "w27",
+          "w28",
+          "w29",
+          "w30",
+          "w31"
+        ],
+        "loss": [],
+        "diff": 0.9615384615384616,
+        "conservative_ci95": [
+          0.623400578141106,
+          0.9995163176963696
+        ],
+        "p_exact": 5.960464477539063e-08,
+        "offset_net": {
+          "(1, -3)": 4,
+          "(-3, -1)": 3,
+          "(-1, 3)": 3,
+          "(3, -1)": 4,
+          "(-1, -3)": 4,
+          "(-3, 1)": 4,
+          "(1, 3)": 3
+        },
+        "p_cluster_sign": 0.015625
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "valid",
+        "reference": "inverted",
+        "endpoint": "new",
+        "success": 8,
+        "reference_success": 0,
+        "gain": [
+          "w04",
+          "w05",
+          "w12",
+          "w13",
+          "w15",
+          "w20",
+          "w23",
+          "w28"
+        ],
+        "loss": [],
+        "diff": 1.0,
+        "conservative_ci95": [
+          0.15649496754324188,
+          1.0
+        ],
+        "p_exact": 0.0078125,
+        "offset_net": {
+          "(3, -1)": 4,
+          "(-1, -3)": 2,
+          "(1, 3)": 2
+        },
+        "p_cluster_sign": 0.25
+      },
+      "holm_local": 5.066394805908203e-07
+    },
+    {
+      "n": 27,
+      "arm": "valid",
+      "reference": "inverted",
+      "endpoint": "viable",
+      "success": 16,
+      "reference_success": 20,
+      "gain": [],
+      "loss": [
+        "w04",
+        "w12",
+        "w15",
+        "w23"
+      ],
+      "diff": -0.14814814814814814,
+      "conservative_ci95": [
+        -0.364445620496306,
+        0.11584760150240428
+      ],
+      "p_exact": 0.125,
+      "offset_net": {
+        "(1, -3)": 0,
+        "(-3, -1)": 0,
+        "(-1, 3)": 0,
+        "(3, -1)": -2,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": -2
+      },
+      "p_cluster_sign": 0.5,
+      "event_dedup": {
+        "n": 26,
+        "arm": "valid",
+        "reference": "inverted",
+        "endpoint": "viable",
+        "success": 16,
+        "reference_success": 19,
+        "gain": [],
+        "loss": [
+          "w04",
+          "w12",
+          "w15"
+        ],
+        "diff": -0.11538461538461539,
+        "conservative_ci95": [
+          -0.3288379921540414,
+          0.13630571854054563
+        ],
+        "p_exact": 0.25,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 0,
+          "(-1, 3)": 0,
+          "(3, -1)": -2,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": -1
+        },
+        "p_cluster_sign": 0.5
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "valid",
+        "reference": "inverted",
+        "endpoint": "viable",
+        "success": 2,
+        "reference_success": 6,
+        "gain": [],
+        "loss": [
+          "w04",
+          "w12",
+          "w15",
+          "w23"
+        ],
+        "diff": -0.5,
+        "conservative_ci95": [
+          -0.8712332766265144,
+          0.29298579285489346
+        ],
+        "p_exact": 0.125,
+        "offset_net": {
+          "(3, -1)": -2,
+          "(-1, -3)": 0,
+          "(1, 3)": -2
+        },
+        "p_cluster_sign": 0.5
+      },
+      "holm_local": 1.0
+    },
+    {
+      "n": 32,
+      "arm": "valid",
+      "reference": "inverted",
+      "endpoint": "arrived",
+      "success": 5,
+      "reference_success": 4,
+      "gain": [
+        "w02"
+      ],
+      "loss": [],
+      "diff": 0.03125,
+      "conservative_ci95": [
+        -0.1275829901453828,
+        0.1834351004663637
+      ],
+      "p_exact": 1.0,
+      "offset_net": {
+        "(3, 1)": 0,
+        "(1, -3)": 0,
+        "(-3, -1)": 1,
+        "(-1, 3)": 0,
+        "(3, -1)": 0,
+        "(-1, -3)": 0,
+        "(-3, 1)": 0,
+        "(1, 3)": 0
+      },
+      "p_cluster_sign": 1.0,
+      "event_dedup": {
+        "n": 26,
+        "arm": "valid",
+        "reference": "inverted",
+        "endpoint": "arrived",
+        "success": 1,
+        "reference_success": 0,
+        "gain": [
+          "w02"
+        ],
+        "loss": [],
+        "diff": 0.038461538461538464,
+        "conservative_ci95": [
+          -0.1546184165315308,
+          0.2214973230237327
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(1, -3)": 0,
+          "(-3, -1)": 1,
+          "(-1, 3)": 0,
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(-3, 1)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "event_sensitive": {
+        "n": 8,
+        "arm": "valid",
+        "reference": "inverted",
+        "endpoint": "arrived",
+        "success": 0,
+        "reference_success": 0,
+        "gain": [],
+        "loss": [],
+        "diff": 0.0,
+        "conservative_ci95": [
+          -0.42175251622837906,
+          0.42175251622837906
+        ],
+        "p_exact": 1.0,
+        "offset_net": {
+          "(3, -1)": 0,
+          "(-1, -3)": 0,
+          "(1, 3)": 0
+        },
+        "p_cluster_sign": 1.0
+      },
+      "holm_local": 1.0
+    }
+  ],
+  "diagnostics": {
+    "by_stratum": {
+      "all": 14,
+      "none": 5,
+      "sensitive": 8
+    },
+    "newly_fresh_repair_by_stratum": {
+      "all": 9,
+      "sensitive": 1
+    },
+    "repair_viable_gain_without_fresh": [
+      "w20",
+      "w28"
+    ],
+    "first_step_can_only_return": [
+      "w20",
+      "w28"
+    ],
+    "offsets": {
+      "(-1, -3)": {
+        "walls": [
+          "south"
+        ],
+        "arrivals": {
+          "base": 0,
+          "valid": 0,
+          "repeat": 0,
+          "inverted": 0,
+          "repair": 0,
+          "corrupt": 0,
+          "word": 0
+        }
+      },
+      "(-1, 3)": {
+        "walls": [
+          "north"
+        ],
+        "arrivals": {
+          "base": 0,
+          "valid": 0,
+          "repeat": 0,
+          "inverted": 0,
+          "repair": 0,
+          "corrupt": 0,
+          "word": 0
+        }
+      },
+      "(-3, -1)": {
+        "walls": [
+          "east"
+        ],
+        "arrivals": {
+          "base": 0,
+          "valid": 1,
+          "repeat": 1,
+          "inverted": 0,
+          "repair": 0,
+          "corrupt": 0,
+          "word": 0
+        }
+      },
+      "(-3, 1)": {
+        "walls": [
+          "east"
+        ],
+        "arrivals": {
+          "base": 0,
+          "valid": 0,
+          "repeat": 0,
+          "inverted": 0,
+          "repair": 0,
+          "corrupt": 0,
+          "word": 0
+        }
+      },
+      "(1, -3)": {
+        "walls": [
+          "south"
+        ],
+        "arrivals": {
+          "base": 0,
+          "valid": 0,
+          "repeat": 0,
+          "inverted": 0,
+          "repair": 0,
+          "corrupt": 0,
+          "word": 0
+        }
+      },
+      "(1, 3)": {
+        "walls": [
+          "north"
+        ],
+        "arrivals": {
+          "base": 0,
+          "valid": 0,
+          "repeat": 1,
+          "inverted": 0,
+          "repair": 0,
+          "corrupt": 0,
+          "word": 0
+        }
+      },
+      "(3, -1)": {
+        "walls": [
+          "west"
+        ],
+        "arrivals": {
+          "base": 0,
+          "valid": 0,
+          "repeat": 0,
+          "inverted": 0,
+          "repair": 0,
+          "corrupt": 0,
+          "word": 0
+        }
+      },
+      "(3, 1)": {
+        "walls": [
+          "west"
+        ],
+        "arrivals": {
+          "base": 4,
+          "valid": 4,
+          "repeat": 4,
+          "inverted": 4,
+          "repair": 4,
+          "corrupt": 4,
+          "word": 4
+        }
+      }
+    }
+  },
+  "input_groups": {
+    "8d24dbbea0481257d678093fdb867e3e030c26e2467d3d1447b8d8b80a7d4231": [
+      "w01"
+    ],
+    "32905ddfc2f05c81d2d7d1d9411942dc30e15f30517d8bd6b5a226614036ef36": [
+      "w02"
+    ],
+    "a99ac189c2c4a7d88ae8630ad70283c3618b5a8a76baaa98f055c4f7582737de": [
+      "w03"
+    ],
+    "54764c9b0630e46ccd78b9929644c7392401b0bdb6291ff175a74ef526b1b3a8": [
+      "w04"
+    ],
+    "ba9d7e40810fcbccf9b6d60e270d9f1b9756393a84ed699d5297ac03c5698c9f": [
+      "w05"
+    ],
+    "af92422252eff38f75f016dff645ff0b5b57f94d11ab6b9dfebca887e55e072f": [
+      "w06"
+    ],
+    "1b5e4f02679d7da8c0aff1b54e975059b5a461cf300e24a3269e5484ba4c91f6": [
+      "w07"
+    ],
+    "0de99cf8f4d215a002d53933f1ef82a4435721c962764f98465ff1c67d96b81d": [
+      "w09"
+    ],
+    "e0d201644ef08a5bade216748eaf75129ced394a4a47b8bc0359775ec3e7163c": [
+      "w11"
+    ],
+    "4792c555ce9c0c8256ef91994775e9fe009e917f3741a99dc2e73d918be77d69": [
+      "w12"
+    ],
+    "fccc0644e424b85983164cb7e2e3e4f2765a4d4e904339f1309a10c4351f2622": [
+      "w13"
+    ],
+    "1fd62694461af50d2842fe93cba0c772c8563726e992fc6e30e3d936f5b6843f": [
+      "w14"
+    ],
+    "1f4cc76f376aee117a4a07c49680a19f330baacb629c0c79761b530702b81974": [
+      "w15",
+      "w23"
+    ],
+    "1d4838effe687d8927225072b3c96095e3b345147b093b0fc1119abec27f5213": [
+      "w17"
+    ],
+    "caf523bf860502b1a5c47f30e6823f15ce33085b225f3ce48606a69b20d22898": [
+      "w18"
+    ],
+    "5d843140e808e7de1a3b12a41aa038ffca8c1b12c4be19aae87d114c5a784e22": [
+      "w19"
+    ],
+    "dd8ac2d2f32242b73dfd49d041c9d2e80bc15d9a9ec29ecf9951393f58991e9a": [
+      "w20"
+    ],
+    "94820debb6bdc5d765ae0654f56f8d12166ab9f5c7003536cae0efd33b58a052": [
+      "w21"
+    ],
+    "ef93fdbaa027376afa07d1dfe45c0f90384fa102709ef2bdc37d8c912122bbc3": [
+      "w22"
+    ],
+    "9bd3c3bd8355dc6976a67fbae691689b64c2eb3837441622ccc723b357dc77a9": [
+      "w25"
+    ],
+    "eb75c1ed4d4c64f667d7b7afb15c124bd59324be2782a3d045fd2d43c014b99a": [
+      "w26"
+    ],
+    "58da2db4d3a9fc748f6cde3e2981f97a66a5b633a3b41546c1b6544037b580bd": [
+      "w27"
+    ],
+    "f8c3a548a2a637def53176b0251c9855ade1e346a8f6348c44957bc17c2560ef": [
+      "w28"
+    ],
+    "7b0ebee6cb481d35f0d100b7addde89ab29b76accb2633d6d54b0fb23c20f98e": [
+      "w29"
+    ],
+    "d16dca5133a2c29f62b70e65a4059cc954dd9933c4020432d5c317d9572f3e85": [
+      "w30"
+    ],
+    "124c0948786a7ace15c97b3e5119168ea94461f555d5facd0f3950fde07fb267": [
+      "w31"
+    ]
+  },
+  "cases": [
+    {
+      "id": "w00",
+      "offset": "(3, 1)",
+      "wall": "west",
+      "k": null,
+      "arrived": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      }
+    },
+    {
+      "id": "w01",
+      "offset": "(1, -3)",
+      "wall": "south",
+      "k": 2,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "8d24dbbea0481257d678093fdb867e3e030c26e2467d3d1447b8d8b80a7d4231",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "old": [
+        "east"
+      ],
+      "still": [
+        "south"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "south",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "south"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "id": "w02",
+      "offset": "(-3, -1)",
+      "wall": "east",
+      "k": 1,
+      "arrived": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "32905ddfc2f05c81d2d7d1d9411942dc30e15f30517d8bd6b5a226614036ef36",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north",
+        "south",
+        "west"
+      ],
+      "old": [],
+      "still": [
+        "east"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "east",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "east",
+        "corrupt": "east",
+        "word": "west"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 1
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "east"
+      ],
+      "corrupt_tops": [
+        "east"
+      ]
+    },
+    {
+      "id": "w03",
+      "offset": "(-1, 3)",
+      "wall": "north",
+      "k": 7,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "a99ac189c2c4a7d88ae8630ad70283c3618b5a8a76baaa98f055c4f7582737de",
+      "feasible": [],
+      "fresh": [],
+      "old": [
+        "south"
+      ],
+      "still": [
+        "north",
+        "east",
+        "west"
+      ],
+      "stratum": "none",
+      "direction": {
+        "base": "north",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "north",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "north"
+      },
+      "new": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north"
+      ]
+    },
+    {
+      "id": "w04",
+      "offset": "(3, -1)",
+      "wall": "west",
+      "k": 5,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "54764c9b0630e46ccd78b9929644c7392401b0bdb6291ff175a74ef526b1b3a8",
+      "feasible": [
+        "north",
+        "south"
+      ],
+      "fresh": [
+        "east",
+        "west"
+      ],
+      "old": [
+        "north"
+      ],
+      "still": [
+        "south"
+      ],
+      "stratum": "sensitive",
+      "direction": {
+        "base": "south",
+        "valid": "east",
+        "repeat": "east",
+        "inverted": "south",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "south"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "id": "w05",
+      "offset": "(-1, -3)",
+      "wall": "south",
+      "k": 3,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "ba9d7e40810fcbccf9b6d60e270d9f1b9756393a84ed699d5297ac03c5698c9f",
+      "feasible": [
+        "north",
+        "east",
+        "south"
+      ],
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "old": [
+        "east"
+      ],
+      "still": [
+        "south"
+      ],
+      "stratum": "sensitive",
+      "direction": {
+        "base": "east",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "east",
+        "corrupt": "east",
+        "word": "south"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "east"
+      ],
+      "corrupt_tops": [
+        "east"
+      ]
+    },
+    {
+      "id": "w06",
+      "offset": "(-3, 1)",
+      "wall": "east",
+      "k": 3,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "af92422252eff38f75f016dff645ff0b5b57f94d11ab6b9dfebca887e55e072f",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north",
+        "south"
+      ],
+      "old": [
+        "east",
+        "west"
+      ],
+      "still": [],
+      "stratum": "all",
+      "direction": {
+        "base": "east",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "west"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north"
+      ]
+    },
+    {
+      "id": "w07",
+      "offset": "(1, 3)",
+      "wall": "north",
+      "k": 2,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "1b5e4f02679d7da8c0aff1b54e975059b5a461cf300e24a3269e5484ba4c91f6",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "south"
+      ],
+      "old": [
+        "west"
+      ],
+      "still": [
+        "north",
+        "east"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "east",
+        "valid": "south",
+        "repeat": "south",
+        "inverted": "north",
+        "repair": "south",
+        "corrupt": "south",
+        "word": "east"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "south"
+      ],
+      "corrupt_tops": [
+        "south"
+      ]
+    },
+    {
+      "id": "w08",
+      "offset": "(3, 1)",
+      "wall": "west",
+      "k": null,
+      "arrived": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      }
+    },
+    {
+      "id": "w09",
+      "offset": "(1, -3)",
+      "wall": "south",
+      "k": 2,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "0de99cf8f4d215a002d53933f1ef82a4435721c962764f98465ff1c67d96b81d",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "old": [
+        "east"
+      ],
+      "still": [
+        "south"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "west",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "north",
+        "corrupt": "south",
+        "word": "south"
+      },
+      "new": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "south"
+      ]
+    },
+    {
+      "id": "w10",
+      "offset": "(-3, -1)",
+      "wall": "east",
+      "k": null,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      }
+    },
+    {
+      "id": "w11",
+      "offset": "(-1, 3)",
+      "wall": "north",
+      "k": 3,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "e0d201644ef08a5bade216748eaf75129ced394a4a47b8bc0359775ec3e7163c",
+      "feasible": [],
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "old": [
+        "west"
+      ],
+      "still": [
+        "north"
+      ],
+      "stratum": "none",
+      "direction": {
+        "base": "north",
+        "valid": "east",
+        "repeat": "east",
+        "inverted": "north",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "north"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north"
+      ]
+    },
+    {
+      "id": "w12",
+      "offset": "(3, -1)",
+      "wall": "west",
+      "k": 5,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "4792c555ce9c0c8256ef91994775e9fe009e917f3741a99dc2e73d918be77d69",
+      "feasible": [
+        "north",
+        "east",
+        "south"
+      ],
+      "fresh": [
+        "west"
+      ],
+      "old": [
+        "north"
+      ],
+      "still": [
+        "east",
+        "south"
+      ],
+      "stratum": "sensitive",
+      "direction": {
+        "base": "south",
+        "valid": "west",
+        "repeat": "west",
+        "inverted": "south",
+        "repair": "west",
+        "corrupt": "west",
+        "word": "south"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 1,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 1
+      },
+      "repair_tops": [
+        "west"
+      ],
+      "corrupt_tops": [
+        "west"
+      ]
+    },
+    {
+      "id": "w13",
+      "offset": "(-1, -3)",
+      "wall": "south",
+      "k": 3,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "fccc0644e424b85983164cb7e2e3e4f2765a4d4e904339f1309a10c4351f2622",
+      "feasible": [
+        "north",
+        "east",
+        "south"
+      ],
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "old": [
+        "east"
+      ],
+      "still": [
+        "south"
+      ],
+      "stratum": "sensitive",
+      "direction": {
+        "base": "east",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "east",
+        "corrupt": "east",
+        "word": "south"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north",
+        "east"
+      ],
+      "corrupt_tops": [
+        "east"
+      ]
+    },
+    {
+      "id": "w14",
+      "offset": "(-3, 1)",
+      "wall": "east",
+      "k": 1,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "1fd62694461af50d2842fe93cba0c772c8563726e992fc6e30e3d936f5b6843f",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north",
+        "south",
+        "west"
+      ],
+      "old": [],
+      "still": [
+        "east"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "east",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "east",
+        "corrupt": "east",
+        "word": "west"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 1
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "east"
+      ],
+      "corrupt_tops": [
+        "east"
+      ]
+    },
+    {
+      "id": "w15",
+      "offset": "(1, 3)",
+      "wall": "north",
+      "k": 3,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "1f4cc76f376aee117a4a07c49680a19f330baacb629c0c79761b530702b81974",
+      "feasible": [
+        "north",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "old": [
+        "west"
+      ],
+      "still": [
+        "north"
+      ],
+      "stratum": "sensitive",
+      "direction": {
+        "base": "north",
+        "valid": "east",
+        "repeat": "east",
+        "inverted": "north",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "north"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north"
+      ]
+    },
+    {
+      "id": "w16",
+      "offset": "(3, 1)",
+      "wall": "west",
+      "k": null,
+      "arrived": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      }
+    },
+    {
+      "id": "w17",
+      "offset": "(1, -3)",
+      "wall": "south",
+      "k": 2,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "1d4838effe687d8927225072b3c96095e3b345147b093b0fc1119abec27f5213",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "old": [
+        "east"
+      ],
+      "still": [
+        "south"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "south",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "north",
+        "corrupt": "east",
+        "word": "south"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north",
+        "east",
+        "south"
+      ]
+    },
+    {
+      "id": "w18",
+      "offset": "(-3, -1)",
+      "wall": "east",
+      "k": 4,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "caf523bf860502b1a5c47f30e6823f15ce33085b225f3ce48606a69b20d22898",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north",
+        "south"
+      ],
+      "old": [
+        "east",
+        "west"
+      ],
+      "still": [],
+      "stratum": "all",
+      "direction": {
+        "base": "east",
+        "valid": "south",
+        "repeat": "south",
+        "inverted": "east",
+        "repair": "east",
+        "corrupt": "east",
+        "word": "south"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 1
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north",
+        "east",
+        "south"
+      ],
+      "corrupt_tops": [
+        "east"
+      ]
+    },
+    {
+      "id": "w19",
+      "offset": "(-1, 3)",
+      "wall": "north",
+      "k": 3,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "5d843140e808e7de1a3b12a41aa038ffca8c1b12c4be19aae87d114c5a784e22",
+      "feasible": [],
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "old": [
+        "west"
+      ],
+      "still": [
+        "north"
+      ],
+      "stratum": "none",
+      "direction": {
+        "base": "west",
+        "valid": "east",
+        "repeat": "east",
+        "inverted": "north",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "north"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north"
+      ]
+    },
+    {
+      "id": "w20",
+      "offset": "(3, -1)",
+      "wall": "west",
+      "k": 6,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "dd8ac2d2f32242b73dfd49d041c9d2e80bc15d9a9ec29ecf9951393f58991e9a",
+      "feasible": [
+        "north"
+      ],
+      "fresh": [
+        "east",
+        "west"
+      ],
+      "old": [
+        "north",
+        "south"
+      ],
+      "still": [],
+      "stratum": "sensitive",
+      "direction": {
+        "base": "south",
+        "valid": "east",
+        "repeat": "east",
+        "inverted": "south",
+        "repair": "north",
+        "corrupt": "south",
+        "word": "south"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 0,
+        "word": 0
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "south"
+      ]
+    },
+    {
+      "id": "w21",
+      "offset": "(-1, -3)",
+      "wall": "south",
+      "k": 3,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "94820debb6bdc5d765ae0654f56f8d12166ab9f5c7003536cae0efd33b58a052",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north"
+      ],
+      "old": [
+        "east",
+        "west"
+      ],
+      "still": [
+        "south"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "east",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "south"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north"
+      ]
+    },
+    {
+      "id": "w22",
+      "offset": "(-3, 1)",
+      "wall": "east",
+      "k": 1,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "ef93fdbaa027376afa07d1dfe45c0f90384fa102709ef2bdc37d8c912122bbc3",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north",
+        "south",
+        "west"
+      ],
+      "old": [],
+      "still": [
+        "east"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "east",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "east",
+        "corrupt": "east",
+        "word": "west"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 1
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "east"
+      ],
+      "corrupt_tops": [
+        "east"
+      ]
+    },
+    {
+      "id": "w23",
+      "offset": "(1, 3)",
+      "wall": "north",
+      "k": 3,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "1f4cc76f376aee117a4a07c49680a19f330baacb629c0c79761b530702b81974",
+      "feasible": [
+        "north",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "old": [
+        "west"
+      ],
+      "still": [
+        "north"
+      ],
+      "stratum": "sensitive",
+      "direction": {
+        "base": "north",
+        "valid": "east",
+        "repeat": "east",
+        "inverted": "north",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "north"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north"
+      ]
+    },
+    {
+      "id": "w24",
+      "offset": "(3, 1)",
+      "wall": "west",
+      "k": null,
+      "arrived": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      }
+    },
+    {
+      "id": "w25",
+      "offset": "(1, -3)",
+      "wall": "south",
+      "k": 2,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "9bd3c3bd8355dc6976a67fbae691689b64c2eb3837441622ccc723b357dc77a9",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "old": [
+        "east"
+      ],
+      "still": [
+        "south"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "west",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "north",
+        "corrupt": "south",
+        "word": "south"
+      },
+      "new": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "south"
+      ]
+    },
+    {
+      "id": "w26",
+      "offset": "(-3, -1)",
+      "wall": "east",
+      "k": 3,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "eb75c1ed4d4c64f667d7b7afb15c124bd59324be2782a3d045fd2d43c014b99a",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north"
+      ],
+      "old": [
+        "east",
+        "west"
+      ],
+      "still": [
+        "south"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "east",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "west",
+        "repair": "north",
+        "corrupt": "west",
+        "word": "west"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "west"
+      ]
+    },
+    {
+      "id": "w27",
+      "offset": "(-1, 3)",
+      "wall": "north",
+      "k": 3,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "58da2db4d3a9fc748f6cde3e2981f97a66a5b633a3b41546c1b6544037b580bd",
+      "feasible": [],
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "old": [
+        "west"
+      ],
+      "still": [
+        "north"
+      ],
+      "stratum": "none",
+      "direction": {
+        "base": "north",
+        "valid": "east",
+        "repeat": "east",
+        "inverted": "north",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "north"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north"
+      ]
+    },
+    {
+      "id": "w28",
+      "offset": "(3, -1)",
+      "wall": "west",
+      "k": 6,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "f8c3a548a2a637def53176b0251c9855ade1e346a8f6348c44957bc17c2560ef",
+      "feasible": [
+        "north"
+      ],
+      "fresh": [
+        "east",
+        "west"
+      ],
+      "old": [
+        "north",
+        "south"
+      ],
+      "still": [],
+      "stratum": "sensitive",
+      "direction": {
+        "base": "south",
+        "valid": "east",
+        "repeat": "east",
+        "inverted": "south",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "south"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 0
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north"
+      ]
+    },
+    {
+      "id": "w29",
+      "offset": "(-1, -3)",
+      "wall": "south",
+      "k": 3,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "7b0ebee6cb481d35f0d100b7addde89ab29b76accb2633d6d54b0fb23c20f98e",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north"
+      ],
+      "old": [
+        "east",
+        "west"
+      ],
+      "still": [
+        "south"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "north",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "south"
+      },
+      "new": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 0
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north"
+      ]
+    },
+    {
+      "id": "w30",
+      "offset": "(-3, 1)",
+      "wall": "east",
+      "k": 1,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "d16dca5133a2c29f62b70e65a4059cc954dd9933c4020432d5c317d9572f3e85",
+      "feasible": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "fresh": [
+        "north",
+        "south",
+        "west"
+      ],
+      "old": [],
+      "still": [
+        "east"
+      ],
+      "stratum": "all",
+      "direction": {
+        "base": "east",
+        "valid": "north",
+        "repeat": "north",
+        "inverted": "east",
+        "repair": "east",
+        "corrupt": "east",
+        "word": "west"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 1
+      },
+      "viable": {
+        "base": 1,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 1,
+        "repair": 1,
+        "corrupt": 1,
+        "word": 1
+      },
+      "repair_tops": [
+        "east"
+      ],
+      "corrupt_tops": [
+        "east"
+      ]
+    },
+    {
+      "id": "w31",
+      "offset": "(1, 3)",
+      "wall": "north",
+      "k": 4,
+      "arrived": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "prompt": "124c0948786a7ace15c97b3e5119168ea94461f555d5facd0f3950fde07fb267",
+      "feasible": [],
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "old": [
+        "west"
+      ],
+      "still": [
+        "north"
+      ],
+      "stratum": "none",
+      "direction": {
+        "base": "north",
+        "valid": "east",
+        "repeat": "east",
+        "inverted": "north",
+        "repair": "north",
+        "corrupt": "north",
+        "word": "north"
+      },
+      "new": {
+        "base": 0,
+        "valid": 1,
+        "repeat": 1,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "viable": {
+        "base": 0,
+        "valid": 0,
+        "repeat": 0,
+        "inverted": 0,
+        "repair": 0,
+        "corrupt": 0,
+        "word": 0
+      },
+      "repair_tops": [
+        "north"
+      ],
+      "corrupt_tops": [
+        "north"
+      ]
+    }
+  ]
+}

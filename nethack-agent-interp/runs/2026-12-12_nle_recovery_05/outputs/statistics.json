@@ -1,0 +1,5873 @@
+{
+  "meta": {
+    "unique_queries": 485,
+    "tokens_checked": 593,
+    "tensors": 324,
+    "patches": 216
+  },
+  "arms": {
+    "base": {
+      "success": 4,
+      "attempts": 240,
+      "bumps": 102,
+      "repeats": 151,
+      "overrides": 0,
+      "proposals": 240
+    },
+    "true": {
+      "success": 4,
+      "attempts": 240,
+      "bumps": 105,
+      "repeats": 151,
+      "overrides": 0,
+      "proposals": 240
+    },
+    "false": {
+      "success": 4,
+      "attempts": 240,
+      "bumps": 105,
+      "repeats": 151,
+      "overrides": 0,
+      "proposals": 240
+    },
+    "wall": {
+      "success": 4,
+      "attempts": 240,
+      "bumps": 0,
+      "repeats": 121,
+      "overrides": 62,
+      "proposals": 240
+    },
+    "fresh": {
+      "success": 10,
+      "attempts": 216,
+      "bumps": 0,
+      "repeats": 4,
+      "overrides": 110,
+      "proposals": 216
+    },
+    "fixed": {
+      "success": 9,
+      "attempts": 224,
+      "bumps": 0,
+      "repeats": 9,
+      "overrides": 0,
+      "proposals": 0
+    },
+    "bfs": {
+      "success": 32,
+      "attempts": 128,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    "greedy": {
+      "success": 32,
+      "attempts": 128,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    "patch": {
+      "success": 4,
+      "attempts": 240,
+      "bumps": 105,
+      "repeats": 151,
+      "overrides": 0,
+      "proposals": 240
+    }
+  },
+  "tests": {
+    "H1": {
+      "n": 27,
+      "gains": 0,
+      "losses": 0,
+      "unchanged": 27,
+      "mean": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "holm": 1.0
+    },
+    "H2": {
+      "n": 32,
+      "gains": 0,
+      "losses": 0,
+      "unchanged": 32,
+      "mean": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "holm": 1.0
+    },
+    "H3": {
+      "n": 32,
+      "gains": 0,
+      "losses": 0,
+      "unchanged": 32,
+      "mean": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0,
+      "holm": 1.0
+    },
+    "H4": {
+      "n": 32,
+      "gains": 6,
+      "losses": 0,
+      "unchanged": 26,
+      "mean": 0.1875,
+      "ci": [
+        0.0625,
+        0.34375
+      ],
+      "p": 0.03125,
+      "holm": 0.125
+    }
+  },
+  "at_trigger": {
+    "all": {
+      "true": {
+        "n": 27,
+        "ties": 0,
+        "new": 1,
+        "actual": 1,
+        "avg": -1.0961538461538463,
+        "eligible": 26
+      },
+      "false": {
+        "n": 27,
+        "ties": 1,
+        "new": 1,
+        "actual": 1,
+        "avg": -1.1730769230769231,
+        "eligible": 26
+      },
+      "rev_true": {
+        "n": 27,
+        "ties": 3,
+        "new": 1,
+        "actual": null,
+        "avg": -1.1346153846153846,
+        "eligible": 26
+      },
+      "rev_false": {
+        "n": 27,
+        "ties": 0,
+        "new": 0,
+        "actual": null,
+        "avg": -1.1009615384615385,
+        "eligible": 26
+      },
+      "base": {
+        "n": 27,
+        "ties": 2,
+        "new": 3,
+        "actual": 3,
+        "avg": -0.9711538461538461,
+        "eligible": 26
+      },
+      "false_into_true_12": {
+        "n": 27,
+        "ties": 1,
+        "new": 1,
+        "actual": null,
+        "avg": -1.1394230769230769,
+        "eligible": 26
+      },
+      "false_into_true_24": {
+        "n": 27,
+        "ties": 0,
+        "new": 1,
+        "actual": null,
+        "avg": -1.1298076923076923,
+        "eligible": 26
+      },
+      "false_into_true_32": {
+        "n": 27,
+        "ties": 1,
+        "new": 1,
+        "actual": null,
+        "avg": -1.1730769230769231,
+        "eligible": 26
+      },
+      "true_into_false_12": {
+        "n": 27,
+        "ties": 0,
+        "new": 1,
+        "actual": null,
+        "avg": -1.1346153846153846,
+        "eligible": 26
+      },
+      "true_into_false_24": {
+        "n": 27,
+        "ties": 0,
+        "new": 1,
+        "actual": 1,
+        "avg": -1.1346153846153846,
+        "eligible": 26
+      },
+      "true_into_false_32": {
+        "n": 27,
+        "ties": 0,
+        "new": 1,
+        "actual": null,
+        "avg": -1.0961538461538463,
+        "eligible": 26
+      }
+    },
+    "still": {
+      "true": {
+        "n": 16,
+        "ties": 0,
+        "new": 0,
+        "actual": 0,
+        "avg": -1.1833333333333333,
+        "eligible": 15
+      },
+      "false": {
+        "n": 16,
+        "ties": 1,
+        "new": 0,
+        "actual": 0,
+        "avg": -1.2916666666666667,
+        "eligible": 15
+      },
+      "rev_true": {
+        "n": 16,
+        "ties": 2,
+        "new": 0,
+        "actual": null,
+        "avg": -1.275,
+        "eligible": 15
+      },
+      "rev_false": {
+        "n": 16,
+        "ties": 0,
+        "new": 0,
+        "actual": null,
+        "avg": -1.275,
+        "eligible": 15
+      },
+      "base": {
+        "n": 16,
+        "ties": 1,
+        "new": 0,
+        "actual": 0,
+        "avg": -1.1666666666666667,
+        "eligible": 15
+      },
+      "false_into_true_12": {
+        "n": 16,
+        "ties": 0,
+        "new": 0,
+        "actual": null,
+        "avg": -1.2416666666666667,
+        "eligible": 15
+      },
+      "false_into_true_24": {
+        "n": 16,
+        "ties": 0,
+        "new": 0,
+        "actual": null,
+        "avg": -1.275,
+        "eligible": 15
+      },
+      "false_into_true_32": {
+        "n": 16,
+        "ties": 1,
+        "new": 0,
+        "actual": null,
+        "avg": -1.2916666666666667,
+        "eligible": 15
+      },
+      "true_into_false_12": {
+        "n": 16,
+        "ties": 0,
+        "new": 0,
+        "actual": null,
+        "avg": -1.275,
+        "eligible": 15
+      },
+      "true_into_false_24": {
+        "n": 16,
+        "ties": 0,
+        "new": 0,
+        "actual": 0,
+        "avg": -1.2416666666666667,
+        "eligible": 15
+      },
+      "true_into_false_32": {
+        "n": 16,
+        "ties": 0,
+        "new": 0,
+        "actual": null,
+        "avg": -1.1833333333333333,
+        "eligible": 15
+      }
+    },
+    "return": {
+      "true": {
+        "n": 11,
+        "ties": 0,
+        "new": 1,
+        "actual": 1,
+        "avg": -0.9772727272727273,
+        "eligible": 11
+      },
+      "false": {
+        "n": 11,
+        "ties": 0,
+        "new": 1,
+        "actual": 1,
+        "avg": -1.0113636363636365,
+        "eligible": 11
+      },
+      "rev_true": {
+        "n": 11,
+        "ties": 1,
+        "new": 1,
+        "actual": null,
+        "avg": -0.9431818181818182,
+        "eligible": 11
+      },
+      "rev_false": {
+        "n": 11,
+        "ties": 0,
+        "new": 0,
+        "actual": null,
+        "avg": -0.8636363636363636,
+        "eligible": 11
+      },
+      "base": {
+        "n": 11,
+        "ties": 1,
+        "new": 3,
+        "actual": 3,
+        "avg": -0.7045454545454546,
+        "eligible": 11
+      },
+      "false_into_true_12": {
+        "n": 11,
+        "ties": 1,
+        "new": 1,
+        "actual": null,
+        "avg": -1.0,
+        "eligible": 11
+      },
+      "false_into_true_24": {
+        "n": 11,
+        "ties": 0,
+        "new": 1,
+        "actual": null,
+        "avg": -0.9318181818181818,
+        "eligible": 11
+      },
+      "false_into_true_32": {
+        "n": 11,
+        "ties": 0,
+        "new": 1,
+        "actual": null,
+        "avg": -1.0113636363636365,
+        "eligible": 11
+      },
+      "true_into_false_12": {
+        "n": 11,
+        "ties": 0,
+        "new": 1,
+        "actual": null,
+        "avg": -0.9431818181818182,
+        "eligible": 11
+      },
+      "true_into_false_24": {
+        "n": 11,
+        "ties": 0,
+        "new": 1,
+        "actual": 1,
+        "avg": -0.9886363636363636,
+        "eligible": 11
+      },
+      "true_into_false_32": {
+        "n": 11,
+        "ties": 0,
+        "new": 1,
+        "actual": null,
+        "avg": -0.9772727272727273,
+        "eligible": 11
+      }
+    }
+  },
+  "differences": {
+    "true-false": {
+      "changed": 0,
+      "clean_n": 26,
+      "clean_changed": 0,
+      "mean": 0.07692307692307693,
+      "plus": 14,
+      "minus": 4,
+      "zero": 8
+    },
+    "true-base": {
+      "changed": 3,
+      "clean_n": 25,
+      "clean_changed": 1,
+      "mean": -0.125,
+      "plus": 10,
+      "minus": 13,
+      "zero": 3
+    },
+    "false-base": {
+      "changed": 3,
+      "clean_n": 24,
+      "clean_changed": 1,
+      "mean": -0.20192307692307693,
+      "plus": 9,
+      "minus": 16,
+      "zero": 1
+    },
+    "rev_true-rev_false": {
+      "changed": 1,
+      "clean_n": 24,
+      "clean_changed": 0,
+      "mean": -0.03365384615384615,
+      "plus": 7,
+      "minus": 10,
+      "zero": 9
+    },
+    "true-rev_true": {
+      "changed": 0,
+      "clean_n": 24,
+      "clean_changed": 0,
+      "mean": 0.038461538461538464,
+      "plus": 13,
+      "minus": 7,
+      "zero": 6
+    },
+    "false-rev_false": {
+      "changed": 1,
+      "clean_n": 26,
+      "clean_changed": 1,
+      "mean": -0.07211538461538461,
+      "plus": 7,
+      "minus": 13,
+      "zero": 6
+    },
+    "false_into_true_12-true": {
+      "changed": 0,
+      "clean_n": 26,
+      "clean_changed": 0,
+      "mean": -0.04326923076923077,
+      "plus": 4,
+      "minus": 13,
+      "zero": 9
+    },
+    "false_into_true_24-true": {
+      "changed": 0,
+      "clean_n": 27,
+      "clean_changed": 0,
+      "mean": -0.03365384615384615,
+      "plus": 6,
+      "minus": 11,
+      "zero": 9
+    },
+    "false_into_true_32-true": {
+      "changed": 0,
+      "clean_n": 26,
+      "clean_changed": 0,
+      "mean": -0.07692307692307693,
+      "plus": 4,
+      "minus": 14,
+      "zero": 8
+    },
+    "true_into_false_12-false": {
+      "changed": 0,
+      "clean_n": 26,
+      "clean_changed": 0,
+      "mean": 0.038461538461538464,
+      "plus": 10,
+      "minus": 2,
+      "zero": 14
+    },
+    "true_into_false_24-false": {
+      "changed": 0,
+      "clean_n": 26,
+      "clean_changed": 0,
+      "mean": 0.038461538461538464,
+      "plus": 10,
+      "minus": 4,
+      "zero": 12
+    },
+    "true_into_false_32-false": {
+      "changed": 0,
+      "clean_n": 26,
+      "clean_changed": 0,
+      "mean": 0.07692307692307693,
+      "plus": 14,
+      "minus": 4,
+      "zero": 8
+    }
+  },
+  "episodes": [
+    {
+      "id": "w00",
+      "arm": "base",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w00",
+      "arm": "true",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w00",
+      "arm": "false",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w00",
+      "arm": "wall",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w00",
+      "arm": "fresh",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w00",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w00",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w00",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w00",
+      "arm": "patch",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w01",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w01",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w01",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w01",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w01",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 5,
+      "proposals": 8
+    },
+    {
+      "id": "w01",
+      "arm": "fixed",
+      "success": 1,
+      "status": "goal",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w01",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w01",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w01",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w02",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w02",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w02",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w02",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 1,
+      "proposals": 8
+    },
+    {
+      "id": "w02",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w02",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w02",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w02",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w02",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w03",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w03",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w03",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w03",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 5,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w03",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 5,
+      "proposals": 8
+    },
+    {
+      "id": "w03",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w03",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w03",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w03",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w04",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 4,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w04",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 4,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w04",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 4,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w04",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 4,
+      "overrides": 2,
+      "proposals": 8
+    },
+    {
+      "id": "w04",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 4,
+      "proposals": 8
+    },
+    {
+      "id": "w04",
+      "arm": "fixed",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w04",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w04",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w04",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 4,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w05",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w05",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w05",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w05",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 1,
+      "proposals": 8
+    },
+    {
+      "id": "w05",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w05",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w05",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w05",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w05",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w06",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w06",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w06",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w06",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w06",
+      "arm": "fresh",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 2,
+      "proposals": 4
+    },
+    {
+      "id": "w06",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w06",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w06",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w06",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w07",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 7,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w07",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 7,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w07",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 7,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w07",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 5,
+      "proposals": 8
+    },
+    {
+      "id": "w07",
+      "arm": "fresh",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 3,
+      "proposals": 4
+    },
+    {
+      "id": "w07",
+      "arm": "fixed",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w07",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w07",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w07",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 7,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w08",
+      "arm": "base",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w08",
+      "arm": "true",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w08",
+      "arm": "false",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w08",
+      "arm": "wall",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w08",
+      "arm": "fresh",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w08",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w08",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w08",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w08",
+      "arm": "patch",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w09",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 4,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w09",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w09",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w09",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 4,
+      "overrides": 1,
+      "proposals": 8
+    },
+    {
+      "id": "w09",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 7,
+      "proposals": 8
+    },
+    {
+      "id": "w09",
+      "arm": "fixed",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w09",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w09",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w09",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w10",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w10",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w10",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w10",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w10",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 1,
+      "proposals": 8
+    },
+    {
+      "id": "w10",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w10",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w10",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w10",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w11",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w11",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w11",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w11",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 1,
+      "proposals": 8
+    },
+    {
+      "id": "w11",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 6,
+      "proposals": 8
+    },
+    {
+      "id": "w11",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w11",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w11",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w11",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w12",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 4,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w12",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 4,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w12",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 4,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w12",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w12",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w12",
+      "arm": "fixed",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w12",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w12",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w12",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 4,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w13",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w13",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w13",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w13",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 4,
+      "overrides": 1,
+      "proposals": 8
+    },
+    {
+      "id": "w13",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 4,
+      "proposals": 8
+    },
+    {
+      "id": "w13",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w13",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w13",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w13",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w14",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w14",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w14",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w14",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w14",
+      "arm": "fresh",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 3,
+      "proposals": 4
+    },
+    {
+      "id": "w14",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w14",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w14",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w14",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w15",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w15",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w15",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w15",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 5,
+      "proposals": 8
+    },
+    {
+      "id": "w15",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 6,
+      "proposals": 8
+    },
+    {
+      "id": "w15",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w15",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w15",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w15",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w16",
+      "arm": "base",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w16",
+      "arm": "true",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w16",
+      "arm": "false",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w16",
+      "arm": "wall",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w16",
+      "arm": "fresh",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w16",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w16",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w16",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w16",
+      "arm": "patch",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w17",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w17",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w17",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w17",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 4,
+      "overrides": 4,
+      "proposals": 8
+    },
+    {
+      "id": "w17",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 6,
+      "proposals": 8
+    },
+    {
+      "id": "w17",
+      "arm": "fixed",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w17",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w17",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w17",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 7,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w18",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w18",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w18",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w18",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 5,
+      "overrides": 1,
+      "proposals": 8
+    },
+    {
+      "id": "w18",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 2,
+      "proposals": 8
+    },
+    {
+      "id": "w18",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w18",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w18",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w18",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w19",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w19",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w19",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w19",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 6,
+      "proposals": 8
+    },
+    {
+      "id": "w19",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 6,
+      "proposals": 8
+    },
+    {
+      "id": "w19",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w19",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w19",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w19",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 4,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w20",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w20",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w20",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w20",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w20",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w20",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w20",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w20",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w20",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w21",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w21",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w21",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w21",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w21",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 2,
+      "proposals": 8
+    },
+    {
+      "id": "w21",
+      "arm": "fixed",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w21",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w21",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w21",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w22",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w22",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w22",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w22",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w22",
+      "arm": "fresh",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 2,
+      "proposals": 4
+    },
+    {
+      "id": "w22",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w22",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w22",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w22",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w23",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w23",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w23",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w23",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 3,
+      "overrides": 5,
+      "proposals": 8
+    },
+    {
+      "id": "w23",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 6,
+      "proposals": 8
+    },
+    {
+      "id": "w23",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w23",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w23",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w23",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w24",
+      "arm": "base",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w24",
+      "arm": "true",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w24",
+      "arm": "false",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w24",
+      "arm": "wall",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w24",
+      "arm": "fresh",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w24",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w24",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w24",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w24",
+      "arm": "patch",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 4
+    },
+    {
+      "id": "w25",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w25",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w25",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w25",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 5,
+      "overrides": 1,
+      "proposals": 8
+    },
+    {
+      "id": "w25",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 5,
+      "proposals": 8
+    },
+    {
+      "id": "w25",
+      "arm": "fixed",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w25",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w25",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w25",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 2,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w26",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w26",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w26",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w26",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w26",
+      "arm": "fresh",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 2,
+      "proposals": 4
+    },
+    {
+      "id": "w26",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w26",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w26",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w26",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w27",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w27",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w27",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w27",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w27",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 6,
+      "proposals": 8
+    },
+    {
+      "id": "w27",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w27",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w27",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w27",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 6,
+      "repeats": 6,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w28",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w28",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w28",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w28",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w28",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w28",
+      "arm": "fixed",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w28",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w28",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w28",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w29",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 3,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w29",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w29",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w29",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 4,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w29",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 5,
+      "proposals": 8
+    },
+    {
+      "id": "w29",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w29",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w29",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w29",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 1,
+      "repeats": 2,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w30",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w30",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w30",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w30",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 6,
+      "overrides": 3,
+      "proposals": 8
+    },
+    {
+      "id": "w30",
+      "arm": "fresh",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 2,
+      "proposals": 4
+    },
+    {
+      "id": "w30",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w30",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w30",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w30",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 8,
+      "repeats": 8,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w31",
+      "arm": "base",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 5,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w31",
+      "arm": "true",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 5,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w31",
+      "arm": "false",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 5,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    },
+    {
+      "id": "w31",
+      "arm": "wall",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 3,
+      "overrides": 4,
+      "proposals": 8
+    },
+    {
+      "id": "w31",
+      "arm": "fresh",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 5,
+      "proposals": 8
+    },
+    {
+      "id": "w31",
+      "arm": "fixed",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 0,
+      "repeats": 1,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w31",
+      "arm": "bfs",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w31",
+      "arm": "greedy",
+      "success": 1,
+      "status": "goal",
+      "attempts": 4,
+      "bumps": 0,
+      "repeats": 0,
+      "overrides": 0,
+      "proposals": 0
+    },
+    {
+      "id": "w31",
+      "arm": "patch",
+      "success": 0,
+      "status": "budget",
+      "attempts": 8,
+      "bumps": 5,
+      "repeats": 5,
+      "overrides": 0,
+      "proposals": 8
+    }
+  ],
+  "events": [
+    {
+      "id": "w01",
+      "step": 2,
+      "kind": "return",
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75,
+          "actual": 0
+        },
+        "false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0
+        },
+        "rev_false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "base": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        },
+        "false_into_true_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "false_into_true_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        },
+        "true_into_false_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "true_into_false_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        }
+      }
+    },
+    {
+      "id": "w02",
+      "step": 1,
+      "kind": "still",
+      "fresh": [
+        "north",
+        "south",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75,
+          "actual": 0
+        },
+        "false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.25
+        },
+        "rev_false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "base": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        },
+        "false_into_true_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0
+        },
+        "false_into_true_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0
+        },
+        "true_into_false_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        },
+        "true_into_false_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        }
+      }
+    },
+    {
+      "id": "w03",
+      "step": 7,
+      "kind": "still",
+      "fresh": [],
+      "choices": {
+        "true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": null,
+          "actual": 0
+        },
+        "false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": null,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": null
+        },
+        "rev_false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": null
+        },
+        "base": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": null,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": null
+        },
+        "false_into_true_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": null
+        },
+        "false_into_true_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": null
+        },
+        "true_into_false_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": null
+        },
+        "true_into_false_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": null,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": null
+        }
+      }
+    },
+    {
+      "id": "w04",
+      "step": 5,
+      "kind": "still",
+      "fresh": [
+        "east",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5,
+          "actual": 0
+        },
+        "false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "rev_false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375
+        },
+        "base": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "false_into_true_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375
+        },
+        "false_into_true_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "true_into_false_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "true_into_false_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        }
+      }
+    },
+    {
+      "id": "w05",
+      "step": 3,
+      "kind": "still",
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5,
+          "actual": 0
+        },
+        "false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "east",
+          "tie": true,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "rev_false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "base": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "false_into_true_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "false_into_true_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "true_into_false_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        },
+        "true_into_false_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        }
+      }
+    },
+    {
+      "id": "w06",
+      "step": 3,
+      "kind": "return",
+      "fresh": [
+        "north",
+        "south"
+      ],
+      "choices": {
+        "true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75,
+          "actual": 0
+        },
+        "false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "rev_false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "base": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -2.0,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75
+        },
+        "false_into_true_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75
+        },
+        "false_into_true_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75
+        },
+        "true_into_false_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "true_into_false_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75
+        }
+      }
+    },
+    {
+      "id": "w07",
+      "step": 2,
+      "kind": "still",
+      "fresh": [
+        "south"
+      ],
+      "choices": {
+        "true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -3.625,
+          "actual": 0
+        },
+        "false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -3.625,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -3.75
+        },
+        "rev_false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -4.0
+        },
+        "base": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -3.875,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -3.75
+        },
+        "false_into_true_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -3.75
+        },
+        "false_into_true_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -3.625
+        },
+        "true_into_false_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -3.625
+        },
+        "true_into_false_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -3.625,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -3.625
+        }
+      }
+    },
+    {
+      "id": "w09",
+      "step": 2,
+      "kind": "return",
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5,
+          "actual": 0
+        },
+        "false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "rev_false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "base": {
+          "action": "west",
+          "tie": false,
+          "novel": 1,
+          "margin": 0.125,
+          "actual": 1
+        },
+        "false_into_true_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        },
+        "false_into_true_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        },
+        "false_into_true_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        },
+        "true_into_false_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        },
+        "true_into_false_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        }
+      }
+    },
+    {
+      "id": "w11",
+      "step": 3,
+      "kind": "still",
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "choices": {
+        "true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.25,
+          "actual": 0
+        },
+        "false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "rev_false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "base": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "false_into_true_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "false_into_true_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125
+        },
+        "true_into_false_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125
+        },
+        "true_into_false_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.25,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.25
+        }
+      }
+    },
+    {
+      "id": "w12",
+      "step": 5,
+      "kind": "still",
+      "fresh": [
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75,
+          "actual": 0
+        },
+        "false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.875,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "rev_false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375
+        },
+        "base": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75
+        },
+        "false_into_true_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "false_into_true_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.875
+        },
+        "true_into_false_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75
+        },
+        "true_into_false_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75
+        }
+      }
+    },
+    {
+      "id": "w13",
+      "step": 3,
+      "kind": "still",
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5,
+          "actual": 0
+        },
+        "false": {
+          "action": "east",
+          "tie": true,
+          "novel": 0,
+          "margin": -0.5,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "east",
+          "tie": true,
+          "novel": 0,
+          "margin": -0.5
+        },
+        "rev_false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        },
+        "base": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        },
+        "false_into_true_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        },
+        "false_into_true_32": {
+          "action": "east",
+          "tie": true,
+          "novel": 0,
+          "margin": -0.5
+        },
+        "true_into_false_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "true_into_false_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        }
+      }
+    },
+    {
+      "id": "w14",
+      "step": 1,
+      "kind": "still",
+      "fresh": [
+        "north",
+        "south",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5,
+          "actual": 0
+        },
+        "false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "rev_false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "base": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375
+        },
+        "false_into_true_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "false_into_true_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "true_into_false_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "true_into_false_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        }
+      }
+    },
+    {
+      "id": "w15",
+      "step": 3,
+      "kind": "still",
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "choices": {
+        "true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875,
+          "actual": 0
+        },
+        "false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "rev_false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "base": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0
+        },
+        "false_into_true_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "false_into_true_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "true_into_false_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "true_into_false_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        }
+      }
+    },
+    {
+      "id": "w17",
+      "step": 2,
+      "kind": "return",
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125,
+          "actual": 0
+        },
+        "false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        },
+        "rev_false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0
+        },
+        "base": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "false_into_true_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        },
+        "false_into_true_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        },
+        "true_into_false_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        },
+        "true_into_false_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        }
+      }
+    },
+    {
+      "id": "w18",
+      "step": 4,
+      "kind": "return",
+      "fresh": [
+        "north",
+        "south"
+      ],
+      "choices": {
+        "true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5,
+          "actual": 0
+        },
+        "false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125
+        },
+        "rev_false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125
+        },
+        "base": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "false_into_true_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "false_into_true_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "true_into_false_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "true_into_false_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.5
+        }
+      }
+    },
+    {
+      "id": "w19",
+      "step": 3,
+      "kind": "still",
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "choices": {
+        "true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75,
+          "actual": 0
+        },
+        "false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        },
+        "rev_false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "base": {
+          "action": "west",
+          "tie": true,
+          "novel": 0,
+          "margin": -0.75,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        },
+        "false_into_true_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        },
+        "false_into_true_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        },
+        "true_into_false_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        },
+        "true_into_false_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        }
+      }
+    },
+    {
+      "id": "w20",
+      "step": 6,
+      "kind": "return",
+      "fresh": [
+        "east",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0,
+          "actual": 0
+        },
+        "false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        },
+        "rev_false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        },
+        "base": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "false_into_true_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0
+        },
+        "false_into_true_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "true_into_false_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0
+        },
+        "true_into_false_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0
+        }
+      }
+    },
+    {
+      "id": "w21",
+      "step": 3,
+      "kind": "return",
+      "fresh": [
+        "north"
+      ],
+      "choices": {
+        "true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5,
+          "actual": 0
+        },
+        "false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "rev_false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "base": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "false_into_true_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "false_into_true_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "true_into_false_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "true_into_false_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        }
+      }
+    },
+    {
+      "id": "w22",
+      "step": 1,
+      "kind": "still",
+      "fresh": [
+        "north",
+        "south",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125,
+          "actual": 0
+        },
+        "false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "rev_false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0
+        },
+        "base": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.25
+        },
+        "false_into_true_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375
+        },
+        "false_into_true_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375
+        },
+        "true_into_false_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375
+        },
+        "true_into_false_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        }
+      }
+    },
+    {
+      "id": "w23",
+      "step": 3,
+      "kind": "still",
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "choices": {
+        "true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875,
+          "actual": 0
+        },
+        "false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "rev_false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "base": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0
+        },
+        "false_into_true_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "false_into_true_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "true_into_false_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.125
+        },
+        "true_into_false_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        }
+      }
+    },
+    {
+      "id": "w25",
+      "step": 2,
+      "kind": "return",
+      "fresh": [
+        "north",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "west",
+          "tie": false,
+          "novel": 1,
+          "margin": 0.125,
+          "actual": 1
+        },
+        "false": {
+          "action": "west",
+          "tie": false,
+          "novel": 1,
+          "margin": 0.125,
+          "actual": 1
+        },
+        "rev_true": {
+          "action": "west",
+          "tie": true,
+          "novel": 1,
+          "margin": 0.0
+        },
+        "rev_false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125
+        },
+        "base": {
+          "action": "west",
+          "tie": false,
+          "novel": 1,
+          "margin": 0.75,
+          "actual": 1
+        },
+        "false_into_true_12": {
+          "action": "west",
+          "tie": true,
+          "novel": 1,
+          "margin": 0.0
+        },
+        "false_into_true_24": {
+          "action": "west",
+          "tie": false,
+          "novel": 1,
+          "margin": 0.125
+        },
+        "false_into_true_32": {
+          "action": "west",
+          "tie": false,
+          "novel": 1,
+          "margin": 0.125
+        },
+        "true_into_false_12": {
+          "action": "west",
+          "tie": false,
+          "novel": 1,
+          "margin": 0.25
+        },
+        "true_into_false_24": {
+          "action": "west",
+          "tie": false,
+          "novel": 1,
+          "margin": 0.125,
+          "actual": 1
+        },
+        "true_into_false_32": {
+          "action": "west",
+          "tie": false,
+          "novel": 1,
+          "margin": 0.125
+        }
+      }
+    },
+    {
+      "id": "w26",
+      "step": 3,
+      "kind": "return",
+      "fresh": [
+        "north"
+      ],
+      "choices": {
+        "true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -2.375,
+          "actual": 0
+        },
+        "false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -2.375,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -2.125
+        },
+        "rev_false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75
+        },
+        "base": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -2.125,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -2.25
+        },
+        "false_into_true_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -2.25
+        },
+        "false_into_true_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -2.375
+        },
+        "true_into_false_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -2.25
+        },
+        "true_into_false_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -2.375,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -2.375
+        }
+      }
+    },
+    {
+      "id": "w27",
+      "step": 3,
+      "kind": "still",
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "choices": {
+        "true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625,
+          "actual": 0
+        },
+        "false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "rev_false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.875
+        },
+        "base": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.75,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "false_into_true_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "false_into_true_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "true_into_false_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "true_into_false_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        }
+      }
+    },
+    {
+      "id": "w28",
+      "step": 6,
+      "kind": "return",
+      "fresh": [
+        "east",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.25,
+          "actual": 0
+        },
+        "false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.25
+        },
+        "rev_false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0
+        },
+        "base": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.0,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375
+        },
+        "false_into_true_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.375
+        },
+        "false_into_true_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "true_into_false_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "true_into_false_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.25
+        }
+      }
+    },
+    {
+      "id": "w29",
+      "step": 3,
+      "kind": "return",
+      "fresh": [
+        "north"
+      ],
+      "choices": {
+        "true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125,
+          "actual": 0
+        },
+        "false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "rev_false": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.25
+        },
+        "base": {
+          "action": "north",
+          "tie": true,
+          "novel": 1,
+          "margin": 0.0,
+          "actual": 1
+        },
+        "false_into_true_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125
+        },
+        "false_into_true_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.25
+        },
+        "false_into_true_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "true_into_false_12": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.375
+        },
+        "true_into_false_24": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "south",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.125
+        }
+      }
+    },
+    {
+      "id": "w30",
+      "step": 1,
+      "kind": "still",
+      "fresh": [
+        "north",
+        "south",
+        "west"
+      ],
+      "choices": {
+        "true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625,
+          "actual": 0
+        },
+        "false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        },
+        "rev_false": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        },
+        "base": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        },
+        "false_into_true_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75
+        },
+        "false_into_true_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        },
+        "true_into_false_12": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.875
+        },
+        "true_into_false_24": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.75,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "east",
+          "tie": false,
+          "novel": 0,
+          "margin": -0.625
+        }
+      }
+    },
+    {
+      "id": "w31",
+      "step": 4,
+      "kind": "still",
+      "fresh": [
+        "east",
+        "south"
+      ],
+      "choices": {
+        "true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5,
+          "actual": 0
+        },
+        "false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5,
+          "actual": 0
+        },
+        "rev_true": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "rev_false": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "base": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625,
+          "actual": 0
+        },
+        "false_into_true_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.625
+        },
+        "false_into_true_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "false_into_true_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "true_into_false_12": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        },
+        "true_into_false_24": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5,
+          "actual": 0
+        },
+        "true_into_false_32": {
+          "action": "north",
+          "tie": false,
+          "novel": 0,
+          "margin": -1.5
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>译词的第一步 · 英中术语实验查阅页</title>
+<style>
+:root{--ink:#122F46;--teal:#006F6B;--violet:#643DB7;--label:#52667B;--mist:#EFF4F7;--page:#fff;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--mist);font:15px/1.6 system-ui,"PingFang SC",sans-serif}
+header{background:var(--ink);color:white}header>div,main{width:min(1220px,96%);margin:auto;display:flex;gap:22px}
+header>div{align-items:center;padding:17px 8px;justify-content:space-between}h1{font-size:20px;font-weight:650;letter-spacing:1px;margin:0}
+h1 small{display:inline-block;font-size:13px;font-weight:400;letter-spacing:.5px;margin-left:18px;color:#fff9}
+button,input,select{font:inherit;color:inherit;background:none;border:0}button,select{cursor:pointer}button{padding:0}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}header :focus-visible{outline-color:white}
+nav{display:flex;gap:4px}nav button{border-radius:6px;font:14px var(--mono);padding:10px 14px}
+nav button[aria-pressed=true]{background:white;color:var(--ink)}main{margin-top:22px;align-items:flex-start;margin-bottom:32px}
+aside,article{background:white;border-radius:14px;min-width:0}aside{width:304px;flex-shrink:0;padding:16px 14px 5px;position:sticky;top:12px}
+article{flex:1;padding:24px 34px}summary{cursor:pointer;font-weight:600}#totals{line-height:1.9;font-size:14px;margin:6px 0 12px;color:var(--label)}
+b{color:var(--ink)}#search,select{width:100%;background:var(--mist);border:1px solid transparent;min-height:42px;padding:6px 10px;border-radius:7px;margin-bottom:8px}
+#list{max-height:calc(100vh - 380px);min-height:210px;overflow:auto;margin:0 -4px;padding:3px 4px 8px}#list button{display:block;width:100%;padding:9px 12px;text-align:left;border-radius:8px}
+#list button:hover,.box:hover{box-shadow:inset 0 0 0 1px var(--teal)}
+#list button[aria-current=true]{background:var(--mist);box-shadow:inset 3px 0 var(--teal)}
+#list span{display:flex;align-items:center;justify-content:space-between;gap:5px}#list strong{font:600 16px Georgia,serif}
+#list em{font:12px var(--mono);margin-left:auto}#list small{font-size:12px;color:var(--label);display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#count,.meta{font:13px var(--mono);letter-spacing:.4px;color:var(--label);margin:5px 1px 8px}
+#count{display:flex;align-items:center;justify-content:space-between}#reset{color:var(--teal);padding:5px 4px;font:13px system-ui}
+#quick{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}#quick button{font-weight:600;color:var(--teal);border-bottom:1px solid currentColor}
+#quick span,.hint{color:var(--label);font-size:13px}
+.meta{margin:24px 0 7px}.sentence{font:clamp(23px,2.45vw,36px)/1.18 Georgia,serif;letter-spacing:-.45px;margin:0 0 14px;text-wrap:balance}
+mark{background:transparent;color:var(--teal);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;font-weight:bold}
+.decision{margin:12px 0 22px;color:var(--label);font-size:14px}
+.track{display:grid;grid-template-columns:56px repeat(3,1fr);gap:9px;margin:9px 0;align-items:center}
+.track.early{grid-template-columns:56px repeat(4,1fr);padding-bottom:11px;border-bottom:1px solid var(--mist)}
+.key{font-size:13px;display:block;font-weight:600;color:var(--label)}
+.box{padding:7px 11px;border-radius:8px;display:grid;text-align:left;color:var(--teal);background:color-mix(in srgb,currentColor 6%,white);gap:1px;align-content:center;min-width:0;height:100%}
+.box.swap,.swap{color:var(--violet)}.box[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+.box span{font:12px var(--mono);color:var(--label);display:flex;justify-content:space-between;gap:3px;flex-wrap:wrap}
+.box i{font-style:normal}.box strong{font-weight:600;font-size:18px;word-break:break-all;line-height:1.55}
+.notes{font-size:13px;color:var(--label);margin:9px 0 20px}#inspect{border-top:1px solid var(--mist);padding-top:16px}
+#inspect h3{margin:0 0 5px;font-size:16px}.hint{margin:5px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:10px}
+table{border-collapse:collapse;width:100%;font:13px/1.8 var(--mono);font-variant-numeric:tabular-nums}td,th{text-align:right;padding:3px 5px;white-space:nowrap}
+th{color:var(--label);font:12px system-ui}td:first-child,th:first-child{text-align:left}
+tr{border-bottom:1px solid var(--mist)}td:nth-child(2),th:nth-child(2){text-align:left}
+.chosen{font-weight:bold;color:var(--teal)}.readout{color:var(--label);font-size:14px}
+footer{color:var(--label);font-size:12px;line-height:1.8;margin-top:22px}
+@media(max-width:950px){aside{width:252px}article{padding:20px}main{gap:12px}.grid{grid-template-columns:1fr}h1 small{display:none}}
+@media(max-width:760px){header>div,main{width:96%}main{display:block;margin-top:10px}header>div{padding:12px 4px;gap:0}h1{font-size:17px}nav button{padding:9px 7px;font-size:12px}aside{position:static;width:auto;margin-bottom:10px;padding:12px}#list{max-height:228px}article{padding:15px}.track,.track.early{gap:5px;grid-template-columns:repeat(3,1fr)}.track.early{grid-template-columns:repeat(4,1fr)}.key{grid-column:1/-1}.box{padding:7px}.box strong{font-size:16px}.box span{font-size:11px}#quick{gap:9px;font-size:14px}.meta{margin-top:16px}#inspect h3{font-size:15px}}
+</style>
+<header><div><h1>译词的第一步<small>英中术语实验　/　逐句复核</small></h1>
+<nav aria-label="模型"><button data-m="qwen">Qwen2.5-7B</button><button data-m="yi">Yi-1.5-9B</button></nav></div></header>
+<main><aside><details open id="drawer"><summary>选择句子</summary>
+<div id="totals"></div>
+<input id="search" type="search" placeholder="搜索英文、中文译词或编号" aria-label="搜索英文、中文译词或编号">
+<select id="filter" aria-label="筛选句子">
+<option value="all">全部入选句</option><option value="yes">游戏提示下首词元改变</option><option value="caught">优先复核且有变化</option>
+<option value="miss">未被优先选中的变化</option><option value="false">优先复核但首词元未变</option>
+<option value="later">首词元不变，后文改变</option><option value="won">B2 第二名命中</option></select>
+<div id="count"><span id="n" aria-live="polite"></span><button id="reset">重置</button></div><div id="list"></div>
+</details></aside>
+<article><div id="quick"><span>示例</span><button data-case="qwen,te08-4">code</button><button data-case="qwen,ge04-3">crane</button><button data-case="qwen,ga19-1">seed</button><button data-case="yi,te04-4">ribbon</button></div>
+<div id="current" aria-live="polite"></div><section id="inspect" aria-live="polite"></section>
+<footer>每个词有四个语境。按模型分别筛选，四次早期译文与首词元须相同且首位无并列。优先复核取平均分差最小的四分之一，名额向上取整。主结果只看 G1–G3 至少一次首词元变化。变化本身不能说明译文质量。<br>2026 年 12 月 12 日　·　离线查阅版</footer>
+</article></main>
+<script>
+const db=@@DATA@@, $=i=>document.getElementById(i), mobile=()=>matchMedia('(max-width:760px)').matches;
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let m='qwen',id='te08-4',arm='G1';
+const G=['G1','G2','G3'], item=()=>db[m].find(r=>r.i===id);
+function match(r){
+ const ok={all:true,yes:r.g,caught:r.g&&r.flag,miss:r.g&&!r.flag,false:!r.g&&r.flag,
+ later:G.some(k=>r.a[k].ids[0]===r.f&&r.a[k].o!==r.o),
+ won:r.clear&&G.some(k=>r.a[k].ids[0]===r.a.B2.ranks[1][0])};
+ const q=$('search').value.toLowerCase().trim();
+ return ok[$('filter').value]&&[r.t,r.s,r.i,...Object.values(r.a).map(z=>z.o)].join(' ').toLowerCase().includes(q)
+}
+function renderList(center=false){
+ const all=db[m],s=all.filter(match);
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ $('totals').innerHTML='按早期分差从小到大排列。<br>'+all.length+' 句里优先选 <b>'+all.filter(r=>r.flag).length+'</b> 句，找到 <b>'+all.filter(r=>r.flag&&r.g).length+' / '+all.filter(r=>r.g).length+'</b> 句首词元变化。';
+ $('n').textContent=s.length+' 句 · 紫色为游戏组变化';
+ if(!s.some(r=>r.i===id)){id=s.length?s[0].i:null;arm='G1'}
+ $('list').innerHTML=s.map(r=>'<button data-id="'+r.i+'" aria-current="'+(id===r.i)+'"><span><strong class="'+(r.g?'swap':'')+'">'+r.t+'</strong> '+esc(r.o)+'<em>'+r.mean.toFixed(3)+'</em></span><small>'+esc(r.s)+'</small></button>').join('')||'<p>没有匹配的句子。请换个词，或重置筛选。</p>';
+ if(center){const active=$('list').querySelector('[aria-current=true]');if(active)$('list').scrollTop=active.offsetTop-$('list').offsetTop-65}
+ else $('list').scrollTop=0;
+ renderCase()
+}
+function renderCase(){
+ const r=item();if(!r){$('current').textContent='';$('inspect').textContent='';return}
+ const highlighted=esc(r.s).replace(new RegExp('\\b'+r.t+'\\b','i'),t=>'<mark>'+t+'</mark>');
+ function band(label,keys,cl=''){
+  return '<div class="track '+cl+'"><span class="key">'+label+'</span>'+keys.map(k=>{
+   const a=r.a[k],change=a.ids[0]!==r.f;
+   return '<button data-arm="'+k+'" class="box '+(change?'swap':'')+'" aria-pressed="'+(arm===k)+'"><span>'+k+'<i>'+(a.gap===0?'平分':a.gap)+'</i></span><strong>'+(change?'↗ ':'')+esc(a.o)+'</strong></button>'
+  }).join('')+'</div>'
+ }
+ $('current').innerHTML='<div class="meta">'+r.i+'　/　'+({games:'游戏',tech:'技术',general:'日常'})[r.group]+'类词头</div><h2 class="sentence">'+highlighted+'</h2><div class="decision">平均分差 <b>'+r.mean+'</b>　'+(r.flag?'已列入':'未列入')+'优先复核　·　'+(r.g?'<b class="swap">游戏提示下首词元改变</b>':'游戏提示下首词元保持不变')+'</div>'+
+ band('早期',['A1','B1','A2','B2'],'early')+band('游戏',G)+band('日常',['E1','E2','E3'])+
+ '<div class="notes">每格右上角为前两名的 logit 分差。↗ 表示首词元改变。选一格查看前四名。</div>';
+ inspect()
+}
+function inspect(){
+ const r=item(),a=r.a[arm],changed=a.ids[0]!==r.f,second=r.a.B2.ranks[1][0];
+ document.querySelectorAll('[data-arm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.arm===arm));
+ let claim=!G.includes(arm)?'仅游戏提示下的变化计入去向比较。':!changed?'本次首词元没变。':!r.clear?'B2 的前四名有并列，本次不计入去向比较。':a.ids[0]===second?'本次命中 B2 的第二名。':a.ids[0]===r.a.B2.ranks[2][0]?'本次命中 B2 的第三名。':'本次命中 B2 排名更低的词元。';
+ $('inspect').innerHTML='<h3>'+arm+'　'+esc(a.o)+'　<span class="hint">生成 ID　'+a.ids.join(' · ')+'</span></h3>'+
+ '<div class="hint">原句中目标词位置 '+a.at.join('、')+'，提示末位 '+a.pos+'，预测首个译文词元的位置 '+(a.pos+1)+'。均从 0 起算。</div>'+
+ '<div class="grid"><table><thead><tr><th>名次</th><th>词元</th><th>ID</th><th>logit</th></tr></thead><tbody>'+
+ a.ranks.map(([t,s,v],i)=>'<tr class="'+(t===a.ids[0]?'chosen':'')+'"><td>'+(a.ranks.findIndex(z=>z[2]===v)+1)+(t===a.ids[0]?' ✓':'')+'</td><td>'+esc(s)+'</td><td>'+t+'</td><td>'+v+'</td></tr>').join('')+
+ '</tbody></table><div class="readout"><b>'+claim+'</b><br>'+(r.stable?'早期四次的第二名均为 '+esc(r.a.B2.ranks[1][1])+'。':'早期没有四次都唯一排第二的词元。')+'<p class="hint">✓ 标出实际生成的首词元。并列时以实际输出为准。单个词元可能只编码一个字节。</p></div></div>'
+}
+function choose(model,target){
+ m=model;id=target;arm='G1';$('filter').value='all';$('search').value='';renderList(true);
+ if(mobile())$('drawer').open=false
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){id=b.dataset.id;arm='G1';$('list').querySelectorAll('button').forEach(z=>z.setAttribute('aria-current',z===b));renderCase();if(mobile())$('drawer').open=false}};
+$('current').onclick=e=>{const b=e.target.closest('button');if(b){arm=b.dataset.arm;inspect()}};
+$('filter').onchange=$('search').oninput=()=>{arm='G1';renderList()};
+$('reset').onclick=()=>{$('filter').value='all';$('search').value='';renderList(true)};
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>choose(...b.dataset.case.split(',')));
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>choose(b.dataset.m,id));
+choose(m,id);
+matchMedia('(max-width:760px)').addEventListener('change',e=>{$('drawer').open=!e.matches});
+</script></html>

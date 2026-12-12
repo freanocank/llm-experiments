@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "experiment_id": "nethack-agent-interp",
+  "run_id": "2026-12-12_nle_readout_12",
+  "created_utc": "2026-12-12T15:07:33.557636+00:00",
+  "status": "complete",
+  "validation_status": "passed",
+  "question": "不使用目标坐标或候选轴，只比较同图两个请求的输出，能否读出正确动作并迁移到非对称目标排列？",
+  "baseline_run_id": "2026-12-12_nle_causal_10",
+  "changes_from_baseline": [
+    "New orthogonal task geometry. Four coordinate statements, paired readout and matched coordinate binding check."
+  ],
+  "code": {
+    "commit": "c556117f1fa35940754e0b08bee558435c9193e8",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "dependencies_file": null,
+    "node": "v26.8.2",
+    "dsh": "0.1.5-rc.1",
+    "packages": {
+      "mlx": "0.32.2",
+      "mlx-vlm": "0.7.1",
+      "transformers": "5.17.0",
+      "tokenizers": "0.23.2",
+      "jinja2": "3.1.6",
+      "numpy": "2.5.3"
+    },
+    "engine": {
+      "python": "3.13.13",
+      "nle": "1.3.0"
+    },
+    "analysis": {
+      "python": "3.14.7",
+      "packages": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pypdf": "6.12.2",
+        "playwright": "1.60.0",
+        "markdown-it-py": "4.2.0"
+      }
+    }
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "MLX affine 4-bit, group size 64",
+    "device": "Metal GPU"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": 1,
+    "eos_token_ids": null,
+    "enable_thinking": false,
+    "direction_token_ids": {
+      "north": 59810,
+      "east": 58463,
+      "south": 64240,
+      "west": 10717
+    },
+    "forced_prefix_ids": [
+      248058,
+      198,
+      27,
+      1628,
+      28,
+      2587,
+      930,
+      7681,
+      29,
+      198,
+      27,
+      15704,
+      28,
+      18498,
+      29,
+      198
+    ],
+    "map_seed": 12141000,
+    "display_seed_offset": 1000000,
+    "other_stop_rules": "One O17 direction per dsh request, two requests for two-step trajectories.",
+    "postprocessing": "Four direction logits, lowest token ID on ties.",
+    "order_seed": 121212,
+    "table_order_seed": 12121217
+  },
+  "command": "bash inputs/reproduce.sh full && python3 -B inputs/audit_archive.py",
+  "inputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/archived.py",
+      "bytes": 3679,
+      "sha256": "5f7ca1ccd6dbf4b92d622cc8045f186c9eb18770a8e9722a9cde38e6bdb69051"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/audit_archive.py",
+      "bytes": 2083,
+      "sha256": "477b6a7ed596defcb9c572ec3b03325d1aa46aeb8a65824825dbcf7b90f72dff"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/config.json",
+      "bytes": 1427,
+      "sha256": "4262261cd613560167c4311f377afa5b63c7ae9d790c0d0c1578813dd9bebba5"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/contrast_engine.py",
+      "bytes": 4552,
+      "sha256": "d78c7f2315242b047d87d649199a13788ae459bcc0a05d9ee9a0edb01f04ea92"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/coord_check.py",
+      "bytes": 17866,
+      "sha256": "8cd468100eac2fa801f03b7a688c6094c72f2b3df12d63766e6a0bfc98203eaf"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/coord_plan.md",
+      "bytes": 1415,
+      "sha256": "572ada47e1f01a36a056bb269b357b2ef27f8d0b4ded5e50c7276434f7b1b2e4"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/coords.py",
+      "bytes": 4494,
+      "sha256": "c72965dd6a54d37ec6d56ba87a2ce478cb49ed424571a069d6b1db66c1b8ee5b"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/dsh.mjs",
+      "bytes": 3082,
+      "sha256": "ad74110f403693003defa035be6825fe75c5f16708d80f742d0cd33717c7c043"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/enact.py",
+      "bytes": 5194,
+      "sha256": "b7f59d307a217d1c20602961242b956c2008f6c9474e92716ee7680148630f80"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/independent.py",
+      "bytes": 7270,
+      "sha256": "f24a4d1778b5c0b1423888b0d268f3622cbb93265cd030edcd25e88bd50024c7"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/initialize.py",
+      "bytes": 3458,
+      "sha256": "e08b62887b327b2a57c8cc6b6dff1a7fbc2497f016310d76ac3451c984cfecba"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/maps_plan.md",
+      "bytes": 2310,
+      "sha256": "01181e8c58edcaee893bd490755d894ba1214f6ab46360485d2f1e1c6312c5a6"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/plan.md",
+      "bytes": 2013,
+      "sha256": "5ae07457e4d414b8b7e20cba81af0ff328c63ecdbc1456ee9cf2eb0816fec417"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/policy.py",
+      "bytes": 7674,
+      "sha256": "961d5b2f0251b8351ee599a1e93dc3e61616dd56dd9013ff4a3433a12fa26ff6"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/probe.py",
+      "bytes": 5964,
+      "sha256": "3f59e75514a82dab31e30677aee390f9b1671664bca797d66fb0f3bc495c4624"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/readout.py",
+      "bytes": 7137,
+      "sha256": "e07d811b6e549d42d0890dc9789a625263aef88e71e699c2217e5b584b5f5643"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/reproduce.sh",
+      "bytes": 1618,
+      "sha256": "cdbe23409dde9a021574a4c772cb7f0724622511b025c017efd293d89a8c438e"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/routes_plan.md",
+      "bytes": 1896,
+      "sha256": "ce83e6aceee2073e9c0dc325d82ee81710cdc02f43c2e0f6ce70fc8fa317239c"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/wild_design.py",
+      "bytes": 3329,
+      "sha256": "d8535d28ce88bc169a24579136d19c8d452a4edf83f6bbc833c34fb29ca85f7f"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/wild_engine.py",
+      "bytes": 2197,
+      "sha256": "415b0370dc87037dac3223fcf7d445968277799fc99f671ce1e566334d2eeb82"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_budget_06/outputs/wild_seeds.json",
+      "bytes": 3494791,
+      "sha256": "032c5cf1973c7f9e47c7dc58ebfd3042288f26f00730cee9695e0eae2b945427"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_10/outputs/contrast_seeds.json",
+      "bytes": 591779,
+      "sha256": "c5da11136dc47f0f4c0b055496a7a621f965cdfaf7332b471fe1d12264566894"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_causal_10/outputs/interventions.jsonl",
+      "bytes": 3483373,
+      "sha256": "fc69ee055d0757f771230ba5aabb34dd331624bf024754d4f576786c9c5266b0"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_confirm_09/outputs/contrast_seeds.json",
+      "bytes": 542844,
+      "sha256": "53de9dbd820543549652c8bf6d3c45138b12a86825712b662cdad2dab5ae8c86"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_confirm_09/outputs/swap.jsonl",
+      "bytes": 519254,
+      "sha256": "26ff25204c1c1d97a9ffbde72008fa40e03dcd3a89de83bcb6be5eff216048d3"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_context_07/outputs/wild_seeds.json",
+      "bytes": 1769961,
+      "sha256": "661a507879cacd2edbc038adea13f126642024e2acc9d59de2905c8098e6ee41"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_decisions_08/outputs/contrast_calls.jsonl",
+      "bytes": 779709,
+      "sha256": "df87ffc39ce05f12191ca6b1582d20323c420bcb6979c413e9b3e654c62d1c7e"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_decisions_08/outputs/contrast_seeds.json",
+      "bytes": 611471,
+      "sha256": "d9615f100eeaa90dbdcbf39a5ed524d42592c982755eeb1a573b8971f5a0d07e"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_decisions_08/outputs/follow_seeds.json",
+      "bytes": 1204624,
+      "sha256": "20caa4770e08d4b7f915bb50f45c7dabdf5bb7403fb4d7331cf870b2398b819a"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_decisions_08/outputs/generalize_1p5b.jsonl",
+      "bytes": 682507,
+      "sha256": "ca7e669035e7c78417b554ca3713e1e29232299be99b295aeadb7cbc506e0241"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_decisions_08/outputs/generalize_7b.jsonl",
+      "bytes": 673172,
+      "sha256": "35937dc8860fb8ece269994383a4c1e2bc12b8460f8e04945350e8134c831e46"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_decisions_08/outputs/wild_seeds.json",
+      "bytes": 1680885,
+      "sha256": "3644a82b5b8790674595dd25d484c2695b3d741c34d6404dc3f42730a0984261"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_recovery_05/outputs/wild_seeds.json",
+      "bytes": 658233,
+      "sha256": "6384c0c92e91e2f787a591b816d4c044bd6a66f7afd05f94ba3ee3da2d72c2b8"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_transfer_04/outputs/wild_seeds.json",
+      "bytes": 96527,
+      "sha256": "51c5c06befe6ec2e40aeb8e881bbe00827236b728cef7811b42becce3e098cc9"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/archived.json",
+      "bytes": 1329,
+      "sha256": "57bffe4fbbe23f09d9943c648346807daba72e72e74599422384c40fba43e6ca"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/archived.md",
+      "bytes": 985,
+      "sha256": "d3a4ca05888744a4ce53d9cff0f12a6a6d7c6f09bb98085fd197b912dfd6f498"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/calls.jsonl",
+      "bytes": 2636564,
+      "sha256": "60f13cb41d1530a79fe8be5843c3c8f1dd520212a72825048a9f19072b3c5f1c"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/contrast_map_lock.json",
+      "bytes": 336,
+      "sha256": "4520e708b516c9e92e838c3ecdce42785da865aa253ee95485473bb3d3e61b97"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/contrast_seeds.json",
+      "bytes": 565965,
+      "sha256": "7284aeddb907822ae409b79ffa1e80280410ee799878c500035e0a18d782d87f"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/coord_calls.jsonl",
+      "bytes": 1669584,
+      "sha256": "31501dab48dd95ef6bb0ec6cecc4d96d35d1a840b687bbebc5007364c75aa5b5"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/coord_check.json",
+      "bytes": 80548,
+      "sha256": "8c1c194a573ae8384e7dc45b09a24a17aca73ef31ae2662908a254ad67c814c4"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/coord_check.md",
+      "bytes": 3152,
+      "sha256": "7da0cac93a4313fb5d2b18b1225ec585bc41c2cc9d7939a388c42f2a074ff4f0"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/coord_lock.json",
+      "bytes": 101763,
+      "sha256": "dbb4bffe24916e0b9d33bdb133c1ae43a412656c73dd7b8c81d33fbaeb3b48d7"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/enacted.jsonl",
+      "bytes": 37596,
+      "sha256": "cbb446afb1e0ff92b347032a75979db452f968baf7cef31eaeb59e4916f5af64"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/policies.jsonl",
+      "bytes": 10268,
+      "sha256": "e7c24edd42b1af483d913a4fc5a309dfc37eb468efda98e00bd8ba23b23d0b9a"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/readout.json",
+      "bytes": 109984,
+      "sha256": "65f0a83b46eda8f39a4959964ca16f5373961b5e92d5bdaa2c127fa4c1fda0f7"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/readout.md",
+      "bytes": 2341,
+      "sha256": "699bed9514ec725332b645f560d42b8fec13270195b60329bc11ec10a3c982a4"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/request_lock.json",
+      "bytes": 35349,
+      "sha256": "54bcb124c95a78cdb664ae25d822d5a09005387fc285da5265164bd2e45899a3"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/route_lock.json",
+      "bytes": 703,
+      "sha256": "dbb787ca201716c51d46405224c894848f10c579a834a16909d517f45fcd7029"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/routes.jsonl",
+      "bytes": 251557,
+      "sha256": "f757a32b3cc85e7b98d533a888a1ebe7e0b395a9d48d387fdf4722a3fad5f529"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/wild_lock.json",
+      "bytes": 1502,
+      "sha256": "f37e4f439e6f48a865f59711adad3293533db63aa93ea0d004550b6bf792f647"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/archived.log",
+      "bytes": 427,
+      "sha256": "8eaaea2e2cfba20d9b8442ff43586f4c73e6d0923edb6c5b4f3d7c2fef7cef9c"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/coord_check.log",
+      "bytes": 429,
+      "sha256": "bbfc52708f5d8d8a3b0f709b31f2a5a52da006355bbb47d4d2eb7a3194811dcc"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/enact.log",
+      "bytes": 191,
+      "sha256": "663beb09d8131c8623ca085c661f7af2e773094ac33d7090c9a9f4b4e93dab89"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/full.log",
+      "bytes": 2500,
+      "sha256": "1f6b4a7548a5640feddbc1250a37c13ac26b14decb481a283c4e77d45cc33cab"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/maps.log",
+      "bytes": 578,
+      "sha256": "3910ab11e7c25b6b79cd189d079c2fddd0973eb41a40861837065693fa80331d"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/maps_verify.log",
+      "bytes": 578,
+      "sha256": "3910ab11e7c25b6b79cd189d079c2fddd0973eb41a40861837065693fa80331d"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/preflight.log",
+      "bytes": 182,
+      "sha256": "0def205aa9687463b2fc44bf09a3ca704c40fdb11aa9b657d19c098f1aa0deb4"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/probe.log",
+      "bytes": 1147,
+      "sha256": "047f1d30cdcfdf82c39980848f520b7831e2a936e3305ac7a28087e91c0328f3"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/readout.log",
+      "bytes": 298,
+      "sha256": "04488703390c42dc8442938cecc279bd842428a31e9823b67ade1ca0887b4384"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/routes.log",
+      "bytes": 252,
+      "sha256": "de29744fef5904344919bdf920eb215ba8c3be7f63a68416208e71278172fdab"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/routes_verify.log",
+      "bytes": 175,
+      "sha256": "22ff21ebb9795ee0811c698ef775110c1c805c3a9e041bbf8322c37b8954d890"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/table.log",
+      "bytes": 690,
+      "sha256": "18522a3101497ac27bd478233149f86f9c85d9b199e177ea14ff91bec3872d6f"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/table_lock.log",
+      "bytes": 165,
+      "sha256": "a4d4f1bc8e0d143af7bb33099ae05bad84388c49967b3bda4c993e453f01df3d"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/verify.log",
+      "bytes": 1249,
+      "sha256": "26f4a4c1a68febf0cf9921fedb251f0619900af93f6556c2b67c3b3d89337017"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/README.md",
+      "bytes": 2283,
+      "sha256": "13c09cc1897efe2f8af9f9952f7cdb031717d2108d895a92f15524cc91dd36d2"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_nle_readout_12/README_ZH.md",
+      "bytes": 2420,
+      "sha256": "88b1b1f700e5df97dd43bfa626ff0da7c2b017fac474b642001012d986e5c9b6"
+    }
+  ],
+  "notes": [
+    "2,020 candidates. 24 new perpendicular-goal starts, 192 reference routes, 480 dsh proposals including neutral. Offline decoder uses both requests and all four logits. It was not executed as a policy.",
+    "Planned Holm-corrected room tests supported an improvement over raw coordinate decisions, not over raw neutral decisions. Retrospective readout on Studies 08–10 is descriptive.",
+    "Separate table-binding test designed after Study 11 during readout collection. Same rooms as the primary decoder. 144 actual two-step trials, 288 dsh decisions, 384 real transition branches and independent replays. Correct versus exchanged bindings passed. Only 1/24 rooms had both labels reached under correct tables.",
+    "Local staged locks, no public preregistration. Only local weights, no paid requests. Full checks replay the engine and retokenize, no second full acquisition."
+  ],
+  "completed_utc": "2026-12-12T15:16:14.898610+00:00"
+}

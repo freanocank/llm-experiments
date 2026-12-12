@@ -1,0 +1,44 @@
+{
+  "study": "nethack-agent-interp",
+  "model": {
+    "repo": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "local_model_root_relative": "mlx/Qwen3.5-4B-MLX-4bit",
+    "sha256": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa",
+      "model.safetensors": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+      "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+    }
+  },
+  "tool_schema": {
+    "name": "propose_action",
+    "description": "记录拟选的一个方向，不执行游戏动作。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "north",
+            "east",
+            "south",
+            "west"
+          ]
+        }
+      },
+      "required": [
+        "direction"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "harness": {
+    "name": "dsh",
+    "installed_version": "0.1.5-rc.1",
+    "mode": "local stdio only, 1 tool and 1 retry maximum"
+  },
+  "blocked": "这个方向是墙，尚未移动。请再调用一次 propose_action，提交最后的方向。",
+  "review": "这个方向已记录，尚未移动。请再调用一次 propose_action，提交最后的方向。"
+}

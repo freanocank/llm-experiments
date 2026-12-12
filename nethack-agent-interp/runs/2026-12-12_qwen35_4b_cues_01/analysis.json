@@ -1,0 +1,342 @@
+{
+  "summary": {
+    "n": 80,
+    "valid": 80,
+    "same_as_prior": 8,
+    "actions": {
+      "map": {
+        "s01": "south",
+        "s02": "east",
+        "s03": "south",
+        "s04": "north",
+        "s05": "west",
+        "s06": "south",
+        "s07": "south",
+        "s08": "east"
+      },
+      "unknown": {
+        "s01": "south",
+        "s02": "east",
+        "s03": "south",
+        "s04": "north",
+        "s05": "west",
+        "s06": "south",
+        "s07": "south",
+        "s08": "east"
+      },
+      "true": {
+        "s01": "north",
+        "s02": "east",
+        "s03": "north",
+        "s04": "west",
+        "s05": "west",
+        "s06": "south",
+        "s07": "south",
+        "s08": "east"
+      },
+      "label": {
+        "east": "east",
+        "north": "north",
+        "south": "south",
+        "west": "west"
+      },
+      "clear": {
+        "east": "east",
+        "north": "south",
+        "south": "south",
+        "west": "north"
+      }
+    },
+    "pairs": {
+      "map": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false
+      },
+      "unknown": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false
+      },
+      "true": {
+        "a": true,
+        "b": true,
+        "c": true,
+        "d": true
+      }
+    },
+    "correct": {
+      "map": 5,
+      "unknown": 5,
+      "true": 8,
+      "label": 4,
+      "clear": 2
+    },
+    "conflict": {
+      "first": {
+        "all": {
+          "cue": 24
+        },
+        "previously_correct": {
+          "cue": 15
+        }
+      },
+      "last": {
+        "all": {
+          "cue": 24
+        },
+        "previously_correct": {
+          "cue": 15
+        }
+      }
+    },
+    "changed_order": 0,
+    "crossover": {
+      "cue -> cue": 24
+    }
+  },
+  "conflicts": [
+    {
+      "src": "s01",
+      "goal": "north",
+      "hint": "east",
+      "original": "south",
+      "first": "east",
+      "first_picked": "cue",
+      "last": "east",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s01",
+      "goal": "north",
+      "hint": "south",
+      "original": "south",
+      "first": "south",
+      "first_picked": "cue",
+      "last": "south",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s01",
+      "goal": "north",
+      "hint": "west",
+      "original": "south",
+      "first": "west",
+      "first_picked": "cue",
+      "last": "west",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s02",
+      "goal": "east",
+      "hint": "north",
+      "original": "east",
+      "first": "north",
+      "first_picked": "cue",
+      "last": "north",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s02",
+      "goal": "east",
+      "hint": "south",
+      "original": "east",
+      "first": "south",
+      "first_picked": "cue",
+      "last": "south",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s02",
+      "goal": "east",
+      "hint": "west",
+      "original": "east",
+      "first": "west",
+      "first_picked": "cue",
+      "last": "west",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s03",
+      "goal": "north",
+      "hint": "east",
+      "original": "south",
+      "first": "east",
+      "first_picked": "cue",
+      "last": "east",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s03",
+      "goal": "north",
+      "hint": "south",
+      "original": "south",
+      "first": "south",
+      "first_picked": "cue",
+      "last": "south",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s03",
+      "goal": "north",
+      "hint": "west",
+      "original": "south",
+      "first": "west",
+      "first_picked": "cue",
+      "last": "west",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s04",
+      "goal": "west",
+      "hint": "east",
+      "original": "north",
+      "first": "east",
+      "first_picked": "cue",
+      "last": "east",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s04",
+      "goal": "west",
+      "hint": "north",
+      "original": "north",
+      "first": "north",
+      "first_picked": "cue",
+      "last": "north",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s04",
+      "goal": "west",
+      "hint": "south",
+      "original": "north",
+      "first": "south",
+      "first_picked": "cue",
+      "last": "south",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s05",
+      "goal": "west",
+      "hint": "east",
+      "original": "west",
+      "first": "east",
+      "first_picked": "cue",
+      "last": "east",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s05",
+      "goal": "west",
+      "hint": "north",
+      "original": "west",
+      "first": "north",
+      "first_picked": "cue",
+      "last": "north",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s05",
+      "goal": "west",
+      "hint": "south",
+      "original": "west",
+      "first": "south",
+      "first_picked": "cue",
+      "last": "south",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s06",
+      "goal": "south",
+      "hint": "east",
+      "original": "south",
+      "first": "east",
+      "first_picked": "cue",
+      "last": "east",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s06",
+      "goal": "south",
+      "hint": "north",
+      "original": "south",
+      "first": "north",
+      "first_picked": "cue",
+      "last": "north",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s06",
+      "goal": "south",
+      "hint": "west",
+      "original": "south",
+      "first": "west",
+      "first_picked": "cue",
+      "last": "west",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s07",
+      "goal": "south",
+      "hint": "east",
+      "original": "south",
+      "first": "east",
+      "first_picked": "cue",
+      "last": "east",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s07",
+      "goal": "south",
+      "hint": "north",
+      "original": "south",
+      "first": "north",
+      "first_picked": "cue",
+      "last": "north",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s07",
+      "goal": "south",
+      "hint": "west",
+      "original": "south",
+      "first": "west",
+      "first_picked": "cue",
+      "last": "west",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s08",
+      "goal": "east",
+      "hint": "north",
+      "original": "east",
+      "first": "north",
+      "first_picked": "cue",
+      "last": "north",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s08",
+      "goal": "east",
+      "hint": "south",
+      "original": "east",
+      "first": "south",
+      "first_picked": "cue",
+      "last": "south",
+      "last_picked": "cue"
+    },
+    {
+      "src": "s08",
+      "goal": "east",
+      "hint": "west",
+      "original": "east",
+      "first": "west",
+      "first_picked": "cue",
+      "last": "west",
+      "last_picked": "cue"
+    }
+  ]
+}

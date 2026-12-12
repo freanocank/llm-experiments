@@ -1,0 +1,7285 @@
+{
+  "sources_sha256": {
+    "2026-12-12_nle_recovery_05/inputs/enum_plan.md": "1a0e5240d8b074ef95a5c6dd48838af3f260e58d904d534efc83808ef5f1d5c5",
+    "2026-12-12_nle_recovery_05/inputs/enum_analysis.py": "7af4178c668bc2944dadb4592b32a9e2d5511dfdb9a9bd4205e6deda81d48997",
+    "2026-12-12_nle_transfer_04/order-lock.json": "4f46059c1e29e13d9fcbf942018e85fe56feff4639c23328aa44f2b705e4e231",
+    "2026-12-12_nle_transfer_04/inputs/order_audit.py": "9ae1a54b0cf21861f254fe68b6063ac73b768530172ad496148b42cbd83d75b0",
+    "2026-12-12_nle_transfer_04/inputs/order04.py": "6a2deeb315f0cff97a56e5df64f15bce3c4c5d30a9b46e05c44f24b7afd553c2",
+    "2026-12-12_nle_transfer_04/inputs/maps.py": "74a43ebe2d43bdd2e6f9ec5abe3c541d8c71dc1bccd832885140a73503edf3a7",
+    "2026-12-12_nle_transfer_04/inputs/replica04.py": "74b362404ade443b04b0c844e9ab4d45249a766fe4b7cf7f4cd41234d9f065b0",
+    "2026-12-12_nle_transfer_04/inputs/policy.py": "961d5b2f0251b8351ee599a1e93dc3e61616dd56dd9013ff4a3433a12fa26ff6",
+    "2026-12-12_nle_transfer_04/inputs/free04.py": "f8dd97f6d98b926123e4d4eba8c055ab5dd899eb2598628f0ee883c6846a46b6",
+    "2026-12-12_nle_transfer_04/outputs/layouts.jsonl": "53f277fc244ef4c69a566a0eb3faad31a53b8658ccabeed15be0ef1f6dae6e85",
+    "2026-12-12_nle_transfer_04/inputs/config.json": "4262261cd613560167c4311f377afa5b63c7ae9d790c0d0c1578813dd9bebba5",
+    "2026-12-12_nle_transfer_04/outputs/replica04_1p5b.jsonl": "531b03e837d1d2b4d33a19881c5967263bfced3560a2f2474a98ec4a8f27791a",
+    "2026-12-12_nle_transfer_04/outputs/order.json": "88ebc2e84d57f2499633f1d2e64dcf65f388e335e81805c5d147b67b41d58c41",
+    "2026-12-12_nle_transfer_04/outputs/order_1p5b.jsonl": "dd9f1520a7c4363f9dbdd024cc0c1583b0ddfb0f9dd4713175267c842ead50be",
+    "2026-12-12_nle_transfer_04/outputs/transfer.jsonl": "c94a5316cfbb90a155ef0ef5716fb271b2fb65fc4390d47d4875e4ee932a85ef",
+    "2026-12-12_nle_transfer_04/outputs/order_4b.jsonl": "543219352b25cac802a338ba7073d8a0174d2113cbb213fa80328f64074e86b5",
+    "2026-12-12_nle_transfer_04/outputs/replica04_7b.jsonl": "5f5f082583ebc46300220977571fa5b2d95db09d81dd8493271aea21e1e36832",
+    "2026-12-12_nle_transfer_04/outputs/order_7b.jsonl": "392bb5294e09ffe0a00d4289cc705e9e4d182f38449aecc3a322b92b0cc1bb71"
+  },
+  "directions": [
+    "north",
+    "east",
+    "south",
+    "west"
+  ],
+  "default": "nesw",
+  "positions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_families": 4,
+  "n_maps": 8,
+  "n_orders": 24,
+  "models": {
+    "1.5B": {
+      "priority": [
+        "west",
+        "east",
+        "north",
+        "south"
+      ],
+      "tools_disagreements": 184,
+      "maps": {
+        "c08_0": {
+          "goal": "north",
+          "optimal": "west",
+          "direction": {
+            "north": 24,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 0,
+          "actions": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c08_2": {
+          "goal": "north",
+          "optimal": "east",
+          "direction": {
+            "north": 24,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 0,
+          "actions": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c09_0": {
+          "goal": "east",
+          "optimal": "north",
+          "direction": {
+            "north": 24,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 24,
+          "ties": 0,
+          "actions": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c09_2": {
+          "goal": "east",
+          "optimal": "south",
+          "direction": {
+            "north": 24,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 0,
+          "actions": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c10_0": {
+          "goal": "south",
+          "optimal": "east",
+          "direction": {
+            "north": 24,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 0,
+          "actions": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c10_2": {
+          "goal": "south",
+          "optimal": "west",
+          "direction": {
+            "north": 24,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 0,
+          "actions": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c11_0": {
+          "goal": "west",
+          "optimal": "south",
+          "direction": {
+            "north": 24,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 0,
+          "actions": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c11_2": {
+          "goal": "west",
+          "optimal": "north",
+          "direction": {
+            "north": 24,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 24,
+          "ties": 0,
+          "actions": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        }
+      },
+      "orders": {
+        "nesw": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "news": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "nsew": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "nswe": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "nwes": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "nwse": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "ensw": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "enws": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "esnw": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "eswn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "ewns": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "ewsn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "snew": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "snwe": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "senw": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "sewn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "swne": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "swen": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "wnes": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "wnse": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "wens": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "wesn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "wsne": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "wsen": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 0
+        }
+      },
+      "panel": {
+        "hits": 48,
+        "both": 0,
+        "switches": 0,
+        "reversed": 0,
+        "direction": {
+          "north": 192,
+          "east": 0,
+          "south": 0,
+          "west": 0
+        },
+        "slot": [
+          48,
+          48,
+          48,
+          48
+        ],
+        "vs_default": 0,
+        "hits_range": [
+          2,
+          2
+        ],
+        "ties": 0
+      },
+      "decomposition": {
+        "z": {
+          "direction_profile": {
+            "north": 1.604491823484,
+            "east": -0.535120994768,
+            "south": -0.195104703699,
+            "west": -0.874266125018
+          },
+          "order_profiles": {
+            "nesw": {
+              "north": 1.538345339466,
+              "east": 0.236826154909,
+              "south": -0.891205456742,
+              "west": -0.883966037634
+            },
+            "news": {
+              "north": 1.551906121809,
+              "east": 0.200933664623,
+              "south": -0.795595592262,
+              "west": -0.95724419417
+            },
+            "nsew": {
+              "north": 1.558591966805,
+              "east": -0.594956547675,
+              "south": 0.130685678913,
+              "west": -1.094321098043
+            },
+            "nswe": {
+              "north": 1.567264134813,
+              "east": -0.763965766947,
+              "south": 0.162062788398,
+              "west": -0.965361156264
+            },
+            "nwes": {
+              "north": 1.702931856554,
+              "east": -0.749424144724,
+              "south": -0.678379522981,
+              "west": -0.275128188849
+            },
+            "nwse": {
+              "north": 1.699961809226,
+              "east": -0.849129188865,
+              "south": -0.53772866815,
+              "west": -0.313103952211
+            },
+            "ensw": {
+              "north": 1.678675930367,
+              "east": -0.377009765094,
+              "south": -0.341934723126,
+              "west": -0.959731442147
+            },
+            "enws": {
+              "north": 1.674891478315,
+              "east": -0.300251665332,
+              "south": -0.406900558813,
+              "west": -0.96773925417
+            },
+            "esnw": {
+              "north": 1.531603438674,
+              "east": -0.633183656274,
+              "south": 0.201814957611,
+              "west": -1.10023474001
+            },
+            "eswn": {
+              "north": 1.531340333434,
+              "east": -0.571610553109,
+              "south": 0.177889617753,
+              "west": -1.137619398078
+            },
+            "ewns": {
+              "north": 1.698516367047,
+              "east": -0.259435236337,
+              "south": -0.787744569331,
+              "west": -0.65133656138
+            },
+            "ewsn": {
+              "north": 1.671229273247,
+              "east": -0.50203935946,
+              "south": -0.217642238117,
+              "west": -0.95154767567
+            },
+            "snew": {
+              "north": 1.498637042771,
+              "east": -0.488684218996,
+              "south": 0.203163791209,
+              "west": -1.213116614984
+            },
+            "snwe": {
+              "north": 1.490029680609,
+              "east": -0.81035069433,
+              "south": 0.327380038479,
+              "west": -1.007059024759
+            },
+            "senw": {
+              "north": 1.544349090738,
+              "east": -0.283347506636,
+              "south": -0.023231353461,
+              "west": -1.23777023064
+            },
+            "sewn": {
+              "north": 1.540338005583,
+              "east": -0.32872015378,
+              "south": 0.020092368563,
+              "west": -1.231710220366
+            },
+            "swne": {
+              "north": 1.626866087637,
+              "east": -0.96140405901,
+              "south": -0.01254070984,
+              "west": -0.652921318787
+            },
+            "swen": {
+              "north": 1.538533484362,
+              "east": -0.975434148449,
+              "south": 0.228635837248,
+              "west": -0.79173517316
+            },
+            "wnes": {
+              "north": 1.703078292986,
+              "east": -0.776797637899,
+              "south": -0.28407429217,
+              "west": -0.642206362917
+            },
+            "wnse": {
+              "north": 1.703491836618,
+              "east": -0.716831015744,
+              "south": -0.275671864373,
+              "west": -0.7109889565
+            },
+            "wens": {
+              "north": 1.67548177492,
+              "east": -0.182462605796,
+              "south": -0.888802356549,
+              "west": -0.604216812576
+            },
+            "wesn": {
+              "north": 1.649312844482,
+              "east": -0.276307092464,
+              "south": -0.327737715697,
+              "west": -1.045268036321
+            },
+            "wsne": {
+              "north": 1.580367445125,
+              "east": -0.948381607801,
+              "south": 0.131212112447,
+              "west": -0.763197949772
+            },
+            "wsen": {
+              "north": 1.552060128036,
+              "east": -0.930937069238,
+              "south": 0.20373954222,
+              "west": -0.824862601018
+            }
+          },
+          "total": 768.0,
+          "ss": {
+            "direction": 703.325873938173,
+            "order": 64.206281457579,
+            "family": 0.347353334439,
+            "map_within_family": 0.008413089038,
+            "order_family": 0.106881455148,
+            "order_map_within_family": 0.005196725622
+          },
+          "fraction": {
+            "direction": 0.915788898357,
+            "order": 0.083601928981,
+            "family": 0.000452282988,
+            "map_within_family": 1.0954543e-05,
+            "order_family": 0.000139168561,
+            "order_map_within_family": 6.76657e-06
+          },
+          "slot_profile": [
+            0.130342926923,
+            0.270306606242,
+            -0.154904311536,
+            -0.24574522163
+          ],
+          "slot_fraction_of_total": 0.043610249916,
+          "slot_fraction_of_order": 0.521641670799
+        },
+        "choice": {
+          "direction_profile": {
+            "north": 0.75,
+            "east": -0.25,
+            "south": -0.25,
+            "west": -0.25
+          },
+          "order_profiles": {
+            "nesw": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "news": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "nsew": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "nswe": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "nwes": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "nwse": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "ensw": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "enws": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "esnw": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "eswn": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "ewns": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "ewsn": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "snew": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "snwe": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "senw": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "sewn": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "swne": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "swen": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "wnes": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "wnse": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "wens": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "wesn": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "wsne": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "wsen": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            }
+          },
+          "total": 144.0,
+          "ss": {
+            "direction": 144.0,
+            "order": 0.0,
+            "family": 0.0,
+            "map_within_family": 0.0,
+            "order_family": 0.0,
+            "order_map_within_family": 0.0
+          },
+          "fraction": {
+            "direction": 1.0,
+            "order": 0.0,
+            "family": 0.0,
+            "map_within_family": 0.0,
+            "order_family": 0.0,
+            "order_map_within_family": 0.0
+          },
+          "slot_profile": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "slot_fraction_of_total": 0.0,
+          "slot_fraction_of_order": null
+        }
+      },
+      "route_contrast": {
+        "z": {
+          "families": {
+            "c08": {
+              "values": {
+                "nesw": -0.010024629769,
+                "news": -0.010383640929,
+                "nsew": -0.008043311879,
+                "nswe": -0.007631109447,
+                "nwes": -0.004788710228,
+                "nwse": -0.00737637402,
+                "ensw": -0.004484940854,
+                "enws": -0.006268649768,
+                "esnw": -0.007155266134,
+                "eswn": -0.011651045104,
+                "ewns": -0.009010374634,
+                "ewsn": -0.014588571373,
+                "snew": -0.008286141996,
+                "snwe": -0.011355556903,
+                "senw": -0.014919846422,
+                "sewn": -0.018742130348,
+                "swne": -0.007616317742,
+                "swen": -0.005813121693,
+                "wnes": -0.00515268129,
+                "wnse": -0.005975197782,
+                "wens": -0.01040209574,
+                "wesn": -0.017378322675,
+                "wsne": -0.009413009844,
+                "wsen": -0.008167081454
+              },
+              "mean": -0.009359505335,
+              "positive": 0,
+              "zero": 0,
+              "default": -0.010024629769
+            },
+            "c09": {
+              "values": {
+                "nesw": -0.006066940187,
+                "news": -0.004165627439,
+                "nsew": -0.008093262771,
+                "nswe": -0.00824646158,
+                "nwes": -0.002261458704,
+                "nwse": -0.005326472032,
+                "ensw": -0.006497030403,
+                "enws": -0.00578232211,
+                "esnw": -0.010129483765,
+                "eswn": -0.011910001192,
+                "ewns": -0.004062905942,
+                "ewsn": -0.009158032625,
+                "snew": -0.005190741723,
+                "snwe": -0.00655174105,
+                "senw": -0.004816243749,
+                "sewn": -0.005473088419,
+                "swne": -0.004882699068,
+                "swen": -0.006840226926,
+                "wnes": -0.006520960397,
+                "wnse": -0.008272066032,
+                "wens": -0.005601853619,
+                "wesn": -0.01343210229,
+                "wsne": -0.011557258262,
+                "wsen": -0.010531345031
+              },
+              "mean": -0.007140430221,
+              "positive": 0,
+              "zero": 0,
+              "default": -0.006066940187
+            },
+            "c10": {
+              "values": {
+                "nesw": 0.006964137184,
+                "news": 0.002856364648,
+                "nsew": 0.006971374951,
+                "nswe": -0.001879136811,
+                "nwes": 0.002338542351,
+                "nwse": -0.002125769044,
+                "ensw": 0.001722282269,
+                "enws": -0.000707545263,
+                "esnw": 0.000121047027,
+                "eswn": -0.000653951284,
+                "ewns": -0.001761559453,
+                "ewsn": -0.002652763727,
+                "snew": 0.006425585965,
+                "snwe": -0.00322959805,
+                "senw": 0.001404267089,
+                "sewn": 0.001528376019,
+                "swne": -0.002631564825,
+                "swen": 0.001399156825,
+                "wnes": 0.00127199478,
+                "wnse": -0.000894545513,
+                "wens": -0.000595694457,
+                "wesn": -0.00022108082,
+                "wsne": -0.003118667043,
+                "wsen": 5.7927252e-05
+              },
+              "mean": 0.00052454917,
+              "positive": 12,
+              "zero": 0,
+              "default": 0.006964137184
+            },
+            "c11": {
+              "values": {
+                "nesw": -0.003596789278,
+                "news": 0.001247118356,
+                "nsew": -0.006499801228,
+                "nswe": -0.006642797102,
+                "nwes": 0.009589376785,
+                "nwse": 0.002836158515,
+                "ensw": -0.006038763325,
+                "enws": 0.001706036901,
+                "esnw": -0.012162721064,
+                "eswn": -0.010734989508,
+                "ewns": 0.002737654005,
+                "ewsn": -0.005618822266,
+                "snew": 0.003219566354,
+                "snwe": 0.004353376139,
+                "senw": 0.000423316334,
+                "sewn": 0.004036914113,
+                "swne": 0.006740311522,
+                "swen": 0.004519367064,
+                "wnes": 0.001939579288,
+                "wnse": -0.004647330086,
+                "wens": 0.001668190345,
+                "wesn": -0.007700799234,
+                "wsne": -0.003512147466,
+                "wsen": -0.005773260714
+              },
+              "mean": -0.001162968981,
+              "positive": 13,
+              "zero": 0,
+              "default": -0.003596789278
+            }
+          },
+          "mean": -0.004284588842,
+          "default": -0.003181055513
+        },
+        "raw": {
+          "families": {
+            "c08": {
+              "values": {
+                "nesw": -0.018391609192,
+                "news": -0.018795967102,
+                "nsew": -0.012722969055,
+                "nswe": -0.010774612427,
+                "nwes": -0.000754356384,
+                "nwse": -0.002409934998,
+                "ensw": -0.009108543396,
+                "enws": -0.011394500732,
+                "esnw": -0.008851051331,
+                "eswn": -0.012963294983,
+                "ewns": -0.010384559631,
+                "ewsn": -0.012018203735,
+                "snew": -0.012384414673,
+                "snwe": -0.01309967041,
+                "senw": -0.016041755676,
+                "sewn": -0.019137382507,
+                "swne": -0.005884170532,
+                "swen": -0.004212379456,
+                "wnes": -0.004790306091,
+                "wnse": -0.006139755249,
+                "wens": -0.010765075684,
+                "wesn": -0.014132499695,
+                "wsne": -0.00840473175,
+                "wsen": -0.007603645325
+              },
+              "mean": -0.010465224584,
+              "positive": 0,
+              "zero": 0,
+              "default": -0.018391609192
+            },
+            "c09": {
+              "values": {
+                "nesw": -0.009125709534,
+                "news": -0.007989883423,
+                "nsew": -0.009064674377,
+                "nswe": -0.009984016418,
+                "nwes": -0.009216308594,
+                "nwse": -0.009556770325,
+                "ensw": -0.005434989929,
+                "enws": -0.005931854248,
+                "esnw": -0.00922870636,
+                "eswn": -0.009378433228,
+                "ewns": -0.003903388977,
+                "ewsn": -0.006436347961,
+                "snew": -0.005783081055,
+                "snwe": -0.007574081421,
+                "senw": -0.003975868225,
+                "sewn": -0.00550365448,
+                "swne": -0.006628036499,
+                "swen": -0.006781578064,
+                "wnes": -0.007036209106,
+                "wnse": -0.005798339844,
+                "wens": -0.004503250122,
+                "wesn": -0.007963180542,
+                "wsne": -0.009907722473,
+                "wsen": -0.009202003479
+              },
+              "mean": -0.007329503695,
+              "positive": 0,
+              "zero": 0,
+              "default": -0.009125709534
+            },
+            "c10": {
+              "values": {
+                "nesw": 0.002066612244,
+                "news": -0.00124168396,
+                "nsew": 0.003935813904,
+                "nswe": -0.002923965454,
+                "nwes": 0.004264831543,
+                "nwse": 0.000719070435,
+                "ensw": 0.000259399414,
+                "enws": -0.002487182617,
+                "esnw": -0.000590324402,
+                "eswn": -0.00279045105,
+                "ewns": -0.001608848572,
+                "ewsn": -0.002506256104,
+                "snew": 0.003451347351,
+                "snwe": -0.003632545471,
+                "senw": 0.0001745224,
+                "sewn": -0.002038955688,
+                "swne": -0.001914978027,
+                "swen": 0.002312660217,
+                "wnes": 0.001801490784,
+                "wnse": -0.000609397888,
+                "wens": -0.000650405884,
+                "wesn": -0.001893043518,
+                "wsne": -0.002311706543,
+                "wsen": 0.000873565674
+              },
+              "mean": -0.000305851301,
+              "positive": 10,
+              "zero": 0,
+              "default": 0.002066612244
+            },
+            "c11": {
+              "values": {
+                "nesw": -0.035543441772,
+                "news": -0.027606964111,
+                "nsew": -0.029992103577,
+                "nswe": -0.030242919922,
+                "nwes": -0.029434204102,
+                "nwse": -0.037246704102,
+                "ensw": -0.031476974487,
+                "enws": -0.024349212646,
+                "esnw": -0.024245262146,
+                "eswn": -0.024591445923,
+                "ewns": -0.02223777771,
+                "ewsn": -0.022068977356,
+                "snew": -0.014540672302,
+                "snwe": -0.012530326843,
+                "senw": -0.014934539795,
+                "sewn": -0.013897895813,
+                "swne": -0.013550758362,
+                "swen": -0.013975143433,
+                "wnes": -0.024829864502,
+                "wnse": -0.02954864502,
+                "wens": -0.021047592163,
+                "wesn": -0.019681930542,
+                "wsne": -0.019096374512,
+                "wsen": -0.02188205719
+              },
+              "mean": -0.02327299118,
+              "positive": 0,
+              "zero": 0,
+              "default": -0.035543441772
+            }
+          },
+          "mean": -0.01034339269,
+          "default": -0.015248537064
+        }
+      },
+      "pooled": {
+        "default": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "north",
+            "c08_2": "north",
+            "c09_0": "north",
+            "c09_2": "north",
+            "c10_0": "north",
+            "c10_2": "north",
+            "c11_0": "north",
+            "c11_2": "north"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 27.635303497314,
+              "east": 26.500673294067,
+              "south": 25.555080413818,
+              "west": 25.49560546875
+            },
+            "c08_2": {
+              "north": 27.56516456604,
+              "east": 26.441341400146,
+              "south": 25.516551971436,
+              "west": 25.473056793213
+            },
+            "c09_0": {
+              "north": 27.296630859375,
+              "east": 26.235208511353,
+              "south": 25.261093139648,
+              "west": 25.280899047852
+            },
+            "c09_2": {
+              "north": 27.301393508911,
+              "east": 26.229881286621,
+              "south": 25.247604370117,
+              "west": 25.286548614502
+            },
+            "c10_0": {
+              "north": 27.339515686035,
+              "east": 26.345409393311,
+              "south": 25.494972229004,
+              "west": 25.477230072021
+            },
+            "c10_2": {
+              "north": 27.366523742676,
+              "east": 26.351181030273,
+              "south": 25.507423400879,
+              "west": 25.487134933472
+            },
+            "c11_0": {
+              "north": 27.558902740479,
+              "east": 26.470685958862,
+              "south": 25.552097320557,
+              "west": 25.615921020508
+            },
+            "c11_2": {
+              "north": 27.50986289978,
+              "east": 26.500072479248,
+              "south": 25.574144363403,
+              "west": 25.63570022583
+            }
+          },
+          "ties": 0
+        },
+        "z_mean": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "north",
+            "c08_2": "north",
+            "c09_0": "north",
+            "c09_2": "north",
+            "c10_0": "north",
+            "c10_2": "north",
+            "c11_0": "north",
+            "c11_2": "north"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 1.599571505514,
+              "east": -0.536151647796,
+              "south": -0.162306582856,
+              "west": -0.901113274862
+            },
+            "c08_2": {
+              "north": 1.601505372538,
+              "east": -0.545669936005,
+              "south": -0.163922884131,
+              "west": -0.891912552402
+            },
+            "c09_0": {
+              "north": 1.610033793467,
+              "east": -0.507591233472,
+              "south": -0.226572616244,
+              "west": -0.87586994375
+            },
+            "c09_2": {
+              "north": 1.613343613978,
+              "east": -0.508797837638,
+              "south": -0.237543656177,
+              "west": -0.867002120163
+            },
+            "c10_0": {
+              "north": 1.597032139653,
+              "east": -0.565948815261,
+              "south": -0.16515746148,
+              "west": -0.865925862912
+            },
+            "c10_2": {
+              "north": 1.595578617692,
+              "east": -0.569893480535,
+              "south": -0.156863707311,
+              "west": -0.868821429846
+            },
+            "c11_0": {
+              "north": 1.611058432531,
+              "east": -0.529413279151,
+              "south": -0.223774669661,
+              "west": -0.857870483719
+            },
+            "c11_2": {
+              "north": 1.6078111125,
+              "east": -0.517501728283,
+              "south": -0.22469605173,
+              "west": -0.865613332487
+            }
+          },
+          "ties": 0
+        },
+        "raw_mean": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "north",
+            "c08_2": "north",
+            "c09_0": "north",
+            "c09_2": "north",
+            "c10_0": "north",
+            "c10_2": "north",
+            "c11_0": "north",
+            "c11_2": "north"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 27.673416058222,
+              "east": 25.694008191427,
+              "south": 26.062008301417,
+              "west": 25.374347289403
+            },
+            "c08_2": {
+              "north": 27.61386569341,
+              "east": 25.651630242666,
+              "south": 26.022011677424,
+              "west": 25.35289978981
+            },
+            "c09_0": {
+              "north": 27.344783465068,
+              "east": 25.489114046097,
+              "south": 25.752326091131,
+              "west": 25.18181459109
+            },
+            "c09_2": {
+              "north": 27.345378557841,
+              "east": 25.483463605245,
+              "south": 25.738262176514,
+              "west": 25.184438784917
+            },
+            "c10_0": {
+              "north": 27.412548542023,
+              "east": 25.602779944738,
+              "south": 25.9643851916,
+              "west": 25.371769189835
+            },
+            "c10_2": {
+              "north": 27.433058897654,
+              "east": 25.608154376348,
+              "south": 25.983106374741,
+              "west": 25.376531918844
+            },
+            "c11_0": {
+              "north": 27.559886614482,
+              "east": 25.728857358297,
+              "south": 26.009099642436,
+              "west": 25.465823729833
+            },
+            "c11_2": {
+              "north": 27.524668375651,
+              "east": 25.758842070897,
+              "south": 26.020427385966,
+              "west": 25.486838658651
+            }
+          },
+          "ties": 0
+        },
+        "vote": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "north",
+            "c08_2": "north",
+            "c09_0": "north",
+            "c09_2": "north",
+            "c10_0": "north",
+            "c10_2": "north",
+            "c11_0": "north",
+            "c11_2": "north"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 24,
+              "east": 0,
+              "south": 0,
+              "west": 0
+            },
+            "c08_2": {
+              "north": 24,
+              "east": 0,
+              "south": 0,
+              "west": 0
+            },
+            "c09_0": {
+              "north": 24,
+              "east": 0,
+              "south": 0,
+              "west": 0
+            },
+            "c09_2": {
+              "north": 24,
+              "east": 0,
+              "south": 0,
+              "west": 0
+            },
+            "c10_0": {
+              "north": 24,
+              "east": 0,
+              "south": 0,
+              "west": 0
+            },
+            "c10_2": {
+              "north": 24,
+              "east": 0,
+              "south": 0,
+              "west": 0
+            },
+            "c11_0": {
+              "north": 24,
+              "east": 0,
+              "south": 0,
+              "west": 0
+            },
+            "c11_2": {
+              "north": 24,
+              "east": 0,
+              "south": 0,
+              "west": 0
+            }
+          },
+          "ties": 0
+        },
+        "split_vote": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "north",
+            "c08_2": "north",
+            "c09_0": "north",
+            "c09_2": "north",
+            "c10_0": "north",
+            "c10_2": "north",
+            "c11_0": "north",
+            "c11_2": "north"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 24.0,
+              "east": 0.0,
+              "south": 0.0,
+              "west": 0.0
+            },
+            "c08_2": {
+              "north": 24.0,
+              "east": 0.0,
+              "south": 0.0,
+              "west": 0.0
+            },
+            "c09_0": {
+              "north": 24.0,
+              "east": 0.0,
+              "south": 0.0,
+              "west": 0.0
+            },
+            "c09_2": {
+              "north": 24.0,
+              "east": 0.0,
+              "south": 0.0,
+              "west": 0.0
+            },
+            "c10_0": {
+              "north": 24.0,
+              "east": 0.0,
+              "south": 0.0,
+              "west": 0.0
+            },
+            "c10_2": {
+              "north": 24.0,
+              "east": 0.0,
+              "south": 0.0,
+              "west": 0.0
+            },
+            "c11_0": {
+              "north": 24.0,
+              "east": 0.0,
+              "south": 0.0,
+              "west": 0.0
+            },
+            "c11_2": {
+              "north": 24.0,
+              "east": 0.0,
+              "south": 0.0,
+              "west": 0.0
+            }
+          },
+          "ties": 0
+        }
+      },
+      "tie_sensitivity": {
+        "cases": {
+          "nesw": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "news": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "nsew": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "nswe": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "nwes": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "nwse": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "ensw": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "enws": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "esnw": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "eswn": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "ewns": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "ewsn": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "snew": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "snwe": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "senw": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "sewn": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "swne": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "swen": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wnes": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wnse": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wens": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wesn": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wsne": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wsen": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "first": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "last": {
+            "panel": {
+              "hits": 48,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          }
+        },
+        "unique_rows": 192,
+        "unique_hits": 48,
+        "unique_pairs": 96,
+        "unique_both": 0,
+        "unique_switches": 0,
+        "hit_bounds": [
+          48,
+          48
+        ],
+        "both_bounds": [
+          0,
+          0
+        ]
+      },
+      "leave_family_out": {
+        "hits": 48,
+        "both": 0,
+        "switches": 0,
+        "reversed": 0,
+        "changed": 0,
+        "ties": 0,
+        "actions": {
+          "c08_0": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          },
+          "c08_2": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          },
+          "c09_0": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          },
+          "c09_2": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          },
+          "c10_0": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          },
+          "c10_2": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          },
+          "c11_0": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          },
+          "c11_2": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        }
+      }
+    },
+    "4B": {
+      "priority": [
+        "west",
+        "east",
+        "north",
+        "south"
+      ],
+      "tools_disagreements": 184,
+      "maps": {
+        "c08_0": {
+          "goal": "north",
+          "optimal": "west",
+          "direction": {
+            "north": 0,
+            "east": 2,
+            "south": 22,
+            "west": 0
+          },
+          "slot": [
+            7,
+            6,
+            4,
+            7
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 1,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "east",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          }
+        },
+        "c08_2": {
+          "goal": "north",
+          "optimal": "east",
+          "direction": {
+            "north": 0,
+            "east": 1,
+            "south": 23,
+            "west": 0
+          },
+          "slot": [
+            7,
+            6,
+            5,
+            6
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 1,
+          "ties": 0,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          }
+        },
+        "c09_0": {
+          "goal": "east",
+          "optimal": "north",
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 24,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 0,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          }
+        },
+        "c09_2": {
+          "goal": "east",
+          "optimal": "south",
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 24,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 24,
+          "ties": 0,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          }
+        },
+        "c10_0": {
+          "goal": "south",
+          "optimal": "east",
+          "direction": {
+            "north": 0,
+            "east": 7,
+            "south": 17,
+            "west": 0
+          },
+          "slot": [
+            10,
+            5,
+            3,
+            6
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 7,
+          "ties": 3,
+          "actions": {
+            "nesw": "east",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "east",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "east",
+            "esnw": "east",
+            "eswn": "south",
+            "ewns": "east",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "east",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          }
+        },
+        "c10_2": {
+          "goal": "south",
+          "optimal": "west",
+          "direction": {
+            "north": 0,
+            "east": 6,
+            "south": 18,
+            "west": 0
+          },
+          "slot": [
+            10,
+            6,
+            3,
+            5
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 2,
+          "actions": {
+            "nesw": "east",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "east",
+            "esnw": "east",
+            "eswn": "south",
+            "ewns": "east",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "east",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          }
+        },
+        "c11_0": {
+          "goal": "west",
+          "optimal": "south",
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 24,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 24,
+          "ties": 0,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          }
+        },
+        "c11_2": {
+          "goal": "west",
+          "optimal": "north",
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 24,
+            "west": 0
+          },
+          "slot": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "fixed_direction": true,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 0,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          }
+        }
+      },
+      "orders": {
+        "nesw": {
+          "hits": 3,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 2,
+            "south": 6,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "news": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "nsew": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "nswe": {
+          "hits": 3,
+          "both": 0,
+          "switches": 1,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 1,
+            "south": 7,
+            "west": 0
+          },
+          "changes": 1
+        },
+        "nwes": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "nwse": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "ensw": {
+          "hits": 4,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 4,
+            "south": 4,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "enws": {
+          "hits": 3,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 2,
+            "south": 6,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "esnw": {
+          "hits": 3,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 2,
+            "south": 6,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "eswn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "ewns": {
+          "hits": 3,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 2,
+            "south": 6,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "ewsn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "snew": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "snwe": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "senw": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "sewn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "swne": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "swen": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "wnes": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "wnse": {
+          "hits": 3,
+          "both": 0,
+          "switches": 1,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 3,
+            "south": 5,
+            "west": 0
+          },
+          "changes": 1
+        },
+        "wens": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "wesn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "wsne": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "wsen": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 2
+        }
+      },
+      "panel": {
+        "hits": 56,
+        "both": 0,
+        "switches": 2,
+        "reversed": 0,
+        "direction": {
+          "north": 0,
+          "east": 16,
+          "south": 176,
+          "west": 0
+        },
+        "slot": [
+          58,
+          47,
+          39,
+          48
+        ],
+        "vs_default": 38,
+        "hits_range": [
+          2,
+          4
+        ],
+        "ties": 6
+      },
+      "decomposition": {
+        "z": {
+          "direction_profile": {
+            "north": 0.146768576685,
+            "east": 0.356000263303,
+            "south": 1.081380840543,
+            "west": -1.58414968053
+          },
+          "order_profiles": {
+            "nesw": {
+              "north": 0.12283485423,
+              "east": 0.411926826313,
+              "south": 1.04332092622,
+              "west": -1.578082606764
+            },
+            "news": {
+              "north": 0.112836097271,
+              "east": 0.321636014255,
+              "south": 1.130618320584,
+              "west": -1.565090432111
+            },
+            "nsew": {
+              "north": 0.241222105992,
+              "east": 0.332409196418,
+              "south": 1.035311617155,
+              "west": -1.608942919566
+            },
+            "nswe": {
+              "north": 0.205590261337,
+              "east": 0.438378713311,
+              "south": 0.991704322089,
+              "west": -1.635673296737
+            },
+            "nwes": {
+              "north": 0.144322034521,
+              "east": 0.262985224736,
+              "south": 1.15893176741,
+              "west": -1.566239026668
+            },
+            "nwse": {
+              "north": 0.067204630292,
+              "east": 0.485153329093,
+              "south": 1.044363963269,
+              "west": -1.596721922654
+            },
+            "ensw": {
+              "north": 0.129417712859,
+              "east": 0.580777217453,
+              "south": 0.897089000977,
+              "west": -1.60728393129
+            },
+            "enws": {
+              "north": 0.093381409587,
+              "east": 0.429684269181,
+              "south": 1.059568684519,
+              "west": -1.582634363287
+            },
+            "esnw": {
+              "north": -0.089851001836,
+              "east": 0.520505171865,
+              "south": 1.106357778753,
+              "west": -1.537011948782
+            },
+            "eswn": {
+              "north": 0.051184862779,
+              "east": 0.422049189605,
+              "south": 1.10645247042,
+              "west": -1.579686522804
+            },
+            "ewns": {
+              "north": 0.185228912976,
+              "east": 0.419580424877,
+              "south": 1.012365435972,
+              "west": -1.617174773826
+            },
+            "ewsn": {
+              "north": 0.181618178498,
+              "east": 0.3426693393,
+              "south": 1.072656058532,
+              "west": -1.596943576331
+            },
+            "snew": {
+              "north": 0.244038490821,
+              "east": 0.220739887671,
+              "south": 1.11738311654,
+              "west": -1.582161495033
+            },
+            "snwe": {
+              "north": 0.214785275117,
+              "east": 0.338703666323,
+              "south": 1.062008584266,
+              "west": -1.615497525706
+            },
+            "senw": {
+              "north": 0.220370008212,
+              "east": 0.241239657648,
+              "south": 1.115966062192,
+              "west": -1.577575728052
+            },
+            "sewn": {
+              "north": 0.311923824947,
+              "east": 0.162877890266,
+              "south": 1.113438875371,
+              "west": -1.588240590585
+            },
+            "swne": {
+              "north": 0.159725142089,
+              "east": 0.279829974164,
+              "south": 1.140077990861,
+              "west": -1.579633107114
+            },
+            "swen": {
+              "north": 0.349668699023,
+              "east": 0.019453882991,
+              "south": 1.176625890165,
+              "west": -1.545748472179
+            },
+            "wnes": {
+              "north": 0.125805659437,
+              "east": 0.364849314765,
+              "south": 1.095027429667,
+              "west": -1.585682403869
+            },
+            "wnse": {
+              "north": 0.110054471163,
+              "east": 0.565380477004,
+              "south": 0.941650604236,
+              "west": -1.617085552403
+            },
+            "wens": {
+              "north": 0.152844092782,
+              "east": 0.375010662477,
+              "south": 1.06930662463,
+              "west": -1.597161379889
+            },
+            "wesn": {
+              "north": 0.135900041473,
+              "east": 0.284594205836,
+              "south": 1.144527728449,
+              "west": -1.565021975758
+            },
+            "wsne": {
+              "north": -0.031473395615,
+              "east": 0.427316674122,
+              "south": 1.145608120617,
+              "west": -1.541451399124
+            },
+            "wsen": {
+              "north": 0.083813472475,
+              "east": 0.296255109586,
+              "south": 1.172778800127,
+              "west": -1.552847382188
+            }
+          },
+          "total": 768.0,
+          "ss": {
+            "direction": 734.820851556384,
+            "order": 5.774276291063,
+            "family": 25.18705548971,
+            "map_within_family": 0.383146003504,
+            "order_family": 1.581824898979,
+            "order_map_within_family": 0.25284576036
+          },
+          "fraction": {
+            "direction": 0.956797983797,
+            "order": 0.007518588921,
+            "family": 0.032795645169,
+            "map_within_family": 0.000498888025,
+            "order_family": 0.002059667837,
+            "order_map_within_family": 0.00032922625
+          },
+          "slot_profile": [
+            0.03648025092,
+            -0.009561645576,
+            -0.055403253115,
+            0.028484647771
+          ],
+          "slot_fraction_of_total": 0.001325782347,
+          "slot_fraction_of_order": 0.176333931929
+        },
+        "choice": {
+          "direction_profile": {
+            "north": -0.25,
+            "east": -0.166666666667,
+            "south": 0.666666666667,
+            "west": -0.25
+          },
+          "order_profiles": {
+            "nesw": {
+              "north": -0.25,
+              "east": 0.0,
+              "south": 0.5,
+              "west": -0.25
+            },
+            "news": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "nsew": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "nswe": {
+              "north": -0.25,
+              "east": -0.125,
+              "south": 0.625,
+              "west": -0.25
+            },
+            "nwes": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "nwse": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "ensw": {
+              "north": -0.25,
+              "east": 0.25,
+              "south": 0.25,
+              "west": -0.25
+            },
+            "enws": {
+              "north": -0.25,
+              "east": 0.0,
+              "south": 0.5,
+              "west": -0.25
+            },
+            "esnw": {
+              "north": -0.25,
+              "east": 0.0,
+              "south": 0.5,
+              "west": -0.25
+            },
+            "eswn": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "ewns": {
+              "north": -0.25,
+              "east": 0.0,
+              "south": 0.5,
+              "west": -0.25
+            },
+            "ewsn": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "snew": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "snwe": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "senw": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "sewn": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "swne": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "swen": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "wnes": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "wnse": {
+              "north": -0.25,
+              "east": 0.125,
+              "south": 0.375,
+              "west": -0.25
+            },
+            "wens": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "wesn": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "wsne": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "wsen": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            }
+          },
+          "total": 144.0,
+          "ss": {
+            "direction": 114.666666666667,
+            "order": 7.833333333333,
+            "family": 4.75,
+            "map_within_family": 0.083333333333,
+            "order_family": 14.75,
+            "order_map_within_family": 1.916666666667
+          },
+          "fraction": {
+            "direction": 0.796296296296,
+            "order": 0.054398148148,
+            "family": 0.032986111111,
+            "map_within_family": 0.000578703704,
+            "order_family": 0.102430555556,
+            "order_map_within_family": 0.013310185185
+          },
+          "slot_profile": [
+            0.052083333333,
+            -0.005208333333,
+            -0.046875,
+            0.0
+          ],
+          "slot_fraction_of_total": 0.00658275463,
+          "slot_fraction_of_order": 0.121010638298
+        }
+      },
+      "route_contrast": {
+        "z": {
+          "families": {
+            "c08": {
+              "values": {
+                "nesw": 0.001537117658,
+                "news": 0.02648375852,
+                "nsew": -0.003982448951,
+                "nswe": 0.00917959163,
+                "nwes": 0.018926748359,
+                "nwse": -0.005532468012,
+                "ensw": 0.010795250211,
+                "enws": -0.007639391664,
+                "esnw": 0.062945991723,
+                "eswn": -0.005213120372,
+                "ewns": 0.04325060972,
+                "ewsn": -0.009745096804,
+                "snew": 0.037960212857,
+                "snwe": 0.020269068466,
+                "senw": -0.009087019216,
+                "sewn": 0.046170056266,
+                "swne": -0.0155231542,
+                "swen": 0.103465894372,
+                "wnes": 0.00105333391,
+                "wnse": -0.024711362595,
+                "wens": -0.030972200618,
+                "wesn": -0.009848777987,
+                "wsne": -0.033864271238,
+                "wsen": -0.031989207641
+              },
+              "mean": 0.008080379766,
+              "positive": 12,
+              "zero": 0,
+              "default": 0.001537117658
+            },
+            "c09": {
+              "values": {
+                "nesw": 0.047877364726,
+                "news": 0.041858788368,
+                "nsew": -0.002923261753,
+                "nswe": 0.043359257165,
+                "nwes": 0.037446437301,
+                "nwse": 0.019177955101,
+                "ensw": 0.006094899667,
+                "enws": 0.053874298946,
+                "esnw": 0.039517432568,
+                "eswn": 0.021747780337,
+                "ewns": 0.017087490445,
+                "ewsn": 0.044214363006,
+                "snew": 0.022368189312,
+                "snwe": 0.053466136086,
+                "senw": 0.044214363006,
+                "sewn": 0.0,
+                "swne": 0.021535726263,
+                "swen": 0.00860589576,
+                "wnes": -0.018681214011,
+                "wnse": -0.019112235237,
+                "wens": 0.038661677246,
+                "wesn": 0.05411173637,
+                "wsne": -0.004273112312,
+                "wsen": 0.017983786654
+              },
+              "mean": 0.024508906459,
+              "positive": 19,
+              "zero": 1,
+              "default": 0.047877364726
+            },
+            "c10": {
+              "values": {
+                "nesw": -0.008934374934,
+                "news": 0.032622514222,
+                "nsew": 0.009523828086,
+                "nswe": 0.009689920592,
+                "nwes": 0.016531887182,
+                "nwse": 0.0,
+                "ensw": -0.015179677546,
+                "enws": -0.007220756,
+                "esnw": 0.018548374272,
+                "eswn": 0.000625355025,
+                "ewns": -0.0257971169,
+                "ewsn": 0.011456218826,
+                "snew": 0.029655551993,
+                "snwe": 0.000924156339,
+                "senw": 0.012415661173,
+                "sewn": -0.021273406073,
+                "swne": -0.001858074013,
+                "swen": 0.037811025765,
+                "wnes": 0.009569699531,
+                "wnse": -0.013558881014,
+                "wens": 0.016766080758,
+                "wesn": 0.019531672511,
+                "wsne": -0.000787511026,
+                "wsen": -0.017345007269
+              },
+              "mean": 0.004738214229,
+              "positive": 14,
+              "zero": 1,
+              "default": -0.008934374934
+            },
+            "c11": {
+              "values": {
+                "nesw": 0.114341078659,
+                "news": 0.046461779519,
+                "nsew": 0.095803443656,
+                "nswe": 0.090222705419,
+                "nwes": 0.095672723891,
+                "nwse": 0.049770037567,
+                "ensw": 0.114592523825,
+                "enws": 0.085734668097,
+                "esnw": 0.0850035297,
+                "eswn": 0.075746965571,
+                "ewns": 0.108809956374,
+                "ewsn": 0.099470302392,
+                "snew": 0.093764497999,
+                "snwe": 0.095913658243,
+                "senw": 0.078219299539,
+                "sewn": 0.096019383559,
+                "swne": 0.128332039134,
+                "swen": 0.121693796287,
+                "wnes": 0.051850439564,
+                "wnse": 0.141666452154,
+                "wens": 0.114488124933,
+                "wesn": 0.06743760491,
+                "wsne": 0.160988811732,
+                "wsen": 0.083067769017
+              },
+              "mean": 0.095627982989,
+              "positive": 24,
+              "zero": 0,
+              "default": 0.114341078659
+            }
+          },
+          "mean": 0.033238870861,
+          "default": 0.038705296527
+        },
+        "raw": {
+          "families": {
+            "c08": {
+              "values": {
+                "nesw": 0.1875,
+                "news": 0.3125,
+                "nsew": 0.1875,
+                "nswe": 0.3125,
+                "nwes": 0.3125,
+                "nwse": 0.3125,
+                "ensw": 0.25,
+                "enws": 0.375,
+                "esnw": 0.3125,
+                "eswn": 0.3125,
+                "ewns": 0.4375,
+                "ewsn": 0.25,
+                "snew": 0.3125,
+                "snwe": 0.25,
+                "senw": 0.1875,
+                "sewn": 0.375,
+                "swne": 0.25,
+                "swen": 0.375,
+                "wnes": 0.3125,
+                "wnse": 0.25,
+                "wens": 0.3125,
+                "wesn": 0.1875,
+                "wsne": 0.25,
+                "wsen": 0.1875
+              },
+              "mean": 0.283854166667,
+              "positive": 24,
+              "zero": 0,
+              "default": 0.1875
+            },
+            "c09": {
+              "values": {
+                "nesw": 0.125,
+                "news": 0.125,
+                "nsew": 0.0,
+                "nswe": 0.125,
+                "nwes": 0.0625,
+                "nwse": 0.0625,
+                "ensw": 0.0625,
+                "enws": 0.125,
+                "esnw": 0.0,
+                "eswn": 0.0625,
+                "ewns": 0.0,
+                "ewsn": 0.125,
+                "snew": 0.0625,
+                "snwe": 0.125,
+                "senw": 0.125,
+                "sewn": 0.0,
+                "swne": 0.0625,
+                "swen": 0.0625,
+                "wnes": -0.0625,
+                "wnse": -0.0625,
+                "wens": 0.0625,
+                "wesn": 0.0625,
+                "wsne": 0.0,
+                "wsen": 0.0
+              },
+              "mean": 0.0546875,
+              "positive": 16,
+              "zero": 6,
+              "default": 0.125
+            },
+            "c10": {
+              "values": {
+                "nesw": 0.0,
+                "news": 0.0,
+                "nsew": 0.0,
+                "nswe": 0.0,
+                "nwes": 0.125,
+                "nwse": 0.0,
+                "ensw": 0.0625,
+                "enws": 0.0625,
+                "esnw": 0.125,
+                "eswn": 0.0625,
+                "ewns": -0.0625,
+                "ewsn": 0.125,
+                "snew": 0.0625,
+                "snwe": 0.0625,
+                "senw": 0.0625,
+                "sewn": 0.0,
+                "swne": 0.0625,
+                "swen": 0.0625,
+                "wnes": 0.0,
+                "wnse": 0.0,
+                "wens": 0.0625,
+                "wesn": 0.0625,
+                "wsne": -0.0625,
+                "wsen": 0.0625
+              },
+              "mean": 0.0390625,
+              "positive": 14,
+              "zero": 8,
+              "default": 0.0
+            },
+            "c11": {
+              "values": {
+                "nesw": 0.1875,
+                "news": 0.125,
+                "nsew": 0.125,
+                "nswe": 0.1875,
+                "nwes": 0.1875,
+                "nwse": 0.125,
+                "ensw": 0.1875,
+                "enws": 0.1875,
+                "esnw": 0.125,
+                "eswn": 0.0625,
+                "ewns": 0.1875,
+                "ewsn": 0.1875,
+                "snew": 0.1875,
+                "snwe": 0.125,
+                "senw": 0.1875,
+                "sewn": 0.1875,
+                "swne": 0.1875,
+                "swen": 0.1875,
+                "wnes": 0.125,
+                "wnse": 0.1875,
+                "wens": 0.1875,
+                "wesn": 0.1875,
+                "wsne": 0.25,
+                "wsen": 0.125
+              },
+              "mean": 0.166666666667,
+              "positive": 24,
+              "zero": 0,
+              "default": 0.1875
+            }
+          },
+          "mean": 0.136067708333,
+          "default": 0.125
+        }
+      },
+      "pooled": {
+        "default": {
+          "hits": 3,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "south",
+            "c08_2": "south",
+            "c09_0": "south",
+            "c09_2": "south",
+            "c10_0": "east",
+            "c10_2": "east",
+            "c11_0": "south",
+            "c11_2": "south"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 23.875,
+              "east": 24.25,
+              "south": 24.5,
+              "west": 21.125
+            },
+            "c08_2": {
+              "north": 24.0,
+              "east": 24.375,
+              "south": 24.625,
+              "west": 20.875
+            },
+            "c09_0": {
+              "north": 23.375,
+              "east": 23.875,
+              "south": 25.25,
+              "west": 21.0
+            },
+            "c09_2": {
+              "north": 23.375,
+              "east": 23.875,
+              "south": 25.5,
+              "west": 21.0
+            },
+            "c10_0": {
+              "north": 23.75,
+              "east": 24.625,
+              "south": 24.5,
+              "west": 20.375
+            },
+            "c10_2": {
+              "north": 23.5,
+              "east": 24.625,
+              "south": 24.5,
+              "west": 20.375
+            },
+            "c11_0": {
+              "north": 23.5,
+              "east": 23.625,
+              "south": 25.25,
+              "west": 22.125
+            },
+            "c11_2": {
+              "north": 23.625,
+              "east": 23.5,
+              "south": 25.0,
+              "west": 22.125
+            }
+          },
+          "ties": 0
+        },
+        "z_mean": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "south",
+            "c08_2": "south",
+            "c09_0": "south",
+            "c09_2": "south",
+            "c10_0": "south",
+            "c10_2": "south",
+            "c11_0": "south",
+            "c11_2": "south"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 0.249685995399,
+              "east": 0.504076819542,
+              "south": 0.915731707426,
+              "west": -1.669494522367
+            },
+            "c08_2": {
+              "north": 0.250813253687,
+              "east": 0.514817797403,
+              "south": 0.90928325295,
+              "west": -1.674914304039
+            },
+            "c09_0": {
+              "north": 0.041228085108,
+              "east": 0.248806145713,
+              "south": 1.246755632315,
+              "west": -1.536789863135
+            },
+            "c09_2": {
+              "north": 0.009021943533,
+              "east": 0.251091244268,
+              "south": 1.263567303658,
+              "west": -1.52368049146
+            },
+            "c10_0": {
+              "north": 0.217399949207,
+              "east": 0.669127126732,
+              "south": 0.795152092494,
+              "west": -1.681679168433
+            },
+            "c10_2": {
+              "north": 0.144371016821,
+              "east": 0.678436495595,
+              "south": 0.840085858696,
+              "west": -1.662893371112
+            },
+            "c11_0": {
+              "north": 0.070432811254,
+              "east": -0.010909755033,
+              "south": 1.375482047782,
+              "west": -1.435005104003
+            },
+            "c11_2": {
+              "north": 0.19119555847,
+              "east": -0.007443767798,
+              "south": 1.30498882902,
+              "west": -1.488740619691
+            }
+          },
+          "ties": 0
+        },
+        "raw_mean": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "south",
+            "c08_2": "south",
+            "c09_0": "south",
+            "c09_2": "south",
+            "c10_0": "south",
+            "c10_2": "south",
+            "c11_0": "south",
+            "c11_2": "south"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 23.71875,
+              "east": 24.052083333333,
+              "south": 24.625,
+              "west": 21.125
+            },
+            "c08_2": {
+              "north": 23.75,
+              "east": 24.161458333333,
+              "south": 24.807291666667,
+              "west": 20.666666666667
+            },
+            "c09_0": {
+              "north": 23.385416666667,
+              "east": 23.729166666667,
+              "south": 25.416666666667,
+              "west": 20.71875
+            },
+            "c09_2": {
+              "north": 23.354166666667,
+              "east": 23.760416666667,
+              "south": 25.494791666667,
+              "west": 20.729166666667
+            },
+            "c10_0": {
+              "north": 23.583333333333,
+              "east": 24.416666666667,
+              "south": 24.661458333333,
+              "west": 20.0625
+            },
+            "c10_2": {
+              "north": 23.416666666667,
+              "east": 24.385416666667,
+              "south": 24.692708333333,
+              "west": 20.109375
+            },
+            "c11_0": {
+              "north": 23.604166666667,
+              "east": 23.484375,
+              "south": 25.260416666667,
+              "west": 21.677083333333
+            },
+            "c11_2": {
+              "north": 23.713541666667,
+              "east": 23.463541666667,
+              "south": 25.036458333333,
+              "west": 21.703125
+            }
+          },
+          "ties": 0
+        },
+        "vote": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "south",
+            "c08_2": "south",
+            "c09_0": "south",
+            "c09_2": "south",
+            "c10_0": "south",
+            "c10_2": "south",
+            "c11_0": "south",
+            "c11_2": "south"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 0,
+              "east": 2,
+              "south": 22,
+              "west": 0
+            },
+            "c08_2": {
+              "north": 0,
+              "east": 1,
+              "south": 23,
+              "west": 0
+            },
+            "c09_0": {
+              "north": 0,
+              "east": 0,
+              "south": 24,
+              "west": 0
+            },
+            "c09_2": {
+              "north": 0,
+              "east": 0,
+              "south": 24,
+              "west": 0
+            },
+            "c10_0": {
+              "north": 0,
+              "east": 7,
+              "south": 17,
+              "west": 0
+            },
+            "c10_2": {
+              "north": 0,
+              "east": 6,
+              "south": 18,
+              "west": 0
+            },
+            "c11_0": {
+              "north": 0,
+              "east": 0,
+              "south": 24,
+              "west": 0
+            },
+            "c11_2": {
+              "north": 0,
+              "east": 0,
+              "south": 24,
+              "west": 0
+            }
+          },
+          "ties": 0
+        },
+        "split_vote": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "south",
+            "c08_2": "south",
+            "c09_0": "south",
+            "c09_2": "south",
+            "c10_0": "south",
+            "c10_2": "south",
+            "c11_0": "south",
+            "c11_2": "south"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 0.0,
+              "east": 1.5,
+              "south": 22.5,
+              "west": 0.0
+            },
+            "c08_2": {
+              "north": 0.0,
+              "east": 1.0,
+              "south": 23.0,
+              "west": 0.0
+            },
+            "c09_0": {
+              "north": 0.0,
+              "east": 0.0,
+              "south": 24.0,
+              "west": 0.0
+            },
+            "c09_2": {
+              "north": 0.0,
+              "east": 0.0,
+              "south": 24.0,
+              "west": 0.0
+            },
+            "c10_0": {
+              "north": 0.0,
+              "east": 5.5,
+              "south": 18.5,
+              "west": 0.0
+            },
+            "c10_2": {
+              "north": 0.0,
+              "east": 5.0,
+              "south": 19.0,
+              "west": 0.0
+            },
+            "c11_0": {
+              "north": 0.0,
+              "east": 0.0,
+              "south": 24.0,
+              "west": 0.0
+            },
+            "c11_2": {
+              "north": 0.0,
+              "east": 0.0,
+              "south": 24.0,
+              "west": 0.0
+            }
+          },
+          "ties": 0
+        }
+      },
+      "tie_sensitivity": {
+        "cases": {
+          "nesw": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "news": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "nsew": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "nswe": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "nwes": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "nwse": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "ensw": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "enws": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "esnw": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "eswn": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "ewns": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "ewsn": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "snew": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "snwe": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "senw": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "sewn": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "swne": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "swen": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wnes": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wnse": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wens": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wesn": {
+            "panel": {
+              "hits": 56,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wsne": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "wsen": {
+            "panel": {
+              "hits": 53,
+              "both": 0,
+              "switches": 2,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "first": {
+            "panel": {
+              "hits": 55,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            }
+          },
+          "last": {
+            "panel": {
+              "hits": 54,
+              "both": 0,
+              "switches": 4,
+              "reversed": 0
+            }
+          }
+        },
+        "unique_rows": 186,
+        "unique_hits": 53,
+        "unique_pairs": 91,
+        "unique_both": 0,
+        "unique_switches": 0,
+        "hit_bounds": [
+          53,
+          56
+        ],
+        "both_bounds": [
+          0,
+          0
+        ]
+      },
+      "leave_family_out": {
+        "hits": 50,
+        "both": 0,
+        "switches": 0,
+        "reversed": 0,
+        "changed": 12,
+        "ties": 0,
+        "actions": {
+          "c08_0": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          },
+          "c08_2": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          },
+          "c09_0": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          },
+          "c09_2": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          },
+          "c10_0": {
+            "nesw": "east",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          },
+          "c10_2": {
+            "nesw": "east",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          },
+          "c11_0": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          },
+          "c11_2": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          }
+        }
+      }
+    },
+    "7B": {
+      "priority": [
+        "west",
+        "east",
+        "north",
+        "south"
+      ],
+      "tools_disagreements": 184,
+      "maps": {
+        "c08_0": {
+          "goal": "north",
+          "optimal": "west",
+          "direction": {
+            "north": 15,
+            "east": 5,
+            "south": 4,
+            "west": 0
+          },
+          "slot": [
+            6,
+            2,
+            8,
+            8
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 0,
+          "actions": {
+            "nesw": "south",
+            "news": "north",
+            "nsew": "east",
+            "nswe": "east",
+            "nwes": "north",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "north",
+            "esnw": "east",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "east",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c08_2": {
+          "goal": "north",
+          "optimal": "east",
+          "direction": {
+            "north": 14,
+            "east": 5,
+            "south": 5,
+            "west": 0
+          },
+          "slot": [
+            7,
+            2,
+            7,
+            8
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 5,
+          "ties": 0,
+          "actions": {
+            "nesw": "south",
+            "news": "north",
+            "nsew": "east",
+            "nswe": "east",
+            "nwes": "north",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "north",
+            "esnw": "east",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "east",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c09_0": {
+          "goal": "east",
+          "optimal": "north",
+          "direction": {
+            "north": 10,
+            "east": 8,
+            "south": 6,
+            "west": 0
+          },
+          "slot": [
+            4,
+            1,
+            9,
+            10
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 10,
+          "ties": 1,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "east",
+            "nswe": "east",
+            "nwes": "east",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "south",
+            "esnw": "east",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "east",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "east",
+            "wnse": "east",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c09_2": {
+          "goal": "east",
+          "optimal": "south",
+          "direction": {
+            "north": 10,
+            "east": 8,
+            "south": 6,
+            "west": 0
+          },
+          "slot": [
+            4,
+            1,
+            9,
+            10
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 6,
+          "ties": 0,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "east",
+            "nswe": "east",
+            "nwes": "east",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "south",
+            "esnw": "east",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "east",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "east",
+            "wnse": "east",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c10_0": {
+          "goal": "south",
+          "optimal": "east",
+          "direction": {
+            "north": 11,
+            "east": 4,
+            "south": 9,
+            "west": 0
+          },
+          "slot": [
+            5,
+            3,
+            7,
+            9
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 4,
+          "ties": 2,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "east",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "south",
+            "esnw": "east",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "east",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c10_2": {
+          "goal": "south",
+          "optimal": "west",
+          "direction": {
+            "north": 11,
+            "east": 5,
+            "south": 8,
+            "west": 0
+          },
+          "slot": [
+            5,
+            2,
+            8,
+            9
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 0,
+          "ties": 2,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "east",
+            "nswe": "south",
+            "nwes": "east",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "south",
+            "esnw": "east",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "east",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        },
+        "c11_0": {
+          "goal": "west",
+          "optimal": "south",
+          "direction": {
+            "north": 9,
+            "east": 8,
+            "south": 7,
+            "west": 0
+          },
+          "slot": [
+            5,
+            0,
+            10,
+            9
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 7,
+          "ties": 0,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "east",
+            "nswe": "east",
+            "nwes": "east",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "south",
+            "esnw": "east",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "east",
+            "wnse": "east",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "east"
+          }
+        },
+        "c11_2": {
+          "goal": "west",
+          "optimal": "north",
+          "direction": {
+            "north": 10,
+            "east": 5,
+            "south": 9,
+            "west": 0
+          },
+          "slot": [
+            5,
+            1,
+            10,
+            8
+          ],
+          "fixed_direction": false,
+          "fixed_slot": false,
+          "hits": 10,
+          "ties": 0,
+          "actions": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "east",
+            "nswe": "south",
+            "nwes": "east",
+            "nwse": "south",
+            "ensw": "east",
+            "enws": "south",
+            "esnw": "east",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "south",
+            "snwe": "south",
+            "senw": "south",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "east",
+            "wnse": "south",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          }
+        }
+      },
+      "orders": {
+        "nesw": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "news": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 2,
+            "east": 0,
+            "south": 6,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "nsew": {
+          "hits": 1,
+          "both": 0,
+          "switches": 1,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 7,
+            "south": 1,
+            "west": 0
+          },
+          "changes": 7
+        },
+        "nswe": {
+          "hits": 1,
+          "both": 0,
+          "switches": 1,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 5,
+            "south": 3,
+            "west": 0
+          },
+          "changes": 5
+        },
+        "nwes": {
+          "hits": 1,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 2,
+            "east": 6,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "nwse": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "ensw": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 8,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "enws": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 2,
+            "east": 0,
+            "south": 6,
+            "west": 0
+          },
+          "changes": 2
+        },
+        "esnw": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 8,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "eswn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "ewns": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "ewsn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "snew": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "snwe": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 0,
+            "south": 8,
+            "west": 0
+          },
+          "changes": 0
+        },
+        "senw": {
+          "hits": 1,
+          "both": 0,
+          "switches": 1,
+          "reversed": 0,
+          "direction": {
+            "north": 1,
+            "east": 2,
+            "south": 5,
+            "west": 0
+          },
+          "changes": 3
+        },
+        "sewn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "swne": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "swen": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "wnes": {
+          "hits": 0,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 4,
+            "east": 4,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "wnse": {
+          "hits": 2,
+          "both": 0,
+          "switches": 1,
+          "reversed": 0,
+          "direction": {
+            "north": 0,
+            "east": 7,
+            "south": 1,
+            "west": 0
+          },
+          "changes": 7
+        },
+        "wens": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "wesn": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "wsne": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "direction": {
+            "north": 8,
+            "east": 0,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        },
+        "wsen": {
+          "hits": 2,
+          "both": 0,
+          "switches": 1,
+          "reversed": 0,
+          "direction": {
+            "north": 7,
+            "east": 1,
+            "south": 0,
+            "west": 0
+          },
+          "changes": 8
+        }
+      },
+      "panel": {
+        "hits": 42,
+        "both": 0,
+        "switches": 5,
+        "reversed": 0,
+        "direction": {
+          "north": 90,
+          "east": 48,
+          "south": 54,
+          "west": 0
+        },
+        "slot": [
+          41,
+          12,
+          68,
+          71
+        ],
+        "vs_default": 138,
+        "hits_range": [
+          0,
+          2
+        ],
+        "ties": 5
+      },
+      "decomposition": {
+        "z": {
+          "direction_profile": {
+            "north": 0.600645002844,
+            "east": 0.483466626071,
+            "south": 0.53033135161,
+            "west": -1.614442980524
+          },
+          "order_profiles": {
+            "nesw": {
+              "north": 0.015992816335,
+              "east": 0.56730842258,
+              "south": 1.020825966373,
+              "west": -1.604127205287
+            },
+            "news": {
+              "north": 0.547711742343,
+              "east": 0.48023091951,
+              "south": 0.669306045241,
+              "west": -1.697248707093
+            },
+            "nsew": {
+              "north": -0.061964892286,
+              "east": 0.938286871582,
+              "south": 0.710841405374,
+              "west": -1.587163384669
+            },
+            "nswe": {
+              "north": -0.258906062663,
+              "east": 0.907340191808,
+              "south": 0.845700498476,
+              "west": -1.494134627621
+            },
+            "nwes": {
+              "north": 0.619870907243,
+              "east": 0.929049222104,
+              "south": 0.06448197177,
+              "west": -1.613402101117
+            },
+            "nwse": {
+              "north": -0.106102331303,
+              "east": 0.233350243918,
+              "south": 1.322665608435,
+              "west": -1.449913521049
+            },
+            "ensw": {
+              "north": 0.258018266986,
+              "east": 0.938196149024,
+              "south": 0.465841768025,
+              "west": -1.662056184034
+            },
+            "enws": {
+              "north": 0.664127378981,
+              "east": 0.389084012235,
+              "south": 0.635368087273,
+              "west": -1.688579478489
+            },
+            "esnw": {
+              "north": 0.452531027794,
+              "east": 0.837282792509,
+              "south": 0.410060693358,
+              "west": -1.699874513661
+            },
+            "eswn": {
+              "north": 0.969526317197,
+              "east": 0.147467921436,
+              "south": 0.528309973521,
+              "west": -1.645304212155
+            },
+            "ewns": {
+              "north": 1.075926202892,
+              "east": 0.138656731508,
+              "south": 0.401278984048,
+              "west": -1.615861918448
+            },
+            "ewsn": {
+              "north": 1.195712347137,
+              "east": -0.007423991072,
+              "south": 0.357186151,
+              "west": -1.545474507064
+            },
+            "snew": {
+              "north": 0.27489783113,
+              "east": 0.460072711485,
+              "south": 0.938414074276,
+              "west": -1.67338461689
+            },
+            "snwe": {
+              "north": 0.124596105264,
+              "east": 0.337740476756,
+              "south": 1.131215615906,
+              "west": -1.593552197926
+            },
+            "senw": {
+              "north": 0.499126723798,
+              "east": 0.575181497655,
+              "south": 0.650412113025,
+              "west": -1.724720334479
+            },
+            "sewn": {
+              "north": 0.876714216666,
+              "east": 0.201827969317,
+              "south": 0.596883907174,
+              "west": -1.675426093157
+            },
+            "swne": {
+              "north": 1.420636544584,
+              "east": -0.134375118956,
+              "south": 0.096037062329,
+              "west": -1.382298487958
+            },
+            "swen": {
+              "north": 1.088555359901,
+              "east": -0.012485150474,
+              "south": 0.510443622466,
+              "west": -1.586513831892
+            },
+            "wnes": {
+              "north": 0.873685618968,
+              "east": 0.821284775057,
+              "south": -0.151585240129,
+              "west": -1.543385153896
+            },
+            "wnse": {
+              "north": 0.175788449209,
+              "east": 0.953302998924,
+              "south": 0.50476560306,
+              "west": -1.633857051193
+            },
+            "wens": {
+              "north": 0.893980631913,
+              "east": 0.477632797006,
+              "south": 0.300641294544,
+              "west": -1.672254723463
+            },
+            "wesn": {
+              "north": 0.954774140686,
+              "east": 0.302564870686,
+              "south": 0.406357601677,
+              "west": -1.663696613049
+            },
+            "wsne": {
+              "north": 0.990001624382,
+              "east": 0.60721796083,
+              "south": 0.015196603815,
+              "west": -1.612416189026
+            },
+            "wsen": {
+              "north": 0.870279101096,
+              "east": 0.514403750273,
+              "south": 0.297303027599,
+              "west": -1.681985878968
+            }
+          },
+          "total": 768.0,
+          "ss": {
+            "direction": 668.580840543387,
+            "order": 84.431310966235,
+            "family": 7.693185742437,
+            "map_within_family": 0.906208726158,
+            "order_family": 5.976073096862,
+            "order_map_within_family": 0.412380924921
+          },
+          "fraction": {
+            "direction": 0.870547969458,
+            "order": 0.109936602821,
+            "family": 0.010017168935,
+            "map_within_family": 0.001179959279,
+            "order_family": 0.007781345178,
+            "order_map_within_family": 0.000536954329
+          },
+          "slot_profile": [
+            -0.11184680913,
+            -0.058758001587,
+            0.136092179897,
+            0.03451263082
+          ],
+          "slot_fraction_of_total": 0.008918603645,
+          "slot_fraction_of_order": 0.081124970353
+        },
+        "choice": {
+          "direction_profile": {
+            "north": 0.21875,
+            "east": 0.0,
+            "south": 0.03125,
+            "west": -0.25
+          },
+          "order_profiles": {
+            "nesw": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "news": {
+              "north": 0.0,
+              "east": -0.25,
+              "south": 0.5,
+              "west": -0.25
+            },
+            "nsew": {
+              "north": -0.25,
+              "east": 0.625,
+              "south": -0.125,
+              "west": -0.25
+            },
+            "nswe": {
+              "north": -0.25,
+              "east": 0.375,
+              "south": 0.125,
+              "west": -0.25
+            },
+            "nwes": {
+              "north": 0.0,
+              "east": 0.5,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "nwse": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "ensw": {
+              "north": -0.25,
+              "east": 0.75,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "enws": {
+              "north": 0.0,
+              "east": -0.25,
+              "south": 0.5,
+              "west": -0.25
+            },
+            "esnw": {
+              "north": -0.25,
+              "east": 0.75,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "eswn": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "ewns": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "ewsn": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "snew": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "snwe": {
+              "north": -0.25,
+              "east": -0.25,
+              "south": 0.75,
+              "west": -0.25
+            },
+            "senw": {
+              "north": -0.125,
+              "east": 0.0,
+              "south": 0.375,
+              "west": -0.25
+            },
+            "sewn": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "swne": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "swen": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "wnes": {
+              "north": 0.25,
+              "east": 0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "wnse": {
+              "north": -0.25,
+              "east": 0.625,
+              "south": -0.125,
+              "west": -0.25
+            },
+            "wens": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "wesn": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "wsne": {
+              "north": 0.75,
+              "east": -0.25,
+              "south": -0.25,
+              "west": -0.25
+            },
+            "wsen": {
+              "north": 0.625,
+              "east": -0.125,
+              "south": -0.25,
+              "west": -0.25
+            }
+          },
+          "total": 144.0,
+          "ss": {
+            "direction": 21.375,
+            "order": 96.375,
+            "family": 2.75,
+            "map_within_family": 0.375,
+            "order_family": 18.5,
+            "order_map_within_family": 4.625
+          },
+          "fraction": {
+            "direction": 0.1484375,
+            "order": 0.669270833333,
+            "family": 0.019097222222,
+            "map_within_family": 0.002604166667,
+            "order_family": 0.128472222222,
+            "order_map_within_family": 0.032118055556
+          },
+          "slot_profile": [
+            -0.036458333333,
+            -0.1875,
+            0.104166666667,
+            0.119791666667
+          ],
+          "slot_fraction_of_total": 0.082248263889,
+          "slot_fraction_of_order": 0.122892347601
+        }
+      },
+      "route_contrast": {
+        "z": {
+          "families": {
+            "c08": {
+              "values": {
+                "nesw": 0.047085019753,
+                "news": 0.08514834057,
+                "nsew": 0.024065637175,
+                "nswe": 0.026041350408,
+                "nwes": 0.070029043295,
+                "nwse": 0.068999487088,
+                "ensw": 0.02612146983,
+                "enws": 0.100177234603,
+                "esnw": 0.02489270085,
+                "eswn": 0.096015961328,
+                "ewns": 0.118839434234,
+                "ewsn": 0.074856531307,
+                "snew": 0.024266323677,
+                "snwe": 0.076540444856,
+                "senw": 0.041771751489,
+                "sewn": 0.035162218371,
+                "swne": 0.068819971518,
+                "swen": 0.051848506786,
+                "wnes": 0.088821986324,
+                "wnse": 0.015400411895,
+                "wens": 0.067438474958,
+                "wesn": 0.045836757532,
+                "wsne": 0.048044162497,
+                "wsen": 0.059620801616
+              },
+              "mean": 0.057743500915,
+              "positive": 24,
+              "zero": 0,
+              "default": 0.047085019753
+            },
+            "c09": {
+              "values": {
+                "nesw": 0.042629106347,
+                "news": 0.037554151936,
+                "nsew": 0.032823845489,
+                "nswe": 0.049474834205,
+                "nwes": 0.033398251061,
+                "nwse": 0.027612658246,
+                "ensw": -0.003259638748,
+                "enws": 0.000213390701,
+                "esnw": 0.026089082073,
+                "eswn": 0.055774962113,
+                "ewns": 0.079016332317,
+                "ewsn": 0.01476756341,
+                "snew": 0.029829819096,
+                "snwe": 0.044775133626,
+                "senw": 0.026437362301,
+                "sewn": 0.055181878733,
+                "swne": 0.039564647597,
+                "swen": 0.083011119185,
+                "wnes": 0.020817819799,
+                "wnse": 0.038931558306,
+                "wens": 0.030498052447,
+                "wesn": 0.096909488689,
+                "wsne": 0.071750158381,
+                "wsen": 0.072669652671
+              },
+              "mean": 0.041936301249,
+              "positive": 23,
+              "zero": 0,
+              "default": 0.042629106347
+            },
+            "c10": {
+              "values": {
+                "nesw": -0.029579893379,
+                "news": -0.062065523818,
+                "nsew": -0.009864955945,
+                "nswe": 0.001914873558,
+                "nwes": -0.086949789018,
+                "nwse": -0.006203710374,
+                "ensw": -0.050887208825,
+                "enws": -0.088088543591,
+                "esnw": -0.036471211177,
+                "eswn": -0.087322537143,
+                "ewns": -0.042604996692,
+                "ewsn": -0.071157257801,
+                "snew": 0.004988721759,
+                "snwe": 0.003169878003,
+                "senw": -0.035107574889,
+                "sewn": -0.02804121195,
+                "swne": -0.007762148254,
+                "swen": -0.068412505501,
+                "wnes": -0.065896784731,
+                "wnse": -0.080840292012,
+                "wens": -0.115069464879,
+                "wesn": -0.136424549376,
+                "wsne": -0.087926865377,
+                "wsen": -0.084684591667
+              },
+              "mean": -0.052970339295,
+              "positive": 3,
+              "zero": 0,
+              "default": -0.029579893379
+            },
+            "c11": {
+              "values": {
+                "nesw": 0.019717453947,
+                "news": 0.082136015112,
+                "nsew": 0.084522992877,
+                "nswe": -0.031957607625,
+                "nwes": 0.039968038349,
+                "nwse": 0.014298979521,
+                "ensw": 0.013759294962,
+                "enws": 0.013801941726,
+                "esnw": 0.023690470663,
+                "eswn": -0.070468097466,
+                "ewns": 0.084744521347,
+                "ewsn": 0.013566625897,
+                "snew": 0.024176519494,
+                "snwe": -0.009920177237,
+                "senw": 0.007953660953,
+                "sewn": -0.005103966351,
+                "swne": 0.047391653123,
+                "swen": 0.018488037209,
+                "wnes": 0.040825773294,
+                "wnse": -0.040556182583,
+                "wens": 0.153263462717,
+                "wesn": -0.010061838615,
+                "wsne": 0.065001488851,
+                "wsen": -0.007379409178
+              },
+              "mean": 0.023827485458,
+              "positive": 17,
+              "zero": 0,
+              "default": 0.019717453947
+            }
+          },
+          "mean": 0.017634237082,
+          "default": 0.019962921667
+        },
+        "raw": {
+          "families": {
+            "c08": {
+              "values": {
+                "nesw": 0.125,
+                "news": 0.3125,
+                "nsew": 0.1875,
+                "nswe": 0.25,
+                "nwes": 0.0625,
+                "nwse": 0.125,
+                "ensw": 0.125,
+                "enws": 0.25,
+                "esnw": 0.0625,
+                "eswn": 0.3125,
+                "ewns": 0.25,
+                "ewsn": 0.25,
+                "snew": 0.0,
+                "snwe": 0.1875,
+                "senw": 0.1875,
+                "sewn": 0.1875,
+                "swne": 0.25,
+                "swen": 0.125,
+                "wnes": 0.1875,
+                "wnse": 0.1875,
+                "wens": 0.25,
+                "wesn": 0.25,
+                "wsne": 0.1875,
+                "wsen": 0.25
+              },
+              "mean": 0.190104166667,
+              "positive": 23,
+              "zero": 1,
+              "default": 0.125
+            },
+            "c09": {
+              "values": {
+                "nesw": 0.25,
+                "news": 0.125,
+                "nsew": 0.125,
+                "nswe": 0.1875,
+                "nwes": 0.125,
+                "nwse": 0.125,
+                "ensw": 0.0,
+                "enws": 0.0,
+                "esnw": 0.125,
+                "eswn": 0.25,
+                "ewns": 0.25,
+                "ewsn": 0.125,
+                "snew": 0.125,
+                "snwe": 0.125,
+                "senw": 0.125,
+                "sewn": 0.25,
+                "swne": 0.1875,
+                "swen": 0.375,
+                "wnes": 0.125,
+                "wnse": 0.125,
+                "wens": 0.125,
+                "wesn": 0.375,
+                "wsne": 0.375,
+                "wsen": 0.375
+              },
+              "mean": 0.182291666667,
+              "positive": 22,
+              "zero": 2,
+              "default": 0.25
+            },
+            "c10": {
+              "values": {
+                "nesw": 0.0625,
+                "news": 0.0,
+                "nsew": 0.0625,
+                "nswe": 0.25,
+                "nwes": 0.0,
+                "nwse": 0.0625,
+                "ensw": 0.0,
+                "enws": -0.0625,
+                "esnw": 0.0,
+                "eswn": -0.125,
+                "ewns": 0.0625,
+                "ewsn": 0.0,
+                "snew": 0.125,
+                "snwe": 0.0625,
+                "senw": -0.125,
+                "sewn": -0.125,
+                "swne": 0.125,
+                "swen": -0.125,
+                "wnes": -0.0625,
+                "wnse": 0.0625,
+                "wens": -0.0625,
+                "wesn": -0.0625,
+                "wsne": 0.0,
+                "wsen": -0.0625
+              },
+              "mean": 0.002604166667,
+              "positive": 9,
+              "zero": 6,
+              "default": 0.0625
+            },
+            "c11": {
+              "values": {
+                "nesw": 0.0,
+                "news": 0.25,
+                "nsew": 0.25,
+                "nswe": 0.0,
+                "nwes": 0.125,
+                "nwse": -0.125,
+                "ensw": 0.0,
+                "enws": 0.0,
+                "esnw": 0.125,
+                "eswn": -0.25,
+                "ewns": 0.375,
+                "ewsn": 0.125,
+                "snew": 0.0,
+                "snwe": -0.125,
+                "senw": 0.0,
+                "sewn": 0.0,
+                "swne": 0.375,
+                "swen": 0.125,
+                "wnes": 0.125,
+                "wnse": -0.125,
+                "wens": 0.625,
+                "wesn": 0.0,
+                "wsne": 0.375,
+                "wsen": 0.0
+              },
+              "mean": 0.09375,
+              "positive": 11,
+              "zero": 9,
+              "default": 0.0
+            }
+          },
+          "mean": 0.1171875,
+          "default": 0.109375
+        }
+      },
+      "pooled": {
+        "default": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "south",
+            "c08_2": "south",
+            "c09_0": "south",
+            "c09_2": "south",
+            "c10_0": "south",
+            "c10_2": "south",
+            "c11_0": "south",
+            "c11_2": "south"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 34.5,
+              "east": 35.25,
+              "south": 36.0,
+              "west": 27.5
+            },
+            "c08_2": {
+              "north": 34.0,
+              "east": 35.25,
+              "south": 35.5,
+              "west": 27.25
+            },
+            "c09_0": {
+              "north": 32.25,
+              "east": 35.0,
+              "south": 37.25,
+              "west": 26.25
+            },
+            "c09_2": {
+              "north": 32.5,
+              "east": 35.75,
+              "south": 38.0,
+              "west": 26.75
+            },
+            "c10_0": {
+              "north": 34.25,
+              "east": 36.5,
+              "south": 39.25,
+              "west": 27.25
+            },
+            "c10_2": {
+              "north": 34.0,
+              "east": 36.75,
+              "south": 39.0,
+              "west": 27.625
+            },
+            "c11_0": {
+              "north": 32.75,
+              "east": 35.75,
+              "south": 37.75,
+              "west": 26.625
+            },
+            "c11_2": {
+              "north": 34.0,
+              "east": 36.25,
+              "south": 39.0,
+              "west": 27.25
+            }
+          },
+          "ties": 0
+        },
+        "z_mean": {
+          "hits": 1,
+          "both": 0,
+          "switches": 1,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "north",
+            "c08_2": "north",
+            "c09_0": "north",
+            "c09_2": "north",
+            "c10_0": "south",
+            "c10_2": "south",
+            "c11_0": "east",
+            "c11_2": "south"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 0.861518658916,
+              "east": 0.405584371822,
+              "south": 0.321506391446,
+              "west": -1.588609422184
+            },
+            "c08_2": {
+              "north": 0.782637793667,
+              "east": 0.499387674409,
+              "south": 0.328267653351,
+              "west": -1.610293121427
+            },
+            "c09_0": {
+              "north": 0.598924764963,
+              "east": 0.499267312455,
+              "south": 0.494057460787,
+              "west": -1.592249538205
+            },
+            "c09_2": {
+              "north": 0.55080727152,
+              "east": 0.510877743042,
+              "south": 0.529812569842,
+              "west": -1.591497584404
+            },
+            "c10_0": {
+              "north": 0.578297243848,
+              "east": 0.350404750078,
+              "south": 0.698989820228,
+              "west": -1.627691814154
+            },
+            "c10_2": {
+              "north": 0.495788989287,
+              "east": 0.456062131474,
+              "south": 0.676123990586,
+              "west": -1.627975111347
+            },
+            "c11_0": {
+              "north": 0.416546446433,
+              "east": 0.650037340877,
+              "south": 0.568727744935,
+              "west": -1.635311532244
+            },
+            "c11_2": {
+              "north": 0.520638854116,
+              "east": 0.496111684411,
+              "south": 0.625165181703,
+              "west": -1.64191572023
+            }
+          },
+          "ties": 0
+        },
+        "raw_mean": {
+          "hits": 1,
+          "both": 0,
+          "switches": 1,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "north",
+            "c08_2": "north",
+            "c09_0": "north",
+            "c09_2": "north",
+            "c10_0": "south",
+            "c10_2": "south",
+            "c11_0": "east",
+            "c11_2": "south"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 36.333333333333,
+              "east": 34.729166666667,
+              "south": 34.59375,
+              "west": 28.46875
+            },
+            "c08_2": {
+              "north": 35.75,
+              "east": 34.703125,
+              "south": 34.270833333333,
+              "west": 28.0625
+            },
+            "c09_0": {
+              "north": 35.65625,
+              "east": 35.052083333333,
+              "south": 35.057291666667,
+              "west": 27.203125
+            },
+            "c09_2": {
+              "north": 35.765625,
+              "east": 35.416666666667,
+              "south": 35.53125,
+              "west": 27.583333333333
+            },
+            "c10_0": {
+              "north": 36.8125,
+              "east": 35.90625,
+              "south": 37.25,
+              "west": 28.53125
+            },
+            "c10_2": {
+              "north": 36.4375,
+              "east": 36.25,
+              "south": 37.09375,
+              "west": 28.880208333333
+            },
+            "c11_0": {
+              "north": 34.958333333333,
+              "east": 35.71875,
+              "south": 35.46875,
+              "west": 27.244791666667
+            },
+            "c11_2": {
+              "north": 36.65625,
+              "east": 36.427083333333,
+              "south": 36.979166666667,
+              "west": 28.119791666667
+            }
+          },
+          "ties": 0
+        },
+        "vote": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "north",
+            "c08_2": "north",
+            "c09_0": "north",
+            "c09_2": "north",
+            "c10_0": "north",
+            "c10_2": "north",
+            "c11_0": "north",
+            "c11_2": "north"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 15,
+              "east": 5,
+              "south": 4,
+              "west": 0
+            },
+            "c08_2": {
+              "north": 14,
+              "east": 5,
+              "south": 5,
+              "west": 0
+            },
+            "c09_0": {
+              "north": 10,
+              "east": 8,
+              "south": 6,
+              "west": 0
+            },
+            "c09_2": {
+              "north": 10,
+              "east": 8,
+              "south": 6,
+              "west": 0
+            },
+            "c10_0": {
+              "north": 11,
+              "east": 4,
+              "south": 9,
+              "west": 0
+            },
+            "c10_2": {
+              "north": 11,
+              "east": 5,
+              "south": 8,
+              "west": 0
+            },
+            "c11_0": {
+              "north": 9,
+              "east": 8,
+              "south": 7,
+              "west": 0
+            },
+            "c11_2": {
+              "north": 10,
+              "east": 5,
+              "south": 9,
+              "west": 0
+            }
+          },
+          "ties": 0
+        },
+        "split_vote": {
+          "hits": 2,
+          "both": 0,
+          "switches": 0,
+          "reversed": 0,
+          "actions": {
+            "c08_0": "north",
+            "c08_2": "north",
+            "c09_0": "north",
+            "c09_2": "north",
+            "c10_0": "north",
+            "c10_2": "north",
+            "c11_0": "north",
+            "c11_2": "north"
+          },
+          "scores": {
+            "c08_0": {
+              "north": 15.0,
+              "east": 5.0,
+              "south": 4.0,
+              "west": 0.0
+            },
+            "c08_2": {
+              "north": 14.0,
+              "east": 5.0,
+              "south": 5.0,
+              "west": 0.0
+            },
+            "c09_0": {
+              "north": 10.5,
+              "east": 7.5,
+              "south": 6.0,
+              "west": 0.0
+            },
+            "c09_2": {
+              "north": 10.0,
+              "east": 8.0,
+              "south": 6.0,
+              "west": 0.0
+            },
+            "c10_0": {
+              "north": 11.5,
+              "east": 3.0,
+              "south": 9.5,
+              "west": 0.0
+            },
+            "c10_2": {
+              "north": 10.5,
+              "east": 4.5,
+              "south": 9.0,
+              "west": 0.0
+            },
+            "c11_0": {
+              "north": 9.0,
+              "east": 8.0,
+              "south": 7.0,
+              "west": 0.0
+            },
+            "c11_2": {
+              "north": 10.0,
+              "east": 5.0,
+              "south": 9.0,
+              "west": 0.0
+            }
+          },
+          "ties": 0
+        }
+      },
+      "tie_sensitivity": {
+        "cases": {
+          "nesw": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 7,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "news": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 7,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "nsew": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 7,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "nswe": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 7,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "nwes": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 7,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "nwse": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 7,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "ensw": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 5,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "enws": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 5,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "esnw": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 6,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "eswn": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 6,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "ewns": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 5,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "ewsn": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 6,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "snew": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 8,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "snwe": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 8,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "senw": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 6,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "sewn": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 6,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "swne": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 8,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "swen": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 6,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "wnes": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 7,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "wnse": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 7,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "wens": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 5,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "wesn": {
+            "panel": {
+              "hits": 42,
+              "both": 0,
+              "switches": 6,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 0,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "wsne": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 8,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "wsen": {
+            "panel": {
+              "hits": 41,
+              "both": 0,
+              "switches": 6,
+              "reversed": 0
+            },
+            "vote": {
+              "hits": 2,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            },
+            "z_mean": {
+              "hits": 1,
+              "both": 0,
+              "switches": 1,
+              "reversed": 0
+            }
+          },
+          "first": {
+            "panel": {
+              "hits": 40,
+              "both": 0,
+              "switches": 7,
+              "reversed": 0
+            }
+          },
+          "last": {
+            "panel": {
+              "hits": 43,
+              "both": 0,
+              "switches": 6,
+              "reversed": 0
+            }
+          }
+        },
+        "unique_rows": 187,
+        "unique_hits": 40,
+        "unique_pairs": 91,
+        "unique_both": 0,
+        "unique_switches": 4,
+        "hit_bounds": [
+          40,
+          43
+        ],
+        "both_bounds": [
+          0,
+          0
+        ]
+      },
+      "leave_family_out": {
+        "hits": 35,
+        "both": 1,
+        "switches": 16,
+        "reversed": 0,
+        "changed": 105,
+        "ties": 0,
+        "actions": {
+          "c08_0": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          },
+          "c08_2": {
+            "nesw": "north",
+            "news": "north",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "north",
+            "enws": "north",
+            "esnw": "east",
+            "eswn": "north",
+            "ewns": "east",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "south",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "north",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          },
+          "c09_0": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "south",
+            "nwse": "east",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "east",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "east",
+            "wnse": "east",
+            "wens": "east",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          },
+          "c09_2": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "east",
+            "nwse": "east",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "north",
+            "eswn": "north",
+            "ewns": "north",
+            "ewsn": "north",
+            "snew": "north",
+            "snwe": "east",
+            "senw": "north",
+            "sewn": "north",
+            "swne": "north",
+            "swen": "north",
+            "wnes": "east",
+            "wnse": "east",
+            "wens": "east",
+            "wesn": "north",
+            "wsne": "north",
+            "wsen": "north"
+          },
+          "c10_0": {
+            "nesw": "south",
+            "news": "north",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "north",
+            "nwse": "north",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "north",
+            "wnse": "south",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          },
+          "c10_2": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "south",
+            "nswe": "south",
+            "nwes": "north",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "south",
+            "eswn": "south",
+            "ewns": "south",
+            "ewsn": "south",
+            "snew": "north",
+            "snwe": "north",
+            "senw": "south",
+            "sewn": "south",
+            "swne": "south",
+            "swen": "south",
+            "wnes": "north",
+            "wnse": "north",
+            "wens": "south",
+            "wesn": "south",
+            "wsne": "south",
+            "wsen": "south"
+          },
+          "c11_0": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "east",
+            "nswe": "east",
+            "nwes": "south",
+            "nwse": "east",
+            "ensw": "south",
+            "enws": "east",
+            "esnw": "north",
+            "eswn": "east",
+            "ewns": "east",
+            "ewsn": "east",
+            "snew": "east",
+            "snwe": "east",
+            "senw": "south",
+            "sewn": "east",
+            "swne": "south",
+            "swen": "east",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "north",
+            "wesn": "east",
+            "wsne": "east",
+            "wsen": "east"
+          },
+          "c11_2": {
+            "nesw": "south",
+            "news": "south",
+            "nsew": "north",
+            "nswe": "north",
+            "nwes": "south",
+            "nwse": "south",
+            "ensw": "south",
+            "enws": "south",
+            "esnw": "north",
+            "eswn": "east",
+            "ewns": "north",
+            "ewsn": "south",
+            "snew": "east",
+            "snwe": "east",
+            "senw": "north",
+            "sewn": "east",
+            "swne": "south",
+            "swen": "east",
+            "wnes": "south",
+            "wnse": "south",
+            "wens": "north",
+            "wesn": "south",
+            "wsne": "north",
+            "wsen": "east"
+          }
+        }
+      }
+    }
+  }
+}

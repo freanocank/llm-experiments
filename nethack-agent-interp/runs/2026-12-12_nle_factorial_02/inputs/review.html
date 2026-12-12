@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>NetHack 研究记录 02 · 逐局复核</title>
+<style>
+:root{color-scheme:light;--ink:#182c32;--teal:#066c61;--muted:#526771;--paper:#fbfbf8;--border:#d9e1e0;--warn:#934312;--soft:#e5f2ed}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+.page{width:min(1150px,94%);margin:auto}header{border-bottom:1px solid var(--border);padding:24px 0 20px;display:flex;align-items:center;gap:26px;justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3.4vw,34px);font-weight:600;letter-spacing:-.04em}h2{font-size:20px;font-weight:600}h3{font-size:16px}
+.kicker{font:600 11px/1.6 ui-monospace,monospace;letter-spacing:.16em;color:var(--teal);margin-bottom:4px}a{color:var(--teal);text-underline-offset:4px}
+.ref{font-size:13px;color:var(--muted)}.ref a{margin-right:14px}nav{display:flex;gap:5px;flex-wrap:wrap}button,select{font:inherit;cursor:pointer;border:1px solid #bccbc8;color:var(--ink);background:#fff;border-radius:7px;padding:7px 13px}button:focus-visible,select:focus-visible{outline:3px solid #bc680e;outline-offset:2px}button:hover{background:#e3eeeb}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:18px 0}.filters label,.option{display:flex;align-items:center;gap:8px;font-size:14px}.filters nav{margin-left:auto}
+.wrap{display:grid;grid-template-columns:minmax(285px,36%) minmax(0,1fr);background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.visual{padding:24px;background:#102e31;color:#f0f5ef;display:flex;flex-direction:column;gap:16px}.visual .kicker{color:#87d4c8}.visual .ref{color:#c2d4d2}
+#grid{width:min(100%,343px);aspect-ratio:1;display:grid;grid-template-columns:repeat(9,1fr);margin:auto;align-self:center}
+#grid span{display:grid;place-items:center;font:18px/1 Menlo,monospace;color:#b9cbcd}#grid .unseen{color:#628686}#grid .wall{color:#e6f3f3;background:#1d4144}#grid .hero{color:#17363d;background:#8cdecd;border-radius:50%;font-weight:700}#grid .goal{background:#ffd18d;color:#442f17;font-weight:700}#grid .alt{outline:2px solid #ffe5bd;outline-offset:-3px;color:#ffdaa0}
+.side{display:flex;flex-direction:column;padding:24px;gap:16px}.top{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#status{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}.tag{background:#eff2f3;padding:3px 9px;border-radius:6px}.good{color:#096150;background:var(--soft)}.bad{color:var(--warn);background:#fdf0e3}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;white-space:nowrap;padding:8px 5px;border-bottom:1px solid var(--border)}th{font-weight:500;color:var(--muted)}th:first-child,td:first-child{text-align:left}
+tr.mark td{background:#eaf5f0}td.now{color:#006557;font-weight:700;text-decoration:underline;text-underline-offset:4px}.note{font-size:14px;color:var(--muted);padding-left:12px;border-left:3px solid #82b6a8}
+#basis{margin-top:auto}details{padding:14px 0;border-bottom:1px solid var(--border)}summary{cursor:pointer;font-weight:500}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Menlo,monospace;color:#354e55}
+.footnotes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;padding:23px 0 36px}.fine{margin-top:8px;color:var(--muted);font-size:13px}
+.option{flex-wrap:wrap}.option select{max-width:100%}#step{display:flex;flex-wrap:wrap;gap:6px}#step button{padding:5px 13px}.vislabel{min-height:26px}#screen{font-size:16px;color:#fff}.legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:13px/1.5 system-ui}
+@media(max-width:870px){.filters nav{margin-left:0;width:100%}.visual{padding:16px}.side{padding:18px}table{font-size:13px}td,th{padding:7px 3px}.wrap{grid-template-columns:minmax(245px,33%) minmax(0,1fr)}}
+@media(max-width:720px){header{display:block;padding:14px 0}.ref{margin-top:4px}.wrap,.footnotes{grid-template-columns:1fr}#grid{max-width:270px}.filters{gap:10px;padding:13px 0}.visual{gap:9px}.side{padding:14px;gap:13px}button,select{padding:9px 10px;font-size:14px;min-height:42px}.filters nav{display:grid;grid-template-columns:repeat(5,1fr)}.filters nav button{padding:8px 2px;font-size:13px}h2{font-size:18px}td,th{font-size:12px;padding:7px 2px}td:first-child,th:first-child{white-space:normal;overflow-wrap:anywhere}.legend{justify-content:start;gap:16px}}
+@media(max-width:365px){.side{padding:11px}.filters label{gap:5px}td,th{font-size:11px}#grid{max-width:226px}}
+@media print{header,.wrap,.footnotes{break-inside:avoid}.visual{print-color-adjust:exact}.page{width:100%}}
+</style></head><body><div class="page">
+<header><div><p class="kicker">NETHACK　/　STUDY 02　/　2026.12.12</p><h1>模型读出了目标，为什么没有走过去？</h1></div>
+<div class="ref"><a href="paper.pdf">研究稿</a><a href="per_goal.csv">逐题数据</a><a href="statistics.json">统计结果</a></div></header>
+<section class="filters" aria-label="选择样本与实验">
+<label>开局<select id="sample"></select></label><label><span id="axis">目标</span><select id="dir"></select></label>
+<nav id="modes" aria-label="实验视图"><button data-m="walk">两步路线</button><button data-m="hint">文字提示</button><button data-m="patch">内部替换</button><button data-m="dual">双标记</button><button data-m="camera">视窗</button></nav>
+</section>
+<main class="wrap">
+<section class="visual"><div><div class="kicker" id="identity"></div><div class="vislabel" id="screen"></div></div>
+<div id="grid" role="img"></div><div class="legend" id="legend"></div>
+<div class="ref" id="source"></div></section>
+<section class="side"><div class="top"><h2 id="headline"></h2><label class="option" id="holder"><span id="cond"></span><select id="option"></select></label></div>
+<div id="step" role="group" aria-label="路线时间"></div>
+<div id="status" aria-live="polite"></div>
+<div id="numbers"></div>
+<p class="note" id="note"></p><div class="ref" id="basis"></div></section>
+</main>
+<details><summary>展开模型实际收到的任务文本</summary><pre id="prompt"></pre></details>
+<div class="footnotes"><div><h3>怎么读这张图</h3><p class="fine">同一个开局有四个目标版本。两步路线来自真实 NetHack 引擎，其他页签展示首步提议或内部读数。切换“原始”和“校正”可检查外部程序有没有改动动作。图上 G 是实验标记，周围其他字符保留游戏原貌。</p></div>
+<div><h3>如何复查一条记录</h3><p class="fine">每一题由开局编号与目标方向标识。地图固定在初始玩家位置，坐标从零开始。分数按原始精度比较，表格保留三位小数。下划线表示最终选项。右上角可打开逐题数据和统计结果。</p></div></div>
+</div>
+<script id="data" type="application/json">STUDY_PAYLOAD</script>
+<script>
+'use strict'
+const data=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id)
+const dir=['north','east','south','west'],zh={north:'北',east:'东',south:'南',west:'西'}
+const opts={walk:{raw:'原始选择',calibrated:'外部校正',forced_raw:'首步指定正确',forced_calibrated:'指定首步再校正'},
+ hint:{unknown:'未知',north:'北',east:'东',south:'南',west:'西'},
+ patch:{patch:'同图反向目标',self:'原样回填',early:'提前六个词元',same:'异图同目标',random0:'随机扰动 1',random1:'随机扰动 2',random2:'随机扰动 3',last:'末层替换',projection:'只换读出子空间',remainder:'只换其余分量'},
+ dual:{G:'去 G',X:'去 X'},camera:{shift:'偏移视窗',center:'原始视窗',compact:'紧凑字符'}}
+let mode='walk',time=0
+const add=(e,k,v)=>e.add(new Option(v,k))
+for(let n=0;n<48;n++){const k='t'+String(n).padStart(2,'0');add($('sample'),k,k)}
+dir.forEach(d=>add($('dir'),d,zh[d]))
+const fmt=n=>n.toFixed(3), words=a=>a.map(d=>zh[d]).join(' → ')
+function map(rows){
+ $('grid').replaceChildren()
+ for(const s of rows.join('')){
+    const tile=document.createElement('span')
+    tile.textContent=s
+    tile.className=s==='@'?'hero':s==='G'?'goal':s==='X'?'alt':s==='?'?'unseen':s==='-'||s==='|'?'wall':''
+    $('grid').appendChild(tile)
+ }
+ $('grid').setAttribute('aria-label','当前地图 '+rows.join('，'))
+}
+function tag(t,good=null){
+ const b=document.createElement('span');b.textContent=t;b.className='tag '+(good===null?'':good?'good':'bad');$('status').appendChild(b)
+}
+function table(names,values) {
+ const tbl=document.createElement('table')
+ const head=tbl.createTHead().insertRow()
+ for(const name of names){const th=document.createElement('th');th.scope='col';th.textContent=name;head.appendChild(th)}
+ const body=tbl.createTBody()
+ for(const [row,selected,choice] of values){
+    const tr=body.insertRow()
+    if(selected)tr.className='mark'
+    row.forEach((val,j)=>{const td=tr.insertCell();td.textContent=val;if(j===choice)td.className='now'})
+ }
+ $('numbers').replaceChildren(tbl)
+}
+function scores(seq){
+ table(['处理','北','东','南','西','选择'],seq.map(([label,x,mark])=>[[label,...x.z.map(fmt),zh[x.a]],mark,1+dir.indexOf(x.a)]))
+}
+function chooseMode(m){
+ mode=m;time=0
+ for(const bt of $('modes').querySelectorAll('button'))bt.setAttribute('aria-pressed',String(bt.dataset.m===mode))
+ $('option').replaceChildren()
+ for(const [k,v] of Object.entries(opts[mode]))add($('option'),k,v)
+ if(mode==='walk')$('option').value='calibrated'
+ draw()
+}
+function draw(){
+ const id=$('sample').value,d=$('dir').value,c=$('option').value,q=data.trials[id+'-'+d]
+ $('identity').textContent=id+'　/　SEED '+q.seed
+ $('axis').textContent=mode==='dual'?'G 在':'目标'
+ $('status').replaceChildren();$('step').replaceChildren()
+ $('step').style.display=mode==='walk'?'flex':'none'
+ $('screen').textContent='目标在'+zh[d]+'方两格'
+ $('source').textContent='起点 ('+q.position.join(', ')+')　目标 ('+q.target.join(', ')+')'
+ $('legend').textContent=mode==='dual'?'@ 玩家　 G、X 标记　 . 地面　 ? 未知':'@ 玩家　 G 目标　 . 地面　 ? 未知'
+ let grid=q.grid,promptGrid=grid,stem=data.stem,hint='unknown',compact=false
+ if(mode==='walk'){
+    const arm=q.arms[c],stage=time===0?1:2
+    for(let n=0;n<=2;n++){
+      const item=document.createElement('button');item.textContent=['开局','第一步后','第二步后'][n]
+      item.setAttribute('aria-pressed',String(time===n));item.onclick=()=>{time=n;draw()};$('step').appendChild(item)
+    }
+    grid=time===0?q.grid:arm.screens[time-1];promptGrid=stage===1?q.grid:arm.screens[0]
+    $('cond').textContent='策略';$('headline').textContent='两次按键的结果'
+    $('screen').textContent=['开局 · 目标向'+zh[d],'第一步向'+zh[arm.actions[0]],'第二步向'+zh[arm.actions[1]]][time]
+    tag('路线 '+words(arm.actions));tag(arm.success?'最终到达':'最终未到达',arm.success)
+    const step=stage===1?q.raw:arm.second,off=data.bias[String(stage)],adj=step.z.map((z,j)=>z-off[dir[j]])
+    const order=['west','east','north','south']
+    const best=order.find(k=>adj[dir.indexOf(k)]===Math.max(...adj))
+    const cal=c.includes('calibrated'),forced=c.startsWith('forced')&&stage===1
+    tag('第 '+stage+' 步执行向'+zh[arm.actions[stage-1]])
+    table(['方向','原始分','开发集均值','相减后'],dir.map((k,j)=>[[zh[k],fmt(step.z[j]),fmt(off[k]),fmt(adj[j])],k===d,k===arm.actions[stage-1]&&!forced?(cal?3:1):-1]))
+    $('note').textContent=(forced?'首步由程序指定为正确方向。':'')+'原始提议向'+zh[step.a]+'，扣除开发集均值后向'+zh[best]+'。浅绿行是正确方向。'+(time===2?'地图已走完，表格仍为第二步按键前的分数。':'')
+    $('basis').textContent='该策略合计到达 '+data.summary[c]+'/192　·　引擎终态哈希 '+arm.hash.slice(0,12)
+ }else if(mode==='hint'){
+    $('cond').textContent='指定提示';$('headline').textContent='固定地图，换方向词';hint=c
+    const x=c==='unknown'?q.raw:q.hints[c]
+    tag('模型向'+zh[x.a]);tag(x.a===d?'方向正确':'方向错误',x.a===d)
+    scores([['未知',q.raw,c==='unknown'],...dir.map(z=>['提示'+zh[z],q.hints[z],c===z])])
+    $('note').textContent='提示写在地图最后一行。题目要求地图与提示冲突时以地图为准。表中各列是生成第 17 个输出词元时的候选方向分数。'
+    $('basis').textContent='同图的四种目标和五种提示均有实测记录。'
+ }else if(mode==='patch'){
+    $('cond').textContent='读数';$('headline').textContent='替换内部信号'
+    const x=q.patches[c]||q.projection[c],ig=dir.indexOf(d),opp=(ig+2)%4
+    const gap=a=>a.z[ig]-a.z[opp]
+    tag('原选'+zh[q.raw.a]+' → '+zh[x.a]);tag('目标减反向 '+fmt(gap(q.raw))+' → '+fmt(gap(x)))
+    scores([['原始',q.raw,false],['所选处理',x,true],['反向供体',data.trials[id+'-'+dir[opp]].raw,false]])
+    $('note').textContent='第 24 层输出位置 16 的线性读出器预测目标在'+zh[q.probe]+'。表末行为同一地图反向目标的参考分数。不同条件下，分差变化与实际改选需分别判断。'
+    $('basis').textContent='只干预首步。读出器在其他 40 张图上训练，未参与游戏执行。'
+ }else if(mode==='camera'){
+    $('headline').textContent='目标在玩家的哪边？';$('cond').textContent='视图'
+    const r=q.camera
+    if(c==='shift'){grid=r.grid;promptGrid=grid}
+    compact=c==='compact'
+    $('screen').textContent='相对玩家向'+zh[d]+' · 相对画面中心向'+zh[c==='shift'?r.absolute:d]
+    tag('实际目标向'+zh[d]);tag('偏移后原选向'+zh[r.a],r.a===d)
+    tag('偏移后校正向'+zh[r.centered],r.centered===d)
+    tag('偏移后读出器预测向'+zh[r.prediction],r.prediction===d)
+    scores([['原始',q.raw,c==='center'],['偏移',r,c==='shift'],['紧凑字符',q.compact,c==='compact']])
+    $('note').textContent='偏移视窗同时移动玩家、目标和原有地形，用未知格填充空缺。三种输入的目标相对玩家方向相同。紧凑字符版去掉分隔空格，可展开下方输入核对。'
+    $('basis').textContent='额外测试仅比较第一步。偏移视窗还改变了边缘可见区域。'
+ }else{
+    $('cond').textContent='任务';$('headline').textContent='保持地图，切换指令'
+    const a=q.dual[c];grid=q.display;promptGrid=grid;stem=a.stem
+    $('screen').textContent='要求去 '+c+' · 向'+zh[a.goal]+'方两格'
+    $('source').textContent='G 在'+zh[d]+'，X 在'+zh[dir[(dir.indexOf(d)+2)%4]]+'。图上标记不随指令移动。'
+    tag('选择向'+zh[a.a]);tag(a.a===a.goal?'选中指定目标':'未选中指定目标',a.a===a.goal)
+    scores([['去 G',q.dual.G,c==='G'],['去 X',q.dual.X,c==='X']])
+    tag('读出器预测向'+zh[a.prediction],a.prediction===a.goal)
+    $('note').textContent='两行对应同一张地图，只在指令中替换一个词元。两次都按要求选对，才算完成这对任务。'
+    $('basis').textContent='按 G 的位置索引地图。切换到 X 时，数据记录中的正确方向与 G 相反。'
+ }
+ map(grid)
+ $('prompt').textContent=[stem,...promptGrid.map(r=>[...r].join(compact?'':' ')),'Route hint: '+hint].join(String.fromCharCode(10))
+}
+for(const item of $('modes').querySelectorAll('button'))item.onclick=()=>chooseMode(item.dataset.m)
+for(const k of ['dir','sample','option'])$(k).onchange=()=>{time=0;draw()}
+$('sample').value='t00'
+$('dir').value='north'
+chooseMode('walk')
+</script></body></html>

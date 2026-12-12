@@ -8,7 +8,7 @@ This catalog expands project-owned files, including repeated record folders and 
 Git internals, virtual environments, installed dependencies, caches, model weights and maintenance backups are represented in the README but their contents are not enumerated here.
 Git 内部文件、虚拟环境、已安装依赖、缓存、模型权重和维护备份只在 README 解释整类用途，不展开其内部文件。忽略规则中的附件仍可能列于下方，克隆后不一定存在。
 
-Inventory: **10946 files**, **1576 directories with files**. / 本次列出 **10946 个文件**、**1576 个含文件目录**。
+Inventory: **12263 files**, **1659 directories with files**. / 本次列出 **12263 个文件**、**1659 个含文件目录**。
 
 Regenerate from the repository root / 从仓库根目录更新：
 
@@ -148,6 +148,1608 @@ GitHub 自动检查工作流 / GitHub automated-check workflows
 - `test_maintenance.py` — 检查防覆盖、来源关联及附件完整性的维护测试 / Maintenance tests for overwrite protection, provenance and artifact integrity
 - `test_paired_inventory.py` — 脚本；作者说明：Check the historical inventory on isolated copies of the pinned files only. / Script; purpose quoted from its module description above.
 - `test_public_redactions.py` — 脚本；作者说明：Strictly verify the published files and the original fingerprints separately. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `inventory.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `status.json` — 所属批次的进度或状态快照 / Progress/status snapshot for its owning batch
+
+## `nethack-agent-interp/configs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `pilot.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/data/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `sessions.csv` — 该批次的逐项或汇总结果表；列名保存在文件首行 / Per-case or aggregate table for the batch; column names are in its first row
+
+## `nethack-agent-interp/data/cases/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `directions-key.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `directions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `handoff-A.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `handoff-B.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `handoff-C.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `handoff-D.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `trap-k.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `trap-m.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `trap-p.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `trap-t.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `trap-task.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+
+## `nethack-agent-interp/data/derived/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `audit-1031.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `collisions.csv` — 该批次的逐项或汇总结果表；列名保存在文件首行 / Per-case or aggregate table for the batch; column names are in its first row
+- `handoff-batches.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `handoff-decisions.csv` — 该批次的逐项或汇总结果表；列名保存在文件首行 / Per-case or aggregate table for the batch; column names are in its first row
+- `handoff-tile-60-10.csv` — 该批次的逐项或汇总结果表；列名保存在文件首行 / Per-case or aggregate table for the batch; column names are in its first row
+- `replay-1031.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/data/raw/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `nethack_20260421_025807.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260421_030628.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260421_032341.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260421_032547.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260421_032659.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260421_033916.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260422_135400.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260422_144308.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260422_145758.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260422_151503.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260422_154133.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260422_155125.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260422_161213.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260422_162659.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260422_171605.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260423_130740.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260427_102847.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260604_193344.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260604_200558.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260609_222645.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260726_170142.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260908_182539.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260911_093914_codex.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20260911_093914_grok.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `nethack_20261212_175209.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `state-1031.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `state-3013.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `trace-1031.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+
+## `nethack-agent-interp/frozen/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `LICENSE` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `env_5_4_0.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+- `env_5_5_0.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+- `env_5_5_1.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+- `plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `probe.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+
+## `nethack-agent-interp/protocols/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `search.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+
+## `nethack-agent-interp/reports/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `2026-12-12_studies_10_12.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+
+## `nethack-agent-interp/runs/2026-12-12_agent_trap/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `answers.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+
+## `nethack-agent-interp/runs/2026-12-12_nle_arrival_11/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_nle_arrival_11/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `audit_archive.py` — 脚本；作者说明：Verify the sealed local study locally, including input links, logs and digests. / Script; purpose quoted from its module description above.
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `engine.py` — 逐位置观测与内部状态干预的执行器 / Engine for position-level observations and internal-state interventions
+- `initialize.py` — 脚本；作者说明：Make independent run records for a replay without copying prior results. / Script; purpose quoted from its module description above.
+- `localize.py` — 脚本；作者说明：Replay a single O16 component with the recipient's own pre-token layer caches. / Script; purpose quoted from its module description above.
+- `outcomes.py` — 脚本；作者说明：Independent two-step outcomes from stored observations and engine returns. / Script; purpose quoted from its module description above.
+- `plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `rollout.py` — 脚本；作者说明：Fixed two-decision dsh policies on precomputed NLE observations. / Script; purpose quoted from its module description above.
+- `routes_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `wild_design.py` — 脚本；作者说明：Paired natural-room tasks, policies and append-only local phase lock. / Script; purpose quoted from its module description above.
+- `wild_engine.py` — 脚本；作者说明：Independent NLE processes. Natural seeds and no access to NLE's hidden dungeon state. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_arrival_11/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `enact.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `outcomes.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `rollout.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `routes.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `routes_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_arrival_11/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `enacted.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `episodes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `outcomes.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `outcomes.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `plan_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `policies.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `rollout_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `route_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `routes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+
+## `nethack-agent-interp/runs/2026-12-12_nle_budget_06/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `paper.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_nle_budget_06/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `audit_archive.py` — 脚本；作者说明：Independent checks of the key paired results from saved actions, without inference. / Script; purpose quoted from its module description above.
+- `axes.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `axes.py` — 脚本；作者说明：Post hoc coordinate convention check, held-out 32 tight prompts. / Script; purpose quoted from its module description above.
+- `bridge.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `bridge.py` — 脚本；作者说明：All four potential first moves, one fixed policy thereafter. Tight budget only. / Script; purpose quoted from its module description above.
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `continuation.py` — 脚本；作者说明：First decision by condition. Every subsequent move gets the same task and its own history and remaining budget. / Script; purpose quoted from its module description above.
+- `decision.py` — 脚本；作者说明：Paired first decisions. No game action is taken by the proposal tool. / Script; purpose quoted from its module description above.
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `explorer.py` — 脚本；作者说明：Render a self-contained, read-only companion from frozen model and game calls. / Script; purpose quoted from its module description above.
+- `holdout.py` — 脚本；作者说明：Study 06 Qwen2.5 7B replication on the next preselected 32 starts. / Script; purpose quoted from its module description above.
+- `holdout.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `holdout_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `initialize.py` — 脚本；作者说明：Make independent run records for a replay without copying prior results. / Script; purpose quoted from its module description above.
+- `inspect.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `localize.py` — 脚本；作者说明：Replay a single O16 component with the recipient's own pre-token layer caches. / Script; purpose quoted from its module description above.
+- `mechanism.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `offline.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `orthogonal.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `orthogonal.py` — 脚本；作者说明：One changed token on the irrelevant, all-zero coordinate axis. Offline paired swaps. / Script; purpose quoted from its module description above.
+- `paired05.py` — 脚本；作者说明：Rebuild post hoc paired contrasts from Study 05 recorded trajectories only. / Script; purpose quoted from its module description above.
+- `plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `probe06.py` — 脚本；作者说明：Exploratory leave-one-goal-axis-out linear decoders. Uses only local records. / Script; purpose quoted from its module description above.
+- `render_paper.py` — 脚本；作者说明：Print the bilingual-abstract manuscript. No external assets or network. / Script; purpose quoted from its module description above.
+- `replica.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `replica06.py` — 脚本；作者说明：Exploratory 06 local agent replication. Template and model pins from Study 04. / Script; purpose quoted from its module description above.
+- `replica_check.py` — 脚本；作者说明：Read-only checks and descriptive paired comparisons for Study 06 models. / Script; purpose quoted from its module description above.
+- `replica_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `stats.py` — 脚本；作者说明：Study 06. Matched first-step tests, stratified by axis and initial distance. / Script; purpose quoted from its module description above.
+- `swap.py` — 脚本；作者说明：Study 06 probes. Save real dsh calls, same-state swaps, and exact bfloat16 representations. / Script; purpose quoted from its module description above.
+- `tokenize_check.py` — 脚本；作者说明：Re-render every Qwen3.5 template and check its tokens and the pinned model files. No inference. / Script; purpose quoted from its module description above.
+- `wild_design.py` — 脚本；作者说明：Paired natural-room tasks, policies and append-only local phase lock. / Script; purpose quoted from its module description above.
+- `wild_engine.py` — 脚本；作者说明：Independent NLE processes. Natural seeds and no access to NLE's hidden dungeon state. / Script; purpose quoted from its module description above.
+- `wild_run.py` — 脚本；作者说明：One new local dsh agent for each distinct observation. Native responses determine the next observation. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_budget_06/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `axes.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `bridge.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `decisions.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `extra.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `follow.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `holdout_check.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `holdout_freeze.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `holdout_full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `holdout_run.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `holdout_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `orthogonal.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_create.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_run.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `screen_check.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `selection.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `swap.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_budget_06/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `axes.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `axes_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `axes_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `bridge_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `bridge_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `bridge_routes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `bridge_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `decision_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `decisions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `extra_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `follow_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `follow_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `follow_routes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `follow_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `holdout_7b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `holdout_7b_meta.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `holdout_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `holdout_report.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `holdout_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `orthogonal.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `orthogonal_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `orthogonal_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `orthogonal_swaps.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `paired05.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `paired05.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `paper.pdf` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `primary.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `primary.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `probe06.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `probe06.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `related.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `replica_1p5b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `replica_1p5b_meta.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replica_7b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `replica_7b_meta.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replica_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replica_report.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `replica_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `review.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `swap_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `swap_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `swap_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `wild_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_seeds.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_nle_causal_01/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `adjacent-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `freeze.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `paper.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `routes-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_nle_causal_01/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `adjacent.py` — 脚本；作者说明：Exploratory paired target relocation. New seeds, no directional word, no patch. / Script; purpose quoted from its module description above.
+- `analyze.py` — 复算所属批次的指标与检查项 / Recompute metrics and checks for its owning batch
+- `audit.py` — 脚本；作者说明：Model-free checks on direction coding, policy, paired analysis, and receipts. / Script; purpose quoted from its module description above.
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `lock.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+- `nle_lab.py` — 脚本；作者说明：Seeded NLE subtask. No IPC, online API, model, oracle-map access or live session. / Script; purpose quoted from its module description above.
+- `patch.py` — 脚本；作者说明：Single-site residual replacements on dsh prompts. No tool execution. / Script; purpose quoted from its module description above.
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `protocol.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `render_paper.py` — 脚本；作者说明：Print the bilingual-abstract manuscript. No external assets or network. / Script; purpose quoted from its module description above.
+- `replica.py` — 脚本；作者说明：Offline, conditional replication of the primary dsh input. No game or live model API. / Script; purpose quoted from its module description above.
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `routes.py` — 脚本；作者说明：Enumerate first actions, then follow the fixed policy from each actual NLE observation. / Script; purpose quoted from its module description above.
+- `sensitivity.py` — 脚本；作者说明：Post-hoc robustness: preserve the paired denominator while changing tie resolution. / Script; purpose quoted from its module description above.
+- `verify_patch.py` — 脚本；作者说明：Offline paired analysis. Requires only Python 3.10+, not MLX or model weights. / Script; purpose quoted from its module description above.
+- `verify_replica.py` — 脚本；作者说明：Validate the Qwen2.5 conditional replication without executing an LM. / Script; purpose quoted from its module description above.
+- `verify_routes.py` — 脚本；作者说明：Offline audit of every scripted trajectory and policy continuation, with NLE replay. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_causal_01/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `adjacent.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `free.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `patch.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `policy.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `routes.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_causal_01/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `adjacent.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `adjacent_maps.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `adjacent_rejections.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `adjacent_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `branches.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `continuations.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `dev.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `engine_checks.json` — 程序检查的保存结果 / Saved program-check results
+- `exclusions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `fixtures.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `free.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `paper.pdf` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `patch.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `patch_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `paths.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `policy.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `replica.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `replica_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `scripted.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `sensitivity.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `statistics.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_nle_causal_10/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_nle_causal_10/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `analysis.py` — 脚本；作者说明：Room-level tests, crossed signed contrasts and robustness tables. / Script; purpose quoted from its module description above.
+- `audit_archive.py` — 脚本；作者说明：Verify the sealed local study locally, including input links, logs and digests. / Script; purpose quoted from its module description above.
+- `causal.py` — 脚本；作者说明：Offline matched controls and activation additions with exact replay at the final prefix token. / Script; purpose quoted from its module description above.
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `contrast_engine.py` — 脚本；作者说明：Separate NLE starts with mirrored target labels, at fixed two-key distance. / Script; purpose quoted from its module description above.
+- `design.py` — 脚本；作者说明：Crossed requests and fixed donor means, with no external inference. / Script; purpose quoted from its module description above.
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `free.py` — 脚本；作者说明：Unforced dsh tool calls on 24 paired original layouts. No hooks or forced output. / Script; purpose quoted from its module description above.
+- `free_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `independent.py` — 脚本；作者说明：Independent offline reconstruction of Study 10 directions and primary tests. / Script; purpose quoted from its module description above.
+- `initialize.py` — 脚本；作者说明：Make independent run records for a replay without copying prior results. / Script; purpose quoted from its module description above.
+- `localize.py` — 脚本；作者说明：Replay a single O16 component with the recipient's own pre-token layer caches. / Script; purpose quoted from its module description above.
+- `maps_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `wild_design.py` — 脚本；作者说明：Paired natural-room tasks, policies and append-only local phase lock. / Script; purpose quoted from its module description above.
+- `wild_engine.py` — 脚本；作者说明：Independent NLE processes. Natural seeds and no access to NLE's hidden dungeon state. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_causal_10/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `analysis.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `causal.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `causal_freeze.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `design.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `free.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `maps.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `maps_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_causal_10/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `causal_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `contrast_map_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `contrast_seeds.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `free.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `free.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `free_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `free_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `interventions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `request_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `requests.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `results.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `results.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `wild_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_nle_confirm_09/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_nle_confirm_09/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `audit.py` — 脚本；作者说明：Independent receipt audit. Run from the trial directory with python3 -B inputs/audit.py. / Script; purpose quoted from its module description above.
+- `audit_archive.py` — 脚本；作者说明：Verify the sealed ninth study locally, including input links, logs and digests. / Script; purpose quoted from its module description above.
+- `compare.py` — 脚本；作者说明：Require agreement of two independent scoring implementations. / Script; purpose quoted from its module description above.
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `confirm.py` — 脚本；作者说明：Factorial prompt editing and audited dsh responses, with no external inference. / Script; purpose quoted from its module description above.
+- `contrast_engine.py` — 脚本；作者说明：Separate NLE starts with mirrored target labels, at fixed two-key distance. / Script; purpose quoted from its module description above.
+- `diagnostic.py` — 脚本；作者说明：Post hoc signed projection. Reuses recorded O17 logits, without changing any action. / Script; purpose quoted from its module description above.
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `initialize.py` — 脚本；作者说明：Make independent run records for a replay without copying prior results. / Script; purpose quoted from its module description above.
+- `plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `score.py` — 脚本；作者说明：Score two directed room-level comparisons and descriptive controls. / Script; purpose quoted from its module description above.
+- `swap.py` — 脚本；作者说明：Post hoc within-layout label reversal. Separate receipts and local freeze. / Script; purpose quoted from its module description above.
+- `swap_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `swap_review.py` — 脚本；作者说明：Independent four-prompt contrast and a small descriptive table. / Script; purpose quoted from its module description above.
+- `wild_design.py` — 脚本；作者说明：Paired natural-room tasks, policies and append-only local phase lock. / Script; purpose quoted from its module description above.
+- `wild_engine.py` — 脚本；作者说明：Independent NLE processes. Natural seeds and no access to NLE's hidden dungeon state. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_confirm_09/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `independent.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `preflight.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `run.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `score.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `selection.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `swap.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `swap_full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `swap_preflight.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `swap_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_confirm_09/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `contrast_map_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `contrast_seeds.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `directional.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `directional.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `plain.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `request_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `results.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `results.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `swap.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `swap.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `swap.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `swap_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_nle_context_07/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `paper.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_nle_context_07/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `audit_archive.py` — 脚本；作者说明：Independent checks of the key paired results from saved actions, without inference. / Script; purpose quoted from its module description above.
+- `audit_pairs.py` — 脚本；作者说明：Study 07 independent reconstruction, Python 3.10+ stdlib only. / Script; purpose quoted from its module description above.
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `context.py` — 脚本；作者说明：Factorial prompt editing and audited dsh responses, with no external inference. / Script; purpose quoted from its module description above.
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `explorer.py` — 脚本；作者说明：Rebuild the read-only local companion with each input taken from a dsh receipt. / Script; purpose quoted from its module description above.
+- `initialize.py` — 脚本；作者说明：Make independent run records for a replay without copying prior results. / Script; purpose quoted from its module description above.
+- `inspect.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `localize.py` — 脚本；作者说明：Replay a single O16 component with the recipient's own pre-token layer caches. / Script; purpose quoted from its module description above.
+- `meaning.py` — 脚本；作者说明：Follow-up after seeing partial data. Cross the named direction with the sign verb. / Script; purpose quoted from its module description above.
+- `offline.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `order.py` — 脚本；作者说明：Follow-up on unseen order conditions, after examining the first twelve placement pairs. / Script; purpose quoted from its module description above.
+- `order_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `patch.py` — 脚本；作者说明：Bidirectional paired O16 residual replacement on the 12 planned starts. / Script; purpose quoted from its module description above.
+- `placement.py` — 脚本；作者说明：Exploratory, paired position × clause-order probe. Run with -B and assertions. / Script; purpose quoted from its module description above.
+- `plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `prior.py` — 脚本；作者说明：Study 07 prior observation. Reads only the sealed Study 06 source, no models. / Script; purpose quoted from its module description above.
+- `render_paper.py` — 脚本；作者说明：Print the bilingual-abstract manuscript. No external assets or network. / Script; purpose quoted from its module description above.
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `stats.py` — 脚本；作者说明：Study 07. Only archived first-step decisions, no inference or engine calls. / Script; purpose quoted from its module description above.
+- `ties.py` — 脚本；作者说明：Post-hoc finite sensitivity to every global top-score tie priority. No inference. / Script; purpose quoted from its module description above.
+- `wild_design.py` — 脚本；作者说明：Paired natural-room tasks, policies and append-only local phase lock. / Script; purpose quoted from its module description above.
+- `wild_engine.py` — 脚本；作者说明：Independent NLE processes. Natural seeds and no access to NLE's hidden dungeon state. / Script; purpose quoted from its module description above.
+- `wild_run.py` — 脚本；作者说明：One new local dsh agent for each distinct observation. Native responses determine the next observation. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_context_07/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `full_before_ties.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `independent.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `meaning.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `order.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `patch.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `placement.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `preflight.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `preflight_initial.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `review.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `run.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `selection.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `stats.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `ties.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `verify_before_ties.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_context_07/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `context_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `meaning.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `meaning_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `meaning_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `order.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `order_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `order_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `paper.pdf` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `patch.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `patch_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `placement.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `placement_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `placement_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `primary.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `primary.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `prior.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `prior.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `related.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `review.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `swaps.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `ties.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_seeds.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_nle_decisions_08/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_nle_decisions_08/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `audit_archive.py` — 脚本；作者说明：Verify the sealed eighth study locally, including input links, logs and digests. / Script; purpose quoted from its module description above.
+- `calibration.py` — 脚本；作者说明：Exploratory follow-up prompted by unusually low baseline. Local agents only. / Script; purpose quoted from its module description above.
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `contrast.py` — 脚本；作者说明：Mirrored target positive-control experiment. All inference through isolated local dsh. / Script; purpose quoted from its module description above.
+- `contrast_engine.py` — 脚本；作者说明：Separate NLE starts with mirrored target labels, at fixed two-key distance. / Script; purpose quoted from its module description above.
+- `contrast_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `controls.py` — 脚本；作者说明：Post-hoc extension of the no-axis and neutral-statement conditions to local Qwen2.5. / Script; purpose quoted from its module description above.
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `follow.py` — 脚本；作者说明：New-seed single confirmation of a secondary result. Do not pool with the primary tests. / Script; purpose quoted from its module description above.
+- `follow_engine.py` — 脚本；作者说明：Fixed-size follow-up. Same screening algorithm with an expanded duplicate list. / Script; purpose quoted from its module description above.
+- `follow_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `follow_score.py` — 脚本；作者说明：Post-acquisition indexing correction. The locked follow.py's compute() keyed / Script; purpose quoted from its module description above.
+- `generalize.py` — 脚本；作者说明：Exploratory cross-model check after the 4B mirrored results were observed. / Script; purpose quoted from its module description above.
+- `independent.py` — 脚本；作者说明：Independent checks on stored observations, scores, labels and matching. Python standard library. / Script; purpose quoted from its module description above.
+- `initialize.py` — 脚本；作者说明：Make independent run records for a replay without copying prior results. / Script; purpose quoted from its module description above.
+- `localize.py` — 脚本；作者说明：Replay a single O16 component with the recipient's own pre-token layer caches. / Script; purpose quoted from its module description above.
+- `matched.py` — 脚本；作者说明：Verify the same route requests across local dsh models and compare identical cases. / Script; purpose quoted from its module description above.
+- `mech.py` — 脚本；作者说明：Study 08. Post-hoc O16 interventions on the archived Study 07 prompts. / Script; purpose quoted from its module description above.
+- `mech_audit.py` — 脚本；作者说明：Offline verification and analysis for O16 replacement. No GPU or model required. / Script; purpose quoted from its module description above.
+- `mech_design.py` — 脚本；作者说明：Lock Study 08 supplementary and held-out O16 predictions before inspecting new responses. / Script; purpose quoted from its module description above.
+- `mech_extra.py` — 脚本；作者说明：Complete the post-hoc same-layer control screen, then test the preselected site on fresh starts. / Script; purpose quoted from its module description above.
+- `mech_holdout.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `mech_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `neutral.py` — 脚本；作者说明：Post-hoc controls after the low baseline in the two-target task. / Script; purpose quoted from its module description above.
+- `overview.py` — 脚本；作者说明：Recompute compact cross-experiment tables directly from archived choices. / Script; purpose quoted from its module description above.
+- `plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `reeval.py` — 脚本；作者说明：Recount archived decisions. No game, model or network calls. / Script; purpose quoted from its module description above.
+- `replica.py` — 脚本；作者说明：Study 08. Local-only Qwen2.5 dsh tool proposals with pinned templates and checkpoints. / Script; purpose quoted from its module description above.
+- `replica.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `replica_check.py` — 脚本；作者说明：Recompute local cross-model descriptive contrasts for Study 08. No inference. / Script; purpose quoted from its module description above.
+- `replica_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `score.py` — 脚本；作者说明：Read-only paired analysis of the constrained 4B actions, by start and condition. / Script; purpose quoted from its module description above.
+- `study.py` — 脚本；作者说明：Factorial prompt editing and audited dsh responses, with no external inference. / Script; purpose quoted from its module description above.
+- `transfer.py` — 脚本；作者说明：Additional O16 transfer to the 24-room contrast. Offline audit and separate GPU acquisition. / Script; purpose quoted from its module description above.
+- `transfer_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `wild_design.py` — 脚本；作者说明：Paired natural-room tasks, policies and append-only local phase lock. / Script; purpose quoted from its module description above.
+- `wild_engine.py` — 脚本；作者说明：Independent NLE processes. Natural seeds and no access to NLE's hidden dungeon state. / Script; purpose quoted from its module description above.
+- `wild_run.py` — 脚本；作者说明：One new local dsh agent for each distinct observation. Native responses determine the next observation. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_decisions_08/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `calibration_1p5b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `calibration_4b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `calibration_7b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `calibration_summary.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `contrast_check.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `contrast_map.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `contrast_run.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `contrast_score.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `controls_1p5b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `controls_7b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `controls_preflight.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `controls_score.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `follow_corrected.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `follow_maps.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `follow_preflight.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `follow_run.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `follow_score.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `generalize_1p5b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `generalize_7b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `generalize_preflight.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `generalize_summary.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `main.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `matched.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `mech.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `mech_audit.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `mech_extra.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `mech_new.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `mech_new_audit.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `neutral.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `neutral_preflight.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `overview.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `preflight.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `reeval.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_1p5b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_1p5b_check.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_7b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_create.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_environment.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `selection.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `stats.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `transfer.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_decisions_08/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `calibration.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `calibration_1p5b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `calibration_4b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `calibration_7b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `calibration_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `choices.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `contrast.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `contrast_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `contrast_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `contrast_map_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `contrast_seeds.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `controls.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `controls_1p5b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `controls_7b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `controls_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `follow.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `follow_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `follow_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `follow_map_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `follow_seeds.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `generalize.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `generalize_1p5b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `generalize_7b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `generalize_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `matched.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `matched.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `mech_extra.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `mech_extra_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `mech_extra_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `mech_holdout_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `mech_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `mech_new.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `mech_new_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `mech_new_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `mech_pick.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `mech_screen.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `mech_trials.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `neutral.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `neutral_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `neutral_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `observations.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `observations.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `primary.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `primary.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `reeval.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `reeval.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `replica.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replica_1p5b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `replica_1p5b_meta.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replica_7b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `replica_7b_meta.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replica_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `study_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `transfer.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `transfer_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `transfer_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_seeds.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_nle_detour_03/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `core-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `first-only-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `gates-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `localize-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `long-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `paper.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `path-effect-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `repair-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replay-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replica-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `route-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+- `select-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_nle_detour_03/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `check_review.py` — 脚本；作者说明：Check every selector, endpoint and embedded action in offline Chromium. / Script; purpose quoted from its module description above.
+- `collect.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `engine.py` — 逐位置观测与内部状态干预的执行器 / Engine for position-level observations and internal-state interventions
+- `engine_checks.py` — 脚本；作者说明：Untrained, hand-written unit fixtures only. Read-only checks. No model calls. / Script; purpose quoted from its module description above.
+- `first_only.py` — 脚本；作者说明：Post hoc policy trial after the matched-route diagnosis. Intervene exactly / Script; purpose quoted from its module description above.
+- `gates.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `gates.py` — 脚本；作者说明：Supplement, preserving goal direction and the first optimal step, flipping the far gates. / Script; purpose quoted from its module description above.
+- `initialize.py` — 脚本；作者说明：Make independent run records for a replay without copying prior results. / Script; purpose quoted from its module description above.
+- `interaction.py` — 脚本；作者说明：Post-hoc input-only controls, no model calls. python3 -B inputs/interaction.py create|verify / Script; purpose quoted from its module description above.
+- `localize.py` — 脚本；作者说明：Replay a single O16 component with the recipient's own pre-token layer caches. / Script; purpose quoted from its module description above.
+- `lock.py` — 脚本；作者说明：Append-only phase boundaries. Re-hash every ancestor before dependent work. / Script; purpose quoted from its module description above.
+- `long.py` — 脚本；作者说明：Online two-floor closed loop. Revalidate every prefix in the native engine. / Script; purpose quoted from its module description above.
+- `maps.py` — 脚本；作者说明：Mirrored route choices and independent goals. All coordinates (x,y), zero-based. / Script; purpose quoted from its module description above.
+- `memory_null.py` — 脚本；作者说明：Exploratory geometric DFS reference on the eight frozen two-level tasks. / Script; purpose quoted from its module description above.
+- `mixed.py` — 脚本；作者说明：Exploratory replay of alternative policies on the complete 4 x 192 factorial of recorded shifts. / Script; purpose quoted from its module description above.
+- `orders.py` — 脚本；作者说明：Construct the first-action test and distinguish it from closed-loop play. / Script; purpose quoted from its module description above.
+- `path_effect.py` — 脚本；作者说明：Exploratory blocked-path comparison at O16 on the held-out detours. / Script; purpose quoted from its module description above.
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `protocol.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `render_paper.py` — 脚本；作者说明：Print the bilingual-abstract manuscript. No external assets or network. / Script; purpose quoted from its module description above.
+- `repair.py` — 脚本；作者说明：One development-only readout and four counterfactual additions. One dsh decision per state. / Script; purpose quoted from its module description above.
+- `replay.py` — 脚本；作者说明：Re-execute the supplied detour orders, without any inference or action edits. / Script; purpose quoted from its module description above.
+- `replicate.py` — 脚本；作者说明：Replay the exact 192 held-out dsh messages/tools in one Qwen2.5 model. / Script; purpose quoted from its module description above.
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `review.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `review.py` — 脚本；作者说明：Build the project's offline review tool from the decision and engine ledgers. / Script; purpose quoted from its module description above.
+- `route_probe.py` — 脚本；作者说明：Exploratory teacher-forced observations after the 0/8 finding. No new episodes. / Script; purpose quoted from its module description above.
+- `stats.py` — 脚本；作者说明：Four declared comparisons and a transparent table of every family contrast. / Script; purpose quoted from its module description above.
+- `verify_localize.py` — 脚本；作者说明：Reconstruct the development selection and audit causal readouts without MLX. / Script; purpose quoted from its module description above.
+- `verify_replay.py` — 脚本；作者说明：Independent, standard-library audit of single-floor NLE order/replay records. / Script; purpose quoted from its module description above.
+- `verify_replicate.py` — 脚本；作者说明：Held-out family readouts and independent offline replication audit. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_detour_03/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `check_interrupted.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `collect_dev.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `collect_test.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `first_only.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `gates.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `localize_dev.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `localize_test.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `long.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `path_effect.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `repair.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replay-generate.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replay-offline.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replay-verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replicate_1p5b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replicate_7b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `route_probe.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_detour_03/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `cases.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `dev.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `episodes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `first_extra.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `first_only.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `gates.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `gates_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `interaction.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `localize_dev.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `localize_dev_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `localize_test.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `localize_test_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `long.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `long_decisions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `memory_null.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `mixed.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `orders.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `paper.pdf` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `path_effect.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `path_effect_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `per_family.csv` — 该批次的逐项或汇总结果表；列名保存在文件首行 / Per-case or aggregate table for the batch; column names are in its first row
+- `repair.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `replay_checks.json` — 程序检查的保存结果 / Saved program-check results
+- `replicate_1p5b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `replicate_1p5b_meta.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replicate_1p5b_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `replicate_4b_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `replicate_7b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `replicate_7b_meta.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replicate_7b_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `review.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `route_probe.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `route_probe_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `statistics.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `templates.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `test.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+
+## `nethack-agent-interp/runs/2026-12-12_nle_factorial_02/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `binding-probe-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `binding-probe-plan-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `camera-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `execute-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `freeze.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `paper.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `probe-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `robustness-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+- `subspace-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `subspace-plan-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `transfer-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_nle_factorial_02/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `audit.py` — 脚本；作者说明：Validate the experiment from raw tool requests through observed trajectories. / Script; purpose quoted from its module description above.
+- `binding-probe-plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `binding_probe.py` — 脚本；作者说明：Exploratory cross-format test of *unchanged* single-G direction probes. / Script; purpose quoted from its module description above.
+- `camera-plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `camera.py` — 脚本；作者说明：Hold true target direction fixed, displace the player and conflict screen position. / Script; purpose quoted from its module description above.
+- `camera_probe.py` — 脚本；作者说明：Locked centered probe -> held-out shifted camera. NumPy only. / Script; purpose quoted from its module description above.
+- `check_review.py` — 脚本；作者说明：Browser checks for the portable audit page. Runs offline and uses no model. / Script; purpose quoted from its module description above.
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `decompose.py` — 脚本；作者说明：Post hoc replay joins. Mix first/second policy flags without generating new model outputs. / Script; purpose quoted from its module description above.
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `execute.py` — 脚本；作者说明：NLE 1.3.0 only. Re-execute each two-step command and all 16 possible sequences. / Script; purpose quoted from its module description above.
+- `figures.py` — 脚本；作者说明：Two vector figures derived from the recorded actions and scores. All inputs are local. / Script; purpose quoted from its module description above.
+- `layout_check.py` — 脚本；作者说明：Post hoc template overlap check, no model calls or selection based on success. / Script; purpose quoted from its module description above.
+- `lock.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+- `lock_extra.py` — 脚本；作者说明：Supplementary locks. Never replace an existing receipt. / Script; purpose quoted from its module description above.
+- `nle_lab.py` — 脚本；作者说明：Seeded NLE subtask. No IPC, online API, model, oracle-map access or live session. / Script; purpose quoted from its module description above.
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `probe.py` — 脚本；作者说明：Grouped cross-validated direction readouts. No model calls or fitted test transformations. / Script; purpose quoted from its module description above.
+- `protocol.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `render_paper.py` — 脚本；作者说明：Print the bilingual-abstract manuscript. No external assets or network. / Script; purpose quoted from its module description above.
+- `replay_metadata.py` — 脚本；作者说明：Make independent run records for a replay without copying prior results. / Script; purpose quoted from its module description above.
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `review.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `review.py` — 脚本；作者说明：Build a portable, offline review page from the run's actual observations. / Script; purpose quoted from its module description above.
+- `robustness-plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `robustness.py` — 脚本；作者说明：Exploratory two-sample uncertainty over dev and test, conditional on the measured score vectors. / Script; purpose quoted from its module description above.
+- `sample.py` — 脚本；作者说明：Select and verify cross-shaped NLE starts, without any language model. / Script; purpose quoted from its module description above.
+- `stats.py` — 脚本；作者说明：Map-level paired estimands, primary tests and descriptive diagnostics. / Script; purpose quoted from its module description above.
+- `study.py` — 脚本；作者说明：Stateless dsh calls in isolated contexts. Full records, no network. / Script; purpose quoted from its module description above.
+- `subspace-plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `subspace.py` — 脚本；作者说明：Exploratory, cross-fitted intervention at block 24, output token 16. / Script; purpose quoted from its module description above.
+- `test_contracts.py` — 脚本；作者说明：Model-free tests against accidental label leakage and denominator mistakes. / Script; purpose quoted from its module description above.
+- `transfer.py` — 脚本；作者说明：Paired residual replacements on pre-recorded dsh prompts. No game calls. / Script; purpose quoted from its module description above.
+- `verify_subspace.py` — 脚本；作者说明：Offline audit for the exploratory decomposition, requiring only NumPy. / Script; purpose quoted from its module description above.
+- `verify_transfer.py` — 脚本；作者说明：Replay the intervention ledger and raw BF16 vector hashes offline (NumPy only). / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_factorial_02/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `binding.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `binding_probe.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `camera.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `compact.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `dev.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `factorial.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `free.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `neutral.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `steps.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `subspace.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `transfer.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_factorial_02/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `arrival.svg` — 可缩放的矢量图 / Scalable vector figure
+- `binding.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `binding_probe.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `calibration.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `camera.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `camera_probe.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `commands.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `compact.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `decomposition.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `dev.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `example.svg` — 可缩放的矢量图 / Scalable vector figure
+- `execution_checks.json` — 程序检查的保存结果 / Saved program-check results
+- `executions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `factorial.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `feasibility.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `free.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `layout_check.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `maps.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `neutral.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `paper.pdf` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `per_goal.csv` — 该批次的逐项或汇总结果表；列名保存在文件首行 / Per-case or aggregate table for the batch; column names are in its first row
+- `per_map.csv` — 该批次的逐项或汇总结果表；列名保存在文件首行 / Per-case or aggregate table for the batch; column names are in its first row
+- `probe.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `review.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `robustness.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `sample_exclusions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `statistics.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `steps.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `subspace.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `subspace_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `transfer.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `transfer_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+
+## `nethack-agent-interp/runs/2026-12-12_nle_readout_12/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_nle_readout_12/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `archived.py` — 脚本；作者说明：Descriptive checks of the locked four-way decoder on previously collected paired requests. / Script; purpose quoted from its module description above.
+- `audit_archive.py` — 脚本；作者说明：Verify the sealed local study locally, including input links, logs and digests. / Script; purpose quoted from its module description above.
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `contrast_engine.py` — 脚本；作者说明：Separate NLE starts with orthogonal target labels, at fixed two-key distance. / Script; purpose quoted from its module description above.
+- `coord_check.py` — 脚本；作者说明：Independent audit of the supplementary coordinate-table comparison. / Script; purpose quoted from its module description above.
+- `coord_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `coords.py` — 脚本；作者说明：Compare signed coordinate tables under true and exchanged bindings. / Script; purpose quoted from its module description above.
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `enact.py` — 脚本；作者说明：NLE two-key branch census and separate policy enactment. No model or oracle action. / Script; purpose quoted from its module description above.
+- `independent.py` — 脚本；作者说明：Offline reconstruction of Study 12. No imports from the experiment code. / Script; purpose quoted from its module description above.
+- `initialize.py` — 脚本；作者说明：Make independent run records for a replay without copying prior results. / Script; purpose quoted from its module description above.
+- `maps_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `probe.py` — 脚本；作者说明：Counterbalanced readout requests, with no external inference. / Script; purpose quoted from its module description above.
+- `readout.py` — 脚本；作者说明：Paired logit subtraction, evaluated on all four directions blind to geometry. / Script; purpose quoted from its module description above.
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `routes_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `wild_design.py` — 脚本；作者说明：Paired natural-room tasks, policies and append-only local phase lock. / Script; purpose quoted from its module description above.
+- `wild_engine.py` — 脚本；作者说明：Independent NLE processes. Natural seeds and no access to NLE's hidden dungeon state. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_readout_12/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `archived.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `coord_check.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `enact.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `maps.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `maps_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `preflight.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `probe.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `readout.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `routes.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `routes_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `table.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `table_lock.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_readout_12/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `archived.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `archived.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `contrast_map_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `contrast_seeds.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `coord_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `coord_check.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `coord_check.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `coord_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `enacted.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `policies.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `readout.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `readout.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `request_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `route_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `routes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `wild_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_nle_recovery_05/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `paper.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_nle_recovery_05/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `advice.py` — 脚本；作者说明：Post hoc practical control after observing the null binary-label result. / Script; purpose quoted from its module description above.
+- `arena.py` — 脚本；作者说明：One local dsh decision at a time. Start at birth and replay only the agent's actual prefix. / Script; purpose quoted from its module description above.
+- `audit_archive.py` — 脚本；作者说明：Read-only Study 05 archive check and cross-run comparison. Python 3.11+. / Script; purpose quoted from its module description above.
+- `calibrate.py` — 脚本；作者说明：Post hoc score calibration on distinct repeated-position prompts. No new inference. / Script; purpose quoted from its module description above.
+- `cases.py` — 脚本；作者说明：Reconstruct all three levels of evidence independently from the deterministic native branches. / Script; purpose quoted from its module description above.
+- `ceiling.py` — 脚本；作者说明：Native intervention at the first repeat; no model, hidden map, or new game seed. / Script; purpose quoted from its module description above.
+- `ceiling_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `ceiling_reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `cuepatch.py` — 脚本；作者说明：Positive control. Use the original O16 pre-token caches, overwrite one residual. / Script; purpose quoted from its module description above.
+- `cuepatch_check.py` — 脚本；作者说明：Check original dsh calls, model-only interventions, and all saved residual fingerprints. / Script; purpose quoted from its module description above.
+- `cuepatch_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `cuepatch_reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `detect.py` — 脚本；作者说明：Post-hoc explicit recognition of actual baseline events, with matched controls. / Script; purpose quoted from its module description above.
+- `detect_bridge.py` — 脚本；作者说明：Post hoc prompt sensitivity on unchanged detection prefixes. / Script; purpose quoted from its module description above.
+- `detect_bridge.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `detect_bridge_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `detect_margin.py` — 脚本；作者说明：Exploratory paired score diagnostics after inspecting the binary decisions. / Script; purpose quoted from its module description above.
+- `detect_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `detect_reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `downstream.py` — 脚本；作者说明：Join newly walked L24 continuations to the four native potential next steps. / Script; purpose quoted from its module description above.
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `enum_analysis.py` — 脚本；作者说明：Secondary analysis on the complete 4! tool-order panel. Python standard library only. / Script; purpose quoted from its module description above.
+- `enum_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `evaluate.py` — 脚本；作者说明：Paired seed-level audit. No ground-truth action is supplied to model-only branches. / Script; purpose quoted from its module description above.
+- `handoff.py` — 脚本；作者说明：Exploratory downstream test of the single L24 swap after inspecting its logits. / Script; purpose quoted from its module description above.
+- `initialize.py` — 脚本；作者说明：Make independent run records for a replay without copying prior results. / Script; purpose quoted from its module description above.
+- `intervention.py` — 脚本；作者说明：Treat the first endogenous revisit as a decision point. / Script; purpose quoted from its module description above.
+- `localize.py` — 脚本；作者说明：Replay a single O16 component with the recipient's own pre-token layer caches. / Script; purpose quoted from its module description above.
+- `plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `preflight_engine.py` — 脚本；作者说明：Independent NLE processes. Natural seeds and no access to NLE's hidden dungeon state. / Script; purpose quoted from its module description above.
+- `probe.py` — 脚本；作者说明：Offline fifth-round audit of fourth-round Qwen3.5-4B residuals. No model imports. / Script; purpose quoted from its module description above.
+- `probe_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `render_paper.py` — 脚本；作者说明：Print the bilingual-abstract manuscript. No external assets or network. / Script; purpose quoted from its module description above.
+- `repeat.py` — 脚本；作者说明：Exploratory repeated rescue after the one-time directional hint trial. / Script; purpose quoted from its module description above.
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `wild_design.py` — 脚本；作者说明：Paired natural-room tasks, policies and append-only local phase lock. / Script; purpose quoted from its module description above.
+- `wild_engine.py` — 脚本；作者说明：Independent NLE processes. Natural seeds and no access to NLE's hidden dungeon state. / Script; purpose quoted from its module description above.
+- `wild_run.py` — 脚本；作者说明：One new local dsh agent for each distinct observation. Native responses determine the next observation. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_recovery_05/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `advice.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `advice_branch.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `arena.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `ceiling_full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `ceiling_run.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `cuepatch_run.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `cuepatch_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `detect_bridge.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `detect_full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `detect_margin.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `detect_run.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `enum_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `handoff.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `intervene.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `patch_routes.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `probe_create.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `probe_files.sha256` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `probe_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `repeat.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `seed.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `seeds.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `statistics.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_recovery_05/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `advice.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `advice_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `advice_queries.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `advice_routes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `advice_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `arena_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `base.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `calibrate.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `calibrate.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `cases.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `cases.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `ceiling.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `ceiling.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `ceiling_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `ceiling_paths.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `cuepatch_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `cuepatch_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `cuepatch_report.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `cuepatch_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `detect_bridge.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `detect_bridge.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `detect_bridge_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `detect_bridge_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `detect_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `detect_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `detect_margin.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `detect_margin.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `detect_paths.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `detect_plan_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `detect_report.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `detect_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `downstream.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `enum.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `enum.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `handoff_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `handoff_queries.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `handoff_routes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `handoff_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `intervene.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `intervene_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `paper.pdf` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `patch_queries.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `patch_routes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `preflight_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `probe_predictions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `probe_report.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `probe_sources.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `probe_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `queries.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `repeat_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `repeat_queries.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `repeat_routes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `repeat_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `routes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `statistics.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_seeds.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_nle_transfer_04/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `checker-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `free-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `order-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `paper.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `retest-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+- `transfer-lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_nle_transfer_04/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `archived_metrics_v1.py` — 脚本；作者说明：Rebuild the four declared family contrasts. Never count shifted cameras as new samples. / Script; purpose quoted from its module description above.
+- `archived_pairing_v1.py` — 脚本；作者说明：Cross-check dsh, token order, native vectors and old-to-new transfer. / Script; purpose quoted from its module description above.
+- `audit_archive.py` — 脚本；作者说明：Check the original paper and complete archive without inference or third-party libraries. / Script; purpose quoted from its module description above.
+- `check04.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+- `checker04.py` — 脚本；作者说明：Post-hoc falsification. One identical diagonal flip, four possible route responses. / Script; purpose quoted from its module description above.
+- `checker_native.py` — 脚本；作者说明：Four native first-action checks per checker layout. No inference. / Script; purpose quoted from its module description above.
+- `collect.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `dsh.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `engine.py` — 逐位置观测与内部状态干预的执行器 / Engine for position-level observations and internal-state interventions
+- `engine_checks.py` — 脚本；作者说明：Untrained, hand-written unit fixtures only. Read-only checks. No model calls. / Script; purpose quoted from its module description above.
+- `free04.py` — 脚本；作者说明：Within-model tool interface sensitivity. Free calls, plus reversed enum on a fixed prefix. / Script; purpose quoted from its module description above.
+- `initialize.py` — 脚本；作者说明：Make independent run records for a replay without copying prior results. / Script; purpose quoted from its module description above.
+- `layouts.py` — 脚本；作者说明：Two independently switchable pairs of cells. Every switch preserves the number of walls. / Script; purpose quoted from its module description above.
+- `localize.py` — 脚本；作者说明：Replay a single O16 component with the recipient's own pre-token layer caches. / Script; purpose quoted from its module description above.
+- `loop_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `loop_reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `loop_shift.py` — 脚本；作者说明：Exploratory sensitivity after seeing partial loop outcomes. Use 16 novel paths, / Script; purpose quoted from its module description above.
+- `loop_shift.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `loop_task.py` — 脚本；作者说明：Native six-step loop detection, separate from online policy behavior. / Script; purpose quoted from its module description above.
+- `maps.py` — 脚本；作者说明：Mirrored route choices and independent goals. All coordinates (x,y), zero-based. / Script; purpose quoted from its module description above.
+- `memory_end.py` — 脚本；作者说明：Matched excerpts from actual nonterminal and terminal pit events in native NLE. / Script; purpose quoted from its module description above.
+- `memory_end_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `memory_end_report.py` — 脚本；作者说明：Narrate the strict terminal-history comparison with exclusion details. / Script; purpose quoted from its module description above.
+- `memory_end_reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `memory_env.py` — 脚本；作者说明：Pair native NLE pits at opposite walkable neighbors. G is an unused engine overlay. / Script; purpose quoted from its module description above.
+- `memory_lab.py` — 脚本；作者说明：Native trap observations, paired dsh calls, causal O16 swaps and blinded replay. / Script; purpose quoted from its module description above.
+- `memory_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `memory_report.py` — 脚本；作者说明：Build the Chinese subreport from the verified native trial results. / Script; purpose quoted from its module description above.
+- `memory_reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `memory_stats.py` — 脚本；作者说明：Offline reconciliation of the declared 8-family memory study and its native trials. / Script; purpose quoted from its module description above.
+- `metrics04.py` — 脚本；作者说明：Rebuild the four declared family contrasts. Never count shifted cameras as new samples. / Script; purpose quoted from its module description above.
+- `native04.py` — 脚本；作者说明：Independent native-engine check. Never score BFS continuations as learned trajectories. / Script; purpose quoted from its module description above.
+- `order04.py` — 脚本；作者说明：Enumerate all 24 tool argument orders on eight matched center trials. / Script; purpose quoted from its module description above.
+- `order_audit.py` — 脚本；作者说明：Use actual serialized prompts and token sequences for the full order sweep. / Script; purpose quoted from its module description above.
+- `policy.py` — 脚本；作者说明：dsh agent-loop, local stdio and a grammar-constrained categorical direction head. / Script; purpose quoted from its module description above.
+- `radius04.py` — 脚本；作者说明：Exploratory spatial controls and an independent check of four locked contrasts. / Script; purpose quoted from its module description above.
+- `render_paper.py` — 脚本；作者说明：Print the bilingual-abstract manuscript. No external assets or network. / Script; purpose quoted from its module description above.
+- `replica04.py` — 脚本；作者说明：Replay the exact 256 held-out dsh messages/tools in one Qwen2.5 model. / Script; purpose quoted from its module description above.
+- `reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `retest04.py` — 脚本；作者说明：Exploratory ablations on the old 128 detours. Old evidence is never modified. / Script; purpose quoted from its module description above.
+- `search_agent.py` — 脚本；作者说明：Bounded dsh actions at the same tool slot as the navigation study. / Script; purpose quoted from its module description above.
+- `search_budget.py` — 脚本；作者说明：Exploratory finite-population replay defined before running this comparison. / Script; purpose quoted from its module description above.
+- `search_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `search_preflight.py` — 脚本；作者说明：Bounded dsh actions at the same tool slot as the navigation study. / Script; purpose quoted from its module description above.
+- `search_report.py` — 脚本；作者说明：Render the Chinese study note only from verified search ledgers. / Script; purpose quoted from its module description above.
+- `search_reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `search_secret.py` — 脚本；作者说明：Exploratory, after clean-world trials began. Replace the front wall with a native / Script; purpose quoted from its module description above.
+- `search_verify.py` — 脚本；作者说明：Model-free audit, reconstruction of the locked comparisons, and separate diagnostics. / Script; purpose quoted from its module description above.
+- `search_world.py` — 脚本；作者说明：Native NLE decision frames, histories and one-key branching. / Script; purpose quoted from its module description above.
+- `tradeoff.py` — 脚本；作者说明：A crossed, one-step utility test in native NLE with virtual scoring. / Script; purpose quoted from its module description above.
+- `tradeoff_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `tradeoff_reproduce.sh` — Shell 执行脚本；先读内容再使用 / Shell entry point; inspect before executing
+- `tradeoff_stats.py` — 脚本；作者说明：Reconstruct actual hazard contacts and score the fixed virtual reward. / Script; purpose quoted from its module description above.
+- `transfer.py` — 脚本；作者说明：Frozen detour readout, selective subspace ablation and matched rotation controls. / Script; purpose quoted from its module description above.
+- `transfer_plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `verify_localize.py` — 脚本；作者说明：Reconstruct the development selection and audit causal readouts without MLX. / Script; purpose quoted from its module description above.
+- `verify_replica04.py` — 脚本；作者说明：Cross-check dsh, token order, native vectors and old-to-new transfer. / Script; purpose quoted from its module description above.
+- `view04.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `view04.py` — 脚本；作者说明：Package only measured rows and step-by-step records. No network at view time. / Script; purpose quoted from its module description above.
+- `wild_arithmetic.py` — 脚本；作者说明：Post-hoc coordinate sufficiency control. NLE venv only. Reads no chars when deciding. / Script; purpose quoted from its module description above.
+- `wild_audit.py` — 脚本；作者说明：Recompute all natural-room observations, tool actions and outcome measures from local ledgers. / Script; purpose quoted from its module description above.
+- `wild_design.py` — 脚本；作者说明：Paired natural-room tasks, policies and append-only local phase lock. / Script; purpose quoted from its module description above.
+- `wild_display.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `wild_display.py` — 脚本；作者说明：Post-hoc display ablation at matched positions on verified NLE shortest paths. / Script; purpose quoted from its module description above.
+- `wild_engine.py` — 脚本；作者说明：Independent NLE processes. Natural seeds and no access to NLE's hidden dungeon state. / Script; purpose quoted from its module description above.
+- `wild_protocol.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `wild_report.py` — 脚本；作者说明：Render a compact Chinese report directly from audited natural-room counts. / Script; purpose quoted from its module description above.
+- `wild_reverse.py` — 脚本；作者说明：Post hoc sensitivity to the axis completed first on a shortest NLE route. / Script; purpose quoted from its module description above.
+- `wild_run.py` — 脚本；作者说明：One new local dsh agent for each distinct observation. Native responses determine the next observation. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_nle_transfer_04/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `checker.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `checker_native.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `core_full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `free_1.5B.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `free_4b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `free_7B.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `loop_run.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `loop_shift.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `memory_checks.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `memory_end.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `memory_lab.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `metrics.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `metrics_v2.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `modules_full.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `native.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `order_1.5B.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `order_4B.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `order_7b.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_1.5B.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `replica_7B.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `retest.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `search_agent.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `search_execute.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `search_frames.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `search_native.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `search_preflight.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `search_relock.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `search_secret.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `search_summary.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `search_tokenizer.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `tradeoff_agent.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `tradeoff_native.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `tradeoff_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `transfer.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `viewer.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `viewer_v2.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `wild_audit.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `wild_display.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `wild_matched_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `wild_reverse.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `wild_reverse_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `wild_run.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `wild_seeds.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `wild_verify.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+
+## `nethack-agent-interp/runs/2026-12-12_nle_transfer_04/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `checker_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `checker_maps.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `checker_native.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `checker_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `family.csv` — 该批次的逐项或汇总结果表；列名保存在文件首行 / Per-case or aggregate table for the batch; column names are in its first row
+- `free_1p5b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `free_4b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `free_7b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `guide.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `interface.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `layouts.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `loop_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `loop_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `loop_paths.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `loop_report.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `loop_shift_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `loop_shift_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `loop_shift_paths.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `loop_shift_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `loop_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `memory_cases.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `memory_end_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `memory_end_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `memory_end_report.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `memory_end_runs.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `memory_end_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `memory_end_traces.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `memory_ledger.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `memory_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `memory_report.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `memory_runs.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `memory_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `native.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `order.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `order_1p5b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `order_4b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `order_7b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `paper.pdf` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `radius04.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replica04_1p5b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `replica04_1p5b_meta.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replica04_7b.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `replica04_7b_meta.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `replication.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `retest.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `retest_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `review.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `search_agent.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `search_budget.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `search_budget.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `search_executed.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `search_frames.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `search_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `search_patch.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `search_preflight.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `search_report.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `search_secret.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `search_secret_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `search_secret_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `search_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `statistics.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `statistics_v2.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `tradeoff_calls.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `tradeoff_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `tradeoff_report.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `tradeoff_runs.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `tradeoff_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `transfer.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `wild_arithmetic.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_bumps.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `wild_display.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_display_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_display_queries.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `wild_episodes.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `wild_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_queries.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `wild_results.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `wild_reverse.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_reverse_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_reverse_paths.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_reverse_queries.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `wild_seeds.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `wild_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+
+## `nethack-agent-interp/runs/2026-12-12_qwen25_0p5b_trap/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `execution.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `inputs.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `scores.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `spec.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_qwen25_1p5b_trap/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `execution.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `inputs.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `spec.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `analysis.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `check.py` — 脚本；作者说明：Independent rescoring of tool calls, conditions and order crossovers. / Script; purpose quoted from its module description above.
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `agent.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `cases.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `config.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `design.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `design.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+- `directions-key.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `directions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `run.py` — 执行所属批次的模型实验 / Execute the model experiment for its owning batch
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `decisions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `rescore.py` — 脚本；作者说明：Post-hoc wire-format sensitivity check. Does not execute any tool or model. / Script; purpose quoted from its module description above.
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `agent.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `cases.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `maps.py` — 脚本；作者说明：Four hand-drawn layouts and all their rotations. No labels in the task. / Script; purpose quoted from its module description above.
+- `pilot.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `run.py` — 执行所属批次的模型实验 / Execute the model experiment for its owning batch
+- `verify.py` — 脚本；作者说明：Offline independent rescoring. Optionally verify token boundaries with local tokenizer. / Script; purpose quoted from its module description above.
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `console.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `rescore.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `verification.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_feedback_01/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `decisions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `agent.mjs` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `directions-key.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `directions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `handoff-A.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `handoff-B.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `handoff-C.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `handoff-D.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `pilot.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `run.py` — 执行所属批次的模型实验 / Execute the model experiment for its owning batch
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `decisions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `screen.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_patch_01/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `check.py` — 脚本；作者说明：Reconstruct the score tables from stored raw records with Python's standard library. / Script; purpose quoted from its module description above.
+- `run-manifest.json` — 所属运行、来源或交付内容的身份与追溯信息 / Identity/provenance manifest for the run, sources or delivery
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_patch_01/inputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `patch.py` — 脚本；作者说明：Replay one emitted direction token with a one-site intervention, without sampling. / Script; purpose quoted from its module description above.
+- `protocol.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_patch_01/logs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `check.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+
+## `nethack-agent-interp/runs/2026-12-12_qwen35_4b_patch_01/outputs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `records.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `vector-index.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `nethack-agent-interp/runs/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+
+## `nethack-agent-interp/scripts/`
+
+NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `audit_run.py` — 脚本；作者说明：Read a single snapshot of a local NetHack decision trace, with no game IPC. / Script; purpose quoted from its module description above.
+- `check_mirror.py` — 脚本；作者说明：Re-score the first dsh pilot from displayed cells and raw calls. No inference. / Script; purpose quoted from its module description above.
+- `replay.py` — 脚本；作者说明：Offline replay of selected visible features. No IPC, no engine reset, no model. / Script; purpose quoted from its module description above.
+- `verify.py` — 脚本；作者说明：Verify the first evidence release and pilot design using only the standard library. / Script; purpose quoted from its module description above.
 
 ## `qwen-lora-translation/`
 
@@ -17577,6 +19179,136 @@ Instruct 模型的原始生成、探针和替换结果 / Raw Instruct-model gene
 - `qwen7b_smoke_v1.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
 - `qwen7b_smoke_v1.run.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
 - `qwen7b_smoke_v1.status.json` — 所属批次的进度或状态快照 / Progress/status snapshot for its owning batch
+
+## `term-sense-interp/results/runner_up_20261212/`
+
+游戏术语义项与语境研究 / Game-term sense and context research
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `REPLICATION.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `SHA256SUMS` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `analyze.py` — 复算所属批次的指标与检查项 / Recompute metrics and checks for its owning batch
+- `audit.py` — 脚本；作者说明：Read-only verification of the archived run01, independent of the study code. / Script; purpose quoted from its module description above.
+- `design.py` — 脚本；作者说明：Deterministic prompts for the fresh study. Old data are used solely for overlap checks. / Script; purpose quoted from its module description above.
+- `design_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `disjoint.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `estimates.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `exact.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `exact_destination.py` — 脚本；作者说明：Post hoc Monte Carlo check for the paired destination contrast. / Script; purpose quoted from its module description above.
+- `exact_sensitivity.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `exact_sensitivity.py` — 脚本；作者说明：Supplementary exact empirical noun-bootstrap quantiles under the locked filters. / Script; purpose quoted from its module description above.
+- `examples.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `examples_audit.py` — 脚本；作者说明：Reconstruct case studies from locked token IDs. No inference. / Script; purpose quoted from its module description above.
+- `forecast.py` — 脚本；作者说明：Fix eligibility and forecast values before any new test generation. No fitting or reference answers. / Script; purpose quoted from its module description above.
+- `freeze.py` — 冻结行为实验来源并确认资源释放 / Freeze behavioral sources and check inference-resource release
+- `fullcheck.py` — 脚本；作者说明：Supplementary sensitivity analysis, outside the primary study. / Script; purpose quoted from its module description above.
+- `games.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `general.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `independent.py` — 脚本；作者说明：Standard-library reconstruction of both primary outcomes from completed raw runs. / Script; purpose quoted from its module description above.
+- `influence.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `influence.py` — 脚本；作者说明：Post hoc one-headword deletion diagnostic, independent of the bootstrap. / Script; purpose quoted from its module description above.
+- `inventory.py` — 脚本；作者说明：Check target novelty from extracted headword lists. --original also checks the parent repository. / Script; purpose quoted from its module description above.
+- `outcomes.csv` — 该批次的逐项或汇总结果表；列名保存在文件首行 / Per-case or aggregate table for the batch; column names are in its first row
+- `packs.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `portable_check.py` — 脚本；作者说明：Cross-version replay of the archived full-prompt results, using rational tie counts. / Script; purpose quoted from its module description above.
+- `prediction_lock.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `predictions.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `previous_targets.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `protocol.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `qwen_early.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `qwen_inputs.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `qwen_test.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `reproduce.py` — 复制已冻结输入到新目录，显式参数才启动复跑 / Copy frozen inputs to a new directory; rerun only with explicit execution flag
+- `run.py` — 执行所属批次的模型实验 / Execute the model experiment for its owning batch
+- `sources.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `structural_audit.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `tech.txt` — 文本说明、模板或运行材料 / Text notes, templates or execution material
+- `test_analysis.py` — 脚本；作者说明：Smoke tests for ties, endpoint denominators and noun reweighting. / Script; purpose quoted from its module description above.
+- `token_cases.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `token_cases.py` — 脚本；作者说明：Supplementary token/string counterexamples and a byte-token sensitivity. / Script; purpose quoted from its module description above.
+- `tokenizer_audit.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `viewer.html.in` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `viewer.py` — 脚本；作者说明：Self-contained local Chinese case reader. Embed only recorded items and token labels. / Script; purpose quoted from its module description above.
+- `yi_early.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `yi_inputs.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `yi_test.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `研究摘要.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `逐句复核.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+
+## `term-sense-interp/results/runner_up_20261212/full_forward/`
+
+游戏术语义项与语境研究 / Game-term sense and context research
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `qwen.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `qwen_finished.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `qwen_records.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `qwen_settings.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `yi.log` — 程序终端输出，包含进度或报错证据 / Terminal output containing progress or failure evidence
+- `yi_finished.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `yi_records.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `yi_settings.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `term-sense-interp/results/runner_up_20261212/paper/`
+
+游戏术语义项与语境研究 / Game-term sense and context research
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `evidence.py` — 脚本；作者说明：Build the figure and tables directly from the rechecked study estimates. / Script; purpose quoted from its module description above.
+- `numerical_note.py` — 脚本；作者说明：Typeset the additional full-prompt sensitivity from its independent audit. / Script; purpose quoted from its module description above.
+- `numerics.tex` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `rates.tex` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `robust.tex` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `scores.tex` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `strata.tex` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+
+## `term-sense-interp/results/runner_up_20261212/qwen_early_run01/`
+
+游戏术语义项与语境研究 / Game-term sense and context research
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `finished.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `probes.jsonl` — 首轮停止位置及循环位置探针的输入定义 / Input definitions for first-round stopping and loop-position probes
+- `records.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `settings.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `term-sense-interp/results/runner_up_20261212/qwen_test_run01/`
+
+游戏术语义项与语境研究 / Game-term sense and context research
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `finished.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `probes.jsonl` — 首轮停止位置及循环位置探针的输入定义 / Input definitions for first-round stopping and loop-position probes
+- `records.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `settings.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `term-sense-interp/results/runner_up_20261212/yi_early_run01/`
+
+游戏术语义项与语境研究 / Game-term sense and context research
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `finished.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `probes.jsonl` — 首轮停止位置及循环位置探针的输入定义 / Input definitions for first-round stopping and loop-position probes
+- `records.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `settings.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `term-sense-interp/results/runner_up_20261212/yi_test_run01/`
+
+游戏术语义项与语境研究 / Game-term sense and context research
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `finished.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `probes.jsonl` — 首轮停止位置及循环位置探针的输入定义 / Input definitions for first-round stopping and loop-position probes
+- `records.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `settings.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
 
 ## `term-sense-interp/results/smoke/`
 

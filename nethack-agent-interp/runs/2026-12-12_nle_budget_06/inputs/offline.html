@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline';">
+<title>同一个路口，还剩几步？ · 实验 06</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:16px;--foreground:light-dark(#18323c,#eef4f7);--background:light-dark(#fafbf9,#152329);--muted:light-dark(#eaf0ef,#23373c);--muted-foreground:light-dark(#4c646b,#bacbd1);--primary:light-dark(#164e51,#a3ded8);--primary-foreground:light-dark(#ffffff,#11242b);--border:light-dark(#ccd9d6,#395259);--viz-series-1:light-dark(#0f998c,#71edda);--viz-series-2:light-dark(#dd8919,#fbbd51)}
+*{box-sizing:border-box}body{max-width:860px;padding:clamp(14px,3.8vw,40px);margin:auto;background:var(--background);color:var(--foreground);font:var(--font-size-base)/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;margin:0}header,footer{color:var(--muted-foreground);font-size:14px}header{padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--border);letter-spacing:.075em}footer{margin-top:24px;border-top:1px solid var(--border);padding-top:14px}
+.text-small{font-size:14px}.text-muted{color:var(--muted-foreground)}
+.viz-controls{display:flex;gap:12px;flex-wrap:wrap}.form-label{display:grid;flex:1 1 185px;gap:5px}
+button,select{min-height:44px;border-radius:8px;border:1px solid var(--border);background:var(--background);color:var(--foreground);padding:8px 12px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+table{border-collapse:collapse;width:100%}td,th{padding:10px 4px;text-align:left;border-bottom:1px solid var(--border)}th{font-weight:500} .text-end{text-align:right}
+.viz-badge{padding:4px 9px;background:var(--muted);border-radius:8px}a{color:var(--primary)}
+@media(max-width:380px){td,th{font-size:14px;padding:9px 2px}}
+</style>
+</head><body>
+<header>NETHACK　/　实验 06　 ·　逐局证据</header>
+<main>__INSPECT__</main>
+<footer>关卡从相同的折返位置开始，模型刚从旧格退回。紧时只有折返才来得及，宽时任何方向都能到，任务要求此时优先探索。箭头是首步提案。最少步数包含这一步，由环境实走核实。前 32 局另有自主续走，首步后统一显示实际余量。<p><a href="primary.md">主检验</a>　·　<a href="decisions.jsonl">首步原始记录</a>　·　<a href="follow_routes.jsonl">续走原始记录</a></p></footer>
+</body></html>

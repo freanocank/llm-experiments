@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "experiment_id": "nethack-agent-interp",
+  "run_id": "2026-12-12_qwen35_4b_cues_01",
+  "created_utc": "2026-12-12T11:00:01.380531+00:00",
+  "status": "complete",
+  "validation_status": "passed",
+  "question": "同一张图，有无方向摘要、摘要真假与先后位置如何改变首条动作？",
+  "baseline_run_id": "2026-12-12_qwen35_4b_mirror_01",
+  "changes_from_baseline": [
+    "Simplified layouts and directional labels. See inputs/design.md."
+  ],
+  "code": {
+    "commit": "c556117f1fa35940754e0b08bee558435c9193e8",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "node": "v26.8.2",
+    "dsh": "0.1.5-rc.1",
+    "packages": {
+      "mlx": "0.32.2",
+      "mlx-vlm": "0.7.1",
+      "transformers": "5.17.0",
+      "tokenizers": "0.23.2",
+      "jinja2": "3.1.6"
+    }
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "MLX affine 4-bit, group size 64",
+    "device": "Metal GPU"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": 128,
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "other_stop_rules": "One generation per agent. Tool concludes turn.",
+    "postprocessing": "Full-match one XML call with one direction. No repairs or retries.",
+    "enable_thinking": false,
+    "direction_token_ids": {
+      "north": 59810,
+      "east": 58463,
+      "south": 64240,
+      "west": 10717
+    }
+  },
+  "command": "~/venvs/mlx-vlm/bin/python -B nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/inputs/run.py",
+  "inputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/inputs/agent.mjs",
+      "bytes": 3027,
+      "sha256": "87267dd492da21adde119bc477a25bc16e93a0ad735e6e9930d76cdba009e052"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/inputs/cases.jsonl",
+      "bytes": 25594,
+      "sha256": "dc063c7e211fe11d2d3b9e55590c6a710717b4b2f0ef891df6731d9818be1ba9"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/inputs/config.json",
+      "bytes": 1728,
+      "sha256": "0522197e7d1e367f8884a34f378267cd5c49edfe729bd1835ee8e1ce84a36948"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/inputs/design.md",
+      "bytes": 1352,
+      "sha256": "ce812a7400e56541d165482598ebc0e550176b9b173f6a9bd2409a5cd48c23e6"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/inputs/design.py",
+      "bytes": 1499,
+      "sha256": "02df7a32995e7fae2f223c713591a702fa78e923234e551c8cbdcc3f76a7f5c1"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/inputs/directions-key.json",
+      "bytes": 463,
+      "sha256": "bc9394b8576f07d3e99260b6075a6be3b5e6a5933880f4c524accf496a5d9141"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/inputs/directions.jsonl",
+      "bytes": 1800,
+      "sha256": "2c9f3ff6eaa659d8c978b41feba6f1152dff8e748e47304db8de036ec2a958da"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/inputs/run.py",
+      "bytes": 9414,
+      "sha256": "b2c5a783b2f573ac9401962a55847b725f0a21acbc73b5ba0ca6d22ef9ff54a9"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/outputs/decisions.jsonl",
+      "bytes": 404290,
+      "sha256": "34d30a2795c2e654e2cf4747b8d38d1aac166296a729b69cd9bf763c3db7f20f"
+    }
+  ],
+  "notes": [
+    "Plan in design.md. Reuses eight pilot layouts and four simplified variants. Exact uncommitted runner archived. Only model-facing messages and the strict tool schema enter the template.",
+    "One isolated dsh Agent per case, stdio only. Inputs use no shared prompt cache. Greedy decoding without sampling, seed or repetition penalty. Each case has a separate dsh process."
+  ],
+  "started_utc": "2026-12-12T11:00:16.122152+00:00",
+  "ended_utc": "2026-12-12T11:01:06.390235+00:00",
+  "validation": {
+    "method": "check.py --tokenizer",
+    "scope": "File hashes, 80 token roundtrips, decoded actions and paired outcomes. No independent generation.",
+    "analysis_sha256": "4f81a1e34366bc33539ac1771c2d94e5875e1e3d20a1038212bcb3a716ebdc90"
+  }
+}

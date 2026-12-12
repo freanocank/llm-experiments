@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "experiment_id": "nethack-agent-interp",
+  "run_id": "2026-12-12_qwen35_4b_mirror_01",
+  "created_utc": "2026-12-12T10:50:15.186093+00:00",
+  "status": "complete",
+  "validation_status": "passed",
+  "question": "把唯一可行方向翻到对面，Qwen3.5-4B 经本地 DeepSeek Harness 提议的第一步是否也会翻转？",
+  "baseline_run_id": null,
+  "changes_from_baseline": [],
+  "code": {
+    "commit": "c556117f1fa35940754e0b08bee558435c9193e8",
+    "dirty": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "node": "v26.8.2",
+    "dsh": "0.1.5-rc.1",
+    "packages": {
+      "mlx": "0.32.2",
+      "mlx-vlm": "0.7.1",
+      "transformers": "5.17.0",
+      "tokenizers": "0.23.2",
+      "jinja2": "3.1.6"
+    }
+  },
+  "model": {
+    "id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "tokenizer_id": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "tokenizer_revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+    "dtype": "MLX affine 4-bit, group size 64",
+    "device": "Metal GPU"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "top_p": null,
+    "seed": null,
+    "repetition_penalty": null,
+    "max_new_tokens": 128,
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "other_stop_rules": "One generation per agent. Tool concludes turn.",
+    "postprocessing": "Full-match one XML call with one direction. No repairs or retries.",
+    "enable_thinking": false,
+    "direction_token_ids": {
+      "north": 59810,
+      "east": 58463,
+      "south": 64240,
+      "west": 10717
+    }
+  },
+  "command": "~/venvs/mlx-vlm/bin/python -B nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/run.py",
+  "inputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/agent.mjs",
+      "bytes": 3027,
+      "sha256": "87267dd492da21adde119bc477a25bc16e93a0ad735e6e9930d76cdba009e052"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/directions-key.json",
+      "bytes": 463,
+      "sha256": "bc9394b8576f07d3e99260b6075a6be3b5e6a5933880f4c524accf496a5d9141"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/directions.jsonl",
+      "bytes": 1800,
+      "sha256": "2c9f3ff6eaa659d8c978b41feba6f1152dff8e748e47304db8de036ec2a958da"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/handoff-A.txt",
+      "bytes": 4108,
+      "sha256": "ddcb4a33dcf29982cfc7fa2cbc8b61badb0990cd8aad8f233455d58e74d82e8c"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/handoff-B.txt",
+      "bytes": 4493,
+      "sha256": "83fc4cbcc449e4578738d4823b9a75e08637734553e1ea2c6147f86f46cf4f64"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/handoff-C.txt",
+      "bytes": 4071,
+      "sha256": "d461225bf5cd7ee6816e592c6eb1cab8aa9d187b982f75565101da4f307780dd"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/handoff-D.txt",
+      "bytes": 4213,
+      "sha256": "274d89865d090f8f277f6a0879a4b1e2278ac4c37da2706868ae593bb795086e"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/pilot.json",
+      "bytes": 2181,
+      "sha256": "d14b0f37f468140fbfeed16c73e810db00007d20aece938d9753cf7f83295866"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/inputs/run.py",
+      "bytes": 10287,
+      "sha256": "24ef4be4c5b6079ff10858e6da66e369aa600c6f571df9db669152658a61d9c5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/outputs/decisions.jsonl",
+      "bytes": 39884,
+      "sha256": "12d4f2f6404c8768f1d691b0a925faaa4ea92966abd8fc0ea92b8369c5577591"
+    },
+    {
+      "path": "nethack-agent-interp/runs/2026-12-12_qwen35_4b_mirror_01/outputs/screen.json",
+      "bytes": 301,
+      "sha256": "328d9218ee30149ddfd7d07352a90d56f67bc328f3583d5121025f717421cfbb"
+    }
+  ],
+  "notes": [
+    "First screen without a separate baseline. Frozen inputs include the exact uncommitted runner and evaluator key. Only model-facing messages and the strict tool schema enter the template.",
+    "One isolated dsh Agent per case, stdio only. Inputs use no shared prompt cache. Greedy decoding without sampling, seed or repetition penalty. The four handoffs are conditional and unscored."
+  ],
+  "started_utc": "2026-12-12T10:51:29.200765+00:00",
+  "ended_utc": "2026-12-12T10:51:34.008916+00:00",
+  "validation": {
+    "checker": "nethack-agent-interp/scripts/check_mirror.py --tokenizer",
+    "scope": "Digests, raw responses, model token roundtrip, grid-derived directions, paired scoring, gate and saved token score ordering. No model rerun or independent logit reproduction."
+  }
+}
