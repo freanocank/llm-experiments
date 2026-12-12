@@ -1,0 +1,5 @@
+# Pre-test implementation correction
+
+During early generation, before the prediction lock and before either test run, the viewer integration exposed a name collision in the first analysis draft. The key old denoted both the baseline probability and the original translated word. The draft would have compared a string with a number and overcounted literal changes, as well as lost the word in the export.
+
+The original drafts analysis.py and robustness.py and the first analysis lock are retained for audit. Do not use those drafts to write results. Use analysis_v2.py and robustness_v2.py. Internally early_word retains the string. In the CSV old is the string, oldrisk is the probability. The original forecast code, training coefficients, design, inclusion rule, statistical contrasts, event definition and stop rule are unchanged. No G/E results had been generated. Three synthetic regression checks cover this correction, tied quotas and log loss.

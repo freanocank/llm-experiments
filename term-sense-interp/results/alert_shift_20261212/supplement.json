@@ -1,0 +1,518 @@
+{
+  "metadata": {
+    "scope": "Post-results supplement completing the planned per-pack and per-sense comparisons in protocol.md. No model inference or changes to primary results.",
+    "contrast": "Concordance(-P) minus concordance(-M) for opposite-list hits.",
+    "method": "Paired 95% percentile interval from defined whole-noun bootstrap draws. Drop range omits one eligible noun at a time within each subgroup.",
+    "insufficient": "Fewer than two affected nouns or no comparable pairs means descriptive results only. Zero draws and null uncertainty fields indicate no resampling.",
+    "seed": 20261212,
+    "sha256": {
+      "lock.json": "eea80d056e1a127a0e49e73b1d192b2a8fed633321877b69fb0cbc0b914bcf84",
+      "analyze.py": "a59a9e2f113aecaffd366b6498c34ba8b27ad242cec817ca4d79260191eaa71e",
+      "estimates.json": "d69e71c612b79f44f021e503c069f7942e41c2f1deff46d0b4e446cd0f7fd361",
+      "supplement.py": "a5018cc31dd28207bb844929629e21c5171ae31799e050559fe3445a883468b8",
+      "qwen_run01/records.jsonl": "e12036575d9d857908261b3e803ca5f1f3b49f2ec6699f5522743d4ba966c8d1",
+      "yi_run01/records.jsonl": "55d6f08bb52ac9b3d287fc1287d3d516d160ed9c6692ee6beddbdb55712be04a"
+    }
+  },
+  "qwen": {
+    "G1": {
+      "packs": [
+        "G1"
+      ],
+      "endpoint": "opposite",
+      "items": 82,
+      "nouns": 29,
+      "queries": 82,
+      "events": 1,
+      "affected_items": 1,
+      "affected_nouns": [
+        "race"
+      ],
+      "counts": {
+        "opposite": 1,
+        "unlisted": 1,
+        "loss": 2,
+        "change": 4
+      },
+      "pairs": 43,
+      "C": {
+        "baseline": 0.7906976744186046,
+        "updated": 0.9302325581395349,
+        "erosion": 1.0
+      },
+      "delta": 0.13953488372093023,
+      "interval": null,
+      "status": "insufficient_affected_nouns",
+      "draws": 0,
+      "undefined_draws": null,
+      "drop_range": null,
+      "drop_one_noun": null
+    },
+    "G2": {
+      "packs": [
+        "G2"
+      ],
+      "endpoint": "opposite",
+      "items": 82,
+      "nouns": 29,
+      "queries": 82,
+      "events": 1,
+      "affected_items": 1,
+      "affected_nouns": [
+        "race"
+      ],
+      "counts": {
+        "opposite": 1,
+        "unlisted": 2,
+        "loss": 3,
+        "change": 8
+      },
+      "pairs": 43,
+      "C": {
+        "baseline": 0.7906976744186046,
+        "updated": 0.9302325581395349,
+        "erosion": 1.0
+      },
+      "delta": 0.13953488372093023,
+      "interval": null,
+      "status": "insufficient_affected_nouns",
+      "draws": 0,
+      "undefined_draws": null,
+      "drop_range": null,
+      "drop_one_noun": null
+    },
+    "E1": {
+      "packs": [
+        "E1"
+      ],
+      "endpoint": "opposite",
+      "items": 82,
+      "nouns": 29,
+      "queries": 82,
+      "events": 0,
+      "affected_items": 0,
+      "affected_nouns": [],
+      "counts": {
+        "opposite": 0,
+        "unlisted": 0,
+        "loss": 0,
+        "change": 0
+      },
+      "pairs": 0,
+      "C": {
+        "baseline": null,
+        "updated": null,
+        "erosion": null
+      },
+      "delta": null,
+      "interval": null,
+      "status": "insufficient_affected_nouns",
+      "draws": 0,
+      "undefined_draws": null,
+      "drop_range": null,
+      "drop_one_noun": null
+    },
+    "E2": {
+      "packs": [
+        "E2"
+      ],
+      "endpoint": "opposite",
+      "items": 82,
+      "nouns": 29,
+      "queries": 82,
+      "events": 1,
+      "affected_items": 1,
+      "affected_nouns": [
+        "mouse"
+      ],
+      "counts": {
+        "opposite": 1,
+        "unlisted": 0,
+        "loss": 1,
+        "change": 1
+      },
+      "pairs": 43,
+      "C": {
+        "baseline": 0.9534883720930233,
+        "updated": 0.9534883720930233,
+        "erosion": 0.6511627906976745
+      },
+      "delta": 0.0,
+      "interval": null,
+      "status": "insufficient_affected_nouns",
+      "draws": 0,
+      "undefined_draws": null,
+      "drop_range": null,
+      "drop_one_noun": null
+    },
+    "sense_G": {
+      "packs": [
+        "G1",
+        "G2"
+      ],
+      "endpoint": "opposite",
+      "items": 37,
+      "nouns": 21,
+      "queries": 74,
+      "events": 0,
+      "affected_items": 0,
+      "affected_nouns": [],
+      "counts": {
+        "opposite": 0,
+        "unlisted": 0,
+        "loss": 0,
+        "change": 5
+      },
+      "pairs": 0,
+      "C": {
+        "baseline": null,
+        "updated": null,
+        "erosion": null
+      },
+      "delta": null,
+      "interval": null,
+      "status": "insufficient_affected_nouns",
+      "draws": 0,
+      "undefined_draws": null,
+      "drop_range": null,
+      "drop_one_noun": null
+    },
+    "sense_O": {
+      "packs": [
+        "G1",
+        "G2"
+      ],
+      "endpoint": "opposite",
+      "items": 45,
+      "nouns": 26,
+      "queries": 90,
+      "events": 2,
+      "affected_items": 1,
+      "affected_nouns": [
+        "race"
+      ],
+      "counts": {
+        "opposite": 2,
+        "unlisted": 3,
+        "loss": 5,
+        "change": 7
+      },
+      "pairs": 43,
+      "C": {
+        "baseline": 0.7906976744186046,
+        "updated": 0.9302325581395349,
+        "erosion": 1.0
+      },
+      "delta": 0.13953488372093023,
+      "interval": null,
+      "status": "insufficient_affected_nouns",
+      "draws": 0,
+      "undefined_draws": null,
+      "drop_range": null,
+      "drop_one_noun": null
+    }
+  },
+  "yi": {
+    "G1": {
+      "packs": [
+        "G1"
+      ],
+      "endpoint": "opposite",
+      "items": 70,
+      "nouns": 29,
+      "queries": 70,
+      "events": 2,
+      "affected_items": 2,
+      "affected_nouns": [
+        "gear",
+        "server"
+      ],
+      "counts": {
+        "opposite": 2,
+        "unlisted": 5,
+        "loss": 7,
+        "change": 8
+      },
+      "pairs": 71,
+      "C": {
+        "baseline": 0.8450704225352113,
+        "updated": 0.8873239436619719,
+        "erosion": 0.6549295774647887
+      },
+      "delta": 0.04225352112676056,
+      "interval": [
+        -0.02702702702702703,
+        0.1388888888888889
+      ],
+      "undefined_draws": 1254,
+      "drop_one_noun": {
+        "bar": 0.04477611940298507,
+        "boss": 0.04477611940298507,
+        "bug": 0.04477611940298507,
+        "channel": 0.04225352112676056,
+        "character": 0.029850746268656716,
+        "charge": 0.04477611940298507,
+        "chest": 0.04225352112676056,
+        "counter": 0.04477611940298507,
+        "flag": 0.028985507246376812,
+        "gear": 0.02857142857142857,
+        "key": 0.04477611940298507,
+        "level": 0.04225352112676056,
+        "log": 0.04225352112676056,
+        "match": 0.043478260869565216,
+        "mouse": 0.043478260869565216,
+        "party": 0.04477611940298507,
+        "pass": 0.04225352112676056,
+        "port": 0.04477611940298507,
+        "profile": 0.029850746268656716,
+        "race": 0.043478260869565216,
+        "rank": 0.04477611940298507,
+        "resolution": 0.04477611940298507,
+        "score": 0.04225352112676056,
+        "server": 0.05714285714285714,
+        "suit": 0.04477611940298507,
+        "tab": 0.043478260869565216,
+        "title": 0.043478260869565216,
+        "turn": 0.057971014492753624,
+        "window": 0.029850746268656716
+      },
+      "drop_range": [
+        0.02857142857142857,
+        0.057971014492753624
+      ],
+      "status": "computed",
+      "draws": 10000
+    },
+    "G2": {
+      "packs": [
+        "G2"
+      ],
+      "endpoint": "opposite",
+      "items": 70,
+      "nouns": 29,
+      "queries": 70,
+      "events": 2,
+      "affected_items": 2,
+      "affected_nouns": [
+        "gear",
+        "server"
+      ],
+      "counts": {
+        "opposite": 2,
+        "unlisted": 5,
+        "loss": 7,
+        "change": 9
+      },
+      "pairs": 71,
+      "C": {
+        "baseline": 0.8450704225352113,
+        "updated": 0.8873239436619719,
+        "erosion": 0.6549295774647887
+      },
+      "delta": 0.04225352112676056,
+      "interval": [
+        -0.02702702702702703,
+        0.1388888888888889
+      ],
+      "undefined_draws": 1254,
+      "drop_one_noun": {
+        "bar": 0.04477611940298507,
+        "boss": 0.04477611940298507,
+        "bug": 0.04477611940298507,
+        "channel": 0.04225352112676056,
+        "character": 0.029850746268656716,
+        "charge": 0.04477611940298507,
+        "chest": 0.04225352112676056,
+        "counter": 0.04477611940298507,
+        "flag": 0.028985507246376812,
+        "gear": 0.02857142857142857,
+        "key": 0.04477611940298507,
+        "level": 0.04225352112676056,
+        "log": 0.04225352112676056,
+        "match": 0.043478260869565216,
+        "mouse": 0.043478260869565216,
+        "party": 0.04477611940298507,
+        "pass": 0.04225352112676056,
+        "port": 0.04477611940298507,
+        "profile": 0.029850746268656716,
+        "race": 0.043478260869565216,
+        "rank": 0.04477611940298507,
+        "resolution": 0.04477611940298507,
+        "score": 0.04225352112676056,
+        "server": 0.05714285714285714,
+        "suit": 0.04477611940298507,
+        "tab": 0.043478260869565216,
+        "title": 0.043478260869565216,
+        "turn": 0.057971014492753624,
+        "window": 0.029850746268656716
+      },
+      "drop_range": [
+        0.02857142857142857,
+        0.057971014492753624
+      ],
+      "status": "computed",
+      "draws": 10000
+    },
+    "E1": {
+      "packs": [
+        "E1"
+      ],
+      "endpoint": "opposite",
+      "items": 70,
+      "nouns": 29,
+      "queries": 70,
+      "events": 1,
+      "affected_items": 1,
+      "affected_nouns": [
+        "counter"
+      ],
+      "counts": {
+        "opposite": 1,
+        "unlisted": 2,
+        "loss": 3,
+        "change": 4
+      },
+      "pairs": 30,
+      "C": {
+        "baseline": 0.9,
+        "updated": 0.9,
+        "erosion": 0.16666666666666666
+      },
+      "delta": 0.0,
+      "interval": null,
+      "status": "insufficient_affected_nouns",
+      "draws": 0,
+      "undefined_draws": null,
+      "drop_range": null,
+      "drop_one_noun": null
+    },
+    "E2": {
+      "packs": [
+        "E2"
+      ],
+      "endpoint": "opposite",
+      "items": 70,
+      "nouns": 29,
+      "queries": 70,
+      "events": 0,
+      "affected_items": 0,
+      "affected_nouns": [],
+      "counts": {
+        "opposite": 0,
+        "unlisted": 1,
+        "loss": 1,
+        "change": 1
+      },
+      "pairs": 0,
+      "C": {
+        "baseline": null,
+        "updated": null,
+        "erosion": null
+      },
+      "delta": null,
+      "interval": null,
+      "status": "insufficient_affected_nouns",
+      "draws": 0,
+      "undefined_draws": null,
+      "drop_range": null,
+      "drop_one_noun": null
+    },
+    "sense_G": {
+      "packs": [
+        "G1",
+        "G2"
+      ],
+      "endpoint": "opposite",
+      "items": 32,
+      "nouns": 18,
+      "queries": 64,
+      "events": 0,
+      "affected_items": 0,
+      "affected_nouns": [],
+      "counts": {
+        "opposite": 0,
+        "unlisted": 2,
+        "loss": 2,
+        "change": 5
+      },
+      "pairs": 0,
+      "C": {
+        "baseline": null,
+        "updated": null,
+        "erosion": null
+      },
+      "delta": null,
+      "interval": null,
+      "status": "insufficient_affected_nouns",
+      "draws": 0,
+      "undefined_draws": null,
+      "drop_range": null,
+      "drop_one_noun": null
+    },
+    "sense_O": {
+      "packs": [
+        "G1",
+        "G2"
+      ],
+      "endpoint": "opposite",
+      "items": 38,
+      "nouns": 23,
+      "queries": 76,
+      "events": 4,
+      "affected_items": 2,
+      "affected_nouns": [
+        "gear",
+        "server"
+      ],
+      "counts": {
+        "opposite": 4,
+        "unlisted": 8,
+        "loss": 12,
+        "change": 12
+      },
+      "pairs": 71,
+      "C": {
+        "baseline": 0.8450704225352113,
+        "updated": 0.8873239436619719,
+        "erosion": 0.6549295774647887
+      },
+      "delta": 0.04225352112676056,
+      "interval": [
+        -0.027777777777777776,
+        0.13333333333333333
+      ],
+      "undefined_draws": 1215,
+      "drop_one_noun": {
+        "bar": 0.04477611940298507,
+        "boss": 0.04477611940298507,
+        "bug": 0.04477611940298507,
+        "character": 0.029850746268656716,
+        "charge": 0.04477611940298507,
+        "counter": 0.04477611940298507,
+        "flag": 0.028985507246376812,
+        "gear": 0.02857142857142857,
+        "key": 0.04477611940298507,
+        "match": 0.043478260869565216,
+        "mouse": 0.043478260869565216,
+        "party": 0.04477611940298507,
+        "port": 0.04477611940298507,
+        "profile": 0.029850746268656716,
+        "race": 0.043478260869565216,
+        "rank": 0.04477611940298507,
+        "resolution": 0.04477611940298507,
+        "server": 0.05714285714285714,
+        "suit": 0.04477611940298507,
+        "tab": 0.043478260869565216,
+        "title": 0.043478260869565216,
+        "turn": 0.057971014492753624,
+        "window": 0.029850746268656716
+      },
+      "drop_range": [
+        0.02857142857142857,
+        0.057971014492753624
+      ],
+      "status": "computed",
+      "draws": 10000
+    }
+  }
+}

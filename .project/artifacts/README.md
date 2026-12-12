@@ -1,5 +1,9 @@
 # 仓库外附件
 
+[公开范围和校验方法](../docs/公开范围.md) · [Public evidence and verification](../docs/公开范围.md)
+
+The attachment inventory predates the public privacy review. It is a historical list, not a complete list of withheld exports. Review workbooks, private corpus derivatives, media exports and device snapshots are unavailable in this clone.
+
 [local-artifacts.json](local-artifacts.json)记录 Git 排除的 `.pt`／`.npz`／`.npy` 向量、ZIP、LoRA 适配器、私人评价工作簿及旧运行清单引用的本地私有文件的相对路径、字节数与 SHA-256。原文件仍保留在本地。`download_url: null` 表示没有发布下载地址。
 
 索引不包含基座模型、虚拟环境、重复解压包、检查缓存或原始私人语料。正常克隆可阅读代码、配置、文本证据、报告和图表；依赖完整向量的重分析需要另行取得匹配附件。取得后用 `python3 .project/scripts/check_repo.py --local-artifacts` 核对。

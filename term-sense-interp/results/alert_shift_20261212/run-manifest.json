@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "experiment_id": "term-sense-interp",
+  "run_id": "alert_shift_20261212",
+  "created_utc": "2026-12-12T09:32:39.498223+00:00",
+  "status": "complete",
+  "validation_status": "passed",
+  "question": "Can fixed old candidate margins rank competing-list hits on new gaming prompts after four identical intended-list translations?",
+  "baseline_run_id": "paired_senses_20261212",
+  "changes_from_baseline": [
+    "Matched pairs of two new gaming and two new everyday packs, replacing all eight demonstrations.",
+    "Word-only generation across all 120 sources per model. Analysis restricted by historical outputs and distinguishable candidate prefixes."
+  ],
+  "code": {
+    "commit": "c556117f1fa35940754e0b08bee558435c9193e8",
+    "dirty": true,
+    "provenance": "Working-tree code identified by SHA-256. Only the subset in lock.json was locked before fresh generation."
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "dependencies_file": null,
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3"
+  },
+  "model": [
+    {
+      "id": "Qwen/Qwen2.5-7B",
+      "revision": "d149729398750b98c0af14eb82c78cfe92750796",
+      "tokenizer_id": "Qwen/Qwen2.5-7B",
+      "tokenizer_revision": "d149729398750b98c0af14eb82c78cfe92750796",
+      "dtype": "bfloat16",
+      "device": "mps",
+      "eos_token_id": 151643,
+      "attention": "sdpa"
+    },
+    {
+      "id": "01-ai/Yi-1.5-9B",
+      "revision": "80d5471b1eae28beae33e06eadbd4b48e74d4ce1",
+      "tokenizer_id": "01-ai/Yi-1.5-9B",
+      "tokenizer_revision": "80d5471b1eae28beae33e06eadbd4b48e74d4ce1",
+      "dtype": "bfloat16",
+      "device": "mps",
+      "eos_token_id": 2,
+      "attention": "sdpa"
+    }
+  ],
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "seed": 20261212,
+    "repetition_penalty": null,
+    "max_new_tokens": 12,
+    "eos_token_ids": [
+      151643,
+      2
+    ],
+    "other_stop_rules": "Stop at a newline in the decoded token. Greedy argmax.",
+    "postprocessing": "Strip first line of decoded output, excluding EOS."
+  },
+  "command": [
+    "../../.venv/bin/python -B generate.py qwen qwen_run01",
+    "../../.venv/bin/python -B generate.py yi yi_run01"
+  ],
+  "inputs": [
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/protocol.md",
+      "bytes": 4282,
+      "sha256": "1f894f815d2a853c28de3626bfdb051ab634653d082840130a451aeba08adcb4"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/packs.txt",
+      "bytes": 1575,
+      "sha256": "e158cf5c55542eb0d920f168c3ec3eb32dd33457ebec8175410d751aac459103"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/prepare.py",
+      "bytes": 4721,
+      "sha256": "5af2371843cfb077b4e0a484db336a2d828b4668729a13641a02930d1242ec2e"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/generate.py",
+      "bytes": 2159,
+      "sha256": "7b7f229150f040dad80abce83755ebae40b6c83a687f3df679e76063eecd1c9a"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/freeze.json",
+      "bytes": 856,
+      "sha256": "142528f8a52f437ce6e7be01169c3dcf85b931f0eb1ad8a707ee20910abdc173"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/design.py",
+      "bytes": 5971,
+      "sha256": "71675be64f79fe956ea65602dc7c292a274e274b7eb7d7cfb21606bee435cf1e"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/infer.py",
+      "bytes": 5742,
+      "sha256": "381ac1b74f0c26e36a0e671f6acbd80aff0635f4b97ef59c12b1677c4ce103d2"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/sentences.jsonl",
+      "bytes": 31617,
+      "sha256": "207b6b02152049f01648022c4b75785ff8bec686073f8e34a8b436929d1b69ff"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/protocol.md",
+      "bytes": 5534,
+      "sha256": "331ebd95818af6f0642b88325574404f1aa605f337f05366f4d609559e33ecd6"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/qwen_features.jsonl",
+      "bytes": 20497,
+      "sha256": "b2c7becd789dbaf6f018f934481fe987137e609630bf558e9153504e171f2c2f"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/qwen_inputs.jsonl",
+      "bytes": 920040,
+      "sha256": "2005e89c3a46bf9b9aee8f3e2ce447f5536e76236c8207af1c87edb1308d384b"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/qwen_inputs.jsonl",
+      "bytes": 1241024,
+      "sha256": "850bebc7ab3f5a3710360029a618a348c45dac76ba4b8c51908a28cd58d73efb"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/qwen_run01/settings.json",
+      "bytes": 322,
+      "sha256": "9e337cc15c18d73859edf9c1f4ff943e5f51dae1c6f7ada05faad65bfc9483b9"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/qwen_run01/finished.json",
+      "bytes": 163,
+      "sha256": "b030b96eacf5b5d0e70f6e28674f9e0586653c04bff82af9018e07887bea217e"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/qwen_run01/records.jsonl",
+      "bytes": 248777,
+      "sha256": "ac6833084c1449a5faa25afef64ac1f798d0f66e2244ae6b4bfa00adc3a73692"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/yi_features.jsonl",
+      "bytes": 19472,
+      "sha256": "d255aa4241d7f3a300aeb87d74a40777ec99b1dca8588ec263ed254278ec49f6"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/yi_inputs.jsonl",
+      "bytes": 930396,
+      "sha256": "5a970dc3a1e2901686e3e5fcacd381f6e98941dff81d6600093616fbb80dd83d"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/yi_inputs.jsonl",
+      "bytes": 1248349,
+      "sha256": "f0958e3467f80db9c2cfee7453d6f3b2e3f5176f44e5c3b8c5ee805c0917165f"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/yi_run01/settings.json",
+      "bytes": 317,
+      "sha256": "b9e42d0317e2aa2191e3bf570c098a108a04775be2778ffd568b31760b09c98b"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/yi_run01/finished.json",
+      "bytes": 163,
+      "sha256": "315ea4ca3d392bc9657798ff9ab0fb095b9db5dcbd5cd7a59accab44d718cc2b"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/yi_run01/records.jsonl",
+      "bytes": 248027,
+      "sha256": "e6e850e91a2e1674136dd34be85e01a29e21bb2ca539829c215ee9615de327ac"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/lock.json",
+      "bytes": 4441,
+      "sha256": "eea80d056e1a127a0e49e73b1d192b2a8fed633321877b69fb0cbc0b914bcf84"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/validate.py",
+      "bytes": 2563,
+      "sha256": "dcabdaea877e502896c36ceb3b0580ccaf92801e31f1592b153688d155a851aa"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/analyze.py",
+      "bytes": 5986,
+      "sha256": "a59a9e2f113aecaffd366b6498c34ba8b27ad242cec817ca4d79260191eaa71e"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/crosscheck.py",
+      "bytes": 3591,
+      "sha256": "5072a61ce70bf6b2418b921ba61ae3854ca333796cc749c4ad19a2175296929f"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/supplement.py",
+      "bytes": 3188,
+      "sha256": "a5018cc31dd28207bb844929629e21c5171ae31799e050559fe3445a883468b8"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/viewer.html.in",
+      "bytes": 11831,
+      "sha256": "a8b7b1a50273d77ae3d1530d7ba36879c7af16d8c641a4ea04781ad9c478a744"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/explorer.py",
+      "bytes": 2220,
+      "sha256": "ead65c6072bafc2c10c91b04d12532d26b33b70a9d54a54d521ef1627a3c40c9"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/estimates.json",
+      "bytes": 21640,
+      "sha256": "d69e71c612b79f44f021e503c069f7942e41c2f1deff46d0b4e446cd0f7fd361"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/outcomes.csv",
+      "bytes": 28691,
+      "sha256": "4d23ccd15fcbdc40092c33111c7c5f1eb0f3767b61d0b80c639ceb197c4b2356"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/qwen_run01/checks.json",
+      "bytes": 329,
+      "sha256": "c723d8b244c410aeee3844933164a35c0c3d3e2d53f1ee2387ad76aeac32fcee"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/qwen_run01/finished.json",
+      "bytes": 178,
+      "sha256": "231c7c9d0414e223e4b06553698b81284d50d777f445e2aa0d5dedb8e06023bf"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/qwen_run01/records.jsonl",
+      "bytes": 99802,
+      "sha256": "e12036575d9d857908261b3e803ca5f1f3b49f2ec6699f5522743d4ba966c8d1"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/qwen_run01/settings.json",
+      "bytes": 513,
+      "sha256": "5b94ec598ceec1235db5653a44f7293f8cecce07bb0cb88c6f0c42ee70720a46"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/qwen_run01.log",
+      "bytes": 1273,
+      "sha256": "d92990d2a16800e823f3bfc84c37c2259ea0eaf81b860cc97ee794642fa557e3"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/supplement.json",
+      "bytes": 13065,
+      "sha256": "05ab4749de1cd090b25abb6a27fef7b47820346ce484ecd48903c7539ddc48a1"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/yi_run01/checks.json",
+      "bytes": 326,
+      "sha256": "6946c02b4506adb13b93092a608dcc67da48b2ec3679f4f8bdabfe7a23cb4fe5"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/yi_run01/finished.json",
+      "bytes": 177,
+      "sha256": "0ace901a2f57d40338405f89f66737a489969526cb4a0e792b10918751e8ce56"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/yi_run01/records.jsonl",
+      "bytes": 99555,
+      "sha256": "55d6f08bb52ac9b3d287fc1287d3d516d160ed9c6692ee6beddbdb55712be04a"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/yi_run01/settings.json",
+      "bytes": 504,
+      "sha256": "c17230094cf2a5a46ee83c1709e89591fe9bf954f81e3b195c0f8d7172d06d9d"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/yi_run01.log",
+      "bytes": 1265,
+      "sha256": "c4206d5c3f90e5d4440a5d5ec966bc33870226fd276590420ae49977300d6184"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/译词预警实验.html",
+      "bytes": 90843,
+      "sha256": "025c65a3e757f79f3b58c7a9f53c8e388fea1187867e73844821adbecad1fbb7"
+    }
+  ],
+  "notes": [
+    "Local research pilot. Per-model settings include original commands, clocks and model revisions. Run folders are immutable.",
+    "Validation covers integrity, reconstruction of historical features, prompt tokens, response decoding and statistical recomputation. No human judgments or independent replication on new nouns.",
+    "The protocol and scores were locally frozen before new completions. Analysis code, supplemental intervals and viewer were created afterward. All new runs stopped at newline."
+  ]
+}

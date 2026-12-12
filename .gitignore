@@ -46,3 +46,35 @@ models
 
 # Do not add blanket rules for results/, *.jsonl, *.log or *.lock.
 # Dependency lockfiles, frozen prompts, failure logs and raw output stay in Git.
+
+# Keep local reviews, manuscripts, raw exports and device captures out of the public tree.
+*.xlsx
+*.xlsx.bak
+*.pptx
+*.local.jsonl
+*.local.csv
+*.local.html
+*.local.md
+*.DS_Store
+*-process-snapshot.txt
+process-sample.txt
+dl_alt_all.log
+**/.playwright-cli/
+/qwen-lora-translation/output/
+/qwen-lora-translation/reports/project-video*/
+/qwen-lora-translation/reports/report-package-*/
+/qwen-lora-translation/reports/data-work-*/
+/qwen-lora-translation/reports/management-brief-*/
+/qwen-lora-translation/reports/deepseek-repeat-workbook-*/
+/qwen-lora-translation/data/prepared/ek2-*/**/*.jsonl
+/qwen-lora-translation/runs/*/outputs/*.responses.jsonl
+/term-sense-interp/outputs/01*/
+/term-sense-interp/results/*_工作索引.md
+/term-sense-interp/results/*/blind_key.json
+/term-sense-interp/results/*/reviewers/
+/term-sense-interp/results/*/paper/
+/term-sense-interp/results/*/publication/*
+!/term-sense-interp/results/paired_senses_20261212/publication/audit.py
+!/term-sense-interp/results/paired_senses_20261212/publication/verify.py
+!/term-sense-interp/results/paired_senses_20261212/publication/referee_checks.py
+!/term-sense-interp/results/paired_senses_20261212/publication/referee_checks.json

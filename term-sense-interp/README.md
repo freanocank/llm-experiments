@@ -4,7 +4,9 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Studies sense selection for English game terms across contexts, retaining dataset construction, model scoring and generation, interventions, historical replications and human-review material.
+[Forecasts for 60 new words](results/alert_transfer_20261212/README.md) · [The monitor example and report (Chinese)](results/alert_transfer_20261212/研究报告.md) · [Item-level data](results/alert_transfer_20261212/outcomes.csv)
+
+Studies sense selection for English game terms across contexts, retaining dataset construction, model scoring and generation, interventions, historical replications and notes on human review.
 
 This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
 
@@ -16,7 +18,7 @@ This guide lists only the direct contents of this directory. Continue in a child
 
 - [docs/](docs/README.md) — Learning materials, methods and historical documentation.
 
-- [outputs/](outputs/README.md) — Human-review workbooks, build data and review evidence.
+- [outputs/](outputs/README.md) — Availability of review materials.
 
 - [results/](results/README.md) — Results and evidence for each batch.
 

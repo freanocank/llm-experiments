@@ -11,6 +11,13 @@ import subprocess
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
+# This batch predates its registration here. Pin the separate receipt before
+# reading the original inventory or using any of its paths.
+PAIRED_DIR = Path('term-sense-interp/results/paired_senses_20261212')
+PAIRED_MANIFEST = (PAIRED_DIR / 'run-manifest.json').as_posix()
+PAIRED_ID = (PAIRED_DIR.parts[0], PAIRED_DIR.name)
+PAIRED_RECEIPT = '.project/evidence/paired-senses-20261212.json'
+PAIRED_PIN = {'bytes': 1746, 'sha256': 'd026d2df9ab5a6c3f32acfaa1dfebd3faf95ba4d5cab5e81eeab6ff812b4ea11'}
 SECRET_PATTERNS = (
     re.compile(rb"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|hf_[A-Za-z0-9]{30,}|sk-(?:proj-)?[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})\b"),
     re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
@@ -32,7 +39,7 @@ def path_in_repo(root, name):
 
 
 REDACTION_LEDGER = '.project/evidence/public-redactions.json'
-REDACTION_PIN = {'bytes': 115656, 'sha256': '03c6718bcecfc4edbf274d55e9cfe22b510b0086f155d05559075f9e1ad88e23'}
+REDACTION_PIN = {'bytes': 123098, 'sha256': '7104e58d36e497b75cd0159c11de1608d67a1f6976a7160a7eec5fb52a4c93b2'}
 
 
 def unique_fields(pairs):
@@ -72,8 +79,14 @@ def read_redactions(root, candidates):
             or not ledger['files']):
         return {}, ['Invalid public redaction ledger schema']
     forbidden = {REDACTION_LEDGER, '.project/scripts/check_repo.py',
-                 '.project/tests/test_public_redactions.py'}
-    for name, entry in ledger['files'].items():
+                 '.project/tests/test_public_redactions.py', PAIRED_RECEIPT, PAIRED_MANIFEST}
+    # These separate records have fully relinked public manifests. Check their
+    # published bytes here, and their manifest references independently below.
+    relinked = ledger.get('relinked_files', {})
+    if not isinstance(relinked, dict) or set(relinked).intersection(ledger['files']):
+        return {}, ['Invalid or overlapping public receipt entries']
+    combined = {**ledger['files'], **relinked}
+    for name, entry in combined.items():
         if (not name or name in forbidden or name not in candidates
                 or Path(name).is_absolute() or '..' in Path(name).parts
                 or Path(name).as_posix() != name or chr(92) in name
@@ -82,7 +95,7 @@ def read_redactions(root, candidates):
                 or entry['original']['sha256'] == entry['public']['sha256']):
             return {}, ['Invalid public redaction entry or excluded file']
     # This also checks files that have no historical run manifest or frozen inventory.
-    public = {name: entry['public'] for name, entry in ledger['files'].items()}
+    public = {name: entry['public'] for name, entry in combined.items()}
     return ledger['files'], verify_hashes(root, public, candidates)
 
 
@@ -107,6 +120,69 @@ def verify_hashes(root, records, candidates=None, *, redactions=None):
             errors.append(f"Changed evidence: {name}")
         elif path.stat().st_size != record["bytes"]:
             errors.append(f"Changed evidence size: {name}")
+    return errors
+
+
+def verify_paired_run(folder, model, run, manifest):
+    """Check the historical runner's input-to-output keys without importing it."""
+    directory = run['directory']
+    settings = json.loads((folder / directory / 'settings.json').read_bytes())
+    finished = json.loads((folder / directory / 'finished.json').read_bytes())
+    checks = json.loads((folder / directory / 'checks.json').read_bytes())
+    recorded = manifest['runs'][model]
+    if (settings != recorded['settings'] or settings['model'][0] != run['model']
+            or settings['freeze'] != manifest['sha256']['freeze.json']
+            or finished != recorded['finished'] or not finished.get('end')
+            or finished['sha256'] != manifest['sha256'][f'{directory}/records.jsonl']):
+        return [f'Inconsistent paired run identity or completion: {directory}']
+
+    inputs = (folder / f'{model}_inputs.jsonl').read_bytes().splitlines()
+    outputs = (folder / directory / 'records.jsonl').read_bytes().splitlines()
+    if (len(inputs) != run['inputs']
+            or not (len(outputs) == run['records'] == finished['records'] == checks['verified_records'])):
+        return [f'Inconsistent paired run counts: {directory}']
+    conditions = ('clean', 'reference', 'mask', 'cue', 'control', 'noise', 'self')
+    expected = {(r['id'], r['task'], r['pack'], r['kind'], condition)
+                for r in map(json.loads, inputs)
+                for condition in (conditions if r['probe'] else ('clean',))}
+    actual = {(r['id'], r['task'], r['pack'], r['arm'], r['condition'])
+              for r in map(json.loads, outputs)}
+    if len(actual) != len(outputs) or actual != expected:
+        return [f'Duplicate or mismatched paired record keys: {directory}']
+    return []
+
+
+def verify_paired_inventory(root, names, ids):
+    errors = verify_hashes(root, {PAIRED_RECEIPT: PAIRED_PIN}, names)
+    if errors:
+        return errors
+    receipt = json.loads((root / PAIRED_RECEIPT).read_bytes())
+    if ((receipt['experiment_id'], receipt['run_id']) != PAIRED_ID
+            or receipt['experiment_id'] not in ids or receipt['status'] != 'complete'
+            or receipt['manifest']['path'] != PAIRED_MANIFEST):
+        return [f'Invalid historical receipt identity or status: {PAIRED_RECEIPT}']
+    errors = verify_hashes(root, {PAIRED_MANIFEST: receipt['manifest']}, names)
+    if errors:
+        return errors
+    manifest = json.loads((root / PAIRED_MANIFEST).read_bytes())
+    hashes = manifest['sha256']
+    runs = receipt['runs']
+    if (len(hashes) != 32 or hashes.keys() != receipt['file_bytes'].keys()
+            or manifest['runs'].keys() != runs.keys() or set(runs) != {'qwen', 'yi'}
+            or manifest['rows'] != sum(run['records'] for run in runs.values())):
+        return [f'Inconsistent paired inventory: {PAIRED_MANIFEST}']
+    records = {(PAIRED_DIR / name).as_posix(): {'sha256': digest, 'bytes': receipt['file_bytes'][name]}
+               for name, digest in hashes.items()}
+    errors = verify_hashes(root, records, names)
+    if errors:
+        return errors
+    folder = root / PAIRED_DIR
+    freeze = json.loads((folder / 'freeze.json').read_bytes())
+    if (freeze['locked_utc'] != manifest['locked_utc'] or len(freeze['files']) != manifest['inputs_locked']
+            or any(hashes.get(name) != digest for name, digest in freeze['files'].items())):
+        errors.append(f'Inconsistent paired input lock: {PAIRED_DIR}/freeze.json')
+    for model, run in runs.items():
+        errors.extend(verify_paired_run(folder, model, run, manifest))
     return errors
 
 
@@ -202,9 +278,17 @@ def check(root, local_artifacts=False):
 
     # New runs use the new schema; legacy schemas and record IDs remain untouched.
     run_ids = set()
+    paired_verified = False
+    if PAIRED_MANIFEST not in names and (PAIRED_RECEIPT in names or (root / PAIRED_DIR).exists()):
+        errors.append(f'Historical inventory missing from Git contents: {PAIRED_MANIFEST}')
     required = set(json.loads((root / '.project/templates/run-manifest.json').read_text(encoding='utf-8')))
     for name in paths:
         if name == '.project/templates/run-manifest.json' or not name.endswith('/run-manifest.json'):
+            continue
+        if name == PAIRED_MANIFEST:
+            issues = verify_paired_inventory(root, names, ids)
+            errors.extend(issues)
+            paired_verified = not issues
             continue
         row = json.loads((root / name).read_text(encoding='utf-8'))
         if name in legacy_files:
@@ -217,7 +301,7 @@ def check(root, local_artifacts=False):
         key = (row.get('experiment_id'), row.get('run_id'))
         if not required.issubset(row):
             errors.append(f"Missing run manifest fields: {name}")
-        if key in run_ids:
+        if key in run_ids or (PAIRED_MANIFEST in names and key == PAIRED_ID):
             errors.append(f"Duplicate run ID: {name}")
         run_ids.add(key)
         if key[0] not in ids or not key[1] or key[1] != Path(name).parent.name:
@@ -258,7 +342,6 @@ def check(root, local_artifacts=False):
     for name in docs:
         errors.extend(check_links(root, name, names, local_files))
     return {
-        'public_redactions_checked': len(redactions),
         'checked_utc': datetime.now(timezone.utc).isoformat(),
         'status': 'FAIL' if errors else 'PASS',
         'scope': 'Current working tree: tracked plus untracked files admitted by project ignore rules. No model execution; no scientific or human-semantic validation.',
@@ -266,6 +349,10 @@ def check(root, local_artifacts=False):
         'visible_root_entries': visible_root,
         'frozen_files_checked': len(frozen['files']), 'new_run_manifests': len(run_ids),
         'legacy_run_receipts_checked': len(legacy_files),
+        'public_redactions_checked': len(redactions),
+        'public_receipt_files_checked': len(json.loads((root / REDACTION_LEDGER).read_bytes()).get(
+            'relinked_files', {})) if redactions and not ledger_errors else 0,
+        'paired_senses_inventory_verified': paired_verified,
         'navigation_documents_checked': len(docs),
         'local_artifacts_checked': len(local_files) if local_artifacts else 0,
         'errors': errors, 'notes': warnings,

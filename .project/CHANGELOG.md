@@ -1,5 +1,11 @@
 ## 2026-10-17 — 残差干预三项扩展完成
 
+## 2026-12-12 · LLM Translation Lab
+
+- Updated the English and Chinese overviews for the four research areas.
+- Added paired word senses, prompt changes and held-out forecast evaluation for English–Chinese terms. The three batches contain 2,240, 960 and 3,840 records respectively. They provide automatic diagnostics, with no item-level human judgments.
+- Sanitized the ten earlier public revisions and separated local review, corpus and export files. See [public scope and verification](docs/公开范围.md) for changes to recorded paths and revision references.
+
 - 沿用60条已暴露合成句和事前冻结的L7×0.5、L3×2条件，完成7B固定条件复测276条、1.5B整句翻译276条、模长／方向恢复1,068条。三批独立数值／设计核查分别5,468／3,044／24,020项PASS；没有补跑7B全层×倍数网格。
 - 大权重保留BF16存储、每次运算转FP32。1.5B的9组常规／省内存加载对照完全相同；7B通过原数值门槛，没有全常驻FP32加载的直接对照。当前加载器仅澄清这一文档范围，执行冻结代码原样保留。
 - 60次独立干净供体重放通过5,917项核查，补充元数据／数值与实验后模型身份复核通过7,247项。父批次前提交重放方案；子进程退出后由控制器封存最终关闭的日志，原始结果与冻结输入未改写。

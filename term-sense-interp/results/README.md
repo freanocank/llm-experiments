@@ -4,11 +4,17 @@ English | [中文](README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-Results and evidence for each batch.
+The three studies from 12 December 2026 examine how demonstrations shift word choice, how stable translations change under new prompts, and whether forecasts transfer to new words.
 
 This guide lists only the direct contents of this directory. Continue in a child directory's README for its details.
 
 ## Subdirectories
+
+- [alert_transfer_20261212/](alert_transfer_20261212/README.md) — Locked probability forecasts and new prompts on 60 different target nouns.
+
+- [alert_shift_20261212/](alert_shift_20261212/README.md) — Prompt stress test with 960 new outputs and a filterable case viewer.
+
+- [paired_senses_20261212/](paired_senses_20261212/README.md) — First study with 60 context pairs for 30 nouns and automatic diagnostics.
 
 - [analysis/](analysis/README.md) — Summaries of measurements and saved free generations.
 

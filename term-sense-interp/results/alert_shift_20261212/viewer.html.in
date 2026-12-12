@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>译词没变，分差变了｜英中术语实验</title>
+<style>
+:root{--ink:#152d4d;--blue:#214bbb;--grey:#51637a;--line:#cedae7;--sky:#edf4fb;--good:#006a65;--bad:#ab294a;--mono:"SFMono-Regular",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f7faff;color:var(--ink);font:15px/1.6 "Avenir Next","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1180px,94%);margin:0 auto;padding:24px 0 30px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:13px;font-weight:650;letter-spacing:.08em}
+small,footer,.minor{color:var(--grey);font-size:13px}
+h1{font-size:clamp(25px,3.4vw,41px);letter-spacing:-.04em;line-height:1.3;margin:19px 0 6px}
+.lead{margin:0 0 20px;color:var(--grey);font-size:16px}
+b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(300px,31%) minmax(0,1fr);border:1px solid var(--line);background:#fff;border-radius:10px;overflow:hidden}
+aside{background:var(--sky);border-right:1px solid var(--line)}
+.controls{padding:16px;border-bottom:1px solid var(--line)}
+input,select,button{font:inherit;color:inherit}
+select,input{border:1px solid #afc4dc;border-radius:5px;padding:7px 9px;background:#fff;min-width:0;font-size:14px}
+input{width:100%;margin:0 0 8px}
+.filters{display:grid;grid-template-columns:4fr 6fr;gap:6px}
+button{cursor:pointer;border:none;background:transparent;color:var(--blue);padding:0}
+button:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.controls .line{margin-top:12px}
+#list{overflow:auto;height:495px;scrollbar-width:thin}
+.row{width:100%;display:block;text-align:left;color:var(--ink);padding:12px 16px;border-bottom:1px solid var(--line)}
+.row[aria-current=true]{background:var(--blue);color:white}
+.row:hover{text-decoration:none;background:#dceaff}
+.row[aria-current=true]:hover{background:#193d97}
+.row[aria-current=true] *{color:white}
+.row strong{font-size:18px;line-height:1.3}
+.row span+span{font-size:13px}
+.row .sub{margin-top:5px;font-size:13px;color:var(--grey)}
+.row[aria-current=true] .sub{color:#f1f6ff}
+.sub .label{font-weight:700}
+.bad{color:var(--bad)}.ok{color:var(--good)}.unknown{color:#865509}
+article{padding:21px clamp(17px,2.7vw,36px);min-width:0}
+.kicker{color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.045em}
+h2{font:500 clamp(23px,2.5vw,33px)/1.22 Georgia,"Songti SC",serif;letter-spacing:-.02em;margin:13px 0 14px;overflow-wrap:anywhere}
+mark{background:#e0eaff;color:#123da2;border-bottom:2px solid var(--blue)}
+.facts{padding:10px 0 14px;display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
+.facts span{font-size:13px;color:var(--grey)}
+.facts b{font:600 17px var(--mono);margin-left:6px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+th,td{text-align:left;padding:6px 0;vertical-align:middle}
+th{font-weight:500;font-size:12px;color:var(--grey);background:#f4f7fc}
+th:first-child,td:first-child{padding-left:8px}
+th:last-child,td:last-child{text-align:right;padding-right:6px}
+td:last-child{font:13px var(--mono)}
+td:nth-child(2){font-weight:600}
+td:nth-child(3){font-size:12px}
+tbody tr:nth-child(odd){border-top:1px solid var(--line)}
+tbody tr:nth-child(n+5){background:#fbfcff}
+.bar{position:relative;height:10px;background:linear-gradient(90deg,transparent 49%,#a8b9ce 49%,#a8b9ce 51%,transparent 51%)}
+.bar i{display:block;position:absolute;top:2px;height:6px;background:var(--good);border-radius:2px}
+.bar .neg{background:var(--bad)}
+.explain{margin-top:12px}
+.note{background:#edf4fb;padding:11px 13px;margin:14px 0 0;border-radius:5px;font-size:14px}
+.bottom{margin:14px 0 0}
+details{margin-top:14px;font-size:13px}
+summary{color:var(--blue);cursor:pointer}
+footer{padding-top:14px}
+.mobile{display:none}
+@media(max-width:760px){
+main{width:94%;padding:14px 0}header,header small{font-size:11px}.lead{font-size:14px;margin-bottom:12px}
+.grid{display:block}aside{border:0;border-bottom:1px solid var(--line)}.controls{padding:11px}.controls .line{margin-top:7px}
+#list{height:auto;max-height:135px}.row{padding:8px 12px}.row .sub{margin-top:2px}.row strong{font-size:16px}
+article{padding:15px 12px}h2{margin:10px 0}.facts{gap:6px 13px}.facts b{font-size:14px;margin-left:3px}.facts span{font-size:12px}
+td,th{font-size:12px}td:last-child{font-size:11px;padding-right:2px}td:first-child,th:first-child{padding-left:3px}.mobile{display:block} .kicker{font-size:12px}
+}
+</style>
+<main>
+<header><span>英中术语研究 &nbsp; / &nbsp; 预警试验</span><small>本地复核　2026.12.12</small></header>
+<h1>译词没变，分差变了</h1>
+<p class="lead">四次译词相同，再换八条例句。304 次游戏提示中，<b>6 次命中另一义，集中在 3 句</b>。现有证据还不足以预测错译。</p>
+<div class="grid">
+<aside aria-label="筛选案例">
+<div class="controls">
+<input type="search" id="search" aria-label="查找英文、译词或编号" placeholder="查找英文、译词或编号">
+<div class="filters">
+<select id="model" aria-label="选择模型"><option value="">全部模型</option><option value="qwen">Qwen 7B</option><option value="yi">Yi 9B</option></select>
+<select id="kind" aria-label="筛选新提示结果">
+<option value="all">全部结果</option><option value="op">游戏 · 命中另一义</option><option value="unk">游戏 · 词表外</option><option value="change">游戏 · 译词有变</option><option value="same">游戏 · 译词不变</option><option value="control">日常 · 命中另一义</option><option value="new">新增复核权重</option></select>
+</div>
+<div class="line"><small id="count" aria-live="polite"></small><button type="button" id="reset">清除筛选</button></div>
+</div>
+<div id="list" aria-label="案例列表"></div>
+</aside>
+<article id="detail" aria-live="polite" aria-label="译词与首词元分差"></article>
+</div>
+<footer>筛选单位为模型 × 题目，共 152 组，来自 85 个不同英文句子。词表归类只用于定位可疑译词。每次独立生成，分数仅在同一模型内比较。</footer>
+</main>
+<script>
+const rows=__ROWS__;
+const $=id=>document.getElementById(id), h=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const names={yi:'Yi-1.5-9B',qwen:'Qwen2.5-7B'}, lab={A:'旧基线',B:'旧替换',G:'新游戏',E:'新日常'};
+const keys=['A1','A2','B1','B2','G1','G2','E1','E2'], game=['G1','G2'], daily=['E1','E2'];
+const opposite=(r,k)=>r[k][2]!='?'&&r[k][2]!=r.sense;
+const conditions={all:r=>true,op:r=>game.some(k=>opposite(r,k)),unk:r=>game.some(k=>r[k][2]=='?'),change:r=>game.some(k=>r[k][0]!=r.old),same:r=>game.every(k=>r[k][0]==r.old),control:r=>daily.some(k=>opposite(r,k)),new:r=>r.budget[1]>r.budget[0]};
+const score=r=>conditions.op(r)?0:conditions.unk(r)?1:conditions.change(r)?2:3;
+rows.sort((a,b)=>score(a)-score(b)||a.term.localeCompare(b.term)||a.id.localeCompare(b.id));
+const fmt=x=>(x>0?'+':'')+x.toFixed(2);
+let selected=rows[0], filtered=rows;
+function label(r,k){
+ const o=r[k][2];
+ return o=='?'?'<span class="unknown">词表外</span>':o==r.sense?'<span class="ok">预期义</span>':'<span class="bad">另一义</span>'
+}
+function detail(r){
+ const box=$('detail');
+ if(!r){box.innerHTML='<p>没有符合条件的案例。可清除筛选或更换关键词。</p>';return}
+ const peak=Math.max(...keys.map(k=>Math.abs(r[k][1])),.01);
+ const body=keys.map(k=>{
+ const [t,m]=r[k], width=Math.abs(m)*49/peak;
+ return '<tr><td>'+lab[k[0]]+' '+k[1]+'</td><td>'+h(t)+'</td><td>'+label(r,k)+'</td><td><div class="bar"><i class="'+(m<0?'neg':'')+'" style="width:'+width+'%;left:'+(m<0?50-width:50)+'%"></i></div></td><td>'+fmt(m)+'</td></tr>'}).join('');
+ const a=r.source.toLowerCase().indexOf(r.term.toLowerCase()), b=a+r.term.length;
+ const sentence=a<0?h(r.source):h(r.source.slice(0,a))+'<mark>'+h(r.source.slice(a,b))+'</mark>'+h(r.source.slice(b));
+ const msg=conditions.op(r)?'游戏提示下出现了另一义的译词。检查日常对照和原句中的线索，再判断词义。':conditions.unk(r)?'至少一条游戏译词未被两张词表收录。它有可能是可接受的近义表达，需要结合语境复核。':conditions.change(r)?'游戏提示下译词有变化，两个结果仍在预期词表内。':'两套游戏提示下译词都没变。可以对照分差观察，候选首词元的相对分数仍可能变化。';
+ box.innerHTML='<div class="line"><span class="kicker">'+names[r.model]+'　/　'+r.id+'</span><small>预期 · '+(r.sense=='G'?'专业义':'日常义')+'</small></div><h2 lang="en">'+sentence+'</h2><div class="facts"><span>旧基线 M<b>'+fmt(r.M)+'</b></span><span>旧替换 P<b>'+fmt(r.P)+'</b></span><span>差值 M−P<b>'+fmt(r.D)+'</b></span></div>'+
+ '<table aria-label="八种提示的结果"><colgroup><col style="width:23%"><col style="width:19%"><col style="width:18%"><col style="width:21%"><col style="width:19%"></colgroup><thead><tr><th>示例组</th><th>译词</th><th>词表</th><th>← 0 →</th><th>分差</th></tr></thead><tbody>'+body+'</tbody></table>'+
+ '<div class="minor explain">分差 = 预期义候选首词元的 logit − 另一义候选首词元的 logit。右侧为正，左侧为负。每个案例单独定标。M、P 各取两次均值，差值按未舍入值计算。</div>'+
+ '<div class="note">'+msg+'</div><details><summary>查看词表与复核权重</summary><p>预期义　'+h(r.target.join('、'))+'<br>另一义　'+h(r.other.join('、'))+'<br>旧译词首词元与预期义标准候选'+(r.aligned?'四次都相同':'未完全对齐')+'。</p><p>每个模型、每类词义按风险排列，复核前四分之一，边界并列时按比例分配。该条从 '+r.budget[0].toFixed(2)+' 调为 '+r.budget[1].toFixed(2)+'。</p></details>'+
+ '<div class="line bottom"><button id="prev">← 上一例</button><small>'+(filtered.indexOf(r)+1)+' / '+filtered.length+'</small><button id="next">下一例 →</button></div>';
+ for (const [id,d] of [['next',1],['prev',-1]]) $(id).onclick=()=>{pick((filtered.indexOf(r)+d+filtered.length)%filtered.length,true);$(id).focus({preventScroll:true})}
+}
+function pick(i,reveal){
+ selected=filtered[i];
+ const list=$('list');
+ list.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
+ if(reveal&&selected){const el=list.children[i];list.scrollTop+=el.getBoundingClientRect().top-list.getBoundingClientRect().top}
+ detail(selected);
+}
+function resetFilter(){
+ const q=$('search').value.trim().toLowerCase(), m=$('model').value;
+ filtered=rows.filter(r=>(!m||r.model==m)&&conditions[$('kind').value](r)&&[r.source,r.term,r.id,...keys.map(k=>r[k][0])].join(' ').toLowerCase().includes(q));
+ $('count').textContent=filtered.length+' 组 · '+new Set(filtered.map(r=>r.id)).size+' 句';
+ $('list').innerHTML=filtered.map((r,i)=>'<button class="row" data-n="'+i+'"><span class="line"><strong>'+h(r.term)+'</strong><span>'+names[r.model]+' · '+r.id+'</span></span><span class="line sub"><span>'+h(r.old)+' → '+h([...new Set(game.map(k=>r[k][0]))].join(' / '))+'</span><span class="label">'+label(r,game.find(k=>opposite(r,k))||game.find(k=>r[k][2]=='?')||'G1')+'</span></span></button>').join('');
+ pick(0,true)
+}
+$('list').onclick=e=>{const el=e.target.closest('button');if(el)pick(+el.dataset.n,false)};
+$('reset').onclick=()=>{$('search').value='';$('kind').value='all';$('model').value='';resetFilter()};
+$('search').oninput=resetFilter;$('model').onchange=resetFilter;$('kind').onchange=resetFilter;resetFilter()
+</script></html>

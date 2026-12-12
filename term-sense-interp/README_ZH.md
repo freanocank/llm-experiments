@@ -4,7 +4,9 @@
 
 <!-- directory-readme: v1 -->
 
-研究同一英文游戏术语在不同语境中的词义选择，保存数据构造、模型评分与生成、干预、历史复验和人工审核材料。
+[60 个新词的检验](results/alert_transfer_20261212/README_ZH.md) · [monitor 案例和研究报告](results/alert_transfer_20261212/研究报告.md) · [逐句记录](results/alert_transfer_20261212/outcomes.csv)
+
+研究同一英文游戏术语在不同语境中的词义选择，保存数据构造、模型评分与生成、干预、历史复验和人工审核说明。
 
 本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
 
@@ -16,7 +18,7 @@
 
 - [docs/](docs/README_ZH.md) — 教学、方法说明与历史文档。
 
-- [outputs/](outputs/README_ZH.md) — 人工审核工作簿及其制作与反馈依据。
+- [outputs/](outputs/README_ZH.md) — 评阅材料的可用范围。
 
 - [results/](results/README_ZH.md) — 各批次结果及其证据。
 

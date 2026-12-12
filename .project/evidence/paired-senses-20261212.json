@@ -1,0 +1,59 @@
+{
+  "scope": "Historical local inventory. Completion here means that both runs finished. No claim about translation quality, human review or publication.",
+  "experiment_id": "term-sense-interp",
+  "run_id": "paired_senses_20261212",
+  "status": "complete",
+  "manifest": {
+    "path": "term-sense-interp/results/paired_senses_20261212/run-manifest.json",
+    "bytes": 5245,
+    "sha256": "f9a78a12ab3ceb2fefc6f45dda3eb10e43ec9a0025baf8f83e8132162b8867cf"
+  },
+  "runs": {
+    "qwen": {
+      "directory": "qwen_run01",
+      "model": "Qwen/Qwen2.5-7B",
+      "inputs": 640,
+      "records": 1120
+    },
+    "yi": {
+      "directory": "yi_run01",
+      "model": "01-ai/Yi-1.5-9B",
+      "inputs": 640,
+      "records": 1120
+    }
+  },
+  "file_bytes": {
+    "design.py": 5971,
+    "infer.py": 5742,
+    "pairs.txt": 7379,
+    "sentences.jsonl": 31617,
+    "qwen_inputs.jsonl": 1241024,
+    "yi_inputs.jsonl": 1248349,
+    "protocol.md": 5534,
+    "pilot.py": 1552,
+    "pilot.log": 1364,
+    "freeze.json": 856,
+    "qwen_run01/settings.json": 322,
+    "qwen_run01/finished.json": 163,
+    "qwen_run01/checks.json": 337,
+    "qwen_run01/records.jsonl": 248777,
+    "yi_run01/settings.json": 317,
+    "yi_run01/finished.json": 163,
+    "yi_run01/checks.json": 337,
+    "yi_run01/records.jsonl": 248027,
+    "analyze.py": 6413,
+    "sensitivity.py": 2737,
+    "validate.py": 3304,
+    "crosscheck.py": 3389,
+    "estimates.json": 45032,
+    "word_contrasts.csv": 44241,
+    "interventions.csv": 10178,
+    "sensitivity.json": 1464,
+    "publication/audit.py": 8489,
+    "publication/verify.py": 7677,
+    "publication/referee_checks.py": 7000,
+    "publication/referee_checks.json": 10527,
+    "qwen_run01.log": 2512,
+    "yi_run01.log": 2511
+  }
+}

@@ -4,11 +4,17 @@
 
 <!-- directory-readme: v1 -->
 
-各批次结果及其证据。
+2026 年 12 月 12 日的三批实验依次检验示例对选义的影响、旧题换提示后的变化，以及预测能否迁移到新词。
 
 本说明只展开当前目录的直接内容；子目录的详细内容从对应 README 继续查看。
 
 ## 子目录
+
+- [alert_transfer_20261212/](alert_transfer_20261212/README_ZH.md) — 60 个新目标词的预测迁移检验，含早期分数和留出测试。
+
+- [alert_shift_20261212/](alert_shift_20261212/README_ZH.md) — 四次译词相同后更换示例，含 960 条新生成和可筛选对照。
+
+- [paired_senses_20261212/](paired_senses_20261212/README_ZH.md) — 30 个名词、60 对语境的选义实验和自动分析。
 
 - [analysis/](analysis/README_ZH.md) — 已有测量的汇总与自然生成记录。
 

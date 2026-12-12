@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "experiment_id": "term-sense-interp",
+  "run_id": "alert_transfer_20261212",
+  "created_utc": "2026-12-12T09:57:14.006503+00:00",
+  "status": "complete",
+  "validation_status": "passed",
+  "question": "Does retaining an earlier margin and its change improve fixed-probability forecasts of competing-list hits on 60 new headwords?",
+  "baseline_run_id": "alert_shift_20261212",
+  "changes_from_baseline": [
+    "60 different target words with 240 new sources.",
+    "Historical ridge fits and two locked stages, with new length-matched prompt pairs.",
+    "Candidate continuation and vocabulary-gap rankings are auxiliary."
+  ],
+  "code": {
+    "commit": "c556117f1fa35940754e0b08bee558435c9193e8",
+    "dirty": true,
+    "provenance": "Hashes pin local scripts. Analysis V2 fixes a field collision in an unused draft before outcomes."
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "torch": "2.14.0",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3",
+    "dependencies_file": null
+  },
+  "model": [
+    {
+      "id": "Qwen/Qwen2.5-7B",
+      "revision": "d149729398750b98c0af14eb82c78cfe92750796",
+      "tokenizer_id": "Qwen/Qwen2.5-7B",
+      "tokenizer_revision": "d149729398750b98c0af14eb82c78cfe92750796",
+      "eos": 151643,
+      "device": "mps",
+      "dtype": "bfloat16",
+      "attention": "sdpa"
+    },
+    {
+      "id": "01-ai/Yi-1.5-9B",
+      "revision": "80d5471b1eae28beae33e06eadbd4b48e74d4ce1",
+      "tokenizer_id": "01-ai/Yi-1.5-9B",
+      "tokenizer_revision": "80d5471b1eae28beae33e06eadbd4b48e74d4ce1",
+      "eos": 2,
+      "device": "mps",
+      "dtype": "bfloat16",
+      "attention": "sdpa"
+    }
+  ],
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "seed": 20261212,
+    "repetition_penalty": null,
+    "max_new_tokens": 12,
+    "eos_token_ids": [
+      151643,
+      2
+    ],
+    "other_stop_rules": "Greedy argmax. Stop on a decoded newline token or EOS.",
+    "postprocessing": "Strip first line after excluding EOS."
+  },
+  "command": [
+    "../../.venv/bin/python -B run.py qwen early run01",
+    "../../.venv/bin/python -B run.py yi early run01",
+    "../../.venv/bin/python -B run.py qwen test run01",
+    "../../.venv/bin/python -B run.py yi test run01"
+  ],
+  "inputs": [
+    {
+      "path": "term-sense-interp/data/processed/dataset.jsonl",
+      "bytes": 1825228,
+      "sha256": "80b3f7459bd411303dbfcf9619d39508787cf7c7807858174e8062b8ba79977f"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/outcomes.csv",
+      "bytes": 28691,
+      "sha256": "4d23ccd15fcbdc40092c33111c7c5f1eb0f3767b61d0b80c639ceb197c4b2356"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/packs.txt",
+      "bytes": 1575,
+      "sha256": "e158cf5c55542eb0d920f168c3ec3eb32dd33457ebec8175410d751aac459103"
+    },
+    {
+      "path": "term-sense-interp/results/alert_shift_20261212/run-manifest.json",
+      "bytes": 11216,
+      "sha256": "235279a5a60e22441a88556b03fde7ef183cbc895489c01d52dc4501aba20b8b"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/alternatives.py",
+      "bytes": 3651,
+      "sha256": "bc0304baaf6a3a625a6380346c9c2dc2a6076c18b54824a54ab11ec5d74635dd"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/analysis.py",
+      "bytes": 6312,
+      "sha256": "7d2f92e93dfc1e97bab1354430524f98849b71fdba313484cfb7e86b8686bd5c"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/analysis_lock.json",
+      "bytes": 1375,
+      "sha256": "94e28dd68427108d689cb720a33368b58383e3fd8ffe978025e4c89c455430e4"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/analysis_revision.md",
+      "bytes": 952,
+      "sha256": "238c7b5924316831a90f4d502628b23e74af737e0c841bedef3d5f41d64ed82f"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/analysis_v2.py",
+      "bytes": 6605,
+      "sha256": "0b6aca971303781169e441526a7733c827c8e45d79fe2e13ece4e39b8568105d"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/analysis_v2_lock.json",
+      "bytes": 1073,
+      "sha256": "fd315b565fda6e245ab7445cabab9a43ef17a5c7be0fde0f261e7a05b09d0275"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/coefficients.json",
+      "bytes": 1023,
+      "sha256": "866945b8563f4eb44385d65227ed347678ed0eaf086f39c14936d4197e77a96c"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/crosscheck.py",
+      "bytes": 8194,
+      "sha256": "1444db50cb60df11ffa1518d998c138ce6af7ee0f79af3a4179ca7ba74bb9094"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/design_lock.json",
+      "bytes": 4093,
+      "sha256": "d5b84b32ef01cd15d6c5c33abfaa5b066b88ca6f92f5f93b8cd79b1966db5ba2"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/example_pool.txt",
+      "bytes": 5652,
+      "sha256": "d3429d77ca712449125759d5de8c52c413429d59199df43b4457960119e27868"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/exploration.md",
+      "bytes": 1418,
+      "sha256": "599fdb708a8cd82853f6320daf56da09dcf18d0c6f75866f9b4880624ff626fc"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/exploration_lock.json",
+      "bytes": 581,
+      "sha256": "8876c4a61a2184d9b3cf6712eb3dfe47bee3aad4aaa860253680eb700cdbc587"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/forecast.py",
+      "bytes": 3875,
+      "sha256": "96c38176ebba375e41b77fe74061dcbb0d1908dd2a55faa91ce57c434f212893"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/freeze.py",
+      "bytes": 1354,
+      "sha256": "64ef158c44200f3fca497d9c679d637e2acbdc8524b488bc06f24cf0e5c85d55"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/input_audit.py",
+      "bytes": 2669,
+      "sha256": "946be4c9c9d3fb4e0aa6cf78dfdebbad62f63514c2169b7db25704bae6012e1e"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/materials.py",
+      "bytes": 5211,
+      "sha256": "cda7baa3462399588d35a7922a6dcaded6bccff325ee623d1967a99bcaceadc7"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/packs.json",
+      "bytes": 3634,
+      "sha256": "37a83c9d22b16eee48d5b8d20c9f2d44c3b6058b0c88d14ad24c14b36efaf791"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/play.txt",
+      "bytes": 5224,
+      "sha256": "315a1157e3c9ada7a341a9ad0fb870b8cb66741367f139fd8ed3f24cba3200f3"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/protocol.md",
+      "bytes": 4979,
+      "sha256": "f60a81cea204b5e819281278d666fbf936dae6b8fca7f975db44bd1dc375ebbf"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/qwen_inputs.jsonl",
+      "bytes": 3694672,
+      "sha256": "b2d848afd30b422cc39f1cc5d01d9b68eb1b0de65ff630991e15fe54b03ed639"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/receipt.py",
+      "bytes": 3725,
+      "sha256": "d70ff5d29059f52959be18a674757fad1f76178fc33bc5352e415a5c297ba683"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/recheck.py",
+      "bytes": 3499,
+      "sha256": "570dbebf064bc8d576b17fdf4d26a8ca69aeffa245edbe565a9a43a2c9be8d2f"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/robustness.py",
+      "bytes": 3470,
+      "sha256": "f4ac53d3237e4e1339c54fb5f54da3f04e4401e0cf1dd3637f51e084c7aa8d0f"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/robustness_v2.py",
+      "bytes": 2988,
+      "sha256": "8587023a70a0a612f74d8a9a9e840fc6ca355f08695661c69eedf682cb32f2d2"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/rpg.txt",
+      "bytes": 6088,
+      "sha256": "59cb269774cadb9dc4255f0d5d678554d6aebc84e85f8cc10a1f4e117a3d1b89"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/run.py",
+      "bytes": 5025,
+      "sha256": "48d4d8fabad0dd53c50a6f0f114308b9f6ff993f330c41ce043f63065f297e7d"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/sensitivity_weights.json",
+      "bytes": 7854,
+      "sha256": "84dffe9f30288ebfb6c147c2dce8c2b60e0d9624e34f5bc91be83d98e115c005"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/sentences.jsonl",
+      "bytes": 70241,
+      "sha256": "9ee6a63341715e0d1cc9f3891ab4a20a76373efec3db16d6860e0912cc6e30e3"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/supplement_plan.md",
+      "bytes": 1122,
+      "sha256": "57da56e9c0177ee447d046e7916398ff5fb02c59e614e41956508079bda858ae"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/test_analysis.py",
+      "bytes": 2068,
+      "sha256": "04b136ab30089c9e59af64846fa48dd44945345614dc4ce6456083462e262a03"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/ui.txt",
+      "bytes": 6034,
+      "sha256": "0993b14797d34e0f490e0969e05396abff549f011ee774b16b7a7a01d142c650"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/validate.py",
+      "bytes": 3768,
+      "sha256": "6a104c8cbe05324aa92e7777031bbb961fe1c8a8776856d6dbaf2ccda18f5924"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/viewer.html.in",
+      "bytes": 15383,
+      "sha256": "4d918885a032b5436e2f580c20322a06d462a15533c6d5dc99a49615cde40368"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/viewer.py",
+      "bytes": 2195,
+      "sha256": "37ffd2e331bb289e1f212c17dd40b10050d5f5a002308e50af225a8606905556"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/yi_inputs.jsonl",
+      "bytes": 3722512,
+      "sha256": "aaa30a32413b1419167d7243b6b7b19b33ed1d2c9a4ed226c8111dc6ce459a76"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/design.py",
+      "bytes": 5971,
+      "sha256": "71675be64f79fe956ea65602dc7c292a274e274b7eb7d7cfb21606bee435cf1e"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/qwen_inputs.jsonl",
+      "bytes": 1241024,
+      "sha256": "850bebc7ab3f5a3710360029a618a348c45dac76ba4b8c51908a28cd58d73efb"
+    },
+    {
+      "path": "term-sense-interp/results/paired_senses_20261212/sentences.jsonl",
+      "bytes": 31617,
+      "sha256": "207b6b02152049f01648022c4b75785ff8bec686073f8e34a8b436929d1b69ff"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/qwen_early_run01/settings.json",
+      "bytes": 560,
+      "sha256": "75541a607c1a1c515e7804bd17a1c356ad83fce74c527c4f29baf6525551dbd2"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/qwen_early_run01/finished.json",
+      "bytes": 179,
+      "sha256": "b31ceb504f624b26d3eb40bf735a05d496f43530a46ecb08507e3080f9a56816"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/qwen_early_run01/records.jsonl",
+      "bytes": 290503,
+      "sha256": "33657c7421ca86dd6ce57894e3ad5aafd749b70a74eeec7aa7bad3552e0e6f47"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/qwen_early.log",
+      "bytes": 1507,
+      "sha256": "ad371753d8f18bd867bba82de080aabb45aeb567954ea7a4cfb623091e3faebf"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/yi_early_run01/settings.json",
+      "bytes": 553,
+      "sha256": "7813bcf97116d08ee8c1aa1a4e2312e6fbea871cd2b64c2b01887a5331675357"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/yi_early_run01/finished.json",
+      "bytes": 179,
+      "sha256": "b6d1d45af3eed5d2643d2ed62fa689f08d23fc9bf4a1c7646cd789ffdce7d769"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/yi_early_run01/records.jsonl",
+      "bytes": 293889,
+      "sha256": "c6d9ba2bd350a3396e7d5d1f1313b848a0b7af8aab1faa96c5da57345233eca7"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/yi_early.log",
+      "bytes": 1505,
+      "sha256": "3836c3ea3a712f1e4965631addd0aecfdb25997e077b68aa41ef2882b9e3d27d"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/qwen_test_run01/settings.json",
+      "bytes": 620,
+      "sha256": "273a0e2bd944491013ebe73741e579ad155821c4913bbdd1214b96c0d80f2de3"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/qwen_test_run01/finished.json",
+      "bytes": 179,
+      "sha256": "c05f842fa508672a0c4c9ebf5ac945b6e310197bf352bd39af5a1856c92e9766"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/qwen_test_run01/records.jsonl",
+      "bytes": 228540,
+      "sha256": "d4e52f4c3f14cf18caf6ef93b970382cf3273a159149ed72728ef0c60f280006"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/qwen_test.log",
+      "bytes": 1380,
+      "sha256": "f22e3d8e73c68e941e35f31d3ba1c30e524afffd3b5c7772a6c8667196150f19"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/yi_test_run01/settings.json",
+      "bytes": 613,
+      "sha256": "6f0449b91675b4691bb55cd39b1bd8b0ada393719c5a0d37f0a1e1d440eef4d5"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/yi_test_run01/finished.json",
+      "bytes": 179,
+      "sha256": "511d62c7e1398e4a2fc9262b151d9682480d746bd9d000e9a624303ac88e1e28"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/yi_test_run01/records.jsonl",
+      "bytes": 227069,
+      "sha256": "7e27bc33bf2db9f8a89294f755e8d26ce7913fbb1d3a505cbbcfd3bc0df9780f"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/yi_test.log",
+      "bytes": 1377,
+      "sha256": "0c8c2def199eed40ee33d36beca1e4d2aa7b643e7f0853d28b4269e89e7656ca"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/predictions.jsonl",
+      "bytes": 146852,
+      "sha256": "3aaf63f9d7c78ad689ec65eed66058714a39dc214f6d159db4d70fe188be49f2"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/prediction_lock.json",
+      "bytes": 1841,
+      "sha256": "736fbc4219624b02bcb024ef69ffcdadff7adfbc68c230356c66fd3b81c9cc43"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/input_audit.json",
+      "bytes": 1214,
+      "sha256": "c5dcf705e303d718aa9fc6d388c206ae4132dcc9e3ce094da845609ca87ea7f4"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/alternatives.json",
+      "bytes": 4553,
+      "sha256": "407603fd98feb8c001f8cdf4de6fb32b936803309737ea9553d17b49d593181d"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/checks.json",
+      "bytes": 1113,
+      "sha256": "2caf84680fc1cf35735ab0860888041cbaba39d54090eccfc560c32b0b57c76b"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/outcomes.csv",
+      "bytes": 125935,
+      "sha256": "1bb250503e9118b2b2d77466dbf126d610168d64eec7cbbe55f9643a40985623"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/estimates.json",
+      "bytes": 111939,
+      "sha256": "548eefc342da7d758725ffccede60728c695efc7b3954457f7f18a6ad2d7942c"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/sensitivity.json",
+      "bytes": 14036,
+      "sha256": "f48c13e8b9b4ab36938ece851fbb6b3fd3bb5c01aff14e0106a8ff11f216b1c6"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/recheck.json",
+      "bytes": 1367,
+      "sha256": "8d364428fc5eb7756e87222f14ab496c27f1342a56af13f4523cd92cef21e79a"
+    },
+    {
+      "path": "term-sense-interp/results/alert_transfer_20261212/新词验证看板.html",
+      "bytes": 274080,
+      "sha256": "18210c3baba371fa345a9d667313d1e6e6d971101505e8c01a169d1df80e959e"
+    }
+  ],
+  "notes": [
+    "The model checkpoints were never updated. Historic predictor fits use the earlier pilot only.",
+    "The design lock precedes all queries. Two additional analysis locks precede test generation. The prediction lock binds the two completed early runs before new G/E queries.",
+    "Exploration of first-token switches was added after Qwen test results and before Yi finished.",
+    "Identical outputs may be semantically inappropriate. All labels here are fixed-list matches. Human judgments are not present.",
+    "The run folders are immutable. Use a fresh ID for future studies."
+  ]
+}
