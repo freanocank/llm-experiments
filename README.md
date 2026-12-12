@@ -1,33 +1,33 @@
-# LLM Translation Lab
+# LLM Experiments
 
 English | [中文](.project/README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
-How do language models choose a translation when the same English word has different meanings in games and everyday conversation? This repository collects controlled English-to-Chinese translation experiments, from changes in the prompt to changes inside the model.
+What changes a language model’s answer? These experiments vary the input, intervene on internal activations, or fine-tune the model. Each study documents what changed, what was measured and where the evidence falls short.
 
-Given “The monitor collected homework before the lesson began,” Qwen2.5-7B translated *monitor* as 班长 (class monitor) in four early prompts. With two new sets of gaming examples it produced 监考员 (exam invigilator) and 监工 (overseer). A test comparing only 班长 and 显示器 (display) missed both changes.
+## Research questions
 
-## Research
-
-| Experiment | What changes | What is measured |
+| Question | What varies | What we measure |
 |---|---|---|
-| [Game-term senses](term-sense-interp/README.md) | Sentence context, demonstrations and access to contextual cues | Translations, candidate scores and the first generated token. The latest study tests forecasts on 60 new words. |
-| [Repetition and stopping](repetition-mechanism/README.md) | Prompt format, example count, feed-forward activations and attention | When a model repeats a translation, continues generating or stops. Behavioral comparisons and mechanism tests have separate records. |
-| [Residual-stream interventions](translation_norm_intervention/README.md) | The length or direction of a hidden-state vector at a selected token position | Word choice, sentence translations and later activations in 1.5B and 7B models. Effects depended on position. |
-| [Qwen translation fine-tuning](qwen-lora-translation/README.md) | Project-specific LoRA training, data selection and reward objectives | The fixed Seed44 checkpoint led the 100-item challenge on automatic metrics and trailed DeepSeek on the earlier 300-item set. |
+| [When does a model repeat itself or stop?](repetition-mechanism/README.md) | Prompt structure, number of examples, feed-forward activations and attention | Generated token sequences, repetition and stopping behavior |
+| [How do internal representations affect the next token?](translation_norm_intervention/README.md) | The length or direction of a residual-stream vector at a chosen layer and token position | Candidate scores, generated text and activations in later layers |
+| [How does context change word choice?](term-sense-interp/README.md) | Sentence context, demonstrations and access to specific cues | First-token scores, complete answers and changes under unseen prompts |
+| [Do fine-tuning gains carry over to another test set?](qwen-lora-translation/README.md) | LoRA training data, supervised fine-tuning and reward objectives | Automatic scores on separate evaluation sets and comparisons with a fixed checkpoint |
 
-The latest word-sense test recorded **one competing-list match in 740 held-out gaming outputs**. That leaves too few events to establish reliable error prediction. A list match alone cannot determine whether a translation is correct.
+## Current test case
 
-## Reading and checking the evidence
+The current studies use English-to-Chinese game localization to test these questions. A model can change its answer even when its two expected choices keep the same ranking. For *monitor* in a classroom sentence, Qwen2.5-7B switched from 班长 (class monitor) to 监考员 (invigilator) or 监工 (overseer) after the examples changed. Comparing only 班长 and 显示器 (display) missed both answers. The [context study](term-sense-interp/README.md) includes the prompts, scores and generated text.
 
-Follow a project link for its protocols, run records, figures and limitations. The [experiment index](.project/docs/实验索引.md) lists individual studies in Chinese. The public history uses redacted paths and a [fingerprint ledger](.project/evidence/public-redactions.json). Weights, large tensors, private corpus exports and reviewer materials stay local. See [attachment availability](.project/artifacts/README.md).
+## Evidence and verification
 
-From the repository root, use Python 3.10+ and Git to check the public files without loading models.
+Start with a study above or browse the [experiment index](.project/docs/实验索引.md) in Chinese. Each study keeps its own protocols, run records, analyses and limitations. The [public evidence guide](.project/docs/公开范围.md) explains redactions and [which attachments are available](.project/artifacts/README.md).
+
+With Git and Python 3.10 or later, run these checks from the repository root.
 
 ```sh
 python3 -B -m unittest discover -s .project/tests -v
 python3 -B .project/scripts/check_repo.py
 ```
 
-These checks cover file integrity, code syntax and navigation. Full numerical reproduction requires the dependencies and inputs documented by each study.
+The checks cover file integrity, Python syntax and navigation without loading models. Reproducing numerical results may require additional data, model weights or saved activations.
