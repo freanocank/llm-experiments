@@ -16,7 +16,7 @@ Each row links one result on the homepage to the records behind it and the code 
 | Vector scaling | [Translations before and after scaling](../../translation_norm_intervention/extension_reports/2026-10-17/selected-case-review.csv) | [Summarize the changes](../../translation_norm_intervention/extension_reports/2026-10-17/summarize.py) |
 | NetHack | [First moves in 24 rooms](../../nethack-agent-interp/runs/2026-12-12_nle_confirm_09/outputs/results.md) | [Count direction changes](../../nethack-agent-interp/runs/2026-12-12_nle_confirm_09/inputs/score.py) |
 
-[Full file catalog](file-catalog.md?raw=true) opens as plain text (2.35 MB). Search for a filename or a run ID.
+[Full file catalog (plain text, 2.35 MB)](https://raw.githubusercontent.com/freanocank/llm-experiments/refs/heads/main/.project/docs/file-catalog.md) · [GitHub file page](file-catalog.md) · Search by filename or run ID.
 
 ## Two questions from one run
 

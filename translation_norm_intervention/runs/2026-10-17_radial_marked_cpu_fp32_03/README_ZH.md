@@ -13,7 +13,7 @@ Qwen2.5-1.5B-Instruct 的 60 条原始回答都符合中文短答要求，但它
 ## 怎么核对这些数字
 
 - [规则](frozen/protocol.json)、[例句与位置](frozen/cases.jsonl)和[提示修改记录](frozen/prompt-development-decision.json)说明样本怎样准备。[格式检查](taskability.json)只看回答形式，所有句子都保留。
-- [选择记录](selection.json)给出两个条件。[原始输出（JSONL）](results.jsonl?raw=true)有 1,782 条，包括 252 条明确复用基线的记录。模型共计算 5,243 次，使用 [CPU 上的 FP32 精度](runtime.json)。
+- [选择记录](selection.json)给出两个条件。[原始输出](https://raw.githubusercontent.com/freanocank/llm-experiments/refs/heads/main/translation_norm_intervention/runs/2026-10-17_radial_marked_cpu_fp32_03/results.jsonl)（[文件页](results.jsonl)）有 1,782 条，包括 252 条明确复用基线的记录。模型共计算 5,243 次，使用 [CPU 上的 FP32 精度](runtime.json)。
 - [19,609 项独立检查](independent-validation-v1.json)核对设计和数值。[银行例句](../../diagnostics/2026-10-17_marked_mechanism_vectors_01/README_ZH.md)展示各层的计算变化。[清单](run-manifest.json)保存文件校验值。第二版补充例句、统一图表配色，统计量沿用第一版。
 
 [`traces/`](traces/) 保存了第 15 层缩放向量时的 12 份计算记录。

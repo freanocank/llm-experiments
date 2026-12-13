@@ -16,6 +16,6 @@
 
 ## 核对这 298 条记录
 
-[实验方案](frozen/design.json) · [运行代码](code/) · [原始回答（JSONL）](runs/qwen7b_base_plain/records.jsonl?raw=true) · [结果汇总](analysis/summary.json) · [复查记录](audit/)
+[实验方案](frozen/design.json) · [运行代码](code/) · [原始回答](https://raw.githubusercontent.com/freanocank/llm-experiments/refs/heads/main/term-sense-interp/results/support_mechanism_scan_20261016/runs/qwen7b_base_plain/records.jsonl)（[文件页](runs/qwen7b_base_plain/records.jsonl)） · [结果汇总](analysis/summary.json) · [复查记录](audit/)
 
 [运行配置](runs/qwen7b_base_plain/records.run.json)和[运行状态](status.json)记录了这次生成的条件。[程序复核记录](evidence/independent_verification.json)显示，3,449 项检查全部通过。

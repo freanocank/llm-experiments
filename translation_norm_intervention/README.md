@@ -34,7 +34,7 @@ We used the same 24 validation sentences in each row. For each one, we compared 
 
 A full sentence offers more opportunities for a wording change. The count gives equal weight to a paraphrase and a mistranslation. The study had no blind human ratings.
 
-The [artifact register (JSON)](../.project/artifacts/local-artifacts.json?raw=true) lists arrays held locally. You can read the individual translations and summary tables in the repository.
+The [artifact register](https://raw.githubusercontent.com/freanocank/llm-experiments/refs/heads/main/.project/artifacts/local-artifacts.json) ([file page](../.project/artifacts/local-artifacts.json)) lists arrays held locally. You can read the individual translations and summary tables in the repository.
 
 <details>
 <summary>Find scripts and inputs by experimental step</summary>
