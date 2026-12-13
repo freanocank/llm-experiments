@@ -1,6 +1,6 @@
 # LLM Behavior & Interpretability
 
-English | [中文](.project/README_ZH.md) · [Experiment index](.project/docs/reading-guide.md) · [File catalog](.project/docs/file-catalog.md)
+English | [中文](.project/README_ZH.md) · [Experiment index](.project/docs/reading-guide.md) · [Data and code](.project/docs/reading-guide.md#data-and-code)
 
 <!-- directory-readme: v1 -->
 

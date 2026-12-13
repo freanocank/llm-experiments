@@ -8,7 +8,7 @@
 
 这里的 [19,602 项检查](independent-validation-v1.json)核对的是 1,782 条记录里的计算过程。比如复用缓存和从头计算得到的分数是否一致。即使模型答的是英文，这一项也能通过。
 
-- [看原始输出](results.jsonl)和[任务复核](task-review-v2.json)，了解模型实际用了什么语言。
+- [看原始输出（JSONL）](results.jsonl?raw=true)和[任务复核](task-review-v2.json)，了解模型实际用了什么语言。
 - [最初分析](analysis_v1/README_ZH.md)保留当时的统计。[第二版](analysis_v2/README_ZH.md)添加语言检查，修正图中文字，沿用原统计。
 - [下一次实验](../2026-10-17_radial_marked_cpu_fp32_03/README_ZH.md)改用括号标出源词，也更换了验证词。因此不能把两次的差异全部归给提示。
 

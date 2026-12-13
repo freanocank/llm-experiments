@@ -34,7 +34,7 @@
 
 另外一次，只让模型翻 *date*，它原本答错成了「葡萄」。[恢复原来的向量](runs/2026-10-17_geometry_restoration_01/README_ZH.md)，「葡萄」也跟着回来了。恢复了模型原本的答案，翻译仍然是错的。
 
-[附件索引](../.project/artifacts/local-artifacts.json)登记只保存在本地的大数组。逐句输出和统计表可以直接阅读。
+[附件索引（JSON）](../.project/artifacts/local-artifacts.json?raw=true)登记只保存在本地的大数组。逐句输出和统计表可以直接阅读。
 
 <details>
 <summary>按实验步骤找脚本和输入文件</summary>

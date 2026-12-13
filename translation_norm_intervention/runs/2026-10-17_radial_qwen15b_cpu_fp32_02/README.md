@@ -8,7 +8,7 @@
 
 How could the run still pass [19,602 checks](independent-validation-v1.json)? Those checks covered the design and calculations in 1,782 records. For example, a cached calculation and a fresh one can agree perfectly when the answer is `bank`. To compare Chinese word choices we first needed a prompt that reliably elicited a Chinese word.
 
-- Compare the [outputs](results.jsonl) with the [language review](task-review-v2.json).
+- Compare the [outputs (JSONL)](results.jsonl?raw=true) with the [language review](task-review-v2.json).
 - [Version 1](analysis_v1/README.md) contains the initial statistics. [Version 2](analysis_v2/README.md) adds language checks and fixes figure labels while keeping those statistics.
 - The [next experiment](../2026-10-17_radial_marked_cpu_fp32_03/README.md) marked the word with brackets and changed the validation words. Both changes could affect the outcome.
 

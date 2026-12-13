@@ -13,7 +13,7 @@ We selected two settings on 36 sentences and tested 24 others containing *mouse*
 ## How to check the counts
 
 - See the [protocol](frozen/protocol.json), [examples and positions](frozen/cases.jsonl) and [prompt decisions](frozen/prompt-development-decision.json). The [format check](taskability.json) kept every sentence.
-- The [selection record](selection.json) identifies the settings. The 1,782 [raw records](results.jsonl) include 252 entries that reuse an earlier answer from the unmodified model. There were 5,243 forward passes using [CPU FP32](runtime.json).
+- The [selection record](selection.json) identifies the settings. The 1,782 [raw records (JSONL)](results.jsonl?raw=true) include 252 entries that reuse an earlier answer from the unmodified model. There were 5,243 forward passes using [CPU FP32](runtime.json).
 - [19,609 independent checks](independent-validation-v1.json) cover design and arithmetic. Follow [one bank example](../../diagnostics/2026-10-17_marked_mechanism_vectors_01/README.md) through the layers. The [manifest](run-manifest.json) records file hashes. Version 2 added examples and standardized plot colors without changing the statistics.
 
 [`traces/`](traces/) contains 12 traces of vector scaling at layer 15.

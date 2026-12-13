@@ -1,8 +1,22 @@
 # Experiments by research question
 
-[Repository overview](../../README.md) · [中文实验索引](实验索引.md) · [File catalog](file-catalog.md)
+[Repository overview](../../README.md) · [中文实验索引](实验索引.md)
 
 Each of the five projects brings several experiments together. A single run can support more than one article, and one article can draw on several runs. The sections below link each question to its evidence. The last section pairs published WeChat articles with the relevant experiments.
+
+## Data and code
+
+Each row links one result on the homepage to the records behind it and the code used to check it.
+
+| Project | What to inspect | How to check it |
+|---|---|---|
+| Repetition | [24 answers and their lengths](../../repetition-mechanism/behavioral_baseline/analysis/README.md) | [Count tokens and repeated text](../../repetition-mechanism/behavioral_baseline/experiment/analyze.py) |
+| Word sense | [Translations after each vector swap](../../term-sense-interp/results/position_controls_20260918/patch_outcomes.csv) | [Compare the two positions](../../term-sense-interp/results/position_controls_20260918/analyze.py) |
+| Fine-tuning | [300 regular items](../../qwen-lora-translation/reports/independent-test300-20260927/summary.json) and [100 hard items](../../qwen-lora-translation/reports/challenge100-20261012/summary.json) | [Recalculate the ten-run means](../../qwen-lora-translation/reports/README.md#recalculate-the-comparisons-from-the-published-scores) |
+| Vector scaling | [Translations before and after scaling](../../translation_norm_intervention/extension_reports/2026-10-17/selected-case-review.csv) | [Summarize the changes](../../translation_norm_intervention/extension_reports/2026-10-17/summarize.py) |
+| NetHack | [First moves in 24 rooms](../../nethack-agent-interp/runs/2026-12-12_nle_confirm_09/outputs/results.md) | [Count direction changes](../../nethack-agent-interp/runs/2026-12-12_nle_confirm_09/inputs/score.py) |
+
+[Full file catalog](file-catalog.md?raw=true) opens as plain text (2.35 MB). Search for a filename or a run ID.
 
 ## Two questions from one run
 

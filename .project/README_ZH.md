@@ -1,6 +1,6 @@
 # 大模型行为与可解释性
 
-[English](../README.md) | 中文 · [实验索引](docs/实验索引.md) · [文件清单](docs/file-catalog.md)
+[English](../README.md) | 中文 · [实验索引](docs/实验索引.md) · [数据和代码](docs/实验索引.md#数据和代码)
 
 <!-- directory-readme: v1 -->
 

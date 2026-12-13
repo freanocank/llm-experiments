@@ -1,15 +1,21 @@
-# support 句子区域中介：191项
+# 只恢复 *support* 所在位置的状态，够吗？
 
-2026-10-16，191/191生成完成，6716/6716项独立程序验收通过。
+[七轮实验](../README_ZH.md) · [English overview](../README.md) · [上一轮](../support_input_paths_20261016/README.md) · [下一轮](../support_cue_mediation_20261016/README.md)
 
-- [设计](frozen/design.json)、[输入](frozen/records.jsonl)、[原始记录](runs/qwen7b_base_plain/records.jsonl)。
-- [运行身份](runs/qwen7b_base_plain/records.run.json)、[状态](status.json)、[验收](evidence/independent_verification.json)。
-- [单层句子交换](analysis/span_scan.csv)、[位置组持续回放](analysis/trajectory_replays.csv)、[分析](analysis/summary.json)。
-- [独立缓存审计](evidence/prefill_cache_audit.json)：另5次技术prefill、0生成token，立即克隆KV。
-- [综合研究报告](../support_natural_cue_20261016/REPORT.md)。
+2026 年 10 月 16 日 · Qwen2.5-7B Base · *support* 第 5 轮，共 7 轮
 
-A/B为相同177 token长度，原句位于159–169，术语与答案后缀位于170–176。全层阻断示例→句子后，两类输入的句子状态逐层相同。全句子状态钳回自然B可严格恢复后缀、缓存与输出；最后一层只换句子状态则严格无变化。这两项是结构正/负对照，不单独作为机制发现。
+在前一轮里，Qwen2.5-7B Base 处理原句时看不到前面的游戏示例，译词从「辅助」变回「支持」。这一次仍然遮住示例，再把正常阅读时算出的数值逐层放回某些位置，看哪些位置能让「辅助」回来。
 
-真实局部发现来自部分位置回放：持续放回游戏语境词组位置的B状态可恢复辅助；support位置、其余正文或分隔符单组均未恢复。日常A、等幅A方向和随机方向均保留支持。回放成功描述指定干预背景下的充分效果，未证明自然路径唯一。
+**只恢复 *support* 所在位置，没有用。恢复 *roamed mid* 和 *two kills* 这组语境词所在位置，模型又答了「辅助」。** 单独恢复其余正文或分隔符也没有这个效果。见[各组结果](analysis/trajectory_replays.csv)和[逐层替换](analysis/span_scan.csv)。
 
-推理前一次区域检查误把变化示例内部各槽位也要求相同，已在模型加载前改为实际需要的目标区域与完整demo区间对齐；[记录](evidence/preflight_notes.md)与失败启动日志均保留。冻结后的正式191项未改写输入或阈值。
+两份输入各有 177 个词元，按从 0 开始的编号，原句在 159 至 169，后面的术语行和作答提示在 170 至 176。每层都恢复整句时，答案、后缀状态和缓存全部复原。只在最后一层换整句，输出完全不变。这两项用来检查程序。[四轮报告](../support_natural_cue_20261016/REPORT.md)说明了对照条件。
+
+[运行前的修正](evidence/preflight_notes.md)把位置检查限定到需要对齐的区域，改动发生在加载模型之前。[缓存复核](evidence/prefill_cache_audit.json)另做了五次提示读取，没有生成新词。
+
+**In English**  Restoring the state at *support* alone did not recover 辅助. Restoring the group of context words across layers did. The five extra cache checks generated no answers.
+
+## 核对这 191 条记录
+
+[实验方案](frozen/design.json) · [实验输入](frozen/records.jsonl?raw=true) · [运行代码](code/) · [原始回答（JSONL）](runs/qwen7b_base_plain/records.jsonl?raw=true) · [结果汇总](analysis/summary.json) · [复查记录](audit/)
+
+[运行配置](runs/qwen7b_base_plain/records.run.json)和[运行状态](status.json)记录了这次生成的条件。[程序复核记录](evidence/independent_verification.json)显示，6,716 项检查全部通过。

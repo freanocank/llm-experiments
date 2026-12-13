@@ -1,15 +1,21 @@
-# support 机制追查：2026-10-16 首轮
+# 换一道例题，*support* 会从「支持」变成「辅助」吗？
 
-用户“那应该继续研究才对啊”授权继续研究。本轮使用既有本地 Qwen2.5-7B Base，未训练或下载模型，历史运行不续写。
+[七轮实验](../README_ZH.md) · [English overview](../README.md) · [下一轮](../support_mechanism_scan_20261016/README.md)
 
-- [首轮报告](REPORT.md)：52条生成的结果与解释。
-- [冻结设计](frozen/design.json)：推理前固定的范围、单位、指标、对照和门槛。
-- [原始记录](runs/qwen7b_base_plain/records.jsonl)：24条观察、28条替换，保留完整8 token窗口。
-- [运行身份](runs/qwen7b_base_plain/records.run.json)、[状态](status.json)。
-- [独立程序验收](evidence/independent_verification.json)：562/562通过；不代表独立人工语义评价。
-- [全组合及干预分析](analysis/summary.json)、[计算分量投影](analysis/component_profiles.json)。
-- [向前扫描的独立后续批次](../support_mechanism_scan_20261016/README.md)：设计依据本轮结果另行冻结。
+2026 年 10 月 16 日 · Qwen2.5-7B Base · *support* 第 1 轮，共 7 轮
 
-代码、frozen和raw runs相互绑定。权重身份按本地路径、大小、mtime记录；配置、tokenizer、代码、输入和捕获向量有SHA-256。未验证远端权重真实性。
+*Their support roamed mid and set up two kills.* 这句话里的 *support* 指队伍里的辅助。给 Qwen2.5-7B Base 看八组日常翻译示例，它却答「支持」。
 
-已知恢复运行边界：`code/run.py`对已存在的measurement检查文件没有在恢复分支重新验收。当前运行未触发该分支，真实误差为0，独立验收程序读取并检查文件内容。后续运行应在新tag修复该分支；本批冻结代码保留。
+我们保持这句话不变，只换最后四组示例中的一组。**换成 *cooldown*、*mana* 或 *armor* 的例题，模型都会改答「辅助」。只换成 *heal* 的例题，它仍答「支持」。** 每次换掉的是整组例句和译文。[16 种组合](analysis/factorial.csv)列出了全部首行回答。
+
+再把例题换回去，单独替换模型最后三层中某个注意力模块或前馈网络的输出，六次都没能让模型答出「辅助」。换入第 25 层的整个状态却成功了。[下一轮](../support_mechanism_scan_20261016/README.md)把范围扩大到更早的层。
+
+[首轮报告](REPORT.md)区分了 24 条观察和 28 次替换。每次保留前 8 个词元，比较的是第一个译词。模型权重按本地文件路径、大小和修改时间登记，配置、分词器、代码、输入及保存的向量另有哈希值。此次没有中断。若从中断处继续，原程序会跳过已有的测量文件。独立检查重新读取了本次测量，误差为零。
+
+**In English**  With the sentence fixed, three of the four individual example swaps changed 支持 (*help*) to 辅助 (*support player*). Each swap replaced a whole example, including its translation.
+
+## 核对这 52 条记录
+
+[实验方案](frozen/design.json) · [实验输入](frozen/observations.jsonl) · [运行代码](code/) · [原始回答（JSONL）](runs/qwen7b_base_plain/records.jsonl) · [结果汇总](analysis/summary.json) · [各模块的分数](analysis/component_profiles.json)
+
+[运行配置](runs/qwen7b_base_plain/records.run.json)和[运行状态](status.json)记录了这次生成的条件。[程序复核记录](evidence/independent_verification.json)显示，562 项检查全部通过。
