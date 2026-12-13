@@ -1,10 +1,12 @@
 # NetHack 的十二轮实验
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [NetHack](../README_ZH.md) / `runs/`
 
 <!-- directory-readme: v1 -->
 
-每一行链接到那一轮的说明。**编号只用于真实引擎研究。** 早期字符地图测试也有编号 01，两者在不同小节。
+**想看提示怎样改变第一步，先读[第 9 轮](2026-12-12_nle_confirm_09/README_ZH.md)。** 同一条规则换个说法，模型有 47/48 次换向。想看它最后走到哪一格，接着读[第 11 轮](2026-12-12_nle_arrival_11/README_ZH.md)。
+
+第 1 至 4 轮比较路线和绕行，第 5 至 8 轮研究折返与提示，第 9 至 12 轮追踪分数、选择和实际落点。文末的字符地图预试单独编号。
 
 ## 01–04 · 目标和路线
 

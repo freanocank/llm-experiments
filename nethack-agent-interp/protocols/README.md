@@ -1,6 +1,6 @@
 # The original fifteen research questions
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [NetHack](../README.md) / `protocols/`
 
 <!-- directory-readme: v1 -->
 

@@ -1,10 +1,10 @@
 # Results by research question
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Game translation](../README.md) / `reports/`
 
 <!-- directory-readme: v1 -->
 
-We began with 1,006 supervised examples. We used scores from the [review of 9,255 reserve translations](reserve-qe-20260922/README.md) to guide selection. The training set grew [in two stages](../data/prepared/README.md), first to 6,463 examples and then to 6,928.
+**The same Seed44 checkpoint ranked differently on two tests.** It trailed the ten-run DeepSeek mean on all three metrics for [300 regular items](independent-test300-20260927/summary.json) and led on all three for [100 challenge items](challenge100-20261012/summary.json). The table also covers two other training comparisons.
 
 ## Did training help?
 
@@ -16,6 +16,8 @@ We began with 1,006 supervised examples. We used scores from the [review of 9,25
 | Further training on 61 preference pairs | Some training examples improved while aggregate development and previously seen test results declined. Averaging the two sets of LoRA parameters also produced lower scores than the original Seed44 checkpoint. | [Preference training](seed44-semantic-queue-20261014/closure.json) and [parameter averaging](seed44-half-mix-queue-20261014/closure.json) |
 
 [November’s format review](replay-structure-review-20261117/README.md) asked whether revisiting lines with complex variables improved formatting. The checks flagged six of 500 translations in each run. Four of the same passages triggered flags in both runs. Reviewers would need to inspect the translations to tell which flags indicate errors.
+
+We began with 1,006 supervised examples. We used scores from the [review of 9,255 reserve translations](reserve-qe-20260922/README.md) to guide selection. The training set grew [in two stages](../data/prepared/README.md), first to 6,463 examples and then to 6,928.
 
 ## Recalculate the comparisons from the published scores
 

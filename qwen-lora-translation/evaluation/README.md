@@ -1,6 +1,6 @@
 # Interpreting automatic scores and human review
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Game translation](../README.md) / `evaluation/`
 
 <!-- directory-readme: v1 -->
 

@@ -1,42 +1,46 @@
-# LLM Experiments · Behavior & Interpretability
+# LLM Behavior & Interpretability
 
-English | [中文](.project/README_ZH.md)
+English | [中文](.project/README_ZH.md) · [Experiment index](.project/docs/reading-guide.md) · [File catalog](.project/docs/file-catalog.md)
 
 <!-- directory-readme: v1 -->
 
-[Find an experiment by article or question](.project/docs/reading-guide.md) · [File catalog](.project/docs/file-catalog.md)
+Each project collects experiments on how models choose words or actions.
 
-**What makes a language model change its answer?** In these five projects we change one part of a prompt, adjust a value inside the model or train it on different examples. Then we look at what the model actually writes or does. Sometimes the scores move and the answer stays the same.
+[`repetition-mechanism/`](repetition-mechanism/README.md)<br>
+**Why keep writing?** Qwen2.5-7B-Instruct hit the 1,024-token limit on all six plain-text prompts. In chat, all six answers stopped after one word.
 
-## Two experiments to start with
+[`term-sense-interp/`](term-sense-interp/README.md)<br>
+**Same prompt, different word?** Swapping one vector before Qwen answered changed *support* from 支持 (*help*) to 辅助 (*support player*).
 
-### [NetHack · Which way will the agent go?](nethack-agent-interp/README.md)
+[`qwen-lora-translation/`](qwen-lora-translation/README.md)<br>
+**Can fine-tuned Qwen beat DeepSeek?** On all three metrics, Qwen trailed DeepSeek’s ten-run average on 300 regular game texts and led on 100 difficult ones.
 
-In room v00, one target is due north and the other due south. Tell Qwen3.5-4B that “x increases to the east” and it picks east for either target. Say “x decreases to the west” and it picks west for both. These two instructions, translated here from Chinese, describe the same coordinate system.
+[`translation_norm_intervention/`](translation_norm_intervention/README.md)<br>
+**What if we double one vector?** Doubling a word’s vector at layer 3 of Qwen2.5-1.5B changed 11 of 24 sentence translations. A date became an apple.
 
-Across 24 rooms, rephrasing the rule changed the first move in **47 of 48** comparisons. Switching the target changed it in **5 of 48**. The follow-up studies ask whether a better first move gets the agent to the right square in two steps.
+[`nethack-agent-interp/`](nethack-agent-interp/README.md)<br>
+**What guides a NetHack agent?** In 24 rooms, rewording a coordinate rule changed 47/48 first moves. Switching targets changed 5/48.
 
-### [Translation · Can four identical answers hide a close call?](term-sense-interp/README.md)
+<details>
+<summary>Two examples up close — an agent that changed direction and a translation that looked stable</summary>
+
+### Two ways to miss a target
+
+In [one NetHack room](nethack-agent-interp/README.md), one target is due north and the other due south. Tell Qwen3.5-4B that “x increases to the east” and it chooses east for either target. Say “x decreases to the west” and it chooses west for both. Both instructions, translated here from Chinese, describe the same coordinate system. All four moves were wrong. Later experiments checked where the agent ended up after two steps.
+
+### Can four identical answers hide a close call?
 
 *Sandals violate the restaurant’s dress code.* Asked to translate just *code*, Qwen2.5-7B answered 规定 (*rule*) four times. 代码 (*computer code*) came second each time. With six new sets of examples, 代码 won twice, once with gaming examples and once with everyday examples.
 
-Could we tell in advance which answers might change? For 339 sentences, Qwen gave the same translation on all four initial prompts. The same first token won each time, with no ties. We ranked these sentences by the average gap between the top two scores at that step. The 85 closest calls included **13 of the 14 sentences** where the first token changed under three new sets of gaming examples.
+In the [word-sense study](term-sense-interp/README.md), Qwen gave the same translation on all four initial prompts for 339 sentences. The same first token won each time, with no ties. We ranked the sentences by the average gap between the top two scores at that step. The 85 closest calls included **13 of the 14 sentences** where the first token changed under three new sets of gaming examples.
 
-Five other translations changed **after** the first token. For example, 种子 (*seed*) became 种子选手 (*seeded player*). We tracked when answers changed and left translation quality unscored.
+Five other translations changed later in the answer. For example, 种子 (*seed*) became 种子选手 (*seeded player*). Deciding which translation fits requires the original sentence.
 
-## Explore all five projects
+</details>
 
-| Study | What changes | What we measure |
-|---|---|---|
-| [Agent decisions](nethack-agent-interp/README.md) | Target, map, coordinate wording and activations | Direction scores, first moves and arrival |
-| [Word sense](term-sense-interp/README.md) | Sentence context and examples | First-token scores and complete translations |
-| [Repetition and stopping](repetition-mechanism/README.md) | Prompt structure, attention and feed-forward activations | Repeated sequences and when generation stops |
-| [Changing one internal vector](translation_norm_intervention/README.md) | Vector length or direction at a specific layer and token | Candidate scores, generated text and later activations |
-| [Fine-tuning for game translation](qwen-lora-translation/README.md) | LoRA training data and objectives | Translation scores across evaluation sets |
+## Reproduce the first-token results
 
-## Reproduce a result
-
-Run this command from the repository root with Python and NumPy. It checks the saved files and recomputes the translation results above without loading a model.
+Run this command from the repository root with Python and NumPy. It checks the saved files and recomputes how often the first token changed without loading a model.
 
 ```sh
 python3 -B term-sense-interp/results/runner_up_20261212/reproduce.py

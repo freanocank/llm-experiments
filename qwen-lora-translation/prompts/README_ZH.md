@@ -1,6 +1,6 @@
 # 模型翻译时能看到什么？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [游戏翻译微调](../README_ZH.md) / `prompts/`
 
 <!-- directory-readme: v1 -->
 
@@ -12,5 +12,3 @@
 | 共享项目资料 | 在同一指令后加 17 项候选用语和 3 条风格约定，不放整句示例 | [冻结模板](translation_shared_v1.json)和[附加原文](../resources/shared-project-assets-20260922/prompt_suffix.txt) |
 
 共享资料仅根据第一批 1,006 条监督微调样本整理，保留了不同译法，未经项目组逐项审核。训练没有用这份附加指令。想确认某次评测实际给了什么，查[批次输入](../runs/README_ZH.md)。[对照设计](../configs/comparison_arms.json)列出了计划中的条件。
-
-[返回项目首页](../README_ZH.md)

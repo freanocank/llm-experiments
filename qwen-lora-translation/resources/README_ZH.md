@@ -1,6 +1,6 @@
 # 模型版本、项目用语与安装记录
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [游戏翻译微调](../README_ZH.md) / `resources/`
 
 <!-- directory-readme: v1 -->
 

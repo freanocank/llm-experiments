@@ -1,7 +1,6 @@
 # Which log belongs to which game?
 
-
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [NetHack](../README.md) / `data/`
 
 <!-- directory-readme: v1 -->
 
@@ -9,9 +8,9 @@ The [session index](sessions.csv) lists 25 log segments under 24 session IDs. Th
 
 | To find… | Open |
 |---|---|
-| What the agent saw before or after a request | [Game logs and screen text](raw/README.md) |
-| What the player did after a collision or a handoff | [Event tables and replays](derived/README.md) |
-| What changed between two versions of a question | [Test prompts and answer keys](cases/README.md) |
+| What the agent saw before or after a request | [`raw/`](raw/README.md) |
+| What the player did after a collision or a handoff | [`derived/`](derived/README.md) |
+| What changed between two versions of a question | [`cases/`](cases/README.md) |
 
 The last column of the index gives the deepest level recorded in that segment. A model listed as `unknown` could not be identified from the available evidence.
 

@@ -1,6 +1,6 @@
 # 方向预试为什么停在八题？
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [NetHack](../README_ZH.md) / `configs/`
 
 <!-- directory-readme: v1 -->
 

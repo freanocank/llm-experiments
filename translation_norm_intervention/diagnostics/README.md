@@ -1,6 +1,6 @@
 # Why change prompts, models and hardware?
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [Residual vectors](../README.md) / `diagnostics/`
 
 <!-- directory-readme: v1 -->
 

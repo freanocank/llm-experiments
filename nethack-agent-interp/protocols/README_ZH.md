@@ -1,6 +1,6 @@
 # 最初想问的十五个问题
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [NetHack](../README_ZH.md) / `protocols/`
 
 <!-- directory-readme: v1 -->
 

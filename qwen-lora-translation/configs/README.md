@@ -1,6 +1,6 @@
 # Finding the settings actually used
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Game translation](../README.md) / `configs/`
 
 <!-- directory-readme: v1 -->
 

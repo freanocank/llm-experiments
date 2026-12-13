@@ -1,8 +1,10 @@
 # Tracing a run to its inputs, outputs and failures
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Game translation](../README.md) / `runs/`
 
 <!-- directory-readme: v1 -->
+
+**Start with the test set.** The [300 regular items](2026-09-27_independent_test300_01/run-manifest.json) and [100 challenge items](2026-10-12_challenge100_01/run-manifest.json) used the same [Seed44 checkpoint](2026-09-27_metricx_half_lr_seed44_train_01/run-manifest.json). Its ranking against DeepSeek reversed between tests.
 
 To trace a score in the [reports](../reports/README.md), look up the run by date and ID. Where available, `run-manifest.json` identifies the model, source items and code. The accompanying folders contain settings (`inputs/`), execution logs (`logs/`) and results (`outputs/`). Some texts and model weights remain local.
 

@@ -1,6 +1,6 @@
 # 为什么换提示、换模型，又改回 CPU？
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [残差向量](../README_ZH.md) / `diagnostics/`
 
 <!-- directory-readme: v1 -->
 

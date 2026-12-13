@@ -1,8 +1,10 @@
 # 沿着训练记录找到对应的模型
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [游戏翻译微调](../README_ZH.md) / `adapters/`
 
 <!-- directory-readme: v1 -->
+
+要找两套测试里的 **Seed44**，直接看[第 500 组的配置](2026-09-27_metricx_half_lr_seed44_train_01/step-0500/adapter_config.json)。它从监督微调的第 6,928 步接着训练，两个数字指的是不同阶段。
 
 LoRA 只保存微调时新增的小矩阵。要还原某次翻译，还需要对应的千问底座、这些矩阵的实际权重和当时的输入。公开目录中常常只能看到 `adapter_config.json`，它说明矩阵如何接入模型，无法代替权重文件。
 

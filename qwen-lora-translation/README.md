@@ -1,18 +1,19 @@
 # Fine-tuning Qwen on translations from Elder Kings 2
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Repository home](../README.md) · `qwen-lora-translation/`
 
 <!-- directory-readme: v1 -->
 
-We fine-tuned Qwen3.5-4B on English game text paired with its Simplified Chinese translation. How well would it handle new dialogue and instructions from the same game? We asked Qwen and DeepSeek V4.1 Flash to translate two sets of passages from *Elder Kings 2*.
+After training on earlier English–Chinese translations, can Qwen3.5-4B beat DeepSeek V4.1 Flash on new lines from the same game?
 
-**Qwen trailed DeepSeek on all three metrics for 300 regular test items. The ranking reversed on 100 deliberately difficult items.** We used the same Qwen checkpoint for both tests. We call it Seed44 after the random seed used in training. DeepSeek scores are averages over ten runs on each set.
+**Qwen scored lower on all three metrics for 300 regular items and higher on all three for 100 hard ones.** We compared one checkpoint, Seed44, with the mean of ten DeepSeek runs per set.
 
-## How formatting affected the challenge scores
+## Project directory
 
-A [closer look at the challenge translations](reports/challenge100-format-ablation-20261012/summary.json) revealed that DeepSeek had copied headings from the prompt into 150 of its 1,000 translations. Removing just those headings narrowed Qwen’s lead on COMET from 0.01686 to 0.00983.
-
-When we also stripped recognizable game markup from the sources, references and outputs, the gap fell to 0.00403. The intervals for the differences on all three metrics now included zero. Some markup carries meaning, so this last comparison tells us how sensitive the scores are to text processing. It cannot isolate translation accuracy.
+- **Scores**  [`reports/`](reports/README.md) shows how to recalculate them. [`evaluation/`](evaluation/README.md) explains each metric.
+- **Experiments**  [`docs/`](docs/README.md) groups 49 notes by question. [`runs/`](runs/README.md) holds inputs, outputs and logs.
+- **Inputs**  See [`data/`](data/README.md) for splits, [`prompts/`](prompts/README.md) for instructions and [`resources/`](resources/README.md) for terms and model versions.
+- **Training**  Match saved [`adapters/`](adapters/README.md) to their settings in [`configs/`](configs/README.md), code in [`scripts/`](scripts/README.md) and environment in [`env/`](env/README.md).
 
 ## Scores on the original outputs
 
@@ -30,6 +31,12 @@ Higher scores are better on all three metrics. COMET uses a model to estimate tr
 
 We tested two other Qwen runs on the regular set. Both models, trained with seeds 42 and 43, started repeating themselves on the same passage. Each output exceeded COMET’s input limit. We retained both translations and left those two system means blank. The Seed44 row therefore represents a single training run.
 
+## How formatting affected the challenge scores
+
+A [closer look at the challenge translations](reports/challenge100-format-ablation-20261012/summary.json) revealed that DeepSeek had copied headings from the prompt into 150 of its 1,000 translations. Removing just those headings narrowed Qwen’s lead on COMET from 0.01686 to 0.00983.
+
+When we also stripped recognizable game markup from the sources, references and outputs, the gap fell to 0.00403. The intervals for the differences on all three metrics now included zero. Some markup carries meaning, so this last comparison tells us how sensitive the scores are to text processing. It cannot isolate translation accuracy.
+
 ## How we trained and selected Seed44
 
 1. **Pair related texts.** We matched English and Chinese entries by file path and key, yielding 75,490 pairs. We identified 12,427 prose candidates and [grouped related lines](data/README.md) so that an event’s title, description and options would stay together when we split the data.
@@ -39,23 +46,7 @@ We tested two other Qwen runs on the regular set. Both models, trained with seed
 
 We adapted the translation reward from [Balal and Güngör, EAMT 2026](https://aclanthology.org/2026.eamt-1.17/). We retained their weights but calculated the quality term from full-text MetricX scores (40%). The remaining terms were BLEU (30%), diversity (20%) and length (10%). BLEU thus influenced training as well as evaluation. See the [original design and revisions in Chinese](docs/07-实验矩阵与GRPO方案.md).
 
-## Study materials
-
-The [report guide](reports/README.md) includes a short Python example for checking the scores above. The original corpus, model weights and some individual translations [remain local](../.project/artifacts/README.md).
-
-- [docs/](docs/README.md) — Study design, failures and results by question
-- [data/](data/README.md) — Corpora and the purpose of each split
-- [prompts/](prompts/README.md) — Instructions with and without project guidance
-- [configs/](configs/README.md) — Training and test settings and amendments
-- [evaluation/](evaluation/README.md) — Scoring and human review fields
-- [reports/](reports/README.md) — Scores, incomplete comparisons and figures
-- [runs/](runs/README.md) — Inputs, outputs and logs for each run
-- [adapters/](adapters/README.md) — Checkpoints and their training history
-- [scripts/](scripts/README.md) — Preparation, training, scoring and verification programs
-- [env/](env/README.md) — Training and two scoring environments
-- [resources/](resources/README.md) — Model revisions, term sources and dependency records
-- [status.json](status.json) — Status by stage, recorded at different dates
-- [.gitignore](.gitignore) — Files excluded from version control
+[`status.json`](status.json) records progress at each stage. [`.gitignore`](.gitignore) lists files excluded from Git. The original corpus, weights and some individual translations [remain local](../.project/artifacts/README.md).
 
 ## Corpus attribution and licensing
 
@@ -65,4 +56,4 @@ This experiment is intended for **noncommercial research into project-specific t
 
 When sharing corpus material under CC BY-NC 4.0, retain supplied creator credits, copyright/license/disclaimer notices, source and license links, and identify modifications; respect the noncommercial condition and do not add restrictions on the licensed rights. Current processing consists of YML entry extraction, file/key alignment, candidate filtering and structural checks, with original archives preserved. This experiment does not imply endorsement by the translation or mod teams.
 
-**Future release policy:** a released LoRA adapter or merged model will carry this provenance notice, data versions and processing notes, and the base model identity and applicable license in its model card. The weight license remains undecided and depends on the actual release and applicable rights. The translation project's declaration only covers rights its licensors can grant; it does not establish permission for all underlying game/mod text. This notice does not automatically license the weights, experiment code or synthetic data under CC BY-NC 4.0, or grant commercial-use permission.
+**Future releases**  A released LoRA adapter or merged model will carry this provenance notice, data versions and processing notes, and the base model identity and applicable license in its model card. The weight license remains undecided and depends on the actual release and applicable rights. The translation project's declaration only covers rights its licensors can grant. It does not establish permission for all underlying game/mod text. This notice does not automatically license the weights, experiment code or synthetic data under CC BY-NC 4.0, or grant commercial-use permission.

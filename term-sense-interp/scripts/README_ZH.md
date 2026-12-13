@@ -1,6 +1,6 @@
 # 沿着一个词查早期实验的程序
 
-[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
+[English](README.md) | 中文 · [术语选义](../README_ZH.md) / `scripts/`
 
 <!-- directory-readme: v1 -->
 

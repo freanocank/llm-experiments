@@ -1,6 +1,6 @@
 # 从一句输入读到模型的回答
 
-[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
+[English](README.md) | 中文 · [术语选义](../README_ZH.md) / `docs/`
 
 <!-- directory-readme: v1 -->
 

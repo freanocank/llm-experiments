@@ -1,6 +1,6 @@
 # 训练和评分分别用了哪些环境？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [游戏翻译微调](../README_ZH.md) / `env/`
 
 <!-- directory-readme: v1 -->
 
@@ -12,5 +12,3 @@ COMET 在单独的 Python 3.12.13 环境运行，使用 PyTorch 2.14.0、COMET 2
 - [requirements-eval.in](requirements-eval.in) — 评分程序的直接依赖
 - [evaluation-20260922.lock.txt](evaluation-20260922.lock.txt) — COMET 和文本指标的已安装版本
 - [metricx-20260922.lock.txt](metricx-20260922.lock.txt) — MetricX 评分环境版本
-
-[返回项目首页](../README_ZH.md)

@@ -1,13 +1,13 @@
-# 对局索引与数据分层
+# 怎样从一局游戏找到对应的日志？
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [NetHack](../README_ZH.md) / `data/`
 
 <!-- directory-readme: v1 -->
 
-[sessions.csv](sessions.csv) 按会话编号、执行段、模型、文件名、行数、状态数、起止步数和最深楼层索引 25 段日志，涉及 24 个会话编号。9 月交接前后同号分列。缺乏依据的型号保留 unknown。
+[`sessions.csv`](sessions.csv) 收录 24 个会话的 25 段日志。9 月有一局中途换人，找 `20260911_093914` 就能看到交接前后的两段。最后一列是该段记录中角色到过的最深楼层。模型身份缺少依据时记作 `unknown`。
 
-- [原始记录](raw/README_ZH.md)保存游戏输出和观察快照。
-- [派生数据](derived/README_ZH.md)保存按规则提取的事件和还原的序列。
-- [测试材料](cases/README_ZH.md)保存输入、成对变体及独立答案。
+- [`raw/`](raw/README_ZH.md)　查当时的游戏画面和原始请求。
+- [`derived/`](derived/README_ZH.md)　查碰壁后做了什么，或交接后走过哪几格。
+- [`cases/`](cases/README_ZH.md)　对照两道镜像题的差别，核对单独保存的答案。
 
-现有样本已经看过，归入开发集。将来按整局分组，同一局的改写和镜像题始终放在同一组。
+现有样本已用于设计实验。以后划分训练集和测试集时，同一局的改写和镜像题应分到一起。

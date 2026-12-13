@@ -1,6 +1,6 @@
 # What does the translator see?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Game translation](../README.md) / `prompts/`
 
 <!-- directory-readme: v1 -->
 
@@ -12,5 +12,3 @@ The user message includes the English passage, the game module and any context a
 | Shared project guidance | The same instruction plus 17 candidate terms and three style conventions, with no full-sentence examples | [Frozen template](translation_shared_v1.json) and [exact suffix](../resources/shared-project-assets-20260922/prompt_suffix.txt) |
 
 We drew the guidance exclusively from the first 1,006 supervised examples and kept alternative translations for some terms. The project team has not approved this glossary. We added the guidance only for the prompt comparison. Use the [run inputs](../runs/README.md) to identify what a system actually received and the [comparison design](../configs/comparison_arms.json) to see what was planned.
-
-[Back to the translation study](../README.md)

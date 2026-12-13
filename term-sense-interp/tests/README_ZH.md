@@ -1,6 +1,6 @@
 # 测试能查出哪些问题？
 
-[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
+[English](README.md) | 中文 · [术语选义](../README_ZH.md) / `tests/`
 
 <!-- directory-readme: v1 -->
 

@@ -1,6 +1,6 @@
 # Finding the code behind a result
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Game translation](../README.md) / `scripts/`
 
 <!-- directory-readme: v1 -->
 

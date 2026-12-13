@@ -1,18 +1,17 @@
 # What did the agent see, choose and reach?
 
-
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [NetHack](../README.md) / `reports/`
 
 <!-- directory-readme: v1 -->
 
 ## Six questions from the early pilots
 
-The questions follow the original article outline. **Questions 2 and 3 use the same 80 decisions on eight maps.** Question 5 returns to the maps from question 1 to see what changed inside the model.
+The numbers follow the six article drafts. Drafts 2 and 3 draw on [one run on eight maps](../runs/2026-12-12_qwen35_4b_cues_01/outputs/decisions.jsonl). **Of its 80 decisions, 32 tested variations of the map and label. The remaining 48 tested conflicts.** Question 5 returns to the maps from question 1 to see what changed inside the model.
 
 | Question | What happened |
 |---|---|
 | 1. [If we mirror the map, will the agent change direction?](../runs/2026-12-12_qwen35_4b_mirror_01/README.md) | Qwen3.5-4B chose the only open square on five of eight maps, but got both maps right in just one of four pairs. The planned handoff test required three. |
-| 2. [Do correct direction labels help?](../runs/2026-12-12_qwen35_4b_cues_01/README.md) | With accurate labels the agent got all eight right. It also succeeded when it could see the label alone. |
+| 2. [Do correct direction labels help?](../runs/2026-12-12_qwen35_4b_cues_01/README.md) | The agent got five of eight right with the map alone, eight of eight with a correct label and four of four with the label alone. |
 | 3. [What if the label contradicts the map?](../runs/2026-12-12_qwen35_4b_cues_01/README.md) | The agent followed the incorrect label in all 48 conflicts. |
 | 4. [Does a remembered trap affect the route?](../data/derived/replay-1031.json) | Removing the trap from memory changed the route to one destination. The [agent’s choices](../runs/2026-12-12_agent_trap/answers.jsonl) came from a separate Codex session. |
 | 5. [What if we copy one vector from the mirrored map?](../runs/2026-12-12_qwen35_4b_patch_01/README.md) | At layer 24 the score difference moved toward the mirrored answer in all eight cases. The top choice changed three times, only once to the mirrored answer. Two changes involved ties in the original scores. |

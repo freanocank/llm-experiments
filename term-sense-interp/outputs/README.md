@@ -1,7 +1,6 @@
 # What did the reviewer check?
 
-
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Word sense](../README.md) / `outputs/`
 
 <!-- directory-readme: v1 -->
 

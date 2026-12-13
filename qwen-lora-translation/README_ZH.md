@@ -1,14 +1,19 @@
 # 用《上古之王 2》的历史译文微调千问
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [仓库首页](../.project/README_ZH.md) · `qwen-lora-translation/`
 
 <!-- directory-readme: v1 -->
 
-拿《上古之王 2》过去的简体中文译文训练千问，再给它一批没见过的英文台词和游戏说明，它能译得多好？我们让 Qwen3.5-4B 和 DeepSeek V4.1 Flash 翻译了两批原文。
+用《上古之王 2》的旧译文微调 Qwen3.5-4B，它翻译同一游戏的新文本时，得分能超过 DeepSeek V4.1 Flash 吗？
 
-**在 300 条常规文本上，千问三项得分都低于 DeepSeek。换成 100 条特意挑出的难例，排名反了过来。** 两次用的都是同一版千问，下文按训练时的随机种子称它为 Seed44。DeepSeek 的成绩取十轮平均。
+**300 条常规文本上，千问三项得分都更低。100 条特意挑出的难例上，三项都更高。** 两次测的是同一版千问，下文按训练时的随机种子叫它 Seed44。DeepSeek 的分数取十轮平均。
 
-难题上的分差，有一部分和输出格式有关。我们[回看 DeepSeek 的 1,000 份译文](reports/challenge100-format-ablation-20261012/summary.json)，发现其中 150 份连提示词里的表头也抄了下来。只删掉多余的表头，千问在 COMET 上的领先幅度就从 0.01686 缩小到 0.00983。再把原文、参考和译文里能识别的游戏标记一起去掉，分差只剩 0.00403，三项指标的差值区间都包含零。游戏标记本身也传达含义，所以最后这一步只能用来观察分数对格式有多敏感。
+## 项目目录
+
+- **看结果**　[`reports/`](reports/README_ZH.md) 对照两批成绩并复算分数，[`evaluation/`](evaluation/README_ZH.md) 解释评分方法和人工评审项。
+- **读研究过程**　[`docs/`](docs/README_ZH.md) 按问题整理 49 篇记录，[`runs/`](runs/README_ZH.md) 保留每次运行的输入、输出和日志。
+- **看模型读到了什么**　[`data/`](data/README_ZH.md) 列出语料和分组，[`prompts/`](prompts/README_ZH.md) 给出翻译指令，[`resources/`](resources/README_ZH.md) 记录术语来源和模型版本。
+- **查训练细节**　从 [`adapters/`](adapters/README_ZH.md) 找保存的版本，再查 [`configs/`](configs/README_ZH.md) 的参数、[`scripts/`](scripts/README_ZH.md) 的程序和 [`env/`](env/README_ZH.md) 的环境。
 
 ## 两批英译中的得分
 
@@ -26,6 +31,10 @@ COMET 用评分模型估计译文质量，BLEU 和 chrF 衡量译文与项目参
 
 常规测试还测了另外两版千问。用随机种子 42 和 43 训练的模型各有一条译文出现了大量重复，长到 COMET 读不完。两份译文都保留了，这两组的 COMET 均值因此留空。表中列的是种子 44 这一次训练的成绩。
 
+## 难例上的领先有多少和格式有关？
+
+我们[回看 DeepSeek 的 1,000 份译文](reports/challenge100-format-ablation-20261012/summary.json)，发现其中 150 份连提示词里的表头也抄了下来。只删掉多余的表头，千问在 COMET 上的领先幅度就从 0.01686 缩小到 0.00983。再把原文、参考和译文里能识别的游戏标记一起去掉，分差只剩 0.00403，三项指标的差值区间都包含零。游戏标记本身也传达含义，所以最后这一步只能用来观察分数对格式有多敏感。
+
 ## 从历史译文到 Seed44
 
 1. **配对和分组。** 按文件路径和键名配对英中文本，从 75,490 对里初筛出 12,427 条正文候选。同一事件的标题、正文和选项尽量划到同一组，以免相似的句子一半拿来训练、一半拿来考试。[分组方法](data/README_ZH.md)
@@ -35,23 +44,7 @@ COMET 用评分模型估计译文质量，BLEU 和 chrF 衡量译文与项目参
 
 GRPO 参考 Balal 和 Güngör 的 [EAMT 2026 论文](https://aclanthology.org/2026.eamt-1.17/)。我们保留了论文的四项奖励权重，质量项改用完整译文的 MetricX 分数换算（40%），其余为 BLEU（30%）、多样性（20%）和长度（10%）。因此 BLEU 既影响训练，也用于最终评分。[原方案与改动](docs/07-实验矩阵与GRPO方案.md)
 
-## 实验材料
-
-[报告索引](reports/README_ZH.md)附有复算上表的 Python 示例。原始语料、模型权重和部分逐条译文[只保存在本机](../.project/artifacts/README.md)。
-
-- [docs/](docs/README_ZH.md) — 按研究问题找设计、故障记录和结果
-- [data/](data/README_ZH.md) — 核对语料来源和每次切分的用途
-- [prompts/](prompts/README_ZH.md) — 比较直接翻译和附带项目资料的指令
-- [configs/](configs/README_ZH.md) — 核对训练参数、测试条件及其修订
-- [evaluation/](evaluation/README_ZH.md) — 阅读自动指标和人工评审字段
-- [reports/](reports/README_ZH.md) — 核对汇总数值、失败情况和图表
-- [runs/](runs/README_ZH.md) — 按批次追溯输入、输出和日志
-- [adapters/](adapters/README_ZH.md) — 追溯训练过程中保存的模型版本
-- [scripts/](scripts/README_ZH.md) — 查找数据处理、训练、评分与复核程序
-- [env/](env/README_ZH.md) — 区分训练环境与两个评分环境
-- [resources/](resources/README_ZH.md) — 核对模型版本、术语来源和依赖记录
-- [status.json](status.json) — 各阶段状态记录，阅读时留意记录日期
-- [.gitignore](.gitignore) — 查看哪些本地文件不进仓库
+[`status.json`](status.json) 记录各阶段当时的进度。[`.gitignore`](.gitignore) 列出不随仓库提供的文件。原始语料、模型权重和部分逐条译文[只保存在本机](../.project/artifacts/README.md)。
 
 ## 语料署名与许可声明
 
@@ -61,4 +54,4 @@ GRPO 参考 Balal 和 Güngör 的 [EAMT 2026 论文](https://aclanthology.org/2
 
 依据 CC BY-NC 4.0 分享语料时，应保留来源提供的作者署名、版权／许可／免责声明及来源与许可链接，注明修改，遵守非商业条件，不对已授予的权利附加限制。目前加工包括：提取 YML 词条、按文件路径及 key 对齐、候选筛选和结构检查；原始包保留。本实验不代表翻译项目或模组团队对模型及实验结论的认可。
 
-**后续发布约定：**若发布 LoRA adapter 或合并模型，将在模型卡中附上本来源说明、数据版本与加工记录，以及基座模型名称和适用许可。权重的发布许可尚未指定，需结合实际发布内容及相关权利确定。翻译项目的许可只覆盖其许可方有权授予的部分，不能据此认定所有游戏／模组原文均已获授权；本说明也不会自动将权重、实验代码或合成数据统一改为 CC BY-NC 4.0，或授予商用许可。
+**后续发布约定**　若发布 LoRA adapter 或合并模型，将在模型卡中附上本来源说明、数据版本与加工记录，以及基座模型名称和适用许可。权重的发布许可尚未指定，需结合实际发布内容及相关权利确定。翻译项目的许可只覆盖其许可方有权授予的部分，不能据此认定所有游戏／模组原文均已获授权。本说明也不会自动将权重、实验代码或合成数据统一改为 CC BY-NC 4.0，或授予商用许可。

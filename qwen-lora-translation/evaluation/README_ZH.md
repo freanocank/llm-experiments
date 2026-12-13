@@ -1,6 +1,6 @@
 # 自动分数和人工评价分别能说明什么
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [游戏翻译微调](../README_ZH.md) / `evaluation/`
 
 <!-- directory-readme: v1 -->
 
@@ -23,5 +23,3 @@
 - [挑战测试 100 条](../reports/challenge100-20261012/README_ZH.md)有 40 个文本组。三个本地模型各翻一轮，DeepSeek 翻十轮，共 1,300 份译文。每一轮都翻同一批原文。解读差值区间时要考虑文本分组和重复轮次。
 
 [人工盲评记录格式](human_review.schema.json)要求隐藏模型名，评审者可以选 A、B、打平或无法判断，并标注漏译、术语、格式等错误及严重程度。A 和 B 是匿名显示位置。仓库有字段定义和抽样记录，独立盲评尚未完成。
-
-[返回项目首页](../README_ZH.md)

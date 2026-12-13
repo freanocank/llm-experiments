@@ -1,6 +1,6 @@
 # 程序跑完了，为什么还要重做？
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [七次运行](../README_ZH.md)
 
 <!-- directory-readme: v1 -->
 
@@ -11,3 +11,5 @@
 - [看原始输出](results.jsonl)和[任务复核](task-review-v2.json)，了解模型实际用了什么语言。
 - [最初分析](analysis_v1/README_ZH.md)保留当时的统计。[第二版](analysis_v2/README_ZH.md)添加语言检查，修正图中文字，沿用原统计。
 - [下一次实验](../2026-10-17_radial_marked_cpu_fp32_03/README_ZH.md)改用括号标出源词，也更换了验证词。因此不能把两次的差异全部归给提示。
+
+在 [`frozen/`](frozen/) 里可以查[实验方案](frozen/protocol.json)和[例句](frozen/cases.jsonl)。[`traces/`](traces/) 保存了第 15 层缩放向量时的 12 份计算记录。

@@ -1,6 +1,6 @@
 # Follow one term through the early experiments
 
-English | [中文](README_ZH.md) · [Up one level](../README.md)
+English | [中文](README_ZH.md) · [Word sense](../README.md) / `scripts/`
 
 <!-- directory-readme: v1 -->
 

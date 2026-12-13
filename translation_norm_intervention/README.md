@@ -1,14 +1,26 @@
 # Can doubling one vector change a translation?
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [Repository home](../README.md) · `translation_norm_intervention/`
 
 <!-- directory-readme: v1 -->
+
+If we double the vector for one word inside the model and leave the input alone, how often does the translation change?
+
+**At layer 3 of Qwen2.5-1.5B-Instruct, 11 of 24 sentence translations changed.** When we asked for just the marked word in the same sentences, 7 of 24 answers changed. Some changes were paraphrases. Others replaced one fruit with another.
+
+## Project directory
+
+- [`extension_reports/`](extension_reports/README.md)  **Compare translations** across two model sizes, two tasks and different ways of restoring a vector.
+- [`runs/`](runs/README.md)  **Find individual responses** from four studies and see why we set aside three earlier attempts.
+- [`diagnostics/`](diagnostics/README.md)  **Check the setup.** Twelve tests cover the wording of the prompt, numerical precision and the original vectors.
+
+## When a date became an apple
 
 *The sweet brown fruit sold at the market was a date.* Qwen2.5-1.5B-Instruct translated the fruit as 枣 (*date*). With the same sentence and prompt, doubling one vector at the word *date* changed the fruit to 苹果 (*apple*). [Compare the saved translations](extension_reports/2026-10-17/selected-case-review.csv).
 
 The model represents each input token with a list of numbers called a **residual vector**. Think of the vector as an arrow with a length and a direction. At one layer, we multiply every number in the vector for *date* by two. That doubles its length and leaves its direction unchanged at that instant. The next calculation can change both.
 
-Asking for the word alone gives us a different experiment. The model starts with 葡萄 (*grape*), switches to 日期 (*calendar date*) when we double the vector, and returns to *grape* when we restore it. We can undo the change and still have a bad translation.
+Asking for the word alone gives us a different experiment. The model starts with 葡萄 (*grape*), switches to 日期 (*calendar date*) when we double the vector, and returns to *grape* when we [restore the original vector](runs/2026-10-17_geometry_restoration_01/README.md).
 
 ## How often did the text change?
 
@@ -20,13 +32,9 @@ We used the same 24 validation sentences in each row. For each one, we compared 
 | [7B, marked word](runs/2026-10-17_7b_fixed_transfer_01/README.md) | 1/24 | 1/24 | Both changes rephrased a sense of *palm*. |
 | [1.5B, full sentence](runs/2026-10-17_sentence_transfer_01/README.md) | 14/24 | 11/24 | Changes included paraphrases and the fruit error above. |
 
-A full sentence offers more opportunities for a wording change. The count gives equal weight to a paraphrase and a mistranslation. The examples below show both kinds of change. The study had no blind human ratings.
+A full sentence offers more opportunities for a wording change. The count gives equal weight to a paraphrase and a mistranslation. The study had no blind human ratings.
 
-## Follow a result back to the data
-
-- [Which part of the vector matters?](runs/2026-10-17_geometry_restoration_01/README.md) Compare restoring its length, its direction or both. The [three follow-ups](extension_reports/README.md) also show what changed with a larger model and with full sentences.
-- [Seven runs](runs/README.md) include interruptions, failed numerical checks and responses in the wrong language. [Twelve diagnostics](diagnostics/README.md) explain why the prompt and computing setup changed.
-- The [artifact register](../.project/artifacts/local-artifacts.json) identifies arrays held locally. The per-sentence outputs and tables are public.
+The [artifact register](../.project/artifacts/local-artifacts.json) lists arrays held locally. You can read the individual translations and summary tables in the repository.
 
 <details>
 <summary>Find scripts and inputs by experimental step</summary>

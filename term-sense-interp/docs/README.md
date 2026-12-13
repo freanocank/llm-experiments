@@ -1,8 +1,10 @@
 # From prompt to translation, one word at a time
 
-English | [中文](README_ZH.md) · [Up one level](../README.md)
+English | [中文](README_ZH.md) · [Word sense](../README.md) / `docs/`
 
 <!-- directory-readme: v1 -->
+
+[Prompts and scores](附件/README.md) · [Methods](参考/README.md) · [Historical notes in Chinese](历史/README.md) · [Experiments by question](../results/README.md)
 
 > She **crafted** a health potion from three green herbs at camp.
 

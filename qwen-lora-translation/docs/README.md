@@ -1,10 +1,10 @@
 # A guide to the Elder Kings 2 translation experiments
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Game translation](../README.md) / `docs/`
 
 <!-- directory-readme: v1 -->
 
-The 49 research notes are in Chinese. This guide follows the experiments from the first supervised run to the final challenge test. Two findings recur throughout the study. Gains on the development set did not always carry over to new passages. Training could also raise the probability of the right phrase without changing what the model wrote.
+The 49 numbered files are research notes in Chinese. A single experiment can have separate notes on its design, execution and results. This guide follows the experiments from the first supervised run to the final challenge test. Two findings recur throughout the study. Gains on the development set did not always carry over to new passages. Training could also raise the probability of the right phrase without changing what the model wrote.
 
 For side-by-side scores, see the [study overview](../README.md). For the settings, outputs and failures behind each comparison, see the [run records](../runs/README.md) and [reports](../reports/README.md).
 

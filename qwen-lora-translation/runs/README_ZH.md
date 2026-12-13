@@ -1,8 +1,10 @@
 # 从一次运行追到输入、输出和失败原因
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [游戏翻译微调](../README_ZH.md) / `runs/`
 
 <!-- directory-readme: v1 -->
+
+**从要核对的那批原文开始。** [300 条常规测试](2026-09-27_independent_test300_01/run-manifest.json)和 [100 条挑战测试](2026-10-12_challenge100_01/run-manifest.json)都用了 [Seed44](2026-09-27_metricx_half_lr_seed44_train_01/run-manifest.json)。同一版模型在两套题上的排名相反。
 
 想查某个分数，先到[报告](../reports/README_ZH.md)。想查它来自哪个模型、哪些原文和哪版代码，再按日期和批次名来这里找。保存了 `run-manifest.json` 的批次可以先读这份清单，然后对照 `inputs/` 的配置、`logs/` 的执行记录和 `outputs/` 的结果。部分正文和权重仅存本机。
 

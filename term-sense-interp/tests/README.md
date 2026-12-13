@@ -1,6 +1,6 @@
 # What can these tests catch?
 
-English | [中文](README_ZH.md) · [Up one level](../README.md)
+English | [中文](README_ZH.md) · [Word sense](../README.md) / `tests/`
 
 <!-- directory-readme: v1 -->
 

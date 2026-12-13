@@ -1,8 +1,20 @@
 # 把一个向量放大一倍，译文会变吗？
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [仓库首页](../.project/README_ZH.md) · `translation_norm_intervention/`
 
 <!-- directory-readme: v1 -->
+
+同一句英文，同一个翻译要求，只把模型处理某个词时的一串数乘以 2，译文会怎么变？
+
+**在 Qwen2.5-1.5B-Instruct 的第 3 层这样做，24 句里有 11 句译文变了。** 只让它翻译标出的那个词，同一批句子里有 7 次回答变了。改动有时只是换个说法，有时会把水果都换掉。
+
+## 项目目录
+
+- [`extension_reports/`](extension_reports/README_ZH.md)　**看同一句的前后对照。** 比较 7B 和 1.5B、翻一个词和翻整句，以及怎样恢复原答案。
+- [`runs/`](runs/README_ZH.md)　**查逐句结果。** 七次运行包括四项正式比较和三次中断或未沿用的尝试。
+- [`diagnostics/`](diagnostics/README_ZH.md)　**查计算和提示。** 十二项排查解释为什么改用括号标词、怎样核对缓存分数和原始向量。
+
+## 从「枣」到「苹果」
 
 英文原句是 *The sweet brown fruit sold at the market was a date.* 让 Qwen2.5-1.5B-Instruct 翻译整句，模型先答「市场上的甜棕色水果是**枣**。」保持英文和提示不变，只在模型处理 *date* 时把一个向量乘以 2，译文变成「市场上的甜棕色水果是**苹果**。」[查看这条例句及其他对照](extension_reports/2026-10-17/selected-case-review.csv)
 
@@ -20,11 +32,9 @@
 
 三行用的是同一批句子。整句里哪怕只把「叶片」换成「叶子」也算一次，出现变化的机会自然更多。译文质量还需要独立人工盲评。
 
-## 从结果回到原始记录
+另外一次，只让模型翻 *date*，它原本答错成了「葡萄」。[恢复原来的向量](runs/2026-10-17_geometry_restoration_01/README_ZH.md)，「葡萄」也跟着回来了。恢复了模型原本的答案，翻译仍然是错的。
 
-- [恢复原来的向量](runs/2026-10-17_geometry_restoration_01/README_ZH.md)时，模型能回到原答案。只让它翻 *date* 时，原答案恰好是错的「葡萄」。[三项后续实验详解](extension_reports/README_ZH.md)比较了在不同位置恢复向量的效果。
-- [七次运行](runs/README_ZH.md)记录了正式实验，也保留了中断、数值检查失败、模型用错语言的尝试。[十二项排查](diagnostics/README_ZH.md)说明为什么后来改了提示和计算方式。
-- [附件索引](../.project/artifacts/local-artifacts.json)登记只保存在本地的大数组。公开的逐句输出和统计表可以直接阅读。
+[附件索引](../.project/artifacts/local-artifacts.json)登记只保存在本地的大数组。逐句输出和统计表可以直接阅读。
 
 <details>
 <summary>按实验步骤找脚本和输入文件</summary>

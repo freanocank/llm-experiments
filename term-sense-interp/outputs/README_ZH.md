@@ -1,6 +1,6 @@
 # 评阅材料
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [术语选义](../README_ZH.md) / `outputs/`
 
 <!-- directory-readme: v1 -->
 

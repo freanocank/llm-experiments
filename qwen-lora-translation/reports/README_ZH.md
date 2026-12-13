@@ -1,10 +1,10 @@
 # 按研究问题查实验结果
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [游戏翻译微调](../README_ZH.md) / `reports/`
 
 <!-- directory-readme: v1 -->
 
-在[备用译文筛查](reserve-qe-20260922/README_ZH.md)中，程序给 9,255 条译文评分。第一轮选取 5,457 条，连同原有 1,006 条，共有 6,463 条。后来又补入 465 条。筛查分数只用于挑选要看的材料。[两次扩充的记录](../data/prepared/README_ZH.md)说明每次加了什么。
+**同一版 Seed44，换一批题，排名就变了。** 在[常规 300 条](independent-test300-20260927/README_ZH.md)上三项自动得分都低于 DeepSeek 十轮均值，在[挑战 100 条](challenge100-20261012/README_ZH.md)上都更高。下表还列出另外两种训练对照。
 
 ## 四次比较，四组结果
 
@@ -16,6 +16,8 @@
 | 再学 61 对偏好样本 | 修正部分训练样本的错误后，开发集和已看过的常规测试整体退步。新旧两版 LoRA 参数各取一半后，分数仍低于原来的 Seed44。 | [偏好训练](seed44-semantic-queue-20261014/closure.json)和[参数平均](seed44-half-mix-queue-20261014/closure.json) |
 
 [11 月格式复核](replay-structure-review-20261117/README_ZH.md)比较了两种训练方法。一版专门多练带复杂变量的句子，另一版随机抽取练习材料。各查 500 条旧译文，两版都标出 6 条值得复查的格式问题，其中 4 条重合。
+
+在[备用译文筛查](reserve-qe-20260922/README_ZH.md)中，程序给 9,255 条译文评分。第一轮选取 5,457 条，连同原有 1,006 条，共有 6,463 条。后来又补入 465 条。筛查分数只用于挑选要看的材料。[两次扩充的记录](../data/prepared/README_ZH.md)说明每次加了什么。
 
 ## 在本目录核对两套题的分数
 

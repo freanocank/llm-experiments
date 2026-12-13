@@ -1,7 +1,6 @@
 # Why did the pilot stop after eight maps?
 
-
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [NetHack](../README.md) / `configs/`
 
 <!-- directory-readme: v1 -->
 

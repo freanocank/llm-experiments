@@ -1,6 +1,6 @@
 # 离线核验
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [NetHack](../README_ZH.md) / `scripts/`
 
 <!-- directory-readme: v1 -->
 

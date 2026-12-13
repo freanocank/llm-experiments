@@ -1,6 +1,6 @@
 # 从游戏文本到训练集和测试集
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [游戏翻译微调](../README_ZH.md) / `data/`
 
 <!-- directory-readme: v1 -->
 
@@ -15,5 +15,3 @@
 - [splits/](splits/README_ZH.md) — 按编号复查第一版的分组
 - [examples/](examples/README_ZH.md) — 看三条自编样例的字段格式
 - [synthetic/](synthetic/README_ZH.md) — 查看已停用的 370 条合成样本方案
-
-[返回项目首页](../README_ZH.md)

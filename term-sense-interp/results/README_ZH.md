@@ -1,10 +1,12 @@
 # 从研究问题找实验记录
 
-[English](README.md) | 中文 · [返回上一级](../README_ZH.md)
+[English](README.md) | 中文 · [术语选义](../README_ZH.md) / `results/`
 
 <!-- directory-readme: v1 -->
 
-想看分数为什么可能误导人，先读 [craft 案例](four_questions_20260918/REPORT.md)。模型生成了「制作」，预先指定的两个候选里没有这个词。想看实际译词怎样改变，先读 [support 案例](support_mechanism_joint_20261016/REPORT.md)。
+- **分数和译文对得上吗？** [*craft*](four_questions_20260918/REPORT.md) 译成了「制作」，预先指定的两个候选都没猜中。
+- **可以只改内部计算吗？** [*support* 的位置对照](position_controls_20260918/FINAL_REPORT.md)显示，在答案开头前替换能改变译词。后来的[组合替换](support_mechanism_joint_20261016/REPORT.md)继续追查哪些位置一起起作用。
+- **能提前找到会变的答案吗？** [96 词实验](runner_up_20261212/README_ZH.md)中，千问有 14 句换了首词元，优先复查分差最小的 85 句能找到 13 句。
 
 ## 能从前几次回答预测下一次变化吗？（12 月）
 
@@ -38,6 +40,7 @@
 
 - [completion](completion/README_ZH.md) 先读修订后的报告，再查配对比较和对照条件。
 - [baseline](baseline/README_ZH.md) 查替换前两个候选各得多少分。
+- [logit_lens/](logit_lens/README_ZH.md) 列出各层读数和对照图实际保存的位置。
 - [patching](patching/README_ZH.md) 查某次替换发生在哪一层、数值取自哪条输入、用什么做对照。
 - [analysis](analysis/README_ZH.md) 将保存的生成结果与分析表对照。
 - [documentation_20260917](documentation_20260917/README_ZH.md) 核对实验导读中演示程序的输出。

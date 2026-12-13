@@ -1,6 +1,6 @@
 # 怎样找到实际使用的参数？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [游戏翻译微调](../README_ZH.md) / `configs/`
 
 <!-- directory-readme: v1 -->
 

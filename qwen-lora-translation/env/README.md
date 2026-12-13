@@ -1,6 +1,6 @@
 # Which environments trained and scored the model?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Game translation](../README.md) / `env/`
 
 <!-- directory-readme: v1 -->
 
@@ -12,5 +12,3 @@ COMET used a separate Python 3.12.13 environment with PyTorch 2.14.0, COMET 2.2.
 - [requirements-eval.in](requirements-eval.in) — Direct evaluation dependencies
 - [evaluation-20260922.lock.txt](evaluation-20260922.lock.txt) — Installed versions for COMET and text metrics
 - [metricx-20260922.lock.txt](metricx-20260922.lock.txt) — MetricX environment versions
-
-[Back to the translation study](../README.md)

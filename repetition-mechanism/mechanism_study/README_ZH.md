@@ -1,10 +1,14 @@
 # 写完「制作」之后，模型为什么还要往下写？
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [重复生成](../README_ZH.md) / `mechanism_study/`
 
 <!-- directory-readme: v1 -->
 
-[行为实验](../behavioral_baseline/README_ZH.md)保存了两道翻译题的 24 条回答。我们从这 24 条回答里挑出两个时刻。一个是刚写完译词，模型要决定下一步停不停。另一个是已经重复了几遍，模型还在接着写。两个时刻能用同一种办法让它停下吗？
+[行为实验](../behavioral_baseline/README_ZH.md)收集了 24 条回答。我们挑了两个时刻做干预。**模型刚写完「制作」时，替换一个位置的内部状态就能让它停下。** 等它开始重复后，再屏蔽前面重复过的文字，4 个例子都打断了原来的循环，随后又出现了新的重复。
+
+- **译词刚写完**　[`analysis/`](analysis/README_ZH.md) 比较停止概率与实际续写，[`runs/`](runs/README_ZH.md) 和 [`figures/`](figures/README_ZH.md) 给出逐次记录与图。
+- **循环已经开始**　[`neuron_pilot/`](neuron_pilot/README_ZH.md) 测试抑制神经元，[`attention_history/`](attention_history/README.md) 测试屏蔽先前的重复片段。
+- **复核方法**　[`docs/`](docs/README_ZH.md) 和 [`references/`](references/README_ZH.md) 说明设计依据。程序、运行前快照和检查工具分别在 [`code/`](code/README_ZH.md)、[`frozen/`](frozen/) 和 [`support/`](support/README_ZH.md)。
 
 ## 第一步，停在译词末尾
 
@@ -34,5 +38,3 @@
 - 从[事先写下的方案](PLAN.md)和[方法说明](docs/README_ZH.md)开始。查[参考笔记](references/README_ZH.md)、[原始回答核查](behavior_audit.jsonl)和[来源清单](source_manifest.json)可了解样本如何选出。
 - [运行前保存的文件](frozen/)保留当时用的版本。[代码说明](code/README_ZH.md)解释程序分工。整理目录时调整过 `code/common.py` 的读取路径。
 - 从[逐次运行](runs/README_ZH.md)查到[分析表](analysis/README_ZH.md)和[图](figures/README_ZH.md)。[辅助检查](support/README_ZH.md)、[校验记录](validation.json)、[交付清单](delivery_manifest.json)和[完成记录](COMPLETION.json)描述首轮。两项后续实验各有独立记录。
-
-[返回上一级](../README_ZH.md)

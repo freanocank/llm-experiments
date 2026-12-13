@@ -1,10 +1,12 @@
 # How scores, internal states and translation choices fit together
 
-English | [中文](README_ZH.md) · [Up one level](../README.md)
+English | [中文](README_ZH.md) · [Word sense](../README.md) / `results/`
 
 <!-- directory-readme: v1 -->
 
-We began with a puzzle. A model could score a seemingly wrong translation higher than our preferred one, then write a perfectly plausible third word. That led to three questions. When do scores mislead us? Can changing a model’s internal state change a word it actually writes? And when should a reviewer expect the next translation to differ?
+- **Did the scores predict the translation?** For [*craft*](four_questions_20260918/REPORT.md), the model wrote 制作 (*make*). Neither of the two candidates we scored matched.
+- **Can an internal change alter the word?** For [*support*](position_controls_20260918/README.md), replacing a vector just before the answer changed the translation. Replacing it on the line naming the word did not.
+- **Which answers might change next?** In the [96-noun study](runner_up_20261212/README.md), checking the 85 closest calls found 13 of 14 sentences where Qwen’s first token changed.
 
 The [English walkthrough](../docs/README.md) shows how to calculate the scores and gives three commands for checking the saved results. Many of the original September and October reports are in Chinese. The December studies also have English summaries.
 
@@ -74,6 +76,7 @@ Using only the fourth prompt to rank the sentences found 13 changes for Qwen and
 |---|---|
 | Trace a number in the walkthrough to its prompt and output | [Teaching examples](documentation_20260917/README.md) |
 | Compare scores before and after a change | [Original scores](baseline/README.md) and [replacement records by term](patching/README.md) |
+| Find layer scores and plots | [`logit_lens/`](logit_lens/README.md) points to the tables and figures stored with the original runs. |
 | Check which measurements were corrected | [Revised analysis](completion/README.md) and [earlier calculations](analysis/README.md) |
 | Investigate a failed or incomplete run | [Small test runs](smoke/README.md) and [execution logs](logs/README.md) |
 | Identify a superseded file | [Repair records](repair_20260917), [older 1.5B measurements](archive) and [exclusion reasons](void/README.md) |

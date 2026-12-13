@@ -1,8 +1,10 @@
 # Which runs can tell us about translation?
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [Residual vectors](../README.md) / `runs/`
 
 <!-- directory-readme: v1 -->
+
+**Doubling one vector at layer 3 changed 7 of 24 single-word answers and 11 of 24 sentence translations.** Both comparisons used the same 1.5B model and the same 24 validation sentences. The other setting halved the vector at layer 7.
 
 Start with the marked-word study to see what happens when we scale a vector. The next three runs reuse those 60 sentences to test a larger model, a longer answer and different ways to undo the change. Each run records the translation for each setting, so a sentence can appear many times.
 

@@ -1,6 +1,6 @@
 # From game text to training and evaluation sets
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Game translation](../README.md) / `data/`
 
 <!-- directory-readme: v1 -->
 
@@ -15,5 +15,3 @@ The checkout includes IDs, selection procedures and some summaries. Original arc
 - [splits/](splits/README.md) — Initial split membership by ID
 - [examples/](examples/README.md) — Three hand-written examples of the data format
 - [synthetic/](synthetic/README.md) — Retired 370-item synthetic pilot
-
-[Back to the translation study](../README.md)

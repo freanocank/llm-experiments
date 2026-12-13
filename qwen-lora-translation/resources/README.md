@@ -1,6 +1,6 @@
 # Model revisions, project guidance and setup records
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Game translation](../README.md) / `resources/`
 
 <!-- directory-readme: v1 -->
 

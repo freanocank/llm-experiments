@@ -1,16 +1,18 @@
 # How does a model decide what a game term means?
 
-English | [中文](README_ZH.md) · [Repository home](../README.md)
+English | [中文](README_ZH.md) · [Repository home](../README.md) · `term-sense-interp/`
 
 <!-- directory-readme: v1 -->
 
-> Their **support** roamed mid and set up two kills.
+*Their support roamed mid and set up two kills.* Here *support* is a player role. Qwen2.5-7B Base answered 支持 (*help*). What would change its mind?
 
-Here *support* means the player who helps teammates. Asked to translate that one word into Chinese, Qwen2.5-7B Base wrote **支持** (“help”). We changed four of the examples above the sentence and it wrote **辅助** (“the support player”).
+**Changing four examples switched the answer to 辅助 (*support player*).** With the prompt fixed, replacing one vector just before the answer did the same. Replacing it on the line naming the word left 支持 unchanged.
 
-Could we get the same change without editing the prompt? In one test we replaced a single internal vector just before the model began its answer. It switched from 支持 to 辅助. Moving the intervention to the line naming the word left the answer unchanged.
+## Project directory
 
-[Walk through the experiment in English](docs/README.md) · [Read the published article in Chinese](https://mp.weixin.qq.com/s/AVt4BvhKmAWiXCQspMEFkA)
+- **Follow a word**  [`docs/`](docs/README.md) explains one prompt. [`results/`](results/README.md) links to answers, interventions and tests on new words.
+- **Check the inputs**  [`data/`](data/README.md) holds early terms and prompts. Later inputs sit beside results. [`outputs/`](outputs/README.md) describes the review.
+- **Check the code**  [`scripts/`](scripts/README.md) covers generation and scoring. [`tests/`](tests/README.md) explains the checks. Some programs load a model.
 
 ## What did the experiments show?
 
@@ -23,8 +25,4 @@ Could we get the same change without editing the prompt? In one test we replaced
 
 **Which two scores do we compare?** In the early experiments we chose two possible translations and compared their first tokens. In the 96-word study we let the model rank its entire vocabulary for the first token of the translation. We averaged the gap between first and second place across four prompts. A change in the opening token might mean a different sense or just a different wording. The earlier [60-word test](results/alert_transfer_20261212/README.md) illustrates the distinction with *monitor*.
 
-## Find the records
-
-The [results guide](results/README.md) explains each study in English and links to the original answers and reports. The [research log](HANDOFF.md) traces changes in methods and human review in Chinese.
-
-The [data folder](data/README.md) covers the early vocabulary and prompts. Later studies keep their inputs beside their results. See [scripts](scripts/README.md) for the scoring and generation code, [tests](tests/README.md) for checks on the implementation, and [review materials](outputs/README.md) and [Git exclusions](.gitignore) for files kept locally.
+[Published article in Chinese](https://mp.weixin.qq.com/s/AVt4BvhKmAWiXCQspMEFkA) · [`HANDOFF.md`](HANDOFF.md) records changes in the methods and review process in Chinese. [`.gitignore`](.gitignore) lists local exclusions.

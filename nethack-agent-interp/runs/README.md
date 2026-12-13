@@ -1,10 +1,12 @@
 # Twelve NetHack studies
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [NetHack](../README.md) / `runs/`
 
 <!-- directory-readme: v1 -->
 
-To follow one decision from a prompt to a destination, start with studies 09–12. For earlier work on detours and loops, see 01–08. The study links open the protocols and data. The last column goes directly to results, case viewers or drafts. The pilots at the end have their own numbering.
+**For the effect of wording, start with [study 9](2026-12-12_nle_confirm_09/README.md).** Rephrasing the same rule changed 47 of 48 first moves. To see where the agent ended up, follow it into [study 11](2026-12-12_nle_arrival_11/README.md).
+
+Studies 1–4 cover routes and detours, 5–8 cover loops and prompts, and 9–12 connect scores to choices and arrivals. The earlier pilots at the end have separate numbers.
 
 ## 01–04 · Targets and routes
 

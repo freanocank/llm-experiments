@@ -1,8 +1,10 @@
 # Which Qwen checkpoint produced these translations?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Game translation](../README.md) / `adapters/`
 
 <!-- directory-readme: v1 -->
+
+For **Seed44** on both test sets, open the [configuration at group 500](2026-09-27_metricx_half_lr_seed44_train_01/step-0500/adapter_config.json). Training began from supervised step 6,928. The two numbers refer to different stages.
 
 A LoRA adapter contains the small matrices learned during fine-tuning. To reproduce a translation, you need the adapter weights, the matching Qwen model and the original inputs. Many folders in this checkout contain only `adapter_config.json`, which specifies how the adapter connects to the model.
 

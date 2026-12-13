@@ -1,6 +1,6 @@
 # 如何找到生成某份结果的程序
 
-[English](README.md) | 中文
+[English](README.md) | 中文 · [游戏翻译微调](../README_ZH.md) / `scripts/`
 
 <!-- directory-readme: v1 -->
 

@@ -1,7 +1,6 @@
 # How to check the early game records
 
-
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [NetHack](../README.md) / `scripts/`
 
 <!-- directory-readme: v1 -->
 

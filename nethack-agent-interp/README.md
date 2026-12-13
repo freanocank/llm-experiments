@@ -1,10 +1,23 @@
 # What guides a NetHack agent’s first move?
 
-[English](README.md) | [中文](README_ZH.md)
+[English](README.md) | [中文](README_ZH.md) · [Repository home](../README.md) · `nethack-agent-interp/`
 
 <!-- directory-readme: v1 -->
 
-The agent sees a map and has two moves to reach a letter. In room v00, **A is due north and B is due south**. We asked Qwen3.5-4B to go to A, then started over in the same room and asked it to go to B.
+Which changes Qwen3.5-4B’s first move more often, a new target or a new way to describe the same coordinate rule?
+
+Across [24 rooms](runs/2026-12-12_nle_confirm_09/README.md), **rewording the rule changed 47 of 48 moves. Switching targets changed 5 of 48.** We tested each change twice per room. Sometimes both moves were wrong.
+
+## Project directory
+
+- **Results**  [`reports/`](reports/README.md) pairs questions with findings. [`runs/`](runs/README.md) covers the pilots and twelve engine studies. See studies 9–12 for where the agent ended up.
+- **Game records**  [`data/`](data/README.md) holds screens, tool requests, prompts and the [session index](data/sessions.csv).
+- **Design**  [`protocols/`](protocols/README.md) lists fifteen questions. [`configs/`](configs/README.md) explains why the mirror test stopped at eight maps.
+- **Replay**  [`scripts/`](scripts/README.md) explains offline checks. [`frozen/`](frozen/README.md) holds earlier skill versions.
+
+## Six choices in one room
+
+In room v00, A is due north and B is due south. Each request starts from the same square. The table shows the agent’s first move.
 
 | Text beside the map, translated from Chinese | Asked for A | Asked for B |
 |---|---|---|
@@ -14,24 +27,11 @@ The agent sees a map and has two moves to reach a letter. In room v00, **A is du
 
 The first two sentences describe the same rule. Rewording it made the agent switch from one wrong move to another. With a sentence about the labels, the agent picked the right direction for each target.
 
-Across [24 rooms](runs/2026-12-12_nle_confirm_09/README.md), the first move changed in **47 of 48** comparisons when we reworded the rule and **5 of 48** when we changed the target. Each room supplied two comparisons of each kind.
+## From scores to the final square
 
-## Did the agent notice which letter we asked for?
+- **Did the agent notice the new target?** North and south could change places in the rankings even when east still scored highest. [Swapping A and B on the map](runs/2026-12-12_nle_confirm_09/outputs/swap.md) helped distinguish a preference for a letter from a response to its location.
+- **Could we change the first move?** In [study 10](runs/2026-12-12_nle_causal_10/README.md), adding a fixed vector at layer 24 increased correct first moves from 3 to 31 out of 192. Moves in the opposite direction also rose, from 0 to 17.
+- **Did it arrive?** [Study 11](runs/2026-12-12_nle_arrival_11/README.md) used new prompts in the same rooms. In 48 attempts with the vector and 48 with its entries shuffled, the agent never reached the target tile in two steps.
+- **What if the targets are on adjacent sides?** In [study 12](runs/2026-12-12_nle_readout_12/README.md), comparing scores from two requests after the fact identified 194 of 384 correct directions. The model originally chose 106. In [separate trials in the game](runs/2026-12-12_nle_readout_12/outputs/coord_check.md), the agent reached 22 of 48 targets in two moves with an accurate coordinate table.
 
-The scores for north and south could change places even when east still had the highest score. [Swapping A and B on the map](runs/2026-12-12_nle_confirm_09/outputs/swap.md) helped separate a preference for a letter from a response to its location.
-
-In [Study 10](runs/2026-12-12_nle_causal_10/README.md), adding a fixed vector at layer 24 led to more first moves toward the goal, and also more moves in the opposite direction. [Study 11](runs/2026-12-12_nle_arrival_11/README.md) let the agent take both steps. It reached the target **0 times in 48 attempts** with the vector and **0 times in 48** with its values shuffled.
-
-[Study 12](runs/2026-12-12_nle_readout_12/README.md) placed the targets on adjacent sides of the agent. Comparing scores from two requests helped us identify the correct direction after the fact. To see what the agent could do during play, we also gave it a table of coordinates.
-
-## Find the records
-
-| Task | Start here |
-|---|---|
-| Trace the six early questions to their data | [Evidence by question](reports/README.md) |
-| Find one experiment, its controls and its results | [Twelve studies and earlier pilots](runs/README.md) · [Status records](status.json) |
-| Separate proposed work from completed tests | [Fifteen questions](protocols/README.md) · [Pilot rules](configs/README.md) |
-| Inspect screens, tool requests and actions | [Data guide](data/README.md) · [Imported file hashes](inventory.json) |
-| Recheck early traces or compare past code | [Offline checks](scripts/README.md) · [Archived skill versions](frozen/README.md) |
-
-We put the markers on floor tiles in NetHack. An arrival means reaching the requested tile within the allowed moves. Winning a full game also requires exploration and survival over many turns.
+[`status.json`](status.json) records the status of each study. [`inventory.json`](inventory.json) lists the hashes of imported files.

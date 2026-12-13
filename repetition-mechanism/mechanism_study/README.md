@@ -1,10 +1,14 @@
 # Could we make the model stop after “make”?
 
-English | [中文](README_ZH.md)
+English | [中文](README_ZH.md) · [Repetition](../README.md) / `mechanism_study/`
 
 <!-- directory-readme: v1 -->
 
-The [behavioral study](../behavioral_baseline/README.md) saved 24 answers to two translation questions. We went back to two moments in those answers. One was just after the model had written a translation. The other was several cycles into a loop. Would the same intervention work at both points?
+The [behavioral study](../behavioral_baseline/README.md) gave us 24 answers. We looked at two points in generation. **Replacing one state just after 制作 (*make*) could make the model stop immediately. In all four loop cases, hiding earlier repetitions broke the original pattern. Each answer then developed a new one.**
+
+- **After the translated word**  [`analysis/`](analysis/README.md) compares stop probabilities with actual continuations. [`runs/`](runs/README.md) has the records and [`figures/`](figures/README.md) the plots.
+- **During a loop**  [`neuron_pilot/`](neuron_pilot/README.md) tests suppressing neurons. [`attention_history/`](attention_history/README.md) tests hiding earlier repetitions.
+- **Methods**  [`docs/`](docs/README.md) and [`references/`](references/README.md) explain the design. [`code/`](code/README.md), [`frozen/`](frozen/) and [`support/`](support/README.md) hold the scripts, original snapshots and checks.
 
 ## Just after the translation
 
