@@ -4,7 +4,7 @@ English | [中文](.project/README_ZH.md) · [Experiment index](.project/docs/re
 
 <!-- directory-readme: v1 -->
 
-Each project collects experiments on how models choose words or actions.
+How does a model choose a word or a move? Start with one of the five questions below. To check a result without downloading a model, [recompute the first-token counts](#reproduce-the-first-token-results) from the saved outputs.
 
 [`repetition-mechanism/`](repetition-mechanism/README.md)<br>
 **Why keep writing?** Qwen2.5-7B-Instruct hit the 1,024-token limit on all six plain-text prompts. In chat, all six answers stopped after one word.

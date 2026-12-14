@@ -15,4 +15,4 @@
 | [目录记录](目录记录/) | 旧README、旧notes/review目录入口 |
 | [实验日志](实验日志.md) | 完整历史过程 |
 
-本次移动的具体位置见[迁移清单](../../results/documentation_20260917/migration.json)。为便于浏览，搬迁文档中的可解析本地链接已更新，并加了历史提示；改动前的原始字节保存在[压缩快照](../../results/documentation_20260917/before_documents.zip)。旧命令须以当前导读为准。
+本次移动的具体位置见[迁移清单](../../results/documentation_20260917/migration.json)。为便于浏览，搬迁文档中的可解析本地链接已更新，并加了历史提示；改动前的原始字节保存在本地快照 `before_documents.zip`，公开仓库只提供[附件登记信息](../../../.project/artifacts/README.md)。旧命令须以当前导读为准。
