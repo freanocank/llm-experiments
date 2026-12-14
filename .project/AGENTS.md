@@ -9,7 +9,7 @@
   detailed navigation inside the owning directory. Update the file catalog
   with python3 .project/scripts/build_file_catalog.py after layout changes.
   Do not rewrite READMEs inside frozen evidence packages just to match style.
-- Keep the visible repository root limited to README.md and registered research
+- Keep the visible repository root limited to README.md, LICENSE and registered research
   directories (repetition-mechanism, term-sense-interp, qwen-lora-translation,
   translation_norm_intervention and nethack-agent-interp).
   Add independent research folders only when explicitly requested by the user;

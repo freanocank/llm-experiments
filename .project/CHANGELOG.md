@@ -1,5 +1,11 @@
 # Changelog / 更新记录
 
+## 2026-12-14 · Code license / 代码许可
+
+The [MIT License](../LICENSE) covers original source code by freanocank only. See the [scope and third-party notices](../README.md#license).
+
+[MIT 许可证](../LICENSE)仅适用于 freanocank 的原创源代码。详见[许可范围及第三方声明](README_ZH.md#许可范围)。
+
 ## 2026-12-13 · Reading the experiments / 实验记录与阅读顺序
 
 [从文章或问题找记录](docs/实验索引.md)。五个项目按问题介绍实际输入、改动和输出。标明共用的句子、重复测量、失败尝试和未做的人工评审。封存的证据与代码路径保持不变。

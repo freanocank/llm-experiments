@@ -266,7 +266,7 @@ def check(root, local_artifacts=False):
     registry = json.loads((root / '.project/experiments.json').read_text(encoding='utf-8'))
     ids = [x['id'] for x in registry['experiments']]
     visible_root = sorted(p.name for p in root.iterdir() if not p.name.startswith('.'))
-    allowed_root = {'README.md', *(Path(x['path']).parts[0] for x in registry['experiments'])}
+    allowed_root = {'README.md', 'LICENSE', *(Path(x['path']).parts[0] for x in registry['experiments'])}
     for name in sorted(set(visible_root) - allowed_root):
         errors.append(f"Extra visible root entry; move shared maintenance into .project/: {name}")
     if len(ids) != len(set(ids)):

@@ -8,7 +8,7 @@ This catalog expands project-owned files, including repeated record folders and 
 Git internals, virtual environments, installed dependencies, caches, model weights and maintenance backups are represented in the README but their contents are not enumerated here.
 Git 内部文件、虚拟环境、已安装依赖、缓存、模型权重和维护备份只在 README 解释整类用途，不展开其内部文件。忽略规则中的附件仍可能列于下方，克隆后不一定存在。
 
-Inventory: **12264 files**, **1659 directories with files**. / 本次列出 **12264 个文件**、**1659 个含文件目录**。
+Inventory: **12266 files**, **1659 directories with files**. / 本次列出 **12266 个文件**、**1659 个含文件目录**。
 
 Regenerate from the repository root / 从仓库根目录更新：
 
@@ -20,6 +20,7 @@ python3 .project/scripts/build_file_catalog.py
 
 - `.gitattributes` — 保持输入输出字节，禁用自动换行转换 / Preserve evidence bytes by disabling automatic newline conversion
 - `.gitignore` — Git 忽略规则，保留文本证据并排除本机材料 / Git rules retaining text evidence while excluding local assets
+- `LICENSE` — 仅适用于 freanocank 原创源代码的 MIT 许可证 / MIT license for original source code by freanocank only
 - `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
 
 ## `.github/workflows/`
@@ -58,6 +59,7 @@ GitHub 自动检查工作流 / GitHub automated-check workflows
 
 目录说明、环境记录与维护规范 / Directory explanations, environment records and maintenance procedures
 
+- `Apache-2.0.txt` — 标有 Apache 2.0 声明的第三方源代码所用的许可证全文 / License text for third-party source files marked Apache 2.0
 - `file-catalog.md` — 逐目录、逐文件的完整用途清单 / Complete per-directory and per-file purpose catalog
 - `file-roles.json` — 中英文文件与目录用途规则 / Chinese/English descriptions of file and directory roles
 - `reading-guide.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
@@ -245,7 +247,7 @@ NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHac
 
 NetHack Agent 决策研究的历史记录、预试方案与离线核验 / NetHack agent decisions, historical observations, pilot design and offline checks
 
-- `LICENSE` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `LICENSE` — 封存的 NetHack 智能体原有的 MIT 许可证 / Existing MIT license for the frozen NetHack agent
 - `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
 - `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
 - `env_5_4_0.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role

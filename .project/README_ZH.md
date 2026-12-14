@@ -59,3 +59,9 @@ python3 -B .project/scripts/check_repo.py
 ```
 
 </details>
+
+## 许可范围
+
+[MIT 许可证](../LICENSE)仅适用于 freanocank 在本仓库中的原创源代码。数据集、提示词、模型输出、论文、图表等研究材料及第三方内容均不在本次授权范围内。
+
+[封存的 NetHack 智能体](../nethack-agent-interp/frozen/LICENSE)沿用原有的 MIT 许可证。标有 [Apache 2.0 许可证](docs/Apache-2.0.txt)的 MetricX 和 Transformers 文件沿用上游条款及版权声明。
