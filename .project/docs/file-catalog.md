@@ -8,7 +8,7 @@ This catalog expands project-owned files, including repeated record folders and 
 Git internals, virtual environments, installed dependencies, caches, model weights and maintenance backups are represented in the README but their contents are not enumerated here.
 Git 内部文件、虚拟环境、已安装依赖、缓存、模型权重和维护备份只在 README 解释整类用途，不展开其内部文件。忽略规则中的附件仍可能列于下方，克隆后不一定存在。
 
-Inventory: **12266 files**, **1659 directories with files**. / 本次列出 **12266 个文件**、**1659 个含文件目录**。
+Inventory: **12305 files**, **1661 directories with files**. / 本次列出 **12305 个文件**、**1661 个含文件目录**。
 
 Regenerate from the repository root / 从仓库根目录更新：
 
@@ -68,6 +68,55 @@ GitHub 自动检查工作流 / GitHub automated-check workflows
 - `环境与模型.md` — 本机环境快照、依赖限制与模型存储位置 / Local environment snapshot, dependency limits and model locations
 - `维护指南.md` — 新建批次、保存证据、维护目录及提交前检查流程 / Procedures for new runs, evidence preservation, layout maintenance and pre-commit checks
 - `重复生成研究索引.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+
+## `.project/docs/agent-compaction-20261215/`
+
+目录说明、环境记录与维护规范 / Directory explanations, environment records and maintenance procedures
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `cache-observer.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `cache2-return.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `cache4-repeat.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `cache4.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `compare.py` — 脚本；作者说明：Recompute cache hit and first-text differences from the saved append sequences. / Script; purpose quoted from its module description above.
+- `comparison.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `fit.py` — 脚本；作者说明：Recompute the pilot estimates from saved numeric observations only. / Script; purpose quoted from its module description above.
+- `index.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `measure.py` — 脚本；作者说明：Measure an append-only synthetic prompt on the local model, without editing settings. / Script; purpose quoted from its module description above.
+- `prefill.jsonl` — 一行一条的结构化记录；按所属批次说明解释 / Line-delimited records; interpret using the owning batch documentation
+- `timing.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `.project/docs/agent-compaction-20261215/isolated-20261215/`
+
+目录说明、环境记录与维护规范 / Directory explanations, environment records and maintenance procedures
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `agent.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `alternate.py` — 脚本；作者说明：Secondary format sensitivity. Never changes the original exact scoring. / Script; purpose quoted from its module description above.
+- `analyze.py` — 复算所属批次的指标与检查项 / Recompute metrics and checks for its owning batch
+- `append_test.py` — 脚本；作者说明：Measure an append-only synthetic prompt on the local model, without editing settings. / Script; purpose quoted from its module description above.
+- `before-agent.sha256` — 辅助文件；具体语义见所属批次说明 / Supporting file; consult the owning batch for its specific meaning
+- `bundle.py` — 脚本；作者说明：Export only bounded numerical and answer evidence, never the DSH sessions or server settings. / Script; purpose quoted from its module description above.
+- `cache.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `capacity.py` — 脚本；作者说明：Extra fresh-chain probe above the original 6 GiB estimate; kept out of the matched trials. / Script; purpose quoted from its module description above.
+- `fixtures.py` — 脚本；作者说明：Create two fixed six-packet audits from real, read-only project records. No inference. / Script; purpose quoted from its module description above.
+- `index.html` — 文稿或材料的浏览器阅读／排版版本 / Browser-readable or formatted document version
+- `keys.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `matched.py` — 脚本；作者说明：Execute the pre-specified paired tasks through the installed DSH headless CLI. / Script; purpose quoted from its module description above.
+- `phases.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `phases.py` — 脚本；作者说明：Extract pacing, post-compaction waits and observed prune bounds from the local event logs. / Script; purpose quoted from its module description above.
+- `plan.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `recompute.py` — 脚本；作者说明：Recalculate comparable latency, quality and prediction errors with standard Python. / Script; purpose quoted from its module description above.
+- `retry.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+- `run_agent.py` — 脚本；作者说明：Execute the pre-specified paired tasks through the installed DSH headless CLI. / Script; purpose quoted from its module description above.
+- `score.py` — 脚本；作者说明：Summarize DSH timings and score exact packet, recall and final cells. No model calls. / Script; purpose quoted from its module description above.
+- `secondary.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `service.py` — 脚本；作者说明：Standalone local experiment process. Never rewrite the daily service configuration. / Script; purpose quoted from its module description above.
+- `stops.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `supplement.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `view.py` — 脚本；作者说明：Make the self-contained Chinese comparison chart from the offline scores. / Script; purpose quoted from its module description above.
 
 ## `.project/docs/history/`
 

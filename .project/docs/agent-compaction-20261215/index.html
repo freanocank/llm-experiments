@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH 上下文压缩时机 · Qwen4</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.62 system-ui,sans-serif;background:#f4f4f0;color:#193434;margin:auto;padding:34px 5%;max-width:1250px;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(27px,3.3vw,41px);line-height:1.22;letter-spacing:-1px}h2{font-size:19px}
+small,.note{font-size:13px;color:#526766}header{margin-bottom:25px}header small{font-weight:600;color:#006e63;letter-spacing:1px;display:block;margin-bottom:12px}
+section{background:white;border-radius:16px;padding:22px 26px;margin-bottom:18px;border:1px solid #dce4df}button{font:inherit;font-size:13px;border:1px solid #aabcd0;color:#174c58;background:#fff;padding:5px 11px;border-radius:8px;cursor:pointer}
+.grid{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(232px,1fr);gap:24px}aside{border-left:1px solid #dce4df;padding-left:24px}label{display:block;font-size:14px;margin:12px 0 16px}output{float:right;font-weight:bold}input{width:100%;accent-color:#087e70;display:block;margin:9px 0}
+svg{width:100%;display:block;overflow:visible}svg text{font:13px system-ui;fill:#516361}.nums{display:flex;gap:8%;margin:15px 0}.nums strong{display:block;font-size:clamp(22px,2.6vw,32px);color:#006e63}.legend{display:flex;gap:18px;font-size:13px;flex-wrap:wrap}.legend span:before{content:'━';margin-right:6px;color:var(--c);font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;border-bottom:1px solid #e6eeea;padding:7px}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:#566c68}.wrap{overflow:auto}summary{cursor:pointer;font-weight:600}details{margin:12px 0}code{color:#006e63}a{color:#076e61}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:15px}aside{border-left:none;padding:0}section{padding:16px}body{padding:20px 3%}.nums{gap:5%}table{white-space:nowrap}.legend{gap:10px}svg text{font-size:16px}}
+</style>
+<header><small>2026.12.15　/　DSH × oMLX　/　Qwen4-35B-A3B · M5 Pro</small>
+<h1>上下文多长时，压缩最省时间？</h1>
+<p>假设任务足够长，压缩后的信息足以继续工作。下图只比较每次调用分摊的摘要、缓存重建和额外首块等待。</p></header>
+<section><div class="grid"><div>
+<h2>长期平均额外等待</h2>
+<div class="nums"><div><small>模型最低点</small><strong id="best"></strong></div><div><small>调用间隔</small><strong id="rounds"></strong></div><div><small>额外秒数 / 次</small><strong id="seconds"></strong></div></div>
+<div class="legend"><span style="--c:#046c62">合计</span><span style="--c:#c57628">压缩分摊</span><span style="--c:#5f76b8">上下文增长</span></div>
+<svg id="chart" role="img" aria-label="平均额外等待随压缩间隔变化" viewBox="0 0 630 300"></svg>
+<p class="note" id="range"></p></div><aside><h2>改变工作负载</h2><div id="sliders"></div><button id="restore">恢复本次估计</button>
+<p class="note" style="margin-top:13px">1 千 = 1,000 token。滑块只改变图表。参数超出样本范围时，结果仅供推演。</p></aside></div></section>
+<section><h2>本机追加输入测试</h2><p class="note">相同的合成库存记录逐段追加，每组第二次只增加约 800 token。关闭思考，限制生成 96 token。每个长度只测了一次。下表展示各组第二次请求，首字等待含服务及传输开销。</p>
+<div class="wrap"><table><thead><tr><th>总输入</th><th>新增</th><th>缓存命中</th><th>未命中</th><th>首字等待</th></tr></thead><tbody id="bench"></tbody></table></div></section>
+<section><h2>DSH 会话中的等待时间</h2><p class="note">73 次主模型调用，浅灰点为其他缓存状态。绿色点为命中 38,912 token 的 53 次调用，线段为 Theil–Sen 拟合。橙色点为两次摘要后首次调用，图中不含生成摘要的时间。</p>
+<svg id="scatter" role="img" aria-label="DSH 会话中输入长度与首块等待的散点图" viewBox="0 0 780 242"></svg>
+<details><summary>如何计算与理解限制</summary>
+<p>设每周期有 n 次调用，压缩后长度为 R，每次净增长 g，长度每增加千 token 首块延迟增加 b 秒。额外等待依次为 0、bg、2bg、…、(n−1)bg。压缩一次额外耗时 C，平均额外等待为 <code>C/n + bg(n−1)/2</code>。连续最优间隔为 <code>√(2C/bg)</code>，对应下一次触发长度为 <code>R + gn</code>。</p>
+<p>压缩用时加上重建后的首次等待，再扣除拟合的同长度常规等待，即每次额外开销。拟合范围 42,398 至 59,255 token。第二次重建后长度 41,406，基线略有外推。增长速度取两段压缩后共 29 个相邻增量的均值，第二段尚未到达下一次压缩。平均重置长度取两次首轮输入均值。</p>
+<p>这里只估计周期性同步摘要。每次重置长度、缓存命中和摘要时长可能随策略改变。没有建模工具精简、解码差异、信息损失、重试或任务即将结束。竖线表示连续最优间隔，横轴为调用次数。窗口 131,072 token，当前配置下可用触发上限 106,496 token。图中保留未约束解。</p>
+<p>理论参考　<a href="https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/b0b41cc09a83ffa4cf1335ac65f5f9ab_MIT15_772JF14_Lec13.pdf#page=24">MIT 库存模型</a>　<a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/CompactionBench_preprint.pdf#page=14">CompactionBench 附录 B</a></p></details></section>
+<script>
+const data={"rows": [[28, 11983, 0, 176, 5.809, 2.089], [36, 12173, 11979, 112, 0.416, 1.315], [44, 12298, 12169, 170, 0.682, 2.003], [52, 12481, 12294, 324, 0.384, 3.497], [59, 13483, 12477, 358, 0.878, 4.21], [68, 16999, 13479, 286, 2.0, 3.425], [75, 17356, 16995, 230, 0.63, 2.627], [80, 20845, 17352, 422, 2.065, 5.032], [87, 22433, 20841, 102, 1.33, 1.091], [94, 22583, 22528, 537, 0.359, 7.277], [102, 23134, 22579, 715, 0.609, 8.953], [108, 38143, 23130, 574, 7.687, 7.375], [117, 39500, 38139, 474, 1.704, 6.356], [128, 43715, 38912, 439, 3.364, 5.388], [135, 44893, 38912, 248, 5.308, 3.605], [142, 45198, 38912, 123, 6.758, 1.925], [149, 46247, 38912, 280, 7.134, 5.558], [156, 47426, 38912, 471, 9.452, 9.249], [163, 48014, 38912, 224, 9.883, 4.241], [170, 48532, 38912, 1085, 9.021, 19.51], [178, 49634, 38912, 84, 9.035, 1.468], [187, 49814, 0, 58, 27.817, 0.887], [195, 49887, 38912, 286, 6.348, 4.107], [204, 50189, 38912, 138, 6.227, 1.989], [209, 50342, 38912, 225, 6.613, 3.556], [217, 50583, 38912, 247, 5.889, 4.252], [225, 50847, 38912, 76, 5.933, 1.105], [233, 50936, 38912, 146, 5.946, 2.031], [241, 51095, 38912, 281, 6.005, 4.149], [249, 51397, 38912, 285, 6.547, 5.101], [257, 51701, 38912, 406, 14.04, 12.359], [273, 52125, 38912, 294, 9.912, 6.818], [281, 52434, 38912, 476, 10.004, 10.472], [289, 52927, 38912, 551, 7.338, 11.383], [298, 55423, 38912, 512, 12.318, 6.67], [306, 55953, 38912, 670, 10.632, 9.097], [314, 48743, 26624, 460, 12.633, 5.304], [322, 53103, 38912, 437, 8.663, 5.09], [343, 55485, 38912, 491, 8.757, 7.59], [351, 55994, 38912, 510, 8.425, 6.462], [358, 56586, 38912, 325, 12.935, 4.987], [366, 59255, 38912, 621, 15.914, 11.001], [382, 45201, 8192, 76, 27.743, 1.253], [387, 45301, 36864, 499, 7.101, 7.367], [394, 46337, 38912, 368, 6.513, 5.789], [401, 47648, 38912, 518, 6.658, 7.045], [409, 48313, 38912, 117, 5.344, 1.53], [414, 48382, 38912, 109, 6.623, 1.312], [421, 48635, 38912, 73, 6.919, 0.993], [426, 50815, 38912, 331, 8.384, 4.334], [433, 51900, 38912, 249, 9.03, 3.167], [440, 52800, 38912, 217, 9.359, 2.798], [447, 53434, 38912, 163, 9.917, 2.394], [454, 53833, 38912, 499, 9.685, 6.665], [461, 54635, 36864, 486, 10.865, 6.85], [468, 55297, 38912, 245, 12.437, 3.182], [475, 55636, 38912, 252, 12.602, 3.474], [482, 56048, 38912, 281, 11.14, 3.874], [489, 56513, 38912, 175, 11.952, 2.302], [496, 56751, 38912, 237, 11.914, 2.901], [503, 57143, 38912, 413, 12.044, 5.761], [515, 41406, 6144, 348, 23.224, 4.5], [522, 41940, 36864, 185, 5.047, 2.385], [529, 42398, 38912, 236, 3.589, 3.148], [536, 42875, 38912, 313, 3.881, 4.061], [543, 43452, 38912, 438, 3.988, 5.213], [550, 44905, 38912, 352, 5.164, 4.558], [557, 45985, 38912, 385, 6.344, 4.695], [564, 47112, 38912, 1044, 6.41, 15.637], [571, 48995, 38912, 1220, 8.004, 18.231], [578, 50232, 38912, 269, 8.86, 3.294], [585, 50580, 38912, 468, 8.751, 6.015], [592, 52768, 38912, 2748, 10.368, 39.375]], "fit": {"reset": 43.3035, "cost": 59.943852359860735, "growth": 0.8035862068965518, "slope": 0.5493343058059368, "n": 16.47982991839868, "integer": 16, "threshold": 56.546464014426306, "average": 7.0540957081175035}, "intercept": -19.48045047132812, "bench": [{"target": 500, "rows": 19, "tokens": 499, "hit": 0, "output": 96, "first_s": 0.394, "tail_s": 1.262}, {"target": 43500, "rows": 1811, "tokens": 43507, "hit": 0, "output": 96, "first_s": 18.557, "tail_s": 0.928}, {"target": 44300, "rows": 1844, "tokens": 44299, "hit": 38912, "output": 96, "first_s": 3.627, "tail_s": 1.389}, {"target": 56500, "rows": 2352, "tokens": 56491, "hit": 38912, "output": 96, "first_s": 8.337, "tail_s": 0.776}, {"target": 57300, "rows": 2386, "tokens": 57307, "hit": 38912, "output": 96, "first_s": 9.382, "tail_s": 0.905}, {"target": 76500, "rows": 3186, "tokens": 76507, "hit": 38912, "output": 96, "first_s": 20.129, "tail_s": 1.085}, {"target": 77300, "rows": 3219, "tokens": 77299, "hit": 38912, "output": 96, "first_s": 20.072, "tail_s": 1.211}, {"target": 103900, "rows": 4327, "tokens": 103891, "hit": 38912, "output": 96, "first_s": 33.294, "tail_s": 1.298}, {"target": 104700, "rows": 4361, "tokens": 104707, "hit": 38912, "output": 96, "first_s": 34.773, "tail_s": 1.719}]};
+const el=id=>document.getElementById(id), f=data.fit, nf=n=>n.toLocaleString('en-US');
+const fields=[['cost','压缩及重建额外耗时',10,130,1,' 秒'],['growth','每次净增长',.1,3,3,' 千'],['slope','每千输入的边际耗时',.01,1.5,3,' 秒'],['reset','压缩后长度',38,65,1,' 千']];
+el('sliders').innerHTML=fields.map(([k,title,min,max])=>'<label>'+title+'<output id="'+k+'Out"></output><input id="'+k+'" type="range" min="'+min+'" max="'+max+'" step="any"></label>').join('');
+function resetAll(){fields.forEach(([k])=>el(k).value=f[k]);draw()}
+function line(x,y,x2,y2,c='#e2eae8',dash=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>'}
+function label(x,y,s,anchor='middle'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>'}
+function dot(x,y,c){return '<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="'+c+'"/>'}
+function draw(){
+ const [C,g,b,r]=fields.map(([k,t,m,M,d,u])=>{let v=+el(k).value;el(k+'Out').textContent=v.toFixed(d)+u;return v});
+ let n=Math.sqrt(2*C/(g*b)), t=r+n*g, avg=C/n+b*g*(n-1)/2;
+ el('best').textContent=t.toFixed(1)+' 千';el('rounds').textContent=n.toFixed(1)+' 次';el('seconds').textContent=avg.toFixed(2)+' s';
+ let max=Math.ceil(n*3/5)*5, ceiling=Math.ceil(avg*2.5*2)/2;
+ const X=i=>48+557*i/max,Y=s=>250-220*s/ceiling;
+ let svg=label(44,17,'秒 / 次','start')+label(330,296,'两次压缩之间的模型调用次数');
+ for(let j=0;j<=5;j++){let v=j*ceiling/5;svg+=line(48,Y(v),605,Y(v))+label(38,Y(v)+4,v.toFixed(1),'end')+label(X(j*max/5),272,j*max/5)}
+ for(let [fn,color,w] of [[i=>C/i,'#c57628',2],[i=>b*g*(i-1)/2,'#5f76b8',2],[i=>C/i+b*g*(i-1)/2,'#046c62',3.5]]){
+ let pts=[];for(let i=1;i<=max;i+=max/700){if(fn(i)<=ceiling)pts.push(X(i)+','+Y(fn(i)))}
+ svg+='<polyline points="'+pts.join(' ')+'" stroke="'+color+'" stroke-width="'+w+'" fill="none"/>'}
+ svg+=line(X(n),30,X(n),250,'#046c62','4 4')+dot(X(n),Y(avg),'#046c62');el('chart').innerHTML=svg;
+ let lo=Math.max(1,Math.floor(n)),hi=Math.ceil(n),j=C/lo+b*g*(lo-1)/2<=C/hi+b*g*(hi-1)/2?lo:hi;
+ el('range').textContent='按整数取值，最低点在每 '+j+' 次调用压缩一次。'+(t>106.496?'理论值超过当前可用触发上限。':'')+'总耗时还需加上常规首块等待、解码和工具运行时间。';
+}
+el('sliders').oninput=draw;el('restore').onclick=resetAll;resetAll();
+el('bench').innerHTML=data.bench.map((q,i)=>i>0&&i%2===0?'<tr>'+[nf(q.tokens),nf(q.tokens-data.bench[i-1].tokens),nf(q.hit),nf(q.tokens-q.hit),q.first_s.toFixed(2)+' 秒'].map(s=>'<td>'+s+'</td>').join('')+'</tr>':'').join('');
+let X=v=>55+(v-10)*13.8,Y=v=>194-5.7*v;
+let s=label(50,14,'首块等待（秒）','start')+label(390,238,'输入长度（千 token）');
+for(let i=0;i<=30;i+=5)s+=line(55,Y(i),745,Y(i))+label(39,Y(i)+4,i,'end');
+for(let i=10;i<=60;i+=5)s+=label(X(i),216,i);
+for(let [n,l,h,o,p] of data.rows)s+=dot(X(l/1000),Y(p),[382,515].includes(n)?'#d57428':h===38912?'#258c80':'#bfcacb');
+el('scatter').innerHTML=s+line(X(42.398),Y(f.slope*42.398+data.intercept),X(59.255),Y(f.slope*59.255+data.intercept),'#143d39');
+</script></html>

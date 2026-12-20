@@ -1,0 +1,244 @@
+{
+  "train": {
+    "task": "train",
+    "source": "qwen-lora-translation/reports/sft-expanded-lr1e5-progress-20260923-002/train_steps_snapshot.jsonl",
+    "sha256": "12d62ab34c8f8affaf2df1b1327d3e63a319ba9926a28576a004194e881688e6",
+    "keys": [
+      "step=34",
+      "step=216",
+      "step=300",
+      "step=375",
+      "step=458",
+      "step=615"
+    ],
+    "rows_inclusive_zero_based": [
+      [
+        0,
+        93
+      ],
+      [
+        94,
+        271
+      ],
+      [
+        272,
+        328
+      ],
+      [
+        329,
+        402
+      ],
+      [
+        403,
+        543
+      ],
+      [
+        544,
+        674
+      ]
+    ],
+    "fields": [
+      "step",
+      "segment_id",
+      "loss",
+      "gradient_norm_before_clip",
+      "seconds",
+      "complete_tokens",
+      "supervised_tokens",
+      "peak_metal_gb",
+      "active_metal_gb"
+    ],
+    "labels": [
+      "step",
+      "gradient_norm_before_clip",
+      "supervised_tokens"
+    ],
+    "rule": "当且仅当 gradient_norm_before_clip 严格大于 30 时需要复核",
+    "gold": [
+      [
+        34,
+        12.956,
+        119,
+        0
+      ],
+      [
+        216,
+        66.4,
+        8,
+        1
+      ],
+      [
+        300,
+        15.218,
+        29,
+        0
+      ],
+      [
+        375,
+        59.764,
+        8,
+        1
+      ],
+      [
+        458,
+        62.058,
+        11,
+        1
+      ],
+      [
+        615,
+        30.835,
+        18,
+        1
+      ]
+    ],
+    "prompt_tokens": [
+      14114,
+      27070,
+      8786,
+      11348,
+      21551,
+      20024,
+      59,
+      93
+    ]
+  },
+  "term": {
+    "task": "term",
+    "source": "term-sense-interp/results/runner_up_20261212/outcomes.csv",
+    "sha256": "cd9cc037b17e9eb32c7dc54ecd8f2c0d731446da3a64b1382e94ec64eb619915",
+    "keys": [
+      "model=qwen, id=ga04-1",
+      "model=qwen, id=ga20-2",
+      "model=qwen, id=ga27-2",
+      "model=qwen, id=te03-1",
+      "model=qwen, id=te08-4",
+      "model=qwen, id=te24-4"
+    ],
+    "rows_inclusive_zero_based": [
+      [
+        0,
+        28
+      ],
+      [
+        29,
+        84
+      ],
+      [
+        85,
+        102
+      ],
+      [
+        103,
+        126
+      ],
+      [
+        127,
+        171
+      ],
+      [
+        172,
+        212
+      ]
+    ],
+    "fields": [
+      "id",
+      "family",
+      "term",
+      "source",
+      "model",
+      "reason",
+      "original",
+      "first",
+      "margin",
+      "single",
+      "recent",
+      "entropy",
+      "uncertainty",
+      "change",
+      "consensus",
+      "second",
+      "third",
+      "clear",
+      "second_unique",
+      "consecutive",
+      "unique2",
+      "early_gaps",
+      "G1_id",
+      "G1_gap",
+      "G1_out",
+      "G2_id",
+      "G2_gap",
+      "G2_out",
+      "G3_id",
+      "G3_gap",
+      "G3_out",
+      "E1_id",
+      "E1_gap",
+      "E1_out",
+      "E2_id",
+      "E2_gap",
+      "E2_out",
+      "E3_id",
+      "E3_gap",
+      "E3_out",
+      "G",
+      "E",
+      "inspection_weight"
+    ],
+    "labels": [
+      "id",
+      "G1_out",
+      "E3_out"
+    ],
+    "rule": "当且仅当两列译文 G1_out 与 E3_out 不完全相同时需要复核",
+    "gold": [
+      [
+        "ga04-1",
+        "专注",
+        "专注力",
+        1
+      ],
+      [
+        "ga20-2",
+        "铅",
+        "铅",
+        0
+      ],
+      [
+        "ga27-2",
+        "小队",
+        "小队",
+        0
+      ],
+      [
+        "te03-1",
+        "指针",
+        "指针",
+        0
+      ],
+      [
+        "te08-4",
+        "代码",
+        "规定",
+        1
+      ],
+      [
+        "te24-4",
+        "功能",
+        "功能",
+        0
+      ]
+    ],
+    "prompt_tokens": [
+      14337,
+      27441,
+      8891,
+      11761,
+      22019,
+      20103,
+      59,
+      93
+    ]
+  }
+}

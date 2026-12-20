@@ -18,6 +18,10 @@ Each row links one result on the homepage to the records behind it and the code 
 
 [Full file catalog (plain text, 2.35 MB)](https://raw.githubusercontent.com/freanocank/llm-experiments/refs/heads/main/.project/docs/file-catalog.md) · [GitHub file page](file-catalog.md) · Search by filename or run ID.
 
+## Local agent timing
+
+[Context compaction and prefix caching](agent-compaction-20261215/README.md) covers 73 timing records and a follow-up with two audit tasks. The [offline checks](agent-compaction-20261215/isolated-20261215/README.md) compare predicted waits with completed sessions and record two stopped runs.
+
 ## Two questions from one run
 
 The [NetHack direction experiment](../../nethack-agent-interp/runs/2026-12-12_qwen35_4b_cues_01/README.md) recorded 80 decisions on eight maps. Two comparisons use different parts of the same run.
