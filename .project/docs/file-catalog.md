@@ -20,7 +20,7 @@ python3 .project/scripts/build_file_catalog.py
 
 - `.gitattributes` — 保持输入输出字节，禁用自动换行转换 / Preserve evidence bytes by disabling automatic newline conversion
 - `.gitignore` — Git 忽略规则，保留文本证据并排除本机材料 / Git rules retaining text evidence while excluding local assets
-- `LICENSE` — 仅适用于 freanocank 原创源代码的 MIT 许可证 / MIT license for original source code by freanocank only
+- `LICENSE` — 仅适用于 freanocank 原创源代码的 MITNC-1.0 许可证 / MITNC-1.0 license for original source code by freanocank only
 - `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
 
 ## `.github/workflows/`

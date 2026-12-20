@@ -62,6 +62,6 @@ python3 -B .project/scripts/check_repo.py
 
 ## License
 
-The [MIT License](LICENSE) covers only the original source code by freanocank. It grants no rights to the datasets, prompts, model outputs, papers, figures, other research materials or third-party content.
+The [MITNC-1.0 License](LICENSE) covers only the original source code by freanocank. It grants no rights to the datasets, prompts, model outputs, papers, figures, other research materials or third-party content.
 
 The [frozen NetHack agent](nethack-agent-interp/frozen/LICENSE) retains its own MIT license. The MetricX and Transformers files marked with the [Apache License 2.0](.project/docs/Apache-2.0.txt) retain their upstream terms and copyright notices.

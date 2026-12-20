@@ -1,5 +1,11 @@
 # Changelog / 更新记录
 
+## 2026-12-20 · MITNC-1.0
+
+The [new license](../LICENSE) covers only original source code by freanocank. The exclusions and frozen materials are unchanged.
+
+[新许可](../LICENSE)仅适用于 freanocank 的原创源代码。授权范围和封存材料保持不变。
+
 ## 2026-12-14 · Code license / 代码许可
 
 The [MIT License](../LICENSE) covers original source code by freanocank only. See the [scope and third-party notices](../README.md#license).
