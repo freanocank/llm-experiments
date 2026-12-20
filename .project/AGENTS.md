@@ -11,7 +11,7 @@
   Do not rewrite READMEs inside frozen evidence packages just to match style.
 - Keep the visible repository root limited to README.md, LICENSE and registered research
   directories (repetition-mechanism, term-sense-interp, qwen-lora-translation,
-  translation_norm_intervention and nethack-agent-interp).
+  translation_norm_intervention, nethack-agent-interp and selector-bias).
   Add independent research folders only when explicitly requested by the user;
   register them in .project/experiments.json. Put shared maintenance files under .project/.
 - Group related behavioral and mechanism studies in repetition-mechanism, as

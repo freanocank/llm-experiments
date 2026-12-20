@@ -1,0 +1,548 @@
+{
+ "bench": {
+  "n": 90,
+  "reference": 37,
+  "arms": {
+   "L-low": {
+    "n": 53,
+    "hit": 23,
+    "miss": 14,
+    "extra": 30,
+    "precision": 0.434,
+    "recall": 0.6216
+   },
+   "L-mid": {
+    "n": 55,
+    "hit": 24,
+    "miss": 13,
+    "extra": 31,
+    "precision": 0.4364,
+    "recall": 0.6486
+   },
+   "S-low": {
+    "n": 47,
+    "hit": 37,
+    "miss": 0,
+    "extra": 10,
+    "precision": 0.7872,
+    "recall": 1.0
+   }
+  },
+  "pairs": {
+   "L-low -> L-mid": {
+    "add": 17,
+    "drop": 15,
+    "gained_ref": 8,
+    "lost_ref": 7,
+    "quota": 53,
+    "expected_hits": [
+     23.0,
+     23.13
+    ],
+    "diff95": [
+     [
+      -0.1,
+      -0.1786
+     ],
+     [
+      0.1043,
+      0.2286
+     ]
+    ]
+   },
+   "L-low -> S-low": {
+    "add": 19,
+    "drop": 25,
+    "gained_ref": 14,
+    "lost_ref": 0,
+    "quota": 47,
+    "expected_hits": [
+     20.4,
+     37.0
+    ],
+    "diff95": [
+     [
+      0.217,
+      0.2195
+     ],
+     [
+      0.4883,
+      0.5312
+     ]
+    ]
+   },
+   "L-mid -> S-low": {
+    "add": 16,
+    "drop": 24,
+    "gained_ref": 13,
+    "lost_ref": 0,
+    "quota": 47,
+    "expected_hits": [
+     20.51,
+     37.0
+    ],
+    "diff95": [
+     [
+      0.2283,
+      0.1944
+     ],
+     [
+      0.4762,
+      0.5
+     ]
+    ]
+   }
+  }
+ },
+ "hold": {
+  "n": 60,
+  "reference": 20,
+  "arms": {
+   "L-low": {
+    "n": 23,
+    "hit": 16,
+    "miss": 4,
+    "extra": 7,
+    "precision": 0.6957,
+    "recall": 0.8
+   },
+   "L-mid": {
+    "n": 29,
+    "hit": 16,
+    "miss": 4,
+    "extra": 13,
+    "precision": 0.5517,
+    "recall": 0.8
+   },
+   "S-low": {
+    "n": 21,
+    "hit": 18,
+    "miss": 2,
+    "extra": 3,
+    "precision": 0.8571,
+    "recall": 0.9
+   }
+  },
+  "pairs": {
+   "L-low -> L-mid": {
+    "add": 7,
+    "drop": 1,
+    "gained_ref": 1,
+    "lost_ref": 1,
+    "quota": 23,
+    "expected_hits": [
+     16.0,
+     12.69
+    ],
+    "diff95": [
+     [
+      -0.28,
+      -0.1429
+     ],
+     [
+      -0.0371,
+      0.1429
+     ]
+    ]
+   },
+   "L-low -> S-low": {
+    "add": 3,
+    "drop": 5,
+    "gained_ref": 2,
+    "lost_ref": 0,
+    "quota": 21,
+    "expected_hits": [
+     14.61,
+     18.0
+    ],
+    "diff95": [
+     [
+      0.0034,
+      0.0
+     ],
+     [
+      0.3421,
+      0.25
+     ]
+    ]
+   },
+   "L-mid -> S-low": {
+    "add": 3,
+    "drop": 11,
+    "gained_ref": 2,
+    "lost_ref": 0,
+    "quota": 21,
+    "expected_hits": [
+     11.59,
+     18.0
+    ],
+    "diff95": [
+     [
+      0.1333,
+      0.0
+     ],
+     [
+      0.495,
+      0.25
+     ]
+    ]
+   }
+  }
+ },
+ "live": {
+  "n": 126,
+  "reference": 31,
+  "arms": {
+   "L-low": {
+    "n": 28,
+    "hit": 20,
+    "miss": 11,
+    "extra": 8,
+    "precision": 0.7143,
+    "recall": 0.6452
+   },
+   "S-low": {
+    "n": 48,
+    "hit": 30,
+    "miss": 1,
+    "extra": 18,
+    "precision": 0.625,
+    "recall": 0.9677
+   }
+  },
+  "pairs": {
+   "L-low -> S-low": {
+    "add": 25,
+    "drop": 5,
+    "gained_ref": 10,
+    "lost_ref": 0,
+    "quota": 28,
+    "expected_hits": [
+     20.0,
+     17.5
+    ],
+    "diff95": [
+     [
+      -0.252,
+      0.1579
+     ],
+     [
+      0.0754,
+      0.5
+     ]
+    ]
+   }
+  }
+ },
+ "same150": {
+  "n": 150,
+  "reference": 57,
+  "arms": {
+   "L-low": {
+    "n": 76,
+    "hit": 39,
+    "miss": 18,
+    "extra": 37,
+    "precision": 0.5132,
+    "recall": 0.6842
+   },
+   "L-mid": {
+    "n": 84,
+    "hit": 40,
+    "miss": 17,
+    "extra": 44,
+    "precision": 0.4762,
+    "recall": 0.7018
+   },
+   "S-low": {
+    "n": 68,
+    "hit": 55,
+    "miss": 2,
+    "extra": 13,
+    "precision": 0.8088,
+    "recall": 0.9649
+   }
+  },
+  "pairs": {
+   "L-low -> L-mid": {
+    "add": 24,
+    "drop": 16,
+    "gained_ref": 9,
+    "lost_ref": 8,
+    "quota": 76,
+    "expected_hits": [
+     39.0,
+     35.82
+    ],
+    "diff95": [
+     [
+      -0.1136,
+      -0.1207
+     ],
+     [
+      0.038,
+      0.1552
+     ]
+    ]
+   },
+   "L-low -> S-low": {
+    "add": 22,
+    "drop": 30,
+    "gained_ref": 16,
+    "lost_ref": 0,
+    "quota": 68,
+    "expected_hits": [
+     35.0,
+     55.0
+    ],
+    "diff95": [
+     [
+      0.1885,
+      0.1667
+     ],
+     [
+      0.4037,
+      0.3929
+     ]
+    ]
+   },
+   "L-mid -> S-low": {
+    "add": 19,
+    "drop": 35,
+    "gained_ref": 15,
+    "lost_ref": 0,
+    "quota": 68,
+    "expected_hits": [
+     32.1,
+     55.0
+    ],
+    "diff95": [
+     [
+      0.2348,
+      0.1515
+     ],
+     [
+      0.4363,
+      0.3793
+     ]
+    ]
+   }
+  }
+ },
+ "unmasked": {
+  "n": 143,
+  "reference": 55,
+  "arms": {
+   "L-low": {
+    "n": 71,
+    "hit": 38,
+    "miss": 17,
+    "extra": 33,
+    "precision": 0.5352,
+    "recall": 0.6909
+   },
+   "L-mid": {
+    "n": 80,
+    "hit": 38,
+    "miss": 17,
+    "extra": 42,
+    "precision": 0.475,
+    "recall": 0.6909
+   },
+   "S-low": {
+    "n": 64,
+    "hit": 53,
+    "miss": 2,
+    "extra": 11,
+    "precision": 0.8281,
+    "recall": 0.9636
+   }
+  },
+  "pairs": {
+   "L-low -> L-mid": {
+    "add": 23,
+    "drop": 14,
+    "gained_ref": 8,
+    "lost_ref": 8,
+    "quota": 71,
+    "expected_hits": [
+     38.0,
+     33.4
+    ],
+    "diff95": [
+     [
+      -0.1401,
+      -0.1404
+     ],
+     [
+      0.0215,
+      0.1404
+     ]
+    ]
+   },
+   "L-low -> S-low": {
+    "add": 21,
+    "drop": 28,
+    "gained_ref": 15,
+    "lost_ref": 0,
+    "quota": 64,
+    "expected_hits": [
+     34.32,
+     53.0
+    ],
+    "diff95": [
+     [
+      0.1771,
+      0.1667
+     ],
+     [
+      0.4109,
+      0.3898
+     ]
+    ]
+   },
+   "L-mid -> S-low": {
+    "add": 19,
+    "drop": 35,
+    "gained_ref": 15,
+    "lost_ref": 0,
+    "quota": 64,
+    "expected_hits": [
+     30.14,
+     53.0
+    ],
+    "diff95": [
+     [
+      0.2457,
+      0.16
+     ],
+     [
+      0.4601,
+      0.386
+     ]
+    ]
+   }
+  }
+ },
+ "same276": {
+  "n": 276,
+  "reference": 88,
+  "arms": {
+   "L-low": {
+    "n": 104,
+    "hit": 59,
+    "miss": 29,
+    "extra": 45,
+    "precision": 0.5673,
+    "recall": 0.6705
+   },
+   "S-low": {
+    "n": 116,
+    "hit": 85,
+    "miss": 3,
+    "extra": 31,
+    "precision": 0.7328,
+    "recall": 0.9659
+   }
+  },
+  "pairs": {
+   "L-low -> S-low": {
+    "add": 47,
+    "drop": 35,
+    "gained_ref": 26,
+    "lost_ref": 0,
+    "quota": 96,
+    "expected_hits": [
+     55.0,
+     72.5
+    ],
+    "diff95": [
+     [
+      0.0754,
+      0.2
+     ],
+     [
+      0.2573,
+      0.3929
+     ]
+    ]
+   }
+  }
+ },
+ "legacy_ref_by_final": {
+  "yes": {
+   "second_pass_excluded": 62,
+   "keep": 20,
+   "not_selected": 6
+  },
+  "no": {
+   "not_selected": 167,
+   "second_pass_excluded": 21
+  }
+ },
+ "publication": {
+  "wechat": {
+   "I": 145,
+   "P": 304,
+   "-": 9
+  },
+  "moments": {
+   "P": 5,
+   "I": 1
+  },
+  "codex": {
+   "P": 3,
+   "I": 6
+  },
+  "chatgpt": {
+   "I": 45,
+   "P": 68
+  }
+ },
+ "screened": 6569,
+ "sample100": {
+  "source": {
+   "wechat": 86,
+   "codex": 7,
+   "chatgpt": 7
+  },
+  "result": {
+   "not_selected": 82,
+   "second_pass_excluded": 17,
+   "publication_hold": 1
+  }
+ },
+ "usage": {
+  "base": {
+   "calls": 366,
+   "input_tokens": 9066014,
+   "cached_input_tokens": 4323328,
+   "output_tokens": 269568,
+   "reasoning_output_tokens": 6435
+  },
+  "increment": {
+   "calls": 121,
+   "input_tokens": 2802268,
+   "cached_input_tokens": 1422818,
+   "output_tokens": 44202,
+   "reasoning_output_tokens": 2870
+  }
+ },
+ "pilot_tokens": {
+  "GPT-6 Luna low": [
+   142371,
+   125056,
+   663
+  ],
+  "GPT-6 Luna medium": [
+   120998,
+   104064,
+   445
+  ],
+  "GPT-6.2 Sol low": [
+   214177,
+   183808,
+   1622
+  ]
+ }
+}

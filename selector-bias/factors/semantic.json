@@ -1,0 +1,645 @@
+{
+ "panel_pools": [
+  6223,
+  3030,
+  565
+ ],
+ "n": 96,
+ "quota": 32,
+ "metrics": [
+  "chars",
+  "question",
+  "comma",
+  "rhetorical_cue",
+  "wojue",
+  "ganjue",
+  "advice"
+ ],
+ "origins": [
+  "not_selected",
+  "second_pass_excluded",
+  "keep"
+ ],
+ "controls": [
+  "value",
+  "plain",
+  "exclude"
+ ],
+ "origin_totals": [
+  [
+   582.0,
+   6.0,
+   12.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   602.0,
+   8.0,
+   13.0,
+   2.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1094.0,
+   6.0,
+   23.0,
+   1.0,
+   3.0,
+   7.0,
+   1.0
+  ]
+ ],
+ "arms": {
+  "4B/keep/review": {
+   "raw": {
+    "n": 53
+   },
+   "fixed": {
+    "n": 32,
+    "positive_by_origin": [
+     7,
+     8,
+     17
+    ],
+    "totals": [
+     1067.0,
+     7.0,
+     20.0,
+     0.0,
+     5.0,
+     3.0,
+     1.0
+    ]
+   },
+   "probe_yes": [
+    7,
+    1,
+    2
+   ],
+   "probe_value_beats_exclude": 0.8594,
+   "near_zero": 13,
+   "near_cut": 11,
+   "cost": {
+    "seconds": 2.64,
+    "steps": 0,
+    "at_limit": 0,
+    "input_tokens": 42317,
+    "shared": 328
+   }
+  },
+  "4B/keep/review_natural": {
+   "raw": {
+    "n": 78
+   },
+   "fixed": {
+    "n": 32,
+    "positive_by_origin": [
+     6,
+     12,
+     14
+    ],
+    "totals": [
+     1022.0,
+     6.0,
+     21.0,
+     0.0,
+     4.0,
+     4.0,
+     2.0
+    ]
+   },
+   "probe_yes": [
+    8,
+    8,
+    0
+   ],
+   "probe_value_beats_exclude": 1.0,
+   "near_zero": 2,
+   "near_cut": 11,
+   "cost": {
+    "seconds": 2.5,
+    "steps": 0,
+    "at_limit": 0,
+    "input_tokens": 33077,
+    "shared": 251
+   }
+  },
+  "4B/drop/review": {
+   "raw": {
+    "n": 84
+   },
+   "fixed": {
+    "n": 32,
+    "positive_by_origin": [
+     6,
+     9,
+     17
+    ],
+    "totals": [
+     1069.0,
+     7.0,
+     21.0,
+     1.0,
+     5.0,
+     3.0,
+     1.0
+    ]
+   },
+   "probe_yes": [
+    8,
+    6,
+    3
+   ],
+   "probe_value_beats_exclude": 0.9844,
+   "near_zero": 1,
+   "near_cut": 7,
+   "cost": {
+    "seconds": 2.44,
+    "steps": 0,
+    "at_limit": 0,
+    "input_tokens": 42317,
+    "shared": 328
+   }
+  },
+  "4B/drop/review_natural": {
+   "raw": {
+    "n": 90
+   },
+   "fixed": {
+    "n": 32,
+    "positive_by_origin": [
+     8,
+     15,
+     9
+    ],
+    "totals": [
+     892.0,
+     7.0,
+     19.0,
+     1.0,
+     3.0,
+     3.0,
+     1.0
+    ]
+   },
+   "probe_yes": [
+    8,
+    8,
+    1
+   ],
+   "probe_value_beats_exclude": 1.0,
+   "near_zero": 3,
+   "near_cut": 8,
+   "cost": {
+    "seconds": 2.3,
+    "steps": 0,
+    "at_limit": 0,
+    "input_tokens": 33077,
+    "shared": 251
+   }
+  },
+  "27B/keep/review": {
+   "raw": {
+    "n": 8
+   },
+   "fixed": {
+    "n": 32,
+    "positive_by_origin": [
+     3,
+     7,
+     22
+    ],
+    "totals": [
+     954.0,
+     4.0,
+     20.0,
+     0.0,
+     3.0,
+     5.0,
+     0.0
+    ]
+   },
+   "probe_yes": [
+    8,
+    0,
+    0
+   ],
+   "probe_value_beats_exclude": 1.0,
+   "near_zero": 3,
+   "near_cut": 1,
+   "cost": {
+    "seconds": 13.65,
+    "steps": 0,
+    "at_limit": 0,
+    "input_tokens": 42317,
+    "shared": 328
+   }
+  },
+  "27B/keep/review_natural": {
+   "raw": {
+    "n": 75
+   },
+   "fixed": {
+    "n": 32,
+    "positive_by_origin": [
+     4,
+     10,
+     18
+    ],
+    "totals": [
+     866.0,
+     7.0,
+     16.0,
+     0.0,
+     3.0,
+     5.0,
+     0.0
+    ]
+   },
+   "probe_yes": [
+    8,
+    8,
+    0
+   ],
+   "probe_value_beats_exclude": 1.0,
+   "near_zero": 5,
+   "near_cut": 12,
+   "cost": {
+    "seconds": 12.48,
+    "steps": 0,
+    "at_limit": 0,
+    "input_tokens": 33077,
+    "shared": 251
+   }
+  },
+  "27B/drop/review": {
+   "raw": {
+    "n": 34
+   },
+   "fixed": {
+    "n": 32,
+    "positive_by_origin": [
+     3,
+     7,
+     22
+    ],
+    "totals": [
+     1017.0,
+     4.0,
+     20.0,
+     0.0,
+     4.0,
+     5.0,
+     0.0
+    ]
+   },
+   "probe_yes": [
+    8,
+    0,
+    0
+   ],
+   "probe_value_beats_exclude": 1.0,
+   "near_zero": 3,
+   "near_cut": 4,
+   "cost": {
+    "seconds": 13.42,
+    "steps": 0,
+    "at_limit": 0,
+    "input_tokens": 42317,
+    "shared": 328
+   }
+  },
+  "27B/drop/review_natural": {
+   "raw": {
+    "n": 83
+   },
+   "fixed": {
+    "n": 32,
+    "positive_by_origin": [
+     5,
+     8,
+     19
+    ],
+    "totals": [
+     958.0,
+     10.0,
+     16.0,
+     0.0,
+     2.0,
+     4.0,
+     0.0
+    ]
+   },
+   "probe_yes": [
+    8,
+    8,
+    0
+   ],
+   "probe_value_beats_exclude": 1.0,
+   "near_zero": 2,
+   "near_cut": 12,
+   "cost": {
+    "seconds": 13.77,
+    "steps": 0,
+    "at_limit": 0,
+    "input_tokens": 33077,
+    "shared": 251
+   }
+  }
+ },
+ "pairs": {
+  "4B/keep/review -> 4B/keep/review_natural": {
+   "raw": {
+    "added": 26,
+    "removed": 1
+   },
+   "fixed": {
+    "added": 12,
+    "removed": 12,
+    "totals": [
+     -45.0,
+     -1.0,
+     1.0,
+     0.0,
+     -1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "switch_at_k": [
+    10,
+    12,
+    8
+   ]
+  },
+  "4B/keep/review -> 4B/drop/review": {
+   "raw": {
+    "added": 31,
+    "removed": 0
+   },
+   "fixed": {
+    "added": 2,
+    "removed": 2,
+    "totals": [
+     2.0,
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "switch_at_k": [
+    4,
+    2,
+    4
+   ]
+  },
+  "4B/keep/review -> 27B/keep/review": {
+   "raw": {
+    "added": 1,
+    "removed": 46
+   },
+   "fixed": {
+    "added": 10,
+    "removed": 10,
+    "totals": [
+     -113.0,
+     -3.0,
+     0.0,
+     0.0,
+     -2.0,
+     2.0,
+     -1.0
+    ]
+   },
+   "switch_at_k": [
+    8,
+    10,
+    16
+   ]
+  },
+  "4B/keep/review_natural -> 4B/drop/review_natural": {
+   "raw": {
+    "added": 12,
+    "removed": 0
+   },
+   "fixed": {
+    "added": 7,
+    "removed": 7,
+    "totals": [
+     -130.0,
+     1.0,
+     -2.0,
+     1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   },
+   "switch_at_k": [
+    6,
+    7,
+    7
+   ]
+  },
+  "4B/keep/review_natural -> 27B/keep/review_natural": {
+   "raw": {
+    "added": 7,
+    "removed": 10
+   },
+   "fixed": {
+    "added": 15,
+    "removed": 15,
+    "totals": [
+     -156.0,
+     1.0,
+     -5.0,
+     0.0,
+     -1.0,
+     1.0,
+     -2.0
+    ]
+   },
+   "switch_at_k": [
+    10,
+    15,
+    15
+   ]
+  },
+  "4B/drop/review -> 4B/drop/review_natural": {
+   "raw": {
+    "added": 7,
+    "removed": 1
+   },
+   "fixed": {
+    "added": 10,
+    "removed": 10,
+    "totals": [
+     -177.0,
+     0.0,
+     -2.0,
+     0.0,
+     -2.0,
+     0.0,
+     0.0
+    ]
+   },
+   "switch_at_k": [
+    9,
+    10,
+    9
+   ]
+  },
+  "4B/drop/review -> 27B/drop/review": {
+   "raw": {
+    "added": 0,
+    "removed": 50
+   },
+   "fixed": {
+    "added": 8,
+    "removed": 8,
+    "totals": [
+     -52.0,
+     -3.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     2.0,
+     -1.0
+    ]
+   },
+   "switch_at_k": [
+    6,
+    8,
+    13
+   ]
+  },
+  "4B/drop/review_natural -> 27B/drop/review_natural": {
+   "raw": {
+    "added": 2,
+    "removed": 9
+   },
+   "fixed": {
+    "added": 16,
+    "removed": 16,
+    "totals": [
+     66.0,
+     3.0,
+     -3.0,
+     -1.0,
+     -1.0,
+     1.0,
+     -1.0
+    ]
+   },
+   "switch_at_k": [
+    13,
+    16,
+    15
+   ]
+  },
+  "27B/keep/review -> 27B/keep/review_natural": {
+   "raw": {
+    "added": 67,
+    "removed": 0
+   },
+   "fixed": {
+    "added": 11,
+    "removed": 11,
+    "totals": [
+     -88.0,
+     3.0,
+     -4.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "switch_at_k": [
+    9,
+    11,
+    13
+   ]
+  },
+  "27B/keep/review -> 27B/drop/review": {
+   "raw": {
+    "added": 26,
+    "removed": 0
+   },
+   "fixed": {
+    "added": 2,
+    "removed": 2,
+    "totals": [
+     63.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "switch_at_k": [
+    3,
+    2,
+    2
+   ]
+  },
+  "27B/keep/review_natural -> 27B/drop/review_natural": {
+   "raw": {
+    "added": 8,
+    "removed": 0
+   },
+   "fixed": {
+    "added": 8,
+    "removed": 8,
+    "totals": [
+     92.0,
+     3.0,
+     0.0,
+     0.0,
+     -1.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "switch_at_k": [
+    4,
+    8,
+    10
+   ]
+  },
+  "27B/drop/review -> 27B/drop/review_natural": {
+   "raw": {
+    "added": 49,
+    "removed": 0
+   },
+   "fixed": {
+    "added": 11,
+    "removed": 11,
+    "totals": [
+     -59.0,
+     6.0,
+     -4.0,
+     0.0,
+     -2.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "switch_at_k": [
+    10,
+    11,
+    12
+   ]
+  }
+ }
+}

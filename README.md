@@ -4,7 +4,7 @@ English | [中文](.project/README_ZH.md) · [Experiment index](.project/docs/re
 
 <!-- directory-readme: v1 -->
 
-How does a model choose a word or a move? Start with one of the five questions below. To check a result without downloading a model, [recompute the first-token counts](#reproduce-the-first-token-results) from the saved outputs.
+How does a model choose a word or a move? Start with one of the six questions below. To check a result without downloading a model, [recompute the first-token counts](#reproduce-the-first-token-results) from the saved outputs.
 
 [`repetition-mechanism/`](repetition-mechanism/README.md)<br>
 **Why keep writing?** Qwen2.5-7B-Instruct hit the 1,024-token limit on all six plain-text prompts. In chat, all six answers stopped after one word.
@@ -20,6 +20,9 @@ How does a model choose a word or a move? Start with one of the five questions b
 
 [`nethack-agent-interp/`](nethack-agent-interp/README.md)<br>
 **What guides a NetHack agent?** In 24 rooms, rewording a coordinate rule changed 47/48 first moves. Switching targets changed 5/48.
+
+[`selector-bias/`](selector-bias/README.md)<br>
+**Does a selected sample preserve writing style?** Question marks appeared in 20.35% of selected messages from one ChatGPT archive. Matching by quarter and length gave a baseline of 27.31%.
 
 <details>
 <summary>Two examples up close — an agent that changed direction and a translation that looked stable</summary>

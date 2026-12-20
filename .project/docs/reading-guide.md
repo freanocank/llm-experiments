@@ -2,7 +2,7 @@
 
 [Repository overview](../../README.md) · [中文实验索引](实验索引.md)
 
-Each of the five projects brings several experiments together. A single run can support more than one article, and one article can draw on several runs. The sections below link each question to its evidence. The last section pairs published WeChat articles with the relevant experiments.
+Each of the six projects brings several experiments together. A single run can support more than one article, and one article can draw on several runs. The sections below link each question to its evidence. The last section pairs published WeChat articles with the relevant experiments.
 
 ## Data and code
 
@@ -17,6 +17,7 @@ Each row links one result on the homepage to the records behind it and the code 
 | NetHack | [First moves in 24 rooms](../../nethack-agent-interp/runs/2026-12-12_nle_confirm_09/outputs/results.md) | [Count direction changes](../../nethack-agent-interp/runs/2026-12-12_nle_confirm_09/inputs/score.py) |
 
 [Full file catalog (plain text, 2.35 MB)](https://raw.githubusercontent.com/freanocank/llm-experiments/refs/heads/main/.project/docs/file-catalog.md) · [GitHub file page](file-catalog.md) · Search by filename or run ID.
+| Selection | [Matched and observed rates](../../selector-bias/summary.json) | [Check the question-mark comparison](../../selector-bias/test_analysis.py) · [Follow-up controls](../../selector-bias/factors/README.md) |
 
 ## Local agent timing
 

@@ -8,7 +8,7 @@ This catalog expands project-owned files, including repeated record folders and 
 Git internals, virtual environments, installed dependencies, caches, model weights and maintenance backups are represented in the README but their contents are not enumerated here.
 Git 内部文件、虚拟环境、已安装依赖、缓存、模型权重和维护备份只在 README 解释整类用途，不展开其内部文件。忽略规则中的附件仍可能列于下方，克隆后不一定存在。
 
-Inventory: **12305 files**, **1661 directories with files**. / 本次列出 **12305 个文件**、**1661 个含文件目录**。
+Inventory: **12341 files**, **1667 directories with files**. / 本次列出 **12341 个文件**、**1667 个含文件目录**。
 
 Regenerate from the repository root / 从仓库根目录更新：
 
@@ -17088,6 +17088,60 @@ Instruct 模型的原始生成、探针和替换结果 / Raw Instruct-model gene
 首轮停止与循环机制研究及 FFN、注意力后续批次 / Initial stopping/loop mechanism study and FFN/attention follow-ups
 
 - `fontlist-v3.11.0.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `selector-bias/`
+
+- `METHODS.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `analyze.py` — 复算所属批次的指标与检查项 / Recompute metrics and checks for its owning batch
+- `snapshot.py` — 脚本；作者说明：Pure screening and normalization functions from the local audit. / Script; purpose quoted from its module description above.
+- `summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `test_analysis.py` — Python 工具；具体职责需结合代码确认 / Python utility; inspect the code to establish its specific role
+
+## `selector-bias/factors/`
+
+- `METHODS.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `contrasts.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `contrasts.py` — 脚本；作者说明：Compute descriptive difference-in-differences directly from aggregate cell totals. / Script; purpose quoted from its module description above.
+- `historical.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `legacy_style.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `local.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `semantic.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `sensitivity.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `verify_results.py` — 脚本；作者说明：Cross-check released tables and reject unexpected strings in numeric reports. / Script; purpose quoted from its module description above.
+
+## `selector-bias/factors/blind96/`
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `blind_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+
+## `selector-bias/factors/downstream/`
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `metrics.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `partial_23.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `pilot_summary.json` — 从已有记录整理的汇总 / Summary derived from existing records
+- `task_period.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `selector-bias/factors/downstream/style_rules/`
+
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `audit.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+- `results.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
+
+## `selector-bias/factors/full_thinking/`
+
+- `METHODS.md` — 说明、分析或历史文档；按所属目录和正文区分 / Explanatory, analytical or historical document; consult its directory and text
+- `README.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `README_ZH.md` — 本目录的用途、内容结构与操作说明 / Purpose, contents and usage of this directory
+- `checks.py` — 脚本；作者说明：Verify aggregate invariants and display the comparison without private rows. / Script; purpose quoted from its module description above.
+- `paired.json` — 结构化配置或辅助记录；未凭文件名推断字段含义 / Structured configuration/support record; field meanings are not guessed from the name
 
 ## `term-sense-interp/`
 
